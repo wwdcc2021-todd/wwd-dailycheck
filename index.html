@@ -10,18 +10,18 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v44">
+<meta name="wwd-standalone" content="v45">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v44"></script>
+<script src="config.js?v=v45"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
-:root{--wwd-version-gap:calc(26px + env(safe-area-inset-bottom, 0px))}
+:root{--wwd-sat:env(safe-area-inset-top,0px);--wwd-sab:env(safe-area-inset-bottom,0px);--wwd-sal:env(safe-area-inset-left,0px);--wwd-sar:env(safe-area-inset-right,0px);--wwd-version-gap:calc(26px + var(--wwd-sab))}
 html{color-scheme:light}
 body{font-family:-apple-system,Helvetica,Arial,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;margin:0;background:#f6f7f9;color:#222;font-size:15px;padding-bottom:var(--wwd-version-gap);color-scheme:light}
-#wwd-app-version{position:fixed;left:0;right:0;bottom:0;z-index:11000;pointer-events:none;margin:0;text-align:center;font-size:11px;line-height:1.2;font-weight:600;letter-spacing:.06em;color:#536579;background:rgba(246,247,249,.94);border-top:1px solid #e3e9ef;padding:5px 10px calc(5px + env(safe-area-inset-bottom, 0px));-webkit-text-size-adjust:100%}
+#wwd-app-version{position:fixed;left:0;right:0;bottom:0;z-index:11000;pointer-events:none;margin:0;text-align:center;font-size:11px;line-height:1.2;font-weight:600;letter-spacing:.06em;color:#536579;background:rgba(246,247,249,.94);border-top:1px solid #e3e9ef;padding:5px 10px calc(5px + var(--wwd-sab));-webkit-text-size-adjust:100%}
 @media print{body{padding-bottom:0}#wwd-app-version{display:none!important}}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #d29812;outline-offset:2px}
@@ -114,16 +114,16 @@ body.wwd-photo-open #wwd-lang-toggle,body.wwd-summary-open #wwd-lang-toggle{disp
 /* v32h field styling lives at the end of this stylesheet so it wins over later page rules */
 /* v32f wwd-sticky-bar: title/control bar stays put; only the data area scrolls */
 /* v41: the title bar is a non-scrolling flex child; only .wwd-check-wrap scrolls (no position:sticky inside a fixed overflow:auto box - iOS Safari bug) */
-.wwd-gate-screen.wwd-sticky-page{padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);display:flex;flex-direction:column;overflow:hidden;-webkit-overflow-scrolling:auto;box-sizing:border-box}
+.wwd-gate-screen.wwd-sticky-page{padding:0 var(--wwd-sar) 0 var(--wwd-sal);display:flex;flex-direction:column;overflow:hidden;-webkit-overflow-scrolling:auto;box-sizing:border-box}
 .wwd-sticky-bar{position:relative;top:auto;flex:0 0 auto;max-height:55%;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:50;background:#f6f7f9;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 /* v44: viewport-fit=cover (Login.html line 5) makes the fixed .wwd-gate-screen start at y=0, under the
-   iPhone status bar / Dynamic Island. Login and home already pad with env(safe-area-inset-top)
+   iPhone status bar / Dynamic Island. Login and home already pad with var(--wwd-sat)
    (rule at #wwd-login-screen,#wwd-home-screen). Sticky pages zeroed padding-top, so a short title
    bar (~66px on #wwd-checkin-screen .wwd-check-header) sat under the ~59px inset: only a thin blue
    strip remained and 五味鼎 / 出勤系統 / 返回主畫面 were hidden. The bar was already a non-scrolling
    flex child (v41); it did not scroll away. Playwright WebKit reports safe-area-inset-top as 0, so
    tests showed the full header. */
-.wwd-gate-screen.wwd-sticky-page>.wwd-sticky-bar{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box;background:#1f4e79;max-height:calc(55% + env(safe-area-inset-top,0px))}
+.wwd-gate-screen.wwd-sticky-page>.wwd-sticky-bar{padding-top:var(--wwd-sat);box-sizing:border-box;background:#1f4e79;max-height:calc(55% + var(--wwd-sat))}
 .wwd-sticky-controls{background:#f6f7f9;border-bottom:1px solid #e3e9ef}
 .wwd-sticky-controls>.wwd-check-wrap{padding-bottom:8px}
 .wwd-check-wrap{max-width:720px;margin:0 auto;padding:12px 12px 28px}
@@ -446,7 +446,7 @@ body.wwd-photo-open #wwd-lang-toggle,body.wwd-summary-open #wwd-lang-toggle{disp
 #wwd-audit-verdict-close{flex:0 0 auto;min-height:36px;margin:0;padding:6px 12px;border:1px solid rgba(255,255,255,.45);border-radius:8px;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 body.wwd-verdict-open #wwd-lang-toggle{display:none!important}
 #wwd-audit-verdict-body{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 16px}
-#wwd-audit-verdict-foot{flex:0 0 auto;padding:10px 12px calc(12px + env(safe-area-inset-bottom, 0px));background:#fff;box-shadow:0 -1px 4px #0001}
+#wwd-audit-verdict-foot{flex:0 0 auto;padding:10px 12px calc(12px + var(--wwd-sab));background:#fff;box-shadow:0 -1px 4px #0001}
 #wwd-audit-verdict-status{margin:0 0 8px;font-size:13px;line-height:1.45;color:#536579;font-weight:700;text-align:center}
 #wwd-audit-verdict-status.is-error{color:#a12626}
 #wwd-audit-verdict-status.is-ok{color:#1b7a3a}
@@ -1190,7 +1190,7 @@ body.wwd-view-check #wwd-lang-toggle .wwd-lang-opt.active{background:#fff;color:
 #wwd-checkin-screen,#wwd-records-screen{--wwd-wrap-max:760px}
 /* 2. language toggle lives inside the login/home screen (top row) or inside the title bar; never fixed on the viewport */
 .wwd-gate-lang-row{display:flex;justify-content:flex-end;width:100%;max-width:400px;margin:0 auto 10px}
-#wwd-login-screen,#wwd-home-screen{padding:max(16px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 20px max(14px,env(safe-area-inset-left,0px))}
+#wwd-login-screen,#wwd-home-screen{padding:max(16px,var(--wwd-sat)) max(14px,var(--wwd-sar)) 20px max(14px,var(--wwd-sal))}
 .wwd-check-header-lang{display:flex;align-items:center}
 #wwd-evening-screen .wwd-check-header,#wwd-placeholder-screen .wwd-check-header,#wwd-audit-screen .wwd-check-header{padding:12px 12px 14px}
 #wwd-evening-screen .wwd-check-header-top,#wwd-placeholder-screen .wwd-check-header-top,#wwd-audit-screen .wwd-check-header-top{flex-wrap:wrap;align-items:flex-start}
@@ -1204,10 +1204,122 @@ body.wwd-view-evening #wwd-lang-toggle .wwd-lang-opt.active,body.wwd-view-placeh
 input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=button]):not([type=submit]):not([type=hidden]),select,textarea{font-size:16px!important}
 /* 4. photo lightbox: dynamic viewport height with a vh fallback */
 #wwd-photo-lightbox-img{max-height:min(78vh,720px);max-height:min(78dvh,720px)}
+/* ===== v45 iPhone style on every screen (appended last so it wins). Visual/layout only: no IDs, hooks or text changed. =====
+   Reference = #wwd-checkin-screen (v43/v44): blue navigation bar under the status bar (safe-area top), grouped white cards,
+   iOS bottom tab bar (.wwd-ci-tabbar) above the version footer. Safe areas go through --wwd-sat/--wwd-sab/--wwd-sal/--wwd-sar. */
+
+/* --- 1. page backgrounds: iOS grouped background --- */
+.wwd-gate-screen,.wwd-gate-screen.wwd-sticky-page{background:#f2f2f7}
+.wwd-gate-screen.wwd-sticky-page>.wwd-check-wrap{padding-top:14px;padding-bottom:calc(28px + 0px)}
+
+/* v45 fix: v41 made only .wwd-check-wrap scroll (screen overflow:hidden), but older rules kept these screens display:block,
+   so the wrap was never height-limited and long pages (前台早上例行檢查, Totals Report…) could not scroll at all. Make them the same
+   flex column as 出勤系統: fixed nav bar on top, scrolling content, tab bar at the bottom. */
+#wwd-check-screen:not([hidden]),#wwd-evening-screen:not([hidden]),#wwd-placeholder-screen:not([hidden]),#wwd-nightly-closing-screen:not([hidden]),#wwd-audit-screen:not([hidden]),#wwd-restaurant-audit-screen:not([hidden]),#wwd-dashboard-screen:not([hidden]),#wwd-records-screen:not([hidden]){display:flex;flex-direction:column}
+
+/* landscape: the blue bar and the tab bar run edge to edge; their content (and the scrolling content) is inset by the side safe areas.
+   (several per-screen rules had reset the screen padding to 0, so the side insets were never applied) */
+.wwd-gate-screen.wwd-sticky-page{padding:0!important}
+.wwd-gate-screen.wwd-sticky-page>.wwd-sticky-bar{padding-left:var(--wwd-sal);padding-right:var(--wwd-sar)}
+.wwd-gate-screen.wwd-sticky-page>.wwd-check-wrap{padding-left:max(calc(12px + var(--wwd-sal)),calc((100% - var(--wwd-wrap-max,720px))/2))!important;padding-right:max(calc(12px + var(--wwd-sar)),calc((100% - var(--wwd-wrap-max,720px))/2))!important}
+.wwd-gate-screen.wwd-sticky-page>.wwd-ci-tabbar,.wwd-gate-screen.wwd-sticky-page>.wwd-ios-tabbar{padding-left:var(--wwd-sal)!important;padding-right:var(--wwd-sar)!important}
+
+/* --- 2. navigation bar (all sticky pages, same as 出勤系統) --- */
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header{padding:10px 14px 12px}
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header-top{align-items:center}
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header .wwd-check-kicker{margin:0 0 2px;font-size:12px;line-height:1.2;letter-spacing:.06em;opacity:.85}
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header h1{font-size:17px;line-height:1.3;font-weight:700;letter-spacing:.01em;overflow-wrap:anywhere}
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header .wwd-btn-back{display:inline-flex;align-items:center;justify-content:center;gap:0;margin:0!important;min-height:34px!important;padding:6px 13px 6px 9px!important;border:0;border-radius:999px!important;background:#fff;color:#1f4e79;font-size:14px;font-weight:700;line-height:1.1;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header .wwd-btn-back::before{content:"";flex:0 0 auto;width:7px;height:7px;margin:0 6px 0 4px;border-left:2.2px solid currentColor;border-bottom:2.2px solid currentColor;transform:rotate(45deg)}
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header .wwd-btn-back:active{background:#dbe7f3}
+/* filter rows inside the bar keep their white fields; a little more breathing room */
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header select,.wwd-gate-screen.wwd-sticky-page .wwd-check-header input[type=date],.wwd-gate-screen.wwd-sticky-page .wwd-check-header input[type=text]{border-radius:10px}
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header input[type=date],.wwd-gate-screen.wwd-sticky-page .wwd-check-header input[type=time]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;text-align:left}
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header input[type=date]::-webkit-date-and-time-value,.wwd-gate-screen.wwd-sticky-page .wwd-check-header input[type=time]::-webkit-date-and-time-value{text-align:left}
+/* segmented controls on the bar (字級 大/中/小) */
+.wwd-gate-screen .wwd-font-size{border-color:rgba(255,255,255,.35);background:rgba(0,0,0,.18)}
+.wwd-gate-screen .wwd-font-size button{min-height:30px;border-radius:999px}
+
+/* --- 3. full-screen sheets that open on top of a page also start below the status bar --- */
+#wwd-restaurant-audit-detail .wwd-ra-detail-head,#wwd-restaurant-audit-bot .wwd-ra-detail-head,#wwd-dashboard-detail .wwd-ra-detail-head,#wwd-audit-verdict-modal .wwd-ra-detail-head{padding-top:calc(12px + var(--wwd-sat));padding-left:calc(16px + var(--wwd-sal));padding-right:calc(16px + var(--wwd-sar))}
+#wwd-photo-lightbox{padding:calc(16px + var(--wwd-sat)) calc(16px + var(--wwd-sar)) calc(16px + var(--wwd-sab)) calc(16px + var(--wwd-sal))}
+.wwd-mt-modal{padding:calc(20px + var(--wwd-sat)) 20px calc(20px + var(--wwd-sab))}
+
+/* --- 4. iOS bottom tab bar on 檢查紀錄 / 會議秘書 / 餐館 Audit / 檢視儀表板 (same look as .wwd-ci-tabbar) --- */
+#wwd-records-screen>.wwd-ios-tabbar,#wwd-mt-screen>.wwd-ios-tabbar,#wwd-restaurant-audit-screen>.wwd-ios-tabbar,#wwd-dashboard-screen>.wwd-ios-tabbar{flex:0 0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;gap:0;margin:0;padding:0;border:0;border-top:1px solid rgba(60,60,67,.29);border-radius:0;background:rgba(249,249,251,.96);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);position:relative;z-index:60;box-shadow:none;flex-wrap:nowrap}
+#wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab{flex:none;width:auto;min-width:0;height:auto;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0;padding:5px 3px 4px;border:0;border-radius:0;background:transparent;color:#7b8794;font:inherit;font-size:11px;line-height:1.15;font-weight:600;white-space:normal;overflow:hidden;text-overflow:clip;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:none}
+#wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab svg,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab svg,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab svg,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab svg{width:24px;height:24px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab span,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab span,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab span,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:100%;overflow:hidden;text-align:center;overflow-wrap:anywhere}
+#wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab.is-active,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab.is-active,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab.is-active,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab.is-active{background:transparent;color:#1f4e79;border:0}
+#wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab.is-active svg,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab.is-active svg,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab.is-active svg,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab.is-active svg{stroke-width:2.2}
+#wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab:focus-visible,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab:focus-visible,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab:focus-visible,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab:focus-visible{outline:2px solid #1f4e79;outline-offset:-3px}
+@media (orientation:landscape) and (max-height:500px){
+  #wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab{flex-direction:row;gap:6px;min-height:44px;padding:3px 4px;font-size:12px}
+  #wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab svg,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab svg,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab svg,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab svg{width:20px;height:20px}
+  #wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab span,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab span,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab span,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab span{-webkit-line-clamp:1}
+}
+@media (orientation:landscape) and (max-height:500px){.wwd-ci-tabbar button{min-height:44px}}
+
+/* --- 5. grouped inset cards (content) --- */
+.wwd-ios-group{background:#fff;border-radius:12px;padding:12px 16px;margin:0 0 16px;box-shadow:none;border:0}
+.wwd-records-card,.wwd-records-empty,.wwd-mt-card,.wwd-ci-card,.wwd-ci-emp{border-radius:12px}
+.wwd-records-card{border-color:#e1e5ea;box-shadow:none}
+.wwd-records-empty{box-shadow:none;border:1px solid #e1e5ea}
+.wwd-evening-placeholder{border-radius:12px}
+/* iOS-like primary buttons */
+.wwd-gate-screen .wwd-gate-primary{border-radius:12px;min-height:50px;font-size:17px;font-weight:700}
+.wwd-mt-btn,.wwd-ci-btn{border-radius:12px}
+
+/* --- 6. login --- */
+#wwd-login-screen{background:#f2f2f7}
+#wwd-login-screen .wwd-login-card{border-top:0;border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 30px rgba(31,78,121,.10)}
+#wwd-login-screen .wwd-login-field input,#wwd-login-screen .wwd-login-field select{min-height:50px;border-radius:12px;border-color:#c9d1db;background:#fff}
+#wwd-login-screen .wwd-gate-primary{border-radius:12px;min-height:52px}
+#wwd-login-screen .wwd-gate-lang-row,#wwd-home-screen .wwd-gate-lang-row{max-width:520px}
+
+/* --- 7. home: large title + iOS grouped list --- */
+#wwd-home-screen{background:#f2f2f7}
+#wwd-home-screen .wwd-home-card{max-width:520px;margin:0 auto;padding:0 0 12px;background:transparent;border:0;border-radius:0;box-shadow:none}
+#wwd-home-screen .wwd-gate-tag{display:block;background:transparent;color:#6b7785;padding:0 4px;font-size:13px;font-weight:600;letter-spacing:.08em}
+#wwd-home-screen .wwd-home-card h1{font-size:32px;line-height:1.15;font-weight:800;color:#111827;margin:2px 4px 14px;letter-spacing:.01em}
+#wwd-home-screen .wwd-home-profile{padding:12px 16px 14px}
+#wwd-home-screen .wwd-home-who{margin:0 0 2px;font-size:17px;font-weight:700;color:#111827}
+#wwd-home-screen .wwd-home-role{margin:0;font-size:14px;font-weight:600;color:#6b7785}
+#wwd-home-screen .wwd-home-store-box{margin:12px 0 0;padding-top:10px;border-top:1px solid #e5e5ea}
+#wwd-home-screen .wwd-home-store-box label{color:#6b7785;font-weight:600}
+#wwd-home-screen .wwd-home-store-box .wwd-check-inspector{min-height:0;padding:0;border:0;background:transparent;color:#111827;font-size:16px}
+#wwd-home-screen .wwd-home-actions{display:block;margin:0 0 16px;padding:0;background:#fff;border-radius:12px;overflow:hidden}
+#wwd-home-screen .wwd-home-btn{position:relative;display:flex;align-items:center;width:100%;min-height:54px;margin:-1px 0 0;padding:10px 40px 10px 62px;border:0;border-radius:0;background:linear-gradient(#e0e0e5,#e0e0e5) no-repeat right top/calc(100% - 62px) 1px,#fff;color:#111827;font:inherit;font-size:17px;font-weight:600;line-height:1.3;text-align:left;text-decoration:none;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#wwd-home-screen .wwd-home-btn:not([hidden]){display:flex}
+#wwd-home-screen .wwd-home-btn:hover,#wwd-home-screen .wwd-home-btn:active{background:linear-gradient(#e0e0e5,#e0e0e5) no-repeat right top/calc(100% - 62px) 1px,#e9e9ee}
+#wwd-home-screen .wwd-home-btn::before{content:"";position:absolute;left:16px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:7px;background:#1f4e79 no-repeat center/30px 30px}
+#wwd-home-screen .wwd-home-btn::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;margin-top:-5px;border-top:2px solid #c4c4c9;border-right:2px solid #c4c4c9;transform:rotate(45deg)}
+#wwd-home-screen .wwd-home-meeting-status{margin:0;padding:4px 16px 10px 62px;text-align:left;background:#fff}
+#wwd-home-screen .wwd-home-meta{display:block;margin:0}
+#wwd-home-screen .wwd-home-meta .pbtn{display:block;width:100%;min-height:50px;margin:0;padding:12px 16px;border:0;border-radius:12px;background:#fff;color:#d70015;font-size:17px;font-weight:600;text-align:center}
+#wwd-home-screen .wwd-home-meta .pbtn:active{background:#e9e9ee}
+@media(max-width:600px){#wwd-home-screen .wwd-home-card{padding:0 0 12px}}
+
+/* --- 8. login / home scroll as a whole page: a frosted strip keeps the status bar readable over scrolled content --- */
+body.wwd-view-login::before,body.wwd-view-home::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--wwd-sat);z-index:2450;background:rgba(242,242,247,.92);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);pointer-events:none}
+
+#wwd-home-screen .wwd-home-btn[data-home-item="morning"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%23f2a516%22%2F%3E%3Cg%20transform%3D%22translate%283%203%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M12%202.5v2.2M12%2019.3v2.2M2.5%2012h2.2M19.3%2012h2.2M5.3%205.3l1.6%201.6M17.1%2017.1l1.6%201.6M5.3%2018.7l1.6-1.6M17.1%206.9l1.6-1.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+#wwd-home-screen .wwd-home-btn[data-home-item="evening"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%235b5fc7%22%2F%3E%3Cg%20transform%3D%22translate%283%203%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2017h18M6.5%2017a5.5%205.5%200%200%201%2011%200M12%206.5V9M5.6%209.6l1.6%201.6M18.4%209.6l-1.6%201.6M7%2020.5h10%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+#wwd-home-screen .wwd-home-btn[data-home-item="restaurant_audit"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%231f4e79%22%2F%3E%3Cg%20transform%3D%22translate%283%203%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%2214%22%20height%3D%2217%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%204V2.8h6V4M8.8%2012.5l2.2%202.2%204.4-4.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+#wwd-home-screen .wwd-home-btn[data-home-item="xlb_night"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%233a4b8c%22%2F%3E%3Cg%20transform%3D%22translate%283%203%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M19.5%2014.6A8%208%200%200%201%209.4%204.5a8%208%200%201%200%2010.1%2010.1z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+#wwd-home-screen .wwd-home-btn[data-home-item="inner_kitchen_night"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%23c4572b%22%2F%3E%3Cg%20transform%3D%22translate%283%203%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2021c-4%200-6.5-2.6-6.5-6%200-3.6%203-5.6%203.8-9.5%202.3%201.4%203.4%203.6%203.4%205.6%201-.7%201.6-1.9%201.7-3.1%202%201.6%204.1%204.2%204.1%207%200%203.4-2.5%206-6.5%206z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+#wwd-home-screen .wwd-home-btn[data-home-item="check_records"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%232a9d8f%22%2F%3E%3Cg%20transform%3D%22translate%283%203%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%206.5h11M9%2012h11M9%2017.5h11%22%2F%3E%3Ccircle%20cx%3D%224.8%22%20cy%3D%226.5%22%20r%3D%221.1%22%2F%3E%3Ccircle%20cx%3D%224.8%22%20cy%3D%2212%22%20r%3D%221.1%22%2F%3E%3Ccircle%20cx%3D%224.8%22%20cy%3D%2217.5%22%20r%3D%221.1%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+#wwd-home-screen .wwd-home-btn[data-home-item="weekly_meeting"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%238e44ad%22%2F%3E%3Cg%20transform%3D%22translate%283%203%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%229%22%20y%3D%223%22%20width%3D%226%22%20height%3D%2211%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M5.5%2011a6.5%206.5%200%200%200%2013%200M12%2017.5V21M8.5%2021h7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+#wwd-home-screen .wwd-home-btn[data-home-item="closing"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%2334495e%22%2F%3E%3Cg%20transform%3D%22translate%283%203%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%203h12v18l-2.2-1.5L13.6%2021l-1.6-1.5L10.4%2021l-2.2-1.5L6%2021z%22%2F%3E%3Cpath%20d%3D%22M9%208h6M9%2012h6M9%2016h3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+#wwd-home-screen .wwd-home-btn[data-home-item="server_tips"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%2327ae60%22%2F%3E%3Cg%20transform%3D%22translate%283%203%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203v18M16.5%207.2c-.8-1.3-2.4-2-4.5-2-2.6%200-4.3%201.3-4.3%203.2%200%204.6%209%202.4%209%207%200%202-1.9%203.4-4.7%203.4-2.3%200-4-.9-4.8-2.4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+#wwd-home-screen .wwd-home-btn[data-home-item="audit_results"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%23d35400%22%2F%3E%3Cg%20transform%3D%22translate%283%203%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2210%22%20r%3D%226%22%2F%3E%3Cpath%20d%3D%22M9.3%2010l1.8%201.8%203.6-3.6M8.5%2015l-1.5%206%205-2.5%205%202.5-1.5-6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+#wwd-home-screen .wwd-home-btn[data-home-item="checkin"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%230a84ff%22%2F%3E%3Cg%20transform%3D%22translate%283%203%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+#wwd-home-screen .wwd-home-btn[data-home-item="dashboard"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%2316a085%22%2F%3E%3Cg%20transform%3D%22translate%283%203%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020h16%22%2F%3E%3Crect%20x%3D%225.5%22%20y%3D%2211%22%20width%3D%223%22%20height%3D%226%22%20rx%3D%22.8%22%2F%3E%3Crect%20x%3D%2210.5%22%20y%3D%226%22%20width%3D%223%22%20height%3D%2211%22%20rx%3D%22.8%22%2F%3E%3Crect%20x%3D%2215.5%22%20y%3D%229%22%20width%3D%223%22%20height%3D%228%22%20rx%3D%22.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+/* ===== end v45 ===== */
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v44 · 2026-12-03</p>
+<p id="wwd-app-version">版本 v45 · 2026-12-03</p>
 
 <div id="wwd-login-screen" class="wwd-gate-screen" role="main">
   <div class="wwd-gate-lang-row">
@@ -1244,7 +1356,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v44</p>
+      <p class="wwd-app-version" id="wwd-login-version">v45</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
@@ -1267,12 +1379,14 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
   <div class="wwd-gate-card wwd-home-card">
     <p class="wwd-gate-tag" data-i18n-en="Wu Wei Din" data-i18n-es="Wu Wei Din">五味鼎</p>
     <h1 data-i18n-en="Home" data-i18n-es="Inicio">主畫面</h1>
+    <div class="wwd-ios-group wwd-home-profile">
     <p class="wwd-home-who" id="wwd-home-who"></p>
     <p class="wwd-home-role" id="wwd-home-role"></p>
     <div class="wwd-home-store-box">
       <label data-i18n-en="Store" data-i18n-es="Sucursal">店別</label>
       <p class="wwd-check-inspector" id="wwd-home-store"></p>
       <p class="wwd-check-geo" id="wwd-home-geo"></p>
+    </div>
     </div>
     <div class="wwd-home-actions">
       <button type="button" class="wwd-home-btn" id="wwd-btn-morning" data-home-item="morning" data-i18n-en="Front-of-house morning routine check" data-i18n-es="Revisión matutina de rutina del área de servicio">前台早上例行檢查</button>
@@ -1305,10 +1419,6 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
         </div>
         <button type="button" class="pbtn wwd-btn-back" data-i18n-en="Back to home" data-i18n-es="Volver al inicio">返回主畫面</button>
       </div>
-      <div class="wwd-records-tabs" role="tablist" aria-label="檢查類型" data-i18n-en-aria-label="Check type" data-i18n-es-aria-label="Tipo de revisión">
-        <button type="button" class="wwd-records-tab is-active" id="wwd-records-tab-morning" data-records-type="morning" role="tab" aria-selected="true" data-i18n-en="Morning" data-i18n-es="Mañana">早上</button>
-        <button type="button" class="wwd-records-tab" id="wwd-records-tab-night" data-records-type="xlb_night" role="tab" aria-selected="false" data-i18n-en="Night" data-i18n-es="Noche">夜間</button>
-      </div>
       <div class="wwd-records-toolbar">
         <div id="wwd-records-store-wrap">
           <label for="wwd-records-store" data-i18n-en="Store" data-i18n-es="Sucursal">店別</label>
@@ -1333,6 +1443,10 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
     <p class="wwd-ra-status" id="wwd-records-status" role="status"></p>
     <div id="wwd-records-list"></div>
   </div>
+  <nav class="wwd-records-tabs wwd-ios-tabbar" role="tablist" aria-label="檢查類型" data-i18n-en-aria-label="Check type" data-i18n-es-aria-label="Tipo de revisión">
+    <button type="button" class="wwd-records-tab is-active wwd-ios-tab" id="wwd-records-tab-morning" data-records-type="morning" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span data-i18n-en="Morning" data-i18n-es="Mañana">早上</span></button>
+    <button type="button" class="wwd-records-tab wwd-ios-tab" id="wwd-records-tab-night" data-records-type="xlb_night" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg><span data-i18n-en="Night" data-i18n-es="Noche">夜間</span></button>
+  </nav>
 </div>
 
 <div id="wwd-server-tips-screen" class="wwd-gate-screen wwd-sticky-page" hidden>
@@ -1387,10 +1501,6 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
         <button type="button" class="pbtn wwd-btn-back" id="wwd-mt-back" data-i18n-en="Back to home" data-i18n-es="Volver al inicio">返回主畫面</button>
       </div>
       <p class="wwd-mt-who" id="wwd-mt-who"></p>
-      <div class="wwd-mt-tabs" id="wwd-mt-tabs" role="tablist" hidden>
-        <button type="button" id="wwd-mt-tab-record" data-mt-tab="record" class="is-active" role="tab" data-i18n-en="Record" data-i18n-es="Grabar">錄音</button>
-        <button type="button" id="wwd-mt-tab-records" data-mt-tab="records" role="tab" data-i18n-en="Meeting records" data-i18n-es="Registro de reuniones">會議紀錄</button>
-      </div>
     </header>
   </div>
   <div class="wwd-check-wrap">
@@ -1494,6 +1604,10 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
       <button type="button" class="wwd-mt-btn is-secondary" id="wwd-mt-new" data-i18n-en="New meeting" data-i18n-es="Nueva reunión">開新的會議</button>
     </section>
   </div>
+  <nav class="wwd-mt-tabs wwd-ios-tabbar" id="wwd-mt-tabs" role="tablist" hidden aria-label="會議秘書" data-i18n-en-aria-label="Meeting secretary sections" data-i18n-es-aria-label="Secciones del secretario de reuniones">
+    <button type="button" id="wwd-mt-tab-record" data-mt-tab="record" class="is-active wwd-ios-tab" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><span data-i18n-en="Record" data-i18n-es="Grabar">錄音</span></button>
+    <button type="button" id="wwd-mt-tab-records" data-mt-tab="records" role="tab" class="wwd-ios-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r="1.1"/><circle cx="4.8" cy="12" r="1.1"/><circle cx="4.8" cy="17.5" r="1.1"/></svg><span data-i18n-en="Meeting records" data-i18n-es="Registro de reuniones">會議紀錄</span></button>
+  </nav>
   <div class="wwd-mt-modal" id="wwd-mt-modal" hidden>
     <div role="dialog" aria-modal="true">
       <p id="wwd-mt-modal-text"></p>
@@ -1969,10 +2083,6 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
         <select id="wwd-restaurant-audit-month" aria-label="月份" data-i18n-en-aria-label="Month" data-i18n-es-aria-label="Mes"></select>
       </div>
       <p class="wwd-ra-range-text" id="wwd-restaurant-audit-range-text"></p>
-      <div class="wwd-ra-tabs wwd-dash-tabs" role="tablist" aria-label="稽核集合" data-i18n-en-aria-label="Audit collection" data-i18n-es-aria-label="Conjunto de auditoría">
-        <button type="button" class="wwd-dash-tab is-active" id="wwd-ra-tab-morning" data-ra-collection="morning" role="tab" aria-selected="true" data-i18n-en="Morning collection" data-i18n-es="Conjunto de la mañana">早上集合</button>
-        <button type="button" class="wwd-dash-tab" id="wwd-ra-tab-xlb" data-ra-collection="xlb_night" role="tab" aria-selected="false" data-i18n-en="Evening XLB sanitation check" data-i18n-es="Revisión nocturna de higiene de XLB">晚上小籠包衛生檢查</button>
-      </div>
     </div>
   </header>
   </div>
@@ -1983,6 +2093,10 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
     <p class="wwd-ra-status" id="wwd-restaurant-audit-status" role="status"></p>
     <div class="wwd-ra-list" id="wwd-restaurant-audit-list"></div>
   </div>
+  <nav class="wwd-ra-tabs wwd-ios-tabbar" role="tablist" aria-label="稽核集合" data-i18n-en-aria-label="Audit collection" data-i18n-es-aria-label="Conjunto de auditoría">
+    <button type="button" class="wwd-dash-tab is-active wwd-ios-tab" id="wwd-ra-tab-morning" data-ra-collection="morning" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span data-i18n-en="Morning collection" data-i18n-es="Conjunto de la mañana">早上集合</span></button>
+    <button type="button" class="wwd-dash-tab wwd-ios-tab" id="wwd-ra-tab-xlb" data-ra-collection="xlb_night" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg><span data-i18n-en="Evening XLB sanitation check" data-i18n-es="Revisión nocturna de higiene de XLB">晚上小籠包衛生檢查</span></button>
+  </nav>
   <div id="wwd-restaurant-audit-detail" hidden>
     <div class="wwd-ra-detail-head">
       <p class="wwd-ra-detail-kicker" data-i18n-en="Wu Wei Din" data-i18n-es="Wu Wei Din">五味鼎</p>
@@ -2066,12 +2180,6 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
       </div>
       <button type="button" class="pbtn wwd-btn-back" data-i18n-en="Back to home" data-i18n-es="Volver al inicio">返回主畫面</button>
     </div>
-        <div class="wwd-dash-tabs" role="tablist" aria-label="儀表板檢視" data-i18n-en-aria-label="Dashboard view" data-i18n-es-aria-label="Vista del panel">
-      <button type="button" class="wwd-dash-tab is-active" data-dash-view="weekly" role="tab" aria-selected="true" data-i18n-en="Weekly report" data-i18n-es="Reporte semanal">週報檢視</button>
-      <button type="button" class="wwd-dash-tab" data-dash-view="daily" role="tab" aria-selected="false" data-i18n-en="Daily comparison" data-i18n-es="Comparación diaria">每日比較</button>
-      <button type="button" class="wwd-dash-tab" data-dash-view="store" role="tab" aria-selected="false" data-i18n-en="Store trend" data-i18n-es="Tendencia de la sucursal">單店趨勢</button>
-      <button type="button" class="wwd-dash-tab" data-dash-view="compare" role="tab" aria-selected="false" data-i18n-en="Three-store comparison" data-i18n-es="Comparación de tres sucursales">三店比較</button>
-    </div>
     <div class="wwd-dash-toolbar" id="wwd-dash-toolbar">
       <div id="wwd-dash-week-wrap">
         <label for="wwd-dash-week" data-i18n-en="Week" data-i18n-es="Semana">週次</label>
@@ -2115,6 +2223,12 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
     <p class="wwd-ra-status" id="wwd-dash-status" role="status"></p>
     <div id="wwd-dash-body"></div>
   </div>
+  <nav class="wwd-dash-tabs wwd-ios-tabbar" role="tablist" aria-label="儀表板檢視" data-i18n-en-aria-label="Dashboard view" data-i18n-es-aria-label="Vista del panel">
+    <button type="button" class="wwd-dash-tab is-active wwd-ios-tab" data-dash-view="weekly" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-i18n-en="Weekly report" data-i18n-es="Reporte semanal">週報檢視</span></button>
+    <button type="button" class="wwd-dash-tab wwd-ios-tab" data-dash-view="daily" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="6" rx=".8"/><rect x="10.5" y="6" width="3" height="11" rx=".8"/><rect x="15.5" y="9" width="3" height="8" rx=".8"/></svg><span data-i18n-en="Daily comparison" data-i18n-es="Comparación diaria">每日比較</span></button>
+    <button type="button" class="wwd-dash-tab wwd-ios-tab" data-dash-view="store" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M4.5 16l4.5-5 3.5 3 7-7.5"/><path d="M15.5 6.5h4v4"/></svg><span data-i18n-en="Store trend" data-i18n-es="Tendencia de la sucursal">單店趨勢</span></button>
+    <button type="button" class="wwd-dash-tab wwd-ios-tab" data-dash-view="compare" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="4.5" height="16" rx="1.2"/><rect x="9.75" y="8" width="4.5" height="12" rx="1.2"/><rect x="16" y="12" width="4.5" height="8" rx="1.2"/></svg><span data-i18n-en="Three-store comparison" data-i18n-es="Comparación de tres sucursales">三店比較</span></button>
+  </nav>
   <div id="wwd-dashboard-detail" hidden>
     <div class="wwd-ra-detail-head">
       <p class="wwd-ra-detail-kicker" data-i18n-en="Wu Wei Din" data-i18n-es="Wu Wei Din">五味鼎</p>
