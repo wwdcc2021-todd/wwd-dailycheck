@@ -17,15 +17,16 @@
   html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #1f4e79; overscroll-behavior: none; }
   /* Full-viewport iframe. On iPhone (black-translucent status bar) the page runs under the status bar / notch,
      so the frame starts below the top safe area and respects left/right insets in landscape.
-     Outside iOS standalone env() = 0, so the frame is exactly inset 0, 100% x 100% of the viewport (v41). */
+     Outside iOS standalone env() = 0, so the frame is exactly inset 0, 100vw x 100dvh. */
   #app {
     position: fixed;
     top: env(safe-area-inset-top, 0px);
     left: env(safe-area-inset-left, 0px);
     right: env(safe-area-inset-right, 0px);
     bottom: 0;
-    width: calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
-    height: calc(100% - env(safe-area-inset-top, 0px));
+    width: calc(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+    height: calc(100vh - env(safe-area-inset-top, 0px));
+    height: calc(100dvh - env(safe-area-inset-top, 0px));
     border: 0; margin: 0; padding: 0; display: block; background: #fff;
   }
   #msg { display: none; position: fixed; inset: 0; color: #fff; font: 16px/1.5 -apple-system, "PingFang TC", "Noto Sans TC", sans-serif;

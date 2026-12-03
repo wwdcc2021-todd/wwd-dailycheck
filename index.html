@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v41">
+<meta name="wwd-standalone" content="v43">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v41"></script>
+<script src="config.js?v=v43"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -529,6 +529,22 @@ body.wwd-verdict-open #wwd-restaurant-audit-screen{overflow:hidden}
 /* v34d-local：照片組列的項目標籤（如「煮麵區／小籠包區」）不在 grid 範本內，會被放到隱含欄位，把照片組擠成 0 寬；
    英文／西文時組名變成一字一行（v34c 線上版就有）。各組已有自己的名稱與「必拍 N 張」，所以隱藏這個重複的項目標籤。 */
 .wwd-check-item.has-photo-groups > .wwd-check-label{display:none}
+/* v42：夜間四個區域用「一、煮麵區」…當節標題；小籠包區底下再列照片1／照片2。父標籤要佔 grid 一列，避免再把照片組擠成 0 寬。 */
+#wwd-check-list-xlb .wwd-check-item.has-photo-groups{
+  grid-template-columns:1fr;
+  grid-template-areas:"label" "groups";
+}
+#wwd-check-list-xlb .wwd-check-item.has-photo-groups > .wwd-check-num{display:none}
+#wwd-check-list-xlb .wwd-check-item.has-photo-groups > .wwd-check-label{
+  display:block;
+  grid-area:label;
+  font-weight:700;
+  margin:0 0 4px;
+}
+#wwd-check-list-xlb .wwd-photo-group .wwd-check-label{font-weight:600}
+@media(max-width:420px){
+  #wwd-check-list-xlb .wwd-check-item.has-photo-groups{grid-template-columns:1fr;grid-template-areas:"label" "groups"}
+}
 #wwd-check-status.ok a{color:#1b5e20;font-weight:700;margin-left:.35em;word-break:break-all}
 
 
@@ -1038,9 +1054,22 @@ body.wwd-view-check #wwd-lang-toggle .wwd-lang-opt.active{background:#fff;color:
 
 #wwd-checkin-screen{background:#f6f7f9}
 #wwd-checkin-screen .wwd-check-wrap{max-width:760px}
-.wwd-ci-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
-.wwd-ci-tabs button{min-height:38px;border-radius:8px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.wwd-ci-tabs button.is-active{background:#fff;color:#1f4e79;border-color:#fff}
+/* c8: iPhone-style bottom tab bar for 出勤系統 (fixed order: 補打卡 / 半月工時 / 新增員工). Bar is a non-scrolling flex child under .wwd-check-wrap, so it never covers content. Bottom safe area is already inside the screen's bottom gap (--wwd-version-gap). */
+.wwd-ci-tabbar{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(249,249,251,.96);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-top:1px solid rgba(60,60,67,.29);position:relative;z-index:60}
+.wwd-ci-tabbar button{min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0;padding:5px 2px 4px;border:0;border-radius:0;background:transparent;color:#7b8794;font:inherit;font-size:11px;line-height:1.15;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.wwd-ci-tabbar button svg{width:24px;height:24px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wwd-ci-tabbar button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wwd-ci-tabbar button.is-active{color:#1f4e79}
+.wwd-ci-tabbar button.is-active svg{stroke-width:2.2}
+@media (orientation:landscape) and (max-height:500px){.wwd-ci-tabbar button{flex-direction:row;gap:6px;min-height:36px;padding:3px 4px;font-size:12px}.wwd-ci-tabbar button svg{width:20px;height:20px}}
+.wwd-ci-idprev{margin:12px 0 0;padding:10px 12px;border:1px dashed #9bb6ce;border-radius:8px;background:#eef6ff;color:#14324f;font-size:15px}
+.wwd-ci-idprev b{font-size:18px;letter-spacing:.03em}
+.wwd-ci-card .wwd-ci-req-row{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 2px;border-top:1px solid #e3e9ef;margin:0;font-size:16px;font-weight:600;color:#14324f}
+.wwd-ci-card .wwd-ci-req-row input[type=checkbox]{width:26px;height:26px;min-height:0;padding:0;margin:0;flex:0 0 auto;accent-color:#1f4e79}
+.wwd-ci-req-row .wwd-ci-req-id{display:block;font-size:13px;font-weight:500;color:#5f7183}
+.wwd-ci-req-row .wwd-ci-req-tag{margin-left:auto;font-size:12px;font-weight:700;color:#1d6b3a;white-space:nowrap}
+.wwd-ci-req-grp{margin:14px 0 2px;font-size:13px;font-weight:800;color:#1f4e79}
+.wwd-ci-grid3{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px}
 .wwd-ci-card{background:#fff;border:1px solid #dbe4ee;border-radius:12px;padding:14px;margin:0 0 12px}
 .wwd-ci-card label{display:block;margin:10px 0 4px;font-size:13px;font-weight:700;color:#334a5e}
 .wwd-ci-card input,.wwd-ci-card select,.wwd-ci-card textarea{width:100%;box-sizing:border-box;min-height:44px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid #b8c7d6;border-radius:8px;background:#fff;color:#14324f}
@@ -1152,7 +1181,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v41 · 2026-12-02</p>
+<p id="wwd-app-version">版本 v43 · 2026-12-03</p>
 
 <div id="wwd-login-screen" class="wwd-gate-screen" role="main">
   <div class="wwd-gate-lang-row">
@@ -1189,7 +1218,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v41</p>
+      <p class="wwd-app-version" id="wwd-login-version">v43</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
@@ -1458,11 +1487,6 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
       </div>
       <button type="button" class="pbtn wwd-btn-back" data-i18n-en="Back to home" data-i18n-es="Volver al inicio">返回主畫面</button>
     </div>
-    <div class="wwd-ci-tabs" role="tablist">
-      <button type="button" id="wwd-ci-tab-manual" data-ci-tab="manual" class="is-active" data-i18n-en="Add missed punch" data-i18n-es="Registrar marcación olvidada">補打卡</button>
-      <button type="button" id="wwd-ci-tab-hours" data-ci-tab="hours" data-i18n-en="Half-month hours" data-i18n-es="Horas de la quincena">半月工時</button>
-      <button type="button" id="wwd-ci-tab-employee" data-ci-tab="employee" data-i18n-en="Add employee" data-i18n-es="Agregar empleado">新增員工</button>
-    </div>
     </header>
   </div>
   <div class="wwd-check-wrap">
@@ -1487,9 +1511,9 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
           <div><label for="wwd-ci-time" data-i18n-en="Time" data-i18n-es="Hora">時間</label><input id="wwd-ci-time" type="time"></div>
         </div>
         <p class="wwd-ci-note" data-i18n-en="Times are Texas time (America/Chicago)." data-i18n-es="Las horas son de Texas (America/Chicago).">時間以德州時間（America/Chicago）為準。</p>
-        <label for="wwd-ci-reason" data-i18n-en="Reason for the missed punch (required)" data-i18n-es="Motivo de la marcación olvidada (obligatorio)">補打卡原因（必填）</label>
+        <label for="wwd-ci-reason" data-i18n-en="Reason for the missed punch (required)" data-i18n-es="Motivo de la marcación olvidada (obligatorio)">補刷卡原因（必填）</label>
         <textarea id="wwd-ci-reason" maxlength="120" placeholder="例如：手機沒電、忘記打卡" data-i18n-en-placeholder="e.g. phone died, forgot to punch" data-i18n-es-placeholder="p. ej., se descargó el teléfono, olvidó registrar"></textarea>
-        <button type="button" class="wwd-ci-btn" id="wwd-ci-manual-submit" data-i18n-en="Save missed punch" data-i18n-es="Guardar marcación">儲存補打卡</button>
+        <button type="button" class="wwd-ci-btn" id="wwd-ci-manual-submit" data-i18n-en="Save missed punch" data-i18n-es="Guardar marcación">儲存補刷卡</button>
         <p class="wwd-ci-status" id="wwd-ci-manual-status" role="status"></p>
       </div>
     </section>
@@ -1515,42 +1539,63 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
     </section>
     <section id="wwd-ci-employee" hidden>
       <div class="wwd-ci-card">
-        <label for="wwd-ci-e-source" data-i18n-en="Pick an existing employee or login account" data-i18n-es="Elija un empleado o una cuenta existente">選擇已有的員工或登入帳號</label>
-        <select id="wwd-ci-e-source"></select>
-        <p class="wwd-ci-note" id="wwd-ci-e-info" hidden></p>
+        <p class="wwd-ci-note" style="margin:0 0 4px" data-i18n-en="Adds one new row to the Employee Master (the ADP employee list). It never changes existing employees or the punch records." data-i18n-es="Agrega una fila nueva a la lista maestra de empleados (ADP). Nunca cambia empleados existentes ni las marcaciones.">新增一列到「員工資料庫」（ADP 員工名單）。不會改到現有員工，也不會動打卡紀錄。</p>
         <div class="wwd-ci-grid2">
-          <div><label for="wwd-ci-e-first" data-i18n-en="First name" data-i18n-es="Nombre">名字</label><input id="wwd-ci-e-first" type="text" maxlength="30" autocomplete="off"></div>
-          <div><label for="wwd-ci-e-last" data-i18n-en="Last name" data-i18n-es="Apellido">姓氏</label><input id="wwd-ci-e-last" type="text" maxlength="30" autocomplete="off"></div>
+          <div><label for="wwd-ci-e-first" data-i18n-en="First name" data-i18n-es="Nombre">名字</label><input id="wwd-ci-e-first" type="text" maxlength="40" autocomplete="off"></div>
+          <div><label for="wwd-ci-e-last" data-i18n-en="Last name" data-i18n-es="Apellido">姓氏</label><input id="wwd-ci-e-last" type="text" maxlength="60" autocomplete="off"></div>
         </div>
-        <p class="wwd-ci-section" data-i18n-en="Clock-in settings (fill in, not copied from the login)" data-i18n-es="Datos de asistencia (llenar; no se copian del acceso)">打卡系統專用欄位（要填寫，不沿用登入資料）</p>
-        <label for="wwd-ci-e-store" data-i18n-en="Clock-in store" data-i18n-es="Sucursal de asistencia">打卡店別</label>
-        <select id="wwd-ci-e-store">
-          <option value="" data-i18n-en="Please select a store" data-i18n-es="Seleccione una sucursal">請選擇店別</option>
-          <option value="plano">Plano 1505</option>
-          <option value="lewisville">Lewisville 2505</option>
-          <option value="fortworth">Fort Worth 3840 NE Loop 820</option>
+        <label for="wwd-ci-e-store" data-i18n-en="Store" data-i18n-es="Sucursal">店別</label>
+        <select id="wwd-ci-e-store"></select>
+        <p class="wwd-ci-note" data-i18n-en="Only stores that already have employee IDs in the list can be chosen. A store with no employees yet (for example Fort Worth) opens automatically once it has a row." data-i18n-es="Solo se pueden elegir sucursales que ya tienen N.º de empleado en la lista. Una sucursal sin empleados (por ejemplo Fort Worth) se habilita sola cuando tenga una fila.">只能選員工名單裡已經有編號的店。名單裡還沒有員工的店（例如 Fort Worth）要等名單有該店的員工才會出現。</p>
+        <p class="wwd-ci-idprev"><span data-i18n-en="Employee ID (automatic)" data-i18n-es="N.º de empleado (automático)">員工編號（自動）</span>: <b id="wwd-ci-e-idval">—</b></p>
+        <p class="wwd-ci-note" data-i18n-en="Continues the list's numbering. The system confirms the number when you save; it cannot be edited." data-i18n-es="Continúa la numeración de la lista. El sistema confirma el número al guardar; no se puede editar.">接續名單裡的編號。儲存時由系統再確認一次，不能自己改。</p>
+        <label for="wwd-ci-e-gender" data-i18n-en="Gender" data-i18n-es="Género">性別</label>
+        <select id="wwd-ci-e-gender">
+          <option value="待補" data-i18n-en="TBD" data-i18n-es="Pendiente">待補</option>
+          <option value="Male" data-i18n-en="Male" data-i18n-es="Hombre">男</option>
+          <option value="Female" data-i18n-en="Female" data-i18n-es="Mujer">女</option>
         </select>
-        <div class="wwd-ci-grid2">
-          <div><label for="wwd-ci-e-id" data-i18n-en="Employee ID" data-i18n-es="N.º de empleado">工號</label><input id="wwd-ci-e-id" type="text" maxlength="40" autocomplete="off"></div>
-          <div><label for="wwd-ci-e-gender" data-i18n-en="Gender" data-i18n-es="Género">性別</label>
-            <select id="wwd-ci-e-gender">
-              <option value="" data-i18n-en="Select" data-i18n-es="Seleccionar">請選擇</option>
-              <option value="M" data-i18n-en="Male" data-i18n-es="Hombre">男</option>
-              <option value="F" data-i18n-en="Female" data-i18n-es="Mujer">女</option>
-            </select></div>
+        <label data-i18n-en="Date of birth (optional)" data-i18n-es="Fecha de nacimiento (opcional)">出生日期（選填）</label>
+        <div class="wwd-ci-grid3">
+          <select id="wwd-ci-e-dobm" aria-label="月" data-i18n-en-aria-label="Month" data-i18n-es-aria-label="Mes"><option value="" data-i18n-en="Month" data-i18n-es="Mes">月</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select>
+          <select id="wwd-ci-e-dobd" aria-label="日" data-i18n-en-aria-label="Day" data-i18n-es-aria-label="Día"><option value="" data-i18n-en="Day" data-i18n-es="Día">日</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select>
+          <input id="wwd-ci-e-doby" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="年（可空白）" data-i18n-en-placeholder="Year (optional)" data-i18n-es-placeholder="Año (opcional)" aria-label="年" data-i18n-en-aria-label="Year" data-i18n-es-aria-label="Año">
         </div>
-        <p class="wwd-ci-note" data-i18n-en="The clock-in app's cartoon face follows the gender chosen here." data-i18n-es="La cara de caricatura de la app de asistencia sigue el género elegido aquí.">打卡頁的卡通臉會依這裡的性別顯示。</p>
-        <label for="wwd-ci-e-lang" data-i18n-en="Clock-in language" data-i18n-es="Idioma de asistencia">打卡語言</label>
-        <select id="wwd-ci-e-lang">
-          <option value="zh">中文</option>
-          <option value="en">English</option>
-          <option value="es">Español</option>
+        <p class="wwd-ci-note" data-i18n-en="Not sure of the year? Leave it blank; it is saved as month/day with the year to be filled in." data-i18n-es="¿No sabe el año? Déjelo vacío; se guarda mes/día con el año pendiente.">不知道年份就留空，系統會存成「月/日（年份待補）」。</p>
+        <label for="wwd-ci-e-start" data-i18n-en="Start date (optional)" data-i18n-es="Fecha de inicio (opcional)">到職日（選填）</label>
+        <input id="wwd-ci-e-start" type="date">
+        <label for="wwd-ci-e-title" data-i18n-en="Job title" data-i18n-es="Puesto">職稱</label>
+        <select id="wwd-ci-e-title">
+          <option value="boss" data-i18n-en="Boss" data-i18n-es="Dueño">老闆（boss）</option>
+          <option value="manager" data-i18n-en="Manager" data-i18n-es="Gerente">經理（manager）</option>
+          <option value="supervisor" data-i18n-en="Supervisor" data-i18n-es="Supervisor">主管（supervisor）</option>
+          <option value="employee" selected data-i18n-en="Employee" data-i18n-es="Empleado">員工（employee）</option>
+          <option value="waiter" data-i18n-en="Waiter" data-i18n-es="Mesero">服務生（waiter）</option>
+          <option value="待補" data-i18n-en="TBD" data-i18n-es="Pendiente">待補</option>
         </select>
+        <p class="wwd-ci-note"><span data-i18n-en="Clock-in required: Yes" data-i18n-es="Requiere marcar: Sí">需打卡：是</span></p>
         <button type="button" class="wwd-ci-btn" id="wwd-ci-e-save" data-i18n-en="Save employee" data-i18n-es="Guardar empleado">儲存員工</button>
         <p class="wwd-ci-status" id="wwd-ci-e-status" role="status"></p>
       </div>
+      <div class="wwd-ci-card" id="wwd-ci-req-card">
+        <p class="wwd-ci-section" style="margin-top:0;padding-top:0;border-top:0" data-i18n-en="Existing employees: who must clock in" data-i18n-es="Empleados actuales: quién debe marcar">現有員工：誰要打卡</p>
+        <p class="wwd-ci-note" data-i18n-en="Tick the people who must clock in (Check-in Required = Y). Only newly ticked people are changed; everyone else and every other column stays exactly as it is. People already set to Y are locked here." data-i18n-es="Marque a quienes deben marcar (Check-in Required = Y). Solo se cambian las personas recién marcadas; todo lo demás queda igual. Quienes ya tienen Y quedan bloqueados aquí.">勾選要打卡的人（Check-in Required = Y）。只會把「這次新勾選」的人改成 Y；沒勾的人和其他欄位完全不動。已經是 Y 的人在這裡不能取消。</p>
+        <div class="wwd-ci-grid2">
+          <div><label for="wwd-ci-r-store" data-i18n-en="Store" data-i18n-es="Sucursal">店別</label><select id="wwd-ci-r-store"></select></div>
+          <div><label for="wwd-ci-r-q" data-i18n-en="Search" data-i18n-es="Buscar">搜尋</label><input id="wwd-ci-r-q" type="search" autocomplete="off" placeholder="姓名或編號" data-i18n-en-placeholder="Name or ID" data-i18n-es-placeholder="Nombre o N.º"></div>
+        </div>
+        <div id="wwd-ci-r-list"></div>
+        <p class="wwd-ci-note" id="wwd-ci-r-count"></p>
+        <button type="button" class="wwd-ci-btn" id="wwd-ci-r-save" disabled data-i18n-en="Save clock-in settings" data-i18n-es="Guardar ajustes de marcación">儲存打卡設定</button>
+        <p class="wwd-ci-status" id="wwd-ci-r-status" role="status"></p>
+      </div>
     </section>
   </div>
+  <nav class="wwd-ci-tabbar" role="tablist" aria-label="出勤系統" data-i18n-en-aria-label="Attendance sections" data-i18n-es-aria-label="Secciones de asistencia">
+    <button type="button" role="tab" id="wwd-ci-tab-manual" data-ci-tab="manual" class="is-active" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n-en="Missed punch" data-i18n-es="Marcación">補刷卡</span></button>
+    <button type="button" role="tab" id="wwd-ci-tab-hours" data-ci-tab="hours" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-i18n-en="Half-month hours" data-i18n-es="Horas quincena">半月工時</span></button>
+    <button type="button" role="tab" id="wwd-ci-tab-employee" data-ci-tab="employee" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M19 8v6M16 11h6"/></svg><span data-i18n-en="Add employee" data-i18n-es="Agregar empleado">新增員工</span></button>
+  </nav>
 </div>
 
 <div id="wwd-tips-period-modal" hidden>
@@ -2110,15 +2155,17 @@ var CHECK_ITEMS = [
 
 /**
  * v34d-local：原早上檢查第 18–20 項移到「小籠包廚房夜間衛生檢查」，在夜間頁編號 1–3。
- * v40（Todd 2026-12-02）：1：煮麵區 2＋小籠包區 2；2：二槽水槽 1；3：出菜口 2。7 張都到才能送出（前端 shortRequiredPhotos_ 與伺服器 submitXlbNightCheck_ 都強制）。區名中／EN／ES 與其他必拍項相同。
+ * v40（Todd 2026-12-02）：煮麵區 2＋小籠包區 2＋二槽水槽 1＋出菜口 2。7 張都到才能送出（前端 shortRequiredPhotos_ 與伺服器 submitXlbNightCheck_ 都強制）。區名中／EN／ES 與其他必拍項相同。
+ * v42（Todd 2026-12-03）：四個區域在表單與各處清單標成 一、煮麵區／二、小籠包區／三、二槽水槽／四、出菜口（en／es 為 1. 2. 3. 4.）。小籠包區拆成兩個必拍格「小籠包區照片1」「小籠包區照片2」。試算表欄名不改。
  */
 var XLB_NIGHT_CHECK_ITEMS = [
-  { id: 'xlb_night_row1', label: '煮麵區／小籠包區', labelEn: 'Noodle cooking area / Xiaolongbao (XLB) station', labelEs: 'Área de cocción de fideos / Área de xiaolongbao (XLB)', photoOnly: true, photoGroups: [
-    { id: 'main_area', photoKey: 'main_area', label: '煮麵區', labelEn: 'Noodle cooking area', labelEs: 'Área de cocción de fideos', photoMax: 2, photoRequired: 2 },
-    { id: 'xlb_area', photoKey: 'xlb_area', label: '小籠包區', labelEn: 'Xiaolongbao (XLB) station', labelEs: 'Área de xiaolongbao (XLB)', photoMax: 2, photoRequired: 2 }
+  { id: 'main_area', sectionNo: 1, label: '煮麵區', labelEn: 'Noodle cooking area', labelEs: 'Área de cocción de fideos', photoKey: 'main_area', photoMax: 2, photoRequired: 2, photoOnly: true },
+  { id: 'xlb_area', sectionNo: 2, label: '小籠包區', labelEn: 'Xiaolongbao (XLB) station', labelEs: 'Área de xiaolongbao (XLB)', photoOnly: true, photoMax: 2, photoRequired: 2, photoGroups: [
+    { id: 'xlb_area_1', photoKey: 'xlb_area_1', label: '小籠包區照片1', labelEn: 'XLB area photo 1', labelEs: 'Foto del área XLB 1', photoMax: 1, photoRequired: 1 },
+    { id: 'xlb_area_2', photoKey: 'xlb_area_2', label: '小籠包區照片2', labelEn: 'XLB area photo 2', labelEs: 'Foto del área XLB 2', photoMax: 1, photoRequired: 1 }
   ]},
-  { id: 'sink_2comp', label: '二槽水槽', labelEn: 'Two-compartment sink', labelEs: 'Fregadero de dos compartimentos', photoKey: 'sink_2comp', photoMax: 1, photoRequired: 1, photoOnly: true },
-  { id: 'pass_window', label: '出菜口', labelEn: 'Food pass window', labelEs: 'Ventanilla de salida de platos', photoKey: 'pass_window', photoMax: 2, photoRequired: 2, photoOnly: true }
+  { id: 'sink_2comp', sectionNo: 3, label: '二槽水槽', labelEn: 'Two-compartment sink', labelEs: 'Fregadero de dos compartimentos', photoKey: 'sink_2comp', photoMax: 1, photoRequired: 1, photoOnly: true },
+  { id: 'pass_window', sectionNo: 4, label: '出菜口', labelEn: 'Food pass window', labelEs: 'Ventanilla de salida de platos', photoKey: 'pass_window', photoMax: 2, photoRequired: 2, photoOnly: true }
 ];
 var MORNING_CHECK_ITEMS = CHECK_ITEMS;
 /** 目前檢查畫面的模式：'morning'（前台早上例行檢查）或 'xlb_night'（小籠包廚房夜間衛生檢查）。CHECK_ITEMS 指向目前模式的清單。 */
@@ -2163,15 +2210,45 @@ var PHOTO_SLOTS = {
   tables: { max: 3, title: '桌面、桌椅、地', titleEn: 'Tables, chairs, and floor', titleEs: 'Mesas, sillas y piso' },
   floor_sweep_mop: { max: 3, title: '地面已掃、已擦', titleEn: 'Floor swept and mopped', titleEs: 'Piso barrido y trapeado' },
   menu_board: { max: 1, title: '菜單和價目表', titleEn: 'Menu & price board', titleEs: 'Menú y tablero de precios' },
-  main_area: { max: 2, title: '煮麵區', titleEn: 'Noodle cooking area', titleEs: 'Área de cocción de fideos' },
-  xlb_area: { max: 2, title: '小籠包區', titleEn: 'Xiaolongbao (XLB) station', titleEs: 'Área de xiaolongbao (XLB)' },
-  sink_2comp: { max: 1, title: '二槽水槽', titleEn: 'Two-compartment sink', titleEs: 'Fregadero de dos compartimentos' },
-  pass_window: { max: 2, title: '出菜口', titleEn: 'Food pass window', titleEs: 'Ventanilla de salida de platos' }
+  main_area: { max: 2, title: '煮麵區', titleEn: 'Noodle cooking area', titleEs: 'Área de cocción de fideos', sectionNo: 1 },
+  xlb_area: { max: 2, title: '小籠包區', titleEn: 'Xiaolongbao (XLB) station', titleEs: 'Área de xiaolongbao (XLB)', sectionNo: 2 },
+  xlb_area_1: { max: 1, title: '小籠包區照片1', titleEn: 'XLB area photo 1', titleEs: 'Foto del área XLB 1' },
+  xlb_area_2: { max: 1, title: '小籠包區照片2', titleEn: 'XLB area photo 2', titleEs: 'Foto del área XLB 2' },
+  sink_2comp: { max: 1, title: '二槽水槽', titleEn: 'Two-compartment sink', titleEs: 'Fregadero de dos compartimentos', sectionNo: 3 },
+  pass_window: { max: 2, title: '出菜口', titleEn: 'Food pass window', titleEs: 'Ventanilla de salida de platos', sectionNo: 4 }
 };
 function wwdEmptyPhotos_(){
   var o = {};
   Object.keys(PHOTO_SLOTS).forEach(function(k){ o[k] = []; });
   return o;
+}
+
+/** v42：夜間四個區域的節次前綴。中文「一、二、三、四、」；英文／西文「1. 2. 3. 4. 」。 */
+var XLB_SECTION_MARKS_ = ['一', '二', '三', '四'];
+function xlbSectionPrefix_(n){
+  n = parseInt(n, 10);
+  if (!isFinite(n) || n < 1) return '';
+  if (wwdLang === 'en' || wwdLang === 'es') return String(n) + '. ';
+  var mark = XLB_SECTION_MARKS_[n - 1];
+  return (mark || String(n)) + '、';
+}
+function withSectionPrefix_(text, sectionNo){
+  var p = xlbSectionPrefix_(sectionNo);
+  return p ? (p + String(text || '')) : String(text || '');
+}
+function xlbSlotTitle_(key){
+  var slot = PHOTO_SLOTS[key] || {};
+  return withSectionPrefix_(wwdPick_(slot.title, slot.titleEn, slot.titleEs), slot.sectionNo);
+}
+function firstPhotoUrlOf_(list){
+  list = list || [];
+  for (var i = 0; i < list.length; i++) {
+    var v = list[i];
+    if (v && typeof v === 'object') v = v.url || '';
+    v = String(v || '').trim();
+    if (v) return v;
+  }
+  return '';
 }
 
 var wwdLang = 'zh';
@@ -2716,7 +2793,12 @@ var WWD_ZH_DICT = {"請先選擇門市":["Please select a store first","Seleccio
 "請選擇期間":["Please choose a period","Elija un periodo"],
 "無法讀取打卡資料":["Couldn't read the punch data","No se pudieron leer los registros"],
 "小籠包區":["Xiaolongbao (XLB) station","Área de xiaolongbao (XLB)"],
+"小籠包區照片1":["XLB area photo 1","Foto del área XLB 1"],
+"小籠包區照片2":["XLB area photo 2","Foto del área XLB 2"],
 "煮麵區":["Noodle cooking area","Área de cocción de fideos"],
+"二槽水槽":["Two-compartment sink","Fregadero de dos compartimentos"],
+"出菜口":["Food pass window","Ventanilla de salida de platos"],
+"舊版無此照片":["No photo in the old version","No hay foto en la versión anterior"],
 "洗手槽／三槽槽":["Hand-wash sink / 3-compartment sink","Lavamanos / fregadero de tres compartimentos"],
 "地面已掃":["Floor swept","Piso barrido"],
 "地面已擦":["Floor mopped","Piso trapeado"],
@@ -3048,7 +3130,10 @@ function applyStaticI18n(root){
     if (n.classList && (n.classList.contains('wwd-check-label') || n.classList.contains('wwd-money-note'))) continue;
     if (n.hasAttribute('data-i18n-en') || n.hasAttribute('data-i18n-es')) {
       if (!n.hasAttribute('data-i18n-zh')) n.setAttribute('data-i18n-zh', n.textContent);
-      n.textContent = wwdPick_(n.getAttribute('data-i18n-zh'), n.getAttribute('data-i18n-en'), n.getAttribute('data-i18n-es'));
+      var label = wwdPick_(n.getAttribute('data-i18n-zh'), n.getAttribute('data-i18n-en'), n.getAttribute('data-i18n-es'));
+      // v42：有 data-section-no 的區域標題要加上 一、／1. 前綴（openCheckScreen_ 會在組完清單後再跑 applyStaticI18n）。
+      if (typeof withSectionPrefix_ === 'function') label = withSectionPrefix_(label, n.getAttribute('data-section-no') || n.dataset.sectionNo);
+      n.textContent = label;
     }
     if (n.hasAttribute('data-i18n-en-alt') || n.hasAttribute('data-i18n-es-alt')) {
       if (!n.hasAttribute('data-i18n-zh-alt')) n.setAttribute('data-i18n-zh-alt', n.getAttribute('alt') || '');
@@ -3581,7 +3666,8 @@ function makeLabel_(item){
   labelText.dataset.i18nEn = item.labelEn || '';
   labelText.dataset.i18nEs = item.labelEs || '';
   labelText.dataset.i18nZh = item.label || '';
-  labelText.textContent = wwdPick_(item.label, item.labelEn, item.labelEs);
+  if (item.sectionNo) labelText.dataset.sectionNo = String(item.sectionNo);
+  labelText.textContent = withSectionPrefix_(wwdPick_(item.label, item.labelEn, item.labelEs), item.sectionNo);
   label.appendChild(labelText);
   if (item.money) {
     var note = document.createElement('span');
@@ -3925,13 +4011,15 @@ function buildChecklist(){
     }
     if (item.photoGroups || item.photoOnly) {
       row.classList.add('has-photos', 'has-photo-groups');
+      if (item.photoGroups && item.photoGroups.length) row.classList.add('has-named-groups');
       var groups = item.photoGroups && item.photoGroups.length ? item.photoGroups : [item];
       var wrap = document.createElement('div');
       wrap.className = 'wwd-photo-groups';
       groups.forEach(function(g){
         var gEl = document.createElement('div');
         gEl.className = 'wwd-photo-group';
-        gEl.appendChild(makeLabel_(g));
+        // v42：節標題在父層（一、煮麵區／二、小籠包區…）。有獨立子格（小籠包區照片1／2）才再標子標籤，避免跟節標題重複。
+        if (g !== item) gEl.appendChild(makeLabel_(g));
         gEl.appendChild(makeFixedPhotoSlots_(g));
         wrap.appendChild(gEl);
       });
@@ -4003,7 +4091,7 @@ function relabelCheckItems(){
       var en = n.dataset.i18nEn;
       var es = n.dataset.i18nEs;
       if (!zh && !en && !es) continue;
-      n.textContent = wwdPick_(zh || en, en, es);
+      n.textContent = withSectionPrefix_(wwdPick_(zh || en, en, es), n.dataset.sectionNo);
     }
   }
   });
@@ -4091,6 +4179,14 @@ function collectPhotoUrls(){
       }).map(function(rec){ return rec.url; });
     }
   });
+  if (WWD_CHECK_MODE === 'xlb_night') {
+    var p1 = firstPhotoUrlOf_(out.xlb_area_1);
+    var p2 = firstPhotoUrlOf_(out.xlb_area_2);
+    var old = out.xlb_area || [];
+    if (!p1) p1 = firstPhotoUrlOf_([old[0]]);
+    if (!p2) p2 = firstPhotoUrlOf_([old[1]]);
+    out.xlb_area = [p1, p2];
+  }
   return out;
 }
 
@@ -4810,13 +4906,24 @@ function collectSummary_(){
       return;
     }
     if (item.photoGroups && item.photoGroups.length) {
+      var sectionNum = item.sectionNo ? withSectionPrefix_('', item.sectionNo).trim() : num;
+      if (item.sectionNo) {
+        var up = 0, need = 0;
+        item.photoGroups.forEach(function(g){
+          need += g.photoRequired || 0;
+          up += uploadedPhotoCount_(g.photoKey);
+        });
+        lines.push({ num: sectionNum, label: itemLabel_(item), result: up + '/' + need, photoText: '', anomaly: up < need, kind: 'parent', sectionNo: item.sectionNo });
+      }
       item.photoGroups.forEach(function(g){
-        var grec = summarizeCheckItem_(g, num);
+        var grec = summarizeCheckItem_(g, item.sectionNo ? '' : num);
+        if (item.sectionNo) { grec.indent = true; grec.num = ''; }
         lines.push(grec);
         if (grec.anomaly) anomalies.push(grec);
       });
       return;
     }
+    if (item.sectionNo) num = withSectionPrefix_('', item.sectionNo).trim();
     var rec = summarizeCheckItem_(item, num);
     lines.push(rec);
     if (rec.anomaly) anomalies.push(rec);
@@ -5123,7 +5230,7 @@ function resetChecklistSessionExtras_(){
     return;
   }
   var keepNight = {};
-  ['main_area','xlb_area','sink_2comp','pass_window'].forEach(function(k){ keepNight[k] = wwdPhotos[k] || []; });
+  ['main_area','xlb_area','xlb_area_1','xlb_area_2','sink_2comp','pass_window'].forEach(function(k){ keepNight[k] = wwdPhotos[k] || []; });
   wwdPhotos = wwdEmptyPhotos_();
   Object.keys(keepNight).forEach(function(k){ wwdPhotos[k] = keepNight[k]; });
   var notes = document.querySelectorAll('textarea[id^="wwd-note-"]');
@@ -5812,7 +5919,7 @@ function loadXlbNightRecent_(){
 /** xlb_night_checks 分頁的欄名（資料鍵，不是畫面文字）。 */
 var XLB_NIGHT_SHEET_COLS = {
   date: '日期', time: '檢查時間', store: '店名', who: '檢查人', note: '備註', pdf: 'PDF',
-  photos: [['main_area', ['煮麵區照片1', '煮麵區照片2']], ['xlb_area', ['小籠包區照片1']], ['sink_2comp', ['二槽水槽照片1']], ['pass_window', ['出菜口照片1', '出菜口照片2']]]
+  photos: [['main_area', ['煮麵區照片1', '煮麵區照片2']], ['xlb_area', ['小籠包區照片1', '小籠包區照片2']], ['sink_2comp', ['二槽水槽照片1']], ['pass_window', ['出菜口照片1', '出菜口照片2']]]
 };
 function renderXlbNightRecent_(res){
   var list = document.getElementById('wwd-xlb-recent-list');
@@ -5833,15 +5940,34 @@ function renderXlbNightRecent_(res){
       var cols = pc[1], slot = PHOTO_SLOTS[pc[0]];
       var p = document.createElement('p');
       p.className = 'wwd-xlb-recent-photos';
-      p.appendChild(document.createTextNode(wwdPick_(slot.title, slot.titleEn, slot.titleEs) + wwdT('：', ': ', ': ')));
+      p.appendChild(document.createTextNode(xlbSlotTitle_(pc[0]) + wwdT('：', ': ', ': ')));
       cols.forEach(function(c, j){
-        var u = String(r[c] || '');
-        if (!/^https:\/\//.test(u)) return;
-        var a = document.createElement('a');
-        a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer';
-        a.textContent = wwdT('照片 ', 'Photo ', 'Foto ') + (j + 1);
-        p.appendChild(a);
-        p.appendChild(document.createTextNode(' '));
+        var u = String(r[c] || '').trim();
+        var isPhoto2 = c === '小籠包區照片2';
+        if (/^https:\/\//.test(u)) {
+          var a = document.createElement('a');
+          a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.textContent = isPhoto2 ? wwdT('小籠包區照片2', 'XLB area photo 2', 'Foto del área XLB 2') : (wwdT('照片 ', 'Photo ', 'Foto ') + (j + 1));
+          p.appendChild(a);
+          p.appendChild(document.createTextNode(' '));
+          return;
+        }
+        if (isPhoto2) {
+          var miss = document.createElement('span');
+          var photo1 = String(r['小籠包區照片1'] || '').trim();
+          var hasPhoto1 = /^https:\/\//.test(photo1);
+          // 舊列沒有 AC 欄（或欄是空的、但已有照片1）→ 舊版無此照片；欄在但沒圖 → 待補。
+          if (!(c in r) || r[c] == null || r[c] === '') {
+            miss.textContent = hasPhoto1
+              ? wwdT('舊版無此照片', 'No photo in the old version', 'No hay foto en la versión anterior')
+              : wwdT('待補', 'TBD', 'Pendiente');
+          } else {
+            miss.textContent = (u === '待補')
+              ? wwdT('待補', 'TBD', 'Pendiente')
+              : (u || wwdT('待補', 'TBD', 'Pendiente'));
+          }
+          p.appendChild(miss);
+        }
       });
       card.appendChild(p);
     });
@@ -10109,6 +10235,56 @@ function restaurantAuditPhotoHtml_(urls, alt, sheetRow, photoKey){
   return verdictPhotoIconsHtml_(urls, sheetRow, photoKey || 'photo', alt || '照片');
 }
 
+/** v42：餐館 Audit「晚上小籠包衛生檢查」詳細頁，依 一、煮麵區… 列 7 張照片。舊列沒有 AC「小籠包區照片2」時顯示「舊版無此照片」。 */
+function restaurantAuditXlbAreasHtml_(row){
+  var areas = [
+    { id: 'main_area', sectionNo: 1, label: '煮麵區', labelEn: 'Noodle cooking area', labelEs: 'Área de cocción de fideos', headers: ['煮麵區照片1', '煮麵區照片2'] },
+    { id: 'xlb_area', sectionNo: 2, label: '小籠包區', labelEn: 'Xiaolongbao (XLB) station', labelEs: 'Área de xiaolongbao (XLB)', headers: ['小籠包區照片1', '小籠包區照片2'] },
+    { id: 'sink_2comp', sectionNo: 3, label: '二槽水槽', labelEn: 'Two-compartment sink', labelEs: 'Fregadero de dos compartimentos', headers: ['二槽水槽照片1'] },
+    { id: 'pass_window', sectionNo: 4, label: '出菜口', labelEn: 'Food pass window', labelEs: 'Ventanilla de salida de platos', headers: ['出菜口照片1', '出菜口照片2'] }
+  ];
+  var byHeader = {};
+  var list = row.photos || [];
+  for (var i = 0; i < list.length; i++) {
+    var rec = list[i] || {};
+    var h = rec.header || rec.name || '';
+    if (h) byHeader[h] = rec;
+  }
+  function missingText_(header, rec){
+    if (rec && rec.missing) {
+      if (rec.missing === '舊版無此照片') return wwdT('舊版無此照片', 'No photo in the old version', 'No hay foto en la versión anterior');
+      if (rec.missing === '待補') return wwdT('待補', 'TBD', 'Pendiente');
+      return rec.missing;
+    }
+    if (header === '小籠包區照片2') {
+      var p1 = byHeader['小籠包區照片1'];
+      var p1url = p1 && p1.url ? String(p1.url).trim() : '';
+      if (/^https:\/\//.test(p1url) && !(rec && rec.url)) return wwdT('舊版無此照片', 'No photo in the old version', 'No hay foto en la versión anterior');
+    }
+    return wwdT('待補', 'TBD', 'Pendiente');
+  }
+  var html = '';
+  for (var a = 0; a < areas.length; a++) {
+    var area = areas[a];
+    html += '<div class="wwd-ra-item">';
+    html += '<p class="wwd-ra-item-title">' + escapeHtml(withSectionPrefix_(wwdPick_(area.label, area.labelEn, area.labelEs), area.sectionNo)) + '</p>';
+    for (var h = 0; h < area.headers.length; h++) {
+      var header = area.headers[h];
+      var rec = byHeader[header] || null;
+      var url = rec && rec.url ? String(rec.url).trim() : '';
+      html += '<p class="wwd-ra-item-val"><span class="wwd-ra-k">' + escapeHtml(header) + '：</span>';
+      if (/^https:\/\//.test(url)) {
+        html += '</p>';
+        html += restaurantAuditPhotoHtml_([url], header, row.sheetRow, header);
+      } else {
+        html += escapeHtml(missingText_(header, rec)) + '</p>';
+      }
+    }
+    html += '</div>';
+  }
+  return html;
+}
+
 function restaurantAuditDetailHtml_(row, isSample){
   row = row || {};
   var html = '';
@@ -10132,6 +10308,7 @@ function restaurantAuditDetailHtml_(row, isSample){
   html += '</p></div>';
 
   html += '<div class="wwd-ra-card"><h3>檢查項目</h3>';
+  if (String(row.checkKind || '') === 'xlb_night') html += restaurantAuditXlbAreasHtml_(row);
   var items = row.items || [];
   for (var i = 0; i < items.length; i++) {
     var it = items[i] || {};
@@ -13044,7 +13221,7 @@ function renderCheckRecords_(res){
       var extra = document.createElement('p');
       extra.className = 'wwd-records-card-extra';
       var n = (r.photoCount == null ? 0 : r.photoCount);
-      var need = r.photoNeed || 6;
+      var need = r.photoNeed || 7;
       extra.appendChild(document.createTextNode(wwdT('照片張數', 'Photos', 'Fotos') + wwdT('：', ': ', ': ') + n + '/' + need));
       extra.appendChild(document.createElement('br'));
       extra.appendChild(document.createTextNode(wwdT('備註摘要', 'Note summary', 'Resumen de la nota') + wwdT('：', ': ', ': ') + (r.noteSummary || '—')));
@@ -14439,7 +14616,6 @@ function wwdMtBind_(){
 // 入口：主畫面「出勤系統」按鈕（data-home-item="checkin"，owner／manager／supervisor）。三個功能都在伺服器再檢查一次角色。
 var wwdCiHours_ = null;
 var wwdCiRoster_ = null;   // { stores, employees, today }
-var wwdCiLogin_ = null;    // 登入帳號清單（listLoginAccounts）
 
 function wwdCiSetStatus_(id, text, ok){
   var el = document.getElementById(id);
@@ -14455,8 +14631,8 @@ function wwdCiShowTab_(tab){
     if (sec) sec.hidden = t !== tab;
   });
   var btns = document.querySelectorAll('[data-ci-tab]');
-  for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('is-active', btns[i].getAttribute('data-ci-tab') === tab);
-  if (tab === 'employee') wwdCiLoadLoginAccounts_();
+  for (var i = 0; i < btns.length; i++) { var on = btns[i].getAttribute('data-ci-tab') === tab; btns[i].classList.toggle('is-active', on); btns[i].setAttribute('aria-selected', on ? 'true' : 'false'); }
+  if (tab === 'employee') { wwdCiLoadEmpPreview_(); wwdCiLoadReq_(); }
   if (tab === 'hours' && !wwdCiHours_) wwdCiQuery_();
 }
 
@@ -14528,7 +14704,6 @@ function wwdCiLoadRoster_(done){
       wwdCiRoster_ = res;
       wwdCiFillEmployees_();
       wwdCiFillPeriods_();
-      wwdCiFillSource_();
     } else {
       wwdCiSetStatus_('wwd-ci-manual-status', (res && res.error) || wwdT('讀不到員工名單', 'Could not load the employee list', 'No se pudo cargar la lista de empleados'));
     }
@@ -14544,7 +14719,7 @@ function showCheckin_(tab){
   bindCheckinScreen_();
   // 每次開啟都重新讀資料、清掉上次的訊息（訊息與期間文字是當時語言產生的）
   wwdCiHours_ = null;
-  ['wwd-ci-manual-status', 'wwd-ci-h-status', 'wwd-ci-e-status'].forEach(function(id){ wwdCiSetStatus_(id, ''); });
+  ['wwd-ci-manual-status', 'wwd-ci-h-status', 'wwd-ci-e-status', 'wwd-ci-r-status'].forEach(function(id){ wwdCiSetStatus_(id, ''); });
   var hl = document.getElementById('wwd-ci-h-list');
   if (hl) hl.innerHTML = '';
   var sid = selectedStoreId() || '';
@@ -14556,6 +14731,7 @@ function showCheckin_(tab){
   if (dt && !dt.value) dt.value = todayISO();
   wwdCiFillPeriods_();
   wwdCiFillEmployees_();
+  wwdCiFillEmpStores_();
   wwdCiShowTab_(tab);
   setView_('checkin');
   wwdCiLoadRoster_(function(){ if (!document.getElementById('wwd-ci-hours').hidden && !wwdCiHours_) wwdCiQuery_(); });
@@ -14568,19 +14744,19 @@ function wwdCiSubmitManual_(){
   if (!p.storeId) { wwdCiSetStatus_(S, wwdT('請選擇店別', 'Please select a store', 'Seleccione una sucursal')); return; }
   if (!p.employeeId) { wwdCiSetStatus_(S, wwdT('請選擇員工', 'Please select an employee', 'Seleccione un empleado')); return; }
   if (!p.date || !p.time) { wwdCiSetStatus_(S, wwdT('請填寫日期和時間', 'Please enter the date and time', 'Ingrese la fecha y la hora')); return; }
-  if (!p.reason) { wwdCiSetStatus_(S, wwdT('請填寫補打卡原因', 'Please enter the reason for the missed punch', 'Ingrese el motivo de la marcación olvidada')); return; }
+  if (!p.reason) { wwdCiSetStatus_(S, wwdT('請填寫補刷卡原因', 'Please enter the reason for the missed punch', 'Ingrese el motivo de la marcación olvidada')); return; }
   var btn = document.getElementById('wwd-ci-manual-submit');
   btn.disabled = true;
   wwdCiSetStatus_(S, wwdT('送出中…', 'Saving…', 'Guardando…'));
   runServer_('submitManualPunch', [wwdToken, p], function(res){
     btn.disabled = false;
-    if (!res || !res.ok) { wwdCiSetStatus_(S, (res && res.error) || wwdT('補打卡失敗，請再試一次', 'Could not save the punch; please try again', 'No se pudo guardar; inténtelo de nuevo')); return; }
-    wwdCiSetStatus_(S, wwdT('已補打卡：', 'Saved: ', 'Guardado: ') + (res.employeeName || res.employeeId) + ' ' + (res.type === '上班' ? wwdT('上班', 'clock in', 'entrada') : wwdT('下班', 'clock out', 'salida')) + ' ' + res.date + ' ' + String(res.time).slice(0, 5) + '（' + res.store + '）' + wwdT('，登錄人 ', ', entered by ', ', registrado por ') + res.by, true);
+    if (!res || !res.ok) { wwdCiSetStatus_(S, (res && res.error) || wwdT('補刷卡失敗，請再試一次', 'Could not save the punch; please try again', 'No se pudo guardar; inténtelo de nuevo')); return; }
+    wwdCiSetStatus_(S, wwdT('已補刷卡：', 'Saved: ', 'Guardado: ') + (res.employeeName || res.employeeId) + ' ' + (res.type === '上班' ? wwdT('上班', 'clock in', 'entrada') : wwdT('下班', 'clock out', 'salida')) + ' ' + res.date + ' ' + String(res.time).slice(0, 5) + '（' + res.store + '）' + wwdT('，登錄人 ', ', entered by ', ', registrado por ') + res.by, true);
     document.getElementById('wwd-ci-reason').value = '';
     wwdCiHours_ = null;
   }, function(err){
     btn.disabled = false;
-    wwdCiSetStatus_(S, wwdT('補打卡失敗：', 'Could not save: ', 'No se pudo guardar: ') + ((err && err.message) || ''));
+    wwdCiSetStatus_(S, wwdT('補刷卡失敗：', 'Could not save: ', 'No se pudo guardar: ') + ((err && err.message) || ''));
   });
 }
 
@@ -14648,7 +14824,7 @@ function wwdCiCsv_(res){
     if (!e.days.length) { lines.push([e.name, e.employeeId, e.store, '', '', '', '', ''].concat(tail).map(q).join(',')); return; }
     e.days.forEach(function(d){
       var note = [d.pending ? (d.checkIn ? wwdT('待補（缺下班）', 'TBD (missing clock-out)', 'Pendiente (falta salida)') : wwdT('待補（缺上班）', 'TBD (missing clock-in)', 'Pendiente (falta entrada)')) : '',
-        d.overnight ? wwdT('跨日', 'overnight', 'turno nocturno') : '', d.inManual ? wwdT('上班補打卡', 'clock-in added manually', 'entrada manual') : '', d.outManual ? wwdT('下班補打卡', 'clock-out added manually', 'salida manual') : ''].filter(Boolean).join('；');
+        d.overnight ? wwdT('跨日', 'overnight', 'turno nocturno') : '', d.inManual ? wwdT('上班補刷卡', 'clock-in added manually', 'entrada manual') : '', d.outManual ? wwdT('下班補刷卡', 'clock-out added manually', 'salida manual') : ''].filter(Boolean).join('；');
       lines.push([e.name, e.employeeId, e.store, d.date, d.checkIn, d.checkOut, d.pending ? '' : wwdCiFmtHours_(d.hours), note].concat(tail).map(q).join(','));
     });
   });
@@ -14673,130 +14849,161 @@ function wwdCiDownloadCsv_(){
   }
 }
 
-// ---- 新增員工 ----
-function wwdCiLoadLoginAccounts_(){
-  if (wwdCiLogin_ || wwdCiLogin_ === 'loading') return;
-  wwdCiLogin_ = 'loading';
-  runServer_('listLoginAccounts', [wwdToken], function(res){
-    wwdCiLogin_ = (res && res.ok) ? (res.accounts || []) : null;
-    if (!(res && res.ok)) wwdCiSetStatus_('wwd-ci-e-status', (res && res.error) || wwdT('讀不到登入帳號清單', 'Could not load the login accounts', 'No se pudo cargar las cuentas'));
-    wwdCiFillSource_();
-  }, function(err){
-    wwdCiLogin_ = null;
-    wwdCiSetStatus_('wwd-ci-e-status', wwdT('讀不到登入帳號清單：', 'Could not load the login accounts: ', 'No se pudo cargar las cuentas: ') + ((err && err.message) || ''));
-  });
-}
+// ---- 新增員工（c8：寫 Employee Master，不寫打卡資料庫）----
+var wwdCiEmpPreview_ = null;   // getEmployeeMasterPreview 的結果：{ stores:[{label, prefix, next}] }
 
 function wwdCiStoreName_(id){
   var s = (wwdCiRoster_ && wwdCiRoster_.stores || []).filter(function(x){ return x.id === id; })[0];
   return s ? s.name : id;
 }
 
-function wwdCiFillSource_(){
-  var sel = document.getElementById('wwd-ci-e-source');
+function wwdCiFillEmpStores_(){
+  var sel = document.getElementById('wwd-ci-e-store');
   if (!sel) return;
   var keep = sel.value;
   sel.innerHTML = '';
-  function opt(parent, v, t){ var o = document.createElement('option'); o.value = v; o.textContent = t; parent.appendChild(o); }
-  opt(sel, '', wwdT('— 新增全新員工（不在清單裡）—', '— Add a brand-new employee (not in the list) —', '— Agregar un empleado nuevo (no está en la lista) —'));
-  var accounts = Array.isArray(wwdCiLogin_) ? wwdCiLogin_ : [];
-  if (accounts.length) {
-    var g1 = document.createElement('optgroup');
-    g1.label = wwdT('登入資料庫的帳號', 'Accounts in the login database', 'Cuentas en la base de acceso');
-    accounts.forEach(function(a){ opt(g1, 'a:' + a.account_id, (a.display_name || a.account_id) + '（' + a.account_id + '）' + (roleLabel_(a.role) ? '・' + roleLabel_(a.role) : '')); });
-    sel.appendChild(g1);
-  }
-  var emps = (wwdCiRoster_ && wwdCiRoster_.employees) || [];
-  if (emps.length) {
-    var g2 = document.createElement('optgroup');
-    g2.label = wwdT('已在打卡名單（更新資料）', 'Already on the clock-in list (update)', 'Ya en la lista de asistencia (actualizar)');
-    emps.forEach(function(e){ opt(g2, 'r:' + e.store + '|' + e.employeeId, wwdCiEmpLabel_(e) + '・' + wwdCiStoreName_(e.store)); });
-    sel.appendChild(g2);
-  }
+  function opt(v, t){ var o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); }
+  opt('', wwdT('請選擇店別', 'Please select a store', 'Seleccione una sucursal'));
+  ((wwdCiEmpPreview_ && wwdCiEmpPreview_.stores) || []).forEach(function(s){ opt(s.label, s.label); });
   if (keep && Array.prototype.some.call(sel.options, function(o){ return o.value === keep; })) sel.value = keep;
+  wwdCiUpdateIdPreview_();
 }
 
-var wwdCiEditMode_ = 'new';
-var wwdCiLinkedAccount_ = '';
-
-function wwdCiSetEmpField_(id, val, locked){
-  var el = document.getElementById(id);
+function wwdCiUpdateIdPreview_(){
+  var el = document.getElementById('wwd-ci-e-idval');
   if (!el) return;
-  el.value = val || '';
-  el.disabled = !!locked;
-  el.classList.toggle('is-prefilled', !!val);
+  var label = String(document.getElementById('wwd-ci-e-store').value || '');
+  var s = ((wwdCiEmpPreview_ && wwdCiEmpPreview_.stores) || []).filter(function(x){ return x.label === label; })[0];
+  el.textContent = s ? s.next : '—';
 }
 
-function wwdCiOnSource_(){
-  var v = String(document.getElementById('wwd-ci-e-source').value || '');
-  var info = document.getElementById('wwd-ci-e-info');
-  info.hidden = true; info.textContent = '';
-  wwdCiLinkedAccount_ = '';
-  wwdCiSetStatus_('wwd-ci-e-status', '');
-  if (v.indexOf('a:') === 0) {
-    var id = v.slice(2);
-    var a = (Array.isArray(wwdCiLogin_) ? wwdCiLogin_ : []).filter(function(x){ return x.account_id === id; })[0];
-    wwdCiEditMode_ = 'new';
-    wwdCiLinkedAccount_ = id;
-    var parts = String((a && a.display_name) || '').trim().split(/\s+/);
-    var two = parts.length === 2 && parts[0] && parts[1];
-    wwdCiSetEmpField_('wwd-ci-e-first', two ? parts[0] : '', false);
-    wwdCiSetEmpField_('wwd-ci-e-last', two ? parts[1] : '', false);
-    wwdCiSetEmpField_('wwd-ci-e-store', '', false);
-    wwdCiSetEmpField_('wwd-ci-e-id', '', false);
-    wwdCiSetEmpField_('wwd-ci-e-gender', '', false);
-    wwdCiSetEmpField_('wwd-ci-e-lang', 'zh', false);
-    info.textContent = wwdT('登入帳號：', 'Login account: ', 'Cuenta: ') + id + '・' + wwdT('登入名稱：', 'Login name: ', 'Nombre de acceso: ') + ((a && a.display_name) || '—') + '・' + wwdT('角色：', 'Role: ', 'Rol: ') + (roleLabel_(a && a.role) || '—') + (a && a.storeName ? '・' + wwdT('常用店：', 'Home store: ', 'Sucursal: ') + a.storeName : '') +
-      (two ? '' : '。' + wwdT('請把姓名分成名字和姓氏填入。', 'Please enter the first and last name separately.', 'Escriba nombre y apellido por separado.'));
-    info.hidden = false;
-  } else if (v.indexOf('r:') === 0) {
-    var key = v.slice(2).split('|');
-    var e = ((wwdCiRoster_ && wwdCiRoster_.employees) || []).filter(function(x){ return x.store === key[0] && x.employeeId === key[1]; })[0];
-    wwdCiEditMode_ = 'update';
-    if (!e) return;
-    wwdCiLinkedAccount_ = e.account || '';
-    var nm = String(e.name || '').split(' ');
-    wwdCiSetEmpField_('wwd-ci-e-first', e.firstName || nm[0] || '', false);
-    wwdCiSetEmpField_('wwd-ci-e-last', e.lastName || nm.slice(1).join(' ') || '', false);
-    wwdCiSetEmpField_('wwd-ci-e-store', e.store, true);
-    wwdCiSetEmpField_('wwd-ci-e-id', e.employeeId, true);
-    wwdCiSetEmpField_('wwd-ci-e-gender', e.gender === '男' ? 'M' : (e.gender === '女' ? 'F' : ''), false);
-    wwdCiSetEmpField_('wwd-ci-e-lang', e.lang || 'zh', false);
-    info.textContent = wwdT('更新這位員工的資料（店別和工號不能改）。', 'Updating this employee (store and ID cannot change).', 'Actualizando a este empleado (la sucursal y el N.º no cambian).') + (e.gender ? '' : ' ' + wwdT('還沒有性別，請選擇。', 'No gender yet; please choose one.', 'Aún no tiene género; elija uno.'));
-    info.hidden = false;
-  } else {
-    wwdCiEditMode_ = 'new';
-    ['wwd-ci-e-first', 'wwd-ci-e-last', 'wwd-ci-e-id'].forEach(function(f){ wwdCiSetEmpField_(f, '', false); });
-    wwdCiSetEmpField_('wwd-ci-e-store', '', false);
-    wwdCiSetEmpField_('wwd-ci-e-gender', '', false);
-    wwdCiSetEmpField_('wwd-ci-e-lang', 'zh', false);
-  }
+function wwdCiLoadEmpPreview_(){
+  runServer_('getEmployeeMasterPreview', [wwdToken], function(res){
+    if (res && res.ok) { wwdCiEmpPreview_ = res; wwdCiFillEmpStores_(); }
+    else wwdCiSetStatus_('wwd-ci-e-status', (res && res.error) || wwdT('讀不到員工名單', 'Could not load the employee list', 'No se pudo cargar la lista de empleados'));
+  }, function(err){
+    wwdCiSetStatus_('wwd-ci-e-status', wwdT('讀不到員工名單：', 'Could not load the employee list: ', 'No se pudo cargar la lista de empleados: ') + ((err && err.message) || ''));
+  });
+}
+
+// ---- 現有員工：要打卡（只把新勾選的人的 Check-in Required 設成 Y）----
+var wwdCiReq_ = null;      // getEmployeeMasterList 的結果
+var wwdCiReqNew_ = {};     // 這次新勾選（尚未儲存）的 Employee ID
+
+function wwdCiLoadReq_(){
+  runServer_('getEmployeeMasterList', [wwdToken], function(res){
+    if (res && res.ok) { wwdCiReq_ = res; wwdCiReqNew_ = {}; wwdCiFillReqStores_(); wwdCiRenderReq_(); }
+    else wwdCiSetStatus_('wwd-ci-r-status', (res && res.error) || wwdT('讀不到員工名單', 'Could not load the employee list', 'No se pudo cargar la lista de empleados'));
+  }, function(err){
+    wwdCiSetStatus_('wwd-ci-r-status', wwdT('讀不到員工名單：', 'Could not load the employee list: ', 'No se pudo cargar la lista de empleados: ') + ((err && err.message) || ''));
+  });
+}
+
+function wwdCiFillReqStores_(){
+  var sel = document.getElementById('wwd-ci-r-store');
+  var keep = sel.value;
+  sel.innerHTML = '';
+  var seen = {};
+  var o0 = document.createElement('option'); o0.value = ''; o0.textContent = wwdT('全部店', 'All stores', 'Todas las sucursales'); sel.appendChild(o0);
+  ((wwdCiReq_ && wwdCiReq_.employees) || []).forEach(function(e){
+    if (!e.store || seen[e.store]) return; seen[e.store] = 1;
+    var o = document.createElement('option'); o.value = e.store; o.textContent = e.store; sel.appendChild(o);
+  });
+  if (keep && seen[keep]) sel.value = keep;
+}
+
+function wwdCiRenderReq_(){
+  var box = document.getElementById('wwd-ci-r-list');
+  if (!box) return;
+  var store = document.getElementById('wwd-ci-r-store').value;
+  var q = String(document.getElementById('wwd-ci-r-q').value || '').trim().toLowerCase();
+  var list = ((wwdCiReq_ && wwdCiReq_.employees) || []).filter(function(e){
+    return (!store || e.store === store) && (!q || (e.name + ' ' + e.employeeId).toLowerCase().indexOf(q) >= 0);
+  });
+  box.innerHTML = '';
+  var groups = {}, order = [];
+  list.forEach(function(e){ var k = e.store || '—'; if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(e); });
+  order.forEach(function(k){
+    var g = groups[k];
+    var h = document.createElement('p'); h.className = 'wwd-ci-req-grp';
+    h.textContent = k + '（' + g.filter(function(e){ return e.required; }).length + ' / ' + g.length + '）';
+    box.appendChild(h);
+    g.forEach(function(e){
+      var lab = document.createElement('label'); lab.className = 'wwd-ci-req-row';
+      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.setAttribute('data-emp-id', e.employeeId);
+      cb.checked = !!e.required || !!wwdCiReqNew_[e.employeeId];
+      cb.disabled = !!e.required;
+      cb.addEventListener('change', function(){
+        if (cb.checked) wwdCiReqNew_[e.employeeId] = 1; else delete wwdCiReqNew_[e.employeeId];
+        wwdCiUpdateReqCount_();
+      });
+      var nm = document.createElement('span');
+      nm.appendChild(document.createTextNode(e.name || e.employeeId));
+      var sm = document.createElement('span'); sm.className = 'wwd-ci-req-id'; sm.textContent = e.employeeId; nm.appendChild(sm);
+      lab.appendChild(cb); lab.appendChild(nm);
+      if (e.required) { var tg = document.createElement('span'); tg.className = 'wwd-ci-req-tag'; tg.textContent = wwdT('要打卡', 'Clock-in', 'Marca'); lab.appendChild(tg); }
+      box.appendChild(lab);
+    });
+  });
+  if (!list.length) { var z = document.createElement('p'); z.className = 'wwd-ci-zero'; z.textContent = wwdT('沒有符合的員工', 'No matching employees', 'No hay empleados que coincidan'); box.appendChild(z); }
+  wwdCiUpdateReqCount_();
+}
+
+function wwdCiUpdateReqCount_(){
+  var n = Object.keys(wwdCiReqNew_).length;
+  var all = (wwdCiReq_ && wwdCiReq_.employees) || [];
+  var on = all.filter(function(e){ return e.required; }).length;
+  document.getElementById('wwd-ci-r-count').textContent = wwdT('已設定要打卡 ' + on + ' / ' + all.length + ' 人；這次新勾選 ' + n + ' 人', on + ' of ' + all.length + ' set to clock in; ' + n + ' newly ticked', on + ' de ' + all.length + ' con marcación; ' + n + ' nuevos marcados');
+  document.getElementById('wwd-ci-r-save').disabled = n === 0;
+}
+
+function wwdCiSaveReq_(){
+  var ids = Object.keys(wwdCiReqNew_);
+  var S = 'wwd-ci-r-status';
+  if (!ids.length) return;
+  var btn = document.getElementById('wwd-ci-r-save');
+  btn.disabled = true;
+  wwdCiSetStatus_(S, wwdT('儲存中…', 'Saving…', 'Guardando…'));
+  runServer_('setEmployeeCheckinRequired', [wwdToken, { ids: ids }], function(res){
+    if (!res || !res.ok) { btn.disabled = false; wwdCiSetStatus_(S, (res && res.error) || wwdT('儲存失敗，請再試一次', 'Could not save; please try again', 'No se pudo guardar; inténtelo de nuevo')); return; }
+    var n = (res.updated || []).length, bad = (res.refused || []).length;
+    wwdCiSetStatus_(S, wwdT('已設定 ' + n + ' 位要打卡' + (bad ? '；' + bad + ' 位沒有更新（找不到或編號重複）' : ''), n + ' set to clock in' + (bad ? '; ' + bad + ' not updated (not found or duplicate ID)' : ''), n + ' con marcación' + (bad ? '; ' + bad + ' sin actualizar' : '')), !bad);
+    var msg = document.getElementById(S).textContent, okFlag = !bad;
+    wwdCiLoadReq_();
+    setTimeout(function(){ wwdCiSetStatus_(S, msg, okFlag); }, 600);
+  }, function(err){
+    btn.disabled = false;
+    wwdCiSetStatus_(S, wwdT('儲存失敗：', 'Could not save: ', 'No se pudo guardar: ') + ((err && err.message) || ''));
+  });
+}
+
+function wwdCiResetEmpForm_(){
+  ['wwd-ci-e-first', 'wwd-ci-e-last', 'wwd-ci-e-doby', 'wwd-ci-e-start'].forEach(function(id){ var el = document.getElementById(id); if (el) el.value = ''; });
+  document.getElementById('wwd-ci-e-gender').value = '待補';
+  document.getElementById('wwd-ci-e-dobm').value = '';
+  document.getElementById('wwd-ci-e-dobd').value = '';
+  document.getElementById('wwd-ci-e-title').value = 'employee';
 }
 
 function wwdCiSaveEmployee_(){
   function v(id){ var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
-  var p = { storeId: v('wwd-ci-e-store'), employeeId: v('wwd-ci-e-id'), firstName: v('wwd-ci-e-first'), lastName: v('wwd-ci-e-last'), gender: v('wwd-ci-e-gender'), lang: v('wwd-ci-e-lang') || 'zh',
-    loginAccount: wwdCiLinkedAccount_, mode: wwdCiEditMode_ };
+  var p = { store: v('wwd-ci-e-store'), firstName: v('wwd-ci-e-first'), lastName: v('wwd-ci-e-last'), gender: v('wwd-ci-e-gender'),
+    dobMonth: v('wwd-ci-e-dobm'), dobDay: v('wwd-ci-e-dobd'), dobYear: v('wwd-ci-e-doby'), startDate: v('wwd-ci-e-start'), jobTitle: v('wwd-ci-e-title') };
   var S = 'wwd-ci-e-status';
   if (!p.firstName || !p.lastName) { wwdCiSetStatus_(S, wwdT('請輸入名字和姓氏', 'Please enter the first and last name', 'Ingrese nombre y apellido')); return; }
-  if (!p.storeId) { wwdCiSetStatus_(S, wwdT('請選擇店別', 'Please select a store', 'Seleccione una sucursal')); return; }
-  if (!p.employeeId) { wwdCiSetStatus_(S, wwdT('請輸入工號', 'Please enter the employee ID', 'Ingrese el N.º de empleado')); return; }
-  if (!p.gender) { wwdCiSetStatus_(S, wwdT('請選擇性別', 'Please select a gender', 'Seleccione el género')); return; }
+  if (!p.store) { wwdCiSetStatus_(S, wwdT('請選擇店別', 'Please select a store', 'Seleccione una sucursal')); return; }
+  if ((p.dobMonth && !p.dobDay) || (!p.dobMonth && p.dobDay) || (p.dobYear && !(p.dobMonth && p.dobDay))) { wwdCiSetStatus_(S, wwdT('出生日期請同時選月和日', 'Please pick both month and day for the date of birth', 'Elija mes y día de la fecha de nacimiento')); return; }
   var btn = document.getElementById('wwd-ci-e-save');
   btn.disabled = true;
   wwdCiSetStatus_(S, wwdT('儲存中…', 'Saving…', 'Guardando…'));
   runServer_('saveAttendanceEmployee', [wwdToken, p], function(res){
     btn.disabled = false;
     if (!res || !res.ok) { wwdCiSetStatus_(S, (res && res.error) || wwdT('儲存失敗，請再試一次', 'Could not save; please try again', 'No se pudo guardar; inténtelo de nuevo')); return; }
-    wwdCiSetStatus_(S, wwdT('已儲存：', 'Saved: ', 'Guardado: ') + res.name + '（' + res.employeeId + '・' + res.store + '・' + (res.gender === '男' ? wwdT('男', 'male', 'hombre') : wwdT('女', 'female', 'mujer')) + '）', true);
-    wwdCiHours_ = null;
-    var keepStore = p.storeId;
-    var savedMsg = document.getElementById(S).textContent;
-    document.getElementById('wwd-ci-e-source').value = '';
-    wwdCiOnSource_();
-    wwdCiSetEmpField_('wwd-ci-e-store', keepStore, false);
-    wwdCiSetStatus_(S, savedMsg, true);
-    wwdCiLoadRoster_();
+    var msg = wwdT('已儲存：', 'Saved: ', 'Guardado: ') + res.name + '（' + res.employeeId + '・' + res.store + '）';
+    wwdCiResetEmpForm_();
+    wwdCiSetStatus_(S, msg, true);
+    wwdCiLoadEmpPreview_();
+    wwdCiLoadReq_();
   }, function(err){
     btn.disabled = false;
     wwdCiSetStatus_(S, wwdT('儲存失敗：', 'Could not save: ', 'No se pudo guardar: ') + ((err && err.message) || ''));
@@ -14815,9 +15022,11 @@ function bindCheckinScreen_(){
   document.getElementById('wwd-ci-h-store').addEventListener('change', wwdCiQuery_);
   document.getElementById('wwd-ci-h-period').addEventListener('change', wwdCiQuery_);
   document.getElementById('wwd-ci-h-csv').addEventListener('click', wwdCiDownloadCsv_);
-  document.getElementById('wwd-ci-e-source').addEventListener('change', wwdCiOnSource_);
+  document.getElementById('wwd-ci-e-store').addEventListener('change', wwdCiUpdateIdPreview_);
+  document.getElementById('wwd-ci-r-store').addEventListener('change', wwdCiRenderReq_);
+  document.getElementById('wwd-ci-r-q').addEventListener('input', wwdCiRenderReq_);
+  document.getElementById('wwd-ci-r-save').addEventListener('click', wwdCiSaveReq_);
   document.getElementById('wwd-ci-e-save').addEventListener('click', wwdCiSaveEmployee_);
-  wwdCiFillSource_();
 }
 // =================== end v37 出勤系統 ===================
 
