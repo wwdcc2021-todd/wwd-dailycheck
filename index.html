@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v43">
+<meta name="wwd-standalone" content="v44">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v43"></script>
+<script src="config.js?v=v44"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -116,6 +116,14 @@ body.wwd-photo-open #wwd-lang-toggle,body.wwd-summary-open #wwd-lang-toggle{disp
 /* v41: the title bar is a non-scrolling flex child; only .wwd-check-wrap scrolls (no position:sticky inside a fixed overflow:auto box - iOS Safari bug) */
 .wwd-gate-screen.wwd-sticky-page{padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);display:flex;flex-direction:column;overflow:hidden;-webkit-overflow-scrolling:auto;box-sizing:border-box}
 .wwd-sticky-bar{position:relative;top:auto;flex:0 0 auto;max-height:55%;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:50;background:#f6f7f9;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+/* v44: viewport-fit=cover (Login.html line 5) makes the fixed .wwd-gate-screen start at y=0, under the
+   iPhone status bar / Dynamic Island. Login and home already pad with env(safe-area-inset-top)
+   (rule at #wwd-login-screen,#wwd-home-screen). Sticky pages zeroed padding-top, so a short title
+   bar (~66px on #wwd-checkin-screen .wwd-check-header) sat under the ~59px inset: only a thin blue
+   strip remained and 五味鼎 / 出勤系統 / 返回主畫面 were hidden. The bar was already a non-scrolling
+   flex child (v41); it did not scroll away. Playwright WebKit reports safe-area-inset-top as 0, so
+   tests showed the full header. */
+.wwd-gate-screen.wwd-sticky-page>.wwd-sticky-bar{padding-top:env(safe-area-inset-top,0px);box-sizing:border-box;background:#1f4e79;max-height:calc(55% + env(safe-area-inset-top,0px))}
 .wwd-sticky-controls{background:#f6f7f9;border-bottom:1px solid #e3e9ef}
 .wwd-sticky-controls>.wwd-check-wrap{padding-bottom:8px}
 .wwd-check-wrap{max-width:720px;margin:0 auto;padding:12px 12px 28px}
@@ -1074,7 +1082,25 @@ body.wwd-view-check #wwd-lang-toggle .wwd-lang-opt.active{background:#fff;color:
 .wwd-ci-card label{display:block;margin:10px 0 4px;font-size:13px;font-weight:700;color:#334a5e}
 .wwd-ci-card input,.wwd-ci-card select,.wwd-ci-card textarea{width:100%;box-sizing:border-box;min-height:44px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid #b8c7d6;border-radius:8px;background:#fff;color:#14324f}
 .wwd-ci-card textarea{min-height:70px}
-.wwd-ci-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wwd-ci-grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+/* v44: real iOS Safari date/time controls have a large intrinsic min-width. Grid items default to
+   min-width:auto, so #wwd-ci-time stuck out past the .wwd-ci-card edge and #wwd-ci-date was wider
+   than its column (Todd's live v43 iPhone shot, 2026-12-03). WebKit emulation does not use that
+   native control, so earlier iPhone 15 tests did not catch it. */
+.wwd-ci-grid2>*,.wwd-ci-grid3>*,.wwd-records-dates>*{min-width:0}
+.wwd-ci-grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr)}
+#wwd-checkin-screen input[type=date],#wwd-checkin-screen input[type=time],
+#wwd-mt-screen input[type=date],#wwd-mt-screen input[type=time],
+#wwd-records-screen input[type=date],#wwd-records-screen input[type=time],
+#wwd-nightly-closing-screen input[type=date],
+#wwd-restaurant-audit-screen input[type=date],
+#wwd-dashboard-screen input[type=date]{min-width:0;width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;text-align:left}
+#wwd-checkin-screen input[type=date]::-webkit-date-and-time-value,#wwd-checkin-screen input[type=time]::-webkit-date-and-time-value,
+#wwd-mt-screen input[type=date]::-webkit-date-and-time-value,#wwd-mt-screen input[type=time]::-webkit-date-and-time-value,
+#wwd-records-screen input[type=date]::-webkit-date-and-time-value,
+#wwd-nightly-closing-screen input[type=date]::-webkit-date-and-time-value,
+#wwd-restaurant-audit-screen input[type=date]::-webkit-date-and-time-value,
+#wwd-dashboard-screen input[type=date]::-webkit-date-and-time-value{text-align:left}
 .wwd-ci-btn{display:block;width:100%;min-height:50px;margin-top:14px;border:0;border-radius:10px;background:#1f4e79;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 .wwd-ci-btn.is-secondary{background:#edf5ff;color:#1f4e79;border:1px solid #9bb6ce}
 .wwd-ci-btn:disabled{opacity:.5}
@@ -1181,7 +1207,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v43 · 2026-12-03</p>
+<p id="wwd-app-version">版本 v44 · 2026-12-03</p>
 
 <div id="wwd-login-screen" class="wwd-gate-screen" role="main">
   <div class="wwd-gate-lang-row">
@@ -1218,7 +1244,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v43</p>
+      <p class="wwd-app-version" id="wwd-login-version">v44</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
