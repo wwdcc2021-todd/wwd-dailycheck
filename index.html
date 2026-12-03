@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v46">
+<meta name="wwd-standalone" content="v47">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v46"></script>
+<script src="config.js?v=v47"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1365,10 +1365,108 @@ body.wwd-view-login::before,body.wwd-view-home::before{content:"";position:fixed
 .wwd-v46-progress-val.is-todo{color:#b45309}
 .wwd-v46-chev{flex:0 0 auto;width:8px;height:8px;margin-right:2px;border-top:2px solid #c4c4c9;border-right:2px solid #c4c4c9;transform:rotate(45deg)}
 .wwd-v46-summary .wwd-summary-list{margin-bottom:6px}
+/* ===== v47 clean iOS navigation bar (appended last so it wins). Same IDs / handlers; elements only moved. ===== */
+/* blue nav bar = safe area + 44px; the area under it (info / filter card) sits on the iOS grouped background */
+.wwd-gate-screen.wwd-sticky-page>.wwd-sticky-bar.wwd-v47-bar{position:relative;background:#f2f2f7!important;max-height:none;overflow:visible;padding-top:var(--wwd-sat)}
+.wwd-gate-screen.wwd-sticky-page>.wwd-sticky-bar.wwd-v47-bar::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--wwd-sat) + 44px);background:#1f4e79;z-index:0;pointer-events:none}
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header.wwd-v47-header{position:relative;z-index:1;background:transparent!important;padding:0!important;display:flex;flex-direction:column;gap:0}
+
+/* nav row: 3 columns, side columns equal so the title is truly centred */
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header-top.wwd-v47-nav{--wwd47-side:100px;display:flex!important;position:relative;align-items:center;justify-content:space-between;gap:0;height:44px;min-height:44px;padding:0 6px!important;margin:0;color:#fff;flex-wrap:nowrap!important}
+.wwd-gate-screen.wwd-sticky-page .wwd-v47-nav>.wwd-v47-back{grid-column:1;justify-self:start}
+.wwd-gate-screen.wwd-sticky-page .wwd-v47-nav>.wwd-v47-title{position:absolute;left:var(--wwd47-side);right:var(--wwd47-side);top:0;bottom:0;min-width:0;flex:none!important;pointer-events:none;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wwd-gate-screen.wwd-sticky-page .wwd-v47-nav>.wwd-v47-aa,.wwd-gate-screen.wwd-sticky-page .wwd-v47-nav>.wwd-v47-tools{grid-column:3;justify-self:end}
+.wwd-gate-screen.wwd-sticky-page .wwd-v47-nav .wwd-check-kicker{display:none!important}
+.wwd-gate-screen.wwd-sticky-page .wwd-v47-title h1{margin:0!important;max-width:100%;font-size:17px!important;line-height:1.25!important;font-weight:600!important;color:#fff;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal!important;letter-spacing:0}
+
+/* back control: white text + chevron, no pill, >= 44px tap target */
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header .wwd-btn-back.wwd-v47-back{display:inline-flex;align-items:center;justify-content:flex-start;gap:0;margin:0!important;min-width:44px;min-height:44px!important;height:44px;padding:0 8px 0 4px!important;border:0!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;color:#fff!important;font:inherit;font-size:17px;font-weight:400;line-height:1;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header .wwd-btn-back.wwd-v47-back::before{content:"";flex:0 0 auto;width:11px;height:11px;margin:0 5px 0 6px;border:0;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg)}
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header .wwd-btn-back.wwd-v47-back:active{opacity:.55;background:transparent!important}
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header .wwd-btn-back.wwd-v47-back[hidden]{display:none!important}
+
+/* right tools: only the Aa button is visible in the nav (language + font controls live in the sheet) */
+.wwd-gate-screen.wwd-sticky-page .wwd-v47-tools{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-end;width:auto!important;gap:0}
+.wwd-gate-screen.wwd-sticky-page .wwd-v47-tools>.wwd-check-header-lang{display:none!important}
+.wwd-v47-aa{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;height:44px;margin:0;padding:0 10px;border:0;border-radius:10px;background:transparent;color:#fff;font:inherit;line-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wwd-v47-aa .wwd-v47-aa-big{font-size:20px;font-weight:500;line-height:1}
+.wwd-v47-aa .wwd-v47-aa-small{font-size:14px;font-weight:500;line-height:1;margin-left:1px;align-self:center;padding-top:4px}
+.wwd-v47-aa:active,.wwd-v47-aa[aria-expanded=true]{opacity:.6}
+
+/* info / filter card under the nav */
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header>.wwd-v47-info{box-sizing:border-box;width:auto;max-width:720px;margin:10px max(12px,calc((100% - 720px)/2))!important;padding:10px 12px!important;background:#fff!important;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.04);color:#153e67}
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header>.wwd-v47-info[hidden]{display:none!important}
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header>.wwd-v47-info label,
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header>.wwd-v47-info .wwd-check-store-field label{color:#6b7785!important}
+#wwd-check-screen .wwd-check-header>.wwd-v47-info .wwd-check-clock-value,
+#wwd-check-screen .wwd-check-header>.wwd-v47-info input.wwd-check-clock-value,
+#wwd-check-screen .wwd-check-header>.wwd-v47-info p.wwd-check-clock-value,
+#wwd-check-screen .wwd-check-header>.wwd-v47-info input.wwd-check-clock-value:disabled{color:#153e67!important;-webkit-text-fill-color:#153e67!important}
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header>.wwd-v47-info select,
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header>.wwd-v47-info input[type=date],
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header>.wwd-v47-info input[type=text],
+.wwd-gate-screen.wwd-sticky-page .wwd-check-header>.wwd-v47-info .wwd-check-inspector{background:#f2f2f7!important;border:0!important;border-radius:9px!important}
+#wwd-check-screen .wwd-check-header>.wwd-v47-info input.wwd-check-clock-value{background:transparent!important}
+#wwd-server-tips-screen .wwd-check-header>.wwd-v47-info .wwd-tips-store-name{color:#153e67!important}
+#wwd-server-tips-screen .wwd-check-header>.wwd-v47-info .wwd-tips-period-btn{background:#f2f2f7!important;border-radius:9px!important}
+#wwd-restaurant-audit-screen .wwd-check-header>.wwd-v47-info .wwd-ra-range-text{color:#6b7785!important}
+#wwd-audit-screen .wwd-check-header>.wwd-v47-info.wwd-audit-filter{color:#153e67!important}
+#wwd-mt-screen .wwd-check-header>.wwd-v47-info.wwd-mt-who{background:transparent!important;box-shadow:none;margin:6px 16px 2px!important;padding:0!important;text-align:center;color:#6b7785!important;font-size:13px}
+
+/* language / text-size sheet (popover under the Aa button) */
+.wwd-v47-backdrop{position:fixed;inset:0;z-index:11050;background:rgba(0,0,0,.18)}
+.wwd-v47-backdrop[hidden],.wwd-v47-sheet[hidden]{display:none!important}
+.wwd-v47-sheet{position:fixed;z-index:11060;box-sizing:border-box;width:min(300px,calc(100vw - 16px));padding:6px 14px 14px;border-radius:14px;background:rgba(249,249,251,.98);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 10px 30px rgba(0,0,0,.22),0 0 0 .5px rgba(60,60,67,.18);color:#111827;font-size:15px}
+.wwd-v47-sheet-head{display:flex;align-items:center;justify-content:space-between;min-height:40px;margin:0 0 4px}
+.wwd-v47-sheet-title{margin:0;font-size:15px;font-weight:600;color:#6b7785}
+.wwd-v47-sheet-done{min-height:36px;margin:0;padding:4px 6px;border:0;background:transparent;color:#1f4e79;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.wwd-v47-group{margin:0 0 10px;padding:10px 12px;background:#fff;border-radius:12px;box-shadow:0 0 0 .5px rgba(60,60,67,.12)}
+.wwd-v47-group:last-child{margin-bottom:0}
+.wwd-v47-group-label{margin:0 0 8px;font-size:13px;font-weight:600;color:#6b7785}
+.wwd-v47-lang-slot{display:flex}
+/* the existing toggle, restyled as an iOS segmented control inside the sheet (shown on every page) */
+#wwd-v47-sheet #wwd-lang-toggle{display:flex!important;position:static!important;width:100%;margin:0;padding:2px;gap:2px;border:0!important;border-radius:9px!important;background:#e9e9ee!important;box-shadow:none!important;color:#111827!important}
+#wwd-v47-sheet #wwd-lang-toggle .wwd-lang-sep{display:none!important}
+#wwd-v47-sheet #wwd-lang-toggle .wwd-lang-opt{flex:1 1 0;min-width:0;min-height:34px;display:flex;align-items:center;justify-content:center;padding:4px 6px;border-radius:7px;color:#111827;font-size:14px;font-weight:500;white-space:nowrap}
+#wwd-v47-sheet #wwd-lang-toggle .wwd-lang-opt.active{background:#fff!important;color:#1f4e79!important;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04)}
+/* the existing font-size group, same segmented look */
+#wwd-v47-sheet #wwd-font-size{display:flex!important;width:100%;box-sizing:border-box;margin:0;padding:2px;gap:2px;border:0!important;border-radius:9px!important;background:#e9e9ee!important}
+#wwd-v47-sheet #wwd-font-size button{flex:1 1 0;min-width:0;min-height:34px;margin:0;padding:4px 6px;border:0;border-radius:7px;background:transparent;color:#111827;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+#wwd-v47-sheet #wwd-font-size button.is-active{background:#fff!important;color:#1f4e79!important;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04)}
+@media (orientation:landscape) and (max-height:500px){
+  .wwd-gate-screen.wwd-sticky-page .wwd-check-header>.wwd-v47-info{margin-top:8px!important;margin-bottom:8px!important}
+}
+/* ===== end v47 ===== */
+/* Totals Report info card: 店別 on its own row so the store name is not cut (日期 + 檢查人 share the second row) */
+@media (max-width:600px){
+  #wwd-nightly-closing-screen .wwd-check-header>.wwd-v47-info.wwd-nc-sticky-meta{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important}
+  #wwd-nightly-closing-screen .wwd-check-header>.wwd-v47-info.wwd-nc-sticky-meta>:first-child{grid-column:1/-1}
+  #wwd-nightly-closing-screen .wwd-check-header>.wwd-v47-info.wwd-nc-sticky-meta>:last-child{grid-column:auto}
+}
+
+/* ===== v47b bottom gap fix: the bottom tab bar (or the scrolling content) is the LAST thing and reaches the viewport bottom.
+   v46 reserved a strip under every screen for the fixed version row (--wwd-version-gap = 26px + bottom safe area), and the fixed
+   version row sat in it with its own safe-area padding. Now: no reserved strip, the tab bar's own background runs through the
+   home-indicator area (padding-bottom = bottom safe area), and the version label is a small line at the end of the scrolling content. ===== */
+:root{--wwd-version-gap:0px}
+html{height:100%}
+body{min-height:100vh;min-height:100dvh;padding-bottom:0}
+.wwd-gate-screen{bottom:0}
+/* full-screen detail layers / sheets that also stopped above the version strip */
+#wwd-restaurant-audit-bot,#wwd-restaurant-audit-detail,#wwd-dashboard-detail,#wwd-audit-verdict-modal,#wwd-summary-modal,#wwd-nc-drive-pdf-modal,#wwd-nc-roster-modal,#wwd-nc-leave-modal,#wwd-tips-period-modal{bottom:0}
+/* bottom tab bars: background extends into the home-indicator area */
+.wwd-gate-screen>.wwd-ios-tabbar,.wwd-gate-screen>.wwd-ci-tabbar,.wwd-gate-screen>.wwd-v46-tabbar{padding-bottom:var(--wwd-sab)!important;box-sizing:border-box}
+/* pages without a bottom tab bar: the end of the scrolling content clears the home indicator */
+.wwd-gate-screen.wwd-sticky-page:not(.wwd-v47-has-tabbar)>.wwd-check-wrap{padding-bottom:calc(28px + var(--wwd-sab))!important}
+#wwd-home-screen{padding-bottom:calc(20px + var(--wwd-sab))!important}
+/* version label: small centred line at the end of the scrolling content (no longer a fixed strip) */
+#wwd-app-version{position:static!important;left:auto;right:auto;bottom:auto;z-index:auto;display:block;margin:18px auto 2px;padding:0 10px;background:transparent!important;border-top:0!important;text-align:center;font-size:11px;line-height:1.3;font-weight:500;letter-spacing:.04em;color:#8a96a3;pointer-events:none}
+body.wwd-view-login>#wwd-app-version{display:none!important}
+/* ===== end v47b ===== */
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v46 · 2026-12-03</p>
+<p id="wwd-app-version">版本 v47 · 2026-12-03</p>
 
 <div id="wwd-login-screen" class="wwd-gate-screen" role="main">
   <div class="wwd-gate-lang-row">
@@ -1405,7 +1503,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{content:"";position:fixed
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v46</p>
+      <p class="wwd-app-version" id="wwd-login-version">v47</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
@@ -2859,6 +2957,11 @@ var WWD_ZH_DICT = {"請先選擇門市":["Please select a store first","Seleccio
 "小":["S","P"],
 "五味鼎／Totals Report":["Wu Wei Din / Totals Report","Wu Wei Din / Totals Report"],
 "返回主畫面":["Back to home","Volver al inicio"],
+"主畫面":["Home","Inicio"],
+"顯示設定":["Display","Visualización"],
+"語言":["Language","Idioma"],
+"語言與字級":["Language and text size","Idioma y tamaño de letra"],
+"字級（檢查清單）":["Text size (checklist)","Tamaño de letra (lista de revisión)"],
 "檢查人":["Inspector","Inspector"],
 "選取POS報表":["Choose POS report","Elegir reporte POS"],
 "拍今天的結帳報表":["Photograph today's closing report","Fotografiar el reporte de cierre de hoy"],
@@ -15608,6 +15711,245 @@ function wwd46Init_(){
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wwd46Init_); else wwd46Init_();
 /* ===== end v46 ===== */
+
+/* ===== v47: clean iOS navigation bar on every page with a header =====
+   Nav bar (44px + safe area): ‹ 主畫面 (left) · page title (centre, one line, ellipsis) · Aa (right).
+   The Aa button opens one shared sheet holding the existing language toggle (#wwd-lang-toggle) and the existing
+   font-size group (#wwd-font-size). Store / date / time / inspector and filter rows stay in the blue area under the nav,
+   restyled as one compact white card. Elements are moved, never copied: same IDs, same listeners. */
+var WWD47_SHEET_PAGES_ = ['check', 'evening', 'placeholder', 'nightly-closing', 'restaurant-audit', 'audit', 'dashboard', 'records', 'server-tips', 'meeting', 'checkin'];
+var wwd47SheetOpen_ = false;
+
+function wwd47Mk_(tag, cls){ var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+
+function wwd47BuildSheet_(){
+  if (document.getElementById('wwd-v47-sheet')) return;
+  var back = wwd47Mk_('div', 'wwd-v47-backdrop');
+  back.id = 'wwd-v47-backdrop';
+  back.hidden = true;
+  var sheet = wwd47Mk_('div', 'wwd-v47-sheet');
+  sheet.id = 'wwd-v47-sheet';
+  sheet.hidden = true;
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-modal', 'false');
+  sheet.setAttribute('aria-labelledby', 'wwd-v47-sheet-title');
+  var head = wwd47Mk_('div', 'wwd-v47-sheet-head');
+  var title = wwd47Mk_('p', 'wwd-v47-sheet-title');
+  title.id = 'wwd-v47-sheet-title';
+  title.setAttribute('data-i18n-en', 'Display'); title.setAttribute('data-i18n-es', 'Visualización');
+  title.textContent = '顯示設定';
+  var done = wwd47Mk_('button', 'wwd-v47-sheet-done');
+  done.type = 'button';
+  done.id = 'wwd-v47-sheet-done';
+  done.setAttribute('data-i18n-en', 'Done'); done.setAttribute('data-i18n-es', 'Listo');
+  done.textContent = '完成';
+  head.appendChild(title); head.appendChild(done);
+  sheet.appendChild(head);
+
+  var g1 = wwd47Mk_('div', 'wwd-v47-group');
+  var l1 = wwd47Mk_('p', 'wwd-v47-group-label');
+  l1.setAttribute('data-i18n-en', 'Language'); l1.setAttribute('data-i18n-es', 'Idioma');
+  l1.textContent = '語言';
+  var langSlot = wwd47Mk_('div', 'wwd-v47-lang-slot');
+  langSlot.id = 'wwd-v47-lang-slot';
+  g1.appendChild(l1); g1.appendChild(langSlot);
+  sheet.appendChild(g1);
+
+  var fs = document.getElementById('wwd-font-size');
+  if (fs) {
+    var g2 = wwd47Mk_('div', 'wwd-v47-group');
+    g2.id = 'wwd-v47-font-group';
+    var l2 = wwd47Mk_('p', 'wwd-v47-group-label');
+    l2.setAttribute('data-i18n-en', 'Text size (checklist)'); l2.setAttribute('data-i18n-es', 'Tamaño de letra (lista de revisión)');
+    l2.textContent = '字級（檢查清單）';
+    g2.appendChild(l2); g2.appendChild(fs); // same #wwd-font-size, same click listener (bound on the group)
+    sheet.appendChild(g2);
+  }
+  document.body.appendChild(back);
+  document.body.appendChild(sheet);
+  back.addEventListener('click', function(){ wwd47CloseSheet_(); });
+  done.addEventListener('click', function(){ wwd47CloseSheet_(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && wwd47SheetOpen_) wwd47CloseSheet_(); });
+}
+
+function wwd47OpenSheet_(btn){
+  wwd47BuildSheet_();
+  var sheet = document.getElementById('wwd-v47-sheet'), back = document.getElementById('wwd-v47-backdrop');
+  var slot = document.getElementById('wwd-v47-lang-slot');
+  var t = document.getElementById('wwd-lang-toggle');
+  if (t && slot && t.parentElement !== slot) slot.appendChild(t); // same toggle, same handler
+  sheet.hidden = false; back.hidden = false;
+  wwd47SheetOpen_ = true;
+  document.body.classList.add('wwd-v47-sheet-open');
+  // anchor the popover under the Aa button, right-aligned with it
+  var r = btn ? btn.getBoundingClientRect() : { bottom: 60, right: innerWidth - 8 };
+  var w = sheet.getBoundingClientRect().width || 280;
+  var right = Math.max(8, innerWidth - r.right);
+  if (innerWidth - right - w < 8) right = Math.max(8, innerWidth - w - 8);
+  sheet.style.top = Math.round(r.bottom + 6) + 'px';
+  sheet.style.right = Math.round(right) + 'px';
+  Array.prototype.forEach.call(document.querySelectorAll('.wwd-v47-aa'), function(b){ b.setAttribute('aria-expanded', b === btn ? 'true' : 'false'); });
+  var done = document.getElementById('wwd-v47-sheet-done');
+  if (done) { try { done.focus({ preventScroll: true }); } catch (e) {} }
+}
+function wwd47CloseSheet_(){
+  var sheet = document.getElementById('wwd-v47-sheet'), back = document.getElementById('wwd-v47-backdrop');
+  if (sheet) sheet.hidden = true;
+  if (back) back.hidden = true;
+  wwd47SheetOpen_ = false;
+  document.body.classList.remove('wwd-v47-sheet-open');
+  Array.prototype.forEach.call(document.querySelectorAll('.wwd-v47-aa'), function(b){ b.setAttribute('aria-expanded', 'false'); });
+}
+
+function wwd47MakeAa_(){
+  var b = wwd47Mk_('button', 'wwd-v47-aa');
+  b.type = 'button';
+  b.setAttribute('aria-haspopup', 'dialog');
+  b.setAttribute('aria-controls', 'wwd-v47-sheet');
+  b.setAttribute('aria-expanded', 'false');
+  b.setAttribute('aria-label', '語言與字級');
+  b.setAttribute('data-i18n-en-aria-label', 'Language and text size');
+  b.setAttribute('data-i18n-es-aria-label', 'Idioma y tamaño de letra');
+  b.innerHTML = '<span aria-hidden="true" class="wwd-v47-aa-big">A</span><span aria-hidden="true" class="wwd-v47-aa-small">a</span>';
+  b.addEventListener('click', function(e){
+    e.stopPropagation();
+    if (wwd47SheetOpen_ && b.getAttribute('aria-expanded') === 'true') wwd47CloseSheet_();
+    else wwd47OpenSheet_(b);
+  });
+  return b;
+}
+
+function wwd47SetupNav_(view){
+  var scr = document.getElementById(view === 'meeting' ? 'wwd-mt-screen' : 'wwd-' + view + '-screen');
+  if (!scr) return;
+  var bar = scr.querySelector(':scope > .wwd-sticky-bar');
+  var header = bar ? bar.querySelector(':scope > .wwd-check-header') : null;
+  var top = header ? header.querySelector(':scope > .wwd-check-header-top') : null;
+  if (!top || top.dataset.wwd47) return;
+  top.dataset.wwd47 = '1';
+  top.classList.add('wwd-v47-nav');
+  var back = top.querySelector('.wwd-btn-back');
+  var titleBox = top.querySelector(':scope > div:not(.wwd-check-header-tools)');
+  if (back) {
+    top.insertBefore(back, top.firstChild); // same button, same click handler
+    back.classList.add('wwd-v47-back');
+    back.setAttribute('data-i18n-zh', '主畫面');
+    back.setAttribute('data-i18n-en', 'Home');
+    back.setAttribute('data-i18n-es', 'Inicio');
+    back.textContent = wwdPick_('主畫面', 'Home', 'Inicio');
+  }
+  if (titleBox) titleBox.classList.add('wwd-v47-title');
+  var tools = top.querySelector(':scope > .wwd-check-header-tools');
+  var aa = wwd47MakeAa_();
+  if (tools) { tools.classList.add('wwd-v47-tools'); tools.appendChild(aa); }
+  else top.appendChild(aa);
+  // everything else in the header (store / date / time / inspector, filters) becomes one white info card
+  Array.prototype.forEach.call(header.children, function(ch){
+    if (ch !== top) ch.classList.add('wwd-v47-info');
+  });
+  header.classList.add('wwd-v47-header');
+  bar.classList.add('wwd-v47-bar');
+}
+
+
+/* Title placement: centred on the bar when it fits between the back control and the Aa button; otherwise centred in the
+   free space between them (ellipsis if still too long). Never overlaps the back control or the Aa button. */
+function wwd47FitTitle_(nav){
+  if (!nav) return;
+  var box = nav.querySelector('.wwd-v47-title');
+  if (!box) return;
+  var back = nav.querySelector('.wwd-v47-back'), aa = nav.querySelector('.wwd-v47-aa');
+  var nr = nav.getBoundingClientRect();
+  var gap = 8;
+  var L = back && back.getClientRects().length ? back.getBoundingClientRect().right - nr.left + gap : 8;
+  var Rr = aa && aa.getClientRects().length ? aa.getBoundingClientRect().left - nr.left - gap : nr.width - 8;
+  var h1 = box.querySelector('h1') || box;
+  var prev = box.style.width;
+  box.style.width = 'max-content';
+  var need = Math.ceil(h1.scrollWidth) + 2;
+  box.style.width = prev;
+  var mid = nr.width / 2, half = need / 2;
+  var left, right;
+  if (mid - half >= L && mid + half <= Rr) { left = mid - half; right = nr.width - (mid + half); }
+  else { left = L; right = nr.width - Rr; }
+  box.style.left = Math.round(left) + 'px';
+  box.style.right = Math.round(right) + 'px';
+  box.style.width = 'auto';
+  box.style.transform = 'none';
+}
+function wwd47FitAllTitles_(){
+  Array.prototype.forEach.call(document.querySelectorAll('.wwd-v47-nav'), function(n){ if (n.getClientRects().length) wwd47FitTitle_(n); });
+}
+
+function wwd47Init_(){
+  wwd47BuildSheet_();
+  WWD47_SHEET_PAGES_.forEach(wwd47SetupNav_);
+  window.addEventListener('resize', wwd47FitAllTitles_);
+  if (typeof setLang === 'function' && !setLang._wwd47) {
+    var origLang = setLang;
+    setLang = function(){ var r = origLang.apply(this, arguments); wwd47FitAllTitles_(); return r; };
+    setLang._wwd47 = true;
+  }
+  if (typeof setView_ === 'function' && !setView_._wwd47) {
+    var origView = setView_;
+    setView_ = function(){ var r = origView.apply(this, arguments); wwd47FitAllTitles_(); return r; };
+    setView_._wwd47 = true;
+  }
+  // the language toggle: login / home keep it in their top row; every other page keeps it in the Aa sheet
+  if (typeof placeLangToggle_ === 'function' && !placeLangToggle_._wwd47) {
+    var orig = placeLangToggle_;
+    placeLangToggle_ = function(view){
+      wwd47CloseSheet_();
+      if (view === 'login' || view === 'home') return orig.apply(this, arguments);
+      var t = document.getElementById('wwd-lang-toggle');
+      var slot = document.getElementById('wwd-v47-lang-slot');
+      if (t && slot && t.parentElement !== slot) slot.appendChild(t);
+    };
+    placeLangToggle_._wwd47 = true;
+  }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wwd47Init_); else wwd47Init_();
+/* ===== end v47 ===== */
+
+/* ===== v47b: bottom gap fix. Move the version label (#wwd-app-version) to the end of the visible page's scrolling content
+   (login keeps its own #wwd-login-version inside the card, so the moved label is hidden on login). ===== */
+var WWD47_TABBARS_ = '.wwd-ios-tabbar,.wwd-ci-tabbar,.wwd-v46-tabbar';
+function wwd47Visible_(e){ return !!e && !e.hidden && e.getClientRects().length > 0 && getComputedStyle(e).display !== 'none'; }
+function wwd47PlaceVersion_(){
+  var ver = document.getElementById('wwd-app-version');
+  if (!ver) return;
+  var screens = Array.prototype.slice.call(document.querySelectorAll('.wwd-gate-screen'));
+  screens.forEach(function(s){
+    var has = Array.prototype.some.call(s.children, function(c){ return c.matches(WWD47_TABBARS_) && wwd47Visible_(c); });
+    s.classList.toggle('wwd-v47-has-tabbar', has);
+  });
+  var scr = screens.filter(wwd47Visible_)[0];
+  if (!scr || scr.id === 'wwd-login-screen') {
+    // login: parked at the end of <body>, hidden by CSS
+    if (ver.parentElement !== document.body) document.body.appendChild(ver);
+    return;
+  }
+  var target;
+  if (scr.id === 'wwd-home-screen') target = scr.querySelector(':scope > .wwd-home-card') || scr;
+  else target = scr.querySelector(':scope > .wwd-check-wrap') || scr;
+  if (target.lastElementChild !== ver) target.appendChild(ver);
+}
+function wwd47BottomInit_(){
+  wwd47PlaceVersion_();
+  if (typeof setView_ === 'function' && !setView_._wwd47b) {
+    var ov = setView_;
+    setView_ = function(){ var r = ov.apply(this, arguments); wwd47PlaceVersion_(); return r; };
+    setView_._wwd47b = true;
+  }
+  // tab bars are shown / hidden by mode (早上 / 小籠包夜間) after the view change; follow DOM changes cheaply
+  if (typeof MutationObserver !== 'undefined') {
+    var t = 0;
+    new MutationObserver(function(){ if (t) return; t = setTimeout(function(){ t = 0; wwd47PlaceVersion_(); }, 50); })
+      .observe(document.body, { attributes: true, attributeFilter: ['hidden', 'class'], childList: true, subtree: true });
+  }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wwd47BottomInit_); else wwd47BottomInit_();
+/* ===== end v47b ===== */
 
 document.addEventListener('DOMContentLoaded', function(){
   wwdSeedZhDict_();
