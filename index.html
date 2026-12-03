@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v37">
+<meta name="wwd-standalone" content="v38">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v37"></script>
+<script src="config.js?v=v38"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -917,6 +917,104 @@ body.wwd-view-check #wwd-lang-toggle .wwd-lang-opt.active{background:#fff;color:
 .wwd-xlb-note-preview.is-pending{border-color:#e0c38a;background:#fff8e8;color:#7a4b00}
 
 /* v37 出勤系統（v33b 打卡 / Check in 改版） */
+/* v38 會議秘書（Daily Check 獨立網站內的頁面） */
+#wwd-mt-screen{background:#f6f7f9}
+#wwd-mt-screen .wwd-check-wrap{max-width:640px}
+.wwd-mt-who{margin:6px 0 0;font-size:13px;color:#dbe8f5}
+.wwd-mt-card{background:#fff;border:1px solid #dbe4ee;border-radius:12px;padding:14px;margin:0 0 12px}
+.wwd-mt-card h2{margin:0 0 8px;font-size:16px;color:#14324f}
+.wwd-mt-card label{display:block;margin:10px 0 4px;font-size:13px;font-weight:700;color:#334a5e}
+.wwd-mt-card input[type=text],.wwd-mt-card select{width:100%;box-sizing:border-box;min-height:44px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid #b8c7d6;border-radius:8px;background:#fff;color:#14324f}
+.wwd-mt-card select:disabled{background:#f1f3f5;color:#5f7183}
+.wwd-mt-tools{display:flex;gap:8px;margin:0 0 6px}
+.wwd-mt-link{border:0;background:none;color:#1f4e79;font:inherit;font-size:14px;font-weight:700;padding:6px 4px;min-height:36px;cursor:pointer;text-decoration:underline}
+.wwd-mt-people{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;max-height:300px;overflow:auto;-webkit-overflow-scrolling:touch}
+.wwd-mt-card label.wwd-mt-person,.wwd-mt-person{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:2px 6px;border-radius:8px;font-size:15px;font-weight:400;color:#14324f;cursor:pointer}
+.wwd-mt-person:hover{background:#eef6ff}
+.wwd-mt-person input{width:22px;height:22px;flex:0 0 22px;margin:0;min-height:0;accent-color:#1f4e79}
+.wwd-mt-person span{min-width:0;overflow-wrap:anywhere}
+.wwd-mt-person small{display:block;font-size:11px;color:#5f7183}
+.wwd-mt-note{margin:8px 0 0;font-size:12.5px;line-height:1.45;color:#5f7183}
+.wwd-mt-err{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:#fdecec;border:1px solid #e8b4b4;color:#8a1c1c;font-size:14px;line-height:1.45}
+.wwd-mt-btn{display:block;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:10px;background:#1f4e79;color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer}
+.wwd-mt-btn.is-secondary{min-height:46px;font-size:15px;background:#edf5ff;color:#1f4e79;border:1px solid #9bb6ce;font-weight:700}
+.wwd-mt-btn.is-danger{background:#b3261e}
+.wwd-mt-btn:disabled{opacity:.5}
+.wwd-mt-start{background:#c0392b}
+.wwd-mt-meter{height:8px;border-radius:4px;background:#e3e9ef;overflow:hidden;margin-top:10px}
+.wwd-mt-meter>i{display:block;height:100%;width:0;background:#2e8b57;transition:width .08s linear}
+.wwd-mt-rows{display:block}
+.wwd-mt-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #e3e9ef}
+.wwd-mt-row:first-child{border-top:0}
+.wwd-mt-row-main{flex:1 1 auto;min-width:0;text-align:left;border:0;background:none;font:inherit;color:#14324f;cursor:pointer;padding:0}
+.wwd-mt-row-main b{display:block;font-size:15px;overflow-wrap:anywhere}
+.wwd-mt-row-main small{display:block;font-size:12px;color:#5f7183;margin-top:2px}
+.wwd-mt-badge{flex:0 0 auto;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:#e3e9ef;color:#334a5e}
+.wwd-mt-badge.is-done{background:#dff3e6;color:#1d6b3a}
+.wwd-mt-badge.is-warn{background:#fdecec;color:#8a1c1c}
+.wwd-mt-badge.is-wait{background:#fff4d6;color:#8a5a00}
+/* 錄音中 */
+.wwd-mt-rec{text-align:center}
+.wwd-mt-rec-state{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:#b3261e;margin:6px 0}
+.wwd-mt-dot{width:12px;height:12px;border-radius:50%;background:#e53935;animation:wwd-mt-pulse 1.2s infinite}
+@keyframes wwd-mt-pulse{0%{opacity:1}50%{opacity:.25}100%{opacity:1}}
+.wwd-mt-rec-name{margin:0;font-size:15px;color:#334a5e;overflow-wrap:anywhere}
+.wwd-mt-timer{font-size:64px;font-weight:800;color:#14324f;font-variant-numeric:tabular-nums;line-height:1.1;margin:12px 0 0}
+.wwd-mt-timer-max{font-size:15px;color:#5f7183;margin:0 0 4px}
+.wwd-mt-banner{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:#fff4d6;border:1px solid #e6c768;color:#6b4a00;font-size:15px;font-weight:700}
+.wwd-mt-banner.is-count{background:#fdecec;border-color:#e8b4b4;color:#8a1c1c}
+.wwd-mt-upload{margin:10px 0 0;font-size:13px;color:#5f7183}
+/* 處理進度 */
+.wwd-mt-steps{list-style:none;margin:0;padding:0}
+.wwd-mt-step{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #e3e9ef;font-size:16px;color:#7b8a99}
+.wwd-mt-step:first-child{border-top:0}
+.wwd-mt-step i{flex:0 0 28px;height:28px;border-radius:50%;border:2px solid #c3cfda;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px;font-weight:800;box-sizing:border-box}
+.wwd-mt-step.is-active{color:#14324f;font-weight:700}
+.wwd-mt-step.is-active i{border-color:#1f4e79;border-top-color:transparent;animation:wwd-mt-spin 1s linear infinite}
+.wwd-mt-step.is-done{color:#1d6b3a}
+.wwd-mt-step.is-done i{background:#1d6b3a;border-color:#1d6b3a;color:#fff}
+.wwd-mt-step.is-error{color:#8a1c1c;font-weight:700}
+.wwd-mt-step.is-error i{background:#b3261e;border-color:#b3261e;color:#fff}
+@keyframes wwd-mt-spin{to{transform:rotate(360deg)}}
+.wwd-mt-msg{margin:12px 0 0;font-size:14px;line-height:1.5;color:#334a5e}
+/* 結果 */
+.wwd-mt-info{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:0}
+.wwd-mt-info dt{color:#5f7183;font-weight:700}
+.wwd-mt-info dd{margin:0;color:#14324f;overflow-wrap:anywhere}
+.wwd-mt-sec{margin:16px 0 0;font-size:15px;font-weight:800;color:#1f4e79}
+.wwd-mt-list{margin:6px 0 0;padding-left:20px;font-size:15px;line-height:1.5;color:#14324f}
+.wwd-mt-list li{margin:0 0 8px}
+.wwd-mt-list small{display:block;color:#5f7183;font-size:13px}
+.wwd-mt-acts{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.wwd-mt-acts th,.wwd-mt-acts td{border-top:1px solid #e3e9ef;padding:6px 4px;text-align:left;vertical-align:top}
+.wwd-mt-acts th{color:#5f7183;font-weight:700;font-size:12px}
+.wwd-mt-trans{margin:12px 0 0}
+.wwd-mt-trans summary{cursor:pointer;font-weight:800;color:#1f4e79;min-height:36px}
+.wwd-mt-trans pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px;line-height:1.55;color:#14324f;background:#f6f7f9;border-radius:8px;padding:10px;margin:6px 0 0}
+.wwd-mt-links{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.wwd-mt-links a{color:#1f4e79;font-weight:700;font-size:15px}
+.wwd-mt-modal{position:fixed;inset:0;z-index:5000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.wwd-mt-modal[hidden]{display:none}
+.wwd-mt-modal>div{background:#fff;border-radius:12px;padding:18px;max-width:380px;width:100%}
+.wwd-mt-modal p{margin:0 0 6px;font-size:16px;line-height:1.5;color:#14324f}
+@media (max-width:420px){.wwd-mt-people{grid-template-columns:1fr}.wwd-mt-timer{font-size:56px}}
+.wwd-mt-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.wwd-mt-tabs[hidden]{display:none}
+.wwd-mt-tabs button{min-height:38px;border-radius:8px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.wwd-mt-tabs button.is-active{background:#fff;color:#1f4e79;border-color:#fff}
+#wwd-mt-screen .wwd-ci-grid2 label{margin-top:10px}
+#wwd-mt-screen .wwd-ci-grid2 input[type=date]{width:100%;box-sizing:border-box;min-height:44px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid #b8c7d6;border-radius:8px;background:#fff;color:#14324f}
+.wwd-mt-rcard{background:#fff;border:1px solid #dbe4ee;border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.wwd-mt-rcard-top{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+.wwd-mt-rcard h3{margin:0;font-size:16px;color:#14324f;overflow-wrap:anywhere}
+.wwd-mt-rmeta{margin:4px 0 0;font-size:13px;color:#5f7183;overflow-wrap:anywhere}
+.wwd-mt-rlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.wwd-mt-rlinks a,.wwd-mt-rlinks span,.wwd-mt-rlinks button{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:8px;font:inherit;font-size:14px;font-weight:700;text-decoration:none;box-sizing:border-box}
+.wwd-mt-rlinks a{background:#edf5ff;color:#1f4e79;border:1px solid #9bb6ce}
+.wwd-mt-rlinks span{background:#f1f3f5;color:#7b8a99;border:1px dashed #c3cfda}
+.wwd-mt-rlinks button{background:#1f4e79;color:#fff;border:0;cursor:pointer}
+.wwd-mt-rstatus{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:#5f7183}
+
 #wwd-checkin-screen{background:#f6f7f9}
 #wwd-checkin-screen .wwd-check-wrap{max-width:760px}
 .wwd-ci-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
@@ -1012,7 +1110,7 @@ body.wwd-view-check #wwd-lang-toggle .wwd-lang-opt.active{background:#fff;color:
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v37 · 2026-12-02</p>
+<p id="wwd-app-version">版本 v38 · 2026-12-02</p>
 <button type="button" id="wwd-lang-toggle" class="wwd-lang-toggle" aria-label="語言 Language / Idioma">
   <span class="wwd-lang-opt" data-lang="zh">中文</span>
   <span class="wwd-lang-sep" aria-hidden="true">|</span>
@@ -1047,7 +1145,7 @@ body.wwd-view-check #wwd-lang-toggle .wwd-lang-opt.active{background:#fff;color:
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v37</p>
+      <p class="wwd-app-version" id="wwd-login-version">v38</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
@@ -1083,7 +1181,7 @@ body.wwd-view-check #wwd-lang-toggle .wwd-lang-opt.active{background:#fff;color:
       <button type="button" class="wwd-home-btn" id="wwd-btn-xlb-night" data-home-item="xlb_night" data-i18n-en="XLB kitchen night sanitation check" data-i18n-es="Revisión nocturna de higiene de la cocina de xiaolongbao">小籠包廚房夜間衛生檢查</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-inner-kitchen-night" data-home-item="inner_kitchen_night" data-i18n-en="Inner kitchen night sanitation check" data-i18n-es="Revisión nocturna de higiene de la cocina interior">內廚房衛生夜間衛生檢查</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-check-records" data-home-item="check_records" data-i18n-en="Check records" data-i18n-es="Registros de revisión">檢查紀錄</button>
-      <a class="wwd-home-btn" id="wwd-btn-weekly-meeting" data-home-item="weekly_meeting" href="#" target="_blank" rel="noopener" data-i18n-en="Weekly meeting" data-i18n-es="Reunión semanal">每週會議</a>
+      <a class="wwd-home-btn" id="wwd-btn-weekly-meeting" data-home-item="weekly_meeting" href="#" target="_blank" rel="noopener" data-i18n-en="Meeting secretary" data-i18n-es="Secretario de reuniones">會議秘書</a>
       <p class="wwd-home-meeting-status" id="wwd-weekly-meeting-status" role="status" hidden></p>
       <button type="button" class="wwd-home-btn" id="wwd-btn-closing" data-home-item="closing">Totals Report</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-server-tips" data-home-item="server_tips" data-i18n-en="Server tip inquiry" data-i18n-es="Consulta de propinas de meseros">服務生小費查詢</button>
@@ -1175,6 +1273,128 @@ body.wwd-view-check #wwd-lang-toggle .wwd-lang-opt.active{background:#fff;color:
         <p class="wwd-tips-total" id="wwd-tips-total" hidden></p>
     <p class="wwd-tips-status" id="wwd-tips-status" role="status"></p>
     <ul class="wwd-tips-list" id="wwd-tips-list"></ul>
+  </div>
+</div>
+
+<div id="wwd-mt-screen" class="wwd-gate-screen wwd-sticky-page" hidden>
+  <div class="wwd-sticky-bar">
+    <header class="wwd-check-header">
+      <div class="wwd-check-header-top">
+        <div>
+          <p class="wwd-check-kicker" data-i18n-en="Wu Wei Din" data-i18n-es="Wu Wei Din">五味鼎</p>
+          <h1 data-i18n-en="Meeting secretary" data-i18n-es="Secretario de reuniones">會議秘書</h1>
+        </div>
+        <button type="button" class="pbtn wwd-btn-back" id="wwd-mt-back" data-i18n-en="Back to home" data-i18n-es="Volver al inicio">返回主畫面</button>
+      </div>
+      <p class="wwd-mt-who" id="wwd-mt-who"></p>
+      <div class="wwd-mt-tabs" id="wwd-mt-tabs" role="tablist" hidden>
+        <button type="button" id="wwd-mt-tab-record" data-mt-tab="record" class="is-active" role="tab" data-i18n-en="Record" data-i18n-es="Grabar">錄音</button>
+        <button type="button" id="wwd-mt-tab-records" data-mt-tab="records" role="tab" data-i18n-en="Meeting records" data-i18n-es="Registro de reuniones">會議紀錄</button>
+      </div>
+    </header>
+  </div>
+  <div class="wwd-check-wrap">
+    <section id="wwd-mt-setup">
+      <div class="wwd-mt-card">
+        <label for="wwd-mt-name" data-i18n-en="Meeting name (optional)" data-i18n-es="Nombre de la reunión (opcional)">會議名稱（選填）</label>
+        <input type="text" id="wwd-mt-name" maxlength="120" autocomplete="off" data-i18n-en-placeholder="e.g. Weekly managers meeting" data-i18n-es-placeholder="p. ej. Reunión semanal de gerentes" placeholder="例如：每週經理會議">
+        <label for="wwd-mt-store" data-i18n-en="Store" data-i18n-es="Sucursal">店別</label>
+        <select id="wwd-mt-store"></select>
+      </div>
+      <div class="wwd-mt-card">
+        <h2 data-i18n-en="Attendees" data-i18n-es="Asistentes">與會人員</h2>
+        <div class="wwd-mt-tools">
+          <button type="button" class="wwd-mt-link" id="wwd-mt-all" data-i18n-en="Select all" data-i18n-es="Seleccionar todos">全選</button>
+          <button type="button" class="wwd-mt-link" id="wwd-mt-none" data-i18n-en="Clear" data-i18n-es="Borrar">清除</button>
+        </div>
+        <div class="wwd-mt-people" id="wwd-mt-people"></div>
+        <p class="wwd-mt-note" id="wwd-mt-people-note"></p>
+        <label for="wwd-mt-extra" data-i18n-en="Other attendees (separate with commas)" data-i18n-es="Otros asistentes (separe con comas)">其他與會者（用逗號分隔）</label>
+        <input type="text" id="wwd-mt-extra" maxlength="300" autocomplete="off">
+      </div>
+      <div class="wwd-mt-card">
+        <p class="wwd-mt-note" id="wwd-mt-maxnote" style="margin:0"></p>
+        <div class="wwd-mt-err" id="wwd-mt-mic-error" role="alert" hidden>
+          <span id="wwd-mt-mic-error-text"></span>
+        </div>
+        <div id="wwd-mt-mictest" hidden>
+          <p class="wwd-mt-note" id="wwd-mt-mictest-text"></p>
+          <div class="wwd-mt-meter"><i id="wwd-mt-mictest-bar"></i></div>
+          <p class="wwd-mt-note" id="wwd-mt-mictest-format"></p>
+        </div>
+        <p class="wwd-ci-status" id="wwd-mt-setup-status" role="status" style="margin:8px 0 0"></p>
+        <button type="button" class="wwd-mt-btn is-secondary" id="wwd-mt-test" data-i18n-en="Test microphone" data-i18n-es="Probar micrófono">測試麥克風</button>
+        <button type="button" class="wwd-mt-btn wwd-mt-start" id="wwd-mt-start" data-i18n-en="Start recording" data-i18n-es="Iniciar grabación">開始錄音</button>
+      </div>
+      <div class="wwd-mt-card" id="wwd-mt-recent-card" hidden>
+        <h2 data-i18n-en="Recent meetings" data-i18n-es="Reuniones recientes">最近的會議</h2>
+        <div class="wwd-mt-rows" id="wwd-mt-recent"></div>
+      </div>
+    </section>
+    <section id="wwd-mt-records" hidden>
+      <div class="wwd-mt-card">
+        <div class="wwd-ci-grid2">
+          <div>
+            <label for="wwd-mt-f-store" data-i18n-en="Store" data-i18n-es="Sucursal">店別</label>
+            <select id="wwd-mt-f-store"></select>
+          </div>
+          <div>
+            <label for="wwd-mt-f-month" data-i18n-en="Month" data-i18n-es="Mes">月份</label>
+            <select id="wwd-mt-f-month"></select>
+          </div>
+        </div>
+        <div class="wwd-ci-grid2">
+          <div>
+            <label for="wwd-mt-f-from" data-i18n-en="From" data-i18n-es="Desde">從</label>
+            <input type="date" id="wwd-mt-f-from">
+          </div>
+          <div>
+            <label for="wwd-mt-f-to" data-i18n-en="To" data-i18n-es="Hasta">到</label>
+            <input type="date" id="wwd-mt-f-to">
+          </div>
+        </div>
+        <button type="button" class="wwd-mt-btn is-secondary" id="wwd-mt-f-clear" data-i18n-en="Clear filters" data-i18n-es="Borrar filtros">清除篩選</button>
+        <p class="wwd-mt-note" id="wwd-mt-f-count" role="status"></p>
+      </div>
+      <div id="wwd-mt-rec-list"></div>
+    </section>
+    <section id="wwd-mt-record" hidden>
+      <div class="wwd-mt-card wwd-mt-rec">
+        <p class="wwd-mt-rec-state"><span class="wwd-mt-dot"></span><span id="wwd-mt-rec-state" data-i18n-en="Recording" data-i18n-es="Grabando">錄音中</span></p>
+        <p class="wwd-mt-rec-name" id="wwd-mt-rec-name"></p>
+        <div class="wwd-mt-timer" id="wwd-mt-timer" aria-live="off">00:00</div>
+        <p class="wwd-mt-timer-max" id="wwd-mt-timer-max"></p>
+        <div class="wwd-mt-meter"><i id="wwd-mt-level"></i></div>
+        <div class="wwd-mt-banner" id="wwd-mt-warn" hidden></div>
+        <div class="wwd-mt-banner is-count" id="wwd-mt-countdown" hidden></div>
+        <div class="wwd-mt-banner" id="wwd-mt-rec-note" hidden></div>
+        <p class="wwd-mt-upload" id="wwd-mt-upload"></p>
+        <button type="button" class="wwd-mt-btn is-danger" id="wwd-mt-end" data-i18n-en="End recording" data-i18n-es="Terminar grabación">結束錄音</button>
+      </div>
+    </section>
+    <section id="wwd-mt-process" hidden>
+      <div class="wwd-mt-card">
+        <h2 id="wwd-mt-proc-title"></h2>
+        <ol class="wwd-mt-steps" id="wwd-mt-steps"></ol>
+        <p class="wwd-mt-msg" id="wwd-mt-proc-msg" role="status"></p>
+        <div class="wwd-mt-err" id="wwd-mt-proc-err" role="alert" hidden></div>
+        <div id="wwd-mt-proc-actions" hidden>
+          <button type="button" class="wwd-mt-btn" id="wwd-mt-retry" data-i18n-en="Retry" data-i18n-es="Reintentar">重試</button>
+          <button type="button" class="wwd-mt-btn is-secondary" id="wwd-mt-discard" data-i18n-en="Discard this meeting" data-i18n-es="Descartar esta reunión">捨棄這場會議</button>
+        </div>
+      </div>
+    </section>
+    <section id="wwd-mt-result" hidden>
+      <div class="wwd-mt-card" id="wwd-mt-result-body"></div>
+      <button type="button" class="wwd-mt-btn is-secondary" id="wwd-mt-new" data-i18n-en="New meeting" data-i18n-es="Nueva reunión">開新的會議</button>
+    </section>
+  </div>
+  <div class="wwd-mt-modal" id="wwd-mt-modal" hidden>
+    <div role="dialog" aria-modal="true">
+      <p id="wwd-mt-modal-text"></p>
+      <button type="button" class="wwd-mt-btn" id="wwd-mt-modal-yes"></button>
+      <button type="button" class="wwd-mt-btn is-secondary" id="wwd-mt-modal-no"></button>
+    </div>
   </div>
 </div>
 
@@ -2483,10 +2703,10 @@ var WWD_ZH_DICT = {"請先選擇門市":["Please select a store first","Seleccio
 "語音辨識尚未設定，請用鍵盤上的麥克風說話":["Voice recognition is not set up. Use the microphone on your keyboard.","El reconocimiento de voz no está configurado. Use el micrófono de su teclado."],
 "語音辨識失敗，請再試一次或直接打字":["Voice recognition failed. Try again or type.","Falló el reconocimiento de voz. Intente de nuevo o escriba."],
 "錄音格式不正確，請再錄一次":["The recording could not be read. Please record again.","No se pudo leer la grabación. Grabe de nuevo."],
-"每週會議":["Weekly meeting","Reunión semanal"],
-"開啟每週會議":["Open Weekly meeting","Abrir Reunión semanal"],
-"正在開啟每週會議…":["Opening Weekly meeting…","Abriendo Reunión semanal…"],
-"無法開啟每週會議，請再試一次。":["Could not open Weekly meeting. Please try again.","No se pudo abrir Reunión semanal. Inténtelo de nuevo."],
+"會議秘書":["Meeting secretary","Secretario de reuniones"],
+"開啟會議秘書":["Open Meeting secretary","Abrir Secretario de reuniones"],
+"正在開啟會議秘書…":["Opening Meeting secretary…","Abriendo Secretario de reuniones…"],
+"無法開啟會議秘書，請再試一次。":["Could not open Meeting secretary. Please try again.","No se pudo abrir Secretario de reuniones. Inténtelo de nuevo."],
 "瀏覽器擋住了新分頁，請點這個連結（2 分鐘內有效）：":["The browser blocked the new tab. Tap this link (valid for 2 minutes):","El navegador bloqueó la pestaña nueva. Toque este enlace (válido por 2 minutos):"],
 "無法讀取員工名單":["Couldn't read the employee list","No se pudo leer la lista de empleados"],
 "無法讀取登入帳號":["Couldn't read the login accounts","No se pudieron leer las cuentas de acceso"],
@@ -2788,6 +3008,7 @@ function setLang(l){
   relabelCheckItems();
   // v34b-local: JS 產生的中文介面字（狀態、錯誤、報表、儀表板…）依字典翻譯；只改畫面，不改送出的資料。
   try { document.title = wwdZh('五味鼎 每日例行檢查'); } catch (e) {}
+  if (typeof wwdMtRerender_ === 'function') wwdMtRerender_();
   if (typeof wwdLocalizeDom_ === 'function') wwdLocalizeDom_(document.body);
 }
 
@@ -2856,7 +3077,7 @@ function setView_(name){
     });
     return;
   }
-  document.body.classList.remove('wwd-view-login','wwd-view-home','wwd-view-check','wwd-view-evening','wwd-view-placeholder','wwd-view-nightly-closing','wwd-view-audit','wwd-view-restaurant-audit','wwd-view-dashboard','wwd-view-server-tips','wwd-view-checkin','wwd-view-records');
+  document.body.classList.remove('wwd-view-login','wwd-view-home','wwd-view-check','wwd-view-evening','wwd-view-placeholder','wwd-view-nightly-closing','wwd-view-audit','wwd-view-restaurant-audit','wwd-view-dashboard','wwd-view-server-tips','wwd-view-checkin','wwd-view-records','wwd-view-meeting');
   document.body.classList.add('wwd-view-' + name);
   if (typeof meetingPrefetchSync_ === 'function') meetingPrefetchSync_(name);
   if (typeof placeLangToggle_ === 'function') placeLangToggle_(name);
@@ -2884,6 +3105,8 @@ function setView_(name){
   if (records) records.hidden = name !== 'records';
   var checkinScreen = document.getElementById('wwd-checkin-screen');
   if (checkinScreen) checkinScreen.hidden = name !== 'checkin';
+  var meetingScreen = document.getElementById('wwd-mt-screen');
+  if (meetingScreen) meetingScreen.hidden = name !== 'meeting';
   if (name !== 'server-tips' && typeof closeServerTipsPeriodPicker_ === 'function') closeServerTipsPeriodPicker_();
   if (name !== 'restaurant-audit' && typeof stopAllRestaurantAuditPolls_ === 'function') {
     stopAllRestaurantAuditPolls_();
@@ -12585,7 +12808,9 @@ function bindCheckRecords_(){
   });
 }
 
-/* v37：主畫面「每週會議」＝一個真正的連結（<a target="_blank">），點一下直接開新分頁，沒有中間提示。
+/* v38：獨立網站（dailycheck.wuweidinchinesecuisine.com）裡，「會議秘書」按鈕直接切到站內的會議秘書頁面（同一分頁、最上層頁面 → 麥克風可用，沒有彈出視窗）。
+ * 在 Apps Script 版（Google 的 iframe 不給麥克風）才用下面 v37 的連結流程：新分頁開獨立網站，網址帶一次性交接碼與 go=meeting。
+ * v37：主畫面「會議秘書」＝一個真正的連結（<a target="_blank">），點一下直接開新分頁，沒有中間提示。
  * v36b 以前：按鈕被點後先 window.open('') 再等伺服器給交接碼；iPhone Safari（尤其加到主畫面的版本）常回傳 null →
  *   只好顯示「瀏覽器擋住了新分頁，請點這個連結（2 分鐘內有效）」。
  * 現在：主畫面一顯示就先向伺服器要一次性交接碼（createMeetingHandoff，120 秒、只能用一次、伺服器驗證不變），
@@ -12631,6 +12856,7 @@ function meetingPrefetch_(){
   var pre = wwdMeetingPre_;
   if (!pre.active || pre.busy) return;
   if (!canOpenHomeItem_('weekly_meeting') || !hasAppsScript() || !wwdToken) return;
+  if (wwdStandalone_()) return;   // v38：獨立網站裡「會議秘書」是站內頁面，不需要交接碼
   if (document.visibilityState === 'hidden') return;
   if (pre.runs >= WWD_MEETING_MAX_IDLE_RUNS) return;
   pre.busy = true; pre.runs++;
@@ -12673,11 +12899,11 @@ function openWeeklyMeetingSite_(){
   }
   var win = null;
   try { win = window.open('', '_blank'); } catch (e0) { win = null; }
-  weeklyMeetingStatus_(wwdT('正在開啟每週會議…', 'Opening Weekly meeting…', 'Abriendo Reunión semanal…'), false);
+  weeklyMeetingStatus_(wwdT('正在開啟會議秘書…', 'Opening Meeting secretary…', 'Abriendo Secretario de reuniones…'), false);
   runServer_('createMeetingHandoff', [wwdToken], function(res){
     if (!res || !res.ok || !res.url) {
       if (win) { try { win.close(); } catch (e1) {} }
-      weeklyMeetingStatus_(wwdT('無法開啟每週會議，請再試一次。', 'Could not open Weekly meeting. Please try again.', 'No se pudo abrir Reunión semanal. Inténtelo de nuevo.'), true);
+      weeklyMeetingStatus_(wwdT('無法開啟會議秘書，請再試一次。', 'Could not open Meeting secretary. Please try again.', 'No se pudo abrir Secretario de reuniones. Inténtelo de nuevo.'), true);
       return;
     }
     var url = meetingUrlWithLang_(res.url);
@@ -12689,7 +12915,7 @@ function openWeeklyMeetingSite_(){
     } else {
       // 還是被擋：不顯示 2 分鐘連結。把新碼放進連結，請使用者再點一次（原生連結不會被擋）。
       wwdMeetingPre_.url = res.url; wwdMeetingPre_.at = Date.now(); meetingSetHref_(res.url);
-      weeklyMeetingStatus_(wwdT('每週會議已準備好，請再點一次。', 'Weekly meeting is ready. Tap it once more.', 'Reunión semanal lista. Toque una vez más.'), false);
+      weeklyMeetingStatus_(wwdT('會議秘書已準備好，請再點一次。', 'Meeting secretary is ready. Tap it once more.', 'Secretario de reuniones listo. Toque una vez más.'), false);
     }
   }, function(e){
     if (win) { try { win.close(); } catch (e3) {} }
@@ -12699,6 +12925,7 @@ function openWeeklyMeetingSite_(){
 
 function onWeeklyMeetingClick_(ev){
   if (!canOpenHomeItem_('weekly_meeting')) { ev.preventDefault(); showHome(); return; }
+  if (wwdStandalone_()) { ev.preventDefault(); showMeeting_(); return; }
   if (meetingPreFresh_()) {
     // 不呼叫 preventDefault：瀏覽器原生開新分頁（<a target=_blank>）。href 在這一刻補上目前語言。
     meetingSetHref_(wwdMeetingPre_.url);
@@ -12912,11 +13139,19 @@ function bindLang(){
 }
 
 /* v36a-local：交接碼（#h=…）。從 Weekly Meeting 網站或 Apps Script 版換頁過來時不用重新登入；碼 120 秒、只能用一次，網址上不放 token。 */
+var wwdHandoffGo_ = '';
 function wwdTakeHandoffCode_(){
   var code = '';
   try {
-    var m = String(location.hash || '').match(/[#&]h=([A-Za-z0-9]{24,64})/);
+    var hash = String(location.hash || '');
+    var m = hash.match(/[#&]h=([A-Za-z0-9]{24,64})/);
     if (m) code = m[1];
+    if (code) {
+      var g = hash.match(/[#&]go=([a-z]{1,20})/);
+      wwdHandoffGo_ = g ? g[1] : '';
+      var l = hash.match(/[#&]lang=(zh|en|es)\b/);
+      if (l && typeof setLang === 'function') setLang(l[1]);
+    }
     if (code && window.history && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
   } catch (e) { code = ''; }
   return code;
@@ -12931,6 +13166,7 @@ function restoreSession(){
       wwdAccount = { account_id: res.account_id, display_name: res.display_name, role: res.role, storeId: res.storeId || '' };
       applySessionHomeItems_(res);
       showHome();
+      if (wwdHandoffGo_ === 'meeting' && canOpenHomeItem_('weekly_meeting')) showMeeting_();
     }, function(){ restoreSessionFromStorage_(); });
     return;
   }
@@ -12948,6 +13184,844 @@ function restoreSessionFromStorage_(){
     showHome();
   }, function(){});
 }
+
+// ===================== v38 會議秘書（Daily Check 獨立網站內的頁面；最上層頁面，不在 iframe → 麥克風可用）=====================
+// 流程：設定（會議名稱、店別、與會人員、其他與會者）→「開始錄音」（getUserMedia + MediaRecorder，每 30 秒把一段傳到伺服器）
+//   →「結束錄音」→ 先把音檔存進 Drive → 自動轉逐字稿（Gemini）→ 自動產生摘要 → 存成文件並更新索引；每一步有進度，失敗可重試。
+// owner／manager 另有「會議紀錄」分頁（讀索引分頁，三間店，可依店別／月份／日期篩選，附音檔／逐字稿／摘要連結）。
+var WWD_MT_MIMES = ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'];
+var WWD_MT_POLL_MS = 3000;
+var WWD_MT_AUDIO_BPS = 32000;
+var WWD_MT_FATAL = { TOO_LONG: 1, NOT_DRAFT: 1, FORBIDDEN: 1, NOT_FOUND: 1, BAD_MIME: 1, CHUNK_TOO_BIG: 1, ALREADY_ENDED: 1 };
+var wwdMt_ = { perms: null, people: [], peopleState: '', checked: {}, screen: 'setup', tab: 'record', meetingId: '', meeting: null, st: null,
+  rec: null, queue: [], sent: {}, uploading: false, uploaded: 0, lastSeq: 0, mime: '', ending: false, creating: false, createP: null,
+  poll: 0, procInFlight: false, procErr: null, recent: [], records: null, resultFrom: 'setup', micErr: null, fgLost: false, durationMs: 0,
+  retrying: false, backoff: 0, retryTimer: 0, onDrained: null, countdownLeft: null, wake: null, localStep: '', recordsMonth: '' };
+
+function wwdMtEl_(id){ return document.getElementById(id); }
+function wwdMtPad_(n){ return (n < 10 ? '0' : '') + n; }
+function wwdMtMmss_(ms){ var s = Math.max(0, Math.floor(ms / 1000)); return wwdMtPad_(Math.floor(s / 60)) + ':' + wwdMtPad_(s % 60); }
+function wwdMtMaxMin_(){ return (wwdMt_.perms && wwdMt_.perms.maxMin) || 15; }
+function wwdMtWarnMin_(){ return (wwdMt_.perms && wwdMt_.perms.warnMin) || 2; }
+function wwdMtMk_(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function wwdMtSafeUrl_(u){ u = String(u || '').trim(); return /^https:\/\//i.test(u) ? u : ''; }
+function wwdMtStoreLabel_(id, name){ return id === 'all' ? wwdT('全部店', 'All stores', 'Todas las sucursales') : (name || id || ''); }
+
+/* ---- 伺服器呼叫：meetingApi(token, 'meeting.xxx', data) ---- */
+function wwdMtCall_(action, data, cb){
+  runServer_('meetingApi', [wwdToken, action, data || {}], function(res){
+    res = res || { ok: false, code: 'SERVER_ERROR' };
+    if (res.code === 'NO_SESSION') { wwdMtSessionLost_(); return; }
+    cb(res);
+  }, function(err){
+    cb({ ok: false, code: 'NETWORK', error: (err && err.message) || '' });
+  });
+}
+function wwdMtSessionLost_(){
+  wwdMtStopAll_();
+  wwdToken = ''; wwdAccount = null; wwdHomeItems_ = null;
+  try { sessionStorage.removeItem('wwd-daily-check-token'); } catch (e) {}
+  showLogin();
+  var err = document.getElementById('wwd-login-error');
+  if (err) err.textContent = wwdT('登入已過期，請重新登入', 'Your session expired. Please sign in again.', 'Su sesión expiró. Vuelva a iniciar sesión.');
+}
+function wwdMtErrText_(res){
+  var c = (res && res.code) || 'SERVER_ERROR';
+  var map = {
+    FORBIDDEN: wwdT('這個帳號沒有使用會議秘書的權限。', 'This account cannot use Meeting secretary.', 'Esta cuenta no puede usar Secretario de reuniones.'),
+    NETWORK: wwdT('連線失敗，請確認網路後再試一次。', 'Connection failed. Check your network and try again.', 'Falló la conexión. Revise su red e intente de nuevo.'),
+    NOT_FOUND: wwdT('找不到這場會議。', 'Meeting not found.', 'No se encontró la reunión.'),
+    STORE_REQUIRED: wwdT('請選擇店別。', 'Please choose a store.', 'Elija una sucursal.'),
+    NO_AUDIO: wwdT('沒有收到任何錄音資料。', 'No recording data was received.', 'No se recibió ninguna grabación.'),
+    NO_API_KEY: wwdT('尚未設定 Gemini 金鑰（GEMINI_API_KEY），所以還沒有逐字稿和摘要。錄音已經安全儲存；設定金鑰後按「重試」即可。', 'The Gemini key (GEMINI_API_KEY) has not been set, so there is no transcript or summary yet. The recording is saved; set the key, then tap Retry.', 'La clave de Gemini (GEMINI_API_KEY) no está configurada, así que aún no hay transcripción ni resumen. La grabación está guardada; configure la clave y toque Reintentar.'),
+    EMPTY_TRANSCRIPT: wwdT('錄音裡聽不到說話的聲音，沒有產生逐字稿。', 'No speech could be heard in the recording, so no transcript was made.', 'No se oyó voz en la grabación, así que no se generó transcripción.'),
+    DRIVE_SAVE_FAILED: wwdT('音檔存到 Drive 失敗。', 'Could not save the audio to Drive.', 'No se pudo guardar el audio en Drive.'),
+    DOC_FAILED: wwdT('建立文件失敗（逐字稿和摘要已產生，按「重試」會再存一次）。', 'Could not create the documents (transcript and summary are ready; Retry will save them again).', 'No se pudieron crear los documentos (la transcripción y el resumen están listos; Reintentar los guardará de nuevo).'),
+    TOO_LONG: wwdT('會議超過 ' + wwdMtMaxMin_() + ' 分鐘上限。', 'The meeting is over the ' + wwdMtMaxMin_() + '-minute limit.', 'La reunión supera el límite de ' + wwdMtMaxMin_() + ' minutos.')
+  };
+  if (map[c]) return map[c];
+  if (/^GEMINI_HTTP_/.test(c)) return wwdT('Gemini 服務回應錯誤（' + c.replace('GEMINI_HTTP_', '') + '），請稍後按「重試」。', 'The Gemini service returned an error (' + c.replace('GEMINI_HTTP_', '') + '). Tap Retry in a moment.', 'El servicio Gemini devolvió un error (' + c.replace('GEMINI_HTTP_', '') + '). Toque Reintentar en un momento.');
+  return wwdT('發生錯誤（' + c + '），請再試一次。', 'Something went wrong (' + c + '). Please try again.', 'Ocurrió un error (' + c + '). Inténtelo de nuevo.');
+}
+
+/* ---- 畫面切換 ---- */
+function wwdMtShow_(name){
+  var S = wwdMt_;
+  S.screen = name;
+  var map = { setup: 'wwd-mt-setup', records: 'wwd-mt-records', record: 'wwd-mt-record', process: 'wwd-mt-process', result: 'wwd-mt-result' };
+  Object.keys(map).forEach(function(k){ var el = wwdMtEl_(map[k]); if (el) el.hidden = k !== name; });
+  var canRec = !!(S.perms && S.perms.canRecords);
+  var tabs = wwdMtEl_('wwd-mt-tabs');
+  var showTabs = canRec && (name === 'setup' || name === 'records' || name === 'result');
+  if (tabs) tabs.hidden = !showTabs;
+  var tab = name === 'records' ? 'records' : 'record';
+  ['record', 'records'].forEach(function(t){ var b = wwdMtEl_('wwd-mt-tab-' + t); if (b) b.classList.toggle('is-active', t === tab); });
+  var back = wwdMtEl_('wwd-mt-back');
+  if (back) back.hidden = name === 'record' || (name === 'process' && !S.procErr);
+  document.body.setAttribute('data-mt-screen', name);
+  var sc = wwdMtEl_('wwd-mt-screen');
+  if (sc) sc.scrollTop = 0;
+}
+
+function showMeeting_(){
+  if (!canOpenHomeItem_('weekly_meeting')) { showHome(); return; }
+  wwdMtBind_();
+  var S = wwdMt_;
+  if (S.screen === 'record' || S.ending) { setView_('meeting'); return; }
+  S.perms = null; S.people = []; S.peopleState = 'loading'; S.micErr = null; S.records = null;
+  setView_('meeting');
+  wwdMtShow_('setup');
+  wwdMtPaintWho_();
+  wwdMtEl_('wwd-mt-mic-error').hidden = true;
+  wwdMtEl_('wwd-mt-mictest').hidden = true;
+  wwdMtSetupStatus_('');
+  wwdMtPaintAll_();
+  wwdMtCall_('meeting.people', {}, function(res){
+    if (!res.ok) { S.peopleState = 'error'; S.peopleErr = res; wwdMtPaintAll_(); return; }
+    S.perms = res.perms; S.people = res.people || []; S.peopleState = res.partial ? 'partial' : 'ok';
+    wwdMtFillStore_();
+    wwdMtShow_(S.screen);
+    wwdMtPaintAll_();
+  });
+  wwdMtLoadRecent_();
+}
+
+function wwdMtPaintWho_(){
+  var el = wwdMtEl_('wwd-mt-who');
+  if (el) el.textContent = wwdAccount ? (wwdAccount.display_name || wwdAccount.account_id || '') : '';
+}
+
+/* ---- 設定畫面 ---- */
+function wwdMtFillStore_(){
+  var sel = wwdMtEl_('wwd-mt-store'), P = wwdMt_.perms;
+  if (!sel || !P) return;
+  var keep = sel.value;
+  sel.innerHTML = '';
+  var stores = P.stores || [];
+  if (P.isOwner) {
+    stores.forEach(function(s){ var o = document.createElement('option'); o.value = s.id; o.textContent = s.name; sel.appendChild(o); });
+    var all = document.createElement('option'); all.value = 'all'; all.textContent = wwdMtStoreLabel_('all'); sel.appendChild(all);
+    sel.disabled = false;
+    var pre = keep || (typeof selectedStoreId === 'function' ? selectedStoreId() : '') || (stores[0] && stores[0].id) || '';
+    sel.value = pre;
+  } else {
+    var o2 = document.createElement('option'); o2.value = P.storeId || ''; o2.textContent = P.store || wwdT('（尚未指定店別）', '(no store assigned)', '(sin sucursal asignada)'); sel.appendChild(o2);
+    sel.value = P.storeId || ''; sel.disabled = true;
+  }
+}
+function wwdMtVisiblePeople_(){
+  var sel = wwdMtEl_('wwd-mt-store'), st = sel ? sel.value : '';
+  return wwdMt_.people.filter(function(p){ return !p.storeId || !st || st === 'all' || p.storeId === st; });
+}
+function wwdMtPersonKey_(p){ return p.name.toLowerCase() + '|' + (p.storeId || ''); }
+function wwdMtPaintPeople_(){
+  var box = wwdMtEl_('wwd-mt-people'), note = wwdMtEl_('wwd-mt-people-note');
+  if (!box) return;
+  box.innerHTML = '';
+  var S = wwdMt_;
+  if (S.peopleState === 'loading') { note.textContent = wwdT('正在載入人員名單…', 'Loading the people list…', 'Cargando la lista de personas…'); return; }
+  if (S.peopleState === 'error') { note.textContent = wwdT('無法載入人員名單，仍可在下方手動輸入與會者。', 'Could not load the people list. You can still type attendees below.', 'No se pudo cargar la lista. Aún puede escribir los asistentes abajo.'); return; }
+  var list = wwdMtVisiblePeople_();
+  var allStores = (wwdMtEl_('wwd-mt-store') || {}).value === 'all';
+  list.forEach(function(p){
+    var lab = wwdMtMk_('label', 'wwd-mt-person');
+    var cb = document.createElement('input'); cb.type = 'checkbox'; cb.value = p.name;
+    cb.setAttribute('data-key', wwdMtPersonKey_(p));
+    cb.checked = !!S.checked[wwdMtPersonKey_(p)];
+    cb.addEventListener('change', function(){ S.checked[this.getAttribute('data-key')] = this.checked; });
+    var sp = wwdMtMk_('span', '', p.name);
+    if (allStores && p.store) sp.appendChild(wwdMtMk_('small', '', p.store));
+    lab.appendChild(cb); lab.appendChild(sp); box.appendChild(lab);
+  });
+  note.textContent = list.length ? (S.peopleState === 'partial' ? wwdT('部分名單沒有載入（可能少了一些人）。', 'Part of the list could not be loaded (some people may be missing).', 'Parte de la lista no se pudo cargar (pueden faltar personas).') : '')
+    : wwdT('這間店還沒有人員名單，請在下方輸入與會者。', 'No people are listed for this store yet. Type attendees below.', 'Aún no hay personas para esta sucursal. Escriba los asistentes abajo.');
+}
+function wwdMtAttendees_(){
+  var names = [], seen = {};
+  function add(n){ n = String(n || '').replace(/\s+/g, ' ').trim(); var k = n.toLowerCase(); if (n && !seen[k]) { seen[k] = 1; names.push(n); } }
+  var boxes = wwdMtEl_('wwd-mt-people').querySelectorAll('input[type=checkbox]');
+  for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) add(boxes[i].value);
+  String((wwdMtEl_('wwd-mt-extra') || {}).value || '').split(/[,，、;；\n]+/).forEach(add);
+  return names.join(', ');
+}
+function wwdMtSetupStatus_(msg){ var el = wwdMtEl_('wwd-mt-setup-status'); if (el) el.textContent = msg || ''; }
+
+var WWD_MT_STATE_TXT_ = null;
+function wwdMtBadge_(row){
+  var st = row.processState || '', ec = row.errorCode || '';
+  if (row.status === 'saved' || st === 'done') return { t: wwdT('完成', 'Done', 'Listo'), c: 'is-done' };
+  if (st === 'error' && ec === 'NO_API_KEY') return { t: wwdT('逐字稿／摘要待補', 'Transcript/summary pending', 'Transcripción/resumen pendiente'), c: 'is-wait' };
+  if (st === 'error') return { t: wwdT('失敗，可重試', 'Failed – retry', 'Falló – reintentar'), c: 'is-warn' };
+  if (st === 'audio_saved') return { t: wwdT('待處理', 'Pending', 'Pendiente'), c: 'is-wait' };
+  if (st === 'transcribing' || st === 'summarizing' || st === 'saving') return { t: wwdT('處理中', 'Processing', 'Procesando'), c: 'is-wait' };
+  if (st === 'recording') return { t: wwdT('錄音未結束', 'Not ended', 'Sin terminar'), c: 'is-warn' };
+  return { t: wwdT('草稿', 'Draft', 'Borrador'), c: '' };
+}
+function wwdMtLoadRecent_(){
+  wwdMtCall_('meeting.list', { limit: 8 }, function(res){
+    if (!res.ok) return;
+    wwdMt_.recent = res.rows || [];
+    wwdMtPaintRecent_();
+  });
+}
+function wwdMtPaintRecent_(){
+  var box = wwdMtEl_('wwd-mt-recent'), card = wwdMtEl_('wwd-mt-recent-card');
+  if (!box) return;
+  box.innerHTML = '';
+  var rows = wwdMt_.recent || [];
+  card.hidden = !rows.length;
+  rows.forEach(function(r){
+    var row = wwdMtMk_('div', 'wwd-mt-row');
+    var main = wwdMtMk_('button', 'wwd-mt-row-main'); main.type = 'button';
+    main.appendChild(wwdMtMk_('b', '', r.name || r.meetingId));
+    main.appendChild(wwdMtMk_('small', '', (r.date || '') + (r.startTime ? ' ' + r.startTime : '') + ' · ' + wwdMtStoreLabel_(r.storeId, r.store)));
+    main.addEventListener('click', function(){ wwdMtOpen_(r.meetingId, 'setup'); });
+    var b = wwdMtBadge_(r);
+    row.appendChild(main); row.appendChild(wwdMtMk_('span', 'wwd-mt-badge ' + b.c, b.t));
+    box.appendChild(row);
+  });
+}
+
+/* ---- 麥克風 ---- */
+function wwdMtMicSupported_(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined'); }
+function wwdMtPickMime_(){
+  if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') return '';
+  for (var i = 0; i < WWD_MT_MIMES.length; i++) { try { if (MediaRecorder.isTypeSupported(WWD_MT_MIMES[i])) return WWD_MT_MIMES[i]; } catch (e) {} }
+  return '';
+}
+function wwdMtOpenMic_(){
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { var e = new Error('getUserMedia not supported'); e.name = 'NotSupported'; return Promise.reject(e); }
+  return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
+}
+function wwdMtMeter_(stream, onLevel){
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return { stop: function(){}, peak: function(){ return 0; } };
+  var ctx = new AC(), src = ctx.createMediaStreamSource(stream), an = ctx.createAnalyser();
+  an.fftSize = 1024; src.connect(an);
+  var buf = new Uint8Array(an.fftSize), peak = 0, tm = 0, alive = true;
+  function loop(){
+    if (!alive) return;
+    an.getByteTimeDomainData(buf);
+    var sum = 0;
+    for (var i = 0; i < buf.length; i++) { var v = (buf[i] - 128) / 128; sum += v * v; }
+    var lvl = Math.min(1, Math.sqrt(sum / buf.length) * 4);
+    if (lvl > peak) peak = lvl;
+    if (onLevel) onLevel(lvl);
+    tm = setTimeout(loop, 80);
+  }
+  if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+  loop();
+  return { stop: function(){ alive = false; clearTimeout(tm); try { src.disconnect(); } catch (e) {} try { ctx.close(); } catch (e2) {} }, peak: function(){ return peak; } };
+}
+function wwdMtMicErrText_(err){
+  var name = (err && err.name) || 'Error';
+  if (name === 'NotAllowedError' || name === 'PermissionDeniedError') return wwdT('麥克風被拒絕（' + name + '）。請到瀏覽器／iPhone 設定允許這個網站使用麥克風，然後按「再試一次」。', 'Microphone access was blocked (' + name + '). Allow microphone access for this site in your browser/iPhone settings, then tap Try again.', 'Se denegó el permiso del micrófono (' + name + '). Permita el acceso al micrófono para este sitio en los ajustes y toque Intentar de nuevo.');
+  if (name === 'NotFoundError' || name === 'DevicesNotFoundError' || name === 'OverconstrainedError') return wwdT('找不到麥克風（' + name + '）。請確認裝置有麥克風，再按「再試一次」。', 'No microphone was found (' + name + '). Check the device has a microphone, then tap Try again.', 'No se encontró un micrófono (' + name + '). Verifique que el dispositivo tenga micrófono y toque Intentar de nuevo.');
+  if (name === 'NotReadableError' || name === 'TrackStartError' || name === 'AbortError') return wwdT('麥克風正被別的 App 使用或無法啟動（' + name + '）。請關掉其他錄音 App 後再試一次。', 'The microphone is in use by another app or could not start (' + name + '). Close other recording apps and try again.', 'El micrófono está en uso por otra app o no pudo iniciar (' + name + '). Cierre otras apps de grabación e intente de nuevo.');
+  if (name === 'SecurityError') return wwdT('這個頁面不允許使用麥克風（' + name + '）。請直接開啟 Daily Check 網站（不要在內嵌視窗裡）。', 'Microphone access is not allowed on this page (' + name + '). Open the Daily Check site directly (not inside an embedded window).', 'No se permite el micrófono en esta página (' + name + '). Abra el sitio de Daily Check directamente (no en una ventana incrustada).');
+  if (name === 'NotSupported') return wwdT('這個瀏覽器不支援錄音（getUserMedia／MediaRecorder）。請改用 iPhone Safari 或 Chrome 的最新版。', 'This browser does not support recording (getUserMedia/MediaRecorder). Use the latest iPhone Safari or Chrome.', 'Este navegador no admite grabación (getUserMedia/MediaRecorder). Use la última versión de Safari en iPhone o Chrome.');
+  return wwdT('無法啟動麥克風（' + name + '）。請再試一次。', 'Could not start the microphone (' + name + '). Please try again.', 'No se pudo iniciar el micrófono (' + name + '). Inténtelo de nuevo.');
+}
+function wwdMtShowMicError_(err){
+  wwdMt_.micErr = err;
+  var box = wwdMtEl_('wwd-mt-mic-error');
+  wwdMtEl_('wwd-mt-mic-error-text').textContent = wwdMtMicErrText_(err);
+  box.hidden = false;
+}
+function wwdMtDiag_(event, extra){
+  var S = wwdMt_;
+  if (!S.meetingId) return;
+  var d = { event: event, userAgent: navigator.userAgent, mimeType: wwdMtPickMime_() || '', topLevel: window.top === window };
+  var o = {}; WWD_MT_MIMES.forEach(function(m){ try { o[m] = typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported ? MediaRecorder.isTypeSupported(m) : false; } catch (e) { o[m] = false; } });
+  d.message = JSON.stringify(o);
+  Object.keys(extra || {}).forEach(function(k){ d[k] = extra[k]; });
+  wwdMtCall_('meeting.diag', { meetingId: S.meetingId, diag: d }, function(){});
+}
+function wwdMtRunMicTest_(){
+  var box = wwdMtEl_('wwd-mt-mictest');
+  wwdMtEl_('wwd-mt-mic-error').hidden = true; wwdMt_.micErr = null;
+  box.hidden = false;
+  wwdMtEl_('wwd-mt-mictest-text').textContent = wwdT('測試中…請對著手機說話 3 秒', 'Testing… speak into the phone for 3 seconds', 'Probando… hable al teléfono durante 3 segundos');
+  wwdMtEl_('wwd-mt-mictest-bar').style.width = '0%';
+  wwdMtEl_('wwd-mt-mictest-format').textContent = '';
+  wwdMtOpenMic_().then(function(stream){
+    var meter = wwdMtMeter_(stream, function(l){ wwdMtEl_('wwd-mt-mictest-bar').style.width = Math.round(l * 100) + '%'; });
+    setTimeout(function(){
+      var p = Math.round(meter.peak() * 100);
+      meter.stop(); stream.getTracks().forEach(function(t){ try { t.stop(); } catch (e) {} });
+      wwdMtEl_('wwd-mt-mictest-text').textContent = p >= 3
+        ? wwdT('麥克風正常（最大音量 ' + p + '%）。', 'Microphone works (peak level ' + p + '%).', 'El micrófono funciona (nivel máximo ' + p + '%).')
+        : wwdT('麥克風有開，但幾乎沒聽到聲音（最大音量 ' + p + '%）。請靠近一點或檢查靜音。', 'The microphone is on but heard almost nothing (peak ' + p + '%). Move closer or check mute.', 'El micrófono está activo pero casi no oyó nada (máx. ' + p + '%). Acérquese o revise el silencio.');
+      wwdMtEl_('wwd-mt-mictest-format').textContent = wwdT('錄音格式：', 'Recording format: ', 'Formato de grabación: ') + (wwdMtPickMime_() || '—');
+    }, 3000);
+  }, function(err){ box.hidden = true; wwdMtShowMicError_(err); });
+}
+
+/* ---- 開始錄音 ---- */
+function wwdMtStart_(){
+  var S = wwdMt_;
+  if (S.screen !== 'setup' || S.starting) return;
+  S.openFrom = 'setup';
+  var P = S.perms;
+  if (!P) { wwdMtSetupStatus_(wwdT('資料還在載入，請稍等一下再按。', 'Still loading; wait a moment and tap again.', 'Aún cargando; espere un momento y toque de nuevo.')); return; }
+  if (!P.canCreate) { wwdMtSetupStatus_(wwdMtErrText_({ code: 'FORBIDDEN' })); return; }
+  var storeId = (wwdMtEl_('wwd-mt-store') || {}).value || '';
+  if (!storeId) { wwdMtSetupStatus_(wwdMtErrText_({ code: 'STORE_REQUIRED' })); return; }
+  wwdMtSetupStatus_('');
+  wwdMtEl_('wwd-mt-mic-error').hidden = true; S.micErr = null;
+  var payload = { name: (wwdMtEl_('wwd-mt-name').value || '').trim(), storeId: storeId, attendees: wwdMtAttendees_() };
+  S.starting = true;
+  var mime = wwdMtPickMime_();
+  var maxMs = wwdMtMaxMin_() * 60000;
+  // getUserMedia 必須在使用者點擊的這一刻發出（iPhone Safari）→ 先開麥克風，成功後才建立會議紀錄
+  wwdMtOpenMic_().then(function(stream){
+    S.starting = false;
+    S.queue = []; S.sent = {}; S.uploaded = 0; S.lastSeq = 0; S.ending = false; S.fgLost = false; S.countdownLeft = null; S.warned = false; S.procErr = null; S.localStopped = false;
+    S.meetingId = ''; S.meeting = null; S.st = null; S.creating = true; S.durationMs = 0; S.retrying = false; S.backoff = 0;
+    var opts = { audioBitsPerSecond: WWD_MT_AUDIO_BPS };
+    if (mime) opts.mimeType = mime;
+    var mr;
+    try { mr = new MediaRecorder(stream, opts); } catch (e) { try { mr = new MediaRecorder(stream); } catch (e2) { stream.getTracks().forEach(function(t){ t.stop(); }); wwdMtShowMicError_(e2); return; } }
+    var rec = { stream: stream, mr: mr, mime: mr.mimeType || mime || 'audio/webm', startedAt: Date.now(), seq: 0, state: 'recording', maxMs: maxMs };
+    S.rec = rec; S.mime = rec.mime;
+    mr.ondataavailable = function(ev){
+      if (ev.data && ev.data.size > 0) {
+        rec.seq++; S.lastSeq = rec.seq;
+        var item = { segment: 1, seq: rec.seq, blob: ev.data, elapsedMs: Date.now() - rec.startedAt, mime: rec.mime };
+        S.sent['1-' + rec.seq] = item; S.queue.push(item); wwdMtPump_();
+      }
+    };
+    rec.stopped = new Promise(function(res){ mr.onstop = function(){ res(); }; });
+    mr.start(P.chunkMs || 30000);
+    rec.elapsed = function(){ return rec.state === 'recording' ? Date.now() - rec.startedAt : (rec.endedMs || 0); };
+    rec.meter = wwdMtMeter_(stream, function(l){ var b = wwdMtEl_('wwd-mt-level'); if (b) b.style.width = Math.round(l * 100) + '%'; });
+    rec.tick = setInterval(wwdMtTick_, 250);
+    wwdMtEl_('wwd-mt-warn').hidden = true; wwdMtEl_('wwd-mt-countdown').hidden = true; wwdMtEl_('wwd-mt-rec-note').hidden = true;
+    wwdMtEl_('wwd-mt-timer').textContent = '00:00';
+    wwdMtEl_('wwd-mt-rec-name').textContent = payload.name || '';
+    wwdMtShow_('record'); wwdMtPaintAll_(); wwdMtWake_(true);
+    // 建立會議紀錄（錄音已經開始；分段先排隊，建立完成再上傳）
+    wwdMtCall_('meeting.create', payload, function(res){
+      S.creating = false;
+      if (!res.ok || !res.meeting) { wwdMtAbortRecording_(wwdMtErrText_(res)); return; }
+      S.meetingId = res.meeting.meetingId; S.meeting = res.meeting;
+      wwdMtEl_('wwd-mt-rec-name').textContent = res.meeting.name || '';
+      wwdMtPump_();
+    });
+  }, function(err){
+    S.starting = false;
+    wwdMtShowMicError_(err);
+    // 診斷：建立一筆草稿記錄錯誤與環境，然後立刻捨棄（診斷內容仍留在索引分頁的 diag 欄）
+    wwdMtCall_('meeting.create', payload, function(res){
+      if (!res.ok || !res.meeting) return;
+      var id = res.meeting.meetingId, was = S.meetingId;
+      S.meetingId = id;
+      wwdMtDiag_('record_start_error', { error: (err && err.name) || 'Error', message: String((err && err.message) || '').slice(0, 180) });
+      S.meetingId = was;
+      setTimeout(function(){ wwdMtCall_('meeting.discard', { meetingId: id }, function(){}); }, 1500);
+    });
+  });
+}
+function wwdMtAbortRecording_(msg){
+  var S = wwdMt_;
+  var rec = S.rec;
+  S.rec = null; S.queue = []; S.sent = {};
+  if (rec) wwdMtStopRec_(rec).then(function(){});
+  wwdMtWake_(false);
+  wwdMtShow_('setup');
+  wwdMtSetupStatus_(msg);
+}
+function wwdMtStopRec_(rec){
+  if (rec.state === 'stopped') return Promise.resolve();
+  rec.endedMs = Date.now() - rec.startedAt; rec.state = 'stopping';
+  clearInterval(rec.tick);
+  try { if (rec.mr && rec.mr.state !== 'inactive') rec.mr.stop(); } catch (e) {}
+  return rec.stopped.then(function(){
+    rec.state = 'stopped';
+    if (rec.meter) rec.meter.stop();
+    if (rec.stream) rec.stream.getTracks().forEach(function(t){ try { t.stop(); } catch (e) {} });
+  });
+}
+function wwdMtTick_(){
+  var S = wwdMt_, rec = S.rec;
+  if (!rec || rec.state !== 'recording') return;
+  var el = rec.elapsed();
+  wwdMtEl_('wwd-mt-timer').textContent = wwdMtMmss_(el);
+  var warnAt = rec.maxMs - wwdMtWarnMin_() * 60000;
+  if (!S.warned && el >= warnAt) { S.warned = true; wwdMtBeep_(); }
+  if (S.warned) { var w = wwdMtEl_('wwd-mt-warn'); w.hidden = false; w.textContent = wwdT('再過 ' + wwdMtWarnMin_() + ' 分鐘就會自動結束錄音（上限 ' + wwdMtMaxMin_() + ' 分鐘）。', 'Recording will stop automatically in ' + wwdMtWarnMin_() + ' minutes (limit ' + wwdMtMaxMin_() + ' minutes).', 'La grabación se detendrá automáticamente en ' + wwdMtWarnMin_() + ' minutos (límite ' + wwdMtMaxMin_() + ' minutos).'); }
+  var left = rec.maxMs - el;
+  if (left <= 30000) { S.countdownLeft = Math.max(0, Math.ceil(left / 1000)); var c = wwdMtEl_('wwd-mt-countdown'); c.hidden = false; c.textContent = wwdT('自動結束倒數 ' + S.countdownLeft + ' 秒', 'Stopping automatically in ' + S.countdownLeft + ' s', 'Se detendrá en ' + S.countdownLeft + ' s'); }
+  if (el >= rec.maxMs && !S.ending) wwdMtEnd_(true);
+}
+function wwdMtBeep_(){
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    var ctx = new AC(), o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = 880; g.gain.value = 0.15; o.connect(g); g.connect(ctx.destination);
+    o.start(); setTimeout(function(){ o.stop(); ctx.close(); }, 250);
+  } catch (e) {}
+  try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e2) {}
+}
+function wwdMtWake_(on){
+  try {
+    if (on && navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request('screen').then(function(l){ wwdMt_.wake = l; }, function(){});
+    if (!on && wwdMt_.wake) { wwdMt_.wake.release(); wwdMt_.wake = null; }
+  } catch (e) {}
+}
+
+/* ---- 上傳佇列 ---- */
+function wwdMtBlobToB64_(blob){
+  return new Promise(function(res, rej){
+    var r = new FileReader();
+    r.onload = function(){ var s = String(r.result || ''); res(s.slice(s.indexOf(',') + 1)); };
+    r.onerror = function(){ rej(r.error); };
+    r.readAsDataURL(blob);
+  });
+}
+function wwdMtPump_(){
+  var S = wwdMt_;
+  if (!S.meetingId || S.uploading) { wwdMtPaintUpload_(); return; }
+  if (!S.queue.length) { wwdMtPaintUpload_(); if (S.onDrained) { var f = S.onDrained; S.onDrained = null; f(); } return; }
+  var item = S.queue[0];
+  S.uploading = true; wwdMtPaintUpload_();
+  wwdMtBlobToB64_(item.blob).then(function(b64){
+    wwdMtCall_('meeting.chunk', { meetingId: S.meetingId, segment: item.segment, seq: item.seq, mime: item.mime, data: b64, elapsedMs: item.elapsedMs }, function(res){
+      S.uploading = false;
+      if (res.ok) { S.queue.shift(); S.uploaded++; S.retrying = false; S.backoff = 0; }
+      else if (WWD_MT_FATAL[res.code]) { S.queue.shift(); S.lastError = res.code; }
+      else { S.retrying = true; S.backoff = Math.min(15000, (S.backoff || 1000) * 2); clearTimeout(S.retryTimer); S.retryTimer = setTimeout(wwdMtPump_, S.backoff); wwdMtPaintUpload_(); return; }
+      wwdMtPaintUpload_();
+      wwdMtPump_();
+    });
+  }, function(){ S.uploading = false; S.queue.shift(); wwdMtPump_(); });
+}
+function wwdMtWaitDrained_(){
+  var S = wwdMt_;
+  return new Promise(function(res){
+    if (!S.queue.length && !S.uploading) return res();
+    S.onDrained = res; wwdMtPump_();
+  });
+}
+function wwdMtWaitCreated_(){
+  var S = wwdMt_;
+  return new Promise(function(res){
+    (function chk(){ if (S.meetingId || !S.creating) return res(); setTimeout(chk, 150); })();
+  });
+}
+function wwdMtPaintUpload_(){
+  var S = wwdMt_, pend = S.queue.length + (S.uploading ? 1 : 0);
+  var txt = S.retrying ? wwdT('網路不穩，正在重試上傳…', 'Network unstable, retrying upload…', 'Red inestable, reintentando la subida…')
+    : wwdT('已上傳 ' + S.uploaded + ' 段，等待 ' + pend + ' 段', 'Uploaded ' + S.uploaded + ' parts, ' + pend + ' waiting', 'Subidas ' + S.uploaded + ' partes, ' + pend + ' en espera');
+  var el = wwdMtEl_('wwd-mt-upload'); if (el) el.textContent = txt;
+}
+
+/* ---- 結束錄音 → 存音檔 → 自動處理 ---- */
+function wwdMtConfirm_(text, yesText, noText){
+  return new Promise(function(res){
+    wwdMtEl_('wwd-mt-modal-text').textContent = text;
+    wwdMtEl_('wwd-mt-modal-yes').textContent = yesText;
+    wwdMtEl_('wwd-mt-modal-no').textContent = noText;
+    var m = wwdMtEl_('wwd-mt-modal'); m.hidden = false;
+    function done(v){ m.hidden = true; wwdMtEl_('wwd-mt-modal-yes').onclick = null; wwdMtEl_('wwd-mt-modal-no').onclick = null; res(v); }
+    wwdMtEl_('wwd-mt-modal-yes').onclick = function(){ done(true); };
+    wwdMtEl_('wwd-mt-modal-no').onclick = function(){ done(false); };
+  });
+}
+function wwdMtEnd_(auto){
+  var S = wwdMt_;
+  if (S.ending) return;
+  var go = function(){
+    if (S.ending) return;
+    S.ending = true;
+    var r = S.rec;
+    S.procErr = null; S.localStopped = true; S.st = { state: 'ending' };
+    wwdMtShow_('process'); S.localStep = 'audio'; wwdMtPaintProcess_();
+    (r ? wwdMtStopRec_(r) : Promise.resolve()).then(function(){
+      wwdMtWake_(false);
+      S.durationMs = r ? Math.min(r.endedMs || r.elapsed(), (wwdMtMaxMin_() * 60000)) : 0;
+      S.rec = null;
+      wwdMtFinish_(0);
+    });
+  };
+  if (auto) return go();
+  wwdMtConfirm_(wwdT('確定要結束錄音嗎？結束後會自動轉成逐字稿並產生摘要。', 'End the recording? A transcript and summary will be made automatically.', '¿Terminar la grabación? Se creará automáticamente una transcripción y un resumen.'),
+    wwdT('結束錄音', 'End recording', 'Terminar grabación'), wwdT('繼續錄音', 'Keep recording', 'Seguir grabando')).then(function(y){ if (y) go(); });
+}
+function wwdMtFinish_(attempt){
+  var S = wwdMt_;
+  S.localStep = 'audio'; S.procErr = null; wwdMtPaintProcess_();
+  wwdMtWaitCreated_().then(function(){
+    if (!S.meetingId) { S.ending = false; return wwdMtProcFail_({ code: 'SERVER_ERROR' }, 'audio'); }
+    return wwdMtWaitDrained_().then(function(){
+      var expected = {}; if (S.lastSeq) expected['1'] = S.lastSeq;
+      wwdMtCall_('meeting.end', { meetingId: S.meetingId, expected: expected, durationMs: S.durationMs }, function(res){
+        if (res.code === 'MISSING_CHUNKS' && attempt < 3) {
+          (res.missing || []).forEach(function(x){ var it = S.sent[x.segment + '-' + x.seq]; if (it) S.queue.push(it); });
+          return wwdMtFinish_(attempt + 1);
+        }
+        if (!res.ok) { S.ending = false; return wwdMtProcFail_(res, 'audio'); }
+        S.localStep = ''; S.st = { state: 'audio_saved', hasAudioSaved: true };
+        wwdMtRunProcess_();
+      });
+    });
+  });
+}
+
+/* ---- 處理進度（轉逐字稿 → 摘要 → 文件）---- */
+function wwdMtSteps_(){
+  return [
+    ['audio', wwdT('儲存音檔', 'Save the audio', 'Guardar el audio')],
+    ['stt', wwdT('轉成逐字稿', 'Transcribe', 'Transcribir')],
+    ['summary', wwdT('產生會議摘要', 'Write the summary', 'Redactar el resumen')],
+    ['doc', wwdT('存成文件並更新紀錄', 'Save documents and update the record', 'Guardar documentos y actualizar el registro')]
+  ];
+}
+function wwdMtStepStates_(){
+  var S = wwdMt_, st = S.st || {}, out = {};
+  var order = ['audio', 'stt', 'summary', 'doc'];
+  var audioDone = !!st.hasAudioSaved || st.state === 'done';
+  out.audio = audioDone ? 'done' : 'pending';
+  out.stt = (st.hasTranscript || st.state === 'done') ? 'done' : 'pending';
+  out.summary = (st.hasSummary || st.state === 'done') ? 'done' : 'pending';
+  out.doc = st.state === 'done' ? 'done' : 'pending';
+  var active = '';
+  if (S.localStep) active = S.localStep;
+  else if (st.state === 'transcribing') active = 'stt';
+  else if (st.state === 'summarizing') active = 'summary';
+  else if (st.state === 'saving') active = 'doc';
+  else if (st.state === 'audio_saved' && S.procInFlight) active = out.stt === 'done' ? (out.summary === 'done' ? 'doc' : 'summary') : 'stt';
+  if (active) out[active] = 'active';
+  if (S.procErr) {
+    var stage = S.procErr.stage === 'key' ? 'stt' : (S.procErr.stage || 'stt');
+    if (order.indexOf(stage) < 0) stage = 'stt';
+    out[stage] = 'error';
+  }
+  return out;
+}
+function wwdMtPaintProcess_(){
+  var S = wwdMt_, ol = wwdMtEl_('wwd-mt-steps');
+  if (!ol) return;
+  wwdMtEl_('wwd-mt-proc-title').textContent = (S.meeting && S.meeting.name) ? S.meeting.name : wwdT('正在處理會議', 'Processing the meeting', 'Procesando la reunión');
+  var states = wwdMtStepStates_();
+  ol.innerHTML = '';
+  wwdMtSteps_().forEach(function(s){
+    var li = wwdMtMk_('li', 'wwd-mt-step is-' + states[s[0]]);
+    li.setAttribute('data-step', s[0]); li.setAttribute('data-state', states[s[0]]);
+    var mark = states[s[0]] === 'done' ? '✓' : (states[s[0]] === 'error' ? '!' : '');
+    li.appendChild(wwdMtMk_('i', '', mark));
+    li.appendChild(wwdMtMk_('span', '', s[1]));
+    ol.appendChild(li);
+  });
+  var msg = wwdMtEl_('wwd-mt-proc-msg'), err = wwdMtEl_('wwd-mt-proc-err'), act = wwdMtEl_('wwd-mt-proc-actions');
+  if (S.procErr) {
+    msg.textContent = '';
+    err.hidden = false; err.textContent = S.procErr.text;
+    act.hidden = false;
+    wwdMtEl_('wwd-mt-retry').hidden = !S.procErr.canRetry;
+    wwdMtEl_('wwd-mt-retry').textContent = S.procErr.retryLabel || wwdT('重試', 'Retry', 'Reintentar');
+  } else {
+    err.hidden = true; act.hidden = true;
+    msg.textContent = S.localStep === 'audio'
+      ? wwdT('正在把錄音傳到伺服器並存進 Drive…（' + S.uploaded + ' 段已上傳，請不要關閉這個畫面）', 'Uploading the recording and saving it to Drive… (' + S.uploaded + ' parts uploaded; please keep this screen open)', 'Subiendo la grabación y guardándola en Drive… (' + S.uploaded + ' partes subidas; mantenga esta pantalla abierta)')
+      : wwdT('音檔已儲存。正在自動處理，請稍候（可能需要一兩分鐘）…', 'The audio is saved. Processing automatically; this can take a minute or two…', 'El audio está guardado. Procesando automáticamente; puede tardar uno o dos minutos…');
+  }
+  var back = wwdMtEl_('wwd-mt-back');
+  if (back && S.screen === 'process') back.hidden = !S.procErr;
+}
+function wwdMtProcFail_(res, stageHint){
+  var S = wwdMt_;
+  var stage = res.stage || stageHint || 'stt';
+  var text = wwdMtErrText_(res);
+  var canRetry = true;
+  S.procErr = { stage: stage, code: res.code || res.errorCode || '', text: text, canRetry: canRetry };
+  S.localStep = '';
+  wwdMtStopPoll_();
+  wwdMtShow_('process');
+  wwdMtPaintProcess_();
+}
+function wwdMtStopPoll_(){ if (wwdMt_.poll) { clearInterval(wwdMt_.poll); wwdMt_.poll = 0; } }
+function wwdMtApplyStatus_(r){
+  var S = wwdMt_;
+  S.st = { state: r.state, hasAudioSaved: r.hasAudioSaved != null ? r.hasAudioSaved : (S.st && S.st.hasAudioSaved), hasTranscript: !!r.hasTranscript, hasSummary: !!r.hasSummary, status: r.status, errorStage: r.errorStage, errorCode: r.errorCode };
+}
+function wwdMtRunProcess_(){
+  var S = wwdMt_, id = S.meetingId;
+  S.procErr = null; S.procInFlight = true; S.localStep = '';
+  wwdMtShow_('process'); wwdMtPaintProcess_();
+  wwdMtStopPoll_();
+  var finished = false;
+  function toResult(){
+    if (finished) return; finished = true;
+    wwdMtStopPoll_(); S.procInFlight = false; S.ending = false;
+    wwdMtCall_('meeting.get', { meetingId: id }, function(g){
+      if (!g.ok) return wwdMtProcFail_(g, 'doc');
+      wwdMtShowResult_(g.meeting, S.openFrom || 'setup');
+    });
+  }
+  S.poll = setInterval(function(){
+    wwdMtCall_('meeting.status', { meetingId: id }, function(r){
+      if (!r.ok || finished || S.meetingId !== id) return;
+      wwdMtApplyStatus_(r);
+      if (r.state === 'done' || r.status === 'saved') return toResult();
+      if (r.state === 'error' && !S.procInFlight) { wwdMtProcFail_({ code: r.errorCode, stage: r.errorStage }, r.errorStage); return; }
+      wwdMtPaintProcess_();
+    });
+  }, WWD_MT_POLL_MS);
+  wwdMtCall_('meeting.process', { meetingId: id }, function(res){
+    if (S.meetingId !== id || finished) return;
+    if (res.ok && res.state === 'done') return toResult();
+    if (res.ok && res.busy) return;                        // 別的請求正在處理 → 繼續輪詢
+    S.procInFlight = false; S.ending = false;
+    if (res.code === 'NETWORK') { wwdMtProcFail_(res, S.st && S.st.errorStage ? S.st.errorStage : 'stt'); return; }
+    wwdMtApplyStatus_({ state: 'error', hasAudioSaved: true, hasTranscript: S.st && S.st.hasTranscript, hasSummary: S.st && S.st.hasSummary });
+    wwdMtProcFail_(res, res.stage);
+  });
+}
+function wwdMtRetry_(){
+  var S = wwdMt_;
+  if (!S.meetingId) return;
+  var needsAudio = !(S.st && S.st.hasAudioSaved);
+  S.procErr = null;
+  if (needsAudio) { S.ending = true; wwdMtFinish_(0); return; }
+  wwdMtRunProcess_();
+}
+function wwdMtDiscard_(){
+  var S = wwdMt_;
+  if (!S.meetingId) return;
+  wwdMtConfirm_(wwdT('確定要捨棄這場會議嗎？已存到 Drive 的錄音檔不會被刪除。', 'Discard this meeting? Audio already saved to Drive is not deleted.', '¿Descartar esta reunión? El audio ya guardado en Drive no se elimina.'),
+    wwdT('捨棄', 'Discard', 'Descartar'), wwdT('取消', 'Cancel', 'Cancelar')).then(function(y){
+    if (!y) return;
+    wwdMtCall_('meeting.discard', { meetingId: S.meetingId }, function(){
+      wwdMtStopPoll_(); S.meetingId = ''; S.meeting = null; S.st = null; S.procErr = null; S.ending = false; S.procInFlight = false;
+      wwdMtBackToSetup_();
+    });
+  });
+}
+
+/* ---- 開啟一場已存在的會議（最近的會議／會議紀錄）---- */
+function wwdMtOpen_(id, from){
+  var S = wwdMt_;
+  wwdMtCall_('meeting.get', { meetingId: id }, function(res){
+    if (!res.ok) { if (S.screen === 'setup') wwdMtSetupStatus_(wwdMtErrText_(res)); return; }
+    var m = res.meeting;
+    S.meetingId = m.meetingId; S.meeting = m; S.ending = false; S.procInFlight = false; S.localStep = ''; S.localStopped = false; S.openFrom = from || 'setup';
+    if (m.status === 'saved') return wwdMtShowResult_(m, from);
+    S.st = { state: m.processState, hasAudioSaved: m.hasAudioSaved, hasTranscript: m.hasTranscript, hasSummary: m.hasSummary, errorStage: m.errorStage, errorCode: m.errorCode };
+    var busy = m.processState === 'transcribing' || m.processState === 'summarizing' || m.processState === 'saving';
+    if (m.hasAudioSaved) {
+      S.procErr = busy ? null : { stage: m.errorStage || '', code: m.errorCode, text: m.errorCode ? wwdMtErrText_({ code: m.errorCode }) : wwdT('這場會議的音檔已儲存，但還沒有處理完成。按「重試」繼續。', 'The audio is saved, but processing is not finished. Tap Retry to continue.', 'El audio está guardado, pero el procesamiento no terminó. Toque Reintentar para continuar.'), canRetry: true };
+      if (busy) { wwdMtRunProcess_(); return; }
+    } else if (m.chunkCount > 0) {
+      S.procErr = { stage: 'audio', code: '', canRetry: true, retryLabel: wwdT('儲存已錄到的音檔並處理', 'Save the recorded audio and process it', 'Guardar el audio grabado y procesarlo'),
+        text: wwdT('這場會議的錄音沒有正常結束（已上傳 ' + m.chunkCount + ' 段）。可以把已錄到的部分存起來並繼續處理。', 'This recording did not end normally (' + m.chunkCount + ' parts uploaded). You can save what was recorded and continue.', 'Esta grabación no terminó con normalidad (' + m.chunkCount + ' partes subidas). Puede guardar lo grabado y continuar.') };
+    } else {
+      S.procErr = { stage: 'audio', code: '', canRetry: false, text: wwdT('這場會議沒有錄到任何音檔。', 'No audio was recorded for this meeting.', 'No se grabó audio para esta reunión.') };
+    }
+    wwdMtShow_('process'); wwdMtPaintProcess_();
+  });
+}
+
+/* ---- 結果 ---- */
+function wwdMtPair_(p){
+  var zh = p.zh || '', en = p.en || '';
+  var primaryZh = (wwdLang || 'zh') === 'zh';
+  return primaryZh ? { main: zh || en, sub: zh && en && en !== zh ? en : '' } : { main: en || zh, sub: zh && en && zh !== en ? zh : '' };
+}
+function wwdMtShowResult_(m, from){
+  var S = wwdMt_;
+  S.meeting = m; S.meetingId = m.meetingId; S.resultFrom = from || 'setup'; S.procErr = null; S.procInFlight = false; S.ending = false; S.localStep = '';
+  wwdMtStopPoll_();
+  wwdMtShow_('result'); wwdMtPaintResult_();
+}
+function wwdMtPaintResult_(){
+  var S = wwdMt_, m = S.meeting, box = wwdMtEl_('wwd-mt-result-body');
+  if (!box || !m) return;
+  box.innerHTML = '';
+  box.appendChild(wwdMtMk_('h2', '', m.name));
+  var dl = wwdMtMk_('dl', 'wwd-mt-info');
+  function row(k, v){ if (!v) return; dl.appendChild(wwdMtMk_('dt', '', k)); dl.appendChild(wwdMtMk_('dd', '', v)); }
+  row(wwdT('日期', 'Date', 'Fecha'), (m.date || '') + (m.startTime ? ' ' + m.startTime : ''));
+  row(wwdT('店別', 'Store', 'Sucursal'), wwdMtStoreLabel_(m.storeId, m.store));
+  row(wwdT('與會者', 'Attendees', 'Asistentes'), m.attendees);
+  if (m.audioMs) row(wwdT('錄音長度', 'Length', 'Duración'), wwdMtMmss_(m.audioMs));
+  row(wwdT('記錄人', 'Recorded by', 'Registrado por'), m.savedBy || m.creator);
+  box.appendChild(dl);
+  var sm = m.summary || {};
+  function section(title, list, fn){
+    box.appendChild(wwdMtMk_('h3', 'wwd-mt-sec', title));
+    if (!list || !list.length) { box.appendChild(wwdMtMk_('p', 'wwd-mt-note', wwdT('（沒有）', '(none)', '(ninguno)'))); return; }
+    var ul = wwdMtMk_('ul', 'wwd-mt-list');
+    list.forEach(function(it){ var li = wwdMtMk_('li'); fn(li, it); ul.appendChild(li); });
+    box.appendChild(ul);
+  }
+  function pairLi(li, it){ var p = wwdMtPair_(it); li.appendChild(document.createTextNode(p.main)); if (p.sub) li.appendChild(wwdMtMk_('small', '', p.sub)); }
+  if (sm.empty) box.appendChild(wwdMtMk_('p', 'wwd-mt-note', wwdT('摘要沒有抓到明確的重點或決議，請看逐字稿。', 'The summary found no clear key points or decisions; see the transcript.', 'El resumen no encontró puntos o decisiones claros; vea la transcripción.')));
+  section(wwdT('重點', 'Key points', 'Puntos clave'), sm.key_points, pairLi);
+  section(wwdT('決議', 'Decisions', 'Decisiones'), sm.decisions, pairLi);
+  box.appendChild(wwdMtMk_('h3', 'wwd-mt-sec', wwdT('待辦事項', 'Action items', 'Tareas')));
+  if (!sm.action_items || !sm.action_items.length) box.appendChild(wwdMtMk_('p', 'wwd-mt-note', wwdT('（沒有）', '(none)', '(ninguno)')));
+  else {
+    var tb = wwdMtMk_('table', 'wwd-mt-acts'), th = wwdMtMk_('tr');
+    [wwdT('負責人', 'Who', 'Responsable'), wwdT('事項', 'What', 'Qué'), wwdT('期限', 'Due', 'Fecha límite')].forEach(function(h){ th.appendChild(wwdMtMk_('th', '', h)); });
+    tb.appendChild(th);
+    sm.action_items.forEach(function(a){
+      var tr = wwdMtMk_('tr'), zhMain = (wwdLang || 'zh') === 'zh';
+      tr.appendChild(wwdMtMk_('td', '', a.who));
+      var td = wwdMtMk_('td', '', zhMain ? a.what_zh : a.what_en);
+      var other = zhMain ? a.what_en : a.what_zh;
+      if (other && other !== (zhMain ? a.what_zh : a.what_en)) td.appendChild(wwdMtMk_('small', '', other));
+      tr.appendChild(td); tr.appendChild(wwdMtMk_('td', '', a.due)); tb.appendChild(tr);
+    });
+    box.appendChild(tb);
+  }
+  section(wwdT('各店問題', 'Per-store issues', 'Problemas por sucursal'), sm.store_issues, function(li, it){ var p = wwdMtPair_(it); li.appendChild(document.createTextNode((it.store ? it.store + '：' : '') + p.main)); if (p.sub) li.appendChild(wwdMtMk_('small', '', p.sub)); });
+  var links = wwdMtMk_('div', 'wwd-mt-links');
+  [[m.audioUrl, wwdT('開啟音檔（Drive）', 'Open the audio (Drive)', 'Abrir el audio (Drive)')], [m.transcriptUrl, wwdT('開啟逐字稿文件', 'Open the transcript document', 'Abrir la transcripción')], [m.summaryUrl, wwdT('開啟摘要文件', 'Open the summary document', 'Abrir el documento del resumen')]].forEach(function(x){
+    var first = String(x[0] || '').split(' ')[0], u = wwdMtSafeUrl_(first);
+    if (!u) return;
+    var a = wwdMtMk_('a', '', x[1]); a.href = u; a.target = '_blank'; a.rel = 'noopener'; links.appendChild(a);
+  });
+  if (links.children.length) box.appendChild(links);
+  if (m.transcript) {
+    var d = wwdMtMk_('details', 'wwd-mt-trans'); d.appendChild(wwdMtMk_('summary', '', wwdT('逐字稿', 'Transcript', 'Transcripción')));
+    d.appendChild(wwdMtMk_('pre', '', m.transcript)); box.appendChild(d);
+  }
+  var nb = wwdMtEl_('wwd-mt-new');
+  if (nb) nb.textContent = S.resultFrom === 'records' ? wwdT('返回會議紀錄', 'Back to meeting records', 'Volver al registro de reuniones') : wwdT('開新的會議', 'New meeting', 'Nueva reunión');
+}
+function wwdMtBackToSetup_(){
+  var S = wwdMt_;
+  S.meetingId = ''; S.meeting = null; S.st = null; S.procErr = null; S.screen = 'setup'; S.localStopped = false;
+  wwdMtEl_('wwd-mt-name').value = ''; wwdMtEl_('wwd-mt-extra').value = ''; S.checked = {};
+  wwdMtShow_('setup'); wwdMtPaintAll_(); wwdMtLoadRecent_();
+}
+
+/* ---- 會議紀錄分頁（owner／manager）---- */
+function wwdMtFilters_(){
+  return { storeId: (wwdMtEl_('wwd-mt-f-store') || {}).value || '', month: (wwdMtEl_('wwd-mt-f-month') || {}).value || '',
+    from: (wwdMtEl_('wwd-mt-f-from') || {}).value || '', to: (wwdMtEl_('wwd-mt-f-to') || {}).value || '' };
+}
+function wwdMtShowRecords_(){
+  var S = wwdMt_;
+  if (!S.perms || !S.perms.canRecords) return;
+  S.tab = 'records';
+  wwdMtShow_('records');
+  wwdMtLoadRecords_();
+}
+function wwdMtLoadRecords_(){
+  var f = wwdMtFilters_();
+  wwdMtEl_('wwd-mt-f-count').textContent = wwdT('載入中…', 'Loading…', 'Cargando…');
+  wwdMtCall_('meeting.records', f, function(res){
+    var S = wwdMt_;
+    if (!res.ok) { wwdMtEl_('wwd-mt-f-count').textContent = wwdMtErrText_(res); return; }
+    S.records = res;
+    wwdMtFillFilters_();
+    wwdMtPaintRecords_();
+  });
+}
+function wwdMtFillFilters_(){
+  var S = wwdMt_, res = S.records, ss = wwdMtEl_('wwd-mt-f-store'), ms = wwdMtEl_('wwd-mt-f-month');
+  if (!res) return;
+  var ks = ss.value, km = ms.value;
+  ss.innerHTML = '';
+  var o0 = document.createElement('option'); o0.value = ''; o0.textContent = wwdT('三間店', 'All three stores', 'Las tres sucursales'); ss.appendChild(o0);
+  (res.stores || []).forEach(function(s){ var o = document.createElement('option'); o.value = s.id; o.textContent = s.name; ss.appendChild(o); });
+  if (res.storeLocked) { ss.value = res.storeLocked; ss.disabled = true; } else { ss.value = ks; ss.disabled = false; }
+  ms.innerHTML = '';
+  var m0 = document.createElement('option'); m0.value = ''; m0.textContent = wwdT('全部月份', 'All months', 'Todos los meses'); ms.appendChild(m0);
+  (res.months || []).forEach(function(mm){ var o = document.createElement('option'); o.value = mm; o.textContent = mm; ms.appendChild(o); });
+  if (km && (res.months || []).indexOf(km) < 0) { var o2 = document.createElement('option'); o2.value = km; o2.textContent = km; ms.appendChild(o2); }
+  ms.value = km;
+}
+function wwdMtPaintRecords_(){
+  var S = wwdMt_, res = S.records, box = wwdMtEl_('wwd-mt-rec-list');
+  if (!box || !res) return;
+  box.innerHTML = '';
+  wwdMtEl_('wwd-mt-f-count').textContent = res.rows.length
+    ? wwdT('共 ' + res.total + ' 筆會議紀錄', res.total + ' meeting record(s)', res.total + ' registro(s) de reuniones')
+    : wwdT('沒有符合條件的會議紀錄。', 'No meeting records match.', 'Ninguna reunión coincide.');
+  res.rows.forEach(function(r){
+    var card = wwdMtMk_('div', 'wwd-mt-rcard');
+    var top = wwdMtMk_('div', 'wwd-mt-rcard-top');
+    top.appendChild(wwdMtMk_('h3', '', r.name || r.meetingId));
+    var b = wwdMtBadge_(r); top.appendChild(wwdMtMk_('span', 'wwd-mt-badge ' + b.c, b.t));
+    card.appendChild(top);
+    card.appendChild(wwdMtMk_('p', 'wwd-mt-rmeta', (r.date || '') + (r.startTime ? ' ' + r.startTime : '') + ' · ' + wwdMtStoreLabel_(r.storeId, r.store)));
+    if (r.attendees) card.appendChild(wwdMtMk_('p', 'wwd-mt-rmeta', wwdT('與會者：', 'Attendees: ', 'Asistentes: ') + r.attendees));
+    var links = wwdMtMk_('div', 'wwd-mt-rlinks');
+    [[r.audioUrl, wwdT('音檔', 'Audio', 'Audio'), 'audio'], [r.transcriptUrl, wwdT('逐字稿', 'Transcript', 'Transcripción'), 'transcript'], [r.summaryUrl, wwdT('摘要', 'Summary', 'Resumen'), 'summary']].forEach(function(x){
+      var u = wwdMtSafeUrl_(String(x[0] || '').split(' ')[0]);
+      if (u) { var a = wwdMtMk_('a', '', x[1]); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-link', x[2]); links.appendChild(a); }
+      else { var sp = wwdMtMk_('span', '', x[1] + '：' + wwdT('待補', 'pending', 'pendiente')); sp.setAttribute('data-link', x[2]); links.appendChild(sp); }
+    });
+    var view = wwdMtMk_('button', '', wwdT('查看', 'View', 'Ver')); view.type = 'button';
+    view.addEventListener('click', function(){ wwdMtOpen_(r.meetingId, 'records'); });
+    links.appendChild(view);
+    card.appendChild(links);
+    box.appendChild(card);
+  });
+}
+
+/* ---- 其他 ---- */
+function wwdMtStopAll_(){
+  var S = wwdMt_;
+  wwdMtStopPoll_();
+  if (S.rec) { try { wwdMtStopRec_(S.rec); } catch (e) {} S.rec = null; }
+  wwdMtWake_(false);
+  S.ending = false; S.procInFlight = false;
+}
+function wwdMtPaintAll_(){
+  var S = wwdMt_;
+  var mx = wwdMtEl_('wwd-mt-maxnote');
+  if (mx) mx.textContent = wwdT('一場會議最長 ' + wwdMtMaxMin_() + ' 分鐘；結束前 ' + wwdMtWarnMin_() + ' 分鐘會提醒。錄音時請讓這個畫面保持開啟。', 'A meeting can be up to ' + wwdMtMaxMin_() + ' minutes; you get a warning ' + wwdMtWarnMin_() + ' minutes before the end. Keep this screen open while recording.', 'Una reunión puede durar hasta ' + wwdMtMaxMin_() + ' minutos; recibirá un aviso ' + wwdMtWarnMin_() + ' minutos antes del final. Mantenga esta pantalla abierta mientras graba.');
+  var tm = wwdMtEl_('wwd-mt-timer-max'); if (tm) tm.textContent = '/ ' + wwdMtMmss_(wwdMtMaxMin_() * 60000);
+  wwdMtPaintPeople_(); wwdMtPaintRecent_(); wwdMtPaintUpload_();
+  if (S.screen === 'process') wwdMtPaintProcess_();
+  if (S.screen === 'result') wwdMtPaintResult_();
+  if (S.screen === 'records' && S.records) { wwdMtFillFilters_(); wwdMtPaintRecords_(); }
+  if (S.micErr) { wwdMtEl_('wwd-mt-mic-error-text').textContent = wwdMtMicErrText_(S.micErr); }
+  if (S.screen === 'record' && S.fgLost) { var n = wwdMtEl_('wwd-mt-rec-note'); n.hidden = false; n.textContent = wwdT('你剛才離開了這個畫面，錄音可能中斷。請確認上面的時間還在走；若停了，請按「結束錄音」存下已錄到的部分。', 'You left this screen and recording may have paused. Check the timer is still running; if not, tap End recording to keep what was recorded.', 'Salió de esta pantalla y la grabación pudo pausarse. Verifique que el cronómetro siga avanzando; si no, toque Terminar grabación para conservar lo grabado.'); }
+}
+function wwdMtRerender_(){ if (wwdMtEl_('wwd-mt-screen') && !wwdMtEl_('wwd-mt-screen').hidden) { wwdMtPaintWho_(); wwdMtPaintAll_(); } }
+
+function wwdMtBind_(){
+  var sc = wwdMtEl_('wwd-mt-screen');
+  if (!sc || sc.dataset.wwdBound) return;
+  sc.dataset.wwdBound = '1';
+  wwdMtEl_('wwd-mt-start').addEventListener('click', wwdMtStart_);
+  wwdMtEl_('wwd-mt-test').addEventListener('click', wwdMtRunMicTest_);
+  wwdMtEl_('wwd-mt-end').addEventListener('click', function(){ wwdMtEnd_(false); });
+  wwdMtEl_('wwd-mt-retry').addEventListener('click', wwdMtRetry_);
+  wwdMtEl_('wwd-mt-discard').addEventListener('click', wwdMtDiscard_);
+  wwdMtEl_('wwd-mt-new').addEventListener('click', function(){
+    if (wwdMt_.resultFrom === 'records' && wwdMt_.perms && wwdMt_.perms.canRecords) { wwdMt_.meetingId = ''; wwdMt_.meeting = null; wwdMtShowRecords_(); }
+    else wwdMtBackToSetup_();
+  });
+  wwdMtEl_('wwd-mt-all').addEventListener('click', function(){ wwdMtVisiblePeople_().forEach(function(p){ wwdMt_.checked[wwdMtPersonKey_(p)] = true; }); wwdMtPaintPeople_(); });
+  wwdMtEl_('wwd-mt-none').addEventListener('click', function(){ wwdMt_.checked = {}; wwdMtPaintPeople_(); });
+  wwdMtEl_('wwd-mt-store').addEventListener('change', wwdMtPaintPeople_);
+  wwdMtEl_('wwd-mt-tab-record').addEventListener('click', function(){ wwdMt_.tab = 'record'; wwdMtShow_('setup'); wwdMtLoadRecent_(); });
+  wwdMtEl_('wwd-mt-tab-records').addEventListener('click', wwdMtShowRecords_);
+  ['wwd-mt-f-store', 'wwd-mt-f-month', 'wwd-mt-f-from', 'wwd-mt-f-to'].forEach(function(id){ wwdMtEl_(id).addEventListener('change', wwdMtLoadRecords_); });
+  wwdMtEl_('wwd-mt-f-clear').addEventListener('click', function(){
+    ['wwd-mt-f-month', 'wwd-mt-f-from', 'wwd-mt-f-to'].forEach(function(id){ wwdMtEl_(id).value = ''; });
+    var s = wwdMtEl_('wwd-mt-f-store'); if (!s.disabled) s.value = '';
+    wwdMtLoadRecords_();
+  });
+  document.addEventListener('visibilitychange', function(){
+    var S = wwdMt_;
+    if (!S.rec || S.rec.state !== 'recording') return;
+    if (document.visibilityState === 'hidden') S.fgLost = true;
+    else { wwdMtWake_(true); wwdMtPaintAll_(); }
+  });
+  window.addEventListener('beforeunload', function(ev){
+    var S = wwdMt_;
+    if (S.rec && S.rec.state === 'recording') { ev.preventDefault(); ev.returnValue = ''; return ''; }
+  });
+}
+// =================== end v38 會議秘書 ===================
+
 
 // ===================== v37 出勤系統（補打卡、半月工時、新增員工） =====================
 // 入口：主畫面「出勤系統」按鈕（data-home-item="checkin"，owner／manager／supervisor）。三個功能都在伺服器再檢查一次角色。
