@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v47">
+<meta name="wwd-standalone" content="v48">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v47"></script>
+<script src="config.js?v=v48"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -413,7 +413,7 @@ body.wwd-photo-open #wwd-lang-toggle,body.wwd-summary-open #wwd-lang-toggle{disp
 #wwd-dashboard-detail-close{width:100%;min-height:48px;margin:0;background:#1f4e79;color:#fff;border:0;border-radius:10px;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
 #wwd-dashboard-detail .wwd-audit-list{--wwd-font-scale:1.5}
 .wwd-evening-placeholder{background:#fff;border-radius:12px;box-shadow:0 1px 3px #0002;padding:40px 20px;text-align:center;font-size:18px;font-weight:700;color:#1f4e79;letter-spacing:.04em;line-height:1.5}
-#wwd-audit-list{--wwd-font-scale:1.5}
+#wwd-audit-list{--wwd-font-scale:inherit}
 .wwd-audit-filter{margin:0 0 10px;color:#536579;font-size:13px;line-height:1.45}
 .wwd-audit-sample{margin:0 0 12px;padding:8px 12px;border-radius:8px;background:#fff6d8;color:#8a5a00;font-size:13px;font-weight:700;text-align:center}
 .wwd-audit-status{margin:0 0 12px;color:#536579;font-size:14px;line-height:1.5;text-align:center}
@@ -1463,10 +1463,75 @@ body{min-height:100vh;min-height:100dvh;padding-bottom:0}
 #wwd-app-version{position:static!important;left:auto;right:auto;bottom:auto;z-index:auto;display:block;margin:18px auto 2px;padding:0 10px;background:transparent!important;border-top:0!important;text-align:center;font-size:11px;line-height:1.3;font-weight:500;letter-spacing:.04em;color:#8a96a3;pointer-events:none}
 body.wwd-view-login>#wwd-app-version{display:none!important}
 /* ===== end v47b ===== */
+
+/* ===== v48 ===== */
+/* v48 字級：--wwd-font-scale（小 1／中 1.5／大 2）由 applyCheckFontSize_ 寫到 <html>。
+   夜間頁區域標題／子格標題原本是固定 15px（只有 #wwd-check-list 早上清單有縮放規則）。 */
+#wwd-check-list-xlb .wwd-check-label{font-size:calc(15px * var(--wwd-font-scale, 1.5))}
+#wwd-check-list-xlb .wwd-photo-req{font-size:calc(11px * var(--wwd-font-scale, 1.5))}
+#wwd-check-list-xlb .wwd-xlb-note-help{font-size:calc(12px * var(--wwd-font-scale, 1.5) / 1.5)}
+#wwd-check-list-xlb .wwd-xlb-recent-card{font-size:calc(13px * var(--wwd-font-scale, 1.5) / 1.5)}
+/* 其他頁面的內容區（不含上方導覽列與底部 tab bar）：用 zoom 依字級等比縮放。
+   稽核結果：#wwd-audit-list 原本的 --wwd-font-scale:1.5 改成 inherit，並拿掉 JS 直接寫在它身上的值，
+   讓它跟著 <html> 的字級；內容區再 zoom 會重複放大，所以 #wwd-audit-list 內的文字靠變數縮放。 */
+#wwd-records-screen>.wwd-check-wrap,
+#wwd-server-tips-screen>.wwd-check-wrap,
+#wwd-mt-screen>.wwd-check-wrap,
+#wwd-checkin-screen>.wwd-check-wrap,
+#wwd-evening-screen>.wwd-check-wrap,
+#wwd-placeholder-screen>.wwd-check-wrap,
+#wwd-nightly-closing-screen>.wwd-check-wrap,
+#wwd-restaurant-audit-screen>.wwd-check-wrap,
+#wwd-dashboard-screen>.wwd-check-wrap,
+#wwd-restaurant-audit-detail,#wwd-dashboard-detail,
+#wwd-audit-screen>.wwd-check-wrap,#wwd-audit-verdict-modal,#wwd-restaurant-audit-bot,#wwd-mt-modal,#wwd-summary-modal{zoom:calc(var(--wwd-font-scale, 1.5) / 1.5)}
+/* 送出前確認／檢查摘要（檢查畫面的「送出」分頁） */
+#wwd-check-screen .wwd-v46-card .wwd-v46-card-title{font-size:calc(17px * var(--wwd-font-scale, 1.5) / 1.5)}
+#wwd-check-screen .wwd-v46-progress-btn{font-size:calc(16px * var(--wwd-font-scale, 1.5) / 1.5)}
+#wwd-check-screen .wwd-v46-progress-val{font-size:calc(15px * var(--wwd-font-scale, 1.5) / 1.5)}
+#wwd-check-screen .wwd-v46-review .wwd-summary-row,#wwd-check-screen .wwd-v46-review .wwd-summary-meta{font-size:calc(13px * var(--wwd-font-scale, 1.5) / 1.5)}
+/* v48（Todd 12/3 5:03 PM）：夜間頁「檢查」分頁不顯示送出鈕；只有「送出」分頁有。早上頁不變。 */
+#wwd-check-screen[data-check-mode="xlb_night"]:not([data-v46-tab="submit"])>#wwd-v46-submit-foot{display:none!important}
+/* ===== end v48 ===== */
+/* ===== v48b（Todd 12/3 5:26 PM）===== */
+/* 小籠包區：兩個子格（xlb_area_1／xlb_area_2）並排，和煮麵區的兩格一樣 */
+#wwd-check-list-xlb .wwd-check-item.has-named-groups > .wwd-photo-groups{flex-direction:row;flex-wrap:wrap;gap:8px}
+#wwd-check-list-xlb .wwd-check-item.has-named-groups .wwd-photo-group{flex:0 0 auto}
+/* 早上頁「檢查」分頁不顯示送出鈕（含分頁列上方的固定送出列）；只有「送出」分頁有 */
+#wwd-check-screen:not([data-v46-tab="submit"])>#wwd-v46-submit-foot{display:none!important}
+/* ===== end v48b ===== */
+
+/* ===== v48b（Todd 12/3 5:26 PM）：底部分頁列固定貼齊畫面底部 =====
+   原因（推論，未在 Todd 的 iPhone 上驗證）：
+   1) v46 在每個畫面下方保留版本列空間（--wwd-version-gap = 26px + 底部安全區），Todd 的 v46 截圖就是這個情況：
+      分頁列底下有「版本 v46」和一段空白。v47b 已把 --wwd-version-gap 改成 0，版本字移到捲動內容最後。
+   2) iOS 主畫面 Web App 已知問題：輸入框叫出鍵盤後，window.innerHeight／visualViewport.height／100dvh 會變小，
+      鍵盤收起後不一定恢復（WebKit bug 329518）。position:fixed; top:0; bottom:0 的畫面會停在變小的底部，
+      分頁列就浮在頁面中段、下面一段空白；有時正常、有時不正常。
+   修正：
+   - 畫面高度改用 JS 量到的「完整高度」--wwd48-vh（= max(100lvh 探針, 啟動時 innerHeight)），只有鍵盤真的打開時才縮到可見底部；
+   - 鍵盤收起後若高度仍卡住，切換一次畫面 display 觸發 WebKit 重新量測（並把捲動歸零）；
+   - 底部分頁列改成 position:fixed; bottom:0，內含底部安全區 padding；畫面底部留出分頁列高度，捲動內容不會被蓋住。 */
+:root{--wwd48-vh:100lvh}
+.wwd-gate-screen{bottom:0}
+html.wwd48-vh-on .wwd-gate-screen{bottom:auto;height:var(--wwd48-vh)}
+html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
+.wwd-gate-screen.wwd48-tabbed{padding-bottom:var(--wwd48-tabbar-h, 0px)!important}
+.wwd-gate-screen > .wwd-ios-tabbar,
+.wwd-gate-screen > .wwd-ci-tabbar,
+.wwd-gate-screen > .wwd-v46-tabbar{
+  position:fixed!important;
+  left:0;right:0;bottom:0;
+  width:100%;
+  z-index:70;
+  box-sizing:border-box;
+}
+/* ===== end v48b tabbar ===== */
+
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v47 · 2026-12-03</p>
+<p id="wwd-app-version">版本 v48 · 2026-12-03</p>
 
 <div id="wwd-login-screen" class="wwd-gate-screen" role="main">
   <div class="wwd-gate-lang-row">
@@ -1503,7 +1568,7 @@ body.wwd-view-login>#wwd-app-version{display:none!important}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v47</p>
+      <p class="wwd-app-version" id="wwd-login-version">v48</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
@@ -3946,6 +4011,22 @@ function shortRequiredPhotos_(){
 }
 
 function shortPhotosText_(list){
+  // v48b：小籠包區子格（xlb_area_1／2）在提示中合併顯示成「小籠包區 (合計/合計)」，不顯示「小籠包區照片1／2」。
+  var merged = [], parent = null;
+  list.forEach(function(x){
+    var k = x.item && x.item.photoKey;
+    if (k === 'xlb_area_1' || k === 'xlb_area_2') {
+      if (!parent) {
+        var pit = null;
+        XLB_NIGHT_CHECK_ITEMS.forEach(function(it){ if (it.id === 'xlb_area') pit = it; });
+        var have = 0, need = 0;
+        if (pit && pit.photoGroups) pit.photoGroups.forEach(function(g){ need += g.photoRequired || 0; have += Math.min(uploadedPhotoCount_(g.photoKey), g.photoRequired || 0); });
+        parent = { item: pit, id: 'xlb_area', have: have, need: need };
+        merged.push(parent);
+      }
+    } else merged.push(x);
+  });
+  list = merged;
   var names = list.map(function(x){ return (x.item ? itemLabel_(x.item) : x.id) + ' (' + x.have + '/' + x.need + ')'; });
   return wwdT('必拍照片張數不足，請補拍：', 'Required photos are missing. Please add: ', 'Faltan fotos obligatorias. Agregue: ') + names.join(wwdT('、', '; ', '; '));
 }
@@ -3974,6 +4055,7 @@ function makeLabel_(item){
     var req = document.createElement('span');
     req.className = 'wwd-photo-req';
     req.dataset.photoReq = item.photoKey;
+    if (item.photoGroups && item.photoGroups.length) req.dataset.wwd48ParentReq = item.id; // v48b：父項徽章由子格合計
     label.appendChild(req);
   }
   return label;
@@ -4311,13 +4393,15 @@ function buildChecklist(){
         var gEl = document.createElement('div');
         gEl.className = 'wwd-photo-group';
         // v42：節標題在父層（一、煮麵區／二、小籠包區…）。有獨立子格（小籠包區照片1／2）才再標子標籤，避免跟節標題重複。
-        if (g !== item) gEl.appendChild(makeLabel_(g));
+        // v48b（Todd 12/3 5:26 PM）：小籠包區不再顯示子標籤「小籠包區照片1／照片2」，兩格直接並排在「二、小籠包區　必拍 2 張」底下（同煮麵區）。
+        // 底層 key xlb_area_1／xlb_area_2 不變（伺服器、Audit Bot 資料不變）。
         gEl.appendChild(makeFixedPhotoSlots_(g));
         wrap.appendChild(gEl);
       });
       row.appendChild(wrap);
       root.appendChild(row);
       groups.forEach(function(g){ paintPhotoSlot(g.photoKey); });
+      wwd48PaintGroupParentReq_(item);
       return;
     }
     if (item.photoKey) {
@@ -4482,6 +4566,18 @@ function collectPhotoUrls(){
   return out;
 }
 
+/** v48b：父項（二、小籠包區）的「必拍 N 張」徽章：N＝各子格 photoRequired 合計；全部拍滿時變綠。 */
+function wwd48PaintGroupParentReq_(item){
+  if (!item || !item.photoGroups || !item.photoGroups.length) return;
+  var badges = document.querySelectorAll('[data-wwd48-parent-req="'+item.id+'"]');
+  if (!badges.length) return;
+  var need = 0, up = 0;
+  item.photoGroups.forEach(function(g){ var n = g.photoRequired || 0; need += n; up += Math.min(uploadedPhotoCount_(g.photoKey), n || Infinity); });
+  for (var i=0;i<badges.length;i++) {
+    badges[i].textContent = need ? wwdT('必拍 ' + need + ' 張', 'Required: ' + need + (need === 1 ? ' photo' : ' photos'), 'Obligatorio: ' + need + (need === 1 ? ' foto' : ' fotos')) : '';
+    badges[i].classList.toggle('is-met', need > 0 && up >= need);
+  }
+}
 function paintPhotoSlot(key){
   var list = wwdPhotos[key] || [];
   var max = (PHOTO_SLOTS[key] && PHOTO_SLOTS[key].max) || 0;
@@ -4506,6 +4602,10 @@ function paintPhotoSlot(key){
       ? wwdT('必拍 ' + need + ' 張', 'Required: ' + need + (need === 1 ? ' photo' : ' photos'), 'Obligatorio: ' + need + (need === 1 ? ' foto' : ' fotos'))
       : '';
     reqBadges[rb].classList.toggle('is-met', need > 0 && uploaded >= need);
+  }
+  if (key === 'xlb_area_1' || key === 'xlb_area_2') {
+    // v48b：子格變動時同步父項「二、小籠包區」的必拍徽章
+    XLB_NIGHT_CHECK_ITEMS.forEach(function(it){ if (it.photoGroups && it.photoGroups.length) wwd48PaintGroupParentReq_(it); });
   }
 
   if (isFixedPhotoKey_(key)) {
@@ -5205,7 +5305,10 @@ function collectSummary_(){
           need += g.photoRequired || 0;
           up += uploadedPhotoCount_(g.photoKey);
         });
-        lines.push({ num: sectionNum, label: itemLabel_(item), result: up + '/' + need, photoText: '', anomaly: up < need, kind: 'parent', sectionNo: item.sectionNo });
+        // v48b（Todd 12/3 5:26 PM）：摘要只列「二、小籠包區  up/need」（例如 2/2），不再列子列「小籠包區照片1／照片2」。
+        lines.push({ num: sectionNum, label: itemLabel_(item), result: '', photoText: wwdT('照片 ','Photos ', 'Fotos ') + up + '/' + need, anomaly: up < need, kind: 'parent', sectionNo: item.sectionNo });
+        if (up < need) anomalies.push(lines[lines.length - 1]);
+        return;
       }
       item.photoGroups.forEach(function(g){
         var grec = summarizeCheckItem_(g, item.sectionNo ? '' : num);
@@ -5659,6 +5762,11 @@ function fontScaleOf_(size){
 function applyCheckFontSize_(size){
   size = normalizeFontSize_(size);
   var scale = fontScaleOf_(size);
+  // v48：也寫到 <html>，讓夜間頁與其他頁面的內容區都能用 --wwd-font-scale。
+  try {
+    document.documentElement.style.setProperty('--wwd-font-scale', String(scale));
+    document.documentElement.setAttribute('data-wwd-font-size', size);
+  } catch (eRoot) {}
   ['wwd-check-list', 'wwd-check-list-xlb'].forEach(function(lid){
     var list = document.getElementById(lid);
     if (list) {
@@ -5668,7 +5776,7 @@ function applyCheckFontSize_(size){
   });
   var auditList = document.getElementById('wwd-audit-list');
   if (auditList) {
-    auditList.style.setProperty('--wwd-font-scale', String(scale));
+    // v48：不再直接寫在 #wwd-audit-list 上（原本會蓋掉 <html> 的值）；改由下面 v48 CSS 讓它繼承 <html> 的字級。
     auditList.setAttribute('data-font-size', size);
   }
   var group = document.getElementById('wwd-font-size');
@@ -15336,13 +15444,13 @@ var WWD46_SVG_ = {
 };
 var WWD46_TABS_ = {
   morning: [
-    { key: 'items', icon: 'list', zh: '檢查項目', en: 'Checklist', es: 'Lista de revisión' },
-    { key: 'staff', icon: 'people', zh: '人數', en: 'Staff count', es: 'Personal' },
+    // v48b（Todd 12/3 5:26 PM）：早上頁只留兩個分頁：檢查（檢查項目＋人數，同一頁捲動）／送出。內部 key 仍是 'items'。
+    { key: 'items', icon: 'list', zh: '檢查', en: 'Check', es: 'Revisar' },
     { key: 'submit', icon: 'send', zh: '送出', en: 'Submit', es: 'Enviar' }
   ],
   xlb_night: [
-    { key: 'photos', icon: 'camera', zh: '拍照', en: 'Photos', es: 'Fotos' },
-    { key: 'note', icon: 'note', zh: '備註', en: 'Note', es: 'Nota' },
+    // v48（Todd 12/3 5:02 PM）：夜間頁只留兩個分頁：檢查（照片＋備註）／送出。內部 key 仍是 'photos'。
+    { key: 'photos', icon: 'list', zh: '檢查', en: 'Check', es: 'Revisar' },
     { key: 'submit', icon: 'send', zh: '送出', en: 'Submit', es: 'Enviar' }
   ],
   tips: [
@@ -15395,9 +15503,8 @@ function wwd46CheckRows_(){
   return root ? Array.prototype.slice.call(root.children) : [];
 }
 function wwd46RowGroup_(row){
-  if (wwd46Mode_() === 'xlb_night') return row.id === 'wwd-xlb-note-box' ? 'note' : 'photos';
-  var id = row.getAttribute('data-item-id') || '';
-  return WWD46_STAFF_IDS_.indexOf(id) >= 0 ? 'staff' : 'items';
+  if (wwd46Mode_() === 'xlb_night') return 'photos'; // v48：備註併入「檢查」分頁
+  return 'items'; // v48b：早上頁人數併入「檢查」分頁
 }
 function wwd46SyncCheck_(){
   var scr = document.getElementById('wwd-check-screen');
@@ -15439,7 +15546,13 @@ function wwd46CheckVisible_(){
 /* tab a check item id lives in */
 function wwd46TabOfItem_(id){
   if (wwd46Mode_() === 'xlb_night') return 'photos';
-  return WWD46_STAFF_IDS_.indexOf(id) >= 0 ? 'staff' : 'items';
+  return 'items'; // v48b：人數也在「檢查」分頁
+}
+/* v48b：早上頁捲到人數區（第一個人數項目）。 */
+function wwd48ScrollToStaff_(){
+  var row = null;
+  wwd46CheckRows_().some(function(r){ var id = r.getAttribute('data-item-id') || ''; if (WWD46_STAFF_IDS_.indexOf(id) >= 0 && !r.hidden) { row = r; return true; } return false; });
+  wwd46ScrollToEl_(row);
 }
 function wwd46ScrollToEl_(el){
   if (!el) return;
@@ -15454,7 +15567,7 @@ function wwd46AfterSubmitClick_(){
   if (!st || !String(st.textContent || '').trim() || st.classList.contains('ok')) return;
   var mode = wwd46Mode_(), target = '', focusEl = null;
   if (!selectedStoreId() || !checkDateValue_() || !checkTimeValue_()) return; // store / date / time are in the title bar, always visible
-  if (mode === 'xlb_night' && xlbNightNoteValue_() && !xlbNightNoteReady_()) { target = 'note'; focusEl = document.getElementById('wwd-xlb-night-note'); }
+  if (mode === 'xlb_night' && xlbNightNoteValue_() && !xlbNightNoteReady_()) { target = 'photos'; focusEl = document.getElementById('wwd-xlb-night-note'); }
   if (!target) {
     var un = anyUnfinishedPhotos_();
     if (un) { target = wwd46TabOfPhotoKey_(un); focusEl = wwd46PhotoRow_(un); }
@@ -15515,7 +15628,7 @@ function wwd46ProgressRows_(){
     if (ph.length) rows.push({ tab: 'items', label: wwdT('照片（選填）', 'Photos (optional)', 'Fotos (opcional)'), done: phDone, total: ph.length, optional: true });
     var staff = MORNING_CHECK_ITEMS.filter(function(it){ return it.count; });
     var staffDone = staff.filter(function(it){ var ck = document.getElementById('wwd-ck-' + it.id); return !!(ck && ck.checked); }).length;
-    rows.push({ tab: 'staff', label: wwdT('人數', 'Staff count', 'Personal'), done: staffDone, total: staff.length });
+    rows.push({ tab: 'items', staff: true, label: wwdT('人數', 'Staff count', 'Personal'), done: staffDone, total: staff.length }); // v48b：跳到「檢查」分頁並捲到人數區
   } else {
     var bySection = {};
     XLB_NIGHT_CHECK_ITEMS.forEach(function(it){
@@ -15525,7 +15638,7 @@ function wwd46ProgressRows_(){
     });
     Object.keys(bySection).sort().forEach(function(k){ rows.push(bySection[k]); });
     var note = xlbNightNoteValue_(), ok = !note || xlbNightNoteReady_();
-    rows.push({ tab: 'note', label: wwdT('備註（選填）', 'Note (optional)', 'Nota (opcional)'), done: ok ? 1 : 0, total: 1, optional: true,
+    rows.push({ tab: 'photos', label: wwdT('備註（選填）', 'Note (optional)', 'Nota (opcional)'), done: ok ? 1 : 0, total: 1, optional: true,
       text: !note ? wwdT('未填', 'None', 'Ninguna') : (ok ? wwdT('已翻譯', 'Translated', 'Traducida') : wwdT('待翻譯', 'Not translated', 'Sin traducir')) });
   }
   return rows;
@@ -15547,6 +15660,7 @@ function wwd46PaintReview_(){
     var b = wwd46Mk_('button', 'wwd-v46-progress-btn');
     b.type = 'button';
     b.setAttribute('data-v46-goto', r.tab);
+    if (r.staff) b.setAttribute('data-v46-goto-staff', '1'); // v48b
     var lab = wwd46Mk_('span', 'wwd-v46-progress-label'); lab.textContent = r.label;
     var val = wwd46Mk_('span', 'wwd-v46-progress-val'); val.textContent = r.text || (r.done + '/' + r.total);
     var done = r.total > 0 && r.done >= r.total;
@@ -15620,8 +15734,6 @@ function wwd46PaintBadges_(){
     var defs = requiredPhotoDefs_(), have = 0, need = 0;
     defs.forEach(function(d){ need += d.photoRequired || 0; have += Math.min(uploadedPhotoCount_(d.photoKey), d.photoRequired || 0); });
     wwd46Badge_(bar2, 'photos', need ? (have + '/' + need) : '', need > 0 && have >= need);
-    var note = xlbNightNoteValue_();
-    wwd46Badge_(bar2, 'note', note ? (xlbNightNoteReady_() ? '✓' : '!') : '', !!note && xlbNightNoteReady_());
   }
 }
 
@@ -15670,7 +15782,10 @@ function wwd46Init_(){
     });
     scr.addEventListener('click', function(e){
       var g = e.target && e.target.closest ? e.target.closest('[data-v46-goto]') : null;
-      if (g && scr.contains(g)) wwd46SetCheckTab_(g.getAttribute('data-v46-goto'));
+      if (g && scr.contains(g)) {
+        wwd46SetCheckTab_(g.getAttribute('data-v46-goto'), g.hasAttribute('data-v46-goto-staff') ? { scroll: false } : undefined);
+        if (g.hasAttribute('data-v46-goto-staff')) setTimeout(wwd48ScrollToStaff_, 0);
+      }
     });
     ['input', 'change'].forEach(function(ev){
       scr.addEventListener(ev, function(){ if (wwd46ObsTimer_) return; wwd46ObsTimer_ = setTimeout(function(){ wwd46ObsTimer_ = 0; wwd46SyncCheck_(); }, 0); }, true);
@@ -15950,6 +16065,104 @@ function wwd47BottomInit_(){
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wwd47BottomInit_); else wwd47BottomInit_();
 /* ===== end v47b ===== */
+
+/* ===== v48b（Todd 12/3 5:26 PM）：底部分頁列固定貼齊畫面底部 ===== */
+var WWD48_TABBARS_ = '.wwd-ios-tabbar,.wwd-ci-tabbar,.wwd-v46-tabbar';
+var wwd48FullH_ = 0, wwd48Width_ = 0, wwd48Timer_ = 0, wwd48Healed_ = 0;
+function wwd48Probe_(unit){
+  var p = document.createElement('div');
+  p.style.cssText = 'position:fixed;top:0;left:0;width:0;visibility:hidden;pointer-events:none;height:100vh;height:100' + unit;
+  document.documentElement.appendChild(p);
+  var h = p.getBoundingClientRect().height;
+  p.remove();
+  return h || 0;
+}
+function wwd48EditableFocused_(){
+  var el = document.activeElement;
+  if (!el || el === document.body) return false;
+  var t = (el.tagName || '').toLowerCase();
+  if (t === 'textarea' || el.isContentEditable) return true;
+  if (t === 'input') {
+    var ty = String(el.type || 'text').toLowerCase();
+    return ['button','checkbox','radio','file','submit','reset','range','color','image','hidden'].indexOf(ty) < 0;
+  }
+  return false;
+}
+function wwd48Visible_(e){ return !!e && !e.hidden && e.getClientRects().length > 0 && getComputedStyle(e).display !== 'none'; }
+function wwd48VisibleScreen_(){
+  var screens = Array.prototype.slice.call(document.querySelectorAll('.wwd-gate-screen'));
+  return screens.filter(wwd48Visible_)[0] || null;
+}
+function wwd48Update_(){
+  wwd48Timer_ = 0;
+  var root = document.documentElement;
+  var w = window.innerWidth;
+  if (w !== wwd48Width_) { wwd48Width_ = w; wwd48FullH_ = 0; } // 轉向：重量完整高度
+  var lvh = wwd48Probe_('lvh');
+  var ih = window.innerHeight || 0;
+  var vv = window.visualViewport;
+  var vvH = vv ? vv.height : ih, vvTop = vv ? vv.offsetTop : 0;
+  var kbd = wwd48EditableFocused_() && (Math.max(lvh, wwd48FullH_) - (vvH + vvTop) > 120);
+  if (!kbd) wwd48FullH_ = Math.max(wwd48FullH_, lvh, ih);
+  var h = kbd ? (vvH + vvTop) : wwd48FullH_;
+  if (h > 0) {
+    root.style.setProperty('--wwd48-vh', Math.round(h) + 'px');
+    root.classList.add('wwd48-vh-on');
+  }
+  // 鍵盤收起後畫面被往上推（visualViewport.offsetTop > 0）時，把整頁拉回來
+  var shift = !kbd && vvTop > 0.5;
+  root.classList.toggle('wwd48-vv-shift', shift);
+  if (shift) root.style.setProperty('--wwd48-vv-top', (-Math.round(vvTop)) + 'px');
+  // 分頁列高度 → 畫面底部留白
+  var scr = wwd48VisibleScreen_();
+  Array.prototype.forEach.call(document.querySelectorAll('.wwd-gate-screen'), function(s){
+    if (s === scr) return;
+    s.classList.remove('wwd48-tabbed');
+  });
+  if (scr) {
+    var bars = Array.prototype.filter.call(scr.children, function(c){ return c.matches && c.matches(WWD48_TABBARS_) && wwd48Visible_(c); });
+    var bh = 0;
+    bars.forEach(function(b){ bh = Math.max(bh, b.getBoundingClientRect().height); });
+    scr.classList.toggle('wwd48-tabbed', bh > 0);
+    scr.style.setProperty('--wwd48-tabbar-h', Math.round(bh) + 'px');
+  }
+  // 高度卡住（比完整高度小、沒有鍵盤）：切換一次顯示觸發 WebKit 重新量測
+  if (!kbd && wwd48FullH_ - ih > 8 && Date.now() - wwd48Healed_ > 1500) {
+    wwd48Healed_ = Date.now();
+    var target = scr || document.body;
+    var st = [];
+    var boxes = scr ? scr.querySelectorAll('.wwd-check-wrap') : [];
+    Array.prototype.forEach.call(boxes, function(b){ st.push(b.scrollTop); });
+    var prev = target.style.display;
+    target.style.display = 'none';
+    void target.offsetHeight;
+    target.style.display = prev;
+    Array.prototype.forEach.call(boxes, function(b, i){ b.scrollTop = st[i]; });
+    try { window.scrollTo(0, 0); } catch (e) {}
+    setTimeout(wwd48Schedule_, 60);
+  }
+}
+function wwd48Schedule_(){
+  if (wwd48Timer_) return;
+  wwd48Timer_ = setTimeout(wwd48Update_, 40);
+}
+function wwd48Init_(){
+  wwd48Update_();
+  window.addEventListener('resize', wwd48Schedule_);
+  window.addEventListener('orientationchange', function(){ setTimeout(wwd48Schedule_, 250); });
+  window.addEventListener('pageshow', wwd48Schedule_);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', wwd48Schedule_);
+    window.visualViewport.addEventListener('scroll', wwd48Schedule_);
+  }
+  document.addEventListener('focusin', wwd48Schedule_);
+  document.addEventListener('focusout', function(){ setTimeout(wwd48Schedule_, 120); setTimeout(wwd48Schedule_, 500); });
+  if (typeof MutationObserver !== 'undefined') {
+    new MutationObserver(wwd48Schedule_).observe(document.body, { attributes: true, attributeFilter: ['hidden', 'class', 'data-check-mode', 'data-v46-tab'], childList: true, subtree: true });
+  }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wwd48Init_); else wwd48Init_();
+/* ===== end v48b tabbar ===== */
 
 document.addEventListener('DOMContentLoaded', function(){
   wwdSeedZhDict_();
