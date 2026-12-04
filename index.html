@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v49">
+<meta name="wwd-standalone" content="v50">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v49"></script>
+<script src="config.js?v=v50"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -428,6 +428,9 @@ body.wwd-photo-open #wwd-lang-toggle,body.wwd-summary-open #wwd-lang-toggle{disp
 .wwd-audit-badge.is-fail{background:#fdecec;color:#a12626}
 .wwd-audit-badge.is-pending{background:#fff6d8;color:#8a5a00}
 .wwd-audit-badge.is-other{background:#eef2f6;color:#536579}
+.wwd-test-tag{display:inline-block;flex:0 0 auto;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.3;letter-spacing:.04em;background:#fff3cd;color:#7a4b00;border:1px solid #e6c56a;white-space:nowrap}
+#wwd-restaurant-audit-bot .wwd-test-tag{font-size:calc(11px * var(--wwd-font-scale,1.5))}
+.wwd-audit-card-head .wwd-test-tag{align-self:center}
 
 .wwd-audit-group{margin:0 0 18px}
 .wwd-audit-group-title{margin:0 0 10px;font-size:15px;font-weight:800;color:#153e67;letter-spacing:.02em}
@@ -1598,7 +1601,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v49 · 2026-12-03</p>
+<p id="wwd-app-version">版本 v50 · 2026-12-03</p>
 
 <div id="wwd-login-screen" class="wwd-gate-screen" role="main">
   <div class="wwd-gate-lang-row">
@@ -1635,7 +1638,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v49</p>
+      <p class="wwd-app-version" id="wwd-login-version">v50</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
@@ -10301,6 +10304,7 @@ function restaurantAuditRowHtml_(row, index){
   html += '<div class="wwd-ra-row-badges">';
   html += verdictBadgeHtml_(row.verdict);
   if (row.reviewActive) html += '<span class="wwd-audit-badge is-review">審核中</span>';
+  html += auditTestTagHtml_(row);
   html += '</div></div>';
   html += '<p class="wwd-ra-row-meta">' + escapeHtml(store) + ' ｜ ' + escapeHtml(inspector) + '</p>';
   if (String(row.checkKind || '') !== 'xlb_night') {
@@ -11881,10 +11885,24 @@ var wwdAuditVerdictReport_ = null;
 
 function auditBadgeClass_(result){
   var s = String(result || '').trim();
-  if (s === '符合' || s === '合格') return 'is-pass';
-  if (s === '不符' || s === '不合格') return 'is-fail';
+  if (s === '符合' || s === '合格' || s === '通過') return 'is-pass';
+  if (s === '不符' || s === '不合格' || s === '失敗') return 'is-fail';
   if (s === '待人確認' || s === '待補') return 'is-pending';
   return 'is-other';
+}
+
+/** 測試列：理由以「【測試】」開頭，或檢查列「測試標記」為「測試」。只加標籤，不隱藏。 */
+function auditRowIsTest_(row){
+  if (!row) return false;
+  if (row.isTest === true) return true;
+  var flag = String(row.testFlag || row['測試標記'] || '').trim();
+  if (flag === '測試') return true;
+  return String(row.reason || '').indexOf('【測試】') === 0;
+}
+
+function auditTestTagHtml_(row){
+  if (!auditRowIsTest_(row)) return '';
+  return '<span class="wwd-test-tag">' + escapeHtml(wwdT('測試', 'Test', 'Prueba')) + '</span>';
 }
 
 function auditIsMismatch_(row){
@@ -11955,7 +11973,7 @@ function auditCardHtml_(row){
   var ocr = String(row.photoText || '').trim();
   var badge = '<span class="wwd-audit-badge ' + auditBadgeClass_(result) + '">' + escapeHtml(result) + '</span>';
   var html = '<article class="wwd-audit-card">';
-  html += '<div class="wwd-audit-card-head"><h2 class="wwd-audit-item">' + escapeHtml(item) + '</h2>' + badge + '</div>';
+  html += '<div class="wwd-audit-card-head"><h2 class="wwd-audit-item">' + escapeHtml(item) + '</h2>' + auditTestTagHtml_(row) + badge + '</div>';
   html += '<p class="wwd-audit-meta">' + escapeHtml(wwdT('檢查人：','Inspector: ', 'Inspector: ')) + escapeHtml(inspector) + '</p>';
   html += '<p class="wwd-audit-meta">' + escapeHtml(wwdT('稽核時間：','Audit time: ', 'Hora de la auditoría: ')) + escapeHtml(time) + '</p>';
   if (store) html += '<p class="wwd-audit-meta">' + escapeHtml(wwdT('店別：','Store: ', 'Sucursal: ')) + escapeHtml(store) + '</p>';
