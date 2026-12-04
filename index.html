@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v48">
+<meta name="wwd-standalone" content="v49">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v48"></script>
+<script src="config.js?v=v49"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1528,10 +1528,77 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 }
 /* ===== end v48b tabbar ===== */
 
+/* ===== v49（Todd 12/3 6:13–6:17 PM）：分頁列收成一列 49px＋安全區；捲動內容不要多留空白 =====
+   原因：有分頁列的頁面，.wwd-check-wrap 仍留著 v47 的 padding-bottom:28px，版本列又有 margin 18px 2px，
+   捲到底時最後一項到分頁列頂會空出約 62px（版本列下方約 30px）。那塊空白看起來像留給 home indicator，
+   但分頁列自己已經有 padding-bottom:var(--wwd-sab)。
+   另外分頁鈕 min-height:50px 且 label 允許兩行（-webkit-line-clamp:2）。 */
+.wwd-gate-screen > .wwd-ios-tabbar,
+.wwd-gate-screen > .wwd-ci-tabbar,
+.wwd-gate-screen > .wwd-v46-tabbar{
+  padding-top:0;
+  padding-bottom:var(--wwd-sab)!important;
+  min-height:0;
+  height:auto;
+  zoom:1!important;
+  font-size:10px;
+  line-height:1.2;
+}
+.wwd-gate-screen > .wwd-ios-tabbar > .wwd-ios-tab,
+.wwd-gate-screen > .wwd-ci-tabbar > button,
+.wwd-gate-screen > .wwd-v46-tabbar > button{
+  min-height:49px!important;
+  height:49px!important;
+  max-height:49px!important;
+  padding:4px 2px 3px!important;
+  gap:1px!important;
+  flex-direction:column!important;
+  box-sizing:border-box;
+  font-size:10px!important;
+  line-height:1.2!important;
+  zoom:1!important;
+}
+.wwd-gate-screen > .wwd-ios-tabbar > .wwd-ios-tab svg,
+.wwd-gate-screen > .wwd-ci-tabbar > button svg,
+.wwd-gate-screen > .wwd-v46-tabbar > button svg{
+  width:22px!important;
+  height:22px!important;
+}
+.wwd-gate-screen > .wwd-ios-tabbar > .wwd-ios-tab span,
+.wwd-gate-screen > .wwd-ci-tabbar > button span,
+.wwd-gate-screen > .wwd-v46-tabbar > button span.wwd-v46-tab-label{
+  -webkit-line-clamp:1!important;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  display:block;
+  max-height:12px;
+  font-size:10px!important;
+  line-height:12px!important;
+}
+@media (orientation:landscape) and (max-height:500px){
+  .wwd-gate-screen > .wwd-ios-tabbar > .wwd-ios-tab,
+  .wwd-gate-screen > .wwd-ci-tabbar > button,
+  .wwd-gate-screen > .wwd-v46-tabbar > button{
+    flex-direction:row!important;
+    gap:6px!important;
+    padding:3px 4px!important;
+  }
+}
+.wwd-gate-screen.wwd48-tabbed > .wwd-check-wrap,
+.wwd-gate-screen.wwd-v47-has-tabbar > .wwd-check-wrap{
+  padding-bottom:16px!important;
+}
+.wwd-gate-screen.wwd48-tabbed #wwd-app-version,
+.wwd-gate-screen.wwd-v47-has-tabbar #wwd-app-version{
+  margin:12px auto 0!important;
+}
+/* ===== end v49 ===== */
+
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v48 · 2026-12-03</p>
+<p id="wwd-app-version">版本 v49 · 2026-12-03</p>
 
 <div id="wwd-login-screen" class="wwd-gate-screen" role="main">
   <div class="wwd-gate-lang-row">
@@ -1568,7 +1635,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v48</p>
+      <p class="wwd-app-version" id="wwd-login-version">v49</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
