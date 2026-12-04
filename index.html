@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v53">
+<meta name="wwd-standalone" content="v54">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v53"></script>
+<script src="config.js?v=v54"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1678,7 +1678,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v53 · 2026-12-04</p>
+<p id="wwd-app-version">版本 v54 · 2026-12-04</p>
 
 <div id="wwd-login-screen" class="wwd-gate-screen" role="main">
   <div class="wwd-gate-lang-row">
@@ -1715,7 +1715,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v53</p>
+      <p class="wwd-app-version" id="wwd-login-version">v54</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
@@ -2764,7 +2764,7 @@ var wwdToken = '';
 var wwdAccount = null;
 var wwdHomeItems_ = null;
 
-/** 與 Code.gs HOME_MENU_* 對齊：伺服器若回傳 homeItems 則以伺服器為準，否則依角色套用。 */
+/** 與 Code.gs HOME_MENU_ITEMS 對齊：伺服器若回傳 homeItems 則以伺服器為準，否則依 WWD_FEATURE_ROLES_V54 套用。 */
 var HOME_MENU_ITEMS = [
   'morning',
   'evening',
@@ -2779,49 +2779,77 @@ var HOME_MENU_ITEMS = [
   'checkin',
   'dashboard'
 ];
-var HOME_MENU_ALLOWED_NON_OWNER = [
-  'morning',
-  'evening',
-  'xlb_night',
-  'inner_kitchen_night',
-  'closing'
-];
-var HOME_MENU_ALLOWED_MANAGER = [
-  'morning',
-  'evening',
-  'restaurant_audit',
-  'xlb_night',
-  'inner_kitchen_night',
-  'check_records',
-  'weekly_meeting',
-  'closing',
-  'server_tips',
-  'audit_results',
-  'checkin'
-];
-var HOME_MENU_ALLOWED_SUPERVISOR = [
-  'morning',
-  'evening',
-  'restaurant_audit',
-  'xlb_night',
-  'inner_kitchen_night',
-  'check_records',
-  'weekly_meeting',
-  'closing',
-  'server_tips',
-  'checkin'
-];
+
+/** v54：與 Code.gs FEATURE_ROLES_V54 必須完全一致（功能 × 角色明列名單）。畫面只顯示職稱，不顯示角色代碼。 */
+var WWD_FEATURE_ROLES_V54 = {
+  morning:             ['owner', 'manager', 'fo_manager', 'bo_manager', 'front_supervisor'],
+  evening:             ['owner', 'manager', 'fo_manager', 'bo_manager', 'front_supervisor'],
+  restaurant_audit:    ['owner', 'manager', 'fo_manager', 'bo_manager'],
+  xlb_night:           ['owner', 'manager', 'fo_manager', 'bo_manager', 'kitchen_supervisor'],
+  inner_kitchen_night: ['owner', 'manager', 'fo_manager', 'bo_manager', 'kitchen_supervisor'],
+  check_records:       ['owner', 'manager', 'fo_manager', 'bo_manager'],
+  weekly_meeting:      ['owner', 'manager', 'fo_manager', 'bo_manager', 'front_supervisor', 'kitchen_supervisor'],
+  closing:             ['owner', 'manager', 'fo_manager', 'front_supervisor'],
+  server_tips:         ['owner', 'manager', 'fo_manager', 'front_supervisor'],
+  audit_results:       ['owner', 'manager', 'fo_manager', 'bo_manager'],
+  checkin:             ['owner', 'manager', 'fo_manager', 'bo_manager', 'front_supervisor'],
+  dashboard:           ['owner', 'manager', 'fo_manager', 'bo_manager'],
+  xlb_recent:          ['owner', 'manager', 'fo_manager', 'bo_manager', 'kitchen_supervisor'],
+  meeting_records:     ['owner', 'manager', 'fo_manager', 'bo_manager']
+};
+var WWD_ROLE_TITLE_V54 = {
+  owner: '老闆', manager: '經理', fo_manager: '經理', bo_manager: '經理',
+  front_supervisor: 'supervisor', kitchen_supervisor: 'supervisor', user: '員工'
+};
+
+/** 與 Code.gs canonicalRoleV54_ 相同。 */
+function wwdCanonicalRole_(r){
+  var s = String(r == null ? '' : r).trim().toLowerCase().replace(/[\s-]+/g, ' ');
+  if (!s) return 'user';
+  if (s === 'owner' || s === '老闆' || s === 'boss') return 'owner';
+  if (s === 'manager' || s === '經理') return 'manager';
+  if (s === 'fo_manager' || s === 'fo manager' || s === 'front_manager' || s === 'front manager' || s === '前台經理') return 'fo_manager';
+  if (s === 'bo_manager' || s === 'bo manager' || s === 'kitchen_manager' || s === 'kitchen manager' || s === '後廚經理' || s === '廚房經理') return 'bo_manager';
+  if (s === 'front_supervisor' || s === 'front supervisor' || s === 'supervisor' || s === '主管' ||
+      s === '前台 supervisor' || s === '前台supervisor' || s === 'front desk supervisor') return 'front_supervisor';
+  if (s === 'kitchen_supervisor' || s === 'kitchen supervisor' || s === '後廚 supervisor' || s === '後廚supervisor' ||
+      s === '廚房 supervisor' || s === '廚房supervisor') return 'kitchen_supervisor';
+  return 'user';
+}
+
+function wwdSessionRole_(){
+  return wwdCanonicalRole_(wwdAccount && wwdAccount.role);
+}
+
+function wwdFeatureAllowed_(feature){
+  var list = WWD_FEATURE_ROLES_V54[String(feature || '').trim()];
+  if (!list) return false;
+  return list.indexOf(wwdSessionRole_()) >= 0;
+}
+
+/** 職稱（老闆／經理／supervisor／員工）。舊列的「Supervisor」「店員」也換成新職稱。 */
+function wwdTitleText_(v){
+  var raw = String(v == null ? '' : v).trim();
+  if (!raw) return '';
+  var low = raw.toLowerCase();
+  if (raw === '店員' || low === 'staff' || low === '員工' || low === 'user') return '員工';
+  if (raw === '老闆' || raw === '經理') return raw;
+  if (low === 'supervisor') return 'supervisor';
+  return WWD_ROLE_TITLE_V54[wwdCanonicalRole_(raw)] || raw;
+}
 
 function isOwnerRole_(){
-  return String((wwdAccount && wwdAccount.role) || '').trim().toLowerCase() === 'owner';
+  return wwdSessionRole_() === 'owner';
 }
 
 function isManagerRole_(){
-  return String((wwdAccount && wwdAccount.role) || '').trim().toLowerCase() === 'manager';
+  return wwdSessionRole_() === 'manager';
 }
 
+/** v54：前台或後廚 supervisor（舊值 supervisor 視為前台）。 */
 function isSupervisorRole_(){
-  return String((wwdAccount && wwdAccount.role) || '').trim().toLowerCase() === 'supervisor';
+  var r = wwdSessionRole_();
+  return r === 'front_supervisor' || r === 'kitchen_supervisor';
 }
 
 function applySessionHomeItems_(res){
@@ -2831,10 +2859,9 @@ function applySessionHomeItems_(res){
 
 function allowedHomeItems_(){
   if (wwdHomeItems_ && wwdHomeItems_.length) return wwdHomeItems_;
-  if (isOwnerRole_()) return HOME_MENU_ITEMS.slice();
-  if (isManagerRole_()) return HOME_MENU_ALLOWED_MANAGER.slice();
-  if (isSupervisorRole_()) return HOME_MENU_ALLOWED_SUPERVISOR.slice();
-  return HOME_MENU_ALLOWED_NON_OWNER.slice();
+  var out = [];
+  for (var i = 0; i < HOME_MENU_ITEMS.length; i++) if (wwdFeatureAllowed_(HOME_MENU_ITEMS[i])) out.push(HOME_MENU_ITEMS[i]);
+  return out;
 }
 
 function canOpenHomeItem_(itemId){
@@ -3024,6 +3051,7 @@ var WWD_ZH_DICT = {"請先選擇門市":["Please select a store first","Seleccio
 "檢查時間：":["Check time:","Hora de la revisión:"],
 "檢查人：":["Inspector:","Inspector:"],
 "角色：":["Role:","Rol:"],
+"職稱：":["Title:","Puesto:"],
 "送出時間：":["Submitted at:","Enviado:"],
 "異常數：":["Anomalies:","Anomalías:"],
 "檢查項目":["Check items","Puntos de revisión"],
@@ -3918,12 +3946,13 @@ function setSelectedStore(id, auto, fromMenu){
   if (typeof syncChecklistStoreLock_ === 'function') syncChecklistStoreLock_();
 }
 
-function roleLabel_(role){
-  var r = String(role || '').trim().toLowerCase();
-  if (r === 'owner') return wwdT('老闆','Owner', 'Dueño');
-  if (r === 'manager') return wwdT('經理','Manager', 'Gerente');
-  if (r === 'supervisor') return 'Supervisor';
-  if (r === 'user') return wwdT('店員','Staff', 'Empleado');
+/** v54：只顯示職稱（老闆／經理／supervisor／員工），不顯示角色代碼。title 由伺服器回傳；沒有時由角色推出。 */
+function roleLabel_(role, title){
+  var t = wwdTitleText_(title) || WWD_ROLE_TITLE_V54[wwdCanonicalRole_(role)] || '';
+  if (t === '老闆') return wwdT('老闆','Owner', 'Dueño');
+  if (t === '經理') return wwdT('經理','Manager', 'Gerente');
+  if (t === 'supervisor') return 'supervisor';
+  if (t === '員工') return wwdT('員工','Staff', 'Empleado');
   return '';
 }
 
@@ -3937,8 +3966,8 @@ function paintWho(){
   if (homeWho) homeWho.textContent = name ? (wwdT('檢查人：','Inspector: ', 'Inspector: ') + name) : '';
   var homeRole = document.getElementById('wwd-home-role');
   if (homeRole) {
-    var lab = wwdAccount ? roleLabel_(wwdAccount.role) : '';
-    homeRole.textContent = lab ? (wwdT('角色：','Role: ', 'Rol: ') + lab) : '';
+    var lab = wwdAccount ? roleLabel_(wwdAccount.role, wwdAccount.title) : '';
+    homeRole.textContent = lab ? (wwdT('職稱：','Title: ', 'Puesto: ') + lab) : '';
     homeRole.hidden = !lab;
   }
 }
@@ -6099,8 +6128,7 @@ function buildXlbNightNote_(root){
   var rb = document.getElementById('wwd-xlb-recent-btn');
   if (rb) rb.addEventListener('click', loadXlbNightRecent_);
   var wrap = document.getElementById('wwd-xlb-recent-wrap');
-  var role = String((wwdAccount && wwdAccount.role) || '').toLowerCase();
-  if (wrap) wrap.hidden = !(role === 'owner' || role === 'manager' || role === 'supervisor');
+  if (wrap) wrap.hidden = !wwdFeatureAllowed_('xlb_recent');
   syncXlbNightMic_();
   syncXlbTranslateBtn_();
   loadXlbVoiceConfig_();
@@ -11069,7 +11097,7 @@ function restaurantAuditDetailHtml_(row, isSample){
   html += '<p><span class="wwd-ra-k">日期：</span>' + escapeHtml(row.date || '—') + '</p>';
   html += '<p><span class="wwd-ra-k">檢查時間：</span>' + escapeHtml(row.checkTime || '—') + '</p>';
   html += '<p><span class="wwd-ra-k">檢查人：</span>' + escapeHtml(row.inspector || '—') + '</p>';
-  if (row.role) html += '<p><span class="wwd-ra-k">角色：</span>' + escapeHtml(row.role) + '</p>';
+  if (row.role) html += '<p><span class="wwd-ra-k">職稱：</span>' + escapeHtml(wwdTitleText_(row.role)) + '</p>';
   if (row.submitted) html += '<p><span class="wwd-ra-k">送出時間：</span>' + escapeHtml(row.submitted) + '</p>';
   var count = parseInt(row.anomalyCount, 10);
   if (!isFinite(count)) count = 0;
@@ -11391,7 +11419,7 @@ function auditVerdictDetailHtml_(row, isSample){
   html += '<p><span class="wwd-ra-k">日期：</span>' + escapeHtml(displayPending_(row.date)) + '</p>';
   html += '<p><span class="wwd-ra-k">檢查時間：</span>' + escapeHtml(displayPending_(row.checkTime)) + '</p>';
   html += '<p><span class="wwd-ra-k">檢查人：</span>' + escapeHtml(displayPending_(row.inspector)) + '</p>';
-  html += '<p><span class="wwd-ra-k">角色：</span>' + escapeHtml(displayPending_(row.role)) + '</p>';
+  html += '<p><span class="wwd-ra-k">職稱：</span>' + escapeHtml(displayPending_(wwdTitleText_(row.role))) + '</p>';
   html += '<p><span class="wwd-ra-k">送出時間：</span>' + escapeHtml(displayPending_(row.submitted)) + '</p>';
   html += '</div>';
 
@@ -12517,6 +12545,7 @@ function bindLogin(){
         account_id: res.account_id,
         display_name: res.display_name,
         role: res.role,
+        title: res.title || '',
         storeId: res.storeId || ''
       };
       applySessionHomeItems_(res);
@@ -12531,8 +12560,7 @@ function bindLogin(){
 
 
 function canViewDashboard_(){
-  var r = String((wwdAccount && wwdAccount.role) || '').trim().toLowerCase();
-  return r === 'owner' || r === 'manager' || r === 'supervisor';
+  return wwdFeatureAllowed_('dashboard');
 }
 
 var wwdDashView_ = 'weekly';
@@ -14498,7 +14526,7 @@ function restoreSession(){
       if (!res || !res.ok || !res.token) { restoreSessionFromStorage_(); return; }
       wwdToken = res.token;
       try { sessionStorage.setItem('wwd-daily-check-token', wwdToken); } catch (e2) {}
-      wwdAccount = { account_id: res.account_id, display_name: res.display_name, role: res.role, storeId: res.storeId || '' };
+      wwdAccount = { account_id: res.account_id, display_name: res.display_name, role: res.role, title: res.title || '', storeId: res.storeId || '' };
       applySessionHomeItems_(res);
       showHome();
       if (wwdHandoffGo_ === 'meeting' && canOpenHomeItem_('weekly_meeting')) showMeeting_();
@@ -14514,7 +14542,7 @@ function restoreSessionFromStorage_(){
   runServer_('checkSession', [token], function(res){
     if (!res || !res.ok) return;
     wwdToken = token;
-    wwdAccount = { account_id: res.account_id, display_name: res.display_name, role: res.role, storeId: res.storeId || '' };
+    wwdAccount = { account_id: res.account_id, display_name: res.display_name, role: res.role, title: res.title || '', storeId: res.storeId || '' };
     applySessionHomeItems_(res);
     showHome();
   }, function(){});
