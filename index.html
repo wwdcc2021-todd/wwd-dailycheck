@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v52">
+<meta name="wwd-standalone" content="v53">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v52"></script>
+<script src="config.js?v=v53"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1678,7 +1678,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v52 · 2026-12-03</p>
+<p id="wwd-app-version">版本 v53 · 2026-12-04</p>
 
 <div id="wwd-login-screen" class="wwd-gate-screen" role="main">
   <div class="wwd-gate-lang-row">
@@ -1715,7 +1715,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v52</p>
+      <p class="wwd-app-version" id="wwd-login-version">v53</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
@@ -2802,6 +2802,7 @@ var HOME_MENU_ALLOWED_MANAGER = [
 var HOME_MENU_ALLOWED_SUPERVISOR = [
   'morning',
   'evening',
+  'restaurant_audit',
   'xlb_night',
   'inner_kitchen_night',
   'check_records',
@@ -9897,9 +9898,12 @@ function restaurantAuditMonthOptions_(){
  */
 var WWD_AUDIT_CHECK_TYPES_ = [
   { id: 'morning', zh: '前台早上例行檢查', en: 'Front-desk morning routine check', es: 'Revisión rutinaria matutina del mostrador' },
-  { id: 'xlb_night', zh: '小籠包夜間衛生檢查', en: 'XLB night sanitation check', es: 'Revisión nocturna de higiene de XLB' }
-  // 之後新增檢查類型（例如 內廚房衛生檢查）只要在這裡加一筆，並在 loadRestaurantAuditList_ 加上對應的讀取。
+  { id: 'evening', zh: '前台晚上例行檢查', en: 'Front-desk evening routine check', es: 'Revisión rutinaria vespertina del mostrador' },
+  { id: 'xlb_night', zh: '小籠包廚房夜間衛生檢查', en: 'XLB kitchen night sanitation check', es: 'Revisión nocturna de higiene de la cocina de xiaolongbao' },
+  { id: 'inner_kitchen_night', zh: '內廚房衛生夜間檢查', en: 'Inner kitchen night sanitation check', es: 'Revisión nocturna de higiene de la cocina interior' }
 ];
+/** v53：supervisor 在稽核結果頁只顯示這四種（順序固定）。與 Code.gs 同名常數必須保持一致。其他角色看上面全表。 */
+var WWD_SUPERVISOR_AUDIT_CHECK_TYPE_IDS = ['morning', 'evening', 'xlb_night', 'inner_kitchen_night'];
 var WWD_AUDIT_STORES_ = [
   { id: 'plano' },
   { id: 'lewisville' },
@@ -9910,10 +9914,22 @@ var wwdRaFilter_ = { mode: 'month', year: 0, month: 0 }; // mode（期間）: to
 var wwdRaKnownMonths_ = {}; // 載入過的檢查紀錄所在月份 'YYYY-MM' → true
 var wwdRaAuditTab_ = 'bot'; // 'bot'（Audit Bot 稽核）| 'human'（人工稽核）
 var wwdRaStatusFilter_ = { bot: 'all', human: 'all' }; // bot: all|pass|fail；human: all|pass|fail|pending
+var wwdRaNoSource_ = false; // v53：此稽核類型尚無資料來源（例如內廚房衛生夜間檢查）
 
 function wwdAuditCheckType_(id){
   for (var i = 0; i < WWD_AUDIT_CHECK_TYPES_.length; i++) if (WWD_AUDIT_CHECK_TYPES_[i].id === id) return WWD_AUDIT_CHECK_TYPES_[i];
   return WWD_AUDIT_CHECK_TYPES_[0];
+}
+
+function wwdAuditCheckTypesForSession_(){
+  var all = WWD_AUDIT_CHECK_TYPES_;
+  if (!isSupervisorRole_()) return all.slice();
+  var out = [];
+  for (var i = 0; i < WWD_SUPERVISOR_AUDIT_CHECK_TYPE_IDS.length; i++) {
+    var id = WWD_SUPERVISOR_AUDIT_CHECK_TYPE_IDS[i];
+    for (var j = 0; j < all.length; j++) if (all[j].id === id) { out.push(all[j]); break; }
+  }
+  return out.length ? out : all.slice();
 }
 
 function raYmKey_(y, m){
@@ -9957,10 +9973,11 @@ function raRememberMonths_(rows){
 function renderRestaurantAuditTypeSelect_(){
   var sel = document.getElementById('wwd-ra-type-select');
   if (!sel) return;
+  var types = wwdAuditCheckTypesForSession_();
   var cur = restaurantAuditCollection_();
   var html = '';
-  for (var i = 0; i < WWD_AUDIT_CHECK_TYPES_.length; i++) {
-    var t = WWD_AUDIT_CHECK_TYPES_[i];
+  for (var i = 0; i < types.length; i++) {
+    var t = types[i];
     html += '<option value="' + escapeHtml(t.id) + '">' + escapeHtml(wwdPick_(t.zh, t.en, t.es)) + '</option>';
   }
   sel.innerHTML = html;
@@ -10203,10 +10220,11 @@ function restoreRestaurantAuditFilters_(){
 var wwdRestaurantAuditCollection_ = 'morning';
 
 function restaurantAuditCollection_(){
-  for (var i = 0; i < WWD_AUDIT_CHECK_TYPES_.length; i++) {
-    if (WWD_AUDIT_CHECK_TYPES_[i].id === wwdRestaurantAuditCollection_) return wwdRestaurantAuditCollection_;
+  var types = wwdAuditCheckTypesForSession_();
+  for (var i = 0; i < types.length; i++) {
+    if (types[i].id === wwdRestaurantAuditCollection_) return wwdRestaurantAuditCollection_;
   }
-  return WWD_AUDIT_CHECK_TYPES_[0].id;
+  return types.length ? types[0].id : WWD_AUDIT_CHECK_TYPES_[0].id;
 }
 
 function setRestaurantAuditCollection_(kind){
@@ -10255,6 +10273,12 @@ function loadRestaurantAuditList_(){
     status.textContent = '載入中…';
   }
   var collection = restaurantAuditCollection_();
+  if (collection === 'inner_kitchen_night') {
+    wwdRaNoSource_ = true;
+    renderRestaurantAuditList_([], false);
+    return;
+  }
+  wwdRaNoSource_ = false;
   if (collection === 'xlb_night') {
     runServer_('getXlbNightAuditList', [wwdToken, storeVal, range.start, range.end], function(res){
       if (!res || res.ok === false) {
@@ -10268,43 +10292,28 @@ function loadRestaurantAuditList_(){
     });
     return;
   }
-  var opening = null;
-  var closing = null;
-  var openingErr = '';
-  var closingErr = '';
-  var pending = 2;
-  function finishMorning(){
-    pending--;
-    if (pending > 0) return;
-    if (opening === null && closing === null) {
-      renderRestaurantAuditError_(openingErr || closingErr || '無法載入檢查紀錄');
-      return;
-    }
-    if (openingErr || closingErr) flashRestaurantAuditMsg_(openingErr || closingErr);
-    var rows = (opening || []).concat(closing || []);
-    renderRestaurantAuditList_(rows, false);
+  if (collection === 'evening') {
+    runServer_('getNightlyClosingAuditList', [wwdToken, storeVal, range.start, range.end], function(res){
+      if (!res || res.ok === false) {
+        renderRestaurantAuditError_((res && res.error) ? res.error : '無法載入檢查紀錄');
+        return;
+      }
+      var rows = tagRestaurantAuditRows_(res.results || [], 'evening', '前台晚上例行檢查');
+      renderRestaurantAuditList_(rows, false);
+    }, function(e){
+      renderRestaurantAuditError_((e && e.message) ? e.message : '無法載入檢查紀錄');
+    });
+    return;
   }
   runServer_('getOpeningCheckList', [wwdToken, storeVal, range.start, range.end], function(res){
     if (!res || res.ok === false) {
-      openingErr = (res && res.error) ? res.error : '無法載入早上檢查';
-    } else {
-      opening = tagRestaurantAuditRows_(res.results || [], 'opening', '前台早上例行檢查');
+      renderRestaurantAuditError_((res && res.error) ? res.error : '無法載入檢查紀錄');
+      return;
     }
-    finishMorning();
+    var rows = tagRestaurantAuditRows_(res.results || [], 'opening', '前台早上例行檢查');
+    renderRestaurantAuditList_(rows, false);
   }, function(e){
-    openingErr = (e && e.message) ? e.message : '無法載入早上檢查';
-    finishMorning();
-  });
-  runServer_('getNightlyClosingAuditList', [wwdToken, storeVal, range.start, range.end], function(res){
-    if (!res || res.ok === false) {
-      closingErr = (res && res.error) ? res.error : '無法載入收店結帳';
-    } else {
-      closing = tagRestaurantAuditRows_(res.results || [], 'nightly_closing', '收店結帳');
-    }
-    finishMorning();
-  }, function(e){
-    closingErr = (e && e.message) ? e.message : '無法載入收店結帳';
-    finishMorning();
+    renderRestaurantAuditError_((e && e.message) ? e.message : '無法載入檢查紀錄');
   });
 }
 
@@ -10394,6 +10403,11 @@ function rerenderRestaurantAuditVisible_(){
     if (chip === 'all' || restaurantAuditBotVerdict_(wwdRestaurantAuditRows_[v]) === chip) visible.push(v);
   }
   if (!visible.length) {
+    if (wwdRaNoSource_ && !wwdRestaurantAuditRows_.length && chip === 'all') {
+      if (list) list.innerHTML = '<div class="wwd-ra-v52-human-empty">' + escapeHtml(wwdT('尚無資料', 'No data yet', 'Aún no hay datos')) + '</div>';
+      if (status) { status.hidden = true; status.textContent = ''; status.className = 'wwd-ra-status'; }
+      return;
+    }
     if (list) list.innerHTML = '';
     if (status) {
       status.hidden = false;
@@ -10423,7 +10437,7 @@ function rerenderRestaurantAuditVisible_(){
     map[kind].indexes.push(visible[i]);
   }
   var html = '';
-  if (groups.length > 1 || restaurantAuditCollection_() === 'morning') {
+  if (groups.length > 1) {
     for (var g = 0; g < groups.length; g++) {
       html += '<section class="wwd-ra-group">';
       html += '<div class="wwd-ra-group-head"><h2>' + escapeHtml(groups[g].label) + '</h2></div>';
