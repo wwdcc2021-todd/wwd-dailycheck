@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v50">
+<meta name="wwd-standalone" content="v51">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v50"></script>
+<script src="config.js?v=v51"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -471,6 +471,27 @@ body.wwd-verdict-open #wwd-lang-toggle{display:none!important}
 .wwd-photo-icon-fallback[hidden],.wwd-photo-thumb-ph[hidden]{display:none!important}
 .wwd-photo-thumb{display:block;width:100%;height:100%;object-fit:cover;background:#eef2f6}
 .wwd-photo-spinner-sm{width:18px;height:18px;margin:0;border-width:2px}
+/* v51：稽核結果照片縮圖＋全螢幕可滑動檢視 */
+#wwd-restaurant-audit-bot .wwd-photo-icon-btn,#wwd-restaurant-audit-detail .wwd-photo-icon-btn{width:132px;height:132px;border-radius:12px}
+#wwd-restaurant-audit-bot .wwd-photo-icon-row,#wwd-restaurant-audit-detail .wwd-photo-icon-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.wwd-photo-icon-btn img.wwd-photo-thumb{position:absolute;inset:0}
+.wwd-audit-photo-missing{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:132px;height:132px;margin:8px 0 0;border:2px dashed #c5d0db;border-radius:12px;background:#f4f7fa;color:#536579;text-align:center;padding:6px;box-sizing:border-box}
+.wwd-audit-photo-missing .wwd-audit-photo-missing-area{font-size:calc(12px * var(--wwd-font-scale,1.5));font-weight:700;color:#153e67;line-height:1.25;word-break:break-word}
+.wwd-audit-photo-missing .wwd-audit-photo-missing-flag{font-size:calc(12px * var(--wwd-font-scale,1.5));font-weight:700;color:#8a6d1f}
+#wwd-photo-lightbox.wwd-photo-viewer{background:#000;padding:0;align-items:stretch;justify-content:stretch}
+#wwd-photo-lightbox.wwd-photo-viewer .wwd-photo-lightbox-box{width:100%;height:100%;max-width:none;max-height:none;border-radius:0;background:#000;padding:0;box-shadow:none;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y}
+#wwd-photo-lightbox.wwd-photo-viewer #wwd-photo-lightbox-img{max-width:100vw;max-height:100vh;max-height:100dvh;width:auto;height:auto;background:#000;transition:transform .18s ease}
+#wwd-photo-lightbox.wwd-photo-viewer #wwd-photo-lightbox-close{top:calc(10px + var(--wwd-sat,0px));right:calc(10px + var(--wwd-sar,0px));z-index:3;min-height:40px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.5);font-size:15px}
+.wwd-photo-lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:64px;margin:0;padding:0;border:0;border-radius:12px;background:rgba(120,120,128,.55);color:#fff;font-size:38px;line-height:1;cursor:pointer}
+.wwd-photo-lightbox-nav[hidden]{display:none!important}
+#wwd-photo-lightbox-prev{left:calc(6px + var(--wwd-sal,0px))}
+#wwd-photo-lightbox-next{right:calc(6px + var(--wwd-sar,0px))}
+.wwd-photo-lightbox-caption{position:absolute;left:0;right:0;bottom:calc(14px + var(--wwd-sab,0px));z-index:3;margin:0;text-align:center;color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 3px #000;pointer-events:none;padding:0 56px}
+.wwd-photo-lightbox-caption[hidden]{display:none!important}
+.wwd-photo-fallback-label{display:block;max-width:100%;padding:2px 4px 0;font-size:11px;font-weight:700;line-height:1.2;color:#153e67;text-align:center;word-break:break-word}
+.wwd-photo-icon-btn .wwd-photo-icon-fallback{flex-direction:column}
+
+
 .wwd-ra-row-badges{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start;justify-content:flex-end;flex:0 0 auto}
 .wwd-ra-verdict-btns{display:flex;gap:8px;margin:10px 0 0}
 .wwd-ra-verdict-btns button{flex:1;min-height:40px;margin:0;border:0;border-radius:8px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
@@ -1416,6 +1437,32 @@ body.wwd-view-login::before,body.wwd-view-home::before{content:"";position:fixed
 #wwd-audit-screen .wwd-check-header>.wwd-v47-info.wwd-audit-filter{color:#153e67!important}
 #wwd-mt-screen .wwd-check-header>.wwd-v47-info.wwd-mt-who{background:transparent!important;box-shadow:none;margin:6px 16px 2px!important;padding:0!important;text-align:center;color:#6b7785!important;font-size:13px}
 
+/* v51：餐館 Audit 篩選卡（檢查類型切換＋門市／年份／月份＋今天／本週／本月） */
+#wwd-restaurant-audit-screen .wwd-check-header .wwd-ra-filters-v51{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr) minmax(0,.85fr)!important;gap:8px!important}
+#wwd-restaurant-audit-screen .wwd-ra-filters-v51>.wwd-ra-type-wrap,
+#wwd-restaurant-audit-screen .wwd-ra-filters-v51>.wwd-ra-range-wrap,
+#wwd-restaurant-audit-screen .wwd-ra-filters-v51>.wwd-ra-range-text{grid-column:1/-1}
+#wwd-restaurant-audit-screen .wwd-ra-filters-v51>div{display:flex;align-items:center;gap:6px;min-width:0}
+#wwd-restaurant-audit-screen .wwd-ra-filters-v51 label{margin:0;font-size:12px;font-weight:600;color:#6b7785!important;flex:0 0 auto;white-space:nowrap}
+#wwd-restaurant-audit-screen .wwd-ra-filters-v51 select{flex:1 1 auto;min-width:0;width:auto;min-height:36px;height:36px;padding:4px 22px 4px 8px;font-size:14px;border-radius:9px;box-sizing:border-box}
+#wwd-restaurant-audit-screen .wwd-ra-seg{display:flex;width:100%;gap:2px;padding:2px;border-radius:9px;background:#e9e9ee;box-sizing:border-box}
+#wwd-restaurant-audit-screen .wwd-ra-seg-btn{flex:1 1 0;min-width:0;min-height:34px;margin:0;padding:4px 6px;border:0;border-radius:7px;background:transparent;color:#153e67;font:inherit;font-size:13px;font-weight:600;line-height:1.2;cursor:pointer;white-space:normal;-webkit-tap-highlight-color:transparent}
+#wwd-restaurant-audit-screen .wwd-ra-seg-btn.is-active{background:#fff;color:#1f4e79;box-shadow:0 1px 3px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04)}
+#wwd-restaurant-audit-screen .wwd-ra-type-seg .wwd-ra-seg-btn.is-active{background:#1f4e79;color:#fff}
+#wwd-restaurant-audit-screen .wwd-ra-seg-btn:focus-visible{outline:2px solid #d29812;outline-offset:1px}
+#wwd-restaurant-audit-screen .wwd-ra-filters-v51>.wwd-ra-range-text{margin:0;font-size:12px;line-height:1.3}
+/* v51 橫向（手機橫放）：篩選卡改成兩列——第一列 檢查類型＋門市＋年份＋月份，第二列 今天/本週/本月＋日期文字，避免蓋到底部頁籤列 */
+@media (orientation:landscape) and (max-height:500px){
+  #wwd-restaurant-audit-screen .wwd-check-header .wwd-ra-filters-v51{grid-template-columns:minmax(0,2.2fr) minmax(0,1.3fr) minmax(0,.9fr) minmax(0,.8fr)!important;gap:6px 8px!important}
+  #wwd-restaurant-audit-screen .wwd-ra-filters-v51>.wwd-ra-type-wrap{grid-column:1/2!important}
+  #wwd-restaurant-audit-screen .wwd-ra-filters-v51>.wwd-ra-store{grid-column:2/3}
+  #wwd-restaurant-audit-screen .wwd-ra-filters-v51>.wwd-ra-year-wrap{grid-column:3/4}
+  #wwd-restaurant-audit-screen .wwd-ra-filters-v51>.wwd-ra-month-wrap{grid-column:4/5}
+  #wwd-restaurant-audit-screen .wwd-ra-filters-v51>.wwd-ra-range-wrap{grid-column:1/3!important}
+  #wwd-restaurant-audit-screen .wwd-ra-filters-v51>.wwd-ra-range-text{grid-column:3/5!important;align-self:center}
+  #wwd-restaurant-audit-screen .wwd-ra-filters-v51 select{min-height:32px;height:32px}
+  #wwd-restaurant-audit-screen .wwd-ra-seg-btn{min-height:30px}
+}
 /* language / text-size sheet (popover under the Aa button) */
 .wwd-v47-backdrop{position:fixed;inset:0;z-index:11050;background:rgba(0,0,0,.18)}
 .wwd-v47-backdrop[hidden],.wwd-v47-sheet[hidden]{display:none!important}
@@ -1601,7 +1648,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v50 · 2026-12-03</p>
+<p id="wwd-app-version">版本 v51 · 2026-12-03</p>
 
 <div id="wwd-login-screen" class="wwd-gate-screen" role="main">
   <div class="wwd-gate-lang-row">
@@ -1638,7 +1685,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v50</p>
+      <p class="wwd-app-version" id="wwd-login-version">v51</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
@@ -2338,31 +2385,33 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
       </div>
       <button type="button" class="pbtn wwd-btn-back" data-i18n-en="Back to home" data-i18n-es="Volver al inicio">返回主畫面</button>
     </div>
-        <div class="wwd-check-meta wwd-restaurant-audit-filters">
+        <div class="wwd-check-meta wwd-restaurant-audit-filters wwd-ra-filters-v51">
+      <div class="wwd-ra-type-wrap">
+        <div class="wwd-ra-seg wwd-ra-type-seg" id="wwd-ra-type-seg" role="group" aria-label="檢查類型" data-i18n-en-aria-label="Check type" data-i18n-es-aria-label="Tipo de revisión"></div>
+      </div>
       <div class="wwd-ra-store">
         <label for="wwd-restaurant-audit-store" data-i18n-en="Store" data-i18n-es="Sucursal">門市</label>
         <select id="wwd-restaurant-audit-store" aria-label="門市" data-i18n-en-aria-label="Store" data-i18n-es-aria-label="Sucursal">
-          <option value="all" data-i18n-en="All stores" data-i18n-es="Todas las sucursales">全部門市</option>
+          <option value="all" data-i18n-en="All stores" data-i18n-es="Todas las sucursales">全部</option>
           <option value="plano">Plano 1505</option>
           <option value="lewisville">Lewisville 2505</option>
-          <option value="fortworth">Fort Worth 3840</option>
+          <option value="fortworth">Fort Worth 3840 NE Loop 820</option>
         </select>
       </div>
-      <div>
-        <label for="wwd-restaurant-audit-period" data-i18n-en="Range" data-i18n-es="Rango">範圍</label>
-        <select id="wwd-restaurant-audit-period" aria-label="範圍" data-i18n-en-aria-label="Range" data-i18n-es-aria-label="Rango">
-          <option value="day" data-i18n-en="Single day" data-i18n-es="Un día">單日</option>
-          <option value="week" data-i18n-en="Week" data-i18n-es="Semana">週</option>
-          <option value="month" data-i18n-en="Month" data-i18n-es="Mes">月</option>
-        </select>
+      <div class="wwd-ra-year-wrap">
+        <label for="wwd-restaurant-audit-year" data-i18n-en="Year" data-i18n-es="Año">年份</label>
+        <select id="wwd-restaurant-audit-year" aria-label="年份" data-i18n-en-aria-label="Year" data-i18n-es-aria-label="Año"></select>
       </div>
-      <div id="wwd-restaurant-audit-date-wrap">
-        <label for="wwd-restaurant-audit-date" id="wwd-restaurant-audit-date-label" data-i18n-en="Date" data-i18n-es="Fecha">日期</label>
-        <input id="wwd-restaurant-audit-date" type="date" aria-label="日期" data-i18n-en-aria-label="Date" data-i18n-es-aria-label="Fecha">
-      </div>
-      <div id="wwd-restaurant-audit-month-wrap" hidden>
+      <div class="wwd-ra-month-wrap" id="wwd-restaurant-audit-month-wrap">
         <label for="wwd-restaurant-audit-month" data-i18n-en="Month" data-i18n-es="Mes">月份</label>
         <select id="wwd-restaurant-audit-month" aria-label="月份" data-i18n-en-aria-label="Month" data-i18n-es-aria-label="Mes"></select>
+      </div>
+      <div class="wwd-ra-range-wrap">
+        <div class="wwd-ra-seg wwd-ra-range-seg" id="wwd-ra-range-seg" role="group" aria-label="時間範圍" data-i18n-en-aria-label="Time range" data-i18n-es-aria-label="Rango de tiempo">
+          <button type="button" class="wwd-ra-seg-btn" data-ra-range="today" aria-pressed="false" data-i18n-en="Today" data-i18n-es="Hoy">今天</button>
+          <button type="button" class="wwd-ra-seg-btn" data-ra-range="week" aria-pressed="false" data-i18n-en="This week" data-i18n-es="Esta semana">本週</button>
+          <button type="button" class="wwd-ra-seg-btn is-active" data-ra-range="month" aria-pressed="true" data-i18n-en="This month" data-i18n-es="Este mes">本月</button>
+        </div>
       </div>
       <p class="wwd-ra-range-text" id="wwd-restaurant-audit-range-text"></p>
     </div>
@@ -2446,6 +2495,9 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <button type="button" id="wwd-photo-lightbox-close" data-i18n-en="Close" data-i18n-es="Cerrar">關閉</button>
     <div id="wwd-photo-lightbox-status" class="wwd-photo-lightbox-status" role="status"></div>
     <img id="wwd-photo-lightbox-img" alt="照片" hidden data-i18n-en-alt="Photo" data-i18n-es-alt="Foto">
+    <button type="button" id="wwd-photo-lightbox-prev" class="wwd-photo-lightbox-nav" aria-label="上一張" data-i18n-en-aria-label="Previous photo" data-i18n-es-aria-label="Foto anterior" hidden>‹</button>
+    <button type="button" id="wwd-photo-lightbox-next" class="wwd-photo-lightbox-nav" aria-label="下一張" data-i18n-en-aria-label="Next photo" data-i18n-es-aria-label="Foto siguiente" hidden>›</button>
+    <p id="wwd-photo-lightbox-caption" class="wwd-photo-lightbox-caption" hidden></p>
   </div>
 </div>
 
@@ -3595,6 +3647,11 @@ function setLang(l){
   // v34b-local: JS 產生的中文介面字（狀態、錯誤、報表、儀表板…）依字典翻譯；只改畫面，不改送出的資料。
   try { document.title = wwdZh('五味鼎 每日例行檢查'); } catch (e) {}
   if (typeof wwdMtRerender_ === 'function') wwdMtRerender_();
+  // v51：餐館 Audit 的檢查類型切換與範圍文字是 JS 產生的，切換語言時重畫。
+  try {
+    if (typeof renderRestaurantAuditTypeSeg_ === 'function') renderRestaurantAuditTypeSeg_();
+    if (typeof fillRestaurantAuditYearMonth_ === 'function') { fillRestaurantAuditYearMonth_(); syncRestaurantAuditPickers_(); }
+  } catch (eRa) {}
   if (typeof wwdLocalizeDom_ === 'function') wwdLocalizeDom_(document.body);
 }
 
@@ -9794,75 +9851,135 @@ function restaurantAuditMonthOptions_(){
   return opts;
 }
 
-function fillRestaurantAuditMonths_(){
-  var sel = document.getElementById('wwd-restaurant-audit-month');
-  if (!sel) return;
-  var current = sel.value;
-  var opts = restaurantAuditMonthOptions_();
+/**
+ * v51：餐館 Audit 篩選（門市／年份／月份＋今天／本週／本月）與檢查類型切換。
+ * 日期一律用 America/Chicago。
+ * 互動：
+ *  - 今天／本週／本月：以今天為準（今天、本週一～日、本月），年份／月份選單同步顯示今天的年、月。
+ *  - 選年份或月份：改成「指定月份」，三個按鈕都不亮，顯示該年月整月。
+ *  - 指定月份剛好是本月時，「本月」亮起。
+ */
+var WWD_AUDIT_CHECK_TYPES_ = [
+  { id: 'morning', zh: '前台日間 Routine 檢查', en: 'Front-desk daytime Routine check', es: 'Revisión Routine diurna del mostrador' },
+  { id: 'xlb_night', zh: '小籠包夜間衛生檢查', en: 'XLB night sanitation check', es: 'Revisión nocturna de higiene de XLB' }
+  // 之後新增檢查類型（例如 後廚房夜間檢查）只要在這裡加一筆，並在 loadRestaurantAuditList_ 加上對應的讀取。
+];
+var WWD_AUDIT_STORES_ = [
+  { id: 'plano' },
+  { id: 'lewisville' },
+  { id: 'fortworth' }
+];
+var wwdRaFilter_ = { mode: 'month', year: 0, month: 0 }; // mode: today | week | month（本月）| picked（指定年月）
+
+function wwdAuditCheckType_(id){
+  for (var i = 0; i < WWD_AUDIT_CHECK_TYPES_.length; i++) if (WWD_AUDIT_CHECK_TYPES_[i].id === id) return WWD_AUDIT_CHECK_TYPES_[i];
+  return WWD_AUDIT_CHECK_TYPES_[0];
+}
+
+function renderRestaurantAuditTypeSeg_(){
+  var seg = document.getElementById('wwd-ra-type-seg');
+  if (!seg) return;
+  var cur = restaurantAuditCollection_();
   var html = '';
-  for (var i = 0; i < opts.length; i++) {
-    html += '<option value="' + opts[i] + '">' + restaurantAuditMonthLabel_(opts[i]) + '</option>';
+  for (var i = 0; i < WWD_AUDIT_CHECK_TYPES_.length; i++) {
+    var t = WWD_AUDIT_CHECK_TYPES_[i];
+    var on = t.id === cur;
+    html += '<button type="button" class="wwd-ra-seg-btn' + (on ? ' is-active' : '') + '" data-ra-type="' + escapeHtml(t.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
+      + escapeHtml(wwdPick_(t.zh, t.en, t.es)) + '</button>';
   }
-  sel.innerHTML = html;
-  if (current && sel.querySelector('option[value="' + current + '"]')) sel.value = current;
+  seg.innerHTML = html;
+}
+
+function fillRestaurantAuditYearMonth_(){
+  var yearSel = document.getElementById('wwd-restaurant-audit-year');
+  var monthSel = document.getElementById('wwd-restaurant-audit-month');
+  var nowY = Number(chicagoTodayYmd_().slice(0, 4));
+  if (yearSel) {
+    var years = {};
+    for (var y = nowY - 2; y <= nowY + 1; y++) years[y] = true;
+    if (wwdRaFilter_.year) years[wwdRaFilter_.year] = true;
+    var list = Object.keys(years).map(Number).sort(function(a, b){ return a - b; });
+    var html = '';
+    for (var i = 0; i < list.length; i++) html += '<option value="' + list[i] + '">' + escapeHtml(list[i] + wwdT('年', '', '')) + '</option>';
+    yearSel.innerHTML = html;
+  }
+  if (monthSel) {
+    var en = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var es = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+    var h2 = '';
+    for (var m = 1; m <= 12; m++) h2 += '<option value="' + m + '">' + escapeHtml(wwdT(m + '月', en[m - 1], es[m - 1])) + '</option>';
+    monthSel.innerHTML = h2;
+  }
+}
+
+function restaurantAuditSyncYearMonthSelects_(){
+  var yearSel = document.getElementById('wwd-restaurant-audit-year');
+  var monthSel = document.getElementById('wwd-restaurant-audit-month');
+  if (yearSel && String(yearSel.value) !== String(wwdRaFilter_.year)) {
+    if (!yearSel.querySelector('option[value="' + wwdRaFilter_.year + '"]')) fillRestaurantAuditYearMonth_();
+    yearSel.value = String(wwdRaFilter_.year);
+  }
+  if (monthSel) monthSel.value = String(wwdRaFilter_.month);
+  var btns = document.querySelectorAll('#wwd-ra-range-seg [data-ra-range]');
+  for (var i = 0; i < btns.length; i++) {
+    var on = btns[i].getAttribute('data-ra-range') === wwdRaFilter_.mode;
+    btns[i].classList.toggle('is-active', on);
+    btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+}
+
+function restaurantAuditSetRangeMode_(mode){
+  var today = chicagoTodayYmd_();
+  wwdRaFilter_.mode = (mode === 'today' || mode === 'week') ? mode : 'month';
+  wwdRaFilter_.year = Number(today.slice(0, 4));
+  wwdRaFilter_.month = Number(today.slice(5, 7));
+  restaurantAuditSyncYearMonthSelects_();
+}
+
+function restaurantAuditPickYearMonth_(year, month){
+  var today = chicagoTodayYmd_();
+  var y = Number(year) || Number(today.slice(0, 4));
+  var m = Number(month) || Number(today.slice(5, 7));
+  wwdRaFilter_.year = y;
+  wwdRaFilter_.month = m;
+  var isCurrent = (y === Number(today.slice(0, 4)) && m === Number(today.slice(5, 7)));
+  wwdRaFilter_.mode = isCurrent ? 'month' : 'picked';
+  restaurantAuditSyncYearMonthSelects_();
 }
 
 function restaurantAuditPeriod_(){
-  var el = document.getElementById('wwd-restaurant-audit-period');
-  var v = el ? el.value : 'day';
-  return (v === 'week' || v === 'month') ? v : 'day';
+  return wwdRaFilter_.mode;
 }
 
 function restaurantAuditResolvedRange_(){
-  var period = restaurantAuditPeriod_();
   var today = chicagoTodayYmd_();
-  if (period === 'month') {
-    var monthEl = document.getElementById('wwd-restaurant-audit-month');
-    var ym = (monthEl && monthEl.value) || chicagoYearMonth_();
-    var y = Number(ym.slice(0, 4));
-    var m = Number(ym.slice(5, 7));
-    return { period: period, start: ymdFromParts_(y, m, 1), end: ymdFromParts_(y, m, lastDayOfMonth_(y, m)) };
+  var mode = wwdRaFilter_.mode;
+  if (mode === 'today') return { period: mode, start: today, end: today };
+  if (mode === 'week') {
+    var mon = mondayOfYmd_(today);
+    return { period: mode, start: mon, end: addDaysYmd_(mon, 6) };
   }
-  var dateEl = document.getElementById('wwd-restaurant-audit-date');
-  var ymd = (dateEl && dateEl.value) || today;
-  if (period === 'week') {
-    var mon = mondayOfYmd_(ymd);
-    return { period: period, start: mon, end: addDaysYmd_(mon, 6) };
-  }
-  return { period: period, start: ymd, end: ymd };
+  var y = wwdRaFilter_.year || Number(today.slice(0, 4));
+  var m = wwdRaFilter_.month || Number(today.slice(5, 7));
+  return { period: mode, start: ymdFromParts_(y, m, 1), end: ymdFromParts_(y, m, lastDayOfMonth_(y, m)) };
 }
 
 function paintRestaurantAuditRangeText_(){
   var el = document.getElementById('wwd-restaurant-audit-range-text');
   if (!el) return;
   var r = restaurantAuditResolvedRange_();
-  if (r.period === 'week') { el.textContent = '本週範圍：' + r.start + ' ~ ' + r.end; return; }
-  if (r.start === r.end) el.textContent = formatYmdSlash_(r.start);
-  else el.textContent = formatYmdSlash_(r.start) + '–' + formatYmdSlash_(r.end);
+  var label = r.period === 'today' ? wwdT('今天', 'Today', 'Hoy')
+    : (r.period === 'week' ? wwdT('本週', 'This week', 'Esta semana')
+    : (r.period === 'month' ? wwdT('本月', 'This month', 'Este mes') : wwdT('指定月份', 'Selected month', 'Mes seleccionado')));
+  el.textContent = label + '：' + (r.start === r.end ? formatYmdSlash_(r.start) : formatYmdSlash_(r.start) + '–' + formatYmdSlash_(r.end));
 }
 
 function syncRestaurantAuditPickers_(){
-  var period = restaurantAuditPeriod_();
-  var dateWrap = document.getElementById('wwd-restaurant-audit-date-wrap');
-  var monthWrap = document.getElementById('wwd-restaurant-audit-month-wrap');
-  var dateLabel = document.getElementById('wwd-restaurant-audit-date-label');
-  if (dateWrap) dateWrap.hidden = period === 'month';
-  if (monthWrap) monthWrap.hidden = period !== 'month';
-  if (dateLabel) dateLabel.textContent = period === 'week' ? '週內任一日' : '日期';
+  restaurantAuditSyncYearMonthSelects_();
   paintRestaurantAuditRangeText_();
 }
 
-function persistRestaurantAuditFilters_(){
-  var store = document.getElementById('wwd-restaurant-audit-store');
-  var period = document.getElementById('wwd-restaurant-audit-period');
-  var month = document.getElementById('wwd-restaurant-audit-month');
-  try { if (store) localStorage.setItem(WWD_RESTAURANT_AUDIT_STORE_KEY, store.value || 'all'); } catch (e) {}
-  try { if (period) localStorage.setItem(WWD_RESTAURANT_AUDIT_PERIOD_KEY, restaurantAuditPeriod_()); } catch (e2) {}
-  try { if (month && month.value) localStorage.setItem(WWD_RESTAURANT_AUDIT_MONTH_KEY, month.value); } catch (e3) {}
-}
-
 function onRestaurantAuditFilterChange_(){
-  persistRestaurantAuditFilters_();
   syncRestaurantAuditPickers_();
   stopAllRestaurantAuditPolls_();
   closeRestaurantAuditBot_(true);
@@ -9871,9 +9988,10 @@ function onRestaurantAuditFilterChange_(){
 
 function bindRestaurantAuditFilters_(){
   var store = document.getElementById('wwd-restaurant-audit-store');
-  var period = document.getElementById('wwd-restaurant-audit-period');
-  var dateEl = document.getElementById('wwd-restaurant-audit-date');
-  var month = document.getElementById('wwd-restaurant-audit-month');
+  var yearSel = document.getElementById('wwd-restaurant-audit-year');
+  var monthSel = document.getElementById('wwd-restaurant-audit-month');
+  var rangeSeg = document.getElementById('wwd-ra-range-seg');
+  var typeSeg = document.getElementById('wwd-ra-type-seg');
   var list = document.getElementById('wwd-restaurant-audit-list');
   var closeBtn = document.getElementById('wwd-restaurant-audit-detail-close');
   function bind(el, ev, fn){
@@ -9882,10 +10000,29 @@ function bindRestaurantAuditFilters_(){
     el.addEventListener(ev, fn);
   }
   bind(store, 'change', onRestaurantAuditFilterChange_);
-  bind(period, 'change', onRestaurantAuditFilterChange_);
-  bind(dateEl, 'change', onRestaurantAuditFilterChange_);
-  bind(month, 'change', onRestaurantAuditFilterChange_);
-  var tabBtns = document.querySelectorAll('#wwd-restaurant-audit-screen [data-ra-collection]');
+  bind(yearSel, 'change', function(){
+    restaurantAuditPickYearMonth_(yearSel.value, monthSel ? monthSel.value : wwdRaFilter_.month);
+    onRestaurantAuditFilterChange_();
+  });
+  bind(monthSel, 'change', function(){
+    restaurantAuditPickYearMonth_(yearSel ? yearSel.value : wwdRaFilter_.year, monthSel.value);
+    onRestaurantAuditFilterChange_();
+  });
+  bind(rangeSeg, 'click', function(ev){
+    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-ra-range]') : null;
+    if (!btn || !rangeSeg.contains(btn)) return;
+    restaurantAuditSetRangeMode_(btn.getAttribute('data-ra-range'));
+    onRestaurantAuditFilterChange_();
+  });
+  bind(typeSeg, 'click', function(ev){
+    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-ra-type]') : null;
+    if (!btn || !typeSeg.contains(btn)) return;
+    var kind = btn.getAttribute('data-ra-type');
+    if (kind === restaurantAuditCollection_()) return;
+    setRestaurantAuditCollection_(kind);
+    onRestaurantAuditFilterChange_();
+  });
+  var tabBtns = document.querySelectorAll('#wwd-restaurant-audit-screen .wwd-ios-tabbar [data-ra-collection]');
   for (var t = 0; t < tabBtns.length; t++) {
     bind(tabBtns[t], 'click', function(ev){
       var btn = ev.currentTarget;
@@ -9940,37 +10077,45 @@ function bindRestaurantAuditFilters_(){
   bind(botClose, 'click', function(){ closeRestaurantAuditBot_(); });
 }
 
+/** v51：每次打開頁面：門市＝登入帳號的門市（沒有或不是三家門市時＝全部），時間＝本月。 */
+function restaurantAuditDefaultStore_(){
+  var sid = '';
+  try { sid = String((wwdAccount && wwdAccount.storeId) || '').trim().toLowerCase(); } catch (e) { sid = ''; }
+  if (!sid) { try { sid = String(wwdStoreId || '').trim().toLowerCase(); } catch (e2) { sid = ''; } }
+  for (var i = 0; i < WWD_AUDIT_STORES_.length; i++) if (WWD_AUDIT_STORES_[i].id === sid) return sid;
+  return 'all';
+}
+
 function restoreRestaurantAuditFilters_(){
-  fillRestaurantAuditMonths_();
+  fillRestaurantAuditYearMonth_();
   var store = document.getElementById('wwd-restaurant-audit-store');
-  var period = document.getElementById('wwd-restaurant-audit-period');
-  var dateEl = document.getElementById('wwd-restaurant-audit-date');
-  var month = document.getElementById('wwd-restaurant-audit-month');
-  var savedStore = 'all';
-  var savedPeriod = 'day';
-  var savedMonth = '';
-  try { savedStore = localStorage.getItem(WWD_RESTAURANT_AUDIT_STORE_KEY) || 'all'; } catch (e) {}
-  try { savedPeriod = localStorage.getItem(WWD_RESTAURANT_AUDIT_PERIOD_KEY) || 'day'; } catch (e2) {}
-  try { savedMonth = localStorage.getItem(WWD_RESTAURANT_AUDIT_MONTH_KEY) || ''; } catch (e3) {}
-  if (store) store.value = (savedStore && store.querySelector('option[value="' + savedStore + '"]')) ? savedStore : 'all';
-  if (period) period.value = (savedPeriod === 'week' || savedPeriod === 'month') ? savedPeriod : 'day';
-  if (dateEl) dateEl.value = chicagoTodayYmd_();
-  if (month) {
-    var fallback = chicagoYearMonth_();
-    month.value = (savedMonth && month.querySelector('option[value="' + savedMonth + '"]')) ? savedMonth : fallback;
+  if (store) {
+    var def = restaurantAuditDefaultStore_();
+    store.value = store.querySelector('option[value="' + def + '"]') ? def : 'all';
   }
+  restaurantAuditSetRangeMode_('month');
+  renderRestaurantAuditTypeSeg_();
   syncRestaurantAuditPickers_();
 }
 
 var wwdRestaurantAuditCollection_ = 'morning';
 
 function restaurantAuditCollection_(){
-  return wwdRestaurantAuditCollection_ === 'xlb_night' ? 'xlb_night' : 'morning';
+  for (var i = 0; i < WWD_AUDIT_CHECK_TYPES_.length; i++) {
+    if (WWD_AUDIT_CHECK_TYPES_[i].id === wwdRestaurantAuditCollection_) return wwdRestaurantAuditCollection_;
+  }
+  return WWD_AUDIT_CHECK_TYPES_[0].id;
 }
 
 function setRestaurantAuditCollection_(kind){
-  wwdRestaurantAuditCollection_ = kind === 'xlb_night' ? 'xlb_night' : 'morning';
-  var tabs = document.querySelectorAll('#wwd-restaurant-audit-screen [data-ra-collection]');
+  wwdRestaurantAuditCollection_ = wwdAuditCheckType_(kind).id;
+  var typeBtns = document.querySelectorAll('#wwd-ra-type-seg [data-ra-type]');
+  for (var j = 0; j < typeBtns.length; j++) {
+    var onType = typeBtns[j].getAttribute('data-ra-type') === wwdRestaurantAuditCollection_;
+    typeBtns[j].classList.toggle('is-active', onType);
+    typeBtns[j].setAttribute('aria-pressed', onType ? 'true' : 'false');
+  }
+  var tabs = document.querySelectorAll('#wwd-restaurant-audit-screen .wwd-ios-tabbar [data-ra-collection]');
   for (var i = 0; i < tabs.length; i++) {
     var on = tabs[i].getAttribute('data-ra-collection') === wwdRestaurantAuditCollection_;
     tabs[i].classList.toggle('is-active', on);
@@ -10620,8 +10765,18 @@ function openRestaurantAuditBot_(key, results, checkType){
   var body = document.getElementById('wwd-restaurant-audit-bot-body');
   var modal = document.getElementById('wwd-restaurant-audit-bot');
   if (!body || !modal) return;
+  function reportRow_(){
+    for (var k = 0; k < wwdRestaurantAuditRows_.length; k++) {
+      if (wwdRestaurantAuditRows_[k] && wwdRestaurantAuditRows_[k].reportKey === key) return wwdRestaurantAuditRows_[k];
+    }
+    return null;
+  }
   function paint(pack, isSample){
     pack = restaurantAuditPackFrom_(pack);
+    // v51：先設定照片所屬的檢查列與檢查類型，稽核卡片的照片按鈕才會帶上正確的 data-photo-row／data-photo-check-type。
+    var ctxRow = reportRow_();
+    wwdPhotoContextSheetRow_ = ctxRow ? (ctxRow.sheetRow || 0) : 0;
+    wwdPhotoContextCheckType_ = checkType || (ctxRow && ctxRow.checkKind) || restaurantAuditCollection_();
     var html = '';
     if (isSample) html += '<p class="wwd-ra-detail-sample">此為範例資料，非正式稽核紀錄</p>';
     var photos = pack.photos || [];
@@ -10634,15 +10789,6 @@ function openRestaurantAuditBot_(key, results, checkType){
       for (i = 0; i < photos.length; i++) html += auditCardHtml_(photos[i]);
       html += '</div>';
     }
-    var sheetRow = 0;
-    var i2;
-    for (i2 = 0; i2 < wwdRestaurantAuditRows_.length; i2++) {
-      if (wwdRestaurantAuditRows_[i2] && wwdRestaurantAuditRows_[i2].reportKey === key) {
-        sheetRow = wwdRestaurantAuditRows_[i2].sheetRow || 0;
-        break;
-      }
-    }
-    wwdPhotoContextSheetRow_ = sheetRow;
     body.innerHTML = html;
     bindPhotoClicks_(body);
     loadPhotoThumbnails_(body);
@@ -10703,7 +10849,8 @@ function closeRestaurantAuditBot_(keepQuiet){
 }
 
 function restaurantAuditPhotoHtml_(urls, alt, sheetRow, photoKey){
-  return verdictPhotoIconsHtml_(urls, sheetRow, photoKey || 'photo', alt || '照片');
+  return verdictPhotoIconsHtml_(urls, sheetRow, photoKey || 'photo', alt || '照片',
+    { checkType: wwdPhotoContextCheckType_, label: alt || '' });
 }
 
 /** v42：餐館 Audit「晚上小籠包衛生檢查」詳細頁，依 一、煮麵區… 列 7 張照片。舊列沒有 AC「小籠包區照片2」時顯示「舊版無此照片」。 */
@@ -10840,6 +10987,7 @@ function openRestaurantAuditDetail_(row){
   if (!detail || !body) return;
   wwdRestaurantAuditScroll_ = screen ? wwdScrollBox_(screen).scrollTop : 0;
   wwdPhotoContextSheetRow_ = row && row.sheetRow;
+  wwdPhotoContextCheckType_ = (row && row.checkKind) || '';
   body.innerHTML = restaurantAuditDetailHtml_(row, wwdRestaurantAuditSample_);
   bindPhotoClicks_(body);
   loadPhotoThumbnails_(body);
@@ -11237,6 +11385,7 @@ function isVerdictSample_(){
 }
 
 var wwdPhotoContextSheetRow_ = 0;
+var wwdPhotoContextCheckType_ = '';
 var WWD_PHOTO_CACHE_MAX_ = 30;
 var WWD_PHOTO_PREFETCH_CONCUR_ = 2;
 var wwdPhotoCache_ = {};
@@ -11244,8 +11393,8 @@ var wwdPhotoCacheOrder_ = [];
 var wwdPhotoPrefetchQueue_ = [];
 var wwdPhotoPrefetchActive_ = 0;
 
-function photoCacheKey_(row, photoKey, fileId){
-  return String(row || '') + '|' + String(photoKey || '') + '|' + String(fileId || '');
+function photoCacheKey_(row, photoKey, fileId, checkType){
+  return String(checkType || '') + '|' + String(row || '') + '|' + String(photoKey || '') + '|' + String(fileId || '');
 }
 
 function photoCacheTouch_(key){
@@ -11319,13 +11468,13 @@ function bindPhotoCacheUnload_(){
   window.addEventListener('pagehide', function(){ try { revokeAllPhotoCache_(); } catch (e) {} });
 }
 
-function fetchPhotoDataUrl_(fileId, row, key, size){
+function fetchPhotoDataUrl_(fileId, row, key, size, checkType){
   return new Promise(function(resolve, reject){
     if (isVerdictSample_()) {
       resolve(samplePhotoDataUrl_());
       return;
     }
-    runServer_('getPhotoDataUrl', [wwdToken, fileId, row, key, size || ''], function(res){
+    runServer_('getPhotoDataUrl', [wwdToken, fileId, row, key, size || '', checkType || ''], function(res){
       if (!res || res.ok === false || !res.dataUrl) reject(new Error('照片載入失敗'));
       else resolve(res.dataUrl);
     }, function(){ reject(new Error('照片載入失敗')); });
@@ -11336,7 +11485,7 @@ function pumpPhotoPrefetch_(){
   while (wwdPhotoPrefetchActive_ < WWD_PHOTO_PREFETCH_CONCUR_ && wwdPhotoPrefetchQueue_.length) {
     (function(job){
       wwdPhotoPrefetchActive_++;
-      fetchPhotoDataUrl_(job.fileId, job.row, job.key, 'full').then(function(dataUrl){
+      fetchPhotoDataUrl_(job.fileId, job.row, job.key, 'full', job.checkType).then(function(dataUrl){
         job.resolve(photoCachePut_(job.cacheKey, dataUrl));
       }, function(err){
         wwdPhotoCache_[job.cacheKey] = { failed: true, ready: false, promise: null };
@@ -11349,9 +11498,9 @@ function pumpPhotoPrefetch_(){
   }
 }
 
-function enqueueFullPhotoPrefetch_(fileId, row, key){
+function enqueueFullPhotoPrefetch_(fileId, row, key, checkType){
   bindPhotoCacheUnload_();
-  var cacheKey = photoCacheKey_(row, key, fileId);
+  var cacheKey = photoCacheKey_(row, key, fileId, checkType);
   var rec = wwdPhotoCache_[cacheKey];
   if (rec && rec.ready && rec.url) {
     photoCacheTouch_(cacheKey);
@@ -11361,25 +11510,25 @@ function enqueueFullPhotoPrefetch_(fileId, row, key){
   var resolve, reject;
   var p = new Promise(function(res, rej){ resolve = res; reject = rej; });
   wwdPhotoCache_[cacheKey] = { promise: p, ready: false, failed: false };
-  wwdPhotoPrefetchQueue_.push({ fileId: fileId, row: row, key: key, cacheKey: cacheKey, resolve: resolve, reject: reject });
+  wwdPhotoPrefetchQueue_.push({ fileId: fileId, row: row, key: key, checkType: checkType || '', cacheKey: cacheKey, resolve: resolve, reject: reject });
   pumpPhotoPrefetch_();
   return p;
 }
 
-function getCachedFullPhoto_(fileId, row, key){
-  return wwdPhotoCache_[photoCacheKey_(row, key, fileId)] || null;
+function getCachedFullPhoto_(fileId, row, key, checkType){
+  return wwdPhotoCache_[photoCacheKey_(row, key, fileId, checkType)] || null;
 }
 
-function fetchFullPhotoOnDemand_(fileId, row, key){
+function fetchFullPhotoOnDemand_(fileId, row, key, checkType){
   bindPhotoCacheUnload_();
-  var cacheKey = photoCacheKey_(row, key, fileId);
+  var cacheKey = photoCacheKey_(row, key, fileId, checkType);
   var rec = wwdPhotoCache_[cacheKey];
   if (rec && rec.ready && rec.url) {
     photoCacheTouch_(cacheKey);
     return Promise.resolve(rec.url);
   }
   if (rec && rec.promise) return rec.promise;
-  var p = fetchPhotoDataUrl_(fileId, row, key, 'full').then(function(dataUrl){
+  var p = fetchPhotoDataUrl_(fileId, row, key, 'full', checkType).then(function(dataUrl){
     return photoCachePut_(cacheKey, dataUrl);
   }, function(err){
     wwdPhotoCache_[cacheKey] = { failed: true, ready: false, promise: null };
@@ -11429,6 +11578,17 @@ function showPhotoSlotFallback_(btn){
   if (ph) ph.hidden = true;
   if (img) img.hidden = true;
   if (fallback) fallback.hidden = false;
+  // v51：稽核照片載入失敗時，在圖示下方顯示區域名稱，方便辨認是哪一區。
+  var label = btn.getAttribute('data-photo-label') || '';
+  if (label && fallback) {
+    var lab = btn.querySelector('.wwd-photo-fallback-label');
+    if (!lab) {
+      lab = document.createElement('span');
+      lab.className = 'wwd-photo-fallback-label';
+      btn.appendChild(lab);
+    }
+    lab.textContent = label;
+  }
 }
 
 function loadPhotoThumbnails_(root){
@@ -11449,11 +11609,12 @@ function loadPhotoThumbnails_(root){
       var fileId = btn.getAttribute('data-photo-id') || '';
       var row = btn.getAttribute('data-photo-row') || '';
       var key = btn.getAttribute('data-photo-key') || '';
+      var checkType = btn.getAttribute('data-photo-check-type') || '';
       if (!fileId || !row) {
         showPhotoSlotFallback_(btn);
         return;
       }
-      runServer_('getPhotoDataUrl', [wwdToken, fileId, row, key, 'thumb'], function(res){
+      runServer_('getPhotoDataUrl', [wwdToken, fileId, row, key, 'thumb', checkType], function(res){
         if (!res || res.ok === false || !res.dataUrl) {
           showPhotoSlotFallback_(btn);
           return;
@@ -11482,14 +11643,15 @@ function prefetchReportPhotos_(root){
       photoCachePut_(photoCacheKey_(row, key, fileId || 'sample'), samplePhotoDataUrl_());
       continue;
     }
-    if (fileId && row) enqueueFullPhotoPrefetch_(fileId, row, key);
+    if (fileId && row) enqueueFullPhotoPrefetch_(fileId, row, key, btn.getAttribute('data-photo-check-type') || '');
   }
 }
 
 
-function verdictPhotoIconsHtml_(urls, sheetRow, photoKey, alt){
+function verdictPhotoIconsHtml_(urls, sheetRow, photoKey, alt, opt){
   urls = urls || [];
   if (!urls.length) return '';
+  opt = opt || {};
   var html = '<div class="wwd-photo-icon-row">';
   for (var i = 0; i < urls.length; i++) {
     var url = urls[i];
@@ -11501,6 +11663,8 @@ function verdictPhotoIconsHtml_(urls, sheetRow, photoKey, alt){
     html += ' data-photo-row="' + escapeHtml(String(sheetRow || '')) + '"';
     html += ' data-photo-key="' + escapeHtml(key) + '"';
     if (id) html += ' data-photo-id="' + escapeHtml(id) + '"';
+    if (opt.checkType) html += ' data-photo-check-type="' + escapeHtml(String(opt.checkType)) + '"';
+    if (opt.label) html += ' data-photo-label="' + escapeHtml(String(opt.label)) + '"';
     if (/^data:/i.test(String(url))) html += ' data-photo-data="1" data-photo-src="' + escapeHtml(String(url)) + '"';
     html += '><span class="wwd-photo-thumb-ph"><span class="wwd-photo-spinner wwd-photo-spinner-sm" aria-hidden="true"></span></span>';
     html += '<span class="wwd-photo-icon-fallback" hidden>' + photoIconSvg_() + '</span></button>';
@@ -11805,10 +11969,23 @@ function bindPhotoLightboxUi_(){
       if (e.target === box) closeVerdictPhotoLightbox_();
     });
   }
+  var prevBtn = document.getElementById('wwd-photo-lightbox-prev');
+  var nextBtn = document.getElementById('wwd-photo-lightbox-next');
+  if (prevBtn && !prevBtn.dataset.wwdBound) {
+    prevBtn.dataset.wwdBound = '1';
+    prevBtn.addEventListener('click', function(e){ e.stopPropagation(); stepPhotoViewer_(-1); });
+  }
+  if (nextBtn && !nextBtn.dataset.wwdBound) {
+    nextBtn.dataset.wwdBound = '1';
+    nextBtn.addEventListener('click', function(e){ e.stopPropagation(); stepPhotoViewer_(1); });
+  }
   if (!window.wwdPhotoEscBound_) {
     window.wwdPhotoEscBound_ = true;
     document.addEventListener('keydown', function(e){
       if (e.key === 'Escape') closeVerdictPhotoLightbox_();
+      var lb = document.getElementById('wwd-photo-lightbox');
+      if (lb && !lb.hidden && e.key === 'ArrowLeft') stepPhotoViewer_(-1);
+      if (lb && !lb.hidden && e.key === 'ArrowRight') stepPhotoViewer_(1);
     });
   }
 }
@@ -11824,52 +12001,123 @@ function showLightboxImage_(img, status, src){
   img.src = src;
 }
 
-function openVerdictPhotoLightbox_(btn){
-  bindPhotoLightboxUi_();
-  bindPhotoCacheUnload_();
+/* v51：全螢幕照片檢視器。在餐館 Audit 的稽核結果／檢查報告裡點縮圖，可左右滑動看同一份報告的全部照片。 */
+var wwdPhotoViewer_ = { items: [], index: 0, token: 0, swipeBound: false };
+
+function photoViewerItemsFrom_(btn){
+  var root = btn && btn.closest ? (btn.closest('#wwd-restaurant-audit-bot-body') || btn.closest('#wwd-restaurant-audit-detail-body')) : null;
+  if (!root) return [btn];
+  var all = root.querySelectorAll('.wwd-photo-icon-btn');
+  var out = [];
+  for (var i = 0; i < all.length; i++) out.push(all[i]);
+  return out.length ? out : [btn];
+}
+
+function photoViewerLabel_(btn){
+  var label = btn ? (btn.getAttribute('data-photo-label') || '') : '';
+  if (!label && btn) {
+    var card = btn.closest ? btn.closest('.wwd-audit-card') : null;
+    var h = card ? card.querySelector('.wwd-audit-item') : null;
+    if (h) label = h.textContent.trim();
+  }
+  return label;
+}
+
+function paintPhotoViewerChrome_(){
   var box = document.getElementById('wwd-photo-lightbox');
+  var prev = document.getElementById('wwd-photo-lightbox-prev');
+  var next = document.getElementById('wwd-photo-lightbox-next');
+  var cap = document.getElementById('wwd-photo-lightbox-caption');
+  var n = wwdPhotoViewer_.items.length;
+  var multi = n > 1;
+  if (box) box.classList.add('wwd-photo-viewer');
+  if (prev) prev.hidden = !multi;
+  if (next) next.hidden = !multi;
+  if (cap) {
+    var label = photoViewerLabel_(wwdPhotoViewer_.items[wwdPhotoViewer_.index]);
+    var count = multi ? ((wwdPhotoViewer_.index + 1) + ' / ' + n) : '';
+    cap.textContent = [label, count].filter(function(x){ return !!x; }).join('　·　');
+    cap.hidden = !cap.textContent;
+  }
+}
+
+function loadPhotoViewerCurrent_(){
+  var btn = wwdPhotoViewer_.items[wwdPhotoViewer_.index];
   var status = document.getElementById('wwd-photo-lightbox-status');
   var img = document.getElementById('wwd-photo-lightbox-img');
-  if (!box || !status || !img) return;
-  box.hidden = false;
+  if (!btn || !status || !img) return;
+  var myToken = ++wwdPhotoViewer_.token;
   img.hidden = true;
   img.removeAttribute('src');
+  img.style.transform = '';
   status.hidden = false;
   status.className = 'wwd-photo-lightbox-status';
-  status.innerHTML = '<div class="wwd-photo-spinner" aria-hidden="true"></div>載入中…';
+  status.innerHTML = '<div class="wwd-photo-spinner" aria-hidden="true"></div>' + escapeHtml(wwdT('載入中…', 'Loading…', 'Cargando…'));
+  paintPhotoViewerChrome_();
   var dataSrc = btn.getAttribute('data-photo-src') || '';
   var fileId = btn.getAttribute('data-photo-id') || '';
   var row = btn.getAttribute('data-photo-row') || wwdAuditVerdictRow_ || wwdPhotoContextSheetRow_;
   var key = btn.getAttribute('data-photo-key') || '';
-  var cacheKeyId = fileId || (dataSrc ? 'data' : (isVerdictSample_() ? 'sample' : ''));
-  var rec = getCachedFullPhoto_(cacheKeyId, row, key);
-  if (rec && rec.ready && rec.url) {
-    showLightboxImage_(img, status, rec.url);
-    return;
-  }
+  var checkType = btn.getAttribute('data-photo-check-type') || '';
+  function current(){ return myToken === wwdPhotoViewer_.token; }
+  function show(src){ if (current()) showLightboxImage_(img, status, src); }
   function onFail(){
+    if (!current()) return;
     status.hidden = false;
     status.className = 'wwd-photo-lightbox-status is-error';
-    status.textContent = '照片載入失敗';
+    status.textContent = wwdT('照片載入失敗', 'Could not load photo', 'No se pudo cargar la foto');
   }
-  if (rec && rec.promise) {
-    rec.promise.then(function(url){ showLightboxImage_(img, status, url); }, function(){
-      if (dataSrc) { showLightboxImage_(img, status, dataSrc); return; }
-      if (!fileId || row == null || row === '') { onFail(); return; }
-      fetchFullPhotoOnDemand_(fileId, row, key).then(function(url){ showLightboxImage_(img, status, url); }, onFail);
-    });
-    return;
-  }
-  if (btn.getAttribute('data-photo-data') === '1' && dataSrc) {
-    showLightboxImage_(img, status, photoCachePut_(photoCacheKey_(row, key, 'data'), dataSrc));
-    return;
-  }
-  if (isVerdictSample_()) {
-    showLightboxImage_(img, status, photoCachePut_(photoCacheKey_(row, key, fileId || 'sample'), samplePhotoDataUrl_()));
-    return;
-  }
+  if (btn.getAttribute('data-photo-data') === '1' && dataSrc) { show(dataSrc); return; }
+  if (isVerdictSample_()) { show(samplePhotoDataUrl_()); return; }
+  var rec = getCachedFullPhoto_(fileId, row, key, checkType);
+  if (rec && rec.ready && rec.url) { show(rec.url); return; }
   if (!fileId || row == null || row === '') { onFail(); return; }
-  fetchFullPhotoOnDemand_(fileId, row, key).then(function(url){ showLightboxImage_(img, status, url); }, onFail);
+  var p = (rec && rec.promise) ? rec.promise : fetchFullPhotoOnDemand_(fileId, row, key, checkType);
+  p.then(show, function(){
+    if (dataSrc) { show(dataSrc); return; }
+    onFail();
+  });
+}
+
+function stepPhotoViewer_(delta){
+  var n = wwdPhotoViewer_.items.length;
+  if (n < 2) return;
+  wwdPhotoViewer_.index = (wwdPhotoViewer_.index + delta + n) % n;
+  loadPhotoViewerCurrent_();
+}
+
+function bindPhotoViewerSwipe_(){
+  var box = document.getElementById('wwd-photo-lightbox');
+  if (!box || wwdPhotoViewer_.swipeBound) return;
+  wwdPhotoViewer_.swipeBound = true;
+  var x0 = null, y0 = null, t0 = 0;
+  box.addEventListener('touchstart', function(e){
+    if (!e.touches || e.touches.length !== 1) { x0 = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+  }, { passive: true });
+  box.addEventListener('touchend', function(e){
+    if (x0 == null || !e.changedTouches || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    var dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    if (Date.now() - t0 > 1200) return;
+    stepPhotoViewer_(dx < 0 ? 1 : -1);
+  }, { passive: true });
+}
+
+function openVerdictPhotoLightbox_(btn){
+  bindPhotoLightboxUi_();
+  bindPhotoCacheUnload_();
+  bindPhotoViewerSwipe_();
+  var box = document.getElementById('wwd-photo-lightbox');
+  if (!box || !btn) return;
+  var items = photoViewerItemsFrom_(btn);
+  var idx = items.indexOf(btn);
+  wwdPhotoViewer_.items = items;
+  wwdPhotoViewer_.index = idx >= 0 ? idx : 0;
+  box.hidden = false;
+  loadPhotoViewerCurrent_();
 }
 
 function closeVerdictPhotoLightbox_(){
@@ -11909,6 +12157,14 @@ function auditIsMismatch_(row){
   var rating = String((row && row.managerRating) || '').trim().toLowerCase();
   var result = String((row && row.auditResult) || '').trim();
   return (rating === 'excellent' || rating === 'good') && result === '不符';
+}
+
+/** v51：稽核結果沒有照片（照片連結「待補」）時，顯示帶區域名稱的佔位框。 */
+function auditMissingPhotoHtml_(area){
+  var name = String(area || '').trim() || '—';
+  return '<div class="wwd-audit-photo-missing" role="img" aria-label="' + escapeHtml(name + '：' + wwdT('待補', 'TBD', 'Pendiente')) + '">'
+    + '<span class="wwd-audit-photo-missing-area">' + escapeHtml(name) + '</span>'
+    + '<span class="wwd-audit-photo-missing-flag">' + escapeHtml(wwdT('待補', 'TBD', 'Pendiente')) + '</span></div>';
 }
 
 function isAuditPhotoPlaceholder_(s){
@@ -11979,9 +12235,10 @@ function auditCardHtml_(row){
   if (store) html += '<p class="wwd-audit-meta">' + escapeHtml(wwdT('店別：','Store: ', 'Sucursal: ')) + escapeHtml(store) + '</p>';
   var photos = auditPhotoUrls_(row.photoUrl);
   if (photos.length) {
-    html += verdictPhotoIconsHtml_(photos, row.sheetRow || wwdPhotoContextSheetRow_, 'audit:' + item, wwdT('稽核照片','Audit photo', 'Foto de auditoría'));
+    html += verdictPhotoIconsHtml_(photos, row.sheetRow || wwdPhotoContextSheetRow_, 'audit:' + item, wwdT('稽核照片','Audit photo', 'Foto de auditoría'),
+      { checkType: wwdPhotoContextCheckType_, label: item });
   } else {
-    html += '<p class="wwd-audit-nophoto">無照片</p>';
+    html += auditMissingPhotoHtml_(item);
   }
   var scoreLine = auditScoreLine_(row);
   if (scoreLine) html += '<p class="wwd-audit-score">' + scoreLine + '</p>';
