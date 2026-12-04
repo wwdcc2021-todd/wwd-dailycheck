@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v51">
+<meta name="wwd-standalone" content="v52">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v51"></script>
+<script src="config.js?v=v52"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1463,6 +1463,36 @@ body.wwd-view-login::before,body.wwd-view-home::before{content:"";position:fixed
   #wwd-restaurant-audit-screen .wwd-ra-filters-v51 select{min-height:32px;height:32px}
   #wwd-restaurant-audit-screen .wwd-ra-seg-btn{min-height:30px}
 }
+/* v52：稽核結果頁 — 兩排 2x2 下拉選單（稽核類型｜分店、年月｜期間）＋ Audit Bot 稽核／人工稽核 分頁＋結果篩選 */
+#wwd-restaurant-audit-screen .wwd-check-header .wwd-ra-filters-v52{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:6px!important}
+#wwd-restaurant-audit-screen .wwd-ra-filters-v52>.wwd-ra-dd{grid-column:auto!important;position:relative;display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:center;gap:1px!important;min-width:0;background:#fff;border-radius:10px;padding:5px 26px 5px 10px;box-sizing:border-box;min-height:46px;cursor:pointer}
+#wwd-restaurant-audit-screen .wwd-ra-filters-v52>.wwd-ra-dd::after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;margin-top:-6px;border-right:1.8px solid #8e8e93;border-bottom:1.8px solid #8e8e93;transform:rotate(45deg);pointer-events:none}
+#wwd-restaurant-audit-screen .wwd-ra-filters-v52 .wwd-ra-dd-k{display:block;margin:0;font-size:10.5px!important;line-height:1.25;font-weight:500!important;color:#8e8e93!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#wwd-restaurant-audit-screen .wwd-check-header .wwd-ra-filters-v52 select.wwd-ra-dd-sel{display:block;flex:0 0 auto;width:100%;min-width:0;height:auto!important;min-height:0!important;margin:0;padding:0!important;border:0!important;border-radius:0;background:transparent!important;background-image:none!important;color:#1c1c1e!important;-webkit-text-fill-color:#1c1c1e;font:inherit;font-size:14px!important;font-weight:500;line-height:1.3;box-shadow:none!important;-webkit-appearance:none;appearance:none;cursor:pointer;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#wwd-restaurant-audit-screen .wwd-ra-filters-v52 select.wwd-ra-dd-sel:focus-visible{outline:2px solid #d29812;outline-offset:2px;border-radius:4px}
+#wwd-restaurant-audit-screen .wwd-ra-filters-v52 select.wwd-ra-dd-sel option:disabled{color:#aeaeb2}
+#wwd-restaurant-audit-screen>.wwd-ra-v52-sub{flex:0 0 auto;background:#f2f2f7;padding:0 14px}
+#wwd-restaurant-audit-screen .wwd-ra-v52-tabs{display:flex;border-bottom:1px solid #d1d1d6}
+#wwd-restaurant-audit-screen .wwd-ra-v52-tab{flex:1 1 0;min-width:0;margin:0 0 -1px;padding:8px 4px 7px;border:0;border-bottom:2.5px solid transparent;background:transparent;color:#8e8e93;font:inherit;font-size:15px;font-weight:500;line-height:1.3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#wwd-restaurant-audit-screen .wwd-ra-v52-tab.is-active{color:#007aff;font-weight:600;border-bottom-color:#007aff}
+#wwd-restaurant-audit-screen .wwd-ra-v52-tab:focus-visible{outline:2px solid #d29812;outline-offset:-2px}
+#wwd-restaurant-audit-screen .wwd-ra-v52-chips{display:flex;gap:6px;padding:8px 0 0;overflow-x:auto}
+#wwd-restaurant-audit-screen .wwd-ra-v52-chip{flex:0 0 auto;margin:0;padding:4px 13px;min-height:28px;border:1px solid #e5e5ea;border-radius:16px;background:#fff;color:#1c1c1e;font:inherit;font-size:13px;line-height:1.3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#wwd-restaurant-audit-screen .wwd-ra-v52-chip.is-active{background:#007aff;color:#fff;border-color:#007aff}
+#wwd-restaurant-audit-screen .wwd-ra-v52-chip .wwd-ra-v52-chip-n{opacity:.75;margin-left:4px;font-size:12px}
+#wwd-restaurant-audit-screen>.wwd-check-wrap{padding-top:8px!important}
+#wwd-restaurant-audit-screen .wwd-ra-bot-badge{flex:0 0 auto;display:inline-block;padding:3px 8px;border-radius:10px;font-size:11.5px;font-weight:600;line-height:1.3;white-space:nowrap}
+#wwd-restaurant-audit-screen .wwd-ra-bot-badge.is-pass{background:#e3f7e8;color:#1f9d45}
+#wwd-restaurant-audit-screen .wwd-ra-bot-badge.is-fail{background:#ffe5e3;color:#d70015}
+#wwd-restaurant-audit-screen .wwd-ra-bot-badge.is-none{background:#f2f2f7;color:#8e8e93;font-weight:500}
+#wwd-restaurant-audit-screen .wwd-ra-v52-human-empty{background:#fff;border-radius:14px;padding:36px 20px;text-align:center;color:#8e8e93;font-size:15px;font-weight:600}
+#wwd-restaurant-audit-screen .wwd-ra-v52-note{margin:6px 0 0;font-size:11.5px;line-height:1.35;color:#8e8e93;text-align:center}
+@media (orientation:landscape) and (max-height:500px){
+  #wwd-restaurant-audit-screen .wwd-ra-filters-v52>.wwd-ra-dd{min-height:40px;padding-top:3px;padding-bottom:3px}
+  #wwd-restaurant-audit-screen .wwd-ra-v52-tab{padding:5px 4px}
+}
+/* v52：舊的底部「早上集合／晚上小籠包衛生檢查」頁籤列改由 稽核類型 下拉選單取代（保留 DOM，隱藏） */
+#wwd-restaurant-audit-screen>nav.wwd-ra-tabs.wwd-ios-tabbar[hidden]{display:none!important}
 /* language / text-size sheet (popover under the Aa button) */
 .wwd-v47-backdrop{position:fixed;inset:0;z-index:11050;background:rgba(0,0,0,.18)}
 .wwd-v47-backdrop[hidden],.wwd-v47-sheet[hidden]{display:none!important}
@@ -1648,7 +1678,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v51 · 2026-12-03</p>
+<p id="wwd-app-version">版本 v52 · 2026-12-03</p>
 
 <div id="wwd-login-screen" class="wwd-gate-screen" role="main">
   <div class="wwd-gate-lang-row">
@@ -1685,7 +1715,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v51</p>
+      <p class="wwd-app-version" id="wwd-login-version">v52</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
@@ -2385,37 +2415,41 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
       </div>
       <button type="button" class="pbtn wwd-btn-back" data-i18n-en="Back to home" data-i18n-es="Volver al inicio">返回主畫面</button>
     </div>
-        <div class="wwd-check-meta wwd-restaurant-audit-filters wwd-ra-filters-v51">
-      <div class="wwd-ra-type-wrap">
-        <div class="wwd-ra-seg wwd-ra-type-seg" id="wwd-ra-type-seg" role="group" aria-label="檢查類型" data-i18n-en-aria-label="Check type" data-i18n-es-aria-label="Tipo de revisión"></div>
+        <div class="wwd-check-meta wwd-restaurant-audit-filters wwd-ra-filters-v52" id="wwd-ra-ctl-v52">
+      <div class="wwd-ra-dd">
+        <label class="wwd-ra-dd-k" for="wwd-ra-type-select" data-i18n-en="Audit type" data-i18n-es="Tipo de auditoría">稽核類型</label>
+        <select class="wwd-ra-dd-sel" id="wwd-ra-type-select" aria-label="稽核類型" data-i18n-en-aria-label="Audit type" data-i18n-es-aria-label="Tipo de auditoría"></select>
       </div>
-      <div class="wwd-ra-store">
-        <label for="wwd-restaurant-audit-store" data-i18n-en="Store" data-i18n-es="Sucursal">門市</label>
-        <select id="wwd-restaurant-audit-store" aria-label="門市" data-i18n-en-aria-label="Store" data-i18n-es-aria-label="Sucursal">
-          <option value="all" data-i18n-en="All stores" data-i18n-es="Todas las sucursales">全部</option>
-          <option value="plano">Plano 1505</option>
-          <option value="lewisville">Lewisville 2505</option>
-          <option value="fortworth">Fort Worth 3840 NE Loop 820</option>
+      <div class="wwd-ra-dd wwd-ra-store">
+        <label class="wwd-ra-dd-k" for="wwd-restaurant-audit-store" data-i18n-en="Store" data-i18n-es="Sucursal">分店</label>
+        <select class="wwd-ra-dd-sel" id="wwd-restaurant-audit-store" aria-label="分店" data-i18n-en-aria-label="Store" data-i18n-es-aria-label="Sucursal">
+          <option value="plano">Plano</option>
+          <option value="lewisville">Lewisville</option>
+          <option value="fortworth">Fort Worth</option>
+          <option value="all" data-i18n-en="All" data-i18n-es="Todas">全部</option>
         </select>
       </div>
-      <div class="wwd-ra-year-wrap">
-        <label for="wwd-restaurant-audit-year" data-i18n-en="Year" data-i18n-es="Año">年份</label>
-        <select id="wwd-restaurant-audit-year" aria-label="年份" data-i18n-en-aria-label="Year" data-i18n-es-aria-label="Año"></select>
+      <div class="wwd-ra-dd">
+        <label class="wwd-ra-dd-k" for="wwd-ra-ym-select" data-i18n-en="Year / month" data-i18n-es="Año / mes">年月</label>
+        <select class="wwd-ra-dd-sel" id="wwd-ra-ym-select" aria-label="年月" data-i18n-en-aria-label="Year / month" data-i18n-es-aria-label="Año / mes"></select>
       </div>
-      <div class="wwd-ra-month-wrap" id="wwd-restaurant-audit-month-wrap">
-        <label for="wwd-restaurant-audit-month" data-i18n-en="Month" data-i18n-es="Mes">月份</label>
-        <select id="wwd-restaurant-audit-month" aria-label="月份" data-i18n-en-aria-label="Month" data-i18n-es-aria-label="Mes"></select>
+      <div class="wwd-ra-dd">
+        <label class="wwd-ra-dd-k" for="wwd-ra-period-select" data-i18n-en="Period" data-i18n-es="Período">期間</label>
+        <select class="wwd-ra-dd-sel" id="wwd-ra-period-select" aria-label="期間" data-i18n-en-aria-label="Period" data-i18n-es-aria-label="Período">
+          <option value="today" data-i18n-en="Today" data-i18n-es="Hoy">今日</option>
+          <option value="week" data-i18n-en="This week" data-i18n-es="Esta semana">本週</option>
+          <option value="month" data-i18n-en="This month" data-i18n-es="Este mes" selected>本月</option>
+        </select>
       </div>
-      <div class="wwd-ra-range-wrap">
-        <div class="wwd-ra-seg wwd-ra-range-seg" id="wwd-ra-range-seg" role="group" aria-label="時間範圍" data-i18n-en-aria-label="Time range" data-i18n-es-aria-label="Rango de tiempo">
-          <button type="button" class="wwd-ra-seg-btn" data-ra-range="today" aria-pressed="false" data-i18n-en="Today" data-i18n-es="Hoy">今天</button>
-          <button type="button" class="wwd-ra-seg-btn" data-ra-range="week" aria-pressed="false" data-i18n-en="This week" data-i18n-es="Esta semana">本週</button>
-          <button type="button" class="wwd-ra-seg-btn is-active" data-ra-range="month" aria-pressed="true" data-i18n-en="This month" data-i18n-es="Este mes">本月</button>
-        </div>
-      </div>
-      <p class="wwd-ra-range-text" id="wwd-restaurant-audit-range-text"></p>
     </div>
   </header>
+  </div>
+  <div class="wwd-ra-v52-sub" id="wwd-ra-v52-sub">
+    <div class="wwd-ra-v52-tabs" id="wwd-ra-v52-tabs" role="tablist" aria-label="稽核方式" data-i18n-en-aria-label="Audit source" data-i18n-es-aria-label="Origen de la auditoría">
+      <button type="button" class="wwd-ra-v52-tab is-active" id="wwd-ra-v52-tab-bot" data-ra-v52-tab="bot" role="tab" aria-selected="true" data-i18n-en="Audit Bot audit" data-i18n-es="Auditoría de Audit Bot">Audit Bot 稽核</button>
+      <button type="button" class="wwd-ra-v52-tab" id="wwd-ra-v52-tab-human" data-ra-v52-tab="human" role="tab" aria-selected="false" data-i18n-en="Human audit" data-i18n-es="Auditoría humana">人工稽核</button>
+    </div>
+    <div class="wwd-ra-v52-chips" id="wwd-ra-v52-chips" role="group" aria-label="結果篩選" data-i18n-en-aria-label="Result filter" data-i18n-es-aria-label="Filtro de resultados"></div>
   </div>
   <div class="wwd-check-wrap">
         <p class="wwd-ra-tab-score" id="wwd-restaurant-audit-tab-score" hidden></p>
@@ -2424,7 +2458,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p class="wwd-ra-status" id="wwd-restaurant-audit-status" role="status"></p>
     <div class="wwd-ra-list" id="wwd-restaurant-audit-list"></div>
   </div>
-  <nav class="wwd-ra-tabs wwd-ios-tabbar" role="tablist" aria-label="稽核集合" data-i18n-en-aria-label="Audit collection" data-i18n-es-aria-label="Conjunto de auditoría">
+  <nav class="wwd-ra-tabs wwd-ios-tabbar" hidden data-v52-legacy-collection-tabs role="tablist" aria-label="稽核集合" data-i18n-en-aria-label="Audit collection" data-i18n-es-aria-label="Conjunto de auditoría">
     <button type="button" class="wwd-dash-tab is-active wwd-ios-tab" id="wwd-ra-tab-morning" data-ra-collection="morning" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span data-i18n-en="Morning collection" data-i18n-es="Conjunto de la mañana">早上集合</span></button>
     <button type="button" class="wwd-dash-tab wwd-ios-tab" id="wwd-ra-tab-xlb" data-ra-collection="xlb_night" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg><span data-i18n-en="Evening XLB sanitation check" data-i18n-es="Revisión nocturna de higiene de XLB">晚上小籠包衛生檢查</span></button>
   </nav>
@@ -3649,8 +3683,9 @@ function setLang(l){
   if (typeof wwdMtRerender_ === 'function') wwdMtRerender_();
   // v51：餐館 Audit 的檢查類型切換與範圍文字是 JS 產生的，切換語言時重畫。
   try {
-    if (typeof renderRestaurantAuditTypeSeg_ === 'function') renderRestaurantAuditTypeSeg_();
-    if (typeof fillRestaurantAuditYearMonth_ === 'function') { fillRestaurantAuditYearMonth_(); syncRestaurantAuditPickers_(); }
+    if (typeof renderRestaurantAuditTypeSelect_ === 'function') renderRestaurantAuditTypeSelect_();
+    if (typeof syncRestaurantAuditPickers_ === 'function') syncRestaurantAuditPickers_();
+    if (typeof rerenderRestaurantAuditVisible_ === 'function' && wwdRestaurantAuditRows_) rerenderRestaurantAuditVisible_();
   } catch (eRa) {}
   if (typeof wwdLocalizeDom_ === 'function') wwdLocalizeDom_(document.body);
 }
@@ -9852,99 +9887,138 @@ function restaurantAuditMonthOptions_(){
 }
 
 /**
- * v51：餐館 Audit 篩選（門市／年份／月份＋今天／本週／本月）與檢查類型切換。
+ * v52：稽核結果頁篩選（設計預覽 4 版）。
+ * 兩排 2x2 下拉選單：第一排 稽核類型｜分店，第二排 年月｜期間。沒有「分類」。
  * 日期一律用 America/Chicago。
- * 互動：
- *  - 今天／本週／本月：以今天為準（今天、本週一～日、本月），年份／月份選單同步顯示今天的年、月。
- *  - 選年份或月份：改成「指定月份」，三個按鈕都不亮，顯示該年月整月。
- *  - 指定月份剛好是本月時，「本月」亮起。
+ * 年月 × 期間 的互動：
+ *  - 本月＝所選年月的整個月份（年月＝2026年11月、期間＝本月 → 2026/11/01–2026/11/30）。
+ *  - 年月＝目前月份時：今日＝今天；本週＝今天所在的週（週一～週日，可能跨到上個月，例如 11/30–12/06）。
+ *  - 年月≠目前月份時：今日／本週 在期間選單裡停用（disabled）；若原本選的是今日／本週，自動改回本月。
  */
 var WWD_AUDIT_CHECK_TYPES_ = [
-  { id: 'morning', zh: '前台日間 Routine 檢查', en: 'Front-desk daytime Routine check', es: 'Revisión Routine diurna del mostrador' },
+  { id: 'morning', zh: '前台早上例行檢查', en: 'Front-desk morning routine check', es: 'Revisión rutinaria matutina del mostrador' },
   { id: 'xlb_night', zh: '小籠包夜間衛生檢查', en: 'XLB night sanitation check', es: 'Revisión nocturna de higiene de XLB' }
-  // 之後新增檢查類型（例如 後廚房夜間檢查）只要在這裡加一筆，並在 loadRestaurantAuditList_ 加上對應的讀取。
+  // 之後新增檢查類型（例如 內廚房衛生檢查）只要在這裡加一筆，並在 loadRestaurantAuditList_ 加上對應的讀取。
 ];
 var WWD_AUDIT_STORES_ = [
   { id: 'plano' },
   { id: 'lewisville' },
   { id: 'fortworth' }
 ];
-var wwdRaFilter_ = { mode: 'month', year: 0, month: 0 }; // mode: today | week | month（本月）| picked（指定年月）
+var WWD_RA_YM_LOOKBACK_ = 12; // 年月選單至少列出目前月份往前 12 個月（推論：資料從 2026-09 開始）
+var wwdRaFilter_ = { mode: 'month', year: 0, month: 0 }; // mode（期間）: today（今日）| week（本週）| month（本月）
+var wwdRaKnownMonths_ = {}; // 載入過的檢查紀錄所在月份 'YYYY-MM' → true
+var wwdRaAuditTab_ = 'bot'; // 'bot'（Audit Bot 稽核）| 'human'（人工稽核）
+var wwdRaStatusFilter_ = { bot: 'all', human: 'all' }; // bot: all|pass|fail；human: all|pass|fail|pending
 
 function wwdAuditCheckType_(id){
   for (var i = 0; i < WWD_AUDIT_CHECK_TYPES_.length; i++) if (WWD_AUDIT_CHECK_TYPES_[i].id === id) return WWD_AUDIT_CHECK_TYPES_[i];
   return WWD_AUDIT_CHECK_TYPES_[0];
 }
 
-function renderRestaurantAuditTypeSeg_(){
-  var seg = document.getElementById('wwd-ra-type-seg');
-  if (!seg) return;
+function raYmKey_(y, m){
+  return String(y) + '-' + pad2_(m);
+}
+
+function raYmLabel_(ym){
+  var p = String(ym || '').split('-');
+  if (p.length < 2) return String(ym || '');
+  var en = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var es = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var mi = Number(p[1]) - 1;
+  return wwdT(p[0] + '年' + Number(p[1]) + '月', (en[mi] || p[1]) + ' ' + p[0], (es[mi] || p[1]) + ' de ' + p[0]);
+}
+
+function raShiftMonth_(ym, delta){
+  var p = String(ym).split('-');
+  var y = Number(p[0]), m = Number(p[1]) + delta;
+  while (m <= 0) { m += 12; y -= 1; }
+  while (m > 12) { m -= 12; y += 1; }
+  return raYmKey_(y, m);
+}
+
+/** 年月選單：目前月份往前 WWD_RA_YM_LOOKBACK_ 個月 ∪ 已載入資料的月份 ∪ 目前選的月份，新的在上面。 */
+function raYearMonthOptions_(){
+  var now = chicagoYearMonth_();
+  var set = {};
+  for (var i = 0; i <= WWD_RA_YM_LOOKBACK_; i++) set[raShiftMonth_(now, -i)] = true;
+  Object.keys(wwdRaKnownMonths_).forEach(function(k){ if (/^\d{4}-\d{2}$/.test(k)) set[k] = true; });
+  if (wwdRaFilter_.year && wwdRaFilter_.month) set[raYmKey_(wwdRaFilter_.year, wwdRaFilter_.month)] = true;
+  return Object.keys(set).sort().reverse();
+}
+
+function raRememberMonths_(rows){
+  for (var i = 0; i < (rows || []).length; i++) {
+    var d = String((rows[i] && rows[i].date) || '').slice(0, 7);
+    if (/^\d{4}-\d{2}$/.test(d)) wwdRaKnownMonths_[d] = true;
+  }
+}
+
+function renderRestaurantAuditTypeSelect_(){
+  var sel = document.getElementById('wwd-ra-type-select');
+  if (!sel) return;
   var cur = restaurantAuditCollection_();
   var html = '';
   for (var i = 0; i < WWD_AUDIT_CHECK_TYPES_.length; i++) {
     var t = WWD_AUDIT_CHECK_TYPES_[i];
-    var on = t.id === cur;
-    html += '<button type="button" class="wwd-ra-seg-btn' + (on ? ' is-active' : '') + '" data-ra-type="' + escapeHtml(t.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
-      + escapeHtml(wwdPick_(t.zh, t.en, t.es)) + '</button>';
+    html += '<option value="' + escapeHtml(t.id) + '">' + escapeHtml(wwdPick_(t.zh, t.en, t.es)) + '</option>';
   }
-  seg.innerHTML = html;
+  sel.innerHTML = html;
+  sel.value = cur;
 }
 
-function fillRestaurantAuditYearMonth_(){
-  var yearSel = document.getElementById('wwd-restaurant-audit-year');
-  var monthSel = document.getElementById('wwd-restaurant-audit-month');
-  var nowY = Number(chicagoTodayYmd_().slice(0, 4));
-  if (yearSel) {
-    var years = {};
-    for (var y = nowY - 2; y <= nowY + 1; y++) years[y] = true;
-    if (wwdRaFilter_.year) years[wwdRaFilter_.year] = true;
-    var list = Object.keys(years).map(Number).sort(function(a, b){ return a - b; });
-    var html = '';
-    for (var i = 0; i < list.length; i++) html += '<option value="' + list[i] + '">' + escapeHtml(list[i] + wwdT('年', '', '')) + '</option>';
-    yearSel.innerHTML = html;
+function fillRestaurantAuditYmSelect_(){
+  var sel = document.getElementById('wwd-ra-ym-select');
+  if (!sel) return;
+  var opts = raYearMonthOptions_();
+  var html = '';
+  for (var i = 0; i < opts.length; i++) html += '<option value="' + opts[i] + '">' + escapeHtml(raYmLabel_(opts[i])) + '</option>';
+  var want = raYmKey_(wwdRaFilter_.year, wwdRaFilter_.month);
+  if (sel.getAttribute('data-wwd-opts') !== html) {
+    sel.innerHTML = html;
+    sel.setAttribute('data-wwd-opts', html);
   }
-  if (monthSel) {
-    var en = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    var es = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-    var h2 = '';
-    for (var m = 1; m <= 12; m++) h2 += '<option value="' + m + '">' + escapeHtml(wwdT(m + '月', en[m - 1], es[m - 1])) + '</option>';
-    monthSel.innerHTML = h2;
-  }
+  if (sel.value !== want) sel.value = want;
 }
 
-function restaurantAuditSyncYearMonthSelects_(){
-  var yearSel = document.getElementById('wwd-restaurant-audit-year');
-  var monthSel = document.getElementById('wwd-restaurant-audit-month');
-  if (yearSel && String(yearSel.value) !== String(wwdRaFilter_.year)) {
-    if (!yearSel.querySelector('option[value="' + wwdRaFilter_.year + '"]')) fillRestaurantAuditYearMonth_();
-    yearSel.value = String(wwdRaFilter_.year);
+function raSelectedYmIsCurrent_(){
+  var today = chicagoTodayYmd_();
+  return wwdRaFilter_.year === Number(today.slice(0, 4)) && wwdRaFilter_.month === Number(today.slice(5, 7));
+}
+
+function restaurantAuditSyncControls_(){
+  fillRestaurantAuditYmSelect_();
+  var typeSel = document.getElementById('wwd-ra-type-select');
+  if (typeSel && typeSel.value !== restaurantAuditCollection_()) typeSel.value = restaurantAuditCollection_();
+  var per = document.getElementById('wwd-ra-period-select');
+  if (per) {
+    var current = raSelectedYmIsCurrent_();
+    var opts = per.querySelectorAll('option');
+    for (var i = 0; i < opts.length; i++) {
+      var v = opts[i].value;
+      opts[i].disabled = !current && (v === 'today' || v === 'week');
+    }
+    if (per.value !== wwdRaFilter_.mode) per.value = wwdRaFilter_.mode;
   }
-  if (monthSel) monthSel.value = String(wwdRaFilter_.month);
-  var btns = document.querySelectorAll('#wwd-ra-range-seg [data-ra-range]');
-  for (var i = 0; i < btns.length; i++) {
-    var on = btns[i].getAttribute('data-ra-range') === wwdRaFilter_.mode;
-    btns[i].classList.toggle('is-active', on);
-    btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-  }
+  renderRestaurantAuditV52Tabs_();
 }
 
 function restaurantAuditSetRangeMode_(mode){
-  var today = chicagoTodayYmd_();
-  wwdRaFilter_.mode = (mode === 'today' || mode === 'week') ? mode : 'month';
-  wwdRaFilter_.year = Number(today.slice(0, 4));
-  wwdRaFilter_.month = Number(today.slice(5, 7));
-  restaurantAuditSyncYearMonthSelects_();
+  var m = (mode === 'today' || mode === 'week') ? mode : 'month';
+  if ((m === 'today' || m === 'week') && !raSelectedYmIsCurrent_()) m = 'month';
+  wwdRaFilter_.mode = m;
+  restaurantAuditSyncControls_();
 }
 
-function restaurantAuditPickYearMonth_(year, month){
+function restaurantAuditPickYm_(ym){
   var today = chicagoTodayYmd_();
-  var y = Number(year) || Number(today.slice(0, 4));
-  var m = Number(month) || Number(today.slice(5, 7));
+  var p = String(ym || '').split('-');
+  var y = Number(p[0]) || Number(today.slice(0, 4));
+  var m = Number(p[1]) || Number(today.slice(5, 7));
   wwdRaFilter_.year = y;
   wwdRaFilter_.month = m;
-  var isCurrent = (y === Number(today.slice(0, 4)) && m === Number(today.slice(5, 7)));
-  wwdRaFilter_.mode = isCurrent ? 'month' : 'picked';
-  restaurantAuditSyncYearMonthSelects_();
+  if (!raSelectedYmIsCurrent_() && (wwdRaFilter_.mode === 'today' || wwdRaFilter_.mode === 'week')) wwdRaFilter_.mode = 'month';
+  restaurantAuditSyncControls_();
 }
 
 function restaurantAuditPeriod_(){
@@ -9954,29 +10028,18 @@ function restaurantAuditPeriod_(){
 function restaurantAuditResolvedRange_(){
   var today = chicagoTodayYmd_();
   var mode = wwdRaFilter_.mode;
-  if (mode === 'today') return { period: mode, start: today, end: today };
-  if (mode === 'week') {
+  if ((mode === 'today' || mode === 'week') && raSelectedYmIsCurrent_()) {
+    if (mode === 'today') return { period: mode, start: today, end: today };
     var mon = mondayOfYmd_(today);
     return { period: mode, start: mon, end: addDaysYmd_(mon, 6) };
   }
   var y = wwdRaFilter_.year || Number(today.slice(0, 4));
   var m = wwdRaFilter_.month || Number(today.slice(5, 7));
-  return { period: mode, start: ymdFromParts_(y, m, 1), end: ymdFromParts_(y, m, lastDayOfMonth_(y, m)) };
-}
-
-function paintRestaurantAuditRangeText_(){
-  var el = document.getElementById('wwd-restaurant-audit-range-text');
-  if (!el) return;
-  var r = restaurantAuditResolvedRange_();
-  var label = r.period === 'today' ? wwdT('今天', 'Today', 'Hoy')
-    : (r.period === 'week' ? wwdT('本週', 'This week', 'Esta semana')
-    : (r.period === 'month' ? wwdT('本月', 'This month', 'Este mes') : wwdT('指定月份', 'Selected month', 'Mes seleccionado')));
-  el.textContent = label + '：' + (r.start === r.end ? formatYmdSlash_(r.start) : formatYmdSlash_(r.start) + '–' + formatYmdSlash_(r.end));
+  return { period: 'month', start: ymdFromParts_(y, m, 1), end: ymdFromParts_(y, m, lastDayOfMonth_(y, m)) };
 }
 
 function syncRestaurantAuditPickers_(){
-  restaurantAuditSyncYearMonthSelects_();
-  paintRestaurantAuditRangeText_();
+  restaurantAuditSyncControls_();
 }
 
 function onRestaurantAuditFilterChange_(){
@@ -9986,12 +10049,54 @@ function onRestaurantAuditFilterChange_(){
   if (!wwdRestaurantAuditSample_) loadRestaurantAuditList_();
 }
 
+/** v52：Audit Bot 稽核／人工稽核 分頁與結果篩選。 */
+var WWD_RA_V52_CHIPS_ = {
+  bot: [
+    { id: 'all', zh: '全部', en: 'All', es: 'Todos' },
+    { id: 'pass', zh: 'pass', en: 'pass', es: 'pass' },
+    { id: 'fail', zh: 'fail', en: 'fail', es: 'fail' }
+  ],
+  human: [
+    { id: 'all', zh: '全部', en: 'All', es: 'Todos' },
+    { id: 'pass', zh: 'pass', en: 'pass', es: 'pass' },
+    { id: 'fail', zh: 'fail', en: 'fail', es: 'fail' },
+    { id: 'pending', zh: '待人確認', en: 'Needs human check', es: 'Requiere revisión humana' }
+  ]
+};
+
+function renderRestaurantAuditV52Tabs_(){
+  var tabs = document.querySelectorAll('#wwd-ra-v52-tabs [data-ra-v52-tab]');
+  for (var i = 0; i < tabs.length; i++) {
+    var on = tabs[i].getAttribute('data-ra-v52-tab') === wwdRaAuditTab_;
+    tabs[i].classList.toggle('is-active', on);
+    tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  var box = document.getElementById('wwd-ra-v52-chips');
+  if (!box) return;
+  var chips = WWD_RA_V52_CHIPS_[wwdRaAuditTab_] || WWD_RA_V52_CHIPS_.bot;
+  var cur = wwdRaStatusFilter_[wwdRaAuditTab_] || 'all';
+  var html = '';
+  for (var c = 0; c < chips.length; c++) {
+    var ch = chips[c];
+    var active = ch.id === cur;
+    html += '<button type="button" class="wwd-ra-v52-chip' + (active ? ' is-active' : '') + '" data-ra-v52-chip="' + ch.id + '" aria-pressed="' + (active ? 'true' : 'false') + '">'
+      + escapeHtml(wwdPick_(ch.zh, ch.en, ch.es))
+      + '</button>';
+  }
+  box.innerHTML = html;
+}
+
+function setRestaurantAuditV52Tab_(tab){
+  wwdRaAuditTab_ = tab === 'human' ? 'human' : 'bot';
+  renderRestaurantAuditV52Tabs_();
+  rerenderRestaurantAuditVisible_();
+}
+
 function bindRestaurantAuditFilters_(){
   var store = document.getElementById('wwd-restaurant-audit-store');
-  var yearSel = document.getElementById('wwd-restaurant-audit-year');
-  var monthSel = document.getElementById('wwd-restaurant-audit-month');
-  var rangeSeg = document.getElementById('wwd-ra-range-seg');
-  var typeSeg = document.getElementById('wwd-ra-type-seg');
+  var ymSel = document.getElementById('wwd-ra-ym-select');
+  var perSel = document.getElementById('wwd-ra-period-select');
+  var typeSel = document.getElementById('wwd-ra-type-select');
   var list = document.getElementById('wwd-restaurant-audit-list');
   var closeBtn = document.getElementById('wwd-restaurant-audit-detail-close');
   function bind(el, ev, fn){
@@ -10000,38 +10105,33 @@ function bindRestaurantAuditFilters_(){
     el.addEventListener(ev, fn);
   }
   bind(store, 'change', onRestaurantAuditFilterChange_);
-  bind(yearSel, 'change', function(){
-    restaurantAuditPickYearMonth_(yearSel.value, monthSel ? monthSel.value : wwdRaFilter_.month);
+  bind(ymSel, 'change', function(){
+    restaurantAuditPickYm_(ymSel.value);
     onRestaurantAuditFilterChange_();
   });
-  bind(monthSel, 'change', function(){
-    restaurantAuditPickYearMonth_(yearSel ? yearSel.value : wwdRaFilter_.year, monthSel.value);
+  bind(perSel, 'change', function(){
+    restaurantAuditSetRangeMode_(perSel.value);
     onRestaurantAuditFilterChange_();
   });
-  bind(rangeSeg, 'click', function(ev){
-    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-ra-range]') : null;
-    if (!btn || !rangeSeg.contains(btn)) return;
-    restaurantAuditSetRangeMode_(btn.getAttribute('data-ra-range'));
+  bind(typeSel, 'change', function(){
+    if (typeSel.value === restaurantAuditCollection_()) return;
+    setRestaurantAuditCollection_(typeSel.value);
     onRestaurantAuditFilterChange_();
   });
-  bind(typeSeg, 'click', function(ev){
-    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-ra-type]') : null;
-    if (!btn || !typeSeg.contains(btn)) return;
-    var kind = btn.getAttribute('data-ra-type');
-    if (kind === restaurantAuditCollection_()) return;
-    setRestaurantAuditCollection_(kind);
-    onRestaurantAuditFilterChange_();
+  var v52tabs = document.getElementById('wwd-ra-v52-tabs');
+  bind(v52tabs, 'click', function(ev){
+    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-ra-v52-tab]') : null;
+    if (!btn || !v52tabs.contains(btn)) return;
+    setRestaurantAuditV52Tab_(btn.getAttribute('data-ra-v52-tab'));
   });
-  var tabBtns = document.querySelectorAll('#wwd-restaurant-audit-screen .wwd-ios-tabbar [data-ra-collection]');
-  for (var t = 0; t < tabBtns.length; t++) {
-    bind(tabBtns[t], 'click', function(ev){
-      var btn = ev.currentTarget;
-      var kind = btn && btn.getAttribute('data-ra-collection');
-      if (kind === restaurantAuditCollection_()) return;
-      setRestaurantAuditCollection_(kind);
-      onRestaurantAuditFilterChange_();
-    });
-  }
+  var chips = document.getElementById('wwd-ra-v52-chips');
+  bind(chips, 'click', function(ev){
+    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-ra-v52-chip]') : null;
+    if (!btn || !chips.contains(btn)) return;
+    wwdRaStatusFilter_[wwdRaAuditTab_] = btn.getAttribute('data-ra-v52-chip') || 'all';
+    renderRestaurantAuditV52Tabs_();
+    rerenderRestaurantAuditVisible_();
+  });
   if (list && !list.dataset.wwdBound) {
     list.dataset.wwdBound = '1';
     function openFromEvent(e){
@@ -10087,15 +10187,17 @@ function restaurantAuditDefaultStore_(){
 }
 
 function restoreRestaurantAuditFilters_(){
-  fillRestaurantAuditYearMonth_();
+  var today = chicagoTodayYmd_();
+  wwdRaFilter_.year = Number(today.slice(0, 4));
+  wwdRaFilter_.month = Number(today.slice(5, 7));
+  wwdRaFilter_.mode = 'month';
   var store = document.getElementById('wwd-restaurant-audit-store');
   if (store) {
     var def = restaurantAuditDefaultStore_();
     store.value = store.querySelector('option[value="' + def + '"]') ? def : 'all';
   }
-  restaurantAuditSetRangeMode_('month');
-  renderRestaurantAuditTypeSeg_();
-  syncRestaurantAuditPickers_();
+  renderRestaurantAuditTypeSelect_();
+  restaurantAuditSyncControls_();
 }
 
 var wwdRestaurantAuditCollection_ = 'morning';
@@ -10109,12 +10211,8 @@ function restaurantAuditCollection_(){
 
 function setRestaurantAuditCollection_(kind){
   wwdRestaurantAuditCollection_ = wwdAuditCheckType_(kind).id;
-  var typeBtns = document.querySelectorAll('#wwd-ra-type-seg [data-ra-type]');
-  for (var j = 0; j < typeBtns.length; j++) {
-    var onType = typeBtns[j].getAttribute('data-ra-type') === wwdRestaurantAuditCollection_;
-    typeBtns[j].classList.toggle('is-active', onType);
-    typeBtns[j].setAttribute('aria-pressed', onType ? 'true' : 'false');
-  }
+  var typeSel = document.getElementById('wwd-ra-type-select');
+  if (typeSel && typeSel.value !== wwdRestaurantAuditCollection_) typeSel.value = wwdRestaurantAuditCollection_;
   var tabs = document.querySelectorAll('#wwd-restaurant-audit-screen .wwd-ios-tabbar [data-ra-collection]');
   for (var i = 0; i < tabs.length; i++) {
     var on = tabs[i].getAttribute('data-ra-collection') === wwdRestaurantAuditCollection_;
@@ -10270,22 +10368,40 @@ function renderRestaurantAuditError_(msg){
 function renderRestaurantAuditList_(rows, isSample){
   wwdRestaurantAuditRows_ = rows || [];
   wwdRestaurantAuditSample_ = !!isSample;
+  raRememberMonths_(wwdRestaurantAuditRows_);
+  fillRestaurantAuditYmSelect_();
+  rerenderRestaurantAuditVisible_();
+}
+
+/** v52：依 Audit Bot 稽核／人工稽核 分頁與結果篩選重畫清單（不重新讀取資料）。列的 data-ra-index 仍指向 wwdRestaurantAuditRows_ 的原始位置。 */
+function rerenderRestaurantAuditVisible_(){
   var status = document.getElementById('wwd-restaurant-audit-status');
   var list = document.getElementById('wwd-restaurant-audit-list');
   var sampleEl = document.getElementById('wwd-restaurant-audit-sample');
   var scoreEl = document.getElementById('wwd-restaurant-audit-tab-score');
-  if (sampleEl) sampleEl.hidden = !isSample;
-  var tabPack = restaurantAuditAverageScore_(wwdRestaurantAuditRows_);
-  if (scoreEl) {
-    scoreEl.hidden = false;
-    scoreEl.textContent = restaurantAuditScoreLabel_(tabPack, '');
+  if (sampleEl) sampleEl.hidden = !wwdRestaurantAuditSample_;
+  if (scoreEl) { scoreEl.hidden = true; scoreEl.textContent = ''; } // v52：設計預覽沒有平均分數列
+  renderRestaurantAuditV52Tabs_();
+  if (wwdRaAuditTab_ === 'human') {
+    stopAllRestaurantAuditPolls_();
+    if (list) list.innerHTML = '<div class="wwd-ra-v52-human-empty">' + escapeHtml(wwdT('尚未有人工稽核資料', 'No human audit data yet', 'Aún no hay datos de auditoría humana')) + '</div>';
+    if (status) { status.hidden = true; status.textContent = ''; status.className = 'wwd-ra-status'; }
+    return;
   }
-  if (!wwdRestaurantAuditRows_.length) {
+  var chip = wwdRaStatusFilter_.bot || 'all';
+  var visible = [];
+  for (var v = 0; v < wwdRestaurantAuditRows_.length; v++) {
+    if (chip === 'all' || restaurantAuditBotVerdict_(wwdRestaurantAuditRows_[v]) === chip) visible.push(v);
+  }
+  if (!visible.length) {
     if (list) list.innerHTML = '';
     if (status) {
       status.hidden = false;
       status.className = 'wwd-ra-status is-empty';
-      status.textContent = '這個範圍沒有檢查紀錄';
+      var msg = !wwdRestaurantAuditRows_.length ? '這個範圍沒有檢查紀錄'
+        : (chip === 'fail' ? wwdT('這個範圍沒有 fail 的稽核', 'No failed audits in this range', 'No hay auditorías fallidas en este rango')
+        : (chip === 'pass' ? wwdT('這個範圍沒有 pass 的稽核', 'No passed audits in this range', 'No hay auditorías aprobadas en este rango') : '這個範圍沒有檢查紀錄'));
+      status.textContent = msg;
     }
     return;
   }
@@ -10297,32 +10413,54 @@ function renderRestaurantAuditList_(rows, isSample){
   if (!list) return;
   var groups = [];
   var map = {};
-  for (var i = 0; i < wwdRestaurantAuditRows_.length; i++) {
-    var kind = String(wwdRestaurantAuditRows_[i].checkKind || 'opening');
+  for (var i = 0; i < visible.length; i++) {
+    var row = wwdRestaurantAuditRows_[visible[i]];
+    var kind = String(row.checkKind || 'opening');
     if (!map[kind]) {
-      map[kind] = { kind: kind, label: String(wwdRestaurantAuditRows_[i].groupLabel || kind), indexes: [] };
+      map[kind] = { kind: kind, label: String(row.groupLabel || kind), indexes: [] };
       groups.push(map[kind]);
     }
-    map[kind].indexes.push(i);
+    map[kind].indexes.push(visible[i]);
   }
   var html = '';
   if (groups.length > 1 || restaurantAuditCollection_() === 'morning') {
     for (var g = 0; g < groups.length; g++) {
-      var gRows = [];
-      for (var k = 0; k < groups[g].indexes.length; k++) gRows.push(wwdRestaurantAuditRows_[groups[g].indexes[k]]);
-      var gPack = restaurantAuditAverageScore_(gRows);
       html += '<section class="wwd-ra-group">';
-      html += '<div class="wwd-ra-group-head"><h2>' + escapeHtml(groups[g].label) + '</h2>';
-      html += '<p class="wwd-ra-group-score">' + escapeHtml(restaurantAuditScoreLabel_(gPack, wwdT('平均分數', 'Average score', 'Puntuación promedio'))) + '</p></div>';
+      html += '<div class="wwd-ra-group-head"><h2>' + escapeHtml(groups[g].label) + '</h2></div>';
       for (var r = 0; r < groups[g].indexes.length; r++) html += restaurantAuditRowHtml_(wwdRestaurantAuditRows_[groups[g].indexes[r]], groups[g].indexes[r]);
-      if (!groups[g].indexes.length) html += '<p class="wwd-audit-group-empty">這個範圍沒有檢查紀錄</p>';
       html += '</section>';
     }
   } else {
-    for (var j = 0; j < wwdRestaurantAuditRows_.length; j++) html += restaurantAuditRowHtml_(wwdRestaurantAuditRows_[j], j);
+    for (var j = 0; j < visible.length; j++) html += restaurantAuditRowHtml_(wwdRestaurantAuditRows_[visible[j]], visible[j]);
   }
   list.innerHTML = html;
   resumeRestaurantAuditPolls_();
+}
+
+/** v52：整列的 Audit Bot 結果：'pass' | 'fail' | 'none'（尚未稽核）。伺服器在清單列上附 botVerdict。 */
+function restaurantAuditBotVerdict_(row){
+  var v = String((row && row.botVerdict) || '').trim().toLowerCase();
+  if (v === 'pass' || v === 'fail') return v;
+  return 'none';
+}
+
+function restaurantAuditBotCounts_(){
+  var c = { all: 0, pass: 0, fail: 0, none: 0 };
+  for (var i = 0; i < (wwdRestaurantAuditRows_ || []).length; i++) {
+    c.all++;
+    c[restaurantAuditBotVerdict_(wwdRestaurantAuditRows_[i])]++;
+  }
+  return c;
+}
+
+function restaurantAuditBotBadgeHtml_(row){
+  var v = restaurantAuditBotVerdict_(row);
+  if (v === 'pass') return '<span class="wwd-ra-bot-badge is-pass">pass</span>';
+  if (v === 'fail') {
+    var n = parseInt(row && row.botFailCount, 10);
+    return '<span class="wwd-ra-bot-badge is-fail">fail' + (isFinite(n) && n > 0 ? ' ' + n : '') + '</span>';
+  }
+  return '<span class="wwd-ra-bot-badge is-none">' + escapeHtml(wwdT('尚未稽核', 'Not audited', 'Sin auditar')) + '</span>';
 }
 
 function canMapRestaurantAuditRow_(row){
@@ -10450,6 +10588,7 @@ function restaurantAuditRowHtml_(row, index){
   html += verdictBadgeHtml_(row.verdict);
   if (row.reviewActive) html += '<span class="wwd-audit-badge is-review">審核中</span>';
   html += auditTestTagHtml_(row);
+  html += restaurantAuditBotBadgeHtml_(row);
   html += '</div></div>';
   html += '<p class="wwd-ra-row-meta">' + escapeHtml(store) + ' ｜ ' + escapeHtml(inspector) + '</p>';
   if (String(row.checkKind || '') !== 'xlb_night') {
