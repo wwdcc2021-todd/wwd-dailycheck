@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v54">
+<meta name="wwd-standalone" content="v55">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v54"></script>
+<script src="config.js?v=v55"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1678,7 +1678,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v54 · 2026-12-04</p>
+<p id="wwd-app-version">版本 v55 · 2026-12-04</p>
 
 <div id="wwd-login-screen" class="wwd-gate-screen" role="main">
   <div class="wwd-gate-lang-row">
@@ -1715,7 +1715,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v54</p>
+      <p class="wwd-app-version" id="wwd-login-version">v55</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
@@ -2788,7 +2788,7 @@ var WWD_FEATURE_ROLES_V54 = {
   xlb_night:           ['owner', 'manager', 'fo_manager', 'bo_manager', 'kitchen_supervisor'],
   inner_kitchen_night: ['owner', 'manager', 'fo_manager', 'bo_manager', 'kitchen_supervisor'],
   check_records:       ['owner', 'manager', 'fo_manager', 'bo_manager'],
-  weekly_meeting:      ['owner', 'manager', 'fo_manager', 'bo_manager', 'front_supervisor', 'kitchen_supervisor'],
+  weekly_meeting:      ['owner', 'manager', 'fo_manager', 'bo_manager', 'front_supervisor'], // v55：後廚 supervisor 移除（Todd 12/4 5:33 PM CST）
   closing:             ['owner', 'manager', 'fo_manager', 'front_supervisor'],
   server_tips:         ['owner', 'manager', 'fo_manager', 'front_supervisor'],
   audit_results:       ['owner', 'manager', 'fo_manager', 'bo_manager'],
