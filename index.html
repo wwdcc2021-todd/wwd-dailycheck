@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v61">
+<meta name="wwd-standalone" content="v62">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v61"></script>
+<script src="config.js?v=v62"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1528,8 +1528,11 @@ body.wwd-view-login::before,body.wwd-view-home::before{content:"";position:fixed
 #wwd-test-cancel{background:#eef2f6;color:#153e67}
 #wwd-test-msg{min-height:20px;color:#a12626;font-size:14px;font-weight:600;margin:8px 0 0}
 #wwd-nc-test-store-box[hidden]{display:none!important}
+#wwd-nc-test-date-box[hidden]{display:none!important}
+#wwd-nightly-closing-screen .wwd-nc-sticky-meta>#wwd-nc-test-store-box,
+#wwd-nightly-closing-screen .wwd-nc-sticky-meta>#wwd-nc-test-date-box{grid-column:1/-1}
 #wwd-nc-gps-box[hidden]{display:none!important}
-#wwd-nc-test-store{width:100%;min-height:40px;font:inherit;padding:6px 8px;border:1px solid #9bb6ce;border-radius:8px;background:#fff;box-sizing:border-box}
+#wwd-nc-test-store,#wwd-nc-test-date{width:100%;min-height:40px;font:inherit;padding:6px 8px;border:1px solid #9bb6ce;border-radius:8px;background:#fff;box-sizing:border-box}
 /* v61：集合結果沿用餐館 Audit 的 2x2 篩選列 */
 #wwd-dashboard-screen .wwd-check-header .wwd-ra-filters-v52{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:6px!important}
 #wwd-dashboard-screen .wwd-ra-filters-v52>.wwd-ra-dd{grid-column:auto!important;position:relative;display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:center;gap:1px!important;min-width:0;background:#fff;border-radius:10px;padding:5px 26px 5px 10px;box-sizing:border-box;min-height:46px;cursor:pointer}
@@ -1742,7 +1745,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </head>
 <body class="wwd-view-login">
 <div class="wwd-testbar" id="wwd-testbar" hidden><span id="wwd-testbar-text">測試模式</span><button type="button" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
-<p id="wwd-app-version">版本 v61 · 2026-12-05</p>
+<p id="wwd-app-version">版本 v62 · 2026-12-06</p>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
   <div class="wwd-test-box">
     <h2 id="wwd-test-title" data-i18n-en="Test mode" data-i18n-es="Modo de prueba">測試模式</h2>
@@ -1790,7 +1793,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v61</p>
+      <p class="wwd-app-version" id="wwd-login-version">v62</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
@@ -2332,6 +2335,10 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
               <option value="plano">Plano 1505</option>
               <option value="lewisville">Lewisville 2505</option>
             </select>
+          </div>
+          <div id="wwd-nc-test-date-box" hidden>
+            <label for="wwd-nc-test-date" data-i18n-en="Date (test mode)" data-i18n-es="Fecha (modo de prueba)">日期（測試模式）</label>
+            <input id="wwd-nc-test-date" type="date" aria-label="日期（測試模式）" data-i18n-en-aria-label="Date (test mode)" data-i18n-es-aria-label="Fecha (modo de prueba)">
           </div>
           <div>
             <label for="wwd-nc-date">日期 <span class="wwd-nc-report-changed-tag" id="wwd-nc-date-changed" hidden data-i18n-en="Changed to match the report" data-i18n-es="Cambiado según el reporte">已依報表更改</span></label>
@@ -8885,8 +8892,12 @@ function applyDcTestModeUi_(){
   if (bar) bar.hidden = !on;
   var gpsBox = document.getElementById('wwd-nc-gps-box');
   var testBox = document.getElementById('wwd-nc-test-store-box');
+  var dateBox = document.getElementById('wwd-nc-test-date-box');
   if (testBox) testBox.hidden = !on;
+  if (dateBox) dateBox.hidden = !on;
   if (gpsBox) gpsBox.hidden = !!on;
+  if (on) nightlyPrepareTestDate_();
+  else nightlyLeaveTestDate_();
   if (on && typeof wwdNcIsOnPage_ === 'function' && wwdNcIsOnPage_()) nightlyTestCheckSelectedStore_();
   else if (typeof paintNightlyAnalyze_ === 'function') paintNightlyAnalyze_();
 }
@@ -8898,8 +8909,55 @@ function nightlyTotalsGeoPayload_(base){
     p.testMode = true;
     var sid = nightlyStoreId_();
     if (sid) p.storeId = sid;
+    var d = nightlyTestDate_();
+    if (d) p.date = d;
   }
   return p;
+}
+
+function nightlyTodayYmd_(){
+  if (typeof todayISO === 'function') return todayISO();
+  if (typeof chicagoTodayYmd_ === 'function') return chicagoTodayYmd_();
+  return '';
+}
+function nightlyTestDate_(){
+  var el = document.getElementById('wwd-nc-test-date');
+  var today = nightlyTodayYmd_();
+  var v = el ? String(el.value || '').trim() : '';
+  if (!v) return today;
+  if (today && v > today) return today;
+  return v;
+}
+function nightlySyncFormDateFromTest_(){
+  var form = document.getElementById('wwd-nc-date');
+  var d = nightlyTestDate_();
+  if (form && d) form.value = d;
+}
+function nightlyPrepareTestDate_(){
+  var el = document.getElementById('wwd-nc-test-date');
+  var today = nightlyTodayYmd_();
+  if (!el) return;
+  if (today) el.max = today;
+  el.removeAttribute('min');
+  var form = document.getElementById('wwd-nc-date');
+  var seed = '';
+  if (el.value && (!today || el.value <= today)) seed = el.value;
+  else if (form && form.value && (!today || form.value <= today)) seed = form.value;
+  else seed = today;
+  el.value = seed || today;
+  nightlySyncFormDateFromTest_();
+}
+function nightlyLeaveTestDate_(){
+  var today = nightlyTodayYmd_();
+  var form = document.getElementById('wwd-nc-date');
+  if (form && today) form.value = today;
+}
+function nightlyOnTestDateChange_(){
+  var el = document.getElementById('wwd-nc-test-date');
+  var today = nightlyTodayYmd_();
+  if (el && today && el.value && el.value > today) el.value = today;
+  nightlySyncFormDateFromTest_();
+  nightlyTestCheckSelectedStore_();
 }
 
 function nightlyTestCheckSelectedStore_(){
@@ -9013,6 +9071,11 @@ function bindDcTestMode_(){
   if (storeSel && !storeSel.dataset.wwdBound) {
     storeSel.dataset.wwdBound = '1';
     storeSel.addEventListener('change', function(){ nightlyTestCheckSelectedStore_(); });
+  }
+  var dateEl = document.getElementById('wwd-nc-test-date');
+  if (dateEl && !dateEl.dataset.wwdBound) {
+    dateEl.dataset.wwdBound = '1';
+    dateEl.addEventListener('change', function(){ nightlyOnTestDateChange_(); });
   }
   applyDcTestModeUi_();
 }
@@ -9232,15 +9295,29 @@ function nightlyGpsStatusText_(){
   return wwdT('尚未定位', 'Not located yet', 'Aún sin ubicar');
 }
 
+function nightlyAnalyzeDateIsToday_(ymd){
+  var d = String(ymd || '');
+  var today = nightlyTodayYmd_() || (typeof todayISO === 'function' ? todayISO() : '');
+  return !d || !today || d === today;
+}
 function nightlyAnalyzeNoteText_(){
   var g = wwdNcGps_;
-  if (g.analyzing) return wwdT('正在分析今天的報表…', 'Analyzing today\'s report…', 'Analizando el reporte de hoy…');
+  var isToday = nightlyAnalyzeDateIsToday_(g.date);
+  if (g.analyzing) return isToday
+    ? wwdT('正在分析今天的報表…', "Analyzing today's report…", 'Analizando el reporte de hoy…')
+    : wwdT('正在分析 ' + g.date + ' 的報表…', 'Analyzing the report for ' + g.date + '…', 'Analizando el reporte del ' + g.date + '…');
   if (g.status === 'locating' || g.status === 'checking') return wwdT('定位完成後才能分析。', 'You can analyze once locating finishes.', 'Podrá analizar cuando termine la ubicación.');
   if (g.status !== 'matched') return wwdT('需要先定位到門市才能分析。', 'You must be located at a store before analyzing.', 'Primero debe estar ubicado en una sucursal para analizar.');
-  if (g.check === 'checking') return wwdT('正在確認 Drive 有沒有今天的報表…', 'Checking Drive for today\'s report…', 'Revisando en Drive si existe el reporte de hoy…');
-  if (g.check === 'missing') return wwdT('Drive 還沒有 ' + g.storeName + ' 今天（' + g.date + '）的 Totals Report PDF。', 'Drive does not have today\'s (' + g.date + ') Totals Report PDF for ' + g.storeName + ' yet.', 'Drive aún no tiene el PDF del Totals Report de hoy (' + g.date + ') de ' + g.storeName + '.');
+  if (g.check === 'checking') return isToday
+    ? wwdT('正在確認 Drive 有沒有今天的報表…', "Checking Drive for today's report…", 'Revisando en Drive si existe el reporte de hoy…')
+    : wwdT('正在確認 Drive 有沒有 ' + g.date + ' 的報表…', 'Checking Drive for the ' + g.date + ' report…', 'Revisando en Drive si existe el reporte del ' + g.date + '…');
+  if (g.check === 'missing') return isToday
+    ? wwdT('Drive 還沒有 ' + g.storeName + ' 今天（' + g.date + '）的 Totals Report PDF。', "Drive does not have today's (" + g.date + ') Totals Report PDF for ' + g.storeName + ' yet.', 'Drive aún no tiene el PDF del Totals Report de hoy (' + g.date + ') de ' + g.storeName + '.')
+    : wwdT('Drive 沒有 ' + g.storeName + '（' + g.date + '）的 Totals Report PDF。', 'Drive does not have the ' + g.date + ' Totals Report PDF for ' + g.storeName + '.', 'Drive no tiene el PDF del Totals Report del ' + g.date + ' de ' + g.storeName + '.');
   if (g.check === 'error') return wwdT('無法確認 Drive 的報表：' + (g.message || ''), 'Could not check the report in Drive: ' + (g.message || ''), 'No se pudo revisar el reporte en Drive: ' + (g.message || ''));
-  if (g.check === 'found') return wwdT('找到今天的報表：' + g.fileName, 'Found today\'s report: ' + g.fileName, 'Reporte de hoy encontrado: ' + g.fileName);
+  if (g.check === 'found') return isToday
+    ? wwdT('找到今天的報表：' + g.fileName, "Found today's report: " + g.fileName, 'Reporte de hoy encontrado: ' + g.fileName)
+    : wwdT('找到 ' + g.date + ' 的報表：' + g.fileName, 'Found the ' + g.date + ' report: ' + g.fileName, 'Reporte del ' + g.date + ' encontrado: ' + g.fileName);
   return '';
 }
 
