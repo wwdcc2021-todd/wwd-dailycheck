@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v58">
+<meta name="wwd-standalone" content="v59">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v58"></script>
+<script src="config.js?v=v59"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -812,6 +812,14 @@ body.wwd-verdict-open #wwd-restaurant-audit-screen{overflow:hidden}
 .wwd-nc-lock-banner{margin:0 0 8px;padding:8px 10px;border-radius:8px;background:#e8f5e9;color:#1b5e20;font-size:13px;font-weight:700;text-align:center;line-height:1.4}
 .wwd-nc-lock-banner[hidden]{display:none!important}
 #wwd-nightly-closing-screen.is-closing-locked .wwd-check-meta,
+/* v59：Totals Report 頁 — GPS 店別狀態、analyze 按鈕、灰掉的區塊 */
+.wwd-nc-gps-status{white-space:normal;height:auto;min-height:36px;font-size:.92em;line-height:1.35}
+.wwd-nc-gps-status.is-ok{color:#1b5e20}
+.wwd-nc-gps-status.is-bad{color:#b71c1c}
+.wwd-nc-analyze-btn{display:block;width:100%;min-height:48px;border:0;border-radius:12px;background:#1f4e79;color:#fff;font-size:1.05em;font-weight:700;padding:12px 16px}
+.wwd-nc-analyze-btn:disabled{background:#b8c2cc;color:#fff;cursor:not-allowed}
+.wwd-nc-analyze-note{margin:8px 0 0;font-size:.92em;color:#455a64;min-height:1.2em}
+.wwd-nc-gray{opacity:.42;filter:grayscale(1);pointer-events:none;user-select:none;-webkit-user-select:none}
 #wwd-nightly-closing-screen.is-closing-locked #wwd-nc-section-numbers,
 #wwd-nightly-closing-screen.is-closing-locked #wwd-nc-section-tips{background:#f4f9f2;box-shadow:0 0 0 2px #c5e1a5}
 #wwd-nightly-closing-screen.is-closing-locked input:disabled,
@@ -1691,7 +1699,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v58 · 2026-12-05</p>
+<p id="wwd-app-version">版本 v59 · 2026-12-05</p>
 
 <div id="wwd-login-screen" class="wwd-gate-screen" role="main">
   <div class="wwd-gate-lang-row">
@@ -1728,7 +1736,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v58</p>
+      <p class="wwd-app-version" id="wwd-login-version">v59</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
@@ -2242,15 +2250,9 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
       <button type="button" class="pbtn wwd-btn-back" data-i18n-en="Back to home" data-i18n-es="Volver al inicio">返回主畫面</button>
     </div>
         <div class="wwd-check-meta wwd-nc-sticky-meta">
-          <div>
-            <label for="wwd-nc-store">店別 <span class="wwd-nc-report-changed-tag" id="wwd-nc-store-changed" hidden data-i18n-en="Changed to match the report" data-i18n-es="Cambiado según el reporte">已依報表更改</span></label>
-            <p class="wwd-check-inspector" id="wwd-nc-store-ro" hidden></p>
-            <select id="wwd-nc-store" aria-label="店別" data-i18n-en-aria-label="Store" data-i18n-es-aria-label="Sucursal">
-              <option value="" data-i18n-en="Please select a store" data-i18n-es="Seleccione una sucursal">請選擇店別</option>
-              <option value="plano">Plano 1505 N Central Expy</option>
-              <option value="lewisville">Lewisville 2505 S Stemmons Fwy</option>
-              <option value="fortworth">Fort Worth 3840 NE Loop 820</option>
-            </select>
+          <div id="wwd-nc-gps-box">
+            <label data-i18n-en="Store (by GPS)" data-i18n-es="Sucursal (por GPS)">店別（GPS 定位）</label>
+            <p class="wwd-check-inspector wwd-nc-gps-status" id="wwd-nc-gps-status" role="status" aria-live="polite" data-i18n-skip></p>
           </div>
           <div>
             <label for="wwd-nc-date">日期 <span class="wwd-nc-report-changed-tag" id="wwd-nc-date-changed" hidden data-i18n-en="Changed to match the report" data-i18n-es="Cambiado según el reporte">已依報表更改</span></label>
@@ -2264,38 +2266,9 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
   </header>
   </div>
   <div class="wwd-check-wrap">
-    <section class="wwd-nc-card wwd-nc-pos-card" id="wwd-nc-section-pos">
-      <h2 data-i18n-en="Choose POS report" data-i18n-es="Elegir reporte POS">選取POS報表</h2>
-      <p class="wwd-nc-pos-lead" data-i18n-en="Take a photo of today's closing report, or pick the PDF. Numbers below fill in automatically." data-i18n-es="Tome una foto del reporte de cierre de hoy o elija el PDF. Los números de abajo se llenan automáticamente.">拍下今天的結帳報表，或從 Drive 選 PDF，下方數字會自動填入。</p>
-      <div class="wwd-nc-pos-photo" id="wwd-nc-pos-slot">
-        <div class="wwd-nc-pos-add" id="wwd-nc-pos-add">
-          <label for="wwd-nc-pos-capture" class="wwd-nc-pos-btn wwd-nc-pos-camera-btn" id="wwd-nc-pos-capture-label">
-            <svg class="wwd-nc-pos-cam-icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M9.2 4h5.6l1.5 2H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.7l1.5-2zM12 8.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></svg>
-            <span data-i18n-en="Photograph today's closing report" data-i18n-es="Fotografiar el reporte de cierre de hoy">拍今天的結帳報表</span>
-            <input id="wwd-nc-pos-capture" type="file" accept="image/*" capture="environment" aria-label="拍今天的結帳報表" data-i18n-en-aria-label="Photograph today's closing report" data-i18n-es-aria-label="Fotografiar el reporte de cierre de hoy">
-          </label>
-          <label for="wwd-nc-pos-pick" class="wwd-nc-pos-btn wwd-nc-pos-gallery-btn" id="wwd-nc-pos-pick-label">
-            <span data-i18n-en="Choose from photos" data-i18n-es="Elegir de las fotos">從相簿選照片</span>
-            <input id="wwd-nc-pos-pick" type="file" accept="image/*" aria-label="從相簿選照片" data-i18n-en-aria-label="Choose from photos" data-i18n-es-aria-label="Elegir de las fotos">
-          </label>
-          <p class="wwd-nc-pos-tip" data-i18n-en="Lay the report flat, fill the frame, avoid glare. Today's photos only." data-i18n-es="Coloque el reporte plano, llene el encuadre y evite el reflejo. Solo fotos tomadas hoy.">報表放平、拍滿畫面、避免反光；限今天拍的照片。</p>
-        </div>
-        <div class="wwd-nc-pos-preview" id="wwd-nc-pos-preview" hidden>
-          <img id="wwd-nc-pos-img" alt="結帳報表照片" data-i18n-en-alt="Closing report photo" data-i18n-es-alt="Foto del reporte de cierre">
-          <div class="wwd-nc-pos-preview-side">
-            <span class="wwd-nc-pos-photo-status" id="wwd-nc-pos-photo-status" role="status"></span>
-            <button type="button" class="wwd-nc-pos-upload-retry" id="wwd-nc-pos-upload-retry" hidden data-i18n-en="Retry upload" data-i18n-es="Reintentar la subida">重試上傳</button>
-            <button type="button" class="wwd-nc-pos-retake" id="wwd-nc-pos-retake" data-i18n-en="Retake" data-i18n-es="Volver a tomar">重拍</button>
-          </div>
-        </div>
-        <p class="wwd-photo-inline-hint" id="wwd-nc-pos-hint" hidden></p>
-      </div>
-      <div class="wwd-nc-or" aria-hidden="true"><span data-i18n-en="or" data-i18n-es="o">或</span></div>
-      <div class="wwd-nc-drive-pdf" id="wwd-nc-drive-pdf">
-        <button type="button" class="wwd-nc-drive-pdf-btn" id="wwd-nc-drive-pdf-btn" data-i18n-en="Choose a PDF or photo from Google Drive" data-i18n-es="Elegir un PDF o una foto de Google Drive">從 Google Drive 選 PDF 或照片</button>
-        <p class="wwd-nc-drive-pdf-hint" data-i18n-en="After you choose, the closing numbers are read and filled in automatically (unread fields are saved as TBD; hand edits are marked &quot;Edited by hand&quot;). Finish recognition with either a photo or a PDF before submitting." data-i18n-es="Al elegir, las cifras de cierre se leen y llenan automáticamente (los campos no leídos se guardan como pendientes; los cambios a mano se marcan &quot;Editado a mano&quot;). Complete el reconocimiento con una foto o un PDF antes de enviar.">選取後會自動辨識並填入結帳數字（未讀到存待補，手改標示已手改）。拍照或 PDF 擇一完成辨識後才能送出。</p>
-        <p class="wwd-nc-drive-pdf-chosen" id="wwd-nc-drive-pdf-chosen" hidden>已選：<span id="wwd-nc-drive-pdf-name"></span> <button type="button" class="wwd-nc-drive-pdf-clear" id="wwd-nc-drive-pdf-clear" data-i18n-en="Clear" data-i18n-es="Borrar">清除</button></p>
-      </div>
+    <section class="wwd-nc-card wwd-nc-analyze-card" id="wwd-nc-section-analyze">
+      <button type="button" class="wwd-nc-analyze-btn" id="wwd-nc-analyze-btn" disabled data-i18n-skip>analyze today's report</button>
+      <p class="wwd-nc-analyze-note" id="wwd-nc-analyze-note" role="status" data-i18n-skip></p>
       <p id="wwd-nc-ocr-status" hidden></p>
       <p id="wwd-nc-ocr-hint" role="status" hidden></p>
       <p id="wwd-nc-extract-method" hidden></p>
@@ -2387,21 +2360,6 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <div class="wwd-nc-roster-actions">
       <button type="button" id="wwd-nc-roster-ok" data-i18n-en="OK" data-i18n-es="Aceptar">確定</button>
       <button type="button" id="wwd-nc-roster-cancel" data-i18n-en="Cancel" data-i18n-es="Cancelar">取消</button>
-    </div>
-  </div>
-</div>
-
-<div id="wwd-nc-drive-pdf-modal" hidden>
-  <div class="wwd-nc-drive-pdf-dialog" role="dialog" aria-modal="true" aria-labelledby="wwd-nc-drive-pdf-title">
-    <h2 id="wwd-nc-drive-pdf-title" data-i18n-en="Choose a PDF or photo from Google Drive" data-i18n-es="Elegir un PDF o una foto de Google Drive">從 Google Drive 選 PDF 或照片</h2>
-    <div class="wwd-nc-drive-pdf-search-row">
-      <input type="search" id="wwd-nc-drive-pdf-query" placeholder="搜尋檔名" aria-label="搜尋檔名" enterkeyhint="search" data-i18n-en-placeholder="Search file names" data-i18n-es-placeholder="Buscar por nombre de archivo" data-i18n-en-aria-label="Search file names" data-i18n-es-aria-label="Buscar por nombre de archivo">
-      <button type="button" id="wwd-nc-drive-pdf-search" data-i18n-en="Search" data-i18n-es="Buscar">搜尋</button>
-    </div>
-    <p id="wwd-nc-drive-pdf-status" role="status"></p>
-    <div class="wwd-nc-drive-pdf-list" id="wwd-nc-drive-pdf-list"></div>
-    <div class="wwd-nc-drive-pdf-actions">
-      <button type="button" id="wwd-nc-drive-pdf-cancel" data-i18n-en="Cancel" data-i18n-es="Cancelar">取消</button>
     </div>
   </div>
 </div>
@@ -3719,6 +3677,7 @@ function setLang(l){
   paintGps();
   paintWho();
   paintCheckGeo();
+  if (typeof paintNightlyAnalyze_ === 'function') paintNightlyAnalyze_();
   paintHome();
   relabelCheckItems();
   // v34b-local: JS 產生的中文介面字（狀態、錯誤、報表、儀表板…）依字典翻譯；只改畫面，不改送出的資料。
@@ -6973,7 +6932,7 @@ function nightlyEmailCollectInfo_(){
   var checker = (wwdAccount && (wwdAccount.display_name || wwdAccount.account_id)) || (whoEl ? String(whoEl.textContent || '').trim() : '') || '';
   var count = fig && isFinite(fig.serverCount) && fig.serverCount >= 1 ? fig.serverCount : nightlyFieldNumber_('wwd-nc-server-count');
   if (!isFinite(count) || count < 1) count = 1;
-  var storeId = (typeof selectedStoreId === 'function' ? selectedStoreId() : '') || '';
+  var storeId = nightlyStoreId_() || '';
   return {
     storeId: storeId,
     storeName: nightlyClosingStoreShortName_(storeId),
@@ -7049,8 +7008,8 @@ function sendNightlyClosingEmail_(ev){
     if (btnBad) btnBad.disabled = true;
     return;
   }
-  if (!selectedStoreId()) {
-    setNightlyEmailStatus_('請先選擇門市', true);
+  if (!nightlyStoreId_()) {
+    setNightlyEmailStatus_(nightlyNeedStoreText_(), true);
     return;
   }
   var info = nightlyEmailCollectInfo_();
@@ -7140,6 +7099,8 @@ function nightlyFieldDisplayValue_(spec){
     var ov = wwdNcOcr_[spec.ocrKey];
     return spec.kind === 'int' ? String(ov) : nightlyMoney2_(ov).toFixed(2);
   }
+  // v59：Totals Report 本身沒有印 Cash Tips，分析後這格顯示「待補」（不猜、不填 0），要由收銀手動填。
+  if (spec.key === 'cashTips' && wwdNcOcrApplied_ && !(wwdNcOcr_ && wwdNcOcr_.busy)) return '待補';
   if (spec.defaultValue != null) return String(spec.defaultValue);
   return spec.kind === 'int' ? '0' : '0';
 }
@@ -7659,7 +7620,7 @@ function nightlyItemErrorHost_(el){
     if (row) return row;
     var lock = el.closest('.wwd-nc-lock-actions');
     if (lock) return lock;
-    if (el.id === 'wwd-nc-store' || el.id === 'wwd-nc-date') return el.parentNode || el;
+    if (el.id === 'wwd-nc-store' || el.id === 'wwd-nc-gps-box' || el.id === 'wwd-nc-date') return el.parentNode || el;
     if (el.id === 'wwd-nc-pick-servers' || el.id === 'wwd-nc-share-table-wrap') return el.parentNode || el;
   }
   return el;
@@ -7726,14 +7687,14 @@ function nightlyMismatchErrorItems_(){
   var mismatch = nightlyReportSubmitMismatch_();
   if (!mismatch) return [];
   var errs = [];
-  var storeId = (typeof selectedStoreId === 'function' ? selectedStoreId() : '') || '';
+  var storeId = nightlyStoreId_() || '';
   var dateEl = document.getElementById('wwd-nc-date');
   var date = dateEl ? String(dateEl.value || '') : '';
   var detStore = wwdNcOcr_ && wwdNcOcr_.storeDetected ? String(wwdNcOcr_.storeDetected) : '';
   var detDate = wwdNcOcr_ && wwdNcOcr_.reportDate ? String(wwdNcOcr_.reportDate) : '';
-  if (detStore && storeId && detStore !== storeId) errs.push({ key: 'store', el: 'wwd-nc-store', message: mismatch });
+  if (detStore && storeId && detStore !== storeId) errs.push({ key: 'store', el: 'wwd-nc-gps-box', message: mismatch });
   if (detDate && date && detDate !== date) errs.push({ key: 'date', el: 'wwd-nc-date', message: mismatch });
-  if (!errs.length) errs.push({ key: 'store', el: 'wwd-nc-store', message: mismatch });
+  if (!errs.length) errs.push({ key: 'store', el: 'wwd-nc-gps-box', message: mismatch });
   return errs;
 }
 
@@ -7764,7 +7725,7 @@ function mapNightlyServerErrorItems_(text){
   text = String(text || '');
   if (!text) return [];
   var pairs = [
-    ['請先選擇門市', 'store', 'wwd-nc-store'],
+    ['請先選擇門市', 'store', 'wwd-nc-gps-box'],
     ['請填寫日期', 'date', 'wwd-nc-date'],
     ['Actual counted cash', 'actualCash', 'wwd-nc-actual-cash'],
     ['Net Sales', 'netSales', 'wwd-nc-net-sales'],
@@ -7779,8 +7740,8 @@ function mapNightlyServerErrorItems_(text){
     ['Voided Order Amount', 'voidAmount', 'wwd-nc-void-amount'],
     ['# of Voided Items', 'voidItemCount', 'wwd-nc-void-item-count'],
     ['Voided Item Amount', 'voidItemAmount', 'wwd-nc-void-item-amount'],
-    ['請先拍結帳報表或選取 PDF', 'drivePdf', 'wwd-nc-section-pos'],
-    ['請先選取 POS 報表 PDF', 'drivePdf', 'wwd-nc-section-pos'],
+    ['請先拍結帳報表或選取 PDF', 'drivePdf', 'wwd-nc-section-analyze'],
+    ['請先選取 POS 報表 PDF', 'drivePdf', 'wwd-nc-section-analyze'],
     ['服務生列數須與人數一致', 'serverCount', 'wwd-nc-server-count'],
     ['請填寫服務生姓名', 'servers', 'wwd-nc-share-table-wrap'],
     ['請完成上傳人確認簽名', 'uploaderSign', 'wwd-nc-section-uploader-sign'],
@@ -7828,7 +7789,7 @@ function collectNightlyClosingClientErrors_(){
     if (!message) return;
     errs.push({ key: key, el: el, message: message });
   }
-  if (!selectedStoreId()) add('store', 'wwd-nc-store', '請先選擇門市');
+  if (!nightlyStoreId_()) add('store', 'wwd-nc-gps-box', nightlyNeedStoreText_());
   var dateEl = document.getElementById('wwd-nc-date');
   if (!dateEl || !dateEl.value) add('date', 'wwd-nc-date', '請填寫日期');
   if (!wwdNcEdited_.actualCash) add('actualCash', 'wwd-nc-actual-cash', '請填寫Actual counted cash（須為 0 或正數）');
@@ -7883,7 +7844,7 @@ function collectNightlyClosingClientErrors_(){
     var voidItemAmtN = Number(voidItemAmtRaw);
     if (!isFinite(voidItemAmtN) || voidItemAmtN < 0) add('voidItemAmount', 'wwd-nc-void-item-amount', 'Voided Item Amount須為 0 或正數，或待補');
   }
-  if (!nightlyPosReportReady_()) add('drivePdf', 'wwd-nc-section-pos', '請先拍結帳報表或選取 PDF');
+  if (!nightlyPosReportReady_()) add('drivePdf', 'wwd-nc-section-analyze', wwdT('請先按「analyze today\'s report」分析今天的報表', 'Press "analyze today\'s report" first', 'Primero pulse "analyze today\'s report"'));
   if (isFinite(count) && wwdNcServers.length !== count) add('serverCount', 'wwd-nc-server-count', '服務生列數須與人數一致');
   var s;
   for (s = 0; s < wwdNcServers.length; s++){
@@ -8036,9 +7997,10 @@ function applyNightlyClosingLockUi_(){
   if (screen) screen.classList.toggle('is-closing-locked', locked);
   var els = nightlyClosingLockableEls_();
   var i;
+  var grayNow = nightlyGrayActive_(); // v59：分析成功前，結帳數字／共享小費表／上傳人簽名整段灰掉
   for (i = 0; i < els.length; i++) {
     if (!els[i]) continue;
-    els[i].disabled = locked;
+    els[i].disabled = locked || grayNow;
   }
   var storeEl = document.getElementById('wwd-nc-store');
   if (storeEl) storeEl.disabled = locked ? true : !!wwdStoreLocked;
@@ -8048,6 +8010,7 @@ function applyNightlyClosingLockUi_(){
   if (confirmBtn) confirmBtn.hidden = locked;
   if (unlockBtn) unlockBtn.hidden = !locked;
   if (banner) banner.hidden = !locked;
+  applyNightlyGrayControls_();
 }
 
 function confirmNightlyClosingLock_(){
@@ -8155,6 +8118,7 @@ function paintNightlyOcrFields_(){
     methEl.textContent = meth;
     methEl.hidden = !meth;
   }
+  if (typeof paintNightlyAnalyze_ === 'function') paintNightlyAnalyze_(); // v59
 }
 
 function clearNightlyOcr_(keepEdited){
@@ -8278,15 +8242,8 @@ function paintNightlyReportMetaNote_(parts, isError){
 }
 
 function applyNightlyDetectedStore_(storeId){
-  var sel = document.getElementById('wwd-nc-store');
-  if (!sel || !storeId) return;
-  if (wwdStoreLocked) wwdStoreLocked = false;
-  sel.disabled = false;
-  sel.hidden = false;
-  var ro = document.getElementById('wwd-nc-store-ro');
-  if (ro) { ro.hidden = true; ro.textContent = ''; }
-  sel.value = storeId;
-  dispatchDomEvent_(sel, 'change');
+  // v59：店別只由 GPS 決定，報表上讀到的門市不再改店別（只用來核對，不符時送出會被擋下）。
+  return;
 }
 
 function applyNightlyDetectedDate_(ymd){
@@ -8304,7 +8261,7 @@ function applyNightlyReportMeta_(res){
   wwdNcReportMismatchAck_ = false;
   var storeEl = document.getElementById('wwd-nc-store');
   var dateEl = document.getElementById('wwd-nc-date');
-  var prevStore = (typeof selectedStoreId === 'function' ? selectedStoreId() : '') || (storeEl && storeEl.value) || '';
+  var prevStore = nightlyStoreId_() || (storeEl && storeEl.value) || '';
   var prevDate = dateEl ? String(dateEl.value || '') : '';
   var storeId = res.storeDetected ? String(res.storeDetected) : '';
   var storeName = res.storeDetectedName ? String(res.storeDetectedName) : '';
@@ -8331,10 +8288,13 @@ function applyNightlyReportMeta_(res){
       storeName = (sObj && (sObj.shortName || sObj.name)) || storeId;
       wwdNcOcr_.storeDetectedName = storeName;
     }
-    if (prevStore !== storeId) {
-      if (prevStore) storeChanged = true;
-      applyNightlyDetectedStore_(storeId);
+    if (prevStore && prevStore !== storeId) {
+      notes.push(wwdT('報表門市與定位不同', 'The report\'s store differs from the located store', 'La sucursal del reporte difiere de la ubicada'));
+      hasError = true;
     }
+  } else if (nightlyStoreId_()) {
+    // v59：報表沒印出可辨識的門市時，採用 GPS 定位到的門市（檔案本身就是用定位店別找的），不再要求手動選。
+    notes.push(wwdT('報表上讀不到門市，採用定位到的門市', 'The report does not show a readable store; using the located store', 'El reporte no muestra una sucursal legible; se usa la sucursal ubicada'));
   } else {
     notes.push(storeNote || '無法從報表判斷門市，請手動選');
     hasError = true;
@@ -8346,6 +8306,12 @@ function applyNightlyReportMeta_(res){
       if (prevDate) dateChanged = true;
       applyNightlyDetectedDate_(reportDate);
     }
+  } else if (wwdNcGps_ && wwdNcGps_.date && wwdNcGps_.fileName) {
+    // v59：報表沒印出可辨識的單日日期時，以「今天的檔案」為準（檔名日期＝America/Chicago 今天）。
+    dateApplied = true;
+    reportDate = wwdNcGps_.date;
+    notes.push(wwdT('報表上讀不到日期，以今天的檔案為準', 'The report does not show a readable date; using today\'s file', 'El reporte no muestra una fecha legible; se usa el archivo de hoy'));
+    if (prevDate !== reportDate) { if (prevDate) dateChanged = true; applyNightlyDetectedDate_(reportDate); }
   } else {
     notes.push(dateNote || '報表日期範圍不是單日，請手動選');
     hasError = true;
@@ -8368,7 +8334,7 @@ function applyNightlyReportMeta_(res){
 }
 
 function nightlyReportSubmitMismatch_(){
-  var storeId = (typeof selectedStoreId === 'function' ? selectedStoreId() : '') || '';
+  var storeId = nightlyStoreId_() || '';
   var dateEl = document.getElementById('wwd-nc-date');
   var date = dateEl ? String(dateEl.value || '') : '';
   var detStore = wwdNcOcr_ && wwdNcOcr_.storeDetected ? String(wwdNcOcr_.storeDetected) : '';
@@ -8526,8 +8492,7 @@ function wwdNcIsOnPage_(){
 
 function wwdNcDraftKey_(){
   var user = (wwdAccount && (wwdAccount.account_id || wwdAccount.display_name)) || 'anon';
-  var store = (typeof selectedStoreId === 'function' ? selectedStoreId() : '') || '';
-  return WWD_NC_DRAFT_PREFIX_ + String(user) + '|' + String(store);
+  return WWD_NC_DRAFT_PREFIX_ + String(user); // v59：店別由進頁後才定位，草稿鍵不含店別；草稿內記店別，定位到別家店就清掉
 }
 
 function wwdNcHasProgress_(){
@@ -8570,7 +8535,7 @@ function wwdNcCollectDraft_(){
   return {
     v: 1,
     savedAt: Date.now(),
-    storeId: (typeof selectedStoreId === 'function' ? selectedStoreId() : '') || (storeEl ? storeEl.value : ''),
+    storeId: nightlyStoreId_() || wwdNcStoreGuard_ || '',
     date: dateEl ? String(dateEl.value || '') : '',
     notes: notesEl ? String(notesEl.value || '') : '',
     emailTo: emailEl ? String(emailEl.value || '') : '',
@@ -8645,11 +8610,7 @@ function wwdNcRestoreDraftIfAny_(){
   if (!data) return false;
   wwdNcProgrammatic_ = true;
   try {
-    if (data.storeId && typeof setSelectedStore === 'function') {
-      setSelectedStore(data.storeId, false, true);
-    }
-    var storeEl = document.getElementById('wwd-nc-store');
-    if (storeEl && data.storeId) storeEl.value = data.storeId;
+    wwdNcStoreGuard_ = data.storeId ? String(data.storeId) : ''; // v59：不還原店別，只記住草稿屬於哪家店
     var dateEl = document.getElementById('wwd-nc-date');
     if (dateEl && data.date) dateEl.value = data.date;
     var notesEl = document.getElementById('wwd-nc-notes');
@@ -8757,6 +8718,288 @@ function wwdNcBindLeaveChrome_(){
   });
 }
 
+/* ===== v59：Totals Report 頁 — 進頁面自動 GPS 定位決定店別 + 「analyze today's report」=====
+ * 店別只由 GPS 決定：沒有店別下拉、沒有手動選店。每次進入此頁（showNightlyClosing）或分頁重新顯示
+ * （visibilitychange → visible / pageshow 還原）就重新定位一次；其他時間不在背景定位。
+ * 前端算出來的店只用來顯示；真正的店別由伺服端用 lat/lng/accuracy 重算（checkTodayTotalsReport / analyzeTodayTotalsReport），
+ * 前端不會送店別代碼給這兩個端點。
+ * 座標沿用 STORES（首頁 GPS 自動帶店同一份）。 */
+var NC_GPS_RADIUS_M = 200;                 // 店址半徑（公尺）
+var NC_GPS_ACCURACY_MARGIN_MAX_M = 150;    // 再加定位誤差（accuracy），最多加這麼多
+var NC_GPS_MAX_ACCURACY_M = 500;           // 誤差大於此值＝定位不夠準，不採用
+var NC_GPS_TIMEOUT_MS = 12000;             // 第一次：高精度
+var NC_GPS_RETRY_TIMEOUT_MS = 10000;       // 逾時／暫時取不到時自動再試一次（一般精度）
+var NC_GPS_RETRY_DELAY_MS = 1500;
+var NC_GPS_FIX_MAX_AGE_MS = 15 * 60 * 1000; // 定位結果 15 分鐘內才能按 analyze
+var NC_GPS_DEBOUNCE_MS = 1500;
+var wwdNcGps_ = { gen: 0, status: 'idle', startedAt: 0, lat: null, lng: null, accuracy: null, at: 0, storeId: '', storeName: '',
+  distanceM: null, allowedM: null, nearestName: '', check: 'idle', fileName: '', date: '', message: '', analyzing: false };
+var wwdNcStoreGuard_ = '';
+var wwdNcGpsExpiryTimer_ = 0;
+var wwdNcGpsBound_ = false;
+
+function nightlyStoreId_(){
+  return (wwdNcGps_.status === 'matched' && wwdNcGps_.storeId) ? wwdNcGps_.storeId : '';
+}
+
+function nightlyNeedStoreText_(){
+  return wwdT('請先定位到門市（允許位置後，重新進入此頁）', 'Locate a store first (allow location, then re-enter this page)', 'Primero ubique una sucursal (permita la ubicación y vuelva a entrar a esta página)');
+}
+
+function nightlyGpsLocalMatch_(lat, lng, accuracy){
+  var best = null, i, d;
+  for (i = 0; i < STORES.length; i++){
+    d = haversineM(lat, lng, STORES[i].lat, STORES[i].lng);
+    if (!best || d < best.d) best = { store: STORES[i], d: d };
+  }
+  var acc = (isFinite(accuracy) && accuracy >= 0) ? Math.round(accuracy) : null;
+  var allowed = NC_GPS_RADIUS_M + Math.min(acc == null ? 0 : acc, NC_GPS_ACCURACY_MARGIN_MAX_M);
+  var out = { status: 'outside', storeId: '', storeName: '', nearestName: best.store.shortName || best.store.name,
+    distanceM: Math.round(best.d), accuracyM: acc, allowedM: allowed };
+  if (acc != null && acc > NC_GPS_MAX_ACCURACY_M) { out.status = 'low_accuracy'; return out; }
+  if (best.d <= allowed) { out.status = 'matched'; out.storeId = best.store.id; out.storeName = best.store.shortName || best.store.name; }
+  return out;
+}
+
+function nightlyGpsFresh_(){
+  return !!(wwdNcGps_.at && (Date.now() - wwdNcGps_.at) <= NC_GPS_FIX_MAX_AGE_MS);
+}
+
+function nightlyGpsStatusText_(){
+  var g = wwdNcGps_;
+  var acc = (g.accuracy != null && isFinite(g.accuracy)) ? Math.round(g.accuracy) : null;
+  var accTxt = acc == null ? '' : ' | ' + wwdT('定位誤差約 ' + acc + ' 公尺', 'accuracy about ' + acc + ' m', 'precisión aprox. ' + acc + ' m');
+  if (g.status === 'locating') return wwdT('定位中…', 'Locating…', 'Ubicando…');
+  if (g.status === 'checking') return wwdT('已取得定位，正在確認店別…', 'Location received, confirming the store…', 'Ubicación recibida, confirmando la sucursal…');
+  if (g.status === 'matched') {
+    return wwdT(g.storeName + '（距離約 ' + g.distanceM + ' 公尺）', g.storeName + ' (about ' + g.distanceM + ' m away)', g.storeName + ' (a unos ' + g.distanceM + ' m)') + accTxt;
+  }
+  if (g.status === 'outside') {
+    return wwdT('不在任何門市範圍內（最近：' + g.nearestName + '，約 ' + g.distanceM + ' 公尺）', 'Not at any store (nearest: ' + g.nearestName + ', about ' + g.distanceM + ' m)', 'No está en ninguna sucursal (la más cercana: ' + g.nearestName + ', a unos ' + g.distanceM + ' m)') + accTxt;
+  }
+  if (g.status === 'low_accuracy') {
+    return wwdT('定位不夠準確，無法判斷門市。請到戶外或開啟「精確位置」，再重新進入此頁。', 'Location is not accurate enough to tell the store. Go outside or turn on precise location, then re-enter this page.', 'La ubicación no es lo bastante precisa para identificar la sucursal. Salga al exterior o active la ubicación precisa y vuelva a entrar a esta página.') + accTxt;
+  }
+  if (g.status === 'denied') return wwdT('定位被拒絕。請在瀏覽器／手機設定允許「位置」，再重新進入此頁。', 'Location permission was denied. Allow location in the browser/phone settings, then re-enter this page.', 'Se denegó el permiso de ubicación. Permita la ubicación en el navegador o teléfono y vuelva a entrar a esta página.');
+  if (g.status === 'timeout') return wwdT('定位逾時，已自動重試仍失敗。重新進入此頁會再試一次。', 'Locating timed out, and the automatic retry failed too. Re-enter this page to try again.', 'Se agotó el tiempo de la ubicación y el reintento automático también falló. Vuelva a entrar a esta página para intentar de nuevo.');
+  if (g.status === 'unavailable') return wwdT('無法取得定位。重新進入此頁會再試一次。', 'Location is unavailable. Re-enter this page to try again.', 'La ubicación no está disponible. Vuelva a entrar a esta página para intentar de nuevo.');
+  if (g.status === 'error') return wwdT('無法確認店別：' + (g.message || ''), 'Could not confirm the store: ' + (g.message || ''), 'No se pudo confirmar la sucursal: ' + (g.message || ''));
+  return wwdT('尚未定位', 'Not located yet', 'Aún sin ubicar');
+}
+
+function nightlyAnalyzeNoteText_(){
+  var g = wwdNcGps_;
+  if (g.analyzing) return wwdT('正在分析今天的報表…', 'Analyzing today\'s report…', 'Analizando el reporte de hoy…');
+  if (g.status === 'locating' || g.status === 'checking') return wwdT('定位完成後才能分析。', 'You can analyze once locating finishes.', 'Podrá analizar cuando termine la ubicación.');
+  if (g.status !== 'matched') return wwdT('需要先定位到門市才能分析。', 'You must be located at a store before analyzing.', 'Primero debe estar ubicado en una sucursal para analizar.');
+  if (g.check === 'checking') return wwdT('正在確認 Drive 有沒有今天的報表…', 'Checking Drive for today\'s report…', 'Revisando en Drive si existe el reporte de hoy…');
+  if (g.check === 'missing') return wwdT('Drive 還沒有 ' + g.storeName + ' 今天（' + g.date + '）的 Totals Report PDF。', 'Drive does not have today\'s (' + g.date + ') Totals Report PDF for ' + g.storeName + ' yet.', 'Drive aún no tiene el PDF del Totals Report de hoy (' + g.date + ') de ' + g.storeName + '.');
+  if (g.check === 'error') return wwdT('無法確認 Drive 的報表：' + (g.message || ''), 'Could not check the report in Drive: ' + (g.message || ''), 'No se pudo revisar el reporte en Drive: ' + (g.message || ''));
+  if (g.check === 'found' && !nightlyGpsFresh_()) return wwdT('定位已超過 15 分鐘，請離開此頁再進入以重新定位。', 'The location is over 15 minutes old. Leave this page and come back to locate again.', 'La ubicación tiene más de 15 minutos. Salga de esta página y vuelva a entrar para ubicar de nuevo.');
+  if (g.check === 'found') return wwdT('找到今天的報表：' + g.fileName, 'Found today\'s report: ' + g.fileName, 'Reporte de hoy encontrado: ' + g.fileName);
+  return '';
+}
+
+function nightlyAnalyzeEnabled_(){
+  var g = wwdNcGps_;
+  return !!(g.status === 'matched' && g.check === 'found' && nightlyGpsFresh_() && !g.analyzing && !wwdNcClosingLocked_ && !(wwdNcOcr_ && wwdNcOcr_.busy));
+}
+
+/** 結帳數字／共享小費表／上傳人簽名：分析成功（有 PDF 且數字已帶入）之前整段灰掉、不能編輯。 */
+function nightlyGrayActive_(){
+  return !nightlyPdfReady_();
+}
+
+var NC_GRAY_SECTION_IDS = ['wwd-nc-section-numbers', 'wwd-nc-section-tips', 'wwd-nc-section-uploader-sign'];
+
+function applyNightlyGrayControls_(){
+  var gray = nightlyGrayActive_();
+  var i, j, sec, ctrls;
+  for (i = 0; i < NC_GRAY_SECTION_IDS.length; i++){
+    sec = document.getElementById(NC_GRAY_SECTION_IDS[i]);
+    if (!sec) continue;
+    sec.classList.toggle('wwd-nc-gray', gray);
+    if (gray) sec.setAttribute('aria-disabled', 'true'); else sec.removeAttribute('aria-disabled');
+    ctrls = sec.querySelectorAll('input, select, textarea, button');
+    for (j = 0; j < ctrls.length; j++){
+      if (gray) {
+        if (!ctrls[j].disabled) { ctrls[j].disabled = true; ctrls[j].setAttribute('data-nc-gray', '1'); }
+      } else if (ctrls[j].getAttribute('data-nc-gray') === '1') {
+        ctrls[j].disabled = false;
+        ctrls[j].removeAttribute('data-nc-gray');
+      }
+    }
+  }
+}
+
+function paintNightlyAnalyze_(){
+  var st = document.getElementById('wwd-nc-gps-status');
+  if (st) {
+    st.textContent = nightlyGpsStatusText_();
+    st.classList.toggle('is-ok', wwdNcGps_.status === 'matched');
+    st.classList.toggle('is-bad', wwdNcGps_.status !== 'matched' && wwdNcGps_.status !== 'locating' && wwdNcGps_.status !== 'checking' && wwdNcGps_.status !== 'idle');
+  }
+  var btn = document.getElementById('wwd-nc-analyze-btn');
+  if (btn) btn.disabled = !nightlyAnalyzeEnabled_();
+  var note = document.getElementById('wwd-nc-analyze-note');
+  if (note) note.textContent = nightlyAnalyzeNoteText_();
+  applyNightlyClosingLockUi_();
+  if (wwdNcGpsExpiryTimer_) { try { clearTimeout(wwdNcGpsExpiryTimer_); } catch (e0) {} wwdNcGpsExpiryTimer_ = 0; }
+  if (wwdNcGps_.at && nightlyGpsFresh_() && wwdNcGps_.status === 'matched') {
+    wwdNcGpsExpiryTimer_ = setTimeout(function(){ wwdNcGpsExpiryTimer_ = 0; paintNightlyAnalyze_(); }, Math.max(1000, NC_GPS_FIX_MAX_AGE_MS - (Date.now() - wwdNcGps_.at) + 50));
+  }
+}
+
+function nightlyGpsApplyServer_(res, gen){
+  if (gen !== wwdNcGps_.gen) return;
+  var g = wwdNcGps_;
+  if (!res || res.ok === false || !res.gps) {
+    g.status = 'error'; g.storeId = ''; g.storeName = ''; g.check = 'error';
+    g.message = (res && (res.error || res.status)) ? String(res.error || res.status) : '';
+    paintNightlyAnalyze_();
+    return;
+  }
+  var sg = res.gps;
+  g.distanceM = sg.distanceM; g.allowedM = sg.allowedM; g.nearestName = sg.nearestName || g.nearestName;
+  if (sg.accuracyM != null) g.accuracy = sg.accuracyM;
+  if (sg.status === 'matched' && sg.storeId) {
+    g.status = 'matched'; g.storeId = sg.storeId; g.storeName = sg.storeName || sg.storeId;
+    g.date = res.date || ''; g.fileName = res.fileName || '';
+    g.check = res.found ? 'found' : 'missing';
+    nightlyGpsStoreChanged_(g.storeId);
+  } else {
+    g.status = sg.status === 'low_accuracy' ? 'low_accuracy' : 'outside';
+    g.storeId = ''; g.storeName = ''; g.check = 'idle'; g.fileName = '';
+  }
+  paintNightlyAnalyze_();
+}
+
+/** 這台上一次填到一半的草稿／分析屬於別家店 → 清掉，避免把 A 店的數字送到 B 店。 */
+function nightlyGpsStoreChanged_(id){
+  if (wwdNcStoreGuard_ && wwdNcStoreGuard_ !== id && typeof wwdNcHasProgress_ === 'function' && wwdNcHasProgress_()) {
+    wwdNcStoreGuard_ = '';
+    wwdNcClearPageAndDraft_();
+  }
+  if (!wwdNcStoreGuard_) wwdNcStoreGuard_ = id;
+}
+
+function nightlyGpsOnFix_(pos, gen){
+  if (gen !== wwdNcGps_.gen || !wwdNcIsOnPage_()) return;
+  var c = pos && pos.coords;
+  if (!c || !isFinite(c.latitude) || !isFinite(c.longitude)) { nightlyGpsFail_('unavailable', gen); return; }
+  var g = wwdNcGps_;
+  g.lat = c.latitude; g.lng = c.longitude; g.accuracy = c.accuracy; g.at = Date.now();
+  var local = nightlyGpsLocalMatch_(c.latitude, c.longitude, c.accuracy);
+  g.distanceM = local.distanceM; g.allowedM = local.allowedM; g.nearestName = local.nearestName;
+  if (!hasAppsScript()) {
+    g.status = 'error'; g.check = 'error'; g.storeId = ''; g.storeName = '';
+    g.message = wwdT('需在已部署的網頁使用', 'Use the deployed web app', 'Use la aplicación web publicada');
+    paintNightlyAnalyze_();
+    return;
+  }
+  g.status = 'checking'; g.check = 'checking'; g.storeId = ''; g.storeName = '';
+  paintNightlyAnalyze_();
+  runServer_('checkTodayTotalsReport', [wwdToken, { lat: c.latitude, lng: c.longitude, accuracy: c.accuracy }], function(res){
+    nightlyGpsApplyServer_(res, gen);
+  }, function(err){
+    nightlyGpsApplyServer_({ ok: false, error: serverErrorText_(null, err) || '' }, gen);
+  });
+}
+
+function nightlyGpsFail_(status, gen){
+  if (gen !== wwdNcGps_.gen) return;
+  var g = wwdNcGps_;
+  g.status = status; g.storeId = ''; g.storeName = ''; g.check = 'idle'; g.fileName = ''; g.at = 0;
+  paintNightlyAnalyze_();
+}
+
+function nightlyGpsRequest_(gen, attempt){
+  var opts = attempt === 1 ? { enableHighAccuracy: true, timeout: NC_GPS_TIMEOUT_MS, maximumAge: 0 }
+                           : { enableHighAccuracy: false, timeout: NC_GPS_RETRY_TIMEOUT_MS, maximumAge: 0 };
+  try {
+    navigator.geolocation.getCurrentPosition(function(pos){
+      nightlyGpsOnFix_(pos, gen);
+    }, function(err){
+      if (gen !== wwdNcGps_.gen) return;
+      var code = err && err.code;
+      if (code === 1) { nightlyGpsFail_('denied', gen); return; }          // 被拒絕：不自動重試（瀏覽器不會再問），重新進入此頁會再試
+      if (attempt === 1) { setTimeout(function(){ if (gen === wwdNcGps_.gen && wwdNcIsOnPage_()) nightlyGpsRequest_(gen, 2); }, NC_GPS_RETRY_DELAY_MS); return; }
+      nightlyGpsFail_(code === 3 ? 'timeout' : 'unavailable', gen);
+    }, opts);
+  } catch (e) {
+    nightlyGpsFail_('unavailable', gen);
+  }
+}
+
+function startNightlyGps_(){
+  var g = wwdNcGps_;
+  var now = Date.now();
+  if (g.startedAt && (now - g.startedAt) < NC_GPS_DEBOUNCE_MS && (g.status === 'locating' || g.status === 'checking')) return;
+  g.startedAt = now;
+  g.gen += 1;
+  g.status = 'locating'; g.check = 'idle'; g.storeId = ''; g.storeName = ''; g.fileName = ''; g.message = ''; g.at = 0;
+  paintNightlyAnalyze_();
+  if (typeof navigator === 'undefined' || !navigator.geolocation) { nightlyGpsFail_('unavailable', g.gen); return; }
+  nightlyGpsRequest_(g.gen, 1);
+}
+
+function bindNightlyGps_(){
+  if (wwdNcGpsBound_) return;
+  wwdNcGpsBound_ = true;
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'visible' && wwdNcIsOnPage_()) startNightlyGps_();
+  });
+  window.addEventListener('pageshow', function(ev){
+    if (ev && ev.persisted && wwdNcIsOnPage_()) startNightlyGps_();
+  });
+  var btn = document.getElementById('wwd-nc-analyze-btn');
+  if (btn) btn.addEventListener('click', function(){ analyzeNightlyTodayReport_(); });
+}
+
+function analyzeNightlyTodayReport_(){
+  var g = wwdNcGps_;
+  if (!nightlyAnalyzeEnabled_()) return;
+  if (!hasAppsScript()) return;
+  var engine = nightlyOcrEngineForRequest_();
+  var gen = g.gen;
+  g.analyzing = true;
+  wwdNcOcr_.busy = true;
+  wwdNcOcr_.busyEngine = engine;
+  wwdNcOcr_.source = 'drive';
+  wwdNcOcr_.status = '正在讀取 PDF…';
+  paintNightlyOcrFields_();
+  paintNightlyClosingComputed_();
+  var args = [wwdToken, { lat: g.lat, lng: g.lng, accuracy: g.accuracy, engine: engine }];
+  function done(res){
+    g.analyzing = false;
+    wwdNcOcr_.busy = false;
+    wwdNcOcr_.busyEngine = 0;
+    if (gen !== g.gen) { paintNightlyOcrFields_(); paintNightlyAnalyze_(); return; }
+    if (res && res.ok && res.fileId && res.fields && (!res.storeId || res.storeId === g.storeId)) {
+      wwdNcPosPhoto = null;
+      wwdNcDrivePdf = { id: res.fileId, name: res.fileName || res.fileId, kind: 'pdf' };
+      wwdNcStoreGuard_ = res.storeId || g.storeId;
+      applyNightlyOcrResult_(res);
+      paintNightlyDrivePdf_();
+    } else {
+      var msg = nightlyOcrCashierStatus_((res && (res.error || res.status)) || '');
+      var code = res && res.code;
+      if (code === 'NOT_AT_STORE') msg = wwdT('目前不在門市範圍內，無法分析報表。', 'You are not at a store, so the report cannot be analyzed.', 'No está en una sucursal, por lo que no se puede analizar el reporte.');
+      else if (code === 'REPORT_NOT_FOUND') msg = wwdT('Drive 還沒有今天的 Totals Report PDF。', 'Drive does not have today\'s Totals Report PDF yet.', 'Drive aún no tiene el PDF del Totals Report de hoy.');
+      else if (code === 'REPORT_STORE_MISMATCH') msg = wwdT('報表內容的門市與定位到的門市不同，不採用。', 'The store inside the report differs from the located store, so it was not used.', 'La sucursal dentro del reporte difiere de la ubicada, por lo que no se usó.');
+      else if (code === 'REPORT_DATE_MISMATCH') msg = wwdT('報表日期不是今天，不採用。', 'The report date is not today, so it was not used.', 'La fecha del reporte no es hoy, por lo que no se usó.');
+      wwdNcOcr_.status = msg || wwdT('分析失敗，請稍後再試。', 'Analysis failed. Please try again later.', 'El análisis falló. Inténtelo de nuevo más tarde.');
+      paintNightlyOcrFields_();
+      paintNightlyClosingComputed_();
+    }
+    paintNightlyAnalyze_();
+  }
+  paintNightlyAnalyze_();
+  runServer_('analyzeTodayTotalsReport', args, done, function(err){
+    done({ ok: false, status: serverErrorText_(null, err) || '' });
+  });
+}
+
 function showNightlyClosing(){
   if (!canOpenHomeItem_('closing')) { showHome(); return; }
   ensureStoreSelection();
@@ -8775,6 +9018,8 @@ function showNightlyClosing(){
   paintNightlyClosingComputed_();
   setNightlyStatus_('', false);
   setView_('nightly-closing');
+  paintNightlyAnalyze_();
+  startNightlyGps_(); // v59：每次進入 Totals Report 頁就自動 GPS 定位（店別只由 GPS 決定）
   paintNightlyUploaderSign_();
   setTimeout(function(){
     var canvas = document.getElementById('wwd-nc-uploader-sign');
@@ -8888,6 +9133,7 @@ function bindNightlyClosingForm_(){
   var root = document.getElementById('wwd-nightly-closing-screen');
   if (!root || root.dataset.wwdBound) return;
   root.dataset.wwdBound = '1';
+  bindNightlyGps_();
   wwdNcBindNumericSelectAll_();
   root.addEventListener('input', function(e){
     var t = e.target;
@@ -9071,6 +9317,7 @@ function bindNightlySignPad_(canvas, rec, onChange){
   }
   function start(e){
     e.preventDefault();
+    if (canvas.closest && canvas.closest('.wwd-nc-gray')) return; // v59：分析前灰掉不能簽
     drawing = true;
     last = pos(e);
     try { canvas.setPointerCapture(e.pointerId); } catch (ex) {}
@@ -9257,6 +9504,7 @@ function paintNightlyDrivePdf_(){
   if (nameEl) nameEl.textContent = rec && rec.name ? rec.name : '';
   if (box) box.hidden = !(rec && rec.id);
   refreshNightlyItemErrors_();
+  if (typeof paintNightlyAnalyze_ === 'function') paintNightlyAnalyze_(); // v59
 }
 
 function clearNightlyDrivePdf_(){
@@ -9543,9 +9791,9 @@ function previewServerRosterResult_(storeId, date){
 }
 
 function loadNightlyServerRoster_(done){
-  var storeId = selectedStoreId();
+  var storeId = nightlyStoreId_();
   var date = nightlyClosingDate_();
-  if (!storeId) { done({ ok: false, error: '請先選擇門市' }, null); return; }
+  if (!storeId) { done({ ok: false, error: nightlyNeedStoreText_() }, null); return; }
   var key = nightlyRosterCacheKey_(storeId, date);
   if (wwdNcRosterCache_[key]) {
     wwdNcRosterLast_ = wwdNcRosterCache_[key];
@@ -9610,10 +9858,10 @@ function setNightlyPickerStatus_(text){
 function openNightlyServerRosterModal_(){
   try {
   setNightlyPickerStatus_('');
-  if (!selectedStoreId()) {
-    setNightlyStatus_('請先選擇門市', true);
-    setNightlyPickerStatus_('請先選擇門市');
-    var storeEl = document.getElementById('wwd-nc-store') || document.getElementById('wwd-store-select');
+  if (!nightlyStoreId_()) {
+    setNightlyStatus_(nightlyNeedStoreText_(), true);
+    setNightlyPickerStatus_(nightlyNeedStoreText_());
+    var storeEl = document.getElementById('wwd-nc-gps-box');
     if (storeEl && storeEl.scrollIntoView) {
       try { storeEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e0) { storeEl.scrollIntoView(true); }
     }
@@ -9801,7 +10049,7 @@ function nightlyUploadMeta_(kind, n, extra){
   var dateEl = document.getElementById('wwd-nc-date');
   return JSON.stringify({
     date: (dateEl && dateEl.value) || todayISO(),
-    storeId: selectedStoreId(),
+    storeId: nightlyStoreId_(),
     kind: kind,
     n: n,
     serverName: extra.serverName || '',
@@ -9888,7 +10136,7 @@ function collectNightlyClosingPayload_(){
     else if (trimmed.indexOf('測試') !== 0) notes = '測試' + trimmed;
   }
   return {
-    storeId: selectedStoreId(),
+    storeId: nightlyStoreId_(),
     date: (document.getElementById('wwd-nc-date') && document.getElementById('wwd-nc-date').value) || '',
     actualCash: nightlyPayloadRaw_(nightlyNumericSpecById_('wwd-nc-actual-cash')),
     netSales: nightlyPayloadRaw_(nightlyNumericSpecById_('wwd-nc-net-sales')),
@@ -9945,6 +10193,7 @@ function resetNightlyClosingForm_(){
   wwdNcPosPhoto = null;
   wwdNcTestPhoto_ = false;
   wwdNcDrivePdf = null;
+  wwdNcStoreGuard_ = '';
   wwdNcServers = [];
   wwdNcClosingLocked_ = false;
   wwdNcUploaderSign_ = newNightlyUploaderSignRec_();
@@ -9973,7 +10222,7 @@ function submitNightlyClosing_(){
     scrollToNightlyItemError_(first);
     return;
   }
-  if (!selectedStoreId()) { setNightlyStatus_('請先選擇門市', true); return; }
+  if (!nightlyStoreId_()) { setNightlyStatus_(nightlyNeedStoreText_(), true); return; }
   var mismatch = nightlyReportSubmitMismatch_();
   if (mismatch && !wwdNcReportMismatchAck_) {
     wwdNcReportMismatchAck_ = true;
