@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v55">
+<meta name="wwd-standalone" content="v57">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v55"></script>
+<script src="config.js?v=v57"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -613,6 +613,19 @@ body.wwd-verdict-open #wwd-restaurant-audit-screen{overflow:hidden}
 #wwd-sign-confirm{width:100%;min-height:48px;border:0}
 #wwd-sign-confirm:disabled{opacity:.45}
 #wwd-summary-back{width:100%;min-height:42px}
+/* v56: submit feedback (spinner / error banner right above 確定上傳; flash on every press) */
+.wwd-sign-result{display:none;margin:0 0 8px;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:700;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.wwd-sign-result.is-busy{display:flex;align-items:center;gap:8px;background:#eef4fa;color:#1f4e79;border:1px solid #9bb6ce}
+.wwd-sign-result.is-error{display:block;background:#fff5f5;color:#b71c1c;border:1px solid #e3a3a3}
+.wwd-sign-result .wwd-spin{width:16px;height:16px}
+.wwd-btn-spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:wwd-spin .7s linear infinite;vertical-align:-2px;margin-right:8px}
+#wwd-sign-confirm[data-busy]{opacity:.85;cursor:progress}
+@keyframes wwd-v56-flash{0%{box-shadow:0 0 0 0 rgba(183,28,28,.55)}100%{box-shadow:0 0 0 10px rgba(183,28,28,0)}}
+.wwd-v56-flash{animation:wwd-v56-flash .7s ease-out}
+#wwd-check-status.is-error{color:#b71c1c;font-weight:700}
+.wwd-v56-toast{position:fixed;left:12px;right:12px;bottom:calc(var(--wwd-sab,0px) + 76px);z-index:9999;background:#b71c1c;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;font-weight:700;line-height:1.4;box-shadow:0 4px 16px rgba(0,0,0,.3);white-space:pre-wrap;word-break:break-word;max-height:40vh;overflow:auto}
+.wwd-v56-toast[hidden]{display:none!important}
+#wwd-check-store.wwd-store-missing{outline:3px solid #ffb4a8;outline-offset:1px}
 
 
 /* Nightly Closing / 收店結帳 */
@@ -1678,7 +1691,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v55 · 2026-12-04</p>
+<p id="wwd-app-version">版本 v57 · 2026-12-05</p>
 
 <div id="wwd-login-screen" class="wwd-gate-screen" role="main">
   <div class="wwd-gate-lang-row">
@@ -1715,7 +1728,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v55</p>
+      <p class="wwd-app-version" id="wwd-login-version">v57</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
@@ -2623,8 +2636,9 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
       <p class="wwd-sign-clear-wrap"><a href="#" id="wwd-sign-clear" data-i18n-en="Clear" data-i18n-es="Borrar">清除</a></p>
       <p id="wwd-sign-hint"></p>
     </div>
+    <div class="wwd-sign-result" id="wwd-sign-result" role="status" aria-live="polite"></div>
     <div class="wwd-summary-actions">
-      <button type="button" class="pbtn wwd-gate-primary" id="wwd-sign-confirm" disabled data-i18n-en="Confirm and submit" data-i18n-es="Confirmar y enviar">確定上傳</button>
+      <button type="button" class="pbtn wwd-gate-primary" id="wwd-sign-confirm" data-i18n-en="Confirm and submit" data-i18n-es="Confirmar y enviar">確定上傳</button>
       <button type="button" class="pbtn" id="wwd-summary-back" data-i18n-en="Back to edit" data-i18n-es="Volver a editar">返回修改</button>
     </div>
   </div>
@@ -3782,6 +3796,7 @@ function setView_(name){
     });
     return;
   }
+  if (name !== 'check' && wwdXlbActive_) wwdLeaveXlbStore_();
   document.body.classList.remove('wwd-view-login','wwd-view-home','wwd-view-check','wwd-view-evening','wwd-view-placeholder','wwd-view-nightly-closing','wwd-view-audit','wwd-view-restaurant-audit','wwd-view-dashboard','wwd-view-server-tips','wwd-view-checkin','wwd-view-records','wwd-view-meeting');
   document.body.classList.add('wwd-view-' + name);
   if (typeof meetingPrefetchSync_ === 'function') meetingPrefetchSync_(name);
@@ -3821,7 +3836,79 @@ function setView_(name){
   if (name !== 'audit' && typeof leaveAuditVerdictModal_ === 'function') leaveAuditVerdictModal_();
 }
 
+/* v56：小籠包夜間頁的店別（Todd 12/5）：每個帳號都可自選 Plano 1505 或 Lewisville 2505；不鎖定（不受 GPS／帳號限制）、不預選。
+ * 進入夜間頁時暫存目前全域店別狀態，離開（回主畫面或換別頁）時還原；夜間頁自己的選擇不寫入 sessionStorage。 */
+var wwdXlbActive_ = false;
+var wwdXlbStash_ = null;
+var wwdCheckStoreOrigHtml_ = '';
+var XLB_STORE_IDS_ = ['plano', 'lewisville'];
+function wwdEnterXlbStore_(){
+  if (wwdXlbActive_) return;
+  var sel = document.getElementById('wwd-check-store');
+  var ro = document.getElementById('wwd-check-store-ro');
+  wwdXlbStash_ = { id: wwdStoreId, locked: wwdStoreLocked, source: wwdStoreSource };
+  if (sel) {
+    if (!wwdCheckStoreOrigHtml_) wwdCheckStoreOrigHtml_ = sel.innerHTML;
+    sel.innerHTML = '';
+    var ph = document.createElement('option');
+    ph.value = '';
+    ph.setAttribute('data-i18n-en', 'Please select a store');
+    ph.setAttribute('data-i18n-es', 'Seleccione una sucursal');
+    ph.textContent = '請選擇店別';
+    sel.appendChild(ph);
+    XLB_STORE_IDS_.forEach(function(id){
+      var st = storeById(id);
+      if (!st) return;
+      var o = document.createElement('option');
+      o.value = st.id;
+      o.textContent = st.shortName;
+      o.setAttribute('data-i18n-skip', '');
+      sel.appendChild(o);
+    });
+  }
+  wwdXlbActive_ = true;
+  wwdStoreId = '';
+  wwdStoreLocked = false;
+  wwdStoreSource = '';
+  if (sel) { sel.value = ''; sel.hidden = false; sel.disabled = false; sel.classList.remove('wwd-store-missing'); }
+  if (ro) { ro.hidden = true; ro.textContent = ''; }
+}
+function wwdLeaveXlbStore_(){
+  if (!wwdXlbActive_) return;
+  wwdXlbActive_ = false;
+  var sel = document.getElementById('wwd-check-store');
+  if (sel && wwdCheckStoreOrigHtml_) sel.innerHTML = wwdCheckStoreOrigHtml_;
+  var st = wwdXlbStash_ || {};
+  wwdXlbStash_ = null;
+  wwdStoreId = st.id || '';
+  wwdStoreLocked = !!st.locked;
+  wwdStoreSource = st.source || '';
+  if (sel) sel.classList.remove('wwd-store-missing');
+  setStoreControl_('wwd-check-store', 'wwd-check-store-ro', wwdStoreId, wwdStoreLocked);
+}
+function wwdXlbHasPhotos_(){
+  return modePhotoKeys_().some(function(k){ return (wwdPhotos[k] || []).length > 0; });
+}
+function wwdXlbStoreChanged_(sel){
+  var next = sel.value || '';
+  if (next === (wwdStoreId || '')) return;
+  if (wwdXlbHasPhotos_()) {
+    var ok = true;
+    try {
+      ok = window.confirm(wwdT('更換店別會清除已拍的照片（照片是依店別存放的），確定要換嗎？','Changing the store clears the photos already taken (photos are filed per store). Change anyway?','Cambiar de sucursal borra las fotos ya tomadas (las fotos se guardan por sucursal). ¿Cambiar de todos modos?'));
+    } catch (e) { ok = true; }
+    if (!ok) { sel.value = wwdStoreId || ''; return; }
+    modePhotoKeys_().forEach(function(k){ wwdPhotos[k] = []; paintPhotoSlot(k); });
+  }
+  wwdStoreId = next;
+  wwdStoreSource = next ? '選單選擇' : '';
+  wwdStoreLocked = false;
+  sel.classList.remove('wwd-store-missing');
+  syncChecklistStoreLock_();
+}
+
 function selectedStoreId(){
+  if (wwdXlbActive_) return wwdStoreId || '';
   var a = document.getElementById('wwd-store-select');
   var b = document.getElementById('wwd-check-store');
   var c = document.getElementById('wwd-nc-store');
@@ -3841,7 +3928,7 @@ function syncChecklistStoreLock_(){
   if (overlay) overlay.hidden = !locked;
   if (hint) hint.textContent = wwdT('請先選擇門市','Please select a store first', 'Seleccione primero una sucursal');
   var submit = document.getElementById('wwd-btn-submit');
-  if (submit) submit.disabled = locked;
+  if (submit) submit.disabled = locked && WWD_CHECK_MODE !== 'xlb_night'; // v56：夜間頁未選店時按鈕仍可按，按了會顯示「請先選擇店別」
   var timeEl = document.getElementById('wwd-check-time');
   if (timeEl) timeEl.disabled = true;
   var dateEl = document.getElementById('wwd-check-date');
@@ -3900,6 +3987,11 @@ function formatStoreWithSource_(store){
 
 function setSelectedStore(id, auto, fromMenu){
   id = id || '';
+  if (wwdXlbActive_ && !fromMenu) {
+    // v56：夜間頁開著時，GPS／自動帶入不動夜間頁的店別；只更新暫存，離開夜間頁時還原
+    if (auto && id && wwdXlbStash_) { wwdXlbStash_.id = id; wwdXlbStash_.locked = true; wwdXlbStash_.source = 'GPS 定位'; }
+    return;
+  }
   var prevId = wwdStoreId || '';
   wwdStoreId = id;
   wwdStoreLocked = !!(auto && id);
@@ -4669,7 +4761,7 @@ function relabelCheckItems(){
   var sc = document.getElementById('wwd-sign-clear');
   if (sc) sc.textContent = wwdT('清除','Clear', 'Borrar');
   var sok = document.getElementById('wwd-sign-confirm');
-  if (sok && !sok.dataset.busy) sok.textContent = wwdT('確定上傳','Confirm and submit', 'Confirmar y enviar');
+  if (sok && !sok.dataset.busy && !sok.dataset.retry) sok.textContent = wwdT('確定上傳','Confirm and submit', 'Confirmar y enviar');
   var scn = document.getElementById('wwd-summary-back');
   if (scn) scn.textContent = wwdT('返回修改','Back to edit', 'Volver a editar');
   var title = document.getElementById('wwd-summary-title');
@@ -5404,7 +5496,7 @@ function sizeSignCanvas_(){
   ctx.strokeStyle = '#153e67';
   wwdSignHasStroke = false;
   var ok = document.getElementById('wwd-sign-confirm');
-  if (ok && !ok.dataset.busy) ok.disabled = true;
+  if (ok && !ok.dataset.busy) ok.disabled = false; // v56：不再鎖住按鈕；沒簽字按下去會顯示「請先簽字。」
 }
 
 function itemLabel_(item){
@@ -5596,6 +5688,7 @@ function renderSummary_(){
 }
 
 function openSummaryModal_(){
+  wwdToast_('');
   renderSummary_();
   var modal = document.getElementById('wwd-summary-modal');
   if (modal) modal.hidden = false;
@@ -5603,6 +5696,10 @@ function openSummaryModal_(){
   var hint = document.getElementById('wwd-sign-hint');
   if (hint) { hint.textContent = ''; hint.classList.remove('is-error'); }
   wwdSignature = { dataUrl: '', url: '', fileId: '', name: '' };
+  wwdSignFeedback_('', '');
+  wwdSetConfirmBtn_('idle');
+  var back0 = document.getElementById('wwd-summary-back');
+  if (back0) back0.disabled = false;
   setTimeout(function(){ sizeSignCanvas_(); }, 0);
 }
 
@@ -5611,92 +5708,207 @@ function closeSummaryModal_(){
   if (modal) modal.hidden = true;
   document.body.classList.remove('wwd-summary-open');
   wwdSubmitting = false;
+  wwdSignFeedback_('', '');
+  wwdSetConfirmBtn_('idle');
+  var back1 = document.getElementById('wwd-summary-back');
+  if (back1) back1.disabled = false;
+}
+
+/* v56：送出回饋。banner 在「確定上傳」按鈕正上方（不會被捲到畫面外）；每次按下都有可見變化（轉圈／錯誤／閃一下）。 */
+var WWD_SUBMIT_TIMEOUT_MS = 90000;
+/* v56：被擋下時若訊息所在的「送出」列因為自動跳到別的分頁而看不到，就在畫面下方（分頁列上方）顯示浮動提示，點一下或 9 秒後消失。 */
+var wwdToastTimer_ = 0;
+function wwdToast_(text){
+  var el = document.getElementById('wwd-v56-toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'wwd-v56-toast';
+    el.className = 'wwd-v56-toast';
+    el.setAttribute('role', 'alert');
+    el.setAttribute('data-i18n-skip', '');
+    el.hidden = true;
+    el.addEventListener('click', function(){ el.hidden = true; });
+    document.body.appendChild(el);
+  }
+  if (!text) { el.hidden = true; return; }
+  el.textContent = text;
+  el.hidden = false;
+  wwdFlash_(el);
+  clearTimeout(wwdToastTimer_);
+  wwdToastTimer_ = setTimeout(function(){ el.hidden = true; }, 9000);
+}
+function wwdFlash_(el){
+  if (!el) return;
+  el.classList.remove('wwd-v56-flash');
+  void el.offsetWidth;
+  el.classList.add('wwd-v56-flash');
+}
+function wwdSignFeedback_(kind, text, sub){
+  var box = document.getElementById('wwd-sign-result');
+  var hint = document.getElementById('wwd-sign-hint');
+  if (hint) { hint.textContent = ''; hint.classList.remove('is-error'); }
+  if (!box) return;
+  box.className = 'wwd-sign-result';
+  box.textContent = '';
+  if (!kind) return;
+  box.classList.add(kind === 'busy' ? 'is-busy' : 'is-error');
+  if (kind === 'busy') {
+    var sp = document.createElement('span');
+    sp.className = 'wwd-spin';
+    box.appendChild(sp);
+  }
+  var t = document.createElement('span');
+  t.setAttribute('data-i18n-skip', '');
+  t.textContent = text;
+  box.appendChild(t);
+  if (sub) {
+    var sb = document.createElement('span');
+    sb.setAttribute('data-i18n-skip', '');
+    sb.style.cssText = 'font-weight:400;margin-left:6px';
+    sb.textContent = sub;
+    box.appendChild(sb);
+  }
+  if (kind === 'error') {
+    wwdFlash_(box);
+    try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { try { box.scrollIntoView(); } catch (e2) {} }
+  }
+}
+function wwdSetConfirmBtn_(state){
   var btn = document.getElementById('wwd-sign-confirm');
-  if (btn) {
-    btn.disabled = !wwdSignHasStroke;
-    delete btn.dataset.busy;
+  if (!btn) return;
+  btn.textContent = '';
+  delete btn.dataset.busy;
+  delete btn.dataset.retry;
+  btn.removeAttribute('aria-disabled');
+  btn.removeAttribute('data-i18n-skip');
+  if (state === 'busy') {
+    btn.dataset.busy = '1';
+    btn.setAttribute('data-i18n-skip', '');
+    btn.setAttribute('aria-disabled', 'true'); // 不用 disabled：再按時要能提示「送出中，請稍候」；confirmSummary_ 在送出中不會重送
+    btn.disabled = false;
+    var sp = document.createElement('span');
+    sp.className = 'wwd-btn-spin';
+    btn.appendChild(sp);
+    btn.appendChild(document.createTextNode(wwdT('送出中…','Submitting…','Enviando…')));
+  } else if (state === 'retry') {
+    btn.dataset.retry = '1';
+    btn.setAttribute('data-i18n-skip', '');
+    btn.disabled = false;
+    btn.textContent = wwdT('重試','Retry','Reintentar');
+  } else {
+    btn.disabled = false;
     btn.textContent = wwdT('確定上傳','Confirm and submit', 'Confirmar y enviar');
   }
 }
+function runServerTimed_(method, args, onOk, onErr){
+  var settled = false;
+  var timer = setTimeout(function(){
+    if (settled) return;
+    settled = true;
+    onErr({ timeout: true, message: 'timeout' });
+  }, WWD_SUBMIT_TIMEOUT_MS);
+  runServer_(method, args, function(r){ if (settled) return; settled = true; clearTimeout(timer); onOk(r); },
+    function(e){ if (settled) return; settled = true; clearTimeout(timer); onErr(e); });
+}
+function wwdSubmitFailText_(step, res, err){
+  var stepName = step === 'signature'
+    ? wwdT('簽名上傳','signature upload','subida de la firma')
+    : wwdT('寫入檢查表','saving the check','guardado de la revisión');
+  var reason = '';
+  var code = '';
+  if (res && typeof res === 'string') { try { res = JSON.parse(res); } catch (e0) { reason = res; res = null; } }
+  if (err && err.timeout) {
+    var sec = Math.round(WWD_SUBMIT_TIMEOUT_MS / 1000);
+    reason = step === 'signature'
+      ? wwdT('伺服器 ' + sec + ' 秒沒有回應（逾時），尚未送出。請按「重試」。','The server did not respond within ' + sec + ' s (timeout); nothing was submitted. Press Retry.','El servidor no respondió en ' + sec + ' s (tiempo agotado); nada se envió. Pulse Reintentar.')
+      : wwdT('伺服器 ' + sec + ' 秒沒有回應（逾時）。這筆可能已經寫入，請先到「最近夜間檢查紀錄」確認有沒有，沒有再按「重試」。','The server did not respond within ' + sec + ' s (timeout). The check may already be saved; look in “Recent night checks” first, then press Retry if it is not there.','El servidor no respondió en ' + sec + ' s (tiempo agotado). Puede que ya se haya guardado; revise “Revisiones nocturnas recientes” y pulse Reintentar si no está.');
+  } else if (res && res.code === 'PHOTOS_SHORT' && res.short && res.short.length) {
+    reason = serverErrorText_(res, null);
+    code = res.code;
+  } else if (res && (res.error || res.reason || res.message)) {
+    reason = String(res.error || res.reason || res.message);
+    code = res.code ? String(res.code) : '';
+    if (code === 'NO_SESSION') reason += wwdT('（請重新登入後再送出；已拍的照片已在 Drive，不用重拍）','(sign in again, then submit; the photos are already saved)','(inicie sesión de nuevo y envíe; las fotos ya están guardadas)');
+  } else if (err && !err.code && (err.name === 'TypeError' || /load failed|failed to fetch|networkerror|network request failed/i.test(String(err.message || err)))) {
+    reason = wwdApiNetErr_().message + ' (' + String(err.message || err) + ')';
+  } else if (typeof err === 'string' && err) {
+    reason = err;
+  } else if (err && (err.message || err.error || err.details)) {
+    reason = String(err.message || err.error || err.details);
+  } else if (res) {
+    try { reason = wwdT('伺服器回傳無法辨識：','Unrecognized server response: ','Respuesta del servidor no reconocida: ') + JSON.stringify(res); } catch (e1) { reason = wwdT('伺服器回傳無法辨識','Unrecognized server response','Respuesta del servidor no reconocida'); }
+  } else {
+    reason = wwdT('沒有收到伺服器回應','No response from the server','Sin respuesta del servidor');
+  }
+  return wwdT('送出失敗（' + stepName + '）：','Submit failed (' + stepName + '): ','Error al enviar (' + stepName + '): ') + reason + (code && reason.indexOf(code) < 0 ? ' [' + code + ']' : '');
+}
 
 function confirmSummary_(){
-  var hint = document.getElementById('wwd-sign-hint');
-  var btn = document.getElementById('wwd-sign-confirm');
-  if (wwdSubmitting) return;
-  if (!wwdSignHasStroke) {
-    if (hint) { hint.textContent = wwdT('請先簽字。','Please sign first.', 'Firme primero.'); hint.classList.add('is-error'); }
+  if (wwdSubmitting) {
+    // v56：送出中再按一次不是靜默忽略：閃一下並提示「送出中，請稍候」（按鈕以 aria-disabled 表示忙碌，仍收得到點擊）
+    var bz = document.getElementById('wwd-sign-result');
+    wwdFlash_(bz);
+    if (bz) { var sub = bz.querySelector('span:last-child'); if (sub && !bz.querySelector('.wwd-v56-wait')) { var w = document.createElement('span'); w.className = 'wwd-v56-wait'; w.style.cssText = 'display:block;font-weight:700;margin-top:4px'; w.setAttribute('data-i18n-skip', ''); w.textContent = wwdT('送出中，請稍候','Submitting, please wait','Enviando, espere un momento'); bz.appendChild(w); } }
     return;
   }
-  if (!selectedStoreId()) {
-    if (hint) { hint.textContent = wwdT('請選擇店別後再送出。','Please select a store before submitting.', 'Seleccione una sucursal antes de enviar.'); hint.classList.add('is-error'); }
-    return;
-  }
-  if (!checkTimeValue_()) {
-    if (hint) { hint.textContent = wwdT('請填寫檢查時間。','Please enter the check time.', 'Ingrese la hora de la revisión.'); hint.classList.add('is-error'); }
-    return;
-  }
+  function block(text){ wwdSignFeedback_('error', text); }
+  if (!wwdSignHasStroke) { block(wwdT('請先簽字。','Please sign first.', 'Firme primero.')); return; }
+  if (!selectedStoreId()) { block(wwdT('請選擇店別後再送出。','Please select a store before submitting.', 'Seleccione una sucursal antes de enviar.')); return; }
+  if (!checkTimeValue_()) { block(wwdT('請填寫檢查時間。','Please enter the check time.', 'Ingrese la hora de la revisión.')); return; }
   if (WWD_CHECK_MODE === 'xlb_night' && xlbNightNoteValue_() && !xlbNightNoteReady_()) {
-    if (hint) { hint.textContent = xlbNeedTranslatePrompt_(); hint.classList.add('is-error'); }
-    return;
+    wwdSignFeedback_('error', xlbNeedTranslatePrompt_()); return;
   }
-  if (anyUnfinishedPhotos_()) {
-    if (hint) { hint.textContent = wwdT('還有照片未上傳或上傳失敗，請先返回修改。','Some photos are still pending or failed. Go back and finish them first.', 'Algunas fotos siguen pendientes o fallaron. Regrese y termínelas primero.'); hint.classList.add('is-error'); }
-    return;
-  }
+  if (anyUnfinishedPhotos_()) { block(wwdT('還有照片未上傳或上傳失敗，請先返回修改。','Some photos are still pending or failed. Go back and finish them first.', 'Algunas fotos siguen pendientes o fallaron. Regrese y termínelas primero.')); return; }
   var shortPhotos = shortRequiredPhotos_();
-  if (shortPhotos.length) {
-    if (hint) { hint.textContent = shortPhotosText_(shortPhotos); hint.classList.add('is-error'); }
-    return;
-  }
+  if (shortPhotos.length) { wwdSignFeedback_('error', shortPhotosText_(shortPhotos)); return; }
   var cashErr = cashSubmitError_();
-  if (cashErr) {
-    if (hint) { hint.textContent = cashErr; hint.classList.add('is-error'); }
-    return;
-  }
-  if (missingRatings_().length) {
-    if (hint) { hint.textContent = wwdT('還有項目未評分，請先返回修改。','Some items are unrated. Go back and rate them first.', 'Hay puntos sin calificar. Regrese y califíquelos primero.'); hint.classList.add('is-error'); }
-    return;
-  }
+  if (cashErr) { wwdSignFeedback_('error', cashErr); return; }
+  if (missingRatings_().length) { block(wwdT('還有項目未評分，請先返回修改。','Some items are unrated. Go back and rate them first.', 'Hay puntos sin calificar. Regrese y califíquelos primero.')); return; }
   var canvas = document.getElementById('wwd-sign-canvas');
   if (!canvas) return;
   var dataUrl = canvas.toDataURL('image/png');
+  var sameSig = !!(wwdSignature && wwdSignature.url && wwdSignature.dataUrl === dataUrl);
   wwdSignature.dataUrl = dataUrl;
   wwdSubmitting = true;
-  if (btn) {
-    btn.disabled = true;
-    btn.dataset.busy = '1';
-    btn.textContent = wwdT('上傳中…','Uploading…', 'Subiendo…');
-  }
-  if (hint) { hint.textContent = wwdT('正在上傳簽名…','Uploading signature…', 'Subiendo firma…'); hint.classList.remove('is-error'); }
+  wwdSetConfirmBtn_('busy');
+  var back = document.getElementById('wwd-summary-back');
+  if (back) back.disabled = true;
   var dateEl = document.getElementById('wwd-check-date');
   var meta = JSON.stringify({
     date: (dateEl && dateEl.value) || todayISO(),
     storeId: selectedStoreId(),
     signer: (wwdAccount && (wwdAccount.display_name || wwdAccount.account_id)) || ''
   });
+  var step = 'signature';
   function fail(res, err){
     wwdSubmitting = false;
-    var msg = serverErrorText_(res, err);
-    if (hint) { hint.textContent = msg; hint.classList.add('is-error'); }
-    try { console.log('summary submit failed', res, err); } catch (e) {}
-    if (btn) {
-      btn.disabled = !wwdSignHasStroke;
-      delete btn.dataset.busy;
-      btn.textContent = wwdT('確定上傳','Confirm and submit', 'Confirmar y enviar');
-    }
+    var msg = wwdSubmitFailText_(step, res, err);
+    if (res && res.code === 'SIGNATURE_REQUIRED') { wwdSignature.url = ''; wwdSignature.fileId = ''; }
+    wwdSignFeedback_('error', msg);
+    try { console.log('summary submit failed', step, res, err); } catch (e) {}
+    wwdSetConfirmBtn_('retry');
+    if (back) back.disabled = false;
   }
   if (!hasAppsScript() || !wwdToken) {
-    fail({ ok: false, error: hasAppsScript() ? '請重新登入' : wwdT('請由已部署的網頁應用程式操作。','Please use the deployed web app.', 'Use la aplicación web publicada.') });
+    step = 'signature';
+    fail({ ok: false, error: hasAppsScript() ? '請重新登入' : wwdT('請由已部署的網頁應用程式操作。','Please use the deployed web app.', 'Use la aplicación web publicada.'), code: 'NO_SESSION' });
     return;
   }
-  runServer_('uploadSignature', [wwdToken, meta, dataUrl], function(res){
+  var busyMsg = wwdT('送出中…','Submitting…','Enviando…');
+  function afterSignature_(){
+    step = 'submit';
+    wwdSignFeedback_('busy', busyMsg, wwdT('（寫入檢查表）','(saving the check)','(guardando la revisión)'));
+    submitChecklistNow_(fail);
+  }
+  wwdSignFeedback_('busy', busyMsg, wwdT('（上傳簽名）','(uploading signature)','(subiendo la firma)'));
+  if (sameSig) { afterSignature_(); return; } // retry after a failed write: the signature is already on Drive / in the session
+  runServerTimed_('uploadSignature', [wwdToken, meta, dataUrl], function(res){
     try { console.log('uploadSignature response', res); } catch (e) {}
     if (!isUploadOk_(res)) { fail(res); return; }
     wwdSignature.url = res.url;
     wwdSignature.fileId = res.fileId;
     wwdSignature.name = res.name;
-    if (hint) hint.textContent = wwdT('正在送出檢查表…','Submitting checklist…', 'Enviando la lista de revisión…');
-    submitChecklistNow_(fail);
+    afterSignature_();
   }, function(err){ fail(null, err); });
 }
 
@@ -5725,7 +5937,7 @@ function submitChecklistNow_(fail){
     delete payload.items;
     delete payload.notes;
   }
-  runServer_('submitChecklist', [wwdToken, payload], function(res){
+  runServerTimed_('submitChecklist', [wwdToken, payload], function(res){
     if (!res || !res.ok) {
       fail(res);
       return;
@@ -5859,9 +6071,11 @@ function scrollCheckToTop_(){
 function showSubmitSuccess_(res){
   var st = document.getElementById('wwd-check-status');
   if (!st) return;
+  st.classList.remove('is-error');
   st.classList.add('ok');
   st.textContent = '';
-  st.appendChild(document.createTextNode(wwdT('已送出，謝謝。','Submitted. Thank you.', 'Enviado. Gracias.')));
+  st.appendChild(document.createTextNode('✓ ' + wwdT('已送出，謝謝。','Submitted. Thank you.', 'Enviado. Gracias.')));
+  wwdFlash_(st);
   var url = res && res.pdfUrl;
   if (url && WWD_CHECK_MODE !== 'xlb_night') {
     st.appendChild(document.createTextNode(' '));
@@ -5923,6 +6137,7 @@ function showLogin(notice){
 }
 
 function ensureStoreSelection(){
+  if (wwdXlbActive_) wwdLeaveXlbStore_();
   var saved = '';
   try { saved = sessionStorage.getItem('wwd-daily-check-store') || ''; } catch (e) {}
   var auto = !!(wwdGeo && wwdGeo.status === 'ok' && wwdGeo.nearestId && wwdGeo.distanceM <= AUTO_RADIUS_M);
@@ -6026,10 +6241,11 @@ function openCheckScreen_(mode){
   applyCheckFontSize_(savedCheckFontSize_());
   fillCheckTime_(true);
   ensureStoreSelection();
+  if (mode === 'xlb_night') wwdEnterXlbStore_(); // v56：夜間頁店別可自選、不預選
   paintWho();
   paintCheckGeo();
   var st = document.getElementById('wwd-check-status');
-  if (st) { st.textContent = ''; st.classList.remove('ok'); }
+  if (st) { st.textContent = ''; st.classList.remove('ok', 'is-error'); }
   setView_('check');
   applyStaticI18n(document.getElementById('wwd-check-screen'));
   syncChecklistStoreLock_();
@@ -14413,9 +14629,13 @@ function bindSubmit(){
     var st = document.getElementById('wwd-check-status');
     var storeId = selectedStoreId();
     var dateEl = document.getElementById('wwd-check-date');
-    if (st) { st.textContent = ''; st.classList.remove('ok'); }
+    if (st) { st.textContent = ''; st.classList.remove('ok', 'is-error'); }
     if (!storeId) {
-      if (st) st.textContent = wwdT('請選擇店別','Please select a store', 'Seleccione una sucursal');
+      if (st) st.textContent = WWD_CHECK_MODE === 'xlb_night'
+        ? wwdT('請先選擇店別（Plano 1505 或 Lewisville 2505）再送出。','Please select a store (Plano 1505 or Lewisville 2505) before submitting.', 'Seleccione una sucursal (Plano 1505 o Lewisville 2505) antes de enviar.')
+        : wwdT('請選擇店別','Please select a store', 'Seleccione una sucursal');
+      var ssel = document.getElementById('wwd-check-store');
+      if (ssel && !ssel.hidden) { ssel.classList.add('wwd-store-missing'); try { ssel.focus(); } catch (e0) {} }
       return;
     }
     if (!checkDateValue_()) {
@@ -14452,6 +14672,29 @@ function bindSubmit(){
     }
     openSummaryModal_();
   });
+  // v56：被前端驗證擋下時，狀態列一定有字、閃一下並捲到可見處（同樣的錯誤連按也看得到反應）
+  btn.addEventListener('click', function(){
+    setTimeout(function(){
+      var st2 = document.getElementById('wwd-check-status');
+      var modal = document.getElementById('wwd-summary-modal');
+      if (modal && !modal.hidden) return;
+      if (!st2) return;
+      if (!String(st2.textContent || '').trim()) {
+        st2.textContent = wwdT('無法送出，請再試一次。','Could not submit. Please try again.','No se pudo enviar. Inténtelo de nuevo.');
+      }
+      if (st2.classList.contains('ok')) return;
+      st2.classList.add('is-error');
+      wwdFlash_(st2);
+      try { st2.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+      // 等 wwd46AfterSubmitClick_ 可能跳到別的分頁之後，確認訊息還看得到；看不到就改用浮動提示
+      setTimeout(function(){
+        var st3 = document.getElementById('wwd-check-status');
+        var m3 = document.getElementById('wwd-summary-modal');
+        if (m3 && !m3.hidden) return;
+        if (st3 && !st3.classList.contains('ok') && String(st3.textContent || '').trim() && !st3.getClientRects().length) wwdToast_(st3.textContent.trim());
+      }, 40);
+    }, 0);
+  });
 }
 
 function bindNightlyServerPicker_(){
@@ -14469,6 +14712,7 @@ function bindNightlyServerPicker_(){
 
 function bindStoreSelects(){
   function onChange(e){
+    if (wwdXlbActive_ && e.target && e.target.id === 'wwd-check-store') { wwdXlbStoreChanged_(e.target); return; } // v56
     setSelectedStore(e.target.value, false, true);
     if (e.target && e.target.id === 'wwd-nc-store') wwdNcReportMismatchAck_ = false;
   }
