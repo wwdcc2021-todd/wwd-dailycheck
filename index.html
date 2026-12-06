@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v59">
+<meta name="wwd-standalone" content="v60">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v59"></script>
+<script src="config.js?v=v60"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1699,7 +1699,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v59 · 2026-12-05</p>
+<p id="wwd-app-version">版本 v60 · 2026-12-05</p>
 
 <div id="wwd-login-screen" class="wwd-gate-screen" role="main">
   <div class="wwd-gate-lang-row">
@@ -1736,7 +1736,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v59</p>
+      <p class="wwd-app-version" id="wwd-login-version">v60</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
@@ -7099,8 +7099,8 @@ function nightlyFieldDisplayValue_(spec){
     var ov = wwdNcOcr_[spec.ocrKey];
     return spec.kind === 'int' ? String(ov) : nightlyMoney2_(ov).toFixed(2);
   }
-  // v59：Totals Report 本身沒有印 Cash Tips，分析後這格顯示「待補」（不猜、不填 0），要由收銀手動填。
-  if (spec.key === 'cashTips' && wwdNcOcrApplied_ && !(wwdNcOcr_ && wwdNcOcr_.busy)) return '待補';
+  // v60：Totals Report 本身沒有印 Cash Tips，分析後這格維持空白（不填 待補、不猜、不填 0），要由收銀手動填。
+  if (spec.key === 'cashTips' && wwdNcOcrApplied_ && !(wwdNcOcr_ && wwdNcOcr_.busy)) return '';
   if (spec.defaultValue != null) return String(spec.defaultValue);
   return spec.kind === 'int' ? '0' : '0';
 }
@@ -7139,6 +7139,8 @@ function nightlyPayloadRaw_(spec){
       var elO = document.getElementById(spec.id);
       return elO ? String(elO.value || '') : String(wwdNcOcr_[spec.ocrKey]);
     }
+    // v60：Cash Tips 報表沒印 → 送出欄位維持空白（不是 待補）；收銀可手填。空白時小費合計未完成，送出會被擋下。
+    if (spec.key === 'cashTips') return '';
     return '待補';
   }
   var el = document.getElementById(spec.id);
@@ -8730,12 +8732,10 @@ var NC_GPS_MAX_ACCURACY_M = 500;           // 誤差大於此值＝定位不夠�
 var NC_GPS_TIMEOUT_MS = 12000;             // 第一次：高精度
 var NC_GPS_RETRY_TIMEOUT_MS = 10000;       // 逾時／暫時取不到時自動再試一次（一般精度）
 var NC_GPS_RETRY_DELAY_MS = 1500;
-var NC_GPS_FIX_MAX_AGE_MS = 15 * 60 * 1000; // 定位結果 15 分鐘內才能按 analyze
 var NC_GPS_DEBOUNCE_MS = 1500;
 var wwdNcGps_ = { gen: 0, status: 'idle', startedAt: 0, lat: null, lng: null, accuracy: null, at: 0, storeId: '', storeName: '',
   distanceM: null, allowedM: null, nearestName: '', check: 'idle', fileName: '', date: '', message: '', analyzing: false };
 var wwdNcStoreGuard_ = '';
-var wwdNcGpsExpiryTimer_ = 0;
 var wwdNcGpsBound_ = false;
 
 function nightlyStoreId_(){
@@ -8759,10 +8759,6 @@ function nightlyGpsLocalMatch_(lat, lng, accuracy){
   if (acc != null && acc > NC_GPS_MAX_ACCURACY_M) { out.status = 'low_accuracy'; return out; }
   if (best.d <= allowed) { out.status = 'matched'; out.storeId = best.store.id; out.storeName = best.store.shortName || best.store.name; }
   return out;
-}
-
-function nightlyGpsFresh_(){
-  return !!(wwdNcGps_.at && (Date.now() - wwdNcGps_.at) <= NC_GPS_FIX_MAX_AGE_MS);
 }
 
 function nightlyGpsStatusText_(){
@@ -8795,14 +8791,13 @@ function nightlyAnalyzeNoteText_(){
   if (g.check === 'checking') return wwdT('正在確認 Drive 有沒有今天的報表…', 'Checking Drive for today\'s report…', 'Revisando en Drive si existe el reporte de hoy…');
   if (g.check === 'missing') return wwdT('Drive 還沒有 ' + g.storeName + ' 今天（' + g.date + '）的 Totals Report PDF。', 'Drive does not have today\'s (' + g.date + ') Totals Report PDF for ' + g.storeName + ' yet.', 'Drive aún no tiene el PDF del Totals Report de hoy (' + g.date + ') de ' + g.storeName + '.');
   if (g.check === 'error') return wwdT('無法確認 Drive 的報表：' + (g.message || ''), 'Could not check the report in Drive: ' + (g.message || ''), 'No se pudo revisar el reporte en Drive: ' + (g.message || ''));
-  if (g.check === 'found' && !nightlyGpsFresh_()) return wwdT('定位已超過 15 分鐘，請離開此頁再進入以重新定位。', 'The location is over 15 minutes old. Leave this page and come back to locate again.', 'La ubicación tiene más de 15 minutos. Salga de esta página y vuelva a entrar para ubicar de nuevo.');
   if (g.check === 'found') return wwdT('找到今天的報表：' + g.fileName, 'Found today\'s report: ' + g.fileName, 'Reporte de hoy encontrado: ' + g.fileName);
   return '';
 }
 
 function nightlyAnalyzeEnabled_(){
   var g = wwdNcGps_;
-  return !!(g.status === 'matched' && g.check === 'found' && nightlyGpsFresh_() && !g.analyzing && !wwdNcClosingLocked_ && !(wwdNcOcr_ && wwdNcOcr_.busy));
+  return !!(g.status === 'matched' && g.check === 'found' && !g.analyzing && !wwdNcClosingLocked_ && !(wwdNcOcr_ && wwdNcOcr_.busy));
 }
 
 /** 結帳數字／共享小費表／上傳人簽名：分析成功（有 PDF 且數字已帶入）之前整段灰掉、不能編輯。 */
@@ -8844,10 +8839,6 @@ function paintNightlyAnalyze_(){
   var note = document.getElementById('wwd-nc-analyze-note');
   if (note) note.textContent = nightlyAnalyzeNoteText_();
   applyNightlyClosingLockUi_();
-  if (wwdNcGpsExpiryTimer_) { try { clearTimeout(wwdNcGpsExpiryTimer_); } catch (e0) {} wwdNcGpsExpiryTimer_ = 0; }
-  if (wwdNcGps_.at && nightlyGpsFresh_() && wwdNcGps_.status === 'matched') {
-    wwdNcGpsExpiryTimer_ = setTimeout(function(){ wwdNcGpsExpiryTimer_ = 0; paintNightlyAnalyze_(); }, Math.max(1000, NC_GPS_FIX_MAX_AGE_MS - (Date.now() - wwdNcGps_.at) + 50));
-  }
 }
 
 function nightlyGpsApplyServer_(res, gen){
