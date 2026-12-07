@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v66">
+<meta name="wwd-standalone" content="v67">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v66"></script>
+<script src="config.js?v=v67"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1095,6 +1095,17 @@ body.wwd-view-check #wwd-lang-toggle .wwd-lang-opt.active{background:#fff;color:
 .wwd-mt-links a{color:#1f4e79;font-weight:700;font-size:15px}
 .wwd-mt-modal{position:fixed;inset:0;z-index:5000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}
 .wwd-mt-modal[hidden]{display:none}
+.wwd-mt-doc{position:fixed;top:0;left:0;right:0;bottom:var(--wwd-version-gap);z-index:5100;background:#f2f2f7;display:flex;flex-direction:column;box-sizing:border-box}
+.wwd-mt-doc[hidden]{display:none}
+.wwd-mt-doc-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + var(--wwd-sat)) calc(14px + var(--wwd-sar)) 10px calc(14px + var(--wwd-sal));background:rgba(249,249,251,.96);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid rgba(60,60,67,.29)}
+.wwd-mt-doc-bar h2{margin:0;flex:1 1 auto;min-width:0;font-size:17px;font-weight:700;color:#14324f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wwd-mt-doc-close{flex:0 0 auto;min-height:44px;min-width:56px;padding:0 6px;border:0;background:transparent;color:#007aff;font-size:17px;font-weight:600;cursor:pointer}
+.wwd-mt-doc-sub{flex:0 0 auto;margin:0;padding:8px calc(16px + var(--wwd-sar)) 0 calc(16px + var(--wwd-sal));font-size:13px;color:#5f7183}
+.wwd-mt-doc-body{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px calc(16px + var(--wwd-sar)) calc(18px + var(--wwd-sab)) calc(16px + var(--wwd-sal));font-size:16px;line-height:1.6;color:#14324f;white-space:pre-wrap;overflow-wrap:anywhere;outline:none}
+.wwd-mt-doc-body.is-msg{color:#5f7183;white-space:normal}
+.wwd-mt-doc-body.is-err{color:#8a1c1c;font-weight:700;white-space:normal}
+button.wwd-mt-doclink{border:0;background:transparent;padding:0;margin:0;color:#1f4e79;font-weight:700;font-size:15px;text-align:left;text-decoration:underline;cursor:pointer;min-height:32px;font-family:inherit}
+.wwd-mt-rlinks button.wwd-mt-doclink{font-size:inherit}
 .wwd-mt-modal>div{background:#fff;border-radius:12px;padding:18px;max-width:380px;width:100%}
 .wwd-mt-modal p{margin:0 0 6px;font-size:16px;line-height:1.5;color:#14324f}
 @media (max-width:420px){.wwd-mt-people{grid-template-columns:1fr}.wwd-mt-timer{font-size:56px}}
@@ -1755,7 +1766,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </head>
 <body class="wwd-view-login">
 <div class="wwd-testbar" id="wwd-testbar" hidden><span id="wwd-testbar-text">測試模式</span><button type="button" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
-<p id="wwd-app-version">版本 v66 · 2026-12-06</p>
+<p id="wwd-app-version">版本 v67 · 2026-12-06</p>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
   <div class="wwd-test-box">
     <h2 id="wwd-test-title" data-i18n-en="Test mode" data-i18n-es="Modo de prueba">測試模式</h2>
@@ -1803,7 +1814,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v66</p>
+      <p class="wwd-app-version" id="wwd-login-version">v67</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
@@ -2076,6 +2087,14 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <button type="button" id="wwd-mt-tab-record" data-mt-tab="record" class="is-active wwd-ios-tab" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><span data-i18n-en="Record" data-i18n-es="Grabar">錄音</span></button>
     <button type="button" id="wwd-mt-tab-records" data-mt-tab="records" role="tab" class="wwd-ios-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r="1.1"/><circle cx="4.8" cy="12" r="1.1"/><circle cx="4.8" cy="17.5" r="1.1"/></svg><span data-i18n-en="Meeting records" data-i18n-es="Registro de reuniones">會議紀錄</span></button>
   </nav>
+  <div class="wwd-mt-doc" id="wwd-mt-doc" role="dialog" aria-modal="true" aria-labelledby="wwd-mt-doc-title" hidden>
+    <div class="wwd-mt-doc-bar">
+      <h2 id="wwd-mt-doc-title"></h2>
+      <button type="button" class="wwd-mt-doc-close" id="wwd-mt-doc-close" data-i18n-en="Close" data-i18n-es="Cerrar">關閉</button>
+    </div>
+    <p class="wwd-mt-doc-sub" id="wwd-mt-doc-sub" hidden></p>
+    <div class="wwd-mt-doc-body" id="wwd-mt-doc-body" tabindex="0"></div>
+  </div>
   <div class="wwd-mt-modal" id="wwd-mt-modal" hidden>
     <div role="dialog" aria-modal="true">
       <p id="wwd-mt-modal-text"></p>
@@ -15615,6 +15634,8 @@ function wwdMtPad_(n){ return (n < 10 ? '0' : '') + n; }
 function wwdMtMmss_(ms){ var s = Math.max(0, Math.floor(ms / 1000)); return wwdMtPad_(Math.floor(s / 60)) + ':' + wwdMtPad_(s % 60); }
 function wwdMtMaxMin_(){ return Math.min(60, (wwdMt_.perms && wwdMt_.perms.maxMin) || 60); }   // v64：60 分鐘，絕不超過
 function wwdMtWarnMin_(){ return (wwdMt_.perms && wwdMt_.perms.warnMin) || 5; }
+/* v67：這場會議實際的每段分鐘數（伺服器決定：測試模式 1、一般 6）。優先用這場會議那一列回來的 segmentMin，沒有就用 perms。 */
+function wwdMtSegMinNow_(){ var m = wwdMt_.meeting; var n = m && Number(m.segmentMin); return Math.round((n > 0 ? n * 60000 : wwdMtSegMs_()) / 60000); }
 function wwdMtSegMs_(){ return ((wwdMt_.perms && wwdMt_.perms.segmentMin) || 6) * 60000; }
 function wwdMtMaxSegs_(){ return (wwdMt_.perms && wwdMt_.perms.maxSegments) || 10; }
 function wwdMtApplyTiming_(t){
@@ -15703,6 +15724,49 @@ function wwdMtPaintResultStt_(){
   wrap.appendChild(list);
   box.appendChild(wrap);
   wwdMtPaintSttList_(wrap, list, segs);
+}
+/* ---- v67：在 app 裡看逐字稿／會議紀錄（meeting.doc；全程用 textContent，文件內容不當 HTML） ---- */
+function wwdMtDocShow_(cls, text){
+  var b = wwdMtEl_('wwd-mt-doc-body'); if (!b) return;
+  b.className = 'wwd-mt-doc-body' + (cls ? ' ' + cls : '');
+  b.textContent = text;
+}
+function wwdMtCloseDoc_(){
+  var S = wwdMt_, d = wwdMtEl_('wwd-mt-doc'); if (!d) return;
+  S.docReq = (S.docReq || 0) + 1;
+  d.hidden = true;
+  wwdMtDocShow_('', '');
+  if (S.docOpener && S.docOpener.focus) { try { S.docOpener.focus(); } catch (e) {} }
+  S.docOpener = null;
+}
+function wwdMtOpenDoc_(meetingId, kind, label, meetingName){
+  var S = wwdMt_, d = wwdMtEl_('wwd-mt-doc'); if (!d || !meetingId) return;
+  S.docOpener = document.activeElement;
+  var req = S.docReq = (S.docReq || 0) + 1;
+  wwdMtEl_('wwd-mt-doc-title').textContent = label;
+  var sub = wwdMtEl_('wwd-mt-doc-sub');
+  if (meetingName) { sub.textContent = meetingName; sub.hidden = false; } else { sub.textContent = ''; sub.hidden = true; }
+  wwdMtDocShow_('is-msg', wwdT('載入中…', 'Loading…', 'Cargando…'));
+  d.hidden = false;
+  var c = wwdMtEl_('wwd-mt-doc-close'); if (c && c.focus) { try { c.focus(); } catch (e) {} }
+  wwdMtCall_('meeting.doc', { meetingId: meetingId, kind: kind }, function(res){
+    if (S.docReq !== req || d.hidden) return;   // 已關閉或又開了別份 → 忽略舊的回應
+    if (!res || !res.ok) {
+      var code = (res && res.code) || '';
+      var msg = code === 'DOC_UNREADABLE' ? wwdT('讀不到這份文件，請稍後再試，或請管理員確認文件權限。', 'This document could not be read. Try again later, or ask an admin to check the document permissions.', 'No se pudo leer este documento. Inténtelo más tarde o pida a un administrador revisar los permisos.')
+        : code === 'DOC_UNSUPPORTED' ? wwdT('這份文件的格式無法在 app 裡顯示。', 'This document format cannot be shown in the app.', 'Este formato de documento no se puede mostrar en la app.')
+        : wwdMtErrText_(res);
+      wwdMtDocShow_('is-err', msg);
+      return;
+    }
+    if (res.empty) { wwdMtDocShow_('is-msg', wwdT('尚未產生', 'Not generated yet', 'Aún no generado')); return; }
+    if (res.title) wwdMtEl_('wwd-mt-doc-title').textContent = label + (res.title ? '：' + res.title : '');
+    var txt = String(res.text || '');
+    if (!txt.trim()) { wwdMtDocShow_('is-msg', wwdT('這份文件目前沒有內容。', 'This document has no content yet.', 'Este documento aún no tiene contenido.')); return; }
+    if (res.truncated) txt += '\n\n' + wwdT('（文件太長，只顯示前面的部分）', '(The document is long; only the first part is shown.)', '(El documento es largo; solo se muestra la primera parte.)');
+    wwdMtDocShow_('', txt);
+    var bb = wwdMtEl_('wwd-mt-doc-body'); if (bb) bb.scrollTop = 0;
+  });
 }
 function wwdMtMk_(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function wwdMtSafeUrl_(u){ u = String(u || '').trim(); return /^https:\/\//i.test(u) ? u : ''; }
@@ -16403,7 +16467,7 @@ function wwdMtFinish_(attempt, busyTry){
 /* ---- 處理進度（轉逐字稿 → 摘要 → 文件）---- */
 function wwdMtSteps_(){
   return [
-    ['audio', wwdT('儲存音檔（每 6 分鐘一個檔）', 'Save the audio (one file per 6 minutes)', 'Guardar el audio (un archivo cada 6 minutos)')],
+    ['audio', wwdT('儲存音檔（每 ' + wwdMtSegMinNow_() + ' 分鐘一個檔）', 'Save the audio (one file per ' + wwdMtSegMinNow_() + ' minutes)', 'Guardar el audio (un archivo cada ' + wwdMtSegMinNow_() + ' minutos)')],
     ['handoff', wwdT('交給 Meeting Minutes（逐字稿和摘要在背景處理）', 'Hand off to Meeting Minutes (transcript and summary run in the background)', 'Enviar a Meeting Minutes (transcripción y resumen en segundo plano)')]
   ];
 }
@@ -16627,10 +16691,17 @@ function wwdMtPaintResult_(){
     if (!u) return;
     var a = wwdMtMk_('a', cls || '', label); a.href = u; a.target = '_blank'; a.rel = 'noopener'; links.appendChild(a);
   }
+  function addDocButton_(url, kind, label, cls){
+    if (!wwdMtSafeUrl_(String(url || '').split(' ')[0])) return;
+    var b = wwdMtMk_('button', 'wwd-mt-doclink ' + (cls || ''), label); b.type = 'button'; b.setAttribute('data-doc', kind);
+    b.addEventListener('click', function(){ wwdMtOpenDoc_(m.meetingId, kind, label, m.name); });
+    links.appendChild(b);
+  }
   addSafeLink_(m.audioUrl, wwdT('開啟音檔（Drive）', 'Open the audio (Drive)', 'Abrir el audio (Drive)'), '');
   // v64（Todd 12/6 18:40）：不再顯示 app 自建的空「逐字稿文件」連結；有 Meeting Minutes（或舊列）的有效網址才顯示。summary_url＝會議紀錄。
-  addSafeLink_(m.transcriptUrl, wwdT('開啟逐字稿', 'Open the transcript', 'Abrir la transcripción'), 'wwd-mt-mm-transcript');
-  addSafeLink_(m.summaryUrl, wwdT('開啟會議紀錄', 'Open the meeting minutes', 'Abrir el acta'), 'wwd-mt-mm-minutes');
+  // v67：逐字稿、會議紀錄不再連到 Google Docs／Drive，改在 app 裡開視窗看內容（meeting.doc）。
+  addDocButton_(m.transcriptUrl, 'transcript', wwdT('開啟逐字稿', 'Open the transcript', 'Abrir la transcripción'), 'wwd-mt-mm-transcript');
+  addDocButton_(m.summaryUrl, 'summary', wwdT('開啟會議紀錄', 'Open the meeting minutes', 'Abrir el acta'), 'wwd-mt-mm-minutes');
   addSafeLink_(m.captionTxtUrl, wwdT('完整即時字幕（純文字檔）', 'Full live captions (text file)', 'Subtítulos completos (archivo de texto)'), 'wwd-mt-caption-txt');
   // v64：每 6 分鐘一個音檔 → 列出每一段
   if (m.parts && m.parts.length > 1) m.parts.forEach(function(g){
@@ -16712,7 +16783,8 @@ function wwdMtPaintRecords_(){
     var links = wwdMtMk_('div', 'wwd-mt-rlinks');
     [[r.audioUrl, wwdT('音檔', 'Audio', 'Audio'), 'audio'], [r.transcriptUrl, wwdT('逐字稿', 'Transcript', 'Transcripción'), 'transcript'], [r.summaryUrl, wwdT('會議紀錄', 'Meeting minutes', 'Acta'), 'summary']].forEach(function(x){
       var u = wwdMtSafeUrl_(String(x[0] || '').split(' ')[0]);
-      if (u) { var a = wwdMtMk_('a', '', x[1]); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-link', x[2]); links.appendChild(a); }
+      if (u && (x[2] === 'transcript' || x[2] === 'summary')) { var db = wwdMtMk_('button', 'wwd-mt-doclink', x[1]); db.type = 'button'; db.setAttribute('data-link', x[2]); db.setAttribute('data-doc', x[2]); (function(kind, label){ db.addEventListener('click', function(){ wwdMtOpenDoc_(r.meetingId, kind, label, r.name); }); })(x[2], x[1]); links.appendChild(db); }
+      else if (u) { var a = wwdMtMk_('a', '', x[1]); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-link', x[2]); links.appendChild(a); }
       else { var sp = wwdMtMk_('span', '', x[1] + '：' + wwdT('待補', 'pending', 'pendiente')); sp.setAttribute('data-link', x[2]); links.appendChild(sp); }
     });
     var view = wwdMtMk_('button', '', wwdT('查看', 'View', 'Ver')); view.type = 'button';
@@ -16726,6 +16798,7 @@ function wwdMtPaintRecords_(){
 /* ---- 其他 ---- */
 function wwdMtStopAll_(){
   var S = wwdMt_;
+  try { wwdMtCloseDoc_(); } catch (e) {}
   wwdMtStopPoll_();
   wwdMtStopSttPoll_();
   wwdMtCapAbort_();
@@ -16753,6 +16826,8 @@ function wwdMtBind_(){
   if (!sc || sc.dataset.wwdBound) return;
   sc.dataset.wwdBound = '1';
   wwdMtEl_('wwd-mt-start').addEventListener('click', wwdMtStart_);
+  wwdMtEl_('wwd-mt-doc-close').addEventListener('click', wwdMtCloseDoc_);
+  document.addEventListener('keydown', function(e){ var d = wwdMtEl_('wwd-mt-doc'); if (e.key === 'Escape' && d && !d.hidden) wwdMtCloseDoc_(); });
   wwdMtEl_('wwd-mt-test').addEventListener('click', wwdMtRunMicTest_);
   wwdMtEl_('wwd-mt-end').addEventListener('click', function(){ wwdMtEnd_(false); });
   wwdMtEl_('wwd-mt-retry').addEventListener('click', wwdMtRetry_);
