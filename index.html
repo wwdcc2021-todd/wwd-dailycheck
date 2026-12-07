@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v63">
+<meta name="wwd-standalone" content="v64">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v63"></script>
+<script src="config.js?v=v64"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1745,7 +1745,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </head>
 <body class="wwd-view-login">
 <div class="wwd-testbar" id="wwd-testbar" hidden><span id="wwd-testbar-text">測試模式</span><button type="button" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
-<p id="wwd-app-version">版本 v63 · 2026-12-06</p>
+<p id="wwd-app-version">版本 v64 · 2026-12-06</p>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
   <div class="wwd-test-box">
     <h2 id="wwd-test-title" data-i18n-en="Test mode" data-i18n-es="Modo de prueba">測試模式</h2>
@@ -1793,7 +1793,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v63</p>
+      <p class="wwd-app-version" id="wwd-login-version">v64</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
@@ -15583,13 +15583,14 @@ function restoreSessionFromStorage_(){
 }
 
 // ===================== v38 會議秘書（Daily Check 獨立網站內的頁面；最上層頁面，不在 iframe → 麥克風可用）=====================
-// 流程：設定（會議名稱、店別、與會人員、其他與會者）→「開始錄音」（getUserMedia + MediaRecorder，每 30 秒把一段傳到伺服器）
-//   →「結束錄音」→ 先把音檔存進 Drive → 自動轉逐字稿（Gemini）→ 自動產生摘要 → 存成文件並更新索引；每一步有進度，失敗可重試。
+// 流程：設定（會議名稱、店別、與會人員、其他與會者）→「開始錄音」（getUserMedia + MediaRecorder，每 30 秒把一小段傳到伺服器）
+//   v64：每 6 分鐘換一個新的 MediaRecorder（新的先開、舊的再停，不漏音），舊段結束後 meeting.segment 把該段存成一個可獨立播放的 Drive 音檔；
+//   最多 10 段＝60 分鐘，剩 5 分鐘提醒、60 分鐘自動結束。→「結束錄音」→ 存最後一段 → 交給 Meeting Minutes（Apps Script 不再轉逐字稿／摘要）。
 // owner／manager 另有「會議紀錄」分頁（讀索引分頁，三間店，可依店別／月份／日期篩選，附音檔／逐字稿／摘要連結）。
 var WWD_MT_MIMES = ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'];
 var WWD_MT_POLL_MS = 3000;
 var WWD_MT_AUDIO_BPS = 32000;
-var WWD_MT_FATAL = { TOO_LONG: 1, NOT_DRAFT: 1, FORBIDDEN: 1, NOT_FOUND: 1, BAD_MIME: 1, CHUNK_TOO_BIG: 1, ALREADY_ENDED: 1 };
+var WWD_MT_FATAL = { TOO_LONG: 1, NOT_DRAFT: 1, FORBIDDEN: 1, NOT_FOUND: 1, BAD_MIME: 1, CHUNK_TOO_BIG: 1, ALREADY_ENDED: 1, TOO_MANY_SEGMENTS: 1, BAD_REQUEST: 1 };
 var wwdMt_ = { perms: null, people: [], peopleState: '', checked: {}, screen: 'setup', tab: 'record', meetingId: '', meeting: null, st: null,
   rec: null, queue: [], sent: {}, uploading: false, uploaded: 0, lastSeq: 0, mime: '', ending: false, creating: false, createP: null,
   poll: 0, procInFlight: false, procErr: null, recent: [], records: null, resultFrom: 'setup', micErr: null, fgLost: false, durationMs: 0,
@@ -15598,8 +15599,10 @@ var wwdMt_ = { perms: null, people: [], peopleState: '', checked: {}, screen: 's
 function wwdMtEl_(id){ return document.getElementById(id); }
 function wwdMtPad_(n){ return (n < 10 ? '0' : '') + n; }
 function wwdMtMmss_(ms){ var s = Math.max(0, Math.floor(ms / 1000)); return wwdMtPad_(Math.floor(s / 60)) + ':' + wwdMtPad_(s % 60); }
-function wwdMtMaxMin_(){ return (wwdMt_.perms && wwdMt_.perms.maxMin) || 15; }
-function wwdMtWarnMin_(){ return (wwdMt_.perms && wwdMt_.perms.warnMin) || 2; }
+function wwdMtMaxMin_(){ return Math.min(60, (wwdMt_.perms && wwdMt_.perms.maxMin) || 60); }   // v64：60 分鐘，絕不超過
+function wwdMtWarnMin_(){ return (wwdMt_.perms && wwdMt_.perms.warnMin) || 5; }
+function wwdMtSegMs_(){ return ((wwdMt_.perms && wwdMt_.perms.segmentMin) || 6) * 60000; }
+function wwdMtMaxSegs_(){ return (wwdMt_.perms && wwdMt_.perms.maxSegments) || 10; }
 function wwdMtMk_(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function wwdMtSafeUrl_(u){ u = String(u || '').trim(); return /^https:\/\//i.test(u) ? u : ''; }
 function wwdMtStoreLabel_(id, name){ return id === 'all' ? wwdT('全部店', 'All stores', 'Todas las sucursales') : (name || id || ''); }
@@ -15634,7 +15637,8 @@ function wwdMtErrText_(res){
     EMPTY_TRANSCRIPT: wwdT('錄音裡聽不到說話的聲音，沒有產生逐字稿。', 'No speech could be heard in the recording, so no transcript was made.', 'No se oyó voz en la grabación, así que no se generó transcripción.'),
     DRIVE_SAVE_FAILED: wwdT('音檔存到 Drive 失敗。', 'Could not save the audio to Drive.', 'No se pudo guardar el audio en Drive.'),
     DOC_FAILED: wwdT('建立文件失敗（逐字稿和摘要已產生，按「重試」會再存一次）。', 'Could not create the documents (transcript and summary are ready; Retry will save them again).', 'No se pudieron crear los documentos (la transcripción y el resumen están listos; Reintentar los guardará de nuevo).'),
-    TOO_LONG: wwdT('會議超過 ' + wwdMtMaxMin_() + ' 分鐘上限。', 'The meeting is over the ' + wwdMtMaxMin_() + '-minute limit.', 'La reunión supera el límite de ' + wwdMtMaxMin_() + ' minutos.')
+    TOO_LONG: wwdT('會議超過 ' + wwdMtMaxMin_() + ' 分鐘上限。', 'The meeting is over the ' + wwdMtMaxMin_() + '-minute limit.', 'La reunión supera el límite de ' + wwdMtMaxMin_() + ' minutos.'),
+    TOO_MANY_SEGMENTS: wwdT('會議超過 ' + wwdMtMaxSegs_() + ' 段（' + wwdMtMaxMin_() + ' 分鐘）上限。', 'The meeting is over the ' + wwdMtMaxSegs_() + '-part (' + wwdMtMaxMin_() + '-minute) limit.', 'La reunión supera el límite de ' + wwdMtMaxSegs_() + ' partes (' + wwdMtMaxMin_() + ' minutos).')
   };
   if (map[c]) return map[c];
   if (/^GEMINI_HTTP_/.test(c)) return wwdT('Gemini 服務回應錯誤（' + c.replace('GEMINI_HTTP_', '') + '），請稍後按「重試」。', 'The Gemini service returned an error (' + c.replace('GEMINI_HTTP_', '') + '). Tap Retry in a moment.', 'El servicio Gemini devolvió un error (' + c.replace('GEMINI_HTTP_', '') + '). Toque Reintentar en un momento.');
@@ -15997,21 +16001,11 @@ function wwdMtStart_(){
     S.starting = false;
     S.queue = []; S.sent = {}; S.uploaded = 0; S.lastSeq = 0; S.ending = false; S.fgLost = false; S.countdownLeft = null; S.warned = false; S.procErr = null; S.localStopped = false;
     S.meetingId = ''; S.meeting = null; S.st = null; S.creating = true; S.durationMs = 0; S.retrying = false; S.backoff = 0;
-    var opts = { audioBitsPerSecond: WWD_MT_AUDIO_BPS };
-    if (mime) opts.mimeType = mime;
-    var mr;
-    try { mr = new MediaRecorder(stream, opts); } catch (e) { try { mr = new MediaRecorder(stream); } catch (e2) { stream.getTracks().forEach(function(t){ t.stop(); }); wwdMtShowMicError_(e2); return; } }
-    var rec = { stream: stream, mr: mr, mime: mr.mimeType || mime || 'audio/webm', startedAt: Date.now(), seq: 0, state: 'recording', maxMs: maxMs };
+    S.segSeq = {}; S.segSaved = {}; S.segFailed = {};
+    var rec = { stream: stream, mime: mime || '', mimeWanted: mime || '', startedAt: Date.now(), state: 'recording', maxMs: maxMs, chunkMs: P.chunkMs || 30000, segs: [], cur: null, aborted: false };
+    try { wwdMtNewSeg_(rec, 1); } catch (e) { stream.getTracks().forEach(function(t){ t.stop(); }); wwdMtShowMicError_(e); return; }
+    rec.mime = rec.cur.mime; rec.mimeWanted = rec.cur.mr.mimeType || mime || '';
     S.rec = rec; S.mime = rec.mime;
-    mr.ondataavailable = function(ev){
-      if (ev.data && ev.data.size > 0) {
-        rec.seq++; S.lastSeq = rec.seq;
-        var item = { segment: 1, seq: rec.seq, blob: ev.data, elapsedMs: Date.now() - rec.startedAt, mime: rec.mime };
-        S.sent['1-' + rec.seq] = item; S.queue.push(item); wwdMtPump_();
-      }
-    };
-    rec.stopped = new Promise(function(res){ mr.onstop = function(){ res(); }; });
-    mr.start(P.chunkMs || 30000);
     rec.elapsed = function(){ return rec.state === 'recording' ? Date.now() - rec.startedAt : (rec.endedMs || 0); };
     rec.meter = wwdMtMeter_(stream, function(l){ var b = wwdMtEl_('wwd-mt-level'); if (b) b.style.width = Math.round(l * 100) + '%'; });
     rec.tick = setInterval(wwdMtTick_, 250);
@@ -16042,9 +16036,63 @@ function wwdMtStart_(){
     });
   });
 }
+/* ---- v64：每 6 分鐘一段，每段一個 MediaRecorder（各自有檔頭 → 每段可獨立播放）---- */
+function wwdMtNewSeg_(rec, n){
+  var S = wwdMt_;
+  var opts = { audioBitsPerSecond: WWD_MT_AUDIO_BPS };
+  if (rec.mimeWanted) opts.mimeType = rec.mimeWanted;
+  var mr;
+  try { mr = new MediaRecorder(rec.stream, opts); } catch (e) { mr = new MediaRecorder(rec.stream); }
+  var seg = { n: n, mr: mr, seq: 0, startMs: Math.max(0, Date.now() - rec.startedAt), endMs: 0, isFinal: false, mime: mr.mimeType || rec.mimeWanted || 'audio/webm' };
+  mr.ondataavailable = function(ev){
+    if (rec.aborted || !ev.data || !(ev.data.size > 0)) return;
+    seg.seq++; S.lastSeq = seg.seq; S.segSeq[n] = seg.seq;
+    var item = { kind: 'chunk', segment: n, seq: seg.seq, blob: ev.data, elapsedMs: Date.now() - rec.startedAt, mime: seg.mime };
+    S.sent[n + '-' + seg.seq] = item; S.queue.push(item); wwdMtPump_();
+  };
+  seg.stopped = new Promise(function(res){
+    mr.onstop = function(){
+      if (!seg.endMs) seg.endMs = Date.now() - rec.startedAt;
+      // 這段的最後一個小檔（dataavailable）一定在 stop 之前送進佇列 → 接著排「存成一段音檔」
+      if (!rec.aborted && seg.seq > 0) {
+        S.queue.push({ kind: 'seg', segment: n, lastSeq: seg.seq, startMs: seg.startMs, durationMs: Math.max(0, seg.endMs - seg.startMs), isFinal: seg.isFinal || n >= wwdMtMaxSegs_() });
+        wwdMtPump_();
+      }
+      res();
+    };
+  });
+  mr.start(rec.chunkMs);
+  rec.segs.push(seg); rec.cur = seg;
+  return seg;
+}
+/** 換段：新的先開始錄，舊的才停 → 兩段之間沒有空白（最多重疊幾百毫秒）。新的開不起來就讓舊的繼續錄、5 秒後再試（錄音不中斷）。 */
+function wwdMtRollover_(rec){
+  var old = rec.cur;
+  if (!old || rec.state !== 'recording' || rec.rolling) return;
+  rec.rolling = true;
+  try { wwdMtNewSeg_(rec, old.n + 1); }
+  catch (e) {
+    rec.rolling = false; rec.cur = old; rec.rollRetryAt = Date.now() + 5000;
+    wwdMtDiag_('segment_rollover_failed', { error: (e && e.name) || 'Error', message: String((e && e.message) || '').slice(0, 180) });
+    return;
+  }
+  old.endMs = Date.now() - rec.startedAt;
+  try { if (old.mr.state !== 'inactive') old.mr.stop(); } catch (e2) {}
+  rec.rolling = false;
+  wwdMtPaintUpload_();
+}
+/** 這一段時間內的即時字幕（ms 是從會議開始算）。 */
+function wwdMtSegCaptions_(item){
+  var cap = wwdMt_.cap;
+  if (!cap) return null;
+  var a = item.startMs || 0, b = a + (item.durationMs || 0);
+  var segs = (cap.segs || []).filter(function(x){ return x.ms >= a && (item.isFinal || x.ms < b); }).map(function(x){ return { ms: x.ms, text: x.text }; });
+  return { source: 'live-captions', supported: !!cap.supported, error: cap.error || '', lang: WWD_MT_CAP_LANG, segments: segs };
+}
 function wwdMtAbortRecording_(msg){
   var S = wwdMt_;
   var rec = S.rec;
+  if (rec) rec.aborted = true;
   wwdMtCapAbort_();
   S.rec = null; S.queue = []; S.sent = {};
   if (rec) wwdMtStopRec_(rec).then(function(){});
@@ -16054,10 +16102,11 @@ function wwdMtAbortRecording_(msg){
 }
 function wwdMtStopRec_(rec){
   if (rec.state === 'stopped') return Promise.resolve();
-  rec.endedMs = Date.now() - rec.startedAt; rec.state = 'stopping';
+  rec.endedMs = Math.min(Date.now() - rec.startedAt, rec.maxMs || Infinity); rec.state = 'stopping';
   clearInterval(rec.tick);
-  try { if (rec.mr && rec.mr.state !== 'inactive') rec.mr.stop(); } catch (e) {}
-  return rec.stopped.then(function(){
+  var cur = rec.cur;
+  if (cur) { cur.isFinal = true; if (!cur.endMs) cur.endMs = rec.endedMs; try { if (cur.mr && cur.mr.state !== 'inactive') cur.mr.stop(); } catch (e) {} }
+  return Promise.all((rec.segs || []).map(function(g){ return g.stopped; })).then(function(){
     rec.state = 'stopped';
     if (rec.meter) rec.meter.stop();
     if (rec.stream) rec.stream.getTracks().forEach(function(t){ try { t.stop(); } catch (e) {} });
@@ -16071,6 +16120,8 @@ function wwdMtTick_(){
   var warnAt = rec.maxMs - wwdMtWarnMin_() * 60000;
   if (!S.warned && el >= warnAt) { S.warned = true; wwdMtBeep_(); }
   if (S.warned) { var w = wwdMtEl_('wwd-mt-warn'); w.hidden = false; w.textContent = wwdT('再過 ' + wwdMtWarnMin_() + ' 分鐘就會自動結束錄音（上限 ' + wwdMtMaxMin_() + ' 分鐘）。', 'Recording will stop automatically in ' + wwdMtWarnMin_() + ' minutes (limit ' + wwdMtMaxMin_() + ' minutes).', 'La grabación se detendrá automáticamente en ' + wwdMtWarnMin_() + ' minutos (límite ' + wwdMtMaxMin_() + ' minutos).'); }
+  // v64：每 6 分鐘換段（第 10 段不再換；到 60 分鐘自動結束）
+  if (!S.ending && rec.cur && rec.cur.n < wwdMtMaxSegs_() && el >= rec.cur.n * wwdMtSegMs_() && el < rec.maxMs && Date.now() >= (rec.rollRetryAt || 0)) wwdMtRollover_(rec);
   var left = rec.maxMs - el;
   if (left <= 30000) { S.countdownLeft = Math.max(0, Math.ceil(left / 1000)); var c = wwdMtEl_('wwd-mt-countdown'); c.hidden = false; c.textContent = wwdT('自動結束倒數 ' + S.countdownLeft + ' 秒', 'Stopping automatically in ' + S.countdownLeft + ' s', 'Se detendrá en ' + S.countdownLeft + ' s'); }
   if (el >= rec.maxMs && !S.ending) wwdMtEnd_(true);
@@ -16106,6 +16157,7 @@ function wwdMtPump_(){
   if (!S.queue.length) { wwdMtPaintUpload_(); if (S.onDrained) { var f = S.onDrained; S.onDrained = null; f(); } return; }
   var item = S.queue[0];
   S.uploading = true; wwdMtPaintUpload_();
+  if (item.kind === 'seg') { wwdMtSendSeg_(item); return; }
   wwdMtBlobToB64_(item.blob).then(function(b64){
     wwdMtCall_('meeting.chunk', { meetingId: S.meetingId, segment: item.segment, seq: item.seq, mime: item.mime, data: b64, elapsedMs: item.elapsedMs }, function(res){
       S.uploading = false;
@@ -16116,6 +16168,30 @@ function wwdMtPump_(){
       wwdMtPump_();
     });
   }, function(){ S.uploading = false; S.queue.shift(); wwdMtPump_(); });
+}
+/** v64：把一段存成 Drive 音檔（meeting.segment）。缺小檔 → 先補送再重試；網路錯誤 → 退避重試（錄音照常進行，不會被卡住）。 */
+function wwdMtSendSeg_(item){
+  var S = wwdMt_;
+  var data = { meetingId: S.meetingId, segment: item.segment, lastSeq: item.lastSeq, startMs: item.startMs, durationMs: item.durationMs, isFinal: !!item.isFinal };
+  var caps = wwdMtSegCaptions_(item); if (caps) data.captions = caps;
+  if (S.testMode) data.test = true;
+  wwdMtCall_('meeting.segment', data, function(res){
+    S.uploading = false;
+    if (res.ok) {
+      S.queue.shift(); S.segSaved[item.segment] = true; delete S.segFailed[item.segment]; S.retrying = false; S.backoff = 0;
+      Object.keys(S.sent).forEach(function(k){ if (k.indexOf(item.segment + '-') === 0) delete S.sent[k]; });   // 這段已存好 → 釋放記憶體
+    } else if (res.code === 'MISSING_CHUNKS') {
+      S.queue.shift();
+      item.missTries = (item.missTries || 0) + 1;
+      var again = [];
+      (res.missing || []).forEach(function(x){ var it = S.sent[x.segment + '-' + x.seq]; if (it) again.push(it); });
+      if (again.length && item.missTries <= 3) S.queue = again.concat([item], S.queue);
+      else { S.segFailed[item.segment] = 'MISSING_CHUNKS'; S.lastError = 'MISSING_CHUNKS'; }
+    } else if (WWD_MT_FATAL[res.code]) { S.queue.shift(); S.segFailed[item.segment] = res.code; S.lastError = res.code; }
+    else { S.retrying = true; S.backoff = Math.min(15000, (S.backoff || 1000) * 2); clearTimeout(S.retryTimer); S.retryTimer = setTimeout(wwdMtPump_, S.backoff); wwdMtPaintUpload_(); return; }
+    wwdMtPaintUpload_();
+    wwdMtPump_();
+  });
 }
 function wwdMtWaitDrained_(){
   var S = wwdMt_;
@@ -16132,8 +16208,10 @@ function wwdMtWaitCreated_(){
 }
 function wwdMtPaintUpload_(){
   var S = wwdMt_, pend = S.queue.length + (S.uploading ? 1 : 0);
-  var txt = S.retrying ? wwdT('網路不穩，正在重試上傳…', 'Network unstable, retrying upload…', 'Red inestable, reintentando la subida…')
-    : wwdT('已上傳 ' + S.uploaded + ' 段，等待 ' + pend + ' 段', 'Uploaded ' + S.uploaded + ' parts, ' + pend + ' waiting', 'Subidas ' + S.uploaded + ' partes, ' + pend + ' en espera');
+  var segNow = (S.rec && S.rec.cur) ? S.rec.cur.n : 0, segMax = wwdMtMaxSegs_(), saved = Object.keys(S.segSaved || {}).length;
+  var head = segNow ? wwdT('第 ' + segNow + '／' + segMax + ' 段（每段 ' + Math.round(wwdMtSegMs_() / 60000) + ' 分鐘）· ', 'Part ' + segNow + ' of ' + segMax + ' (' + Math.round(wwdMtSegMs_() / 60000) + ' min each) · ', 'Parte ' + segNow + ' de ' + segMax + ' (' + Math.round(wwdMtSegMs_() / 60000) + ' min c/u) · ') : '';
+  var txt = S.retrying ? head + wwdT('網路不穩，正在重試上傳（錄音照常進行）…', 'Network unstable, retrying upload (recording continues)…', 'Red inestable, reintentando la subida (la grabación continúa)…')
+    : head + wwdT('已存 ' + saved + ' 段音檔，等待上傳 ' + pend + ' 個', saved + ' parts saved, ' + pend + ' uploads waiting', saved + ' partes guardadas, ' + pend + ' subidas en espera');
   var el = wwdMtEl_('wwd-mt-upload'); if (el) el.textContent = txt;
 }
 
@@ -16168,7 +16246,7 @@ function wwdMtEnd_(auto){
     });
   };
   if (auto) return go();
-  wwdMtConfirm_(wwdT('確定要結束錄音嗎？結束後會自動轉成逐字稿並產生摘要。', 'End the recording? A transcript and summary will be made automatically.', '¿Terminar la grabación? Se creará automáticamente una transcripción y un resumen.'),
+  wwdMtConfirm_(wwdT('確定要結束錄音嗎？結束後音檔會存到 Drive，逐字稿和摘要交給 Meeting Minutes 處理。', 'End the recording? The audio is saved to Drive and Meeting Minutes makes the transcript and summary.', '¿Terminar la grabación? El audio se guarda en Drive y Meeting Minutes hace la transcripción y el resumen.'),
     wwdT('結束錄音', 'End recording', 'Terminar grabación'), wwdT('繼續錄音', 'Keep recording', 'Seguir grabando')).then(function(y){ if (y) go(); });
 }
 function wwdMtFinish_(attempt){
@@ -16177,7 +16255,7 @@ function wwdMtFinish_(attempt){
   wwdMtWaitCreated_().then(function(){
     if (!S.meetingId) { S.ending = false; return wwdMtProcFail_({ code: 'SERVER_ERROR' }, 'audio'); }
     return wwdMtWaitDrained_().then(function(){
-      var expected = {}; if (S.lastSeq) expected['1'] = S.lastSeq;
+      var expected = {}; Object.keys(S.segSeq || {}).forEach(function(k){ if (!S.segSaved[k]) expected[k] = S.segSeq[k]; });   // v64：已存好的段不用再檢查
       var endData = { meetingId: S.meetingId, expected: expected, durationMs: S.durationMs };
       if (S.capPayload) endData.captions = S.capPayload;   // v39：完整字幕逐字稿隨「結束錄音」送到伺服器（伺服器再轉給 Meeting Minutes）
       if (S.testMode) endData.test = true;
@@ -16187,7 +16265,13 @@ function wwdMtFinish_(attempt){
           return wwdMtFinish_(attempt + 1);
         }
         if (!res.ok) { S.ending = false; return wwdMtProcFail_(res, 'audio'); }
-        S.localStep = ''; S.st = { state: 'audio_saved', hasAudioSaved: true };
+        S.localStep = ''; S.st = { state: res.state === 'done' ? 'done' : 'audio_saved', hasAudioSaved: true };
+        if (res.state === 'done') {   // v64：音檔存好就完成；逐字稿／摘要由 Meeting Minutes 在背景處理
+          var id = S.meetingId;
+          wwdMtPaintProcess_();
+          wwdMtCall_('meeting.get', { meetingId: id }, function(g){ S.ending = false; if (!g.ok) return wwdMtProcFail_(g, 'handoff'); wwdMtShowResult_(g.meeting, S.openFrom || 'setup'); });
+          return;
+        }
         wwdMtRunProcess_();
       });
     });
@@ -16197,32 +16281,20 @@ function wwdMtFinish_(attempt){
 /* ---- 處理進度（轉逐字稿 → 摘要 → 文件）---- */
 function wwdMtSteps_(){
   return [
-    ['audio', wwdT('儲存音檔', 'Save the audio', 'Guardar el audio')],
-    ['stt', wwdT('轉成逐字稿', 'Transcribe', 'Transcribir')],
-    ['summary', wwdT('產生會議摘要', 'Write the summary', 'Redactar el resumen')],
-    ['doc', wwdT('存成文件並更新紀錄', 'Save documents and update the record', 'Guardar documentos y actualizar el registro')]
+    ['audio', wwdT('儲存音檔（每 6 分鐘一個檔）', 'Save the audio (one file per 6 minutes)', 'Guardar el audio (un archivo cada 6 minutos)')],
+    ['handoff', wwdT('交給 Meeting Minutes（逐字稿和摘要在背景處理）', 'Hand off to Meeting Minutes (transcript and summary run in the background)', 'Enviar a Meeting Minutes (transcripción y resumen en segundo plano)')]
   ];
 }
 function wwdMtStepStates_(){
   var S = wwdMt_, st = S.st || {}, out = {};
-  var order = ['audio', 'stt', 'summary', 'doc'];
   var audioDone = !!st.hasAudioSaved || st.state === 'done';
   out.audio = audioDone ? 'done' : 'pending';
-  out.stt = (st.hasTranscript || st.state === 'done') ? 'done' : 'pending';
-  out.summary = (st.hasSummary || st.state === 'done') ? 'done' : 'pending';
-  out.doc = st.state === 'done' ? 'done' : 'pending';
+  out.handoff = st.state === 'done' || st.status === 'saved' ? 'done' : 'pending';
   var active = '';
   if (S.localStep) active = S.localStep;
-  else if (st.state === 'transcribing') active = 'stt';
-  else if (st.state === 'summarizing') active = 'summary';
-  else if (st.state === 'saving') active = 'doc';
-  else if (st.state === 'audio_saved' && S.procInFlight) active = out.stt === 'done' ? (out.summary === 'done' ? 'doc' : 'summary') : 'stt';
-  if (active) out[active] = 'active';
-  if (S.procErr) {
-    var stage = S.procErr.stage === 'key' ? 'stt' : (S.procErr.stage || 'stt');
-    if (order.indexOf(stage) < 0) stage = 'stt';
-    out[stage] = 'error';
-  }
+  else if (audioDone && out.handoff !== 'done') active = 'handoff';
+  if (active && out[active] !== undefined) out[active] = 'active';
+  if (S.procErr) out[S.procErr.stage === 'audio' ? 'audio' : 'handoff'] = 'error';
   return out;
 }
 function wwdMtPaintProcess_(){
@@ -16249,8 +16321,8 @@ function wwdMtPaintProcess_(){
   } else {
     err.hidden = true; act.hidden = true;
     msg.textContent = S.localStep === 'audio'
-      ? wwdT('正在把錄音傳到伺服器並存進 Drive…（' + S.uploaded + ' 段已上傳，請不要關閉這個畫面）', 'Uploading the recording and saving it to Drive… (' + S.uploaded + ' parts uploaded; please keep this screen open)', 'Subiendo la grabación y guardándola en Drive… (' + S.uploaded + ' partes subidas; mantenga esta pantalla abierta)')
-      : wwdT('音檔已儲存。正在自動處理，請稍候（可能需要一兩分鐘）…', 'The audio is saved. Processing automatically; this can take a minute or two…', 'El audio está guardado. Procesando automáticamente; puede tardar uno o dos minutos…');
+      ? wwdT('正在把錄音傳到伺服器並存進 Drive…（已上傳 ' + S.uploaded + ' 個小檔，請不要關閉這個畫面）', 'Uploading the recording and saving it to Drive… (' + S.uploaded + ' pieces uploaded; please keep this screen open)', 'Subiendo la grabación y guardándola en Drive… (' + S.uploaded + ' partes subidas; mantenga esta pantalla abierta)')
+      : wwdT('音檔已儲存，正在交給 Meeting Minutes…', 'The audio is saved; handing off to Meeting Minutes…', 'El audio está guardado; enviando a Meeting Minutes…');
   }
   var back = wwdMtEl_('wwd-mt-back');
   if (back && S.screen === 'process') back.hidden = !S.procErr;
@@ -16382,9 +16454,10 @@ function wwdMtPaintResult_(){
     box.appendChild(ul);
   }
   function pairLi(li, it){ var p = wwdMtPair_(it); li.appendChild(document.createTextNode(p.main)); if (p.sub) li.appendChild(wwdMtMk_('small', '', p.sub)); }
-  var pendingSummary = !m.hasSummary && !!m.transcript;
+  var pendingSummary = !m.hasSummary && (!!m.transcript || !!(m.parts && m.parts.length) || !!m.hasAudioSaved);   // v64：音檔存好、摘要由 Meeting Minutes 處理
   if (pendingSummary) {
-    box.appendChild(wwdMtMk_('p', 'wwd-mt-note', wwdT('摘要由 Meeting Minutes 製作中（待補）；逐字稿已存。', 'The summary is being prepared by Meeting Minutes (pending); the transcript is saved.', 'El resumen lo prepara Meeting Minutes (pendiente); la transcripción está guardada.')));
+    box.appendChild(wwdMtMk_('p', 'wwd-mt-note', m.transcript ? wwdT('摘要由 Meeting Minutes 製作中（待補）；逐字稿已存。', 'The summary is being prepared by Meeting Minutes (pending); the transcript is saved.', 'El resumen lo prepara Meeting Minutes (pendiente); la transcripción está guardada.')
+      : wwdT('逐字稿和摘要由 Meeting Minutes 在背景處理（待補）；音檔已存。', 'Meeting Minutes makes the transcript and summary in the background (pending); the audio is saved.', 'Meeting Minutes hace la transcripción y el resumen en segundo plano (pendiente); el audio está guardado.')));
     var wh = m.webhookStatus || '';
     var whTxt = wh === 'sent' ? wwdT('已送到 Meeting Minutes。', 'Sent to Meeting Minutes.', 'Enviado a Meeting Minutes.')
       : (wh === 'failed' ? wwdT('送到 Meeting Minutes 失敗，可以按下面的按鈕重送。', 'Sending to Meeting Minutes failed; tap the button below to send again.', 'Falló el envío a Meeting Minutes; toque el botón para enviar de nuevo.')
@@ -16421,15 +16494,28 @@ function wwdMtPaintResult_(){
   section(wwdT('各店問題', 'Per-store issues', 'Problemas por sucursal'), sm.store_issues, function(li, it){ var p = wwdMtPair_(it); li.appendChild(document.createTextNode((it.store ? it.store + '：' : '') + p.main)); if (p.sub) li.appendChild(wwdMtMk_('small', '', p.sub)); });
   }
   var links = wwdMtMk_('div', 'wwd-mt-links');
-  [[m.audioUrl, wwdT('開啟音檔（Drive）', 'Open the audio (Drive)', 'Abrir el audio (Drive)')], [m.transcriptUrl, wwdT('開啟逐字稿文件', 'Open the transcript document', 'Abrir la transcripción')], [m.summaryUrl, wwdT('開啟摘要文件', 'Open the summary document', 'Abrir el documento del resumen')]].forEach(function(x){
-    var first = String(x[0] || '').split(' ')[0], u = wwdMtSafeUrl_(first);
+  function addSafeLink_(url, label, cls){
+    var u = wwdMtSafeUrl_(String(url || '').split(' ')[0]);
     if (!u) return;
-    var a = wwdMtMk_('a', '', x[1]); a.href = u; a.target = '_blank'; a.rel = 'noopener'; links.appendChild(a);
+    var a = wwdMtMk_('a', cls || '', label); a.href = u; a.target = '_blank'; a.rel = 'noopener'; links.appendChild(a);
+  }
+  addSafeLink_(m.audioUrl, wwdT('開啟音檔（Drive）', 'Open the audio (Drive)', 'Abrir el audio (Drive)'), '');
+  // v64（Todd 12/6 18:40）：不再顯示 app 自建的空「逐字稿文件」連結；有 Meeting Minutes（或舊列）的有效網址才顯示。summary_url＝會議紀錄。
+  addSafeLink_(m.transcriptUrl, wwdT('開啟逐字稿', 'Open the transcript', 'Abrir la transcripción'), 'wwd-mt-mm-transcript');
+  addSafeLink_(m.summaryUrl, wwdT('開啟會議紀錄', 'Open the meeting minutes', 'Abrir el acta'), 'wwd-mt-mm-minutes');
+  addSafeLink_(m.captionTxtUrl, wwdT('完整即時字幕（純文字檔）', 'Full live captions (text file)', 'Subtítulos completos (archivo de texto)'), 'wwd-mt-caption-txt');
+  // v64：每 6 分鐘一個音檔 → 列出每一段
+  if (m.parts && m.parts.length > 1) m.parts.forEach(function(g){
+    var u = wwdMtSafeUrl_(g.url); if (!u) return;
+    var a = wwdMtMk_('a', '', wwdT('第 ' + g.segment + ' 段音檔', 'Audio part ' + g.segment, 'Audio parte ' + g.segment) + (g.durationMs ? '（' + wwdMtMmss_(g.durationMs) + '）' : ''));
+    a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.className = 'wwd-mt-seglink'; links.appendChild(a);
   });
   if (links.children.length) box.appendChild(links);
   if (m.transcript) {
-    var d = wwdMtMk_('details', 'wwd-mt-trans'); d.appendChild(wwdMtMk_('summary', '', wwdT('逐字稿', 'Transcript', 'Transcripción')));
+    var d = wwdMtMk_('details', 'wwd-mt-trans'); d.appendChild(wwdMtMk_('summary', '', wwdT('即時字幕', 'Live captions', 'Subtítulos en vivo')));
     d.appendChild(wwdMtMk_('pre', '', m.transcript)); box.appendChild(d);
+  } else if (!wwdMtSafeUrl_(String(m.transcriptUrl || '').split(' ')[0])) {
+    box.appendChild(wwdMtMk_('p', 'wwd-mt-note wwd-mt-trans-pending', wwdT('逐字稿：待補', 'Transcript: pending', 'Transcripción: pendiente')));
   }
   var nb = wwdMtEl_('wwd-mt-new');
   if (nb) nb.textContent = S.resultFrom === 'records' ? wwdT('返回會議紀錄', 'Back to meeting records', 'Volver al registro de reuniones') : wwdT('開新的會議', 'New meeting', 'Nueva reunión');
@@ -16494,7 +16580,7 @@ function wwdMtPaintRecords_(){
     card.appendChild(wwdMtMk_('p', 'wwd-mt-rmeta', (r.date || '') + (r.startTime ? ' ' + r.startTime : '') + ' · ' + wwdMtStoreLabel_(r.storeId, r.store)));
     if (r.attendees) card.appendChild(wwdMtMk_('p', 'wwd-mt-rmeta', wwdT('與會者：', 'Attendees: ', 'Asistentes: ') + r.attendees));
     var links = wwdMtMk_('div', 'wwd-mt-rlinks');
-    [[r.audioUrl, wwdT('音檔', 'Audio', 'Audio'), 'audio'], [r.transcriptUrl, wwdT('逐字稿', 'Transcript', 'Transcripción'), 'transcript'], [r.summaryUrl, wwdT('摘要', 'Summary', 'Resumen'), 'summary']].forEach(function(x){
+    [[r.audioUrl, wwdT('音檔', 'Audio', 'Audio'), 'audio'], [r.transcriptUrl, wwdT('逐字稿', 'Transcript', 'Transcripción'), 'transcript'], [r.summaryUrl, wwdT('會議紀錄', 'Meeting minutes', 'Acta'), 'summary']].forEach(function(x){
       var u = wwdMtSafeUrl_(String(x[0] || '').split(' ')[0]);
       if (u) { var a = wwdMtMk_('a', '', x[1]); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-link', x[2]); links.appendChild(a); }
       else { var sp = wwdMtMk_('span', '', x[1] + '：' + wwdT('待補', 'pending', 'pendiente')); sp.setAttribute('data-link', x[2]); links.appendChild(sp); }
@@ -16512,14 +16598,14 @@ function wwdMtStopAll_(){
   var S = wwdMt_;
   wwdMtStopPoll_();
   wwdMtCapAbort_();
-  if (S.rec) { try { wwdMtStopRec_(S.rec); } catch (e) {} S.rec = null; }
+  if (S.rec) { S.rec.aborted = true; try { wwdMtStopRec_(S.rec); } catch (e) {} S.rec = null; }
   wwdMtWake_(false);
   S.ending = false; S.procInFlight = false;
 }
 function wwdMtPaintAll_(){
   var S = wwdMt_;
   var mx = wwdMtEl_('wwd-mt-maxnote');
-  if (mx) mx.textContent = wwdT('一場會議最長 ' + wwdMtMaxMin_() + ' 分鐘；結束前 ' + wwdMtWarnMin_() + ' 分鐘會提醒。錄音時請讓這個畫面保持開啟。', 'A meeting can be up to ' + wwdMtMaxMin_() + ' minutes; you get a warning ' + wwdMtWarnMin_() + ' minutes before the end. Keep this screen open while recording.', 'Una reunión puede durar hasta ' + wwdMtMaxMin_() + ' minutos; recibirá un aviso ' + wwdMtWarnMin_() + ' minutos antes del final. Mantenga esta pantalla abierta mientras graba.');
+  if (mx) mx.textContent = wwdT('一場會議最長 ' + wwdMtMaxMin_() + ' 分鐘（每 ' + Math.round(wwdMtSegMs_() / 60000) + ' 分鐘自動存一段，最多 ' + wwdMtMaxSegs_() + ' 段）；結束前 ' + wwdMtWarnMin_() + ' 分鐘會提醒，到 ' + wwdMtMaxMin_() + ' 分鐘自動結束。錄音時請讓這個畫面保持開啟。', 'A meeting can be up to ' + wwdMtMaxMin_() + ' minutes (saved automatically every ' + Math.round(wwdMtSegMs_() / 60000) + ' minutes, up to ' + wwdMtMaxSegs_() + ' parts); you get a warning ' + wwdMtWarnMin_() + ' minutes before the end and it stops at ' + wwdMtMaxMin_() + ' minutes. Keep this screen open while recording.', 'Una reunión puede durar hasta ' + wwdMtMaxMin_() + ' minutos (se guarda cada ' + Math.round(wwdMtSegMs_() / 60000) + ' minutos, hasta ' + wwdMtMaxSegs_() + ' partes); recibirá un aviso ' + wwdMtWarnMin_() + ' minutos antes y se detiene a los ' + wwdMtMaxMin_() + ' minutos. Mantenga esta pantalla abierta mientras graba.');
   var tm = wwdMtEl_('wwd-mt-timer-max'); if (tm) tm.textContent = '/ ' + wwdMtMmss_(wwdMtMaxMin_() * 60000);
   wwdMtPaintPeople_(); wwdMtPaintRecent_(); wwdMtPaintUpload_();
   if (S.screen === 'record') wwdMtPaintCap_();
