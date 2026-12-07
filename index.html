@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v69">
+<meta name="wwd-standalone" content="v70">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v69"></script>
+<script src="config.js?v=v70"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1580,9 +1580,16 @@ body.wwd-view-login::before,body.wwd-view-home::before{content:"";position:fixed
   #wwd-restaurant-audit-screen .wwd-ra-filters-v52>.wwd-ra-dd{min-height:40px;padding-top:3px;padding-bottom:3px}
 }
 /* v61：測試模式橫幅／密碼框（鏡射員工打卡） */
-.wwd-testbar{position:sticky;top:0;z-index:12050;background:#c62828;color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;padding-left:max(14px,var(--wwd-sal,0px));padding-right:max(14px,var(--wwd-sar,0px))}
-.wwd-testbar[hidden]{display:none!important}
-.wwd-testbar button{background:#fff;color:#c62828;border:0;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+/* v70（Todd 12/6 23:58）：頂端紅色橫幅（.wwd-testbar）整個拿掉（它擋住返回鍵）。測試模式改用：底部版本字紅色粗體＋「· 測試模式」、右下角小紅標籤、版本字下方的「離開測試模式」。 */
+body.wwd-dc-test #wwd-app-version,body.wwd-dc-test #wwd-login-version{color:#c62828!important;font-weight:800!important}
+.wwd-dc-test-suffix{white-space:pre}
+#wwd-test-tag{position:fixed;right:max(8px,var(--wwd-sar,0px));bottom:calc(var(--wwd-sab,0px) + 8px);z-index:12500;pointer-events:none;-webkit-user-select:none;user-select:none;background:#c62828;color:#fff;font-size:11px;line-height:1.2;font-weight:800;letter-spacing:.04em;padding:3px 8px;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+#wwd-test-tag[hidden]{display:none!important}
+#wwd-test-exit-row,#wwd-test-exit-login-row{display:flex;justify-content:center;margin:0 auto}
+#wwd-test-exit-row[hidden],#wwd-test-exit-login-row[hidden]{display:none!important}
+body.wwd-view-login>#wwd-test-exit-row{display:none!important}
+#wwd-test-exit-login-row{justify-content:flex-start}
+.wwd-test-exit-btn{min-height:44px;box-sizing:border-box;background:transparent;color:#c62828;border:1px solid #c62828;border-radius:8px;padding:0 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #wwd-test-modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:13000;padding:20px}
 #wwd-test-modal[hidden]{display:none!important}
 #wwd-test-modal .wwd-test-box{background:#fff;border-radius:14px;padding:16px;width:100%;max-width:340px}
@@ -1815,8 +1822,9 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </style>
 </head>
 <body class="wwd-view-login">
-<div class="wwd-testbar" id="wwd-testbar" hidden><span id="wwd-testbar-text">測試模式</span><button type="button" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
-<p id="wwd-app-version">版本 v69 · 2026-12-06</p>
+<p id="wwd-app-version">版本 v70 · 2026-12-07</p>
+<div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
+<div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
   <div class="wwd-test-box">
     <h2 id="wwd-test-title" data-i18n-en="Test mode" data-i18n-es="Modo de prueba">測試模式</h2>
@@ -1864,9 +1872,10 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v69</p>
+      <p class="wwd-app-version" id="wwd-login-version">v70</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
+    <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
     <div id="wwd-store-wrap" hidden>
       <label for="wwd-store-select" data-i18n-en="Store" data-i18n-es="Sucursal">店別</label>
@@ -1893,6 +1902,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <div class="wwd-home-store-box">
       <label data-i18n-en="Store" data-i18n-es="Sucursal">店別</label>
       <p class="wwd-check-inspector" id="wwd-home-store"></p>
+      <select id="wwd-home-store-test" hidden aria-label="店別（測試模式）" data-i18n-en-aria-label="Store (test mode)" data-i18n-es-aria-label="Sucursal (modo de prueba)"></select>
       <p class="wwd-check-geo" id="wwd-home-geo"></p>
     </div>
     </div>
@@ -2425,6 +2435,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
               <option value="" data-i18n-en="Choose a store" data-i18n-es="Elija una sucursal">請選擇門市</option>
               <option value="plano">Plano 1505</option>
               <option value="lewisville">Lewisville 2505</option>
+              <option value="fortworth">Fort Worth 3840</option>
             </select>
           </div>
           <div id="wwd-nc-test-date-box" hidden>
@@ -3042,6 +3053,7 @@ function isSupervisorRole_(){
 function applySessionHomeItems_(res){
   if (res && res.homeItems && res.homeItems.length) wwdHomeItems_ = res.homeItems.slice();
   else wwdHomeItems_ = null;
+  try { if (typeof wwdMtResumeOnce_ === 'function') wwdMtResumeOnce_(); } catch (eR) {}   // v70：打開 app 時補完上次沒做完的會議
 }
 
 function allowedHomeItems_(){
@@ -3911,6 +3923,7 @@ function setLang(l){
     if (typeof rerenderRestaurantAuditVisible_ === 'function' && wwdRestaurantAuditRows_) rerenderRestaurantAuditVisible_();
   } catch (eRa) {}
   if (typeof wwdLocalizeDom_ === 'function') wwdLocalizeDom_(document.body);
+  if (typeof dcTestPaintVersionUi_ === 'function') dcTestPaintVersionUi_(typeof isDcTestMode_ === 'function' && isDcTestMode_());   // v70：測試模式的版本字尾、小標籤跟著語言
 }
 
 /** v34b-local：把檢查項目／照片欄的三語標籤也放進字典（伺服器回傳的報表項目名稱用得到）。 */
@@ -4064,7 +4077,7 @@ function wwdLeaveXlbStore_(){
   var st = wwdXlbStash_ || {};
   wwdXlbStash_ = null;
   wwdStoreId = st.id || '';
-  wwdStoreLocked = !!st.locked;
+  wwdStoreLocked = !!st.locked && !(typeof isDcTestMode_ === 'function' && isDcTestMode_());   // v70
   wwdStoreSource = st.source || '';
   if (sel) sel.classList.remove('wwd-store-missing');
   setStoreControl_('wwd-check-store', 'wwd-check-store-ro', wwdStoreId, wwdStoreLocked);
@@ -4175,9 +4188,10 @@ function setSelectedStore(id, auto, fromMenu){
     if (auto && id && wwdXlbStash_) { wwdXlbStash_.id = id; wwdXlbStash_.locked = true; wwdXlbStash_.source = 'GPS 定位'; }
     return;
   }
+  if (auto && id && typeof isDcTestMode_ === 'function' && isDcTestMode_() && wwdStoreId && wwdStoreSource === '選單選擇' && id !== wwdStoreId) return;   // v70：測試模式手選的店，GPS 不會蓋掉
   var prevId = wwdStoreId || '';
   wwdStoreId = id;
-  wwdStoreLocked = !!(auto && id);
+  wwdStoreLocked = !!(auto && id) && !(typeof isDcTestMode_ === 'function' && isDcTestMode_());   // v70：測試模式不鎖店別
   if (!id) {
     wwdStoreSource = '';
   } else if (auto) {
@@ -4257,6 +4271,12 @@ function paintHome(){
   }
   var geoEl = document.getElementById('wwd-home-geo');
   if (geoEl) geoEl.textContent = geoSummaryText();
+  var hst = document.getElementById('wwd-home-store-test');   // v70：測試模式才出現的主畫面店別下拉
+  if (hst) {
+    var tOn = isDcTestMode_();
+    hst.hidden = !tOn;
+    if (tOn) { dcTestUnlockStoreSelect_(hst, { placeholder: wwdT('請選擇店別', 'Please select a store', 'Seleccione una sucursal'), pre: selectedStoreId() }); hst.value = selectedStoreId() || ''; }
+  }
   applyHomeMenuVisibility_();
 }
 
@@ -9056,6 +9076,9 @@ var wwdNcGpsBound_ = false;
 
 /* ===== v61：測試模式（5 下頁尾）、集合結果篩選列、集合紀錄唯讀報告 ===== */
 var DC_TEST_LS = 'wwd_dc_test_token';
+/* v70（Todd 12/6 23:58）：測試模式只在「這一次開著的頁面」有效。通行證只放記憶體（dcTestTokenValue_），絕不寫 localStorage／sessionStorage。
+ * App 一載入、任何東西讀它之前，先把舊版留在手機上的 localStorage 通行證刪掉 → 舊手機也從一般模式開始。伺服器 12 小時效期不變。 */
+try { localStorage.removeItem(DC_TEST_LS); } catch (eLs) {}
 var DC_TEST_TAP_WINDOW_MS = 3000;
 var DC_TEST_TAP_NEED = 5;
 var dcTestTokenValue_ = '';
@@ -9087,16 +9110,12 @@ function dcTestTokenExpired_(tok){
 /** 清掉權杖並把畫面切回一般模式（隱藏「測試模式」橫條）。不改別的。 */
 function dcTestDropToken_(why){
   dcTestTokenValue_ = '';
-  try { localStorage.removeItem(DC_TEST_LS); } catch (e) {}
   if (dcTestDropping_) return;
   dcTestDropping_ = true;
   try { if (typeof applyDcTestModeUi_ === 'function') applyDcTestModeUi_(); }
   finally { dcTestDropping_ = false; }
 }
 function dcTestToken_(){
-  if (!dcTestTokenValue_) {
-    try { dcTestTokenValue_ = localStorage.getItem(DC_TEST_LS) || ''; } catch (e) { dcTestTokenValue_ = ''; }
-  }
   if (dcTestTokenValue_ && dcTestTokenExpired_(dcTestTokenValue_)) { dcTestDropToken_('expired'); return ''; }
   return dcTestTokenValue_;
 }
@@ -9125,11 +9144,7 @@ function dcTestValidateAtLoad_(force){
 }
 function isDcTestMode_(){ return !!dcTestToken_(); }
 function setDcTestToken_(tok){
-  dcTestTokenValue_ = String(tok || '');
-  try {
-    if (dcTestTokenValue_) localStorage.setItem(DC_TEST_LS, dcTestTokenValue_);
-    else localStorage.removeItem(DC_TEST_LS);
-  } catch (e) {}
+  dcTestTokenValue_ = String(tok || '');   // v70：只放記憶體
   applyDcTestModeUi_();
 }
 function exitDcTestMode_(){
@@ -9139,10 +9154,125 @@ function exitDcTestMode_(){
   if (typeof wwdNcIsOnPage_ === 'function' && wwdNcIsOnPage_()) startNightlyGps_();
 }
 
+/* ===== v70 item 5：測試模式 → 所有店別下拉都可手選（三間店；原本有「全部」的保留）。不鎖 GPS／角色；測試的店別不存 localStorage。 ===== */
+var dcTestStoreStash_ = null;     // 進測試模式時，若店別是被 GPS 鎖住的，先記下來；離開測試模式還原
+var dcTestStoreUiOn_ = false;
+function storePickerOpen_(){ return isOwnerRole_() || isDcTestMode_(); }
+function dcTestStoreList_(includeAll){
+  var out = STORES.map(function(st){ return { id: st.id, name: st.shortName || st.name }; });
+  if (includeAll) out.push({ id: 'all', name: wwdT('全部店', 'All stores', 'Todas las sucursales') });
+  return out;
+}
+/** 重建選項（保留目前值，沒有就用 pre）、解除 disabled／hidden。opts: {includeAll, pre, placeholder, stores, allLabel} */
+function dcTestUnlockStoreSelect_(sel, opts){
+  if (!sel) return;
+  opts = opts || {};
+  var keep = sel.value;
+  var list = opts.stores && opts.stores.length ? opts.stores.slice() : dcTestStoreList_(false);
+  var seen = {}; list.forEach(function(x){ seen[x.id] = 1; });
+  dcTestStoreList_(false).forEach(function(x){ if (!seen[x.id]) list.push(x); });
+  sel.innerHTML = '';
+  function add(v, t){ var o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); }
+  if (opts.placeholder != null) add('', opts.placeholder);
+  list.forEach(function(x){ if (x.id !== 'all') add(x.id, x.name); });
+  if (opts.includeAll) add('all', opts.allLabel || wwdT('全部店', 'All stores', 'Todas las sucursales'));
+  var want = keep || opts.pre || '';
+  var has = Array.prototype.some.call(sel.options, function(o){ return o.value === want; });
+  sel.value = has ? want : (opts.placeholder != null ? '' : (sel.options[0] ? sel.options[0].value : ''));
+  sel.disabled = false; sel.hidden = false;
+}
+/** 測試模式開／關時，把各頁的店別下拉同步成「可手選」或回到原本規則。 */
+function dcTestSyncStorePickers_(on){
+  on = !!on;
+  if (!on && !dcTestStoreUiOn_) return;   // 從沒開過就不用還原
+  dcTestStoreUiOn_ = on;
+  if (on) {
+    if (wwdStoreLocked && !dcTestStoreStash_ && !wwdXlbActive_) {
+      dcTestStoreStash_ = { id: wwdStoreId, locked: true };
+      setSelectedStore(wwdStoreId, false, true);   // 測試模式不鎖：改成可選（來源改成「選單選擇」）
+    }
+  } else if (dcTestStoreStash_) {
+    var st = dcTestStoreStash_; dcTestStoreStash_ = null;
+    if (!wwdXlbActive_) setSelectedStore(st.id, !!st.locked, !st.locked);   // 還原成 GPS 鎖定的店
+  }
+  try { if (typeof paintHome === 'function') paintHome(); } catch (e1) {}
+  try { if (typeof syncRecordsStoreFilter_ === 'function') syncRecordsStoreFilter_(); } catch (e2) {}
+  try { if (typeof paintServerTipsChrome_ === 'function') paintServerTipsChrome_(); } catch (e3) {}
+  try { if (wwdMt_ && wwdMt_.perms && typeof wwdMtFillStore_ === 'function' && wwdMt_.screen !== 'record' && !wwdMt_.ending) wwdMtFillStore_(); } catch (e4) {}
+  try {
+    var dsel = document.getElementById('wwd-dash-store');
+    if (dsel && dsel.options.length && typeof fillDashStoreSelect_ === 'function') fillDashStoreSelect_(wwdDashStores_, dsel.value);
+  } catch (e5) {}
+  try { dcTestFillNcTestStore_(); } catch (e6) {}
+}
+function dcTestFillNcTestStore_(){
+  var sel = document.getElementById('wwd-nc-test-store');
+  if (!sel) return;
+  var keep = sel.value;
+  sel.innerHTML = '';
+  var ph = document.createElement('option'); ph.value = ''; ph.setAttribute('data-i18n-en', 'Choose a store'); ph.setAttribute('data-i18n-es', 'Elija una sucursal'); ph.textContent = '請選擇門市'; sel.appendChild(ph);
+  dcTestStoreList_(false).forEach(function(x){ var o = document.createElement('option'); o.value = x.id; o.textContent = (x.id === 'plano' ? 'Plano 1505' : x.id === 'lewisville' ? 'Lewisville 2505' : 'Fort Worth 3840'); sel.appendChild(o); });
+  sel.value = keep && storeById(keep) ? keep : '';
+}
+/** v70：Totals 測試模式可選的店別（Fort Worth 的 PDF 資料夾可能還沒有 → 伺服器會回「找不到」，畫面顯示清楚的訊息，不卡住）。 */
+function dcTestTotalsStoreOk_(id){ return id === 'plano' || id === 'lewisville' || id === 'fortworth'; }
+/** v70：目前版本字（'v70'）：從登入畫面的版本字第一個文字節點取；沒有就從底部版本字取。 */
+function dcTestVerShort_(){
+  var ids = ['wwd-login-version', 'wwd-app-version'];
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    if (!el) continue;
+    var tn = el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.nodeValue : el.textContent;
+    var m = /v\d+[a-z]*/i.exec(String(tn || ''));
+    if (m) return m[0];
+  }
+  return '';
+}
+/** v70：把右下角小標籤放在「最上面那條底部列（分頁列／送出列）」的正上方；沒有底部列就貼著 iPhone 安全區上方。只改位置，不接收點擊。 */
+function dcTestPlaceTag_(){
+  var tag = document.getElementById('wwd-test-tag');
+  if (!tag || tag.hidden) return;
+  var vh = window.innerHeight || document.documentElement.clientHeight || 0, top = vh, i;
+  var list = document.querySelectorAll('.wwd-ios-tabbar,.wwd-ci-tabbar,.wwd-v46-tabbar,.wwd-v46-submit-foot');
+  for (i = 0; i < list.length; i++) {
+    var e = list[i];
+    if (e.hidden || !e.getClientRects().length) continue;
+    var cs = getComputedStyle(e);
+    if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+    var r = e.getBoundingClientRect();
+    if (r.height > 0 && r.bottom > vh - 240 && r.top < top) top = r.top;
+  }
+  tag.style.bottom = (top < vh) ? Math.round(vh - top + 6) + 'px' : '';
+}
+/** v70：測試模式的畫面：底部版本字（#wwd-app-version、#wwd-login-version）紅色粗體＋「· 測試模式」；右下角小標籤；「離開測試模式」按鈕。沒有頂端橫幅。 */
+function dcTestPaintVersionUi_(on){
+  on = !!on;
+  if (document.body) document.body.classList.toggle('wwd-dc-test', on);
+  var ids = ['wwd-app-version', 'wwd-login-version'], i;
+  for (i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    if (!el) continue;
+    var sp = el.querySelector('.wwd-dc-test-suffix');
+    if (on) {
+      if (!sp) { sp = document.createElement('span'); sp.className = 'wwd-dc-test-suffix'; el.appendChild(sp); }
+      var txt = ' · ' + wwdT('測試模式', 'Test mode', 'Modo de prueba');
+      if (sp.textContent !== txt) sp.textContent = txt;
+    } else if (sp && sp.parentNode) sp.parentNode.removeChild(sp);
+  }
+  var r1 = document.getElementById('wwd-test-exit-row'), r2 = document.getElementById('wwd-test-exit-login-row');
+  if (r1) r1.hidden = !on;
+  if (r2) r2.hidden = !on;
+  var tag = document.getElementById('wwd-test-tag');
+  if (tag) {
+    tag.hidden = !on;
+    if (on) { var v = dcTestVerShort_(); tag.textContent = wwdT(v + ' 測試', v + ' Test', v + ' Prueba'); }
+  }
+  if (on) dcTestPlaceTag_();
+}
 function applyDcTestModeUi_(){
   var on = isDcTestMode_();
-  var bar = document.getElementById('wwd-testbar');
-  if (bar) bar.hidden = !on;
+  dcTestPaintVersionUi_(on);
+  dcTestSyncStorePickers_(on);
   var gpsBox = document.getElementById('wwd-nc-gps-box');
   var testBox = document.getElementById('wwd-nc-test-store-box');
   var dateBox = document.getElementById('wwd-nc-test-date-box');
@@ -9226,7 +9356,7 @@ function nightlyDateCheckSubmitted_(storeId, ymd, cb){
 function nightlyTestStoreIdSelected_(){
   var sel = document.getElementById('wwd-nc-test-store');
   var id = sel && String(sel.value || '').trim();
-  return (id === 'plano' || id === 'lewisville') ? id : '';
+  return dcTestTotalsStoreOk_(id) ? id : '';
 }
 function nightlyLeaveTestDate_(){
   var today = nightlyTodayYmd_();
@@ -9269,13 +9399,13 @@ function nightlyTestCheckSelectedStore_(){
   g.gen += 1;
   var gen = g.gen;
   g.lat = null; g.lng = null; g.accuracy = null; g.at = Date.now();
-  if (id !== 'plano' && id !== 'lewisville') {
+  if (!dcTestTotalsStoreOk_(id)) {
     g.status = 'idle'; g.check = 'idle'; g.storeId = ''; g.storeName = ''; g.fileName = ''; g.message = ''; g.logStatus = 'none'; g.noticeAt = '';
     nightlyAnalyzeSectionReset_(); g.shownStore = '';
     paintNightlyAnalyze_();
     return;
   }
-  var name = id === 'plano' ? 'Plano 1505' : 'Lewisville 2505';
+  var name = id === 'plano' ? 'Plano 1505' : (id === 'fortworth' ? 'Fort Worth 3840' : 'Lewisville 2505');
   g.status = 'checking'; g.check = 'checking'; g.storeId = id; g.storeName = name; g.fileName = ''; g.message = ''; g.logStatus = 'none'; g.noticeAt = '';
   if (g.shownStore !== id) nightlyAnalyzeSectionReset_();   // v69：換店 → 狀態區整個清空（舊店的等待回覆已作廢）
   g.check = 'checking'; g.shownStore = id;
@@ -9385,12 +9515,17 @@ function bindDcTestMode_(){
     el.dataset.wwdTestBound = '1';
     el.addEventListener('click', onDcFooterTap_);
   }
+  var hstSel = document.getElementById('wwd-home-store-test');
+  if (hstSel && !hstSel.dataset.wwdBound) { hstSel.dataset.wwdBound = '1'; hstSel.addEventListener('change', function(){ setSelectedStore(hstSel.value, false, true); }); }
   var ok = document.getElementById('wwd-test-ok');
   if (ok && !ok.dataset.wwdBound) { ok.dataset.wwdBound = '1'; ok.addEventListener('click', submitDcTestPasscode_); }
   var cancel = document.getElementById('wwd-test-cancel');
   if (cancel && !cancel.dataset.wwdBound) { cancel.dataset.wwdBound = '1'; cancel.addEventListener('click', closeDcTestModal_); }
-  var exitBtn = document.getElementById('wwd-test-exit');
-  if (exitBtn && !exitBtn.dataset.wwdBound) { exitBtn.dataset.wwdBound = '1'; exitBtn.addEventListener('click', exitDcTestMode_); }
+  ['wwd-test-exit', 'wwd-test-exit-login'].forEach(function(xid){
+    var exitBtn = document.getElementById(xid);
+    if (exitBtn && !exitBtn.dataset.wwdBound) { exitBtn.dataset.wwdBound = '1'; exitBtn.addEventListener('click', exitDcTestMode_); }
+  });
+  window.addEventListener('resize', dcTestPlaceTag_);
   var pass = document.getElementById('wwd-test-pass');
   if (pass && !pass.dataset.wwdBound) {
     pass.dataset.wwdBound = '1';
@@ -9578,8 +9713,8 @@ function nightlyStoreId_(){
   if (isDcTestMode_()) {
     var sel = document.getElementById('wwd-nc-test-store');
     var id = sel && String(sel.value || '').trim();
-    if (id === 'plano' || id === 'lewisville') return id;
-    return (wwdNcGps_.status === 'matched' && (wwdNcGps_.storeId === 'plano' || wwdNcGps_.storeId === 'lewisville')) ? wwdNcGps_.storeId : '';
+    if (dcTestTotalsStoreOk_(id)) return id;
+    return (wwdNcGps_.status === 'matched' && dcTestTotalsStoreOk_(wwdNcGps_.storeId)) ? wwdNcGps_.storeId : '';
   }
   return (wwdNcGps_.status === 'matched' && wwdNcGps_.storeId) ? wwdNcGps_.storeId : '';
 }
@@ -13977,7 +14112,11 @@ function wwdApiNetErr_(){
 }
 function wwdApiCall_(method, args, onOk, onErr){
   var body;
-  try { body = JSON.stringify({ api: 'dc', v: 1, method: method, args: args || [] }); } catch (e0) { onErr(e0); return; }
+  try {
+    var reqObj = { api: 'dc', v: 1, method: method, args: args || [] };
+    if (typeof isDcTestMode_ === 'function' && isDcTestMode_() && method !== 'unlockTestMode' && method !== 'validateTestToken') reqObj.testToken = dcTestToken_();   // v70：測試模式的請求帶權杖（頂層）→ 伺服器才放行「選任一家店」
+    body = JSON.stringify(reqObj);
+  } catch (e0) { onErr(e0); return; }
   var done = false;
   function ok(v){ if (!done) { done = true; onOk(v); } }
   function bad(e){ if (!done) { done = true; onErr(e); } }
@@ -14392,7 +14531,7 @@ function fillDashStoreSelect_(stores, selected){
     html += '<option value="' + escapeHtml(id) + '"' + (sel ? ' selected' : '') + '>' + escapeHtml(stores[i].shortName || stores[i].store || id) + '</option>';
   }
   el.innerHTML = html;
-  if (!wwdDashScope_.all && wwdDashScope_.storeId) {
+  if (!wwdDashScope_.all && wwdDashScope_.storeId && !isDcTestMode_()) {
     el.value = wwdDashScope_.storeId;
     el.disabled = true;
   } else {
@@ -15057,8 +15196,9 @@ function paintServerTipsChrome_(){
   var storeWrap = document.getElementById('wwd-tips-store-wrap');
   var storeName = document.getElementById('wwd-tips-store-name');
   var storeSel = document.getElementById('wwd-tips-store');
-  if (isOwnerRole_()) {
+  if (storePickerOpen_()) {
     if (storeWrap) storeWrap.hidden = false;
+    if (storeSel) storeSel.disabled = false;
     if (storeName) storeName.hidden = true;
     if (storeSel && !storeSel.value) storeSel.value = 'plano';
   } else {
@@ -15234,7 +15374,7 @@ function paintServerTipsResults_(res){
     var label = document.getElementById('wwd-tips-period-label');
     if (label) label.textContent = res.period.label || tipPeriodLabel_(res.period.start, res.period.end);
   }
-  if (res && res.store && !isOwnerRole_()) {
+  if (res && res.store && !storePickerOpen_()) {
     var storeName = document.getElementById('wwd-tips-store-name');
     var storeLabel = (res.store.store || res.store.name || '').trim();
     if (storeName && storeLabel) {
@@ -15447,7 +15587,7 @@ function loadServerTipsSummary_(){
   var period = wwdTipsPeriod_ || defaultTipPeriod_();
   if (!period) { setServerTipsStatus_('期間不正確', true); return; }
   var payload = { year: period.year, month: period.month, half: period.half, start: period.start, end: period.end };
-  if (isOwnerRole_()) {
+  if (storePickerOpen_()) {
     var sel = document.getElementById('wwd-tips-store');
     payload.storeId = (sel && sel.value) || 'plano';
   }
@@ -15564,7 +15704,7 @@ function fillRecordsStoreOptions_(){
 function syncRecordsStoreFilter_(){
   var wrap = document.getElementById('wwd-records-store-wrap');
   var sel = document.getElementById('wwd-records-store');
-  var owner = isOwnerRole_();
+  var owner = storePickerOpen_();   // v70：測試模式也可選店
   if (wrap) wrap.hidden = !owner;
   if (sel) {
     sel.disabled = !owner;
@@ -15598,7 +15738,7 @@ function recordsFilterOpts_(){
   var opts = { type: wwdRecordsType_ || 'morning', limit: 50 };
   if (fromEl && fromEl.value) opts.from = fromEl.value;
   if (toEl && toEl.value) opts.to = toEl.value;
-  if (isOwnerRole_() && storeEl && storeEl.value) opts.storeId = storeEl.value;
+  if (storePickerOpen_() && storeEl && storeEl.value) opts.storeId = storeEl.value;
   return opts;
 }
 function loadCheckRecords_(){
@@ -16121,7 +16261,7 @@ var WWD_MT_FATAL = { TOO_LONG: 1, NOT_DRAFT: 1, FORBIDDEN: 1, NOT_FOUND: 1, BAD_
 var wwdMt_ = { perms: null, people: [], peopleState: '', checked: {}, screen: 'setup', tab: 'record', meetingId: '', meeting: null, st: null,
   rec: null, queue: [], sent: {}, uploading: false, uploaded: 0, lastSeq: 0, mime: '', ending: false, creating: false, createP: null,
   poll: 0, procInFlight: false, procErr: null, recent: [], records: null, resultFrom: 'setup', micErr: null, fgLost: false, durationMs: 0,
-  retrying: false, backoff: 0, retryTimer: 0, onDrained: null, countdownLeft: null, wake: null, localStep: '', recordsMonth: '', cap: null, capPayload: null, testMode: false, transcribed: [], sttTimer: 0 };
+  retrying: false, backoff: 0, retryTimer: 0, onDrained: null, countdownLeft: null, wake: null, localStep: '', recordsMonth: '', cap: null, capPayload: null, testMode: false, transcribed: [], sttTimer: 0, tailDefer: false, bgTimer: 0 };
 
 function wwdMtEl_(id){ return document.getElementById(id); }
 function wwdMtPad_(n){ return (n < 10 ? '0' : '') + n; }
@@ -16603,6 +16743,7 @@ function wwdMtRefreshPerms_(){
     S.perms = res.perms;
     wwdMtApplyTiming_(res.perms);
     S.testMode = (typeof isDcTestMode_ === 'function' && isDcTestMode_());
+    wwdMtFillStore_();   // v70：測試模式開／關後，店別下拉跟著換規則
     wwdMtPaintAll_();
   });
 }
@@ -16630,6 +16771,7 @@ function showMeeting_(){
   if (!canOpenHomeItem_('weekly_meeting')) { showHome(); return; }
   wwdMtBind_();
   var S = wwdMt_;
+  wwdMtResumeOnce_();
   if (S.screen === 'record' || S.ending) { setView_('meeting'); return; }
   S.perms = null; S.people = []; S.peopleState = 'loading'; S.micErr = null; S.records = null;
   setView_('meeting');
@@ -16661,6 +16803,10 @@ function wwdMtFillStore_(){
   var sel = wwdMtEl_('wwd-mt-store'), P = wwdMt_.perms;
   if (!sel || !P) return;
   var keep = sel.value;
+  if (typeof isDcTestMode_ === 'function' && isDcTestMode_()) {   // v70：測試模式 → 三間店都可手選（owner 原本有的「全部店」保留；非 owner 沒有）
+    dcTestUnlockStoreSelect_(sel, { stores: (P.stores || []).map(function(x){ return { id: x.id, name: x.name }; }), includeAll: !!P.isOwner, allLabel: wwdMtStoreLabel_('all'), pre: keep || (typeof selectedStoreId === 'function' ? selectedStoreId() : '') || P.storeId || '' });
+    return;
+  }
   sel.innerHTML = '';
   var stores = P.stores || [];
   if (P.isOwner) {
@@ -16966,7 +17112,7 @@ function wwdMtStart_(){
     S.starting = false;
     S.queue = []; S.sent = {}; S.uploaded = 0; S.lastSeq = 0; S.ending = false; S.fgLost = false; S.countdownLeft = null; S.warned = false; S.procErr = null; S.localStopped = false;
     S.meetingId = ''; S.meeting = null; S.st = null; S.creating = true; S.durationMs = 0; S.retrying = false; S.backoff = 0;
-    S.segSeq = {}; S.segSaved = {}; S.segFailed = {};
+    S.segSeq = {}; S.segSaved = {}; S.segFailed = {}; S.tailDefer = false; S.lastError = ''; clearTimeout(S.bgTimer);
     var rec = { stream: stream, mime: mime || '', mimeWanted: mime || '', startedAt: Date.now(), state: 'recording', maxMs: maxMs, chunkMs: P.chunkMs || 30000, segs: [], cur: null, aborted: false };
     try { wwdMtNewSeg_(rec, 1); } catch (e) { stream.getTracks().forEach(function(t){ t.stop(); }); wwdMtShowMicError_(e); return; }
     rec.mime = rec.cur.mime; rec.mimeWanted = rec.cur.mr.mimeType || mime || '';
@@ -17131,19 +17277,26 @@ function wwdMtPump_(){
   if (!S.meetingId || S.uploading) { wwdMtPaintUpload_(); return; }
   if (!S.queue.length) { wwdMtPaintUpload_(); if (S.onDrained) { var f = S.onDrained; S.onDrained = null; f(); } return; }
   var item = S.queue[0];
+  if (S.tailDefer) {   // v70：結束後只等小檔（meeting.chunk）都傳完；剩下的 meeting.segment 交給 meeting.finish 在背景做
+    var ci = -1;
+    for (var qi = 0; qi < S.queue.length; qi++) if (S.queue[qi].kind !== 'seg') { ci = qi; break; }
+    if (ci < 0) { wwdMtPaintUpload_(); if (S.onDrained) { var f2 = S.onDrained; S.onDrained = null; f2(); } return; }
+    item = S.queue[ci];
+  }
   S.uploading = true; wwdMtPaintUpload_();
   if (item.kind === 'seg') { wwdMtSendSeg_(item); return; }
   wwdMtBlobToB64_(item.blob).then(function(b64){
     wwdMtCall_('meeting.chunk', { meetingId: S.meetingId, segment: item.segment, seq: item.seq, mime: item.mime, data: b64, elapsedMs: item.elapsedMs }, function(res){
       S.uploading = false;
-      if (res.ok) { S.queue.shift(); S.uploaded++; S.retrying = false; S.backoff = 0; S.retryCode = ''; }
-      else if (WWD_MT_FATAL[res.code]) { S.queue.shift(); S.lastError = res.code; }
+      if (res.ok) { wwdMtQueueRemove_(item); S.uploaded++; S.retrying = false; S.backoff = 0; S.retryCode = ''; }
+      else if (WWD_MT_FATAL[res.code]) { wwdMtQueueRemove_(item); S.lastError = res.code; }
       else { S.retrying = true; S.retryCode = res.code || ''; S.backoff = Math.min(15000, (S.backoff || 1000) * 2); clearTimeout(S.retryTimer); S.retryTimer = setTimeout(wwdMtPump_, S.backoff); wwdMtPaintUpload_(); return; }
       wwdMtPaintUpload_();
       wwdMtPump_();
     });
-  }, function(){ S.uploading = false; S.queue.shift(); wwdMtPump_(); });
+  }, function(){ S.uploading = false; wwdMtQueueRemove_(item); wwdMtPump_(); });
 }
+function wwdMtQueueRemove_(item){ var q = wwdMt_.queue, i = q.indexOf(item); if (i >= 0) q.splice(i, 1); }
 /** v64：把一段存成 Drive 音檔（meeting.segment）。缺小檔 → 先補送再重試；網路錯誤 → 退避重試（錄音照常進行，不會被卡住）。 */
 function wwdMtSendSeg_(item){
   var S = wwdMt_;
@@ -17177,20 +17330,53 @@ function wwdMtWaitDrained_(){
     S.onDrained = res; wwdMtPump_();
   });
 }
+/** v70：只等到「所有小檔都回 ok」（剩下的只有整段存檔 kind:'seg' 也算到了）。 */
+function wwdMtWaitChunksSent_(){
+  var S = wwdMt_;
+  return new Promise(function(res){
+    S.tailDefer = true;
+    if (!S.uploading && !S.queue.some(function(x){ return x.kind !== 'seg'; })) return res();
+    S.onDrained = res; wwdMtPump_();
+  });
+}
 function wwdMtWaitCreated_(){
   var S = wwdMt_;
   return new Promise(function(res){
     (function chk(){ if (S.meetingId || !S.creating) return res(); setTimeout(chk, 150); })();
   });
 }
+/** v70（Todd 12/6 23:59）：處理頁「儲存音檔」這一步的真實進度（只讀現有狀態，不改上傳行為）。
+ *  總數 M ＝ 已傳完的小檔數 ＋ 佇列裡還沒傳的小檔數（正在傳的那一個還在佇列最前面，只算一次）；整段存檔（kind:'seg'）不算小檔，另外用「正在存第 N 段」顯示。 */
+function wwdMtUpProgress_(){
+  var S = wwdMt_, q = S.queue || [], left = 0, i;
+  for (i = 0; i < q.length; i++) if (q[i].kind !== 'seg') left++;
+  var cur = q[0], segNo = (cur && cur.kind === 'seg' && (S.uploading || S.retrying)) ? cur.segment : 0;
+  return { done: S.uploaded || 0, total: (S.uploaded || 0) + left, left: left, segNo: segNo, queued: q.length, uploading: !!S.uploading };
+}
+function wwdMtAudioMsg_(){
+  var S = wwdMt_, p = wwdMtUpProgress_();
+  var head = wwdT('正在把錄音傳到伺服器並存進 Drive…', 'Uploading the recording and saving it to Drive… ', 'Subiendo la grabación y guardándola en Drive… ');
+  var cnt = wwdT('已傳 ' + p.done + '／' + p.total + ' 個小檔', p.done + ' of ' + p.total + ' pieces uploaded', p.done + ' de ' + p.total + ' partes subidas');
+  var seg = p.segNo ? wwdT('，正在存第 ' + p.segNo + ' 段', ', saving part ' + p.segNo, ', guardando la parte ' + p.segNo) : '';
+  var fin = (!p.queued && !p.uploading && p.total > 0) ? wwdT('，正在完成收尾', ', finishing up', ', terminando') : '';
+  var retry = S.retrying ? (S.retryCode === 'BUSY' ? wwdT('（伺服器忙碌，稍後自動重試）', ' (server busy, retrying shortly)', ' (servidor ocupado, reintentando en breve)')
+    : wwdT('（網路不穩，正在重試）', ' (network unstable, retrying)', ' (red inestable, reintentando)')) : '';
+  return head + cnt + seg + fin + retry + wwdT('。請不要關閉這個畫面', '. Please keep this screen open', '. Mantenga esta pantalla abierta');
+}
+function wwdMtPaintProcMsg_(){
+  var S = wwdMt_;
+  if (S.screen !== 'process' || S.localStep !== 'audio' || S.procErr) return;
+  var m = wwdMtEl_('wwd-mt-proc-msg'); if (m) m.textContent = wwdMtAudioMsg_();
+}
 function wwdMtPaintUpload_(){
-  var S = wwdMt_, pend = S.queue.length + (S.uploading ? 1 : 0);
+  var S = wwdMt_, pend = S.queue.length;   // v70：正在傳的那一個還在佇列最前面（成功才 shift），不再多加 1
   var segNow = (S.rec && S.rec.cur) ? S.rec.cur.n : 0, segMax = wwdMtMaxSegs_(), saved = Object.keys(S.segSaved || {}).length;
   var head = segNow ? wwdT('第 ' + segNow + '／' + segMax + ' 段（每段 ' + Math.round(wwdMtSegMs_() / 60000) + ' 分鐘）· ', 'Part ' + segNow + ' of ' + segMax + ' (' + Math.round(wwdMtSegMs_() / 60000) + ' min each) · ', 'Parte ' + segNow + ' de ' + segMax + ' (' + Math.round(wwdMtSegMs_() / 60000) + ' min c/u) · ') : '';
   var txt = S.retrying ? head + (S.retryCode === 'BUSY' ? wwdT('伺服器忙碌，稍後自動重試上傳（錄音照常進行）…', 'Server busy, retrying upload shortly (recording continues)…', 'Servidor ocupado, reintentando la subida en breve (la grabación continúa)…')
       : wwdT('網路不穩，正在重試上傳（錄音照常進行）…', 'Network unstable, retrying upload (recording continues)…', 'Red inestable, reintentando la subida (la grabación continúa)…'))
     : head + wwdT('已存 ' + saved + ' 段音檔，等待上傳 ' + pend + ' 個', saved + ' parts saved, ' + pend + ' uploads waiting', saved + ' partes guardadas, ' + pend + ' subidas en espera');
   var el = wwdMtEl_('wwd-mt-upload'); if (el) el.textContent = txt;
+  wwdMtPaintProcMsg_();   // v70：處理頁的進度文字跟著每次上傳進展一起更新
 }
 
 /* ---- 結束錄音 → 存音檔 → 自動處理 ---- */
@@ -17227,9 +17413,95 @@ function wwdMtEnd_(auto){
   wwdMtConfirm_(wwdT('確定要結束錄音嗎？結束後音檔會存到 Drive，逐字稿和摘要交給 Meeting Minutes 處理。', 'End the recording? The audio is saved to Drive and Meeting Minutes makes the transcript and summary.', '¿Terminar la grabación? El audio se guarda en Drive y Meeting Minutes hace la transcripción y el resumen.'),
     wwdT('結束錄音', 'End recording', 'Terminar grabación'), wwdT('繼續錄音', 'Keep recording', 'Seguir grabando')).then(function(y){ if (y) go(); });
 }
+var WWD_MT_KEEPALIVE_MAX = 60000;   // fetch keepalive／sendBeacon 的請求本文上限是 64 KB，留一點餘地
+/** v70：丟出一個不等回應的請求（fetch keepalive → sendBeacon）。回 true＝已丟出；false＝做不到（Apps Script iframe、太大、瀏覽器不支援）→ 呼叫端改走原本的等回應流程。 */
+function wwdMtFireAndForget_(action, data){
+  if (wwdInAppsScript_() || !wwdApiUrl_() || typeof fetch !== 'function') return false;
+  data = data || {};
+  if (typeof isDcTestMode_ === 'function' && isDcTestMode_()) { data.testToken = dcTestToken_(); data.testMode = true; }
+  var body;
+  try { body = JSON.stringify({ api: 'dc', v: 1, method: 'meetingApi', args: [wwdToken, action, data] }); } catch (e0) { return false; }
+  var bytes = (typeof TextEncoder === 'function') ? new TextEncoder().encode(body).length : body.length * 3;
+  if (bytes > WWD_MT_KEEPALIVE_MAX) return false;
+  var url = wwdApiUrl_();
+  try {
+    var p = fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, redirect: 'follow', credentials: 'omit', cache: 'no-store', keepalive: true });
+    if (p && typeof p.catch === 'function') p.catch(function(){});
+    return true;
+  } catch (e1) {}
+  try { if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain;charset=UTF-8' }))) return true; } catch (e2) {}
+  return false;
+}
+/** v70：結束錄音後的快速路徑。小檔都存好 → 把最後一段＋結束合成 meeting.finish 丟給伺服器（伺服器照順序做完，頁面關掉也會做完），畫面立刻回到結果頁。 */
+function wwdMtDispatchFinish_(attempt){
+  var S = wwdMt_;
+  var segItems = S.queue.filter(function(x){ return x.kind === 'seg'; });
+  var expected = {}; Object.keys(S.segSeq || {}).forEach(function(k){ if (!S.segSaved[k]) expected[k] = S.segSeq[k]; });
+  var endData = { meetingId: S.meetingId, expected: expected, durationMs: S.durationMs };
+  if (S.capPayload) endData.captions = S.capPayload;
+  if (S.testMode) endData.test = true;
+  var segs = segItems.map(function(item){
+    var d = { segment: item.segment, lastSeq: item.lastSeq, startMs: item.startMs, durationMs: item.durationMs, isFinal: !!item.isFinal };
+    var caps = wwdMtSegCaptions_(item); if (caps) d.captions = caps;
+    if (S.testMode) d.test = true;
+    return d;
+  });
+  var fired = wwdMtFireAndForget_('meeting.finish', { meetingId: S.meetingId, segments: segs, end: endData });
+  if (!fired) return false;
+  var id = S.meetingId;
+  S.queue = []; S.sent = {}; S.tailDefer = false; S.uploading = false;
+  var m0 = {}; Object.keys(S.meeting || {}).forEach(function(k){ m0[k] = S.meeting[k]; });
+  m0.meetingId = id; m0.bgPending = true; m0.audioMs = S.durationMs || m0.audioMs || 0;
+  wwdMtShowResult_(m0, S.openFrom || 'setup');
+  wwdMtBgRefresh_(id, 0);
+  return true;
+}
+/** v70：結果頁在背景製作期間，過幾秒問一次 meeting.get（不擋畫面）；伺服器存好（status=saved）就換成完整結果。 */
+function wwdMtBgRefresh_(id, n){
+  var S = wwdMt_;
+  var waits = [4000, 6000, 10000, 15000, 20000, 30000, 45000, 60000];
+  if (n >= waits.length) return;
+  clearTimeout(S.bgTimer);
+  S.bgTimer = setTimeout(function(){
+    if (S.meetingId !== id || !(S.meeting && S.meeting.bgPending)) return;
+    wwdMtCall_('meeting.get', { meetingId: id }, function(g){
+      if (S.meetingId !== id || !(S.meeting && S.meeting.bgPending)) return;
+      if (g && g.ok && g.meeting && g.meeting.status === 'saved') { S.meeting = g.meeting; if (S.screen === 'result') wwdMtPaintResult_(); return; }
+      if (g && g.ok && g.meeting && g.meeting.processState === 'error') { S.meeting.bgFailed = String(g.meeting.processError || g.meeting.errorCode || 'ERROR'); if (S.screen === 'result') wwdMtPaintResult_(); return; }
+      wwdMtBgRefresh_(id, n + 1);
+    });
+  }, waits[n]);
+}
+/** v70：每次載入頁面最多丟一次 meeting.resume（不等回應）：補完上次「結束到一半」的會議、補送失敗的 Meeting Minutes 通知。 */
+var wwdMtResumeSent_ = false;
+function wwdMtResumeOnce_(){
+  if (wwdMtResumeSent_) return;
+  setTimeout(function(){
+    if (wwdMtResumeSent_ || !wwdToken) return;
+    if (typeof canOpenHomeItem_ === 'function' && !canOpenHomeItem_('weekly_meeting')) return;
+    wwdMtResumeSent_ = true;
+    try { runServer_('meetingApi', [wwdToken, 'meeting.resume', {}], function(){}, function(){}); } catch (e) {}
+  }, 1500);
+}
+
 function wwdMtFinish_(attempt, busyTry){
   var S = wwdMt_;
+  S.localStep = 'audio'; S.procErr = null; wwdMtPaintProcess_();
+  wwdMtWaitCreated_().then(function(){
+    if (!S.meetingId) { S.ending = false; return wwdMtProcFail_({ code: 'SERVER_ERROR' }, 'audio'); }
+    // 沒有任何已知失敗、且做得到「丟了就走」→ 快速路徑；否則（Apps Script iframe、請求太大、有小檔／段失敗要補）走原本等回應的流程
+    var hasFail = !!S.lastError || Object.keys(S.segFailed || {}).length > 0;
+    if (hasFail || wwdInAppsScript_() || !wwdApiUrl_()) return wwdMtFinishWait_(attempt, busyTry);
+    return wwdMtWaitChunksSent_().then(function(){
+      if (!!S.lastError || Object.keys(S.segFailed || {}).length > 0 || !wwdMtDispatchFinish_(attempt)) { S.tailDefer = false; return wwdMtFinishWait_(attempt, busyTry); }
+    });
+  });
+}
+/** v69 以前的做法（等每一步回應）：保留給需要補送的情況與 Apps Script iframe。 */
+function wwdMtFinishWait_(attempt, busyTry){
+  var S = wwdMt_;
   busyTry = busyTry || 0;
+  S.tailDefer = false;
   S.localStep = 'audio'; S.procErr = null; wwdMtPaintProcess_();
   wwdMtWaitCreated_().then(function(){
     if (!S.meetingId) { S.ending = false; return wwdMtProcFail_({ code: 'SERVER_ERROR' }, 'audio'); }
@@ -17241,11 +17513,11 @@ function wwdMtFinish_(attempt, busyTry){
       wwdMtCall_('meeting.end', endData, function(res){
         if (res.code === 'MISSING_CHUNKS' && attempt < 3) {
           (res.missing || []).forEach(function(x){ var it = S.sent[x.segment + '-' + x.seq]; if (it) S.queue.push(it); });
-          return wwdMtFinish_(attempt + 1, busyTry);
+          return wwdMtFinishWait_(attempt + 1, busyTry);
         }
         // v65：伺服器忙（BUSY）或連線中斷 → 退避後自動重送 meeting.end（伺服器端可重複呼叫，不會存兩份、不會送兩次）
         if ((res.code === 'BUSY' || res.code === 'NETWORK') && busyTry < 6) {
-          return setTimeout(function(){ wwdMtFinish_(attempt, busyTry + 1); }, Math.min(15000, 1000 * Math.pow(2, busyTry)));
+          return setTimeout(function(){ wwdMtFinishWait_(attempt, busyTry + 1); }, Math.min(15000, 1000 * Math.pow(2, busyTry)));
         }
         if (!res.ok) { S.ending = false; return wwdMtProcFail_(res, 'audio'); }
         S.localStep = ''; S.st = { state: res.state === 'done' ? 'done' : 'audio_saved', hasAudioSaved: true };
@@ -17304,7 +17576,7 @@ function wwdMtPaintProcess_(){
   } else {
     err.hidden = true; act.hidden = true;
     msg.textContent = S.localStep === 'audio'
-      ? wwdT('正在把錄音傳到伺服器並存進 Drive…（已上傳 ' + S.uploaded + ' 個小檔，請不要關閉這個畫面）', 'Uploading the recording and saving it to Drive… (' + S.uploaded + ' pieces uploaded; please keep this screen open)', 'Subiendo la grabación y guardándola en Drive… (' + S.uploaded + ' partes subidas; mantenga esta pantalla abierta)')
+      ? wwdMtAudioMsg_()
       : wwdT('音檔已儲存，正在交給 Meeting Minutes…', 'The audio is saved; handing off to Meeting Minutes…', 'El audio está guardado; enviando a Meeting Minutes…');
   }
   var back = wwdMtEl_('wwd-mt-back');
@@ -17433,6 +17705,14 @@ function wwdMtPaintResult_(){
   if (m.audioMs) row(wwdT('錄音長度', 'Length', 'Duración'), wwdMtMmss_(m.audioMs));
   row(wwdT('記錄人', 'Recorded by', 'Registrado por'), m.savedBy || m.creator);
   box.appendChild(dl);
+  if (m.bgPending) {   // v70：音檔已存、整段音檔與會議紀錄還在伺服器背景製作
+    var bgn = wwdMtMk_('p', 'wwd-mt-note wwd-mt-bg-note', m.bgFailed ? wwdT('背景存檔沒有成功（' + m.bgFailed + '）；請到會議紀錄查看，或下次打開 app 時會再試一次。', 'The background save did not finish (' + m.bgFailed + '); check the meeting records, or it will be retried the next time you open the app.', 'El guardado en segundo plano no terminó (' + m.bgFailed + '); revise los registros o se reintentará la próxima vez que abra la app.')
+      : wwdT('音檔已存，會議紀錄在背景製作', 'The audio is saved; the meeting minutes are being made in the background', 'El audio está guardado; el acta se prepara en segundo plano'));
+    bgn.id = 'wwd-mt-bg-note'; box.appendChild(bgn);
+    var nb0 = wwdMtEl_('wwd-mt-new');
+    if (nb0) nb0.textContent = S.resultFrom === 'records' ? wwdT('返回會議紀錄', 'Back to meeting records', 'Volver al registro de reuniones') : wwdT('開新的會議', 'New meeting', 'Nueva reunión');
+    return;
+  }
   var sm = m.summary || {};
   function section(title, list, fn){
     box.appendChild(wwdMtMk_('h3', 'wwd-mt-sec', title));
@@ -17523,7 +17803,7 @@ function wwdMtPaintResult_(){
 }
 function wwdMtBackToSetup_(){
   var S = wwdMt_;
-  wwdMtStopSttPoll_();
+  wwdMtStopSttPoll_(); clearTimeout(S.bgTimer);
   S.meetingId = ''; S.meeting = null; S.st = null; S.procErr = null; S.screen = 'setup'; S.localStopped = false; S.transcribed = [];
   wwdMtEl_('wwd-mt-name').value = ''; wwdMtEl_('wwd-mt-extra').value = ''; S.checked = {};
   wwdMtShow_('setup'); wwdMtPaintAll_(); wwdMtLoadRecent_();
@@ -17559,7 +17839,11 @@ function wwdMtFillFilters_(){
   ss.innerHTML = '';
   var o0 = document.createElement('option'); o0.value = ''; o0.textContent = wwdT('三間店', 'All three stores', 'Las tres sucursales'); ss.appendChild(o0);
   (res.stores || []).forEach(function(s){ var o = document.createElement('option'); o.value = s.id; o.textContent = s.name; ss.appendChild(o); });
-  if (res.storeLocked) { ss.value = res.storeLocked; ss.disabled = true; } else { ss.value = ks; ss.disabled = false; }
+  if (typeof isDcTestMode_ === 'function' && isDcTestMode_()) {   // v70：測試模式不鎖店；三間店都在
+    var haveS = {}; (res.stores || []).forEach(function(x){ haveS[x.id] = 1; });
+    dcTestStoreList_(false).forEach(function(x){ if (!haveS[x.id]) { var o3 = document.createElement('option'); o3.value = x.id; o3.textContent = x.name; ss.appendChild(o3); } });
+    ss.value = ks; ss.disabled = false;
+  } else if (res.storeLocked) { ss.value = res.storeLocked; ss.disabled = true; } else { ss.value = ks; ss.disabled = false; }
   ms.innerHTML = '';
   var m0 = document.createElement('option'); m0.value = ''; m0.textContent = wwdT('全部月份', 'All months', 'Todos los meses'); ms.appendChild(m0);
   (res.months || []).forEach(function(mm){ var o = document.createElement('option'); o.value = mm; o.textContent = mm; ms.appendChild(o); });
@@ -18693,15 +18977,21 @@ function wwd47PlaceVersion_(){
     s.classList.toggle('wwd-v47-has-tabbar', has);
   });
   var scr = screens.filter(wwd47Visible_)[0];
+  var xrow = document.getElementById('wwd-test-exit-row');   // v70：「離開測試模式」跟在版本字後面（獨立元素，不在 5 連點範圍內）
   if (!scr || scr.id === 'wwd-login-screen') {
     // login: parked at the end of <body>, hidden by CSS
     if (ver.parentElement !== document.body) document.body.appendChild(ver);
+    if (xrow && xrow.parentElement !== document.body) document.body.appendChild(xrow);
+    if (typeof dcTestPlaceTag_ === 'function') dcTestPlaceTag_();
     return;
   }
   var target;
   if (scr.id === 'wwd-home-screen') target = scr.querySelector(':scope > .wwd-home-card') || scr;
   else target = scr.querySelector(':scope > .wwd-check-wrap') || scr;
-  if (target.lastElementChild !== ver) target.appendChild(ver);
+  var tail = target.lastElementChild;
+  if (!(tail === ver || (xrow && tail === xrow && xrow.previousElementSibling === ver))) target.appendChild(ver);
+  if (xrow && ver.nextElementSibling !== xrow) ver.insertAdjacentElement('afterend', xrow);
+  if (typeof dcTestPlaceTag_ === 'function') dcTestPlaceTag_();
 }
 function wwd47BottomInit_(){
   wwd47PlaceVersion_();
