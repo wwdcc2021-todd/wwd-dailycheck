@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v71">
+<meta name="wwd-standalone" content="v70">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v71"></script>
+<script src="config.js?v=v70"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1063,19 +1063,6 @@ body.wwd-view-check #wwd-lang-toggle .wwd-lang-opt.active{background:#fff;color:
 .wwd-mt-timer-max{font-size:15px;color:#5f7183;margin:0 0 4px}
 .wwd-mt-banner{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:#fff4d6;border:1px solid #e6c768;color:#6b4a00;font-size:15px;font-weight:700}
 .wwd-mt-banner.is-count{background:#fdecec;border-color:#e8b4b4;color:#8a1c1c}
-/* v71：上傳失敗／段警告（紅）、中斷暫停框、測試記錄視窗（上下左右都可捲） */
-.wwd-mt-banner.is-err{background:#fdecec;border-color:#e8b4b4;color:#8a1c1c;text-align:left;white-space:pre-line}
-.wwd-mt-pause{margin:12px 0 0;padding:14px 12px;border-radius:10px;background:#fdecec;border:2px solid #c62828;color:#8a1c1c;font-size:16px;font-weight:800;text-align:left}
-.wwd-mt-pause p{margin:0 0 10px;white-space:pre-line}
-.wwd-mt-rec.is-paused .wwd-mt-dot{background:#8a97a5;animation:none}
-.wwd-mt-rec.is-paused .wwd-mt-rec-state{color:#5f7183}
-.wwd-mt-log{margin-top:14px;text-align:left}
-#wwd-mt-proc-msg{white-space:pre-line}
-.wwd-mt-log-title{margin:0 0 6px;font-size:14px;font-weight:800;color:#c62828}
-.wwd-mt-log-box{max-height:42vh;min-height:90px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y;border:1px solid #cfd9e3;border-radius:8px;background:#0f1b26;color:#d7e3ee;padding:8px 10px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
-.wwd-mt-log-box .is-err{color:#ff8a80}
-.wwd-mt-log-box .is-ok{color:#9be7a7}
-.wwd-mt-log-box .is-warn{color:#ffd166}
 /* v39 即時字幕：唯讀顯示區（div，不是輸入框；固定最大高度、可上下捲動） */
 .wwd-mt-cap{margin-top:14px}
 .wwd-mt-cap-title{margin:0 0 6px;font-size:16px;font-weight:800;color:#14324f}
@@ -1835,7 +1822,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v71 · 2026-12-07</p>
+<p id="wwd-app-version">版本 v70 · 2026-12-07</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -1885,7 +1872,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v71</p>
+      <p class="wwd-app-version" id="wwd-login-version">v70</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2127,11 +2114,6 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
         <div class="wwd-mt-banner is-count" id="wwd-mt-countdown" hidden></div>
         <div class="wwd-mt-banner" id="wwd-mt-rec-note" hidden></div>
         <p class="wwd-mt-upload" id="wwd-mt-upload"></p>
-        <div class="wwd-mt-banner is-err" id="wwd-mt-upfail" role="alert" hidden></div>
-        <div class="wwd-mt-pause" id="wwd-mt-pause" role="alert" hidden>
-          <p id="wwd-mt-pause-text"></p>
-          <button type="button" class="wwd-mt-btn" id="wwd-mt-resume" data-i18n-en="Resume recording" data-i18n-es="Reanudar grabación">繼續錄音</button>
-        </div>
         <button type="button" class="wwd-mt-btn is-danger" id="wwd-mt-end" data-i18n-en="End recording" data-i18n-es="Terminar grabación">結束錄音</button>
       </div>
       <div class="wwd-mt-card wwd-mt-cap" id="wwd-mt-cap" hidden>
@@ -2143,10 +2125,6 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
         <p class="wwd-mt-stt-title" data-i18n-en="Transcribed text" data-i18n-es="Texto transcrito">已轉文字</p>
         <div class="wwd-mt-stt-list" id="wwd-mt-stt-list"></div>
       </div>
-      <div class="wwd-mt-card wwd-mt-log" id="wwd-mt-log" hidden>
-        <p class="wwd-mt-log-title" data-i18n-en="Test log (test mode only)" data-i18n-es="Registro de prueba (solo modo de prueba)">測試記錄（只有測試模式看得到）</p>
-        <div class="wwd-mt-log-box" id="wwd-mt-log-box" role="log" aria-live="off" tabindex="0"></div>
-      </div>
     </section>
     <section id="wwd-mt-process" hidden>
       <div class="wwd-mt-card">
@@ -2156,13 +2134,8 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
         <div class="wwd-mt-err" id="wwd-mt-proc-err" role="alert" hidden></div>
         <div id="wwd-mt-proc-actions" hidden>
           <button type="button" class="wwd-mt-btn" id="wwd-mt-retry" data-i18n-en="Retry" data-i18n-es="Reintentar">重試</button>
-          <button type="button" class="wwd-mt-btn is-secondary" id="wwd-mt-finalize" hidden data-i18n-en="Finish with the saved parts" data-i18n-es="Terminar con las partes guardadas">用已存的段收尾</button>
           <button type="button" class="wwd-mt-btn is-secondary" id="wwd-mt-discard" data-i18n-en="Discard this meeting" data-i18n-es="Descartar esta reunión">捨棄這場會議</button>
         </div>
-      </div>
-      <div class="wwd-mt-card wwd-mt-log" id="wwd-mt-log-p" hidden>
-        <p class="wwd-mt-log-title" data-i18n-en="Test log (test mode only)" data-i18n-es="Registro de prueba (solo modo de prueba)">測試記錄（只有測試模式看得到）</p>
-        <div class="wwd-mt-log-box" id="wwd-mt-log-box-p" role="log" aria-live="off" tabindex="0"></div>
       </div>
     </section>
     <section id="wwd-mt-result" hidden>
@@ -16288,8 +16261,7 @@ var WWD_MT_FATAL = { TOO_LONG: 1, NOT_DRAFT: 1, FORBIDDEN: 1, NOT_FOUND: 1, BAD_
 var wwdMt_ = { perms: null, people: [], peopleState: '', checked: {}, screen: 'setup', tab: 'record', meetingId: '', meeting: null, st: null,
   rec: null, queue: [], sent: {}, uploading: false, uploaded: 0, lastSeq: 0, mime: '', ending: false, creating: false, createP: null,
   poll: 0, procInFlight: false, procErr: null, recent: [], records: null, resultFrom: 'setup', micErr: null, fgLost: false, durationMs: 0,
-  retrying: false, backoff: 0, retryTimer: 0, onDrained: null, countdownLeft: null, wake: null, localStep: '', recordsMonth: '', cap: null, capPayload: null, testMode: false, transcribed: [], sttTimer: 0, tailDefer: false, bgTimer: 0,
-  parts: {}, segSkipped: {}, segLost: {}, parked: [], mtLog: [], finalizeNow: false, segFailed: {}, segSaved: {}, segSeq: {} };   // v71
+  retrying: false, backoff: 0, retryTimer: 0, onDrained: null, countdownLeft: null, wake: null, localStep: '', recordsMonth: '', cap: null, capPayload: null, testMode: false, transcribed: [], sttTimer: 0, tailDefer: false, bgTimer: 0 };
 
 function wwdMtEl_(id){ return document.getElementById(id); }
 function wwdMtPad_(n){ return (n < 10 ? '0' : '') + n; }
@@ -16945,12 +16917,12 @@ function wwdMtMeter_(stream, onLevel){
     for (var i = 0; i < buf.length; i++) { var v = (buf[i] - 128) / 128; sum += v * v; }
     var lvl = Math.min(1, Math.sqrt(sum / buf.length) * 4);
     if (lvl > peak) peak = lvl;
-    if (onLevel) onLevel(lvl, ctx.state === 'running');   // v71：第二個參數＝AudioContext 真的在跑
+    if (onLevel) onLevel(lvl);
     tm = setTimeout(loop, 80);
   }
   if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
   loop();
-  return { stop: function(){ if (!alive) return; alive = false; clearTimeout(tm); try { src.disconnect(); } catch (e) {} try { var pc = ctx.close(); if (pc && pc.catch) pc.catch(function(){}); } catch (e2) {} }, peak: function(){ return peak; }, resume: function(){ try { if (ctx.state === 'suspended' && ctx.resume) ctx.resume(); } catch (e3) {} } };
+  return { stop: function(){ alive = false; clearTimeout(tm); try { src.disconnect(); } catch (e) {} try { ctx.close(); } catch (e2) {} }, peak: function(){ return peak; } };
 }
 function wwdMtMicErrText_(err){
   var name = (err && err.name) || 'Error';
@@ -17112,8 +17084,8 @@ function wwdMtCapAbort_(){
 }
 function wwdMtCapPayload_(rec){
   var cap = wwdMt_.cap;
-  var startedAt = rec ? (rec.wallStart || rec.startedAt) : (cap ? cap.startedAt : 0);   // v71：暫停後 startedAt 會往後移 → 開始時間用真正的開始時刻
-  var endedAt = rec ? rec.startedAt + (rec.endedMs || rec.elapsed()) : Date.now();
+  var startedAt = rec ? rec.startedAt : (cap ? cap.startedAt : 0);
+  var endedAt = rec ? startedAt + (rec.endedMs || rec.elapsed()) : Date.now();
   return { source: 'live-captions', supported: !!(cap && cap.supported), error: (cap && cap.error) || '', lang: WWD_MT_CAP_LANG,
     segments: ((cap && cap.segs) || []).map(function(x){ return { ms: x.ms, text: x.text }; }), startedAtMs: startedAt, endedAtMs: endedAt };
 }
@@ -17141,17 +17113,12 @@ function wwdMtStart_(){
     S.queue = []; S.sent = {}; S.uploaded = 0; S.lastSeq = 0; S.ending = false; S.fgLost = false; S.countdownLeft = null; S.warned = false; S.procErr = null; S.localStopped = false;
     S.meetingId = ''; S.meeting = null; S.st = null; S.creating = true; S.durationMs = 0; S.retrying = false; S.backoff = 0;
     S.segSeq = {}; S.segSaved = {}; S.segFailed = {}; S.tailDefer = false; S.lastError = ''; clearTimeout(S.bgTimer);
-    S.parts = {}; S.segSkipped = {}; S.segLost = {}; S.parked = []; S.mtLog = []; S.finalizeNow = false; S.upFailNote = '';   // v71
-    var rec = { stream: stream, mime: mime || '', mimeWanted: mime || '', startedAt: Date.now(), state: 'recording', maxMs: maxMs, chunkMs: P.chunkMs || 30000, segs: [], cur: null, aborted: false, pausedMs: 0, pauses: 0 };
-    rec.wallStart = rec.startedAt;
-    rec.now = function(){ return Date.now() - rec.startedAt; };   // v71：錄音時間（扣掉暫停的時間；繼續錄音時 startedAt 往後移）
+    var rec = { stream: stream, mime: mime || '', mimeWanted: mime || '', startedAt: Date.now(), state: 'recording', maxMs: maxMs, chunkMs: P.chunkMs || 30000, segs: [], cur: null, aborted: false };
     try { wwdMtNewSeg_(rec, 1); } catch (e) { stream.getTracks().forEach(function(t){ t.stop(); }); wwdMtShowMicError_(e); return; }
     rec.mime = rec.cur.mime; rec.mimeWanted = rec.cur.mr.mimeType || mime || '';
     S.rec = rec; S.mime = rec.mime;
-    rec.elapsed = function(){ return rec.state === 'recording' ? Date.now() - rec.startedAt : (rec.state === 'paused' ? rec.pausedAt - rec.startedAt : (rec.endedMs || 0)); };   // v71：暫停時時間停住
-    wwdMtAttachMeter_(rec);
-    wwdMtWatchTracks_(rec, stream);
-    wwdMtLog_(wwdT('開始錄音（格式 ', 'Recording started (format ', 'Grabación iniciada (formato ') + (rec.mime || '?') + '）', 'ok');
+    rec.elapsed = function(){ return rec.state === 'recording' ? Date.now() - rec.startedAt : (rec.endedMs || 0); };
+    rec.meter = wwdMtMeter_(stream, function(l){ var b = wwdMtEl_('wwd-mt-level'); if (b) b.style.width = Math.round(l * 100) + '%'; });
     rec.tick = setInterval(wwdMtTick_, 250);
     wwdMtCapStart_(rec.startedAt);   // v39 即時字幕（失敗只顯示訊息，不影響錄音）
     wwdMtEl_('wwd-mt-warn').hidden = true; wwdMtEl_('wwd-mt-countdown').hidden = true; wwdMtEl_('wwd-mt-rec-note').hidden = true;
@@ -17168,7 +17135,6 @@ function wwdMtStart_(){
       S.meetingId = res.meeting.meetingId; S.meeting = res.meeting;
       S.testMode = (res.meeting.test === true);   // v68：這場是不是測試，以伺服器那一列為準（本機權杖過期時不會再誤送 test=true）
       wwdMtApplyTiming_(res.meeting);
-      wwdMtLog_(wwdT('會議已建立 ', 'Meeting created ', 'Reunión creada ') + S.meetingId, 'ok'); wwdMtPaintLog_();
       if (res.testTokenDropped) { var tn = wwdMtEl_('wwd-mt-rec-note'); if (tn) { tn.hidden = false; tn.textContent = wwdT('測試模式已過期，這場改用一般模式（每 ' + Math.round(wwdMtSegMs_() / 60000) + ' 分鐘一個檔）。', 'Test mode expired; this meeting uses normal mode (one file every ' + Math.round(wwdMtSegMs_() / 60000) + ' minutes).', 'El modo de prueba expiró; esta reunión usa el modo normal (un archivo cada ' + Math.round(wwdMtSegMs_() / 60000) + ' minutos).'); } }
       if (res.perms) wwdMtApplyTiming_(res.perms);
       wwdMtEl_('wwd-mt-rec-name').textContent = res.meeting.name || '';
@@ -17192,109 +17158,33 @@ function wwdMtStart_(){
   });
 }
 /* ---- v64：每 6 分鐘一段，每段一個 MediaRecorder（各自有檔頭 → 每段可獨立播放）---- */
-/* v71（Todd 12/7 電話）：
- *  item 1：停舊錄音器前先 requestData()，等它最後一包資料＋onstop（最多 6 秒）才算這段結束；一筆資料都沒有時分兩種：
- *          整段音量都很低（真的沒聲音）→「空段略過」，不排隊、不擋後面；音量條有聲音卻沒資料（應該有但沒錄到）→ 記 diag＋畫面警告，收尾時標「第 N 段待補」。
- *  item 6：MediaRecorder onerror、非預期 onstop、麥克風 track ended／mute（超過 3 秒）、回到畫面時檢查 → 自動暫停（這段照常存）、嗶聲＋畫面提示，按「繼續錄音」才重新開麥克風、開新的一段。 */
-var WWD_MT_SPEECH_LVL = 0.08;      // 音量條 ≥ 0.08 算「有聲音」
-var WWD_MT_SILENT_PEAK = 0.06;     // 整段最高音量 < 0.06 才算「真的沒聲音」
-var WWD_MT_STOP_WAIT_MS = 6000;    // 停錄音器後最多等 6 秒的最後一包資料
-var WWD_MT_MUTE_GRACE_MS = 3000;   // 麥克風被靜音超過 3 秒才算中斷
-var WWD_MT_SHORT_SEG_MS = 2000;    // 不到 2 秒、又沒有資料的段（例如換段後立刻結束）→ 直接略過
 function wwdMtNewSeg_(rec, n){
   var S = wwdMt_;
   var opts = { audioBitsPerSecond: WWD_MT_AUDIO_BPS };
   if (rec.mimeWanted) opts.mimeType = rec.mimeWanted;
   var mr;
   try { mr = new MediaRecorder(rec.stream, opts); } catch (e) { mr = new MediaRecorder(rec.stream); }
-  var seg = { n: n, mr: mr, seq: 0, startMs: Math.max(0, rec.now()), endMs: 0, isFinal: false, mime: mr.mimeType || rec.mimeWanted || 'audio/webm',
-    peak: 0, meterTicks: 0, loudTicks: 0, emptyBlobs: 0, stopReq: false, closed: false, item: null };
-  var part = wwdMtPart_(n); part.startMs = seg.startMs; part.status = 'recording'; part.mime = seg.mime;
+  var seg = { n: n, mr: mr, seq: 0, startMs: Math.max(0, Date.now() - rec.startedAt), endMs: 0, isFinal: false, mime: mr.mimeType || rec.mimeWanted || 'audio/webm' };
   mr.ondataavailable = function(ev){
-    if (rec.aborted) return;
-    if (!ev.data || !(ev.data.size > 0)) { seg.emptyBlobs++; return; }
+    if (rec.aborted || !ev.data || !(ev.data.size > 0)) return;
     seg.seq++; S.lastSeq = seg.seq; S.segSeq[n] = seg.seq;
-    var item = { kind: 'chunk', segment: n, seq: seg.seq, blob: ev.data, elapsedMs: rec.now(), mime: seg.mime };
-    S.sent[n + '-' + seg.seq] = item; S.queue.push(item);
-    part.chunks = seg.seq; part.bytes = (part.bytes || 0) + ev.data.size;
-    if (seg.closed && seg.item) {   // 停止等太久已先收尾，之後才到的資料：還沒送出的整段存檔就把最後序號往後挪
-      if (S.queue.indexOf(seg.item) >= 0 && !seg.item.inFlight) { S.queue.splice(S.queue.indexOf(seg.item), 1); seg.item.lastSeq = seg.seq; S.queue.push(seg.item); }
-      else wwdMtDiag_('segment_late_data', { segment: n, message: 'seq ' + seg.seq });
-    }
-    wwdMtPump_();
-  };
-  mr.onerror = function(ev){
-    var nm = (ev && ev.error && ev.error.name) || (ev && ev.name) || 'Error';
-    wwdMtLog_(wwdT('第 ' + n + ' 段錄音器錯誤（' + nm + '）', 'Part ' + n + ' recorder error (' + nm + ')', 'Error del grabador, parte ' + n + ' (' + nm + ')'), 'err');
-    wwdMtDiag_('recorder_error', { segment: n, error: nm, message: String((ev && ev.error && ev.error.message) || '').slice(0, 180) });
-    if (rec.cur === seg) wwdMtInterrupt_(rec, 'recorder_error:' + nm);
+    var item = { kind: 'chunk', segment: n, seq: seg.seq, blob: ev.data, elapsedMs: Date.now() - rec.startedAt, mime: seg.mime };
+    S.sent[n + '-' + seg.seq] = item; S.queue.push(item); wwdMtPump_();
   };
   seg.stopped = new Promise(function(res){
-    seg.finish = function(why){
-      if (seg.closed) return;
-      seg.closed = true; clearTimeout(seg.stopTimer);
-      if (!seg.endMs) seg.endMs = rec.now();
-      wwdMtSegClosed_(rec, seg, why);
-      res();
-    };
     mr.onstop = function(){
-      var unexpected = !seg.stopReq;
-      // 這段的最後一包資料（dataavailable）一定在 onstop 之前 → 接著排「存成一段音檔」
-      seg.finish(unexpected ? 'unexpected' : 'stop');
-      if (unexpected && !rec.aborted && rec.cur === seg) {
-        wwdMtDiag_('recorder_stopped', { segment: n, message: 'unexpected onstop' });
-        wwdMtInterrupt_(rec, 'recorder_stopped');
+      if (!seg.endMs) seg.endMs = Date.now() - rec.startedAt;
+      // 這段的最後一個小檔（dataavailable）一定在 stop 之前送進佇列 → 接著排「存成一段音檔」
+      if (!rec.aborted && seg.seq > 0) {
+        S.queue.push({ kind: 'seg', segment: n, lastSeq: seg.seq, startMs: seg.startMs, durationMs: Math.max(0, seg.endMs - seg.startMs), isFinal: seg.isFinal || n >= wwdMtMaxSegs_() });
+        wwdMtPump_();
       }
+      res();
     };
   });
   mr.start(rec.chunkMs);
   rec.segs.push(seg); rec.cur = seg;
-  wwdMtLog_(wwdT('第 ' + n + ' 段開始 @' + wwdMtMmss_(seg.startMs), 'Part ' + n + ' started @' + wwdMtMmss_(seg.startMs), 'Parte ' + n + ' iniciada @' + wwdMtMmss_(seg.startMs)));
   return seg;
-}
-/** v71 item 1：先 requestData()、再 stop()，等最後一包資料＋onstop；6 秒內沒有 onstop 就用已收到的資料收尾（記 diag）。 */
-function wwdMtSegStop_(rec, seg){
-  if (!seg) return Promise.resolve();
-  if (seg.closed || seg.stopReq) return seg.stopped;
-  seg.stopReq = true;
-  if (!seg.endMs) seg.endMs = rec.now();
-  var mr = seg.mr;
-  try { if (mr && mr.state === 'recording' && typeof mr.requestData === 'function') mr.requestData(); } catch (e0) {}
-  try { if (mr && mr.state !== 'inactive') mr.stop(); else seg.finish('inactive'); } catch (e1) { seg.finish('stop_error'); }
-  if (!seg.closed) seg.stopTimer = setTimeout(function(){
-    if (seg.closed) return;
-    wwdMtDiag_('segment_stop_timeout', { segment: seg.n, message: 'no onstop after ' + WWD_MT_STOP_WAIT_MS + ' ms; seq ' + seg.seq });
-    wwdMtLog_(wwdT('第 ' + seg.n + ' 段停止逾時，用已收到的 ' + seg.seq + ' 個小檔收尾', 'Part ' + seg.n + ' stop timed out; closing with ' + seg.seq + ' pieces', 'Parte ' + seg.n + ': tiempo de cierre agotado; se cierra con ' + seg.seq + ' piezas'), 'warn');
-    seg.finish('timeout');
-  }, WWD_MT_STOP_WAIT_MS);
-  return seg.stopped;
-}
-/** v71 items 1/8：一段結束。有資料 → 排「存成一段」；沒資料 → 分「真的沒聲音（空段略過）」與「應該有但沒錄到（待補＋警告）」。 */
-function wwdMtSegClosed_(rec, seg, why){
-  var S = wwdMt_, n = seg.n, p = wwdMtPart_(n);
-  p.startMs = seg.startMs; p.endMs = seg.endMs;
-  if (rec.aborted) return;
-  var dur = Math.max(0, seg.endMs - seg.startMs);
-  if (seg.seq > 0) {
-    var item = { kind: 'seg', segment: n, lastSeq: seg.seq, startMs: seg.startMs, durationMs: dur, isFinal: seg.isFinal || n >= wwdMtMaxSegs_() };
-    seg.item = item; S.queue.push(item);
-    p.status = 'uploading';
-    wwdMtLog_(wwdT('第 ' + n + ' 段錄完 ' + wwdMtMmss_(seg.startMs) + '–' + wwdMtMmss_(seg.endMs) + '，' + seg.seq + ' 個小檔，排隊存檔', 'Part ' + n + ' recorded ' + wwdMtMmss_(seg.startMs) + '–' + wwdMtMmss_(seg.endMs) + ', ' + seg.seq + ' pieces, queued', 'Parte ' + n + ' grabada ' + wwdMtMmss_(seg.startMs) + '–' + wwdMtMmss_(seg.endMs) + ', ' + seg.seq + ' piezas, en cola'));
-    wwdMtPump_();
-    return;
-  }
-  var silent = dur < WWD_MT_SHORT_SEG_MS || (seg.meterTicks > 0 && seg.peak < WWD_MT_SILENT_PEAK);
-  var info = { segment: n, peak: Math.round(seg.peak * 1000) / 1000, message: JSON.stringify({ why: why, ticks: seg.meterTicks, loud: seg.loudTicks, empty: seg.emptyBlobs, durMs: dur }) };
-  if (silent) {
-    S.segSkipped[n] = true; p.status = 'skipped';
-    wwdMtLog_(wwdT('第 ' + n + ' 段沒有資料、整段沒聲音 → 空段略過', 'Part ' + n + ': no data and silent → empty part skipped', 'Parte ' + n + ': sin datos y en silencio → parte vacía omitida'), 'warn');
-    wwdMtDiag_('segment_empty_silent', info);
-  } else {
-    S.segLost[n] = 'NO_DATA'; p.status = 'lost'; p.err = 'NO_DATA';
-    wwdMtLog_(wwdT('第 ' + n + ' 段應該有聲音但沒有錄到資料（NO_DATA）', 'Part ' + n + ' should have audio but no data was recorded (NO_DATA)', 'La parte ' + n + ' debía tener audio pero no se grabaron datos (NO_DATA)'), 'err');
-    wwdMtDiag_('segment_no_data', info);
-  }
-  wwdMtPaintUpload_();
 }
 /** 換段：新的先開始錄，舊的才停 → 兩段之間沒有空白（最多重疊幾百毫秒）。新的開不起來就讓舊的繼續錄、5 秒後再試（錄音不中斷）。 */
 function wwdMtRollover_(rec){
@@ -17305,178 +17195,12 @@ function wwdMtRollover_(rec){
   catch (e) {
     rec.rolling = false; rec.cur = old; rec.rollRetryAt = Date.now() + 5000;
     wwdMtDiag_('segment_rollover_failed', { error: (e && e.name) || 'Error', message: String((e && e.message) || '').slice(0, 180) });
-    wwdMtLog_(wwdT('換段失敗（' + ((e && e.name) || 'Error') + '），5 秒後再試', 'Rollover failed (' + ((e && e.name) || 'Error') + '); retrying in 5 s', 'Cambio de parte falló (' + ((e && e.name) || 'Error') + '); reintento en 5 s'), 'err');
     return;
   }
-  old.endMs = rec.now();
-  wwdMtSegStop_(rec, old);   // v71 item 1：requestData → stop → 等最後一包資料
+  old.endMs = Date.now() - rec.startedAt;
+  try { if (old.mr.state !== 'inactive') old.mr.stop(); } catch (e2) {}
   rec.rolling = false;
   wwdMtPaintUpload_();
-}
-/* ---- v71 item 6：錄音中途中斷 → 自動暫停 → 按「繼續錄音」恢復 ---- */
-function wwdMtAttachMeter_(rec){
-  rec.meter = wwdMtMeter_(rec.stream, function(l, running){
-    var b = wwdMtEl_('wwd-mt-level'); if (b) b.style.width = Math.round(l * 100) + '%';
-    if (running === false) return;   // AudioContext 沒在跑（iPhone 有時會暫停）→ 不拿來判斷有沒有聲音
-    (rec.segs || []).forEach(function(g){ if (g.closed || g.stopReq) return; g.meterTicks++; if (l > g.peak) g.peak = l; if (l >= WWD_MT_SPEECH_LVL) g.loudTicks++; });
-  });
-}
-function wwdMtWatchTracks_(rec, stream){
-  var tr = (stream && stream.getAudioTracks) ? stream.getAudioTracks()[0] : null;
-  rec.track = tr || null; rec.mutedSince = 0;
-  if (!tr || !tr.addEventListener) return;
-  var onEnded = function(){ if (rec.track !== tr) return; wwdMtLog_(wwdT('麥克風被關掉或被收回（track ended）', 'Microphone ended (track ended)', 'Micrófono finalizado (track ended)'), 'err'); wwdMtInterrupt_(rec, 'track_ended'); };
-  var onMute = function(){ if (rec.track !== tr) return; if (!rec.mutedSince) rec.mutedSince = Date.now(); wwdMtLog_(wwdT('麥克風被靜音／被別的 App 使用（mute）', 'Microphone muted / used by another app (mute)', 'Micrófono silenciado / usado por otra app (mute)'), 'warn'); };
-  var onUnmute = function(){ if (rec.track !== tr) return; rec.mutedSince = 0; wwdMtLog_(wwdT('麥克風恢復（unmute）', 'Microphone back (unmute)', 'Micrófono recuperado (unmute)'), 'ok'); };
-  tr.addEventListener('ended', onEnded); tr.addEventListener('mute', onMute); tr.addEventListener('unmute', onUnmute);
-  rec.trackOff = function(){ try { tr.removeEventListener('ended', onEnded); tr.removeEventListener('mute', onMute); tr.removeEventListener('unmute', onUnmute); } catch (e) {} };
-}
-function wwdMtReleaseMic_(rec){
-  try { if (rec.trackOff) rec.trackOff(); } catch (e0) {}
-  rec.trackOff = null; rec.track = null; rec.mutedSince = 0;
-  var mt = rec.meter; rec.meter = null;
-  try { if (mt) mt.stop(); } catch (e1) {}
-  if (rec.stream) rec.stream.getTracks().forEach(function(t){ try { t.stop(); } catch (e) {} });
-}
-/** 錄音器／麥克風的健康檢查（每次 tick、回到畫面時）。有問題 → 中斷處理。回傳 true＝正常。 */
-function wwdMtHealthCheck_(rec, why){
-  if (!rec || rec.state !== 'recording' || rec.rolling) return true;
-  var cur = rec.cur, tr = rec.track;
-  if (tr && tr.readyState === 'ended') { wwdMtInterrupt_(rec, why + ':track_ended'); return false; }
-  if (cur && cur.mr && cur.mr.state === 'inactive' && !cur.stopReq) { wwdMtInterrupt_(rec, why + ':recorder_inactive'); return false; }
-  if (cur && cur.mr && cur.mr.state === 'paused') { wwdMtInterrupt_(rec, why + ':recorder_paused'); return false; }
-  if (tr && tr.muted) {
-    if (!rec.mutedSince) rec.mutedSince = Date.now();
-    if (why !== 'tick' || Date.now() - rec.mutedSince >= WWD_MT_MUTE_GRACE_MS) { wwdMtInterrupt_(rec, why + ':track_muted'); return false; }
-  } else if (rec.mutedSince && tr && !tr.muted) rec.mutedSince = 0;
-  return true;
-}
-function wwdMtInterrupt_(rec, reason){
-  var S = wwdMt_;
-  if (!rec || S.rec !== rec || rec.state !== 'recording' || S.ending || rec.aborted) return;
-  rec.state = 'paused'; rec.pausedAt = Date.now(); rec.pauseReason = String(reason || ''); rec.pauses = (rec.pauses || 0) + 1; rec.lastBeep = Date.now(); rec.mutedSince = 0;
-  var cur = rec.cur;
-  wwdMtCapPause_();
-  var done = cur ? wwdMtSegStop_(rec, cur) : Promise.resolve();   // 這一段照常收尾、存檔
-  done.then(function(){ if (rec.state === 'paused') wwdMtReleaseMic_(rec); });
-  wwdMtDiag_('recording_interrupted', { segment: cur ? cur.n : 0, message: rec.pauseReason });
-  wwdMtLog_(wwdT('錄音中斷（' + rec.pauseReason + '）→ 自動暫停 @' + wwdMtMmss_(rec.elapsed()), 'Recording interrupted (' + rec.pauseReason + ') → paused @' + wwdMtMmss_(rec.elapsed()), 'Grabación interrumpida (' + rec.pauseReason + ') → pausa @' + wwdMtMmss_(rec.elapsed())), 'err');
-  wwdMtBeep_();
-  wwdMtPaintPause_();
-}
-function wwdMtResume_(){
-  var S = wwdMt_, rec = S.rec;
-  if (!rec || rec.state !== 'paused' || rec.resuming || S.ending) return;
-  var nextN = (rec.cur ? rec.cur.n : 0) + 1;
-  if (nextN > wwdMtMaxSegs_()) { rec.resumeErr = wwdT('已經到最多 ' + wwdMtMaxSegs_() + ' 段，不能再開新的一段。請按「結束錄音」。', 'Already at the maximum of ' + wwdMtMaxSegs_() + ' parts; tap End recording.', 'Ya está en el máximo de ' + wwdMtMaxSegs_() + ' partes; toque Terminar grabación.'); wwdMtPaintPause_(); return; }
-  rec.resuming = true; rec.resumeErr = ''; wwdMtPaintPause_();
-  // iPhone：getUserMedia 必須在這次點擊裡呼叫
-  wwdMtOpenMic_().then(function(stream){
-    rec.resuming = false;
-    if (S.rec !== rec || rec.state !== 'paused' || S.ending) { stream.getTracks().forEach(function(t){ try { t.stop(); } catch (e) {} }); return; }
-    var pausedFor = Math.max(0, Date.now() - rec.pausedAt);
-    rec.startedAt += pausedFor; rec.pausedMs = (rec.pausedMs || 0) + pausedFor;
-    if (S.cap) S.cap.startedAt += pausedFor;
-    rec.stream = stream; rec.state = 'recording';
-    try { wwdMtNewSeg_(rec, nextN); }
-    catch (e) {
-      rec.state = 'paused'; rec.startedAt -= pausedFor; rec.pausedMs -= pausedFor; if (S.cap) S.cap.startedAt -= pausedFor;
-      stream.getTracks().forEach(function(t){ try { t.stop(); } catch (e2) {} });
-      rec.resumeErr = wwdMtMicErrText_(e); wwdMtPaintPause_(); return;
-    }
-    wwdMtAttachMeter_(rec); wwdMtWatchTracks_(rec, stream);
-    wwdMtCapResume_(); wwdMtWake_(true);
-    wwdMtDiag_('recording_resumed', { segment: nextN, message: 'paused ' + Math.round(pausedFor / 1000) + ' s' });
-    wwdMtLog_(wwdT('按了「繼續錄音」→ 第 ' + nextN + ' 段（暫停了 ' + Math.round(pausedFor / 1000) + ' 秒）', 'Resumed → part ' + nextN + ' (paused ' + Math.round(pausedFor / 1000) + ' s)', 'Reanudado → parte ' + nextN + ' (pausa de ' + Math.round(pausedFor / 1000) + ' s)'), 'ok');
-    wwdMtPaintPause_(); wwdMtPaintUpload_();
-  }, function(err){
-    rec.resuming = false; rec.resumeErr = wwdMtMicErrText_(err);
-    wwdMtDiag_('resume_mic_error', { error: (err && err.name) || 'Error', message: String((err && err.message) || '').slice(0, 180) });
-    wwdMtLog_(wwdT('繼續錄音失敗：麥克風打不開（' + ((err && err.name) || 'Error') + '）', 'Resume failed: microphone did not open (' + ((err && err.name) || 'Error') + ')', 'No se pudo reanudar: el micrófono no abrió (' + ((err && err.name) || 'Error') + ')'), 'err');
-    wwdMtPaintPause_();
-  });
-}
-function wwdMtPauseReasonText_(r){
-  r = String(r || '');
-  if (/track_ended/.test(r)) return wwdT('麥克風被關掉或被系統收回', 'the microphone was turned off or taken back by the system', 'el sistema apagó o retiró el micrófono');
-  if (/track_muted/.test(r)) return wwdT('麥克風被別的 App（例如來電、其他錄音）佔用', 'another app (a call, another recorder) took the microphone', 'otra app (una llamada, otra grabadora) tomó el micrófono');
-  if (/recorder_error/.test(r)) return wwdT('錄音器發生錯誤', 'the recorder reported an error', 'el grabador reportó un error');
-  return wwdT('錄音器意外停止', 'the recorder stopped unexpectedly', 'el grabador se detuvo inesperadamente');
-}
-function wwdMtPaintPause_(){
-  var S = wwdMt_, rec = S.rec, box = wwdMtEl_('wwd-mt-pause'), card = box && box.parentNode;
-  if (!box) return;
-  var paused = !!(rec && rec.state === 'paused');
-  box.hidden = !paused;
-  if (card && card.classList) card.classList.toggle('is-paused', paused);
-  var st = wwdMtEl_('wwd-mt-rec-state');
-  if (st) st.textContent = paused ? wwdT('已暫停（錄音中斷）', 'Paused (recording interrupted)', 'En pausa (grabación interrumpida)') : wwdT('會議中', 'In meeting', 'En reunión');
-  if (!paused) return;
-  wwdMtEl_('wwd-mt-timer').textContent = wwdMtMmss_(rec.elapsed());
-  var t = wwdT('錄音已自動暫停：' + wwdMtPauseReasonText_(rec.pauseReason) + '。\n暫停前錄到的部分已經存成一段（第 ' + (rec.cur ? rec.cur.n : '?') + ' 段）。\n暫停期間沒有錄音，時間也停住。按「繼續錄音」會重新打開麥克風、從第 ' + ((rec.cur ? rec.cur.n : 0) + 1) + ' 段接著錄。',
-    'Recording paused automatically: ' + wwdMtPauseReasonText_(rec.pauseReason) + '.\nWhat was recorded before the pause is saved as part ' + (rec.cur ? rec.cur.n : '?') + '.\nNothing is recorded while paused and the timer is stopped. Tap Resume recording to reopen the microphone and continue with part ' + ((rec.cur ? rec.cur.n : 0) + 1) + '.',
-    'La grabación se pausó automáticamente: ' + wwdMtPauseReasonText_(rec.pauseReason) + '.\nLo grabado antes de la pausa se guarda como parte ' + (rec.cur ? rec.cur.n : '?') + '.\nNo se graba durante la pausa y el cronómetro está detenido. Toque Reanudar grabación para abrir el micrófono y seguir con la parte ' + ((rec.cur ? rec.cur.n : 0) + 1) + '.');
-  if (rec.resuming) t += '\n' + wwdT('正在打開麥克風…', 'Opening the microphone…', 'Abriendo el micrófono…');
-  if (rec.resumeErr) t += '\n' + rec.resumeErr;
-  wwdMtEl_('wwd-mt-pause-text').textContent = t;
-  var b = wwdMtEl_('wwd-mt-resume'); if (b) b.disabled = !!rec.resuming;
-}
-function wwdMtCapPause_(){
-  var cap = wwdMt_.cap; if (!cap || !cap.active || cap.paused) return;
-  cap.paused = true; clearTimeout(cap.timer);
-  var r = cap.r; cap.r = null;
-  if (r) { try { r.onresult = r.onerror = r.onend = null; r.abort(); } catch (e) {} }
-  wwdMtCapFlushInterim_();
-}
-function wwdMtCapResume_(){
-  var cap = wwdMt_.cap; if (!cap || !cap.active || !cap.paused) return;
-  cap.paused = false; cap.quick = 0;
-  try { wwdMtCapBegin_(); } catch (e) {}
-}
-/* ---- v71 item 7：每段狀態＋測試記錄（只有測試模式顯示） ---- */
-function wwdMtPart_(n){
-  var S = wwdMt_; S.parts = S.parts || {};
-  return S.parts[n] || (S.parts[n] = { n: n, startMs: null, endMs: null, chunks: 0, sent: 0, bytes: 0, status: 'recording', err: '', file: '', mime: '' });
-}
-function wwdMtIsTest_(){ return !!(wwdMt_.testMode || (typeof isDcTestMode_ === 'function' && isDcTestMode_())); }
-function wwdMtExt_(mime){ var m = String(mime || '').toLowerCase(); if (/mp4|m4a|aac/.test(m)) return 'm4a'; if (/webm/.test(m)) return 'webm'; if (/ogg/.test(m)) return 'ogg'; if (/wav/.test(m)) return 'wav'; if (/mpeg|mp3/.test(m)) return 'mp3'; return 'bin'; }
-function wwdMtChunkName_(n, seq, mime){ var p = function(x, w){ x = String(x); while (x.length < w) x = '0' + x; return x; }; return 'seg' + p(n, 3) + '-' + p(seq, 6) + '.' + wwdMtExt_(mime); }
-function wwdMtLog_(text, kind){
-  var S = wwdMt_; S.mtLog = S.mtLog || [];
-  var d = new Date(), hh = wwdMtPad_(d.getHours()) + ':' + wwdMtPad_(d.getMinutes()) + ':' + wwdMtPad_(d.getSeconds());
-  S.mtLog.push({ t: hh, text: String(text || ''), kind: kind || '' });
-  if (S.mtLog.length > 500) S.mtLog.splice(0, S.mtLog.length - 500);
-  wwdMtPaintLog_();
-}
-function wwdMtPartStatusText_(p){
-  var m = { recording: wwdT('錄音中', 'recording', 'grabando'), uploading: wwdT('上傳中', 'uploading', 'subiendo'), saved: wwdT('已存 ✓', 'saved ✓', 'guardada ✓'),
-    failed: wwdT('上傳失敗 ✗', 'upload failed ✗', 'falló la subida ✗'), lost: wwdT('沒錄到（待補）✗', 'not recorded (missing) ✗', 'no grabada (pendiente) ✗'), skipped: wwdT('空段略過', 'empty part skipped', 'parte vacía omitida') };
-  return (m[p.status] || p.status) + (p.err ? ' (' + p.err + ')' : '');
-}
-function wwdMtPaintLog_(){
-  var S = wwdMt_, show = wwdMtIsTest_();
-  [['wwd-mt-log', 'wwd-mt-log-box'], ['wwd-mt-log-p', 'wwd-mt-log-box-p']].forEach(function(ids){
-    var card = wwdMtEl_(ids[0]), box = wwdMtEl_(ids[1]);
-    if (!card || !box) return;
-    card.hidden = !show;
-    if (!show) { box.textContent = ''; return; }
-    var atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 24;
-    var left = box.scrollLeft;
-    box.textContent = '';
-    var head = wwdT('段  檔名（小檔）                        錄製時間        小檔   上傳狀態', 'Part file (pieces)                         recorded        pcs    upload status', 'Parte archivo (piezas)                     grabada         pzs    estado');
-    box.appendChild(wwdMtMk_('div', '', head));
-    Object.keys(S.parts || {}).map(Number).sort(function(a, b){ return a - b; }).forEach(function(n){
-      var p = S.parts[n];
-      var name = p.file || (p.chunks ? wwdMtChunkName_(n, 1, p.mime) + (p.chunks > 1 ? ' … ' + wwdMtChunkName_(n, p.chunks, p.mime) : '') : '—');
-      var tm = (p.startMs != null ? wwdMtMmss_(p.startMs) : '--:--') + '–' + (p.endMs ? wwdMtMmss_(p.endMs) : '…');
-      var line = '#' + n + '  ' + name + '   ' + tm + '   ' + (p.sent || 0) + '/' + (p.chunks || 0) + '   ' + wwdMtPartStatusText_(p);
-      box.appendChild(wwdMtMk_('div', p.status === 'saved' ? 'is-ok' : (p.status === 'failed' || p.status === 'lost' ? 'is-err' : (p.status === 'skipped' ? 'is-warn' : '')), line));
-    });
-    box.appendChild(wwdMtMk_('div', '', '──────────'));
-    (S.mtLog || []).forEach(function(e){ box.appendChild(wwdMtMk_('div', e.kind ? 'is-' + e.kind : '', e.t + '  ' + e.text)); });
-    if (atBottom) box.scrollTop = box.scrollHeight;
-    box.scrollLeft = left;
-  });
 }
 /** 這一段時間內的即時字幕（ms 是從會議開始算）。 */
 function wwdMtSegCaptions_(item){
@@ -17499,37 +17223,26 @@ function wwdMtAbortRecording_(msg){
 }
 function wwdMtStopRec_(rec){
   if (rec.state === 'stopped') return Promise.resolve();
-  if (rec.state === 'stopping' && rec.stopP) return rec.stopP;
-  rec.endedMs = Math.min(rec.elapsed(), rec.maxMs || Infinity); rec.state = 'stopping';   // v71：暫停中按結束 → 長度＝暫停前的錄音時間
+  rec.endedMs = Math.min(Date.now() - rec.startedAt, rec.maxMs || Infinity); rec.state = 'stopping';
   clearInterval(rec.tick);
   var cur = rec.cur;
-  if (cur) {
-    cur.isFinal = true; if (!cur.endMs) cur.endMs = rec.endedMs;
-    if (cur.item && wwdMt_.queue.indexOf(cur.item) >= 0) cur.item.isFinal = true;
-    wwdMtSegStop_(rec, cur);   // v71 item 1：requestData → stop → 等最後一包資料（最多 6 秒）
-  }
-  rec.stopP = Promise.all((rec.segs || []).map(function(g){ return g.stopped; })).then(function(){
+  if (cur) { cur.isFinal = true; if (!cur.endMs) cur.endMs = rec.endedMs; try { if (cur.mr && cur.mr.state !== 'inactive') cur.mr.stop(); } catch (e) {} }
+  return Promise.all((rec.segs || []).map(function(g){ return g.stopped; })).then(function(){
     rec.state = 'stopped';
-    wwdMtReleaseMic_(rec);
+    if (rec.meter) rec.meter.stop();
+    if (rec.stream) rec.stream.getTracks().forEach(function(t){ try { t.stop(); } catch (e) {} });
   });
-  return rec.stopP;
 }
 function wwdMtTick_(){
   var S = wwdMt_, rec = S.rec;
-  if (rec && rec.state === 'paused') {   // v71：暫停中時間停住；每 30 秒再嗶一次提醒
-    if (Date.now() - (rec.lastBeep || 0) >= 30000) { rec.lastBeep = Date.now(); wwdMtBeep_(); }
-    return;
-  }
   if (!rec || rec.state !== 'recording') return;
-  if (!wwdMtHealthCheck_(rec, 'tick')) return;   // v71 item 6
   var el = rec.elapsed();
   wwdMtEl_('wwd-mt-timer').textContent = wwdMtMmss_(el);
   var warnAt = rec.maxMs - wwdMtWarnMin_() * 60000;
   if (!S.warned && el >= warnAt) { S.warned = true; wwdMtBeep_(); }
   if (S.warned) { var w = wwdMtEl_('wwd-mt-warn'); w.hidden = false; w.textContent = wwdT('再過 ' + wwdMtWarnMin_() + ' 分鐘就會自動結束錄音（上限 ' + wwdMtMaxMin_() + ' 分鐘）。', 'Recording will stop automatically in ' + wwdMtWarnMin_() + ' minutes (limit ' + wwdMtMaxMin_() + ' minutes).', 'La grabación se detendrá automáticamente en ' + wwdMtWarnMin_() + ' minutos (límite ' + wwdMtMaxMin_() + ' minutos).'); }
   // v64：每 6 分鐘換段（第 10 段不再換；到 60 分鐘自動結束）
-  // v71：暫停後重開的段從中途開始 → 這段錄滿一段的長度就換（平常 = 第 n 段在 n×6 分鐘換，和以前一樣）
-  if (!S.ending && rec.cur && rec.cur.n < wwdMtMaxSegs_() && el >= Math.min(rec.cur.n * wwdMtSegMs_(), rec.cur.startMs + wwdMtSegMs_()) && el < rec.maxMs && Date.now() >= (rec.rollRetryAt || 0)) wwdMtRollover_(rec);
+  if (!S.ending && rec.cur && rec.cur.n < wwdMtMaxSegs_() && el >= rec.cur.n * wwdMtSegMs_() && el < rec.maxMs && Date.now() >= (rec.rollRetryAt || 0)) wwdMtRollover_(rec);
   var left = rec.maxMs - el;
   if (left <= 30000) { S.countdownLeft = Math.max(0, Math.ceil(left / 1000)); var c = wwdMtEl_('wwd-mt-countdown'); c.hidden = false; c.textContent = wwdT('自動結束倒數 ' + S.countdownLeft + ' 秒', 'Stopping automatically in ' + S.countdownLeft + ' s', 'Se detendrá en ' + S.countdownLeft + ' s'); }
   if (el >= rec.maxMs && !S.ending) wwdMtEnd_(true);
@@ -17551,51 +17264,6 @@ function wwdMtWake_(on){
 }
 
 /* ---- 上傳佇列 ---- */
-/* v71 item 2：每個請求有逾時（小檔 45 秒、整段 120 秒、結束 240 秒）、每個上傳最多試 6 次（退避 1→2→4→8→15 秒）。
- * 試滿還不行 → 移出佇列放到「待重傳」（S.parked，資料還在手機記憶體），畫面紅字顯示是哪一段、什麼原因；後面的照常上傳，不會卡住、不會一直轉圈。
- * 之後任何一次上傳成功（網路恢復）或按結束錄音時，待重傳的會再試一輪。 */
-var WWD_MT_TIMEOUT = { 'meeting.chunk': 45000, 'meeting.segment': 120000, 'meeting.end': 240000 };
-var WWD_MT_MAX_TRIES = 6;
-function wwdMtCallT_(action, data, cb){
-  var done = false, ms = WWD_MT_TIMEOUT[action] || 60000;
-  var t = setTimeout(function(){ if (done) return; done = true; cb({ ok: false, code: 'TIMEOUT', error: 'no answer in ' + Math.round(ms / 1000) + ' s' }); }, ms);
-  wwdMtCall_(action, data, function(res){ if (done) return; done = true; clearTimeout(t); cb(res); });
-}
-function wwdMtBackoff_(S){ S.backoff = Math.min(15000, (S.backoff || 500) * 2); return S.backoff; }
-function wwdMtPark_(item, code){
-  var S = wwdMt_;
-  wwdMtQueueRemove_(item);
-  item.failed = code || 'NETWORK'; item.inFlight = false; item.everFailed = true; item.parkedAt = Date.now();
-  if (S.parked.indexOf(item) < 0) S.parked.push(item);
-  var p = wwdMtPart_(item.segment);
-  if (p.status !== 'saved') { p.status = 'failed'; p.err = item.failed; }
-  if (item.kind === 'seg') S.segFailed[item.segment] = item.failed;
-  S.lastError = item.failed; S.retrying = false; S.backoff = 0; S.retryCode = '';
-  wwdMtLog_(wwdT('第 ' + item.segment + ' 段' + (item.kind === 'seg' ? '存檔' : '小檔 #' + item.seq) + ' 試了 ' + (item.tries || 0) + ' 次都失敗（' + item.failed + '）→ 待重傳', 'Part ' + item.segment + (item.kind === 'seg' ? ' save' : ' piece #' + item.seq) + ' failed ' + (item.tries || 0) + ' times (' + item.failed + ') → will retry later', 'Parte ' + item.segment + (item.kind === 'seg' ? ' guardado' : ' pieza #' + item.seq) + ' falló ' + (item.tries || 0) + ' veces (' + item.failed + ') → se reintentará'), 'err');
-}
-/** 網路恢復／結束錄音時：待重傳的放回佇列（重新計次）。小檔排在前面，整段存檔排在後面。 */
-var WWD_MT_PARK_COOLDOWN_MS = 60000;   // 待重傳的至少等 60 秒才在錄音中自動再試（避免一個卡住的請求一直擋住後面的上傳）
-function wwdMtUnparkAll_(why, force){
-  var S = wwdMt_;
-  if (!S.parked || !S.parked.length) return 0;
-  var now = Date.now(), back = [];
-  S.parked = S.parked.filter(function(it){ if (force || now - (it.parkedAt || 0) >= WWD_MT_PARK_COOLDOWN_MS) { back.push(it); return false; } return true; });
-  if (!back.length) return 0;
-  // 放回佇列「最後面」（不插隊）；畫面上的失敗字樣保留到真的傳成功為止
-  back.forEach(function(it){ it.tries = 0; it.failed = ''; if (S.queue.indexOf(it) < 0) S.queue.push(it); if (it.kind === 'seg') delete S.segFailed[it.segment]; });
-  wwdMtLog_(wwdT('待重傳的 ' + back.length + ' 個再試一次（' + why + '）', 'Retrying ' + back.length + ' parked uploads (' + why + ')', 'Reintentando ' + back.length + ' subidas pendientes (' + why + ')'));
-  wwdMtRefreshLastError_();
-  return back.length;
-}
-/** 這一段還有沒有「失敗過、還沒成功」的上傳（待重傳或重試中）。 */
-function wwdMtSegHasFail_(n){
-  var S = wwdMt_;
-  return S.parked.some(function(it){ return it.segment === n; }) || S.queue.some(function(it){ return it.segment === n && it.everFailed; });
-}
-function wwdMtRefreshLastError_(){
-  var S = wwdMt_;
-  if (!S.parked.length && !Object.keys(S.segFailed || {}).length && !S.queue.some(function(it){ return it.everFailed; })) S.lastError = '';
-}
 function wwdMtBlobToB64_(blob){
   return new Promise(function(res, rej){
     var r = new FileReader();
@@ -17616,34 +17284,17 @@ function wwdMtPump_(){
     item = S.queue[ci];
   }
   S.uploading = true; wwdMtPaintUpload_();
-  item.tries = (item.tries || 0) + 1; item.inFlight = true;
   if (item.kind === 'seg') { wwdMtSendSeg_(item); return; }
   wwdMtBlobToB64_(item.blob).then(function(b64){
-    wwdMtCallT_('meeting.chunk', { meetingId: S.meetingId, segment: item.segment, seq: item.seq, mime: item.mime, data: b64, elapsedMs: item.elapsedMs }, function(res){
-      S.uploading = false; item.inFlight = false;
-      var p = wwdMtPart_(item.segment);
-      if (res.ok) {
-        wwdMtQueueRemove_(item); S.uploaded++; S.retrying = false; S.backoff = 0; S.retryCode = '';
-        item.acked = true; item.everFailed = false; p.sent = Math.max(p.sent || 0, item.seq);
-        if (p.status === 'failed' && p.err !== 'READ_FAILED' && p.err !== 'MISSING_CHUNKS' && !wwdMtSegHasFail_(item.segment)) { p.status = 'uploading'; p.err = ''; }
-        if (S.parked.length && !S.ending) wwdMtUnparkAll_('network back');   // v71：網路恢復 → 待重傳的（停滿 60 秒的）再試一輪
-        wwdMtRefreshLastError_();
-      }
-      else if (WWD_MT_FATAL[res.code]) { wwdMtQueueRemove_(item); S.lastError = res.code; if (p.status !== 'saved') { p.status = 'failed'; p.err = res.code; } wwdMtLog_(wwdT('第 ' + item.segment + ' 段小檔 #' + item.seq + ' 被伺服器拒收（' + res.code + '）', 'Part ' + item.segment + ' piece #' + item.seq + ' refused by the server (' + res.code + ')', 'Parte ' + item.segment + ' pieza #' + item.seq + ' rechazada (' + res.code + ')'), 'err'); }
-      else if (item.tries >= WWD_MT_MAX_TRIES) wwdMtPark_(item, res.code || 'NETWORK');
-      else { S.retrying = true; S.retryCode = res.code || ''; S.retryTry = item.tries; clearTimeout(S.retryTimer); S.retryTimer = setTimeout(wwdMtPump_, wwdMtBackoff_(S)); wwdMtPaintUpload_(); return; }
+    wwdMtCall_('meeting.chunk', { meetingId: S.meetingId, segment: item.segment, seq: item.seq, mime: item.mime, data: b64, elapsedMs: item.elapsedMs }, function(res){
+      S.uploading = false;
+      if (res.ok) { wwdMtQueueRemove_(item); S.uploaded++; S.retrying = false; S.backoff = 0; S.retryCode = ''; }
+      else if (WWD_MT_FATAL[res.code]) { wwdMtQueueRemove_(item); S.lastError = res.code; }
+      else { S.retrying = true; S.retryCode = res.code || ''; S.backoff = Math.min(15000, (S.backoff || 1000) * 2); clearTimeout(S.retryTimer); S.retryTimer = setTimeout(wwdMtPump_, S.backoff); wwdMtPaintUpload_(); return; }
       wwdMtPaintUpload_();
       wwdMtPump_();
     });
-  }, function(){
-    // v71：手機讀不出這個小檔（記憶體被回收…）→ 補不回來；畫面顯示、收尾時這段用現有的小檔（或標待補）
-    S.uploading = false; item.inFlight = false; wwdMtQueueRemove_(item); delete S.sent[item.segment + '-' + item.seq];
-    var p2 = wwdMtPart_(item.segment); if (p2.status !== 'saved') { p2.status = 'failed'; p2.err = 'READ_FAILED'; }
-    S.lastError = 'READ_FAILED';
-    wwdMtLog_(wwdT('第 ' + item.segment + ' 段小檔 #' + item.seq + ' 讀不出來（READ_FAILED），補不回來', 'Part ' + item.segment + ' piece #' + item.seq + ' could not be read (READ_FAILED); cannot be recovered', 'Parte ' + item.segment + ' pieza #' + item.seq + ' no se pudo leer (READ_FAILED)'), 'err');
-    wwdMtDiag_('chunk_read_failed', { segment: item.segment, message: 'seq ' + item.seq });
-    wwdMtPaintUpload_(); wwdMtPump_();
-  });
+  }, function(){ S.uploading = false; wwdMtQueueRemove_(item); wwdMtPump_(); });
 }
 function wwdMtQueueRemove_(item){ var q = wwdMt_.queue, i = q.indexOf(item); if (i >= 0) q.splice(i, 1); }
 /** v64：把一段存成 Drive 音檔（meeting.segment）。缺小檔 → 先補送再重試；網路錯誤 → 退避重試（錄音照常進行，不會被卡住）。 */
@@ -17652,27 +17303,22 @@ function wwdMtSendSeg_(item){
   var data = { meetingId: S.meetingId, segment: item.segment, lastSeq: item.lastSeq, startMs: item.startMs, durationMs: item.durationMs, isFinal: !!item.isFinal };
   var caps = wwdMtSegCaptions_(item); if (caps) data.captions = caps;
   if (S.testMode) data.test = true;
-  wwdMtCallT_('meeting.segment', data, function(res){
-    S.uploading = false; item.inFlight = false;
-    var p = wwdMtPart_(item.segment);
+  wwdMtCall_('meeting.segment', data, function(res){
+    S.uploading = false;
     if (res.ok) {
-      wwdMtQueueRemove_(item); S.segSaved[item.segment] = true; delete S.segFailed[item.segment]; S.retrying = false; S.backoff = 0; S.retryCode = '';
-      p.status = 'saved'; p.err = ''; p.sent = Math.max(p.sent || 0, item.lastSeq); if (res.fileName) p.file = res.fileName;
-      wwdMtLog_(wwdT('第 ' + item.segment + ' 段已存' + (res.fast ? '（單一小檔：直接搬檔改名）' : '') + '：' + (res.fileName || ''), 'Part ' + item.segment + ' saved' + (res.fast ? ' (single piece: moved + renamed)' : '') + ': ' + (res.fileName || ''), 'Parte ' + item.segment + ' guardada' + (res.fast ? ' (pieza única: movida)' : '') + ': ' + (res.fileName || '')), 'ok');
-      wwdMtRefreshLastError_();
+      S.queue.shift(); S.segSaved[item.segment] = true; delete S.segFailed[item.segment]; S.retrying = false; S.backoff = 0;
       Object.keys(S.sent).forEach(function(k){ if (k.indexOf(item.segment + '-') === 0) delete S.sent[k]; });   // 這段已存好 → 釋放記憶體
       if (res.transcribed) wwdMtApplyTranscribed_(res.transcribed);
       else wwdMtLoadStt_();
     } else if (res.code === 'MISSING_CHUNKS') {
-      wwdMtQueueRemove_(item);
-      item.missTries = (item.missTries || 0) + 1; item.tries = 0;
+      S.queue.shift();
+      item.missTries = (item.missTries || 0) + 1;
       var again = [];
-      (res.missing || []).forEach(function(x){ var it = S.sent[x.segment + '-' + x.seq]; if (it) { var pi = S.parked.indexOf(it); if (pi >= 0) S.parked.splice(pi, 1); it.tries = 0; wwdMtQueueRemove_(it); again.push(it); } });
+      (res.missing || []).forEach(function(x){ var it = S.sent[x.segment + '-' + x.seq]; if (it) again.push(it); });
       if (again.length && item.missTries <= 3) S.queue = again.concat([item], S.queue);
-      else { S.segFailed[item.segment] = 'MISSING_CHUNKS'; S.lastError = 'MISSING_CHUNKS'; p.status = 'failed'; p.err = 'MISSING_CHUNKS'; wwdMtLog_(wwdT('第 ' + item.segment + ' 段缺小檔，手機上也沒有了（MISSING_CHUNKS）', 'Part ' + item.segment + ' is missing pieces the phone no longer has (MISSING_CHUNKS)', 'A la parte ' + item.segment + ' le faltan piezas (MISSING_CHUNKS)'), 'err'); }
-    } else if (WWD_MT_FATAL[res.code]) { wwdMtQueueRemove_(item); S.segFailed[item.segment] = res.code; S.lastError = res.code; p.status = 'failed'; p.err = res.code; }
-    else if (item.tries >= WWD_MT_MAX_TRIES) wwdMtPark_(item, res.code || 'NETWORK');
-    else { S.retrying = true; S.retryCode = res.code || ''; S.retryTry = item.tries; clearTimeout(S.retryTimer); S.retryTimer = setTimeout(wwdMtPump_, wwdMtBackoff_(S)); wwdMtPaintUpload_(); return; }
+      else { S.segFailed[item.segment] = 'MISSING_CHUNKS'; S.lastError = 'MISSING_CHUNKS'; }
+    } else if (WWD_MT_FATAL[res.code]) { S.queue.shift(); S.segFailed[item.segment] = res.code; S.lastError = res.code; }
+    else { S.retrying = true; S.retryCode = res.code || ''; S.backoff = Math.min(15000, (S.backoff || 1000) * 2); clearTimeout(S.retryTimer); S.retryTimer = setTimeout(wwdMtPump_, S.backoff); wwdMtPaintUpload_(); return; }
     wwdMtPaintUpload_();
     wwdMtPump_();
   });
@@ -17715,8 +17361,7 @@ function wwdMtAudioMsg_(){
   var fin = (!p.queued && !p.uploading && p.total > 0) ? wwdT('，正在完成收尾', ', finishing up', ', terminando') : '';
   var retry = S.retrying ? (S.retryCode === 'BUSY' ? wwdT('（伺服器忙碌，稍後自動重試）', ' (server busy, retrying shortly)', ' (servidor ocupado, reintentando en breve)')
     : wwdT('（網路不穩，正在重試）', ' (network unstable, retrying)', ' (red inestable, reintentando)')) : '';
-  var ft = wwdMtFailText_();   // v71
-  return head + cnt + seg + fin + retry + wwdT('。請不要關閉這個畫面', '. Please keep this screen open', '. Mantenga esta pantalla abierta') + (ft ? '\n' + ft : '');
+  return head + cnt + seg + fin + retry + wwdT('。請不要關閉這個畫面', '. Please keep this screen open', '. Mantenga esta pantalla abierta');
 }
 function wwdMtPaintProcMsg_(){
   var S = wwdMt_;
@@ -17730,25 +17375,8 @@ function wwdMtPaintUpload_(){
   var txt = S.retrying ? head + (S.retryCode === 'BUSY' ? wwdT('伺服器忙碌，稍後自動重試上傳（錄音照常進行）…', 'Server busy, retrying upload shortly (recording continues)…', 'Servidor ocupado, reintentando la subida en breve (la grabación continúa)…')
       : wwdT('網路不穩，正在重試上傳（錄音照常進行）…', 'Network unstable, retrying upload (recording continues)…', 'Red inestable, reintentando la subida (la grabación continúa)…'))
     : head + wwdT('已存 ' + saved + ' 段音檔，等待上傳 ' + pend + ' 個', saved + ' parts saved, ' + pend + ' uploads waiting', saved + ' partes guardadas, ' + pend + ' subidas en espera');
-  if (S.retrying && S.retryTry) txt += wwdT('（第 ' + S.retryTry + '／' + WWD_MT_MAX_TRIES + ' 次，' + (S.retryCode || 'NETWORK') + '）', ' (try ' + S.retryTry + ' of ' + WWD_MT_MAX_TRIES + ', ' + (S.retryCode || 'NETWORK') + ')', ' (intento ' + S.retryTry + ' de ' + WWD_MT_MAX_TRIES + ', ' + (S.retryCode || 'NETWORK') + ')');
   var el = wwdMtEl_('wwd-mt-upload'); if (el) el.textContent = txt;
-  var fb = wwdMtEl_('wwd-mt-upfail');   // v71 item 2/1：失敗、沒錄到的段一定顯示（不靜靜消失）
-  if (fb) { var ft = wwdMtFailText_(); fb.hidden = !ft; fb.textContent = ft; }
   wwdMtPaintProcMsg_();   // v70：處理頁的進度文字跟著每次上傳進展一起更新
-  wwdMtPaintLog_();
-}
-/** v71：要讓使用者看到的失敗清單（每段一行）。沒有就回空字串。 */
-function wwdMtFailText_(){
-  var S = wwdMt_, lines = [];
-  Object.keys(S.parts || {}).map(Number).sort(function(a, b){ return a - b; }).forEach(function(n){
-    var p = S.parts[n];
-    if (p.status === 'failed') lines.push(wwdT('第 ' + n + ' 段上傳失敗（' + (p.err || 'NETWORK') + '）' + (p.err === 'READ_FAILED' || p.err === 'MISSING_CHUNKS' ? '，補不回來，收尾時會標待補或用現有的部分' : '，網路恢復或結束錄音時會再試'),
-      'Part ' + n + ' upload failed (' + (p.err || 'NETWORK') + ')' + (p.err === 'READ_FAILED' || p.err === 'MISSING_CHUNKS' ? '; cannot be recovered, it will be marked missing or saved partly' : '; it will be retried when the network is back or when you end'),
-      'Falló la subida de la parte ' + n + ' (' + (p.err || 'NETWORK') + ')' + (p.err === 'READ_FAILED' || p.err === 'MISSING_CHUNKS' ? '; no se puede recuperar' : '; se reintentará')));
-    if (p.status === 'lost') lines.push(wwdT('第 ' + n + ' 段應該有聲音但沒有錄到資料（' + (p.err || 'NO_DATA') + '），已記錄，會標「第 ' + n + ' 段待補」', 'Part ' + n + ' should have had audio but nothing was recorded (' + (p.err || 'NO_DATA') + '); logged, it will be marked missing', 'La parte ' + n + ' debía tener audio pero no se grabó nada (' + (p.err || 'NO_DATA') + '); se marcará pendiente'));
-  });
-  if (!lines.length && S.lastError && !S.ending) lines.push(wwdT('上傳錯誤：' + S.lastError, 'Upload error: ' + S.lastError, 'Error de subida: ' + S.lastError));
-  return lines.join('\n');
 }
 
 /* ---- 結束錄音 → 存音檔 → 自動處理 ---- */
@@ -17810,7 +17438,6 @@ function wwdMtDispatchFinish_(attempt){
   var segItems = S.queue.filter(function(x){ return x.kind === 'seg'; });
   var expected = {}; Object.keys(S.segSeq || {}).forEach(function(k){ if (!S.segSaved[k]) expected[k] = S.segSeq[k]; });
   var endData = { meetingId: S.meetingId, expected: expected, durationMs: S.durationMs };
-  wwdMtEndGaps_(endData);   // v71：空段（skipped）／沒錄到的段（lost）
   if (S.capPayload) endData.captions = S.capPayload;
   if (S.testMode) endData.test = true;
   var segs = segItems.map(function(item){
@@ -17825,8 +17452,6 @@ function wwdMtDispatchFinish_(attempt){
   S.queue = []; S.sent = {}; S.tailDefer = false; S.uploading = false;
   var m0 = {}; Object.keys(S.meeting || {}).forEach(function(k){ m0[k] = S.meeting[k]; });
   m0.meetingId = id; m0.bgPending = true; m0.audioMs = S.durationMs || m0.audioMs || 0;
-  m0.missingSegments = endData.lost || []; m0.skippedSegments = endData.skipped || [];   // v71：結果頁先用手機知道的缺段／空段，伺服器存好後換成伺服器的
-  wwdMtLog_(wwdT('已送出 meeting.finish（背景收尾）', 'meeting.finish sent (finishing in the background)', 'meeting.finish enviado (en segundo plano)'), 'ok');
   wwdMtShowResult_(m0, S.openFrom || 'setup');
   wwdMtBgRefresh_(id, 0);
   return true;
@@ -17873,29 +17498,6 @@ function wwdMtFinish_(attempt, busyTry){
   });
 }
 /** v69 以前的做法（等每一步回應）：保留給需要補送的情況與 Apps Script iframe。 */
-/** v71 items 3/8：結束時一起告訴伺服器：哪些段是空段（略過）、哪些段手機確定沒有／傳不上去（待補）。 */
-function wwdMtEndGaps_(endData){
-  var S = wwdMt_;
-  var sk = Object.keys(S.segSkipped || {}).map(Number).filter(function(n){ return !S.segSaved[n]; });
-  var lost = Object.keys(S.segLost || {}).map(Number);
-  Object.keys(S.segFailed || {}).forEach(function(k){ if (!S.segSaved[k] && (S.segFailed[k] === 'MISSING_CHUNKS' || S.finalizeNow)) lost.push(Number(k)); });
-  if (S.finalizeNow) (S.parked || []).forEach(function(it){ if (!S.segSaved[it.segment]) lost.push(Number(it.segment)); });
-  lost = lost.filter(function(n, i, a){ return a.indexOf(n) === i && !S.segSaved[n]; }).sort(function(a, b){ return a - b; });
-  if (sk.length) endData.skipped = sk;
-  if (lost.length) endData.lost = lost;
-  if (S.finalizeNow) endData.finalize = true;
-  return endData;
-}
-/** v71 item 3：「用已存的段收尾」：傳不上去的段放棄（標待補），用伺服器現有的段收尾、照樣送整場完成通知。 */
-function wwdMtFinalizeNow_(){
-  var S = wwdMt_;
-  if (!S.meetingId) return;
-  S.finalizeNow = true;
-  (S.parked || []).forEach(function(it){ var p = wwdMtPart_(it.segment); if (p.status !== 'saved') { p.status = 'lost'; p.err = it.failed || p.err || 'UPLOAD_FAILED'; } });
-  wwdMtLog_(wwdT('使用者按「用已存的段收尾」', 'User chose “Finish with the saved parts”', 'El usuario eligió “Terminar con las partes guardadas”'), 'warn');
-  S.procErr = null; S.ending = true;
-  wwdMtFinishWait_(3, 0);
-}
 function wwdMtFinishWait_(attempt, busyTry){
   var S = wwdMt_;
   busyTry = busyTry || 0;
@@ -17903,42 +17505,21 @@ function wwdMtFinishWait_(attempt, busyTry){
   S.localStep = 'audio'; S.procErr = null; wwdMtPaintProcess_();
   wwdMtWaitCreated_().then(function(){
     if (!S.meetingId) { S.ending = false; return wwdMtProcFail_({ code: 'SERVER_ERROR' }, 'audio'); }
-    if (!S.finalizeNow && !attempt && !busyTry) wwdMtUnparkAll_('end', true);   // v71：結束時，待重傳的全部再試一輪
     return wwdMtWaitDrained_().then(function(){
-      // v71 item 2/3：再試一輪還是傳不上去 → 不一直轉圈：畫面說清楚，讓使用者選「重試」或「用已存的段收尾」
-      if (S.parked.length && !S.finalizeNow) {
-        var segsF = S.parked.map(function(it){ return it.segment; }).filter(function(n, i, a){ return a.indexOf(n) === i; }).sort(function(a, b){ return a - b; });
-        S.ending = false;
-        S.procErr = { stage: 'audio', code: S.lastError || 'UPLOAD_FAILED', canRetry: true, canFinalize: true,
-          text: wwdT('第 ' + segsF.join('、') + ' 段還沒傳到伺服器（' + (S.lastError || 'UPLOAD_FAILED') + '）。錄音還在這支手機上：網路恢復後按「重試」；或按「用已存的段收尾」（這幾段標「待補」，其他段照常交給 Meeting Minutes）。',
-            'Part ' + segsF.join(', ') + ' has not reached the server (' + (S.lastError || 'UPLOAD_FAILED') + '). The audio is still on this phone: tap Retry when the network is back, or “Finish with the saved parts” (these parts are marked missing; the rest goes to Meeting Minutes).',
-            'La parte ' + segsF.join(', ') + ' no llegó al servidor (' + (S.lastError || 'UPLOAD_FAILED') + '). El audio sigue en este teléfono: toque Reintentar cuando vuelva la red, o “Terminar con las partes guardadas”.') };
-        S.localStep = ''; wwdMtShow_('process'); wwdMtPaintProcess_();
-        wwdMtLog_(wwdT('結束：' + S.parked.length + ' 個上傳還是失敗 → 等使用者選擇', 'End: ' + S.parked.length + ' uploads still failing → waiting for the user', 'Fin: ' + S.parked.length + ' subidas fallan → esperando'), 'err');
-        return;
-      }
       var expected = {}; Object.keys(S.segSeq || {}).forEach(function(k){ if (!S.segSaved[k]) expected[k] = S.segSeq[k]; });   // v64：已存好的段不用再檢查
       var endData = { meetingId: S.meetingId, expected: expected, durationMs: S.durationMs };
-      wwdMtEndGaps_(endData);   // v71
       if (S.capPayload) endData.captions = S.capPayload;   // v39：完整字幕逐字稿隨「結束錄音」送到伺服器（伺服器再轉給 Meeting Minutes）
       if (S.testMode) endData.test = true;
-      wwdMtLog_('meeting.end' + (endData.finalize ? ' (finalize)' : '') + ' expected=' + JSON.stringify(expected) + (endData.lost ? ' lost=' + JSON.stringify(endData.lost) : '') + (endData.skipped ? ' skipped=' + JSON.stringify(endData.skipped) : ''));
-      wwdMtCallT_('meeting.end', endData, function(res){
-        if (res.code === 'MISSING_CHUNKS') {
-          // v71 item 3：手機上還有的小檔補送再試；手機上也沒有的（或試了 3 次）→ 用現有的段收尾（finalize），缺的標待補
-          var again = 0;
-          (res.missing || []).forEach(function(x){ var it = S.sent[x.segment + '-' + x.seq]; if (it && S.queue.indexOf(it) < 0) { it.tries = 0; S.queue.push(it); again++; } });
-          if (again && attempt < 3) return wwdMtFinishWait_(attempt + 1, busyTry);
-          S.finalizeNow = true;
-          wwdMtLog_(wwdT('有小檔手機上也沒有了 → 用現有的段收尾', 'Some pieces are gone from the phone too → finishing with the existing parts', 'Faltan piezas también en el teléfono → se termina con lo existente'), 'warn');
-          return wwdMtFinishWait_(3, busyTry);
+      wwdMtCall_('meeting.end', endData, function(res){
+        if (res.code === 'MISSING_CHUNKS' && attempt < 3) {
+          (res.missing || []).forEach(function(x){ var it = S.sent[x.segment + '-' + x.seq]; if (it) S.queue.push(it); });
+          return wwdMtFinishWait_(attempt + 1, busyTry);
         }
         // v65：伺服器忙（BUSY）或連線中斷 → 退避後自動重送 meeting.end（伺服器端可重複呼叫，不會存兩份、不會送兩次）
-        if ((res.code === 'BUSY' || res.code === 'NETWORK' || res.code === 'TIMEOUT') && busyTry < 6) {
+        if ((res.code === 'BUSY' || res.code === 'NETWORK') && busyTry < 6) {
           return setTimeout(function(){ wwdMtFinishWait_(attempt, busyTry + 1); }, Math.min(15000, 1000 * Math.pow(2, busyTry)));
         }
-        if (!res.ok) { S.ending = false; wwdMtLog_('meeting.end ✗ ' + (res.code || ''), 'err'); return wwdMtProcFail_(res, 'audio'); }
-        wwdMtLog_('meeting.end ✓ ' + (res.parts || '') + ' parts' + (res.missingSegments && res.missingSegments.length ? ' missing=' + JSON.stringify(res.missingSegments) : '') + (res.skippedSegments && res.skippedSegments.length ? ' skipped=' + JSON.stringify(res.skippedSegments) : ''), 'ok');
+        if (!res.ok) { S.ending = false; return wwdMtProcFail_(res, 'audio'); }
         S.localStep = ''; S.st = { state: res.state === 'done' ? 'done' : 'audio_saved', hasAudioSaved: true };
         if (res.state === 'done') {   // v64：音檔存好就完成；逐字稿／摘要由 Meeting Minutes 在背景處理
           var id = S.meetingId;
@@ -17992,7 +17573,6 @@ function wwdMtPaintProcess_(){
     act.hidden = false;
     wwdMtEl_('wwd-mt-retry').hidden = !S.procErr.canRetry;
     wwdMtEl_('wwd-mt-retry').textContent = S.procErr.retryLabel || wwdT('重試', 'Retry', 'Reintentar');
-    var fz = wwdMtEl_('wwd-mt-finalize'); if (fz) fz.hidden = !S.procErr.canFinalize;   // v71
   } else {
     err.hidden = true; act.hidden = true;
     msg.textContent = S.localStep === 'audio'
@@ -18058,7 +17638,6 @@ function wwdMtRetry_(){
   if (!S.meetingId) return;
   var needsAudio = !(S.st && S.st.hasAudioSaved);
   S.procErr = null;
-  if (needsAudio && S.parked && S.parked.length) { S.ending = true; wwdMtUnparkAll_('retry', true); wwdMtFinishWait_(1, 0); return; }   // v71：待重傳的再試一輪
   if (needsAudio) { S.ending = true; wwdMtFinish_(0); return; }
   wwdMtRunProcess_();
 }
@@ -18081,8 +17660,6 @@ function wwdMtOpen_(id, from){
   wwdMtCall_('meeting.get', { meetingId: id }, function(res){
     if (!res.ok) { if (S.screen === 'setup') wwdMtSetupStatus_(wwdMtErrText_(res)); return; }
     var m = res.meeting;
-    if (S.meetingId !== m.meetingId) { S.parked = []; S.segSkipped = {}; S.segLost = {}; S.parts = {}; }   // v71：別場會議的待重傳／缺段不帶過來
-    S.finalizeNow = false;
     S.meetingId = m.meetingId; S.meeting = m; S.ending = false; S.procInFlight = false; S.localStep = ''; S.localStopped = false; S.openFrom = from || 'setup';
     if (res.transcribed) wwdMtApplyTranscribed_(res.transcribed);
     if (m.status === 'saved' || m.status === '完成') return wwdMtShowResult_(m, from);
@@ -18128,12 +17705,6 @@ function wwdMtPaintResult_(){
   if (m.audioMs) row(wwdT('錄音長度', 'Length', 'Duración'), wwdMtMmss_(m.audioMs));
   row(wwdT('記錄人', 'Recorded by', 'Registrado por'), m.savedBy || m.creator);
   box.appendChild(dl);
-  // v71：缺段／空段一定寫出來
-  var gapTxt = [];
-  if (m.missingSegments && m.missingSegments.length) gapTxt.push(wwdT('第 ' + m.missingSegments.join('、') + ' 段待補（這幾段沒有傳到伺服器；用其他段收尾，整場已交給 Meeting Minutes）', 'Part ' + m.missingSegments.join(', ') + ' missing (never reached the server; finished with the other parts and handed to Meeting Minutes)', 'Parte ' + m.missingSegments.join(', ') + ' pendiente (no llegó al servidor; se terminó con las demás partes)'));
-  if (m.partialSegments && m.partialSegments.length) gapTxt.push(wwdT('第 ' + m.partialSegments.join('、') + ' 段不完整（缺部分小檔，用收到的部分存）', 'Part ' + m.partialSegments.join(', ') + ' incomplete (some pieces missing; saved what arrived)', 'Parte ' + m.partialSegments.join(', ') + ' incompleta'));
-  if (m.skippedSegments && m.skippedSegments.length) gapTxt.push(wwdT('第 ' + m.skippedSegments.join('、') + ' 段空段略過（整段沒有聲音）', 'Part ' + m.skippedSegments.join(', ') + ' empty, skipped (no sound)', 'Parte ' + m.skippedSegments.join(', ') + ' vacía, omitida'));
-  if (gapTxt.length) { var gp = wwdMtMk_('p', 'wwd-mt-banner is-err', gapTxt.join('\n')); gp.id = 'wwd-mt-gap-note'; box.appendChild(gp); }
   if (m.bgPending) {   // v70：音檔已存、整段音檔與會議紀錄還在伺服器背景製作
     var bgn = wwdMtMk_('p', 'wwd-mt-note wwd-mt-bg-note', m.bgFailed ? wwdT('背景存檔沒有成功（' + m.bgFailed + '）；請到會議紀錄查看，或下次打開 app 時會再試一次。', 'The background save did not finish (' + m.bgFailed + '); check the meeting records, or it will be retried the next time you open the app.', 'El guardado en segundo plano no terminó (' + m.bgFailed + '); revise los registros o se reintentará la próxima vez que abra la app.')
       : wwdT('音檔已存，會議紀錄在背景製作', 'The audio is saved; the meeting minutes are being made in the background', 'El audio está guardado; el acta se prepara en segundo plano'));
@@ -18333,9 +17904,7 @@ function wwdMtPaintAll_(){
   if (S.screen === 'result') wwdMtPaintResult_();
   if (S.screen === 'records' && S.records) { wwdMtFillFilters_(); wwdMtPaintRecords_(); }
   if (S.micErr) { wwdMtEl_('wwd-mt-mic-error-text').textContent = wwdMtMicErrText_(S.micErr); }
-  if (S.screen === 'record' && S.fgLost && S.rec && S.rec.state === 'recording') { var n = wwdMtEl_('wwd-mt-rec-note'); n.hidden = false; n.textContent = wwdT('你剛才離開了這個畫面；回來時已檢查錄音器和麥克風，仍在錄音。', 'You left this screen; the recorder and microphone were checked when you came back and recording continues.', 'Salió de esta pantalla; al volver se revisaron el grabador y el micrófono y la grabación continúa.'); }   // v71：時間在暫停時會停住，不再用「時間還在走」判斷
-  if (S.screen === 'record') wwdMtPaintPause_();
-  wwdMtPaintLog_();
+  if (S.screen === 'record' && S.fgLost) { var n = wwdMtEl_('wwd-mt-rec-note'); n.hidden = false; n.textContent = wwdT('你剛才離開了這個畫面，錄音可能中斷。請確認上面的時間還在走；若停了，請按「結束錄音」存下已錄到的部分。', 'You left this screen and recording may have paused. Check the timer is still running; if not, tap End recording to keep what was recorded.', 'Salió de esta pantalla y la grabación pudo pausarse. Verifique que el cronómetro siga avanzando; si no, toque Terminar grabación para conservar lo grabado.'); }
 }
 function wwdMtRerender_(){ if (wwdMtEl_('wwd-mt-screen') && !wwdMtEl_('wwd-mt-screen').hidden) { wwdMtPaintWho_(); wwdMtPaintAll_(); } }
 
@@ -18350,8 +17919,6 @@ function wwdMtBind_(){
   document.addEventListener('keydown', function(e){ var d = wwdMtEl_('wwd-mt-aud'); if (e.key === 'Escape' && d && !d.hidden) wwdMtCloseAudio_(); });
   wwdMtEl_('wwd-mt-test').addEventListener('click', wwdMtRunMicTest_);
   wwdMtEl_('wwd-mt-end').addEventListener('click', function(){ wwdMtEnd_(false); });
-  wwdMtEl_('wwd-mt-resume').addEventListener('click', wwdMtResume_);        // v71 item 6
-  wwdMtEl_('wwd-mt-finalize').addEventListener('click', wwdMtFinalizeNow_);  // v71 item 3
   wwdMtEl_('wwd-mt-retry').addEventListener('click', wwdMtRetry_);
   wwdMtEl_('wwd-mt-discard').addEventListener('click', wwdMtDiscard_);
   wwdMtEl_('wwd-mt-new').addEventListener('click', function(){
@@ -18370,14 +17937,10 @@ function wwdMtBind_(){
     wwdMtLoadRecords_();
   });
   document.addEventListener('visibilitychange', function(){
-    var S = wwdMt_, rec = S.rec;
-    if (!rec || (rec.state !== 'recording' && rec.state !== 'paused')) return;
-    if (document.visibilityState === 'hidden') { S.fgLost = true; wwdMtLog_(wwdT('畫面切到背景', 'Screen went to the background', 'La pantalla pasó a segundo plano'), 'warn'); return; }
-    wwdMtWake_(true);
-    wwdMtLog_(wwdT('回到畫面，檢查錄音器／麥克風', 'Back on screen; checking recorder/microphone', 'De vuelta; revisando grabador/micrófono'));
-    if (rec.state === 'recording') { try { if (rec.meter && rec.meter.resume) rec.meter.resume(); } catch (eR) {} wwdMtHealthCheck_(rec, 'bg_return'); }   // v71 item 6
-    else { rec.lastBeep = Date.now(); wwdMtBeep_(); }
-    wwdMtPaintAll_();
+    var S = wwdMt_;
+    if (!S.rec || S.rec.state !== 'recording') return;
+    if (document.visibilityState === 'hidden') S.fgLost = true;
+    else { wwdMtWake_(true); wwdMtPaintAll_(); }
   });
   window.addEventListener('beforeunload', function(ev){
     var S = wwdMt_;
