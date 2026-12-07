@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v68">
+<meta name="wwd-standalone" content="v69">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v68"></script>
+<script src="config.js?v=v69"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -636,6 +636,15 @@ body.wwd-verdict-open #wwd-restaurant-audit-screen{overflow:hidden}
 .wwd-nc-hint{margin:0 0 10px;font-size:12px;color:#536579;line-height:1.45}
 .wwd-nc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #eef2f6}
 .wwd-nc-row:first-of-type{border-top:0}
+/* v69：被隱藏的 Voided Order 兩列（解析與試算表欄位照舊，只是畫面不顯示） */
+.wwd-nc-row[hidden]{display:none!important}
+.wwd-nc-date-note{margin-top:6px;color:#b71c1c;font-size:13px;font-weight:700;line-height:1.35}
+.wwd-nc-date-note[hidden]{display:none!important}
+/* v69：紅框（同 .is-report-changed 的 #b71c1c）：Number of Void／Total Void（唯讀）與 Cash Tips（可改） */
+.wwd-money input.wwd-nc-redbox{border:2px solid #b71c1c;box-shadow:0 0 0 1px #b71c1c;border-radius:6px}
+.wwd-money input.wwd-nc-redbox[readonly]{background:#fff5f5;cursor:not-allowed;-webkit-text-fill-color:currentColor;opacity:1}
+/* v69：Cash Tips 還是空的時，Credit Tips 這一列（標籤＋數字）用紅字提示；只改文字顏色 */
+.wwd-nc-row.wwd-nc-prompt-red,.wwd-nc-row.wwd-nc-prompt-red .wwd-nc-label,.wwd-nc-row.wwd-nc-prompt-red .wwd-nc-label-hint,.wwd-nc-row.wwd-nc-prompt-red input,.wwd-nc-row.wwd-nc-prompt-red .wwd-money,.wwd-nc-row.wwd-nc-prompt-red .wwd-money span{color:#b71c1c}
 .wwd-nc-label{font-size:13px;color:#153e67;font-weight:600;flex:1 1 auto;line-height:1.35;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
 .wwd-nc-label-hint{display:block;font-size:11px;font-weight:500;color:#536579;line-height:1.3}
 .wwd-nc-row .wwd-money input{width:120px;min-height:38px;height:38px}
@@ -1115,6 +1124,33 @@ body.wwd-view-check #wwd-lang-toggle .wwd-lang-opt.active{background:#fff;color:
 .wwd-mt-doc-body.is-err{color:#8a1c1c;font-weight:700;white-space:normal}
 button.wwd-mt-doclink{border:0;background:transparent;padding:0;margin:0;color:#1f4e79;font-weight:700;font-size:15px;text-align:left;text-decoration:underline;cursor:pointer;min-height:32px;font-family:inherit}
 .wwd-mt-rlinks button.wwd-mt-doclink{font-size:inherit}
+.wwd-mt-links button.wwd-mt-audlink{min-height:44px}
+.wwd-mt-rlinks button.wwd-mt-audlink{min-height:44px}
+/* v69：app 內音檔播放器（跟 #wwd-mt-doc 同一種全螢幕視窗）。所有可點的都 ≥ 44 px。 */
+.wwd-mt-aud-body{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px calc(16px + var(--wwd-sar)) calc(18px + var(--wwd-sab)) calc(16px + var(--wwd-sal));color:#14324f;outline:none}
+.wwd-mt-aud-msg{margin:0 0 12px;font-size:16px;line-height:1.5;color:#5f7183}
+.wwd-mt-aud-msg[hidden]{display:none}
+.wwd-mt-aud-msg.is-err{color:#8a1c1c;font-weight:700}
+.wwd-mt-aud-player[hidden]{display:none}
+.wwd-mt-aud-times{display:flex;justify-content:space-between;align-items:baseline;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;color:#14324f}
+.wwd-mt-aud-times span+span{font-size:18px;font-weight:600;color:#5f7183}
+.wwd-mt-aud-partnote{margin:2px 0 0;font-size:13px;color:#5f7183}
+.wwd-mt-aud-partnote:empty{display:none}
+input.wwd-mt-aud-seek{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:6px 0 0;padding:0;background:transparent;touch-action:pan-y;cursor:pointer}
+input.wwd-mt-aud-seek::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#c9d6e3}
+input.wwd-mt-aud-seek::-moz-range-track{height:6px;border-radius:3px;background:#c9d6e3}
+input.wwd-mt-aud-seek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#1f4e79;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+input.wwd-mt-aud-seek::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#1f4e79;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.wwd-mt-aud-ticks{position:relative;height:34px;margin-top:-4px}
+.wwd-mt-aud-tick{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:11px;line-height:1.2;color:#5f7183;font-variant-numeric:tabular-nums;pointer-events:none}
+.wwd-mt-aud-tick i{display:block;width:1px;height:7px;background:#8aa0b5;margin-bottom:2px}
+.wwd-mt-aud-ctl{display:flex;gap:6px;margin-top:14px}
+.wwd-mt-aud-ctl button{flex:1 1 0;min-width:44px;min-height:52px;padding:0 2px;border:0;border-radius:12px;background:#e3ecf5;color:#1f4e79;font:inherit;font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wwd-mt-aud-ctl button.wwd-mt-aud-play{flex:1.6 1 0;background:#1f4e79;color:#fff;font-size:17px}
+.wwd-mt-aud-ctl button:disabled{opacity:.45;cursor:default}
+.wwd-mt-aud-parts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.wwd-mt-aud-parts button{min-height:44px;min-width:44px;padding:0 12px;border:1px solid #9bb6ce;border-radius:10px;background:#edf5ff;color:#1f4e79;font:inherit;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.wwd-mt-aud-parts button.is-active{background:#1f4e79;color:#fff;border-color:#1f4e79}
 .wwd-mt-modal>div{background:#fff;border-radius:12px;padding:18px;max-width:380px;width:100%}
 .wwd-mt-modal p{margin:0 0 6px;font-size:16px;line-height:1.5;color:#14324f}
 @media (max-width:420px){.wwd-mt-people{grid-template-columns:1fr}.wwd-mt-timer{font-size:56px}}
@@ -1780,7 +1816,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </head>
 <body class="wwd-view-login">
 <div class="wwd-testbar" id="wwd-testbar" hidden><span id="wwd-testbar-text">測試模式</span><button type="button" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
-<p id="wwd-app-version">版本 v68 · 2026-12-06</p>
+<p id="wwd-app-version">版本 v69 · 2026-12-06</p>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
   <div class="wwd-test-box">
     <h2 id="wwd-test-title" data-i18n-en="Test mode" data-i18n-es="Modo de prueba">測試模式</h2>
@@ -1828,7 +1864,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v68</p>
+      <p class="wwd-app-version" id="wwd-login-version">v69</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
@@ -2023,7 +2059,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
         </div>
         <p class="wwd-ci-status" id="wwd-mt-setup-status" role="status" style="margin:8px 0 0"></p>
         <button type="button" class="wwd-mt-btn is-secondary" id="wwd-mt-test" data-i18n-en="Test microphone" data-i18n-es="Probar micrófono">測試麥克風</button>
-        <button type="button" class="wwd-mt-btn wwd-mt-start" id="wwd-mt-start" data-i18n-en="Start recording" data-i18n-es="Iniciar grabación">開始錄音</button>
+        <button type="button" class="wwd-mt-btn wwd-mt-start" id="wwd-mt-start" data-i18n-en="Start meeting" data-i18n-es="Iniciar reunión">開始會議</button>
       </div>
       <div class="wwd-mt-card" id="wwd-mt-recent-card" hidden>
         <h2 data-i18n-en="Recent meetings" data-i18n-es="Reuniones recientes">最近的會議</h2>
@@ -2059,7 +2095,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     </section>
     <section id="wwd-mt-record" hidden>
       <div class="wwd-mt-card wwd-mt-rec">
-        <p class="wwd-mt-rec-state"><span class="wwd-mt-dot"></span><span id="wwd-mt-rec-state" data-i18n-en="Recording" data-i18n-es="Grabando">錄音中</span></p>
+        <p class="wwd-mt-rec-state"><span class="wwd-mt-dot"></span><span id="wwd-mt-rec-state" data-i18n-en="In meeting" data-i18n-es="En reunión">會議中</span></p>
         <p class="wwd-mt-rec-name" id="wwd-mt-rec-name"></p>
         <div class="wwd-mt-timer" id="wwd-mt-timer" aria-live="off">00:00</div>
         <p class="wwd-mt-timer-max" id="wwd-mt-timer-max"></p>
@@ -2108,6 +2144,14 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     </div>
     <p class="wwd-mt-doc-sub" id="wwd-mt-doc-sub" hidden></p>
     <div class="wwd-mt-doc-body" id="wwd-mt-doc-body" tabindex="0"></div>
+  </div>
+  <div class="wwd-mt-doc wwd-mt-aud" id="wwd-mt-aud" role="dialog" aria-modal="true" aria-labelledby="wwd-mt-aud-title" hidden data-i18n-skip>
+    <div class="wwd-mt-doc-bar">
+      <h2 id="wwd-mt-aud-title"></h2>
+      <button type="button" class="wwd-mt-doc-close" id="wwd-mt-aud-close">Close</button>
+    </div>
+    <p class="wwd-mt-doc-sub" id="wwd-mt-aud-sub" hidden></p>
+    <div class="wwd-mt-aud-body" id="wwd-mt-aud-body" tabindex="0"></div>
   </div>
   <div class="wwd-mt-modal" id="wwd-mt-modal" hidden>
     <div role="dialog" aria-modal="true">
@@ -2386,6 +2430,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
           <div id="wwd-nc-test-date-box" hidden>
             <label for="wwd-nc-test-date" data-i18n-en="Date (test mode)" data-i18n-es="Fecha (modo de prueba)">日期（測試模式）</label>
             <input id="wwd-nc-test-date" type="date" aria-label="日期（測試模式）" data-i18n-en-aria-label="Date (test mode)" data-i18n-es-aria-label="Fecha (modo de prueba)">
+            <div id="wwd-nc-date-note" class="wwd-nc-date-note" role="alert" hidden></div>
           </div>
           <div>
             <label for="wwd-nc-date">日期 <span class="wwd-nc-report-changed-tag" id="wwd-nc-date-changed" hidden data-i18n-en="Changed to match the report" data-i18n-es="Cambiado según el reporte">已依報表更改</span></label>
@@ -2419,10 +2464,10 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
       <div class="wwd-nc-row"><span class="wwd-nc-label">Actual counted cash</span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-actual-cash" min="0" step="0.01" aria-label="Actual counted cash" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-actual-cash" hidden></span></span></div>
       <div class="wwd-nc-row"><span class="wwd-nc-label">Credit Sales<span class="wwd-nc-label-hint" data-i18n-en="The payments section also shows CREDIT_CARD / Credit Card Payment" data-i18n-es="La sección de pagos también muestra CREDIT_CARD / Credit Card Payment">付款區另有 CREDIT_CARD／Credit Card Payment</span></span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-cc-batch" aria-label="Credit Sales" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-cc-batch" hidden></span></span></div>
       <div class="wwd-nc-row"><span class="wwd-nc-label">Over/Short</span><span class="wwd-nc-computed is-pending" id="wwd-nc-over-short" data-i18n-en="TBD" data-i18n-es="Pendiente">待補</span></div>
-      <div class="wwd-nc-row"><span class="wwd-nc-label"># of Voided Orders<span class="wwd-nc-label-hint" data-i18n-en="Older reports say # of Void" data-i18n-es="Los reportes anteriores dicen # of Void">舊報表為 # of Void</span></span><span class="wwd-nc-field"><span class="wwd-money"><input type="text" inputmode="numeric" id="wwd-nc-void-count" aria-label="# of Voided Orders" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-void-count" hidden></span></span></div>
-      <div class="wwd-nc-row"><span class="wwd-nc-label">Voided Order Amount<span class="wwd-nc-label-hint" data-i18n-en="The report may wrap Voided Order / Amount; older reports say Total Void" data-i18n-es="El reporte puede partir Voided Order / Amount en dos líneas; los anteriores dicen Total Void">報表可能折行 Voided Order／Amount；舊報表為 Total Void</span></span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-void-amount" aria-label="Voided Order Amount" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-void-amount" hidden></span></span></div>
-      <div class="wwd-nc-row"><span class="wwd-nc-label"># of Voided Items</span><span class="wwd-nc-field"><span class="wwd-money"><input type="text" inputmode="numeric" id="wwd-nc-void-item-count" aria-label="# of Voided Items" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-void-item-count" hidden></span></span></div>
-      <div class="wwd-nc-row"><span class="wwd-nc-label">Voided Item Amount</span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-void-item-amount" aria-label="Voided Item Amount" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-void-item-amount" hidden></span></span></div>
+      <div class="wwd-nc-row" id="wwd-nc-row-void-count" hidden data-nc-hidden-pair="1"><span class="wwd-nc-label"># of Voided Orders<span class="wwd-nc-label-hint" data-i18n-en="Older reports say # of Void" data-i18n-es="Los reportes anteriores dicen # of Void">舊報表為 # of Void</span></span><span class="wwd-nc-field"><span class="wwd-money"><input type="text" inputmode="numeric" id="wwd-nc-void-count" aria-label="# of Voided Orders" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-void-count" hidden></span></span></div>
+      <div class="wwd-nc-row" id="wwd-nc-row-void-amount" hidden data-nc-hidden-pair="1"><span class="wwd-nc-label">Voided Order Amount<span class="wwd-nc-label-hint" data-i18n-en="The report may wrap Voided Order / Amount; older reports say Total Void" data-i18n-es="El reporte puede partir Voided Order / Amount en dos líneas; los anteriores dicen Total Void">報表可能折行 Voided Order／Amount；舊報表為 Total Void</span></span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-void-amount" aria-label="Voided Order Amount" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-void-amount" hidden></span></span></div>
+      <div class="wwd-nc-row" id="wwd-nc-row-void-item-count"><span class="wwd-nc-label">Number of Void<span class="wwd-nc-label-hint" data-i18n-en="Read from the POS PDF only (cannot be edited)" data-i18n-es="Solo se lee del PDF del POS (no se puede editar)">只讀 POS PDF，不能修改</span></span><span class="wwd-nc-field"><span class="wwd-money"><input type="text" inputmode="numeric" id="wwd-nc-void-item-count" class="wwd-nc-redbox" readonly aria-readonly="true" aria-label="Number of Void" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-void-item-count" hidden></span></span></div>
+      <div class="wwd-nc-row" id="wwd-nc-row-void-item-amount"><span class="wwd-nc-label">Total Void<span class="wwd-nc-label-hint" data-i18n-en="Read from the POS PDF only (cannot be edited)" data-i18n-es="Solo se lee del PDF del POS (no se puede editar)">只讀 POS PDF，不能修改</span></span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-void-item-amount" class="wwd-nc-redbox" readonly aria-readonly="true" aria-label="Total Void" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-void-item-amount" hidden></span></span></div>
       <label for="wwd-nc-notes" class="wwd-nc-label" style="display:block;margin-top:8px" data-i18n-en="Anomaly notes" data-i18n-es="Notas de anomalías">異常備註</label>
       <textarea id="wwd-nc-notes" class="wwd-nc-notes" rows="3" placeholder="可填寫異常說明，必要時可填待補" data-i18n-en-placeholder="Describe any anomaly; you may enter TBD if needed" data-i18n-es-placeholder="Describa cualquier anomalía; puede poner pendiente si hace falta"></textarea>
     </section>
@@ -2432,7 +2477,10 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
       <p class="wwd-nc-hint" data-i18n-en="Tips, Cash Tips and Credit Tips can be filled from the POS report or edited by hand. Unread fields show 0 marked &quot;Not read&quot; and are saved as TBD. Tips recalculate right after a correction. Support staff get 10% of the tip total; the credit card fee is 4% of credit card tips only, not of the tip total." data-i18n-es="Tips, Cash Tips y Credit Tips se pueden llenar desde el reporte POS o editar a mano. Los campos no leídos muestran 0 marcados &quot;No leído&quot; y se guardan como pendientes. Las propinas se recalculan al corregir. El personal de apoyo recibe el 10% del total de propinas; la comisión de tarjeta es el 4% solo de las propinas con tarjeta, no del total.">Tips、Cash Tips、Credit Tips 可由 POS 報表自動填入，也可手動修改。未讀到顯示 0 並標示「未讀到」，送出時存待補。更正後小費會即時重算。支援員工為小費合計的 10%；信用卡手續費只依信用卡小費的 4%，不以小費合計計算。</p>
       <div class="wwd-nc-row"><span class="wwd-nc-label">Tips<span class="wwd-nc-label-hint" data-i18n-en="Tip total (Cash Tips + Credit Tips)" data-i18n-es="Total de propinas (Cash Tips + Credit Tips)">小費合計（Cash Tips＋Credit Tips）</span></span><span class="wwd-nc-computed" id="wwd-nc-tips-total">$0.00</span></div>
       <div class="wwd-nc-row"><span class="wwd-nc-label">Cash Tips</span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-cash-tips" aria-label="Cash Tips" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-cash-tips" hidden></span></span></div>
-      <div class="wwd-nc-row"><span class="wwd-nc-label">Credit Tips<span class="wwd-nc-label-hint" data-i18n-en="Older reports say Credit Card Tips" data-i18n-es="Los reportes anteriores dicen Credit Card Tips">舊報表為 Credit Card Tips</span></span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-cc-tips" aria-label="Credit Tips" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-cc-tips" hidden></span></span></div>
+      <div class="wwd-nc-row" id="wwd-nc-row-cash-tips2"><span class="wwd-nc-label">Cash Tips 2<span class="wwd-nc-label-hint" data-i18n-en="Tips handed to servers directly, not on the POS report. Type by hand (optional; not in the tip total)" data-i18n-es="Propinas que los clientes dieron directo a los meseros, fuera del reporte POS. Escriba a mano (opcional; no entra en el total de propinas)">客人直接給服務生、不在 POS 報表上的現金小費。手動填（可空白；不計入小費合計）</span></span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-cash-tips2" class="wwd-nc-redbox" aria-label="Cash Tips 2" value=""></span><span class="wwd-nc-field-tag" data-for="wwd-nc-cash-tips2" hidden></span></span></div>
+      <div class="wwd-nc-row" id="wwd-nc-row-cc-tips-pos"><span class="wwd-nc-label">POS&amp;Other<span class="wwd-nc-label-hint" data-i18n-en="From the POS report (Total Tips — POS&amp;Other); you can correct it" data-i18n-es="Del reporte POS (Total Tips — POS&amp;Other); puede corregirlo">取自 POS 報表（Total Tips — POS&amp;Other），可更正</span></span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-cc-tips-pos" aria-label="POS&amp;Other" value=""></span><span class="wwd-nc-field-tag" data-for="wwd-nc-cc-tips-pos" hidden></span></span></div>
+      <div class="wwd-nc-row" id="wwd-nc-row-cc-tips-online"><span class="wwd-nc-label">Online Order<span class="wwd-nc-label-hint" data-i18n-en="From the POS report (Total Tips — Online Order); you can correct it" data-i18n-es="Del reporte POS (Total Tips — Online Order); puede corregirlo">取自 POS 報表（Total Tips — Online Order），可更正</span></span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-cc-tips-online" aria-label="Online Order" value=""></span><span class="wwd-nc-field-tag" data-for="wwd-nc-cc-tips-online" hidden></span></span></div>
+      <div class="wwd-nc-row"><span class="wwd-nc-label">Credit Tips<span class="wwd-nc-label-hint" data-i18n-en="POS&amp;Other + Online Order (older reports: Credit Card Tips, editable)" data-i18n-es="POS&amp;Other + Online Order (reportes anteriores: Credit Card Tips, editable)">POS&amp;Other ＋ Online Order（舊報表為 Credit Card Tips，可手改）</span></span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-cc-tips" aria-label="Credit Tips" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-cc-tips" hidden></span></span></div>
       <div class="wwd-nc-row"><span class="wwd-nc-label" data-i18n-en="Support staff (tip total × 10%)" data-i18n-es="Support staff (total de propinas × 10%)">Support staff（小費合計 × 10%）</span><span class="wwd-nc-computed" id="wwd-nc-support">$0.00</span></div>
       <div class="wwd-nc-row"><span class="wwd-nc-label" data-i18n-en="Credit card fee (credit card tips × 4%)" data-i18n-es="Credit card fee (propinas con tarjeta × 4%)">Credit card fee（信用卡小費 × 4%）</span><span class="wwd-nc-computed" id="wwd-nc-cc-fee">$0.00</span></div>
       <div class="wwd-nc-row"><span class="wwd-nc-label">Net</span><span class="wwd-nc-computed" id="wwd-nc-net">$0.00</span></div>
@@ -3099,7 +3147,12 @@ var WWD_ZH_DICT = {"請先選擇門市":["Please select a store first","Seleccio
 "須為 0 或正數，或待補":["must be 0 or a positive number, or TBD","debe ser 0 o un número positivo, o quedar pendiente"],
 "服務生人數不可填待補":["Number of servers cannot be TBD","El número de meseros no puede quedar pendiente"],
 "Voided Order Amount須為 0 或正數，或待補":["Voided Order Amount must be 0 or a positive number, or TBD","Voided Order Amount debe ser 0 o un número positivo, o quedar pendiente"],
-"Voided Item Amount須為 0 或正數，或待補":["Voided Item Amount must be 0 or a positive number, or TBD","Voided Item Amount debe ser 0 o un número positivo, o quedar pendiente"],
+"Total Void須為 0 或正數，或待補":["Total Void must be 0 or a positive number, or TBD","Total Void debe ser 0 o un número positivo, o quedar pendiente"],
+"Cash Tips 2須為 0 或正數，或待補":["Cash Tips 2 must be 0 or a positive number, or TBD","Cash Tips 2 debe ser 0 o un número positivo, o quedar pendiente"],
+"POS&Other須為 0 或正數，或待補":["POS&Other must be 0 or a positive number, or TBD","POS&Other debe ser 0 o un número positivo, o quedar pendiente"],
+"Online Order須為 0 或正數，或待補":["Online Order must be 0 or a positive number, or TBD","Online Order debe ser 0 o un número positivo, o quedar pendiente"],
+"Number of Void須為整數，或待補":["Number of Void must be a whole number, or TBD","Number of Void debe ser un número entero, o quedar pendiente"],
+"只讀 POS PDF，不能修改":["Read from the POS PDF only (cannot be edited)","Solo se lee del PDF del POS (no se puede editar)"],
 "姓名":["Name","Nombre"],
 "小費金額":["Tip amount","Monto de propina"],
 "班別":["Shift","Turno"],
@@ -3923,6 +3976,7 @@ function setView_(name){
     });
     return;
   }
+  var wwdNcWasOn_ = (name !== 'nightly-closing') && typeof wwdNcIsOnPage_ === 'function' && wwdNcIsOnPage_();   // v69：這次換頁是不是「離開 Totals Report 頁」
   if (name !== 'check' && wwdXlbActive_) wwdLeaveXlbStore_();
   document.body.classList.remove('wwd-view-login','wwd-view-home','wwd-view-check','wwd-view-evening','wwd-view-placeholder','wwd-view-nightly-closing','wwd-view-audit','wwd-view-restaurant-audit','wwd-view-dashboard','wwd-view-server-tips','wwd-view-checkin','wwd-view-records','wwd-view-meeting');
   document.body.classList.add('wwd-view-' + name);
@@ -3954,6 +4008,7 @@ function setView_(name){
   if (checkinScreen) checkinScreen.hidden = name !== 'checkin';
   var meetingScreen = document.getElementById('wwd-mt-screen');
   if (meetingScreen) meetingScreen.hidden = name !== 'meeting';
+  if (wwdNcWasOn_ && typeof wwdNcResetPageOnLeave_ === 'function') wwdNcResetPageOnLeave_();   // v69：離開 → 整頁重設
   if (typeof nightlyWaitSync_ === 'function') nightlyWaitSync_();   // v68：離開 Totals Report 頁 → 停止等報表
   if (name !== 'server-tips' && typeof closeServerTipsPeriodPicker_ === 'function') closeServerTipsPeriodPicker_();
   if (name !== 'restaurant-audit' && typeof stopAllRestaurantAuditPolls_ === 'function') {
@@ -6931,18 +6986,20 @@ var wwdNcServers = [];
 var wwdNcUploaderSign_ = { dataUrl: '', url: '', fileId: '', hasStroke: false, status: '', error: '' };
 var wwdNcRosterCache_ = {};
 var wwdNcBusy = false;
-var wwdNcOcr_ = { fileId: '', busy: false, status: '', method: '', netSales: null, taxAmount: null, discountAmount: null, expectedCash: null, ccBatchTotal: null, cashTips: null, ccTips: null, voidCount: null, voidAmount: null, voidItemCount: null, voidItemAmount: null, storeDetected: '', storeDetectedName: '', storeDetectNote: '', reportDate: '', reportDateNote: '' };
+var wwdNcOcr_ = { fileId: '', busy: false, status: '', method: '', netSales: null, taxAmount: null, discountAmount: null, expectedCash: null, ccBatchTotal: null, cashTips: null, ccTips: null, ccTipsPos: null, ccTipsOnline: null, voidCount: null, voidAmount: null, voidItemCount: null, voidItemAmount: null, storeDetected: '', storeDetectedName: '', storeDetectNote: '', reportDate: '', reportDateNote: '' };
 var wwdNcReportMismatchAck_ = false;
 var wwdNcClosingLocked_ = false;
 var wwdNcOfficialRosterNames_ = [];
 var wwdNcItemErrorKeys_ = [];
 var wwdNcMismatchErrorShown_ = false;
 var wwdNcOcrApplied_ = false;
-var wwdNcEdited_ = { netSales: false, tax: false, discount: false, drawerCash: false, actualCash: false, ccBatch: false, cashTips: false, ccTips: false, voidCount: false, voidAmount: false, voidItemCount: false, voidItemAmount: false, serverCount: false };
+var wwdNcEdited_ = { netSales: false, tax: false, discount: false, drawerCash: false, actualCash: false, ccBatch: false, cashTips: false, cashTips2: false, ccTips: false, ccTipsPos: false, ccTipsOnline: false, voidCount: false, voidAmount: false, voidItemCount: false, voidItemAmount: false, serverCount: false };
 var wwdNcProgrammatic_ = false;
 var wwdNcLeavePass_ = false;
 var wwdNcLeaveCallback_ = null;
 var wwdNcDraftSaveTimer_ = 0;
+var wwdNcDraftFrozen_ = false;   // v69：只有 NC_WIPE_DRAFT_ON_LEAVE_ = false 時，離開頁面後到下次進頁之前不再寫草稿
+var wwdNcTestDateUserSet_ = false;   // v69：這次進頁後使用者有沒有自己改過測試日期
 var wwdNcRosterLast_ = null;
 var NIGHTLY_NUMERIC_FIELDS_ = [
   { key: 'netSales', id: 'wwd-nc-net-sales', ocrKey: 'netSales', kind: 'money', allowNeg: true },
@@ -6952,11 +7009,14 @@ var NIGHTLY_NUMERIC_FIELDS_ = [
   { key: 'actualCash', id: 'wwd-nc-actual-cash', ocrKey: null, kind: 'money', required: true },
   { key: 'ccBatch', id: 'wwd-nc-cc-batch', ocrKey: 'ccBatchTotal', kind: 'money' },
   { key: 'cashTips', id: 'wwd-nc-cash-tips', ocrKey: 'cashTips', kind: 'money' },
-  { key: 'ccTips', id: 'wwd-nc-cc-tips', ocrKey: 'ccTips', kind: 'money' },
-  { key: 'voidCount', id: 'wwd-nc-void-count', ocrKey: 'voidCount', kind: 'int' },
-  { key: 'voidAmount', id: 'wwd-nc-void-amount', ocrKey: 'voidAmount', kind: 'money' },
-  { key: 'voidItemCount', id: 'wwd-nc-void-item-count', ocrKey: 'voidItemCount', kind: 'int' },
-  { key: 'voidItemAmount', id: 'wwd-nc-void-item-amount', ocrKey: 'voidItemAmount', kind: 'money' },
+  { key: 'cashTips2', id: 'wwd-nc-cash-tips2', ocrKey: null, kind: 'money', noUnread: true, blankDefault: true },   // 手動填；不讀 PDF、不自動帶；可空白；不計入小費合計
+  { key: 'ccTips', id: 'wwd-nc-cc-tips', ocrKey: 'ccTips', kind: 'money', splitSum: true },   // 有 POS&Other／Online Order 時＝兩者相加、唯讀；舊報表沒有這兩行時維持可手改
+  { key: 'ccTipsPos', id: 'wwd-nc-cc-tips-pos', ocrKey: 'ccTipsPos', kind: 'money', noUnread: true, blankDefault: true },
+  { key: 'ccTipsOnline', id: 'wwd-nc-cc-tips-online', ocrKey: 'ccTipsOnline', kind: 'money', noUnread: true, blankDefault: true },
+  { key: 'voidCount', id: 'wwd-nc-void-count', ocrKey: 'voidCount', kind: 'int', hiddenPair: true },
+  { key: 'voidAmount', id: 'wwd-nc-void-amount', ocrKey: 'voidAmount', kind: 'money', hiddenPair: true },
+  { key: 'voidItemCount', id: 'wwd-nc-void-item-count', ocrKey: 'voidItemCount', kind: 'int', locked: true },
+  { key: 'voidItemAmount', id: 'wwd-nc-void-item-amount', ocrKey: 'voidItemAmount', kind: 'money', locked: true },
   { key: 'serverCount', id: 'wwd-nc-server-count', ocrKey: null, kind: 'int', defaultValue: 1, noUnread: true }
 ];
 var WWD_NC_ROSTER_FALLBACK_NOTE_ = '今日名單未到，先顯示全部服務生';
@@ -7246,7 +7306,21 @@ function nightlyNumericSpecById_(id){
   return null;
 }
 
+/** v69：Credit Tips ＝ POS&Other ＋ Online Order（任一格有值就算，另一格當 0）；兩格都沒有（舊報表）→ null，Credit Tips 照舊（可手改）。 */
+function nightlyCcSplitValue_(){
+  var a = nightlySemanticNumber_(nightlyNumericSpecById_('wwd-nc-cc-tips-pos'));
+  var b = nightlySemanticNumber_(nightlyNumericSpecById_('wwd-nc-cc-tips-online'));
+  if (a == null && b == null) return null;
+  return nightlyMoney2_((a || 0) + (b || 0));
+}
+
+/** v69：小費合計的公式只在這一個地方（Cash Tips ＋ Credit Tips；Cash Tips 2 不計入，Todd 12/6 23:15）。 */
+function nightlyTipsTotalOf_(cashTips, ccTips){
+  return (cashTips != null && ccTips != null) ? nightlyMoney2_(cashTips + ccTips) : null;
+}
+
 function nightlyFieldIsUnread_(spec){
+  if (spec && spec.splitSum && nightlyCcSplitValue_() != null) return false;
   if (!spec || spec.noUnread || !spec.ocrKey || !wwdNcOcrApplied_ || (wwdNcOcr_ && wwdNcOcr_.busy)) return false;
   if (wwdNcEdited_[spec.key]) return false;
   var v = wwdNcOcr_ && wwdNcOcr_[spec.ocrKey];
@@ -7254,12 +7328,23 @@ function nightlyFieldIsUnread_(spec){
 }
 
 function nightlyFieldDisplayValue_(spec){
+  if (spec && spec.splitSum) {
+    var spv = nightlyCcSplitValue_();
+    if (spv != null) return spv.toFixed(2);
+  }
   if (spec && spec.key === 'serverCount') {
     var elS = document.getElementById(spec.id);
     if (elS && document.activeElement === elS) return String(elS.value || '');
     if (wwdNcServers && wwdNcServers.length) return String(wwdNcServers.length);
     if (elS && String(elS.value || '').trim() !== '') return String(elS.value);
     return String(spec.defaultValue != null ? spec.defaultValue : 1);
+  }
+  if (spec.locked) {
+    // v69：鎖定欄位（Number of Void／Total Void）只顯示 PDF 的值；PDF 沒讀到就顯示「未讀到」（不擋送出，送出時當待補）
+    var lv = wwdNcOcr_ && wwdNcOcr_[spec.ocrKey];
+    if (lv != null && lv !== '' && lv !== '待補') return spec.kind === 'int' ? String(lv) : nightlyMoney2_(lv).toFixed(2);
+    if (wwdNcOcrApplied_ && !(wwdNcOcr_ && wwdNcOcr_.busy)) return '未讀到';
+    return '0';
   }
   if (wwdNcEdited_[spec.key]) {
     var el = document.getElementById(spec.id);
@@ -7271,12 +7356,17 @@ function nightlyFieldDisplayValue_(spec){
   }
   // v60：Totals Report 本身沒有印 Cash Tips，分析後這格維持空白（不填 待補、不猜、不填 0），要由收銀手動填。
   if (spec.key === 'cashTips' && wwdNcOcrApplied_ && !(wwdNcOcr_ && wwdNcOcr_.busy)) return '';
+  if (spec.blankDefault) return '';   // v69：Cash Tips 2／POS&Other／Online Order 沒值就留空白（不填 0、不填 待補）
   if (spec.defaultValue != null) return String(spec.defaultValue);
   return spec.kind === 'int' ? '0' : '0';
 }
 
 function nightlySemanticNumber_(spec){
   if (!spec) return null;
+  if (spec.splitSum) {
+    var spn = nightlyCcSplitValue_();
+    if (spn != null) return spn;
+  }
   if (wwdNcEdited_[spec.key]) {
     var el = document.getElementById(spec.id);
     var s = el ? String(el.value || '').trim() : '';
@@ -7296,6 +7386,10 @@ function nightlySemanticNumber_(spec){
 
 function nightlyPayloadRaw_(spec){
   if (!spec) return '';
+  if (spec.splitSum) {
+    var spr = nightlyCcSplitValue_();
+    if (spr != null) return spr.toFixed(2);   // 伺服端會自己重算，這裡只是對照用
+  }
   if (spec.required) {
     var elR = document.getElementById(spec.id);
     return elR ? String(elR.value || '') : '';
@@ -7303,6 +7397,11 @@ function nightlyPayloadRaw_(spec){
   if (spec.noUnread) {
     var elC = document.getElementById(spec.id);
     return elC ? String(elC.value || '') : String(spec.defaultValue != null ? spec.defaultValue : '');
+  }
+  if (spec.locked) {
+    // v69：鎖定欄位只送 PDF 的值（伺服端也只採 PDF 辨識值，這裡送的只是對照用）；沒有就送「待補」，絕不送畫面上的「未讀到」或手打的字
+    var lo = wwdNcOcr_ && wwdNcOcr_[spec.ocrKey];
+    return (lo != null && lo !== '' && lo !== '待補') ? String(lo) : '待補';
   }
   if (!wwdNcEdited_[spec.key]) {
     if (spec.ocrKey && wwdNcOcr_ && wwdNcOcr_[spec.ocrKey] != null && wwdNcOcr_[spec.ocrKey] !== '' && wwdNcOcr_[spec.ocrKey] !== '待補') {
@@ -7320,7 +7419,18 @@ function nightlyPayloadRaw_(spec){
 function paintNightlyNumericField_(spec){
   var el = document.getElementById(spec.id);
   if (!el) return;
-  if (!wwdNcEdited_[spec.key] && document.activeElement !== el) {
+  if (spec.locked || spec.hiddenPair) wwdNcEdited_[spec.key] = false;   // v69：鎖定／隱藏的欄位不接受手改（舊草稿裡的「已手改」也清掉）
+  if (spec.splitSum) {
+    var splitNow = nightlyCcSplitValue_();
+    el.readOnly = (splitNow != null);
+    if (splitNow != null) { wwdNcEdited_[spec.key] = false; el.setAttribute('aria-readonly', 'true'); el.value = splitNow.toFixed(2); }
+    else el.removeAttribute('aria-readonly');
+  }
+  if (spec.locked) {
+    el.readOnly = true;
+    el.setAttribute('aria-readonly', 'true');
+    el.value = nightlyFieldDisplayValue_(spec);
+  } else if (!wwdNcEdited_[spec.key] && document.activeElement !== el) {
     el.value = nightlyFieldDisplayValue_(spec);
   }
   var unread = nightlyFieldIsUnread_(spec);
@@ -7348,16 +7458,35 @@ function paintNightlyNumericField_(spec){
 function paintNightlyNumericFields_(){
   var i;
   for (i = 0; i < NIGHTLY_NUMERIC_FIELDS_.length; i++) paintNightlyNumericField_(NIGHTLY_NUMERIC_FIELDS_[i]);
+  paintNightlyCreditTipsPrompt_();
+}
+
+/* v69（Todd 12/6 23:10，23:15 改成看 Cash Tips 2）：Cash Tips 2 還沒填（空白）時，Credit Tips 這一列（標籤＋數字）用紅字提示；
+ * Cash Tips 2 只要有任何有效數字（0 也算）就恢復正常；清空又變紅。只改文字顏色，不改任何行為。
+ * 由 paintNightlyNumericFields_ 呼叫，所以每次 input、OCR 帶入、草稿還原／重設之後都會更新。 */
+function nightlyCashTips2Filled_(){
+  var el = document.getElementById('wwd-nc-cash-tips2');
+  var t = el ? String(el.value || '').trim() : '';
+  if (!t || t === '待補') return false;
+  var n = Number(t.replace(/[$,\s]/g, ''));
+  return isFinite(n) && n >= 0;
+}
+
+function paintNightlyCreditTipsPrompt_(){
+  var el = document.getElementById('wwd-nc-cc-tips');
+  var row = el && el.closest ? el.closest('.wwd-nc-row') : null;
+  if (row) row.classList.toggle('wwd-nc-prompt-red', !nightlyCashTips2Filled_());
 }
 
 function resetNightlyNumericEdited_(){
-  wwdNcEdited_ = { netSales: false, tax: false, discount: false, drawerCash: false, actualCash: false, ccBatch: false, cashTips: false, ccTips: false, voidCount: false, voidAmount: false, voidItemCount: false, voidItemAmount: false, serverCount: false };
+  wwdNcEdited_ = { netSales: false, tax: false, discount: false, drawerCash: false, actualCash: false, ccBatch: false, cashTips: false, cashTips2: false, ccTips: false, ccTipsPos: false, ccTipsOnline: false, voidCount: false, voidAmount: false, voidItemCount: false, voidItemAmount: false, serverCount: false };
 }
 
 function markNightlyFieldEdited_(id){
   if (wwdNcProgrammatic_) return;
   var spec = nightlyNumericSpecById_(id);
-  if (!spec) return;
+  if (!spec || spec.locked || spec.hiddenPair) return;   // v69：唯讀／隱藏欄位不會變成「已手改」
+  if (spec.splitSum && nightlyCcSplitValue_() != null) return;
   wwdNcEdited_[spec.key] = true;
 }
 
@@ -7545,7 +7674,7 @@ function applyNightlyShareAmounts_(unlockChanged){
     var cashTips = nightlySemanticNumber_(nightlyNumericSpecById_('wwd-nc-cash-tips'));
     var ccTips = nightlySemanticNumber_(nightlyNumericSpecById_('wwd-nc-cc-tips'));
     var tipReady = (cashTips != null && ccTips != null);
-    var total = tipReady ? nightlyMoney2_(cashTips + ccTips) : null;
+    var total = nightlyTipsTotalOf_(cashTips, ccTips);
     var support = tipReady ? nightlyMoney2_(total * 0.10) : null;
     var fee = (ccTips != null) ? nightlyMoney2_(ccTips * 0.04) : null;
     var net = (tipReady && support != null && fee != null) ? nightlyMoney2_(total - support - fee) : null;
@@ -7907,11 +8036,14 @@ function mapNightlyServerErrorItems_(text){
     ['Credit Sales', 'ccBatch', 'wwd-nc-cc-batch'],
     ['Cash Tips', 'cashTips', 'wwd-nc-cash-tips'],
     ['Credit Tips', 'ccTips', 'wwd-nc-cc-tips'],
+    ['Cash Tips 2', 'cashTips2', 'wwd-nc-cash-tips2'],
+    ['POS&Other', 'ccTipsPos', 'wwd-nc-cc-tips-pos'],
+    ['Online Order', 'ccTipsOnline', 'wwd-nc-cc-tips-online'],
     ['服務生人數', 'serverCount', 'wwd-nc-server-count'],
     ['# of Voided Orders', 'voidCount', 'wwd-nc-void-count'],
     ['Voided Order Amount', 'voidAmount', 'wwd-nc-void-amount'],
-    ['# of Voided Items', 'voidItemCount', 'wwd-nc-void-item-count'],
-    ['Voided Item Amount', 'voidItemAmount', 'wwd-nc-void-item-amount'],
+    ['Number of Void', 'voidItemCount', 'wwd-nc-void-item-count'],
+    ['Total Void', 'voidItemAmount', 'wwd-nc-void-item-amount'],
     ['請先拍結帳報表或選取 PDF', 'drivePdf', 'wwd-nc-section-analyze'],
     ['請先選取 POS 報表 PDF', 'drivePdf', 'wwd-nc-section-analyze'],
     ['服務生列數須與人數一致', 'serverCount', 'wwd-nc-server-count'],
@@ -7985,7 +8117,10 @@ function collectNightlyClosingClientErrors_(){
     ['wwd-nc-drawer-cash', 'drawerCash', 'Cash Net Income', true],
     ['wwd-nc-cc-batch', 'ccBatch', 'Credit Sales', false],
     ['wwd-nc-cash-tips', 'cashTips', 'Cash Tips', false],
-    ['wwd-nc-cc-tips', 'ccTips', 'Credit Tips', false]
+    ['wwd-nc-cc-tips', 'ccTips', 'Credit Tips', false],
+    ['wwd-nc-cash-tips2', 'cashTips2', 'Cash Tips 2', false],
+    ['wwd-nc-cc-tips-pos', 'ccTipsPos', 'POS&Other', false],
+    ['wwd-nc-cc-tips-online', 'ccTipsOnline', 'Online Order', false]
   ];
   var j;
   for (j = 0; j < ocrMoneyIds.length; j++){
@@ -8002,19 +8137,20 @@ function collectNightlyClosingClientErrors_(){
   var count = parseInt(countRaw, 10);
   if (countRaw === '待補') add('serverCount', 'wwd-nc-server-count', '服務生人數不可填待補');
   else if (!isFinite(count) || count < 1 || count > NIGHTLY_CLOSING_MAX_SERVERS) add('serverCount', 'wwd-nc-server-count', '服務生人數須為 1 到 ' + NIGHTLY_CLOSING_MAX_SERVERS + ' 的整數');
-  var voidRaw = nightlyPayloadRaw_(nightlyNumericSpecById_('wwd-nc-void-count'));
+  // v69：隱藏的 Voided Order 兩格不驗證（看不到、也不會擋送出）；Number of Void／Total Void 只讀 PDF，沒讀到＝待補，一樣不擋送出
+  var voidRaw = '待補';
   if (voidRaw && voidRaw !== '待補' && !/^\d+$/.test(String(voidRaw).trim())) add('voidCount', 'wwd-nc-void-count', '# of Voided Orders須為整數，或待補');
-  var voidAmtRaw = nightlyPayloadRaw_(nightlyNumericSpecById_('wwd-nc-void-amount'));
+  var voidAmtRaw = '待補';
   if (voidAmtRaw && voidAmtRaw !== '待補') {
     var voidAmtN = Number(voidAmtRaw);
     if (!isFinite(voidAmtN) || voidAmtN < 0) add('voidAmount', 'wwd-nc-void-amount', 'Voided Order Amount須為 0 或正數，或待補');
   }
   var voidItemRaw = nightlyPayloadRaw_(nightlyNumericSpecById_('wwd-nc-void-item-count'));
-  if (voidItemRaw && voidItemRaw !== '待補' && !/^\d+$/.test(String(voidItemRaw).trim())) add('voidItemCount', 'wwd-nc-void-item-count', '# of Voided Items須為整數，或待補');
+  if (voidItemRaw && voidItemRaw !== '待補' && !/^\d+$/.test(String(voidItemRaw).trim())) add('voidItemCount', 'wwd-nc-void-item-count', 'Number of Void須為整數，或待補');
   var voidItemAmtRaw = nightlyPayloadRaw_(nightlyNumericSpecById_('wwd-nc-void-item-amount'));
   if (voidItemAmtRaw && voidItemAmtRaw !== '待補') {
     var voidItemAmtN = Number(voidItemAmtRaw);
-    if (!isFinite(voidItemAmtN) || voidItemAmtN < 0) add('voidItemAmount', 'wwd-nc-void-item-amount', 'Voided Item Amount須為 0 或正數，或待補');
+    if (!isFinite(voidItemAmtN) || voidItemAmtN < 0) add('voidItemAmount', 'wwd-nc-void-item-amount', 'Total Void須為 0 或正數，或待補');
   }
   if (!nightlyPosReportReady_()) add('drivePdf', 'wwd-nc-section-analyze', wwdT('請先按「analyze today\'s report」分析今天的報表', 'Press "analyze today\'s report" first', 'Primero pulse "analyze today\'s report"'));
   if (isFinite(count) && wwdNcServers.length !== count) add('serverCount', 'wwd-nc-server-count', '服務生列數須與人數一致');
@@ -8235,7 +8371,7 @@ function computeNightlyClosingFigures_(){
   var cashTips = nightlySemanticNumber_(nightlyNumericSpecById_('wwd-nc-cash-tips'));
   var ccTips = nightlySemanticNumber_(nightlyNumericSpecById_('wwd-nc-cc-tips'));
   var tipReady = (cashTips != null && ccTips != null);
-  var total = tipReady ? nightlyMoney2_(cashTips + ccTips) : null;
+  var total = nightlyTipsTotalOf_(cashTips, ccTips);
   var support = tipReady ? nightlyMoney2_(total * 0.10) : null;
   var fee = (ccTips != null) ? nightlyMoney2_(ccTips * 0.04) : null; // 手續費只依信用卡小費，不以小費合計
   var net = (tipReady && support != null && fee != null) ? nightlyMoney2_(total - support - fee) : null;
@@ -8294,7 +8430,7 @@ function paintNightlyOcrFields_(){
 }
 
 function clearNightlyOcr_(keepEdited){
-  wwdNcOcr_ = { fileId: '', busy: false, status: '', method: '', netSales: null, taxAmount: null, discountAmount: null, expectedCash: null, ccBatchTotal: null, cashTips: null, ccTips: null, voidCount: null, voidAmount: null, voidItemCount: null, voidItemAmount: null, storeDetected: '', storeDetectedName: '', storeDetectNote: '', reportDate: '', reportDateNote: '' };
+  wwdNcOcr_ = { fileId: '', busy: false, status: '', method: '', netSales: null, taxAmount: null, discountAmount: null, expectedCash: null, ccBatchTotal: null, cashTips: null, ccTips: null, ccTipsPos: null, ccTipsOnline: null, voidCount: null, voidAmount: null, voidItemCount: null, voidItemAmount: null, storeDetected: '', storeDetectedName: '', storeDetectNote: '', reportDate: '', reportDateNote: '' };
   wwdNcOcrApplied_ = false;
   clearNightlyReportMetaUi_();
   paintNightlyOcrFields_();
@@ -8339,6 +8475,8 @@ function applyNightlyOcrResult_(res){
   wwdNcOcr_.ccBatchTotal = (fields.ccBatchTotal == null ? null : fields.ccBatchTotal);
   wwdNcOcr_.cashTips = (fields.cashTips == null ? null : fields.cashTips);
   wwdNcOcr_.ccTips = (fields.ccTips == null ? null : fields.ccTips);
+  wwdNcOcr_.ccTipsPos = (fields.ccTipsPos == null ? null : fields.ccTipsPos);
+  wwdNcOcr_.ccTipsOnline = (fields.ccTipsOnline == null ? null : fields.ccTipsOnline);
   wwdNcOcr_.voidCount = (fields.voidCount == null ? null : fields.voidCount);
   wwdNcOcr_.voidAmount = (fields.voidAmount == null ? null : fields.voidAmount);
   wwdNcOcr_.voidItemCount = (fields.voidItemCount == null ? null : fields.voidItemCount);
@@ -8734,6 +8872,7 @@ function wwdNcCollectDraft_(){
 }
 
 function wwdNcSaveDraft_(){
+  if (wwdNcDraftFrozen_) return false;
   if (!wwdNcHasProgress_()) {
     wwdNcClearDraft_();
     return false;
@@ -8838,7 +8977,14 @@ function wwdNcOpenLeaveModal_(cb){
   }
   modal.hidden = false;
   var keep = document.getElementById('wwd-nc-leave-keep');
-  if (keep && keep.focus) {
+  var lbody = document.getElementById('wwd-nc-leave-body');
+  if (NC_WIPE_DRAFT_ON_LEAVE_) {   // v69：離開就是全清，不再有「保留」
+    if (keep) keep.hidden = true;
+    if (lbody) lbody.textContent = wwdT('離開會清除目前填的所有內容（也包含這台裝置上暫存的草稿）。確定要離開嗎？', 'Leaving clears everything filled in so far, including the draft saved on this device. Leave this page?', 'Al salir se borra todo lo llenado, incluido el borrador guardado en este dispositivo. ¿Salir de esta página?');
+  } else {
+    if (keep) keep.hidden = false;
+  }
+  if (keep && keep.focus && !keep.hidden) {
     try { keep.focus(); } catch (e0) {}
   }
 }
@@ -8904,7 +9050,7 @@ var NC_GPS_RETRY_TIMEOUT_MS = 10000;       // 逾時／暫時取不到時自動�
 var NC_GPS_RETRY_DELAY_MS = 1500;
 var NC_GPS_DEBOUNCE_MS = 1500;
 var wwdNcGps_ = { gen: 0, status: 'idle', startedAt: 0, lat: null, lng: null, accuracy: null, at: 0, storeId: '', storeName: '',
-  distanceM: null, allowedM: null, nearestName: '', check: 'idle', fileName: '', date: '', message: '', analyzing: false, logStatus: 'none', noticeAt: '' };
+  distanceM: null, allowedM: null, nearestName: '', check: 'idle', fileName: '', date: '', message: '', analyzing: false, logStatus: 'none', noticeAt: '', shownStore: '' };
 var wwdNcStoreGuard_ = '';
 var wwdNcGpsBound_ = false;
 
@@ -9032,8 +9178,7 @@ function nightlyTestDate_(){
   var today = nightlyTodayYmd_();
   var v = el ? String(el.value || '').trim() : '';
   if (!v) return today;
-  if (today && v > today) return today;
-  return v;
+  return v;   // v69（Todd 12/6 23:13）：過去、未來都可選；已送出報表的日期由 nightlyOnTestDateChange_ 擋
 }
 function nightlySyncFormDateFromTest_(){
   var form = document.getElementById('wwd-nc-date');
@@ -9044,15 +9189,44 @@ function nightlyPrepareTestDate_(){
   var el = document.getElementById('wwd-nc-test-date');
   var today = nightlyTodayYmd_();
   if (!el) return;
-  if (today) el.max = today;
+  el.removeAttribute('max');
   el.removeAttribute('min');
-  var form = document.getElementById('wwd-nc-date');
-  var seed = '';
-  if (el.value && (!today || el.value <= today)) seed = el.value;
-  else if (form && form.value && (!today || form.value <= today)) seed = form.value;
-  else seed = today;
+  // v69（Todd 12/6 23:07）：每次進入 Totals Report 頁，測試日期與表單日期都從「今天（芝加哥）」開始；舊值（昨天、草稿）不沿用。
+  // 只有使用者在「這次進頁之後」自己改過測試日期（wwdNcTestDateUserSet_）才保留他選的日期。
+  var seed = today;
+  if (wwdNcTestDateUserSet_ && el.value) seed = el.value;
   el.value = seed || today;
+  wwdNcDateOk_ = el.value;
+  nightlyDateNoteShow_(false);
   nightlySyncFormDateFromTest_();
+}
+
+/* ===== v69（Todd 12/6 23:13）：測試模式日期：這家店這一天「已經送出過報表」的日期不能選 =====
+ * <input type=date> 不能把單一天灰掉，所以改成：換日期時問伺服器（checkNightlyDateSubmitted，只讀），
+ * 送出過 → 退回上一個可選的日期、狀態區和表單維持原樣、顯示一行提示；沒送出 → 套用並重新檢查。
+ * 進頁時今天本身已送出 → 仍顯示今天，但鎖住（不能分析），可改選其他日期。換店會用新店重新檢查目前日期。伺服端另外擋（DATE_ALREADY_SUBMITTED）。 */
+var wwdNcDateOk_ = '';
+var wwdNcDateSeq_ = 0;
+function nightlyDateNoteText_(locked){
+  return wwdT('此日期已送出報表，不能選擇', 'Report already submitted for this date', 'Ya se envió el reporte de esta fecha')
+    + (locked ? wwdT('；請改選其他日期。', '; please pick another date.', '; elija otra fecha.') : '');
+}
+function nightlyDateNoteShow_(show, locked){
+  var n = document.getElementById('wwd-nc-date-note');
+  if (!n) return;
+  n.hidden = !show;
+  n.textContent = show ? nightlyDateNoteText_(!!locked) : '';
+}
+function nightlyDateCheckSubmitted_(storeId, ymd, cb){
+  if (!hasAppsScript() || !storeId || !ymd) { cb(false); return; }
+  runServer_('checkNightlyDateSubmitted', [wwdToken, { testToken: dcTestToken_(), storeId: storeId, date: ymd }], function(res){
+    cb(res && res.ok ? !!res.submitted : null);   // null＝查不到（伺服端送出／分析時還是會擋）
+  }, function(){ cb(null); });
+}
+function nightlyTestStoreIdSelected_(){
+  var sel = document.getElementById('wwd-nc-test-store');
+  var id = sel && String(sel.value || '').trim();
+  return (id === 'plano' || id === 'lewisville') ? id : '';
 }
 function nightlyLeaveTestDate_(){
   var today = nightlyTodayYmd_();
@@ -9060,11 +9234,31 @@ function nightlyLeaveTestDate_(){
   if (form && today) form.value = today;
 }
 function nightlyOnTestDateChange_(){
+  wwdNcTestDateUserSet_ = true;   // v69：使用者自己改了日期 → 這次進頁期間保留
   var el = document.getElementById('wwd-nc-test-date');
+  if (!el) return;
   var today = nightlyTodayYmd_();
-  if (el && today && el.value && el.value > today) el.value = today;
-  nightlySyncFormDateFromTest_();
-  nightlyTestCheckSelectedStore_();
+  var nd = String(el.value || '').trim();
+  var prev = wwdNcDateOk_ || today;
+  if (!nd) { el.value = prev; return; }
+  var seq = ++wwdNcDateSeq_;
+  var sid = nightlyTestStoreIdSelected_();
+  function accept(){
+    wwdNcDateOk_ = nd;
+    wwdNcGps_.dateSubmitted = false;
+    nightlyDateNoteShow_(false);
+    nightlySyncFormDateFromTest_();
+    nightlyTestCheckSelectedStore_();
+  }
+  if (!sid) { accept(); return; }
+  nightlyDateCheckSubmitted_(sid, nd, function(sub){
+    if (seq !== wwdNcDateSeq_) return;
+    if (sub === true) {
+      el.value = prev;                      // 退回上一個可選的日期；狀態區／表單不動
+      nightlySyncFormDateFromTest_();
+      nightlyDateNoteShow_(true, false);
+    } else accept();
+  });
 }
 
 function nightlyTestCheckSelectedStore_(){
@@ -9077,11 +9271,14 @@ function nightlyTestCheckSelectedStore_(){
   g.lat = null; g.lng = null; g.accuracy = null; g.at = Date.now();
   if (id !== 'plano' && id !== 'lewisville') {
     g.status = 'idle'; g.check = 'idle'; g.storeId = ''; g.storeName = ''; g.fileName = ''; g.message = ''; g.logStatus = 'none'; g.noticeAt = '';
+    nightlyAnalyzeSectionReset_(); g.shownStore = '';
     paintNightlyAnalyze_();
     return;
   }
   var name = id === 'plano' ? 'Plano 1505' : 'Lewisville 2505';
   g.status = 'checking'; g.check = 'checking'; g.storeId = id; g.storeName = name; g.fileName = ''; g.message = ''; g.logStatus = 'none'; g.noticeAt = '';
+  if (g.shownStore !== id) nightlyAnalyzeSectionReset_();   // v69：換店 → 狀態區整個清空（舊店的等待回覆已作廢）
+  g.check = 'checking'; g.shownStore = id;
   nightlyGpsStoreChanged_(id);
   paintNightlyAnalyze_();
   if (!hasAppsScript()) {
@@ -9089,10 +9286,33 @@ function nightlyTestCheckSelectedStore_(){
     paintNightlyAnalyze_();
     return;
   }
-  runServer_('checkTodayTotalsReport', [wwdToken, nightlyTotalsGeoPayload_({ storeId: id })], function(res){
-    nightlyGpsApplyServer_(res, gen);
-  }, function(err){
-    nightlyGpsApplyServer_({ ok: false, error: serverErrorText_(null, err) || '' }, gen);
+  function runCheck(){
+    runServer_('checkTodayTotalsReport', [wwdToken, nightlyTotalsGeoPayload_({ storeId: id })], function(res){
+      nightlyGpsApplyServer_(res, gen);
+    }, function(err){
+      nightlyGpsApplyServer_({ ok: false, error: serverErrorText_(null, err) || '' }, gen);
+    });
+  }
+  // v69：目前的日期對這家店已送出過 → 改回今天（今天也送出過 → 仍顯示今天但鎖住），再做報表檢查
+  var curD = nightlyTestDate_();
+  nightlyDateCheckSubmitted_(id, curD, function(sub){
+    if (gen !== g.gen) return;
+    if (sub !== true) { g.dateSubmitted = false; wwdNcDateOk_ = curD; nightlyDateNoteShow_(false); runCheck(); return; }
+    var today = nightlyTodayYmd_();
+    if (curD !== today) {
+      var tel = document.getElementById('wwd-nc-test-date'); if (tel) tel.value = today;
+      wwdNcDateOk_ = today; nightlySyncFormDateFromTest_();
+      nightlyDateCheckSubmitted_(id, today, function(sub2){
+        if (gen !== g.gen) return;
+        g.dateSubmitted = (sub2 === true);
+        nightlyDateNoteShow_(true, g.dateSubmitted);
+        runCheck();
+      });
+      return;
+    }
+    g.dateSubmitted = true;
+    nightlyDateNoteShow_(true, true);
+    runCheck();
   });
 }
 
@@ -9418,6 +9638,7 @@ function nightlyAnalyzeNoteText_(){
     : wwdT('正在分析 ' + g.date + ' 的報表…', 'Analyzing the report for ' + g.date + '…', 'Analizando el reporte del ' + g.date + '…');
   if (g.status === 'locating' || g.status === 'checking') return wwdT('定位完成後才能分析。', 'You can analyze once locating finishes.', 'Podrá analizar cuando termine la ubicación.');
   if (g.status !== 'matched') return wwdT('需要先定位到門市才能分析。', 'You must be located at a store before analyzing.', 'Primero debe estar ubicado en una sucursal para analizar.');
+  if (g.dateSubmitted) return nightlyDateNoteText_(true);
   if (g.check === 'checking') return isToday
     ? wwdT('正在確認今天的報表狀態…', "Checking today's report status…", 'Revisando el estado del reporte de hoy…')
     : wwdT('正在確認 Drive 有沒有 ' + g.date + ' 的報表…', 'Checking Drive for the ' + g.date + ' report…', 'Revisando en Drive si existe el reporte del ' + g.date + '…');
@@ -9433,7 +9654,7 @@ function nightlyAnalyzeNoteText_(){
 
 function nightlyAnalyzeEnabled_(){
   var g = wwdNcGps_;
-  return !!(g.status === 'matched' && g.check === 'found' && !g.analyzing && !wwdNcClosingLocked_ && !(wwdNcOcr_ && wwdNcOcr_.busy));
+  return !!(g.status === 'matched' && g.check === 'found' && !g.analyzing && !g.dateSubmitted && !wwdNcClosingLocked_ && !(wwdNcOcr_ && wwdNcOcr_.busy));
 }
 
 /** 結帳數字／共享小費表／上傳人簽名：分析成功（有 PDF 且數字已帶入）之前整段灰掉、不能編輯。 */
@@ -9496,6 +9717,8 @@ function nightlyGpsApplyServer_(res, gen){
   g.distanceM = sg.distanceM; g.allowedM = sg.allowedM; g.nearestName = sg.nearestName || g.nearestName;
   if (sg.accuracyM != null) g.accuracy = sg.accuracyM;
   if (sg.status === 'matched' && sg.storeId) {
+    if (g.shownStore !== sg.storeId) nightlyAnalyzeSectionReset_();   // v69：解析出的店跟畫面上的不同 → 先清空再套新結果
+    g.shownStore = sg.storeId;
     g.status = 'matched'; g.storeId = sg.storeId; g.storeName = sg.storeName || sg.storeId;
     g.date = res.date || ''; g.fileName = res.fileName || '';
     g.check = res.found ? 'found' : 'missing';
@@ -9503,7 +9726,8 @@ function nightlyGpsApplyServer_(res, gen){
     nightlyGpsStoreChanged_(g.storeId);
   } else {
     g.status = sg.status === 'low_accuracy' ? 'low_accuracy' : 'outside';
-    g.storeId = ''; g.storeName = ''; g.check = 'idle'; g.fileName = '';
+    g.storeId = ''; g.storeName = ''; g.check = 'idle'; g.fileName = ''; g.shownStore = '';
+    nightlyAnalyzeSectionReset_();
   }
   paintNightlyAnalyze_();
 }
@@ -9572,6 +9796,7 @@ function startNightlyGps_(){
   g.startedAt = now;
   g.gen += 1;
   g.status = 'locating'; g.check = 'idle'; g.storeId = ''; g.storeName = ''; g.fileName = ''; g.message = ''; g.at = 0; g.logStatus = 'none'; g.noticeAt = '';
+  nightlyAnalyzeSectionReset_(); g.shownStore = '';
   paintNightlyAnalyze_();
   if (typeof navigator === 'undefined' || !navigator.geolocation) { nightlyGpsFail_('unavailable', g.gen); return; }
   nightlyGpsRequest_(g.gen, 1);
@@ -9654,11 +9879,11 @@ function nightlyWaitWanted_(){
   var g = wwdNcGps_, w = wwdNcWait_;
   if (w.stopped) return false;
   if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return false;
-  return !!(wwdNcIsOnPage_() && g.status === 'matched' && g.check === 'missing' && !g.analyzing && !wwdNcClosingLocked_ && hasAppsScript());
+  return !!(wwdNcIsOnPage_() && g.status === 'matched' && g.check === 'missing' && !g.analyzing && !g.dateSubmitted && !wwdNcClosingLocked_ && hasAppsScript());
 }
 function nightlyWaitShowing_(){
   var g = wwdNcGps_;
-  return !!(wwdNcIsOnPage_() && g.status === 'matched' && g.check === 'missing' && hasAppsScript());
+  return !!(wwdNcIsOnPage_() && g.status === 'matched' && g.check === 'missing' && !g.dateSubmitted && hasAppsScript());
 }
 function nightlyWaitPaint_(){
   var box = document.getElementById('wwd-nc-wait');
@@ -9749,7 +9974,71 @@ function nightlyWaitApply_(res, gen){
   paintNightlyAnalyze_();   // 亮起（found）或繼續等（內部會再呼叫 nightlyWaitSync_ → 再掛一個新的）
 }
 
+/* ===== v69（Todd 12/6 23:05–23:10）：Totals Report 頁的重設 =====
+ * (a) 解析出的店換了（GPS 或測試模式店別選單）→ 「analyze today's report」狀態區整個回到空白／初始：狀態文字、說明、檔名、通知時間、log 狀態清掉，
+ *     等待（long-poll）作廢並解除武裝（舊店的遲到回覆不會再畫上去），按鈕灰色，check＝idle。
+ * (b) 離開這一頁（setView_ 換到任何別的畫面：首頁、別的頁、返回、登出…）→ 這一頁所有記憶體狀態、計時器、等待、畫面輸入全部重設，
+ *     下次進頁跟第一次進來一樣（重新定位、重新確認）。
+ * 離開時是否同時清掉「這一頁自己的」裝置上草稿（localStorage 的 wwd-nc-draft-v32d|*）只由下面這一個旗標決定。Todd 12/6 23:06 回覆：要清 → 預設 true。 */
+var NC_WIPE_DRAFT_ON_LEAVE_ = true;
+function wwdNcWipeAllDrafts_(){
+  var st = [];
+  try { st.push(window.localStorage); } catch (e0) {}
+  try { st.push(window.sessionStorage); } catch (e1) {}
+  st.forEach(function(store){
+    if (!store) return;
+    try {
+      var keys = [], i;
+      for (i = 0; i < store.length; i++) { var k = store.key(i); if (k && k.indexOf(WWD_NC_DRAFT_PREFIX_) === 0) keys.push(k); }
+      keys.forEach(function(k){ store.removeItem(k); });
+    } catch (e2) {}
+  });
+}
+function nightlyAnalyzeSectionReset_(){
+  var g = wwdNcGps_, w = wwdNcWait_;
+  g.check = 'idle'; g.fileName = ''; g.date = ''; g.message = ''; g.logStatus = 'none'; g.noticeAt = ''; g.dateSubmitted = false;
+  w.active = 0; w.gen = -1; w.startedAt = 0; w.fails = 0; w.stopped = ''; nightlyWaitClearTimer_();   // 還在飛的等待回來時 w.active !== tok → 作廢；inflight 照實保留（同時只會有一個掛住的請求）
+  var st = document.getElementById('wwd-nc-gps-status');
+  if (st) { st.textContent = ''; st.classList.remove('is-ok', 'is-bad'); }
+  var btn = document.getElementById('wwd-nc-analyze-btn'); if (btn) btn.disabled = true;
+  var note = document.getElementById('wwd-nc-analyze-note'); if (note) note.textContent = '';
+  var box = document.getElementById('wwd-nc-wait'); if (box) { box.hidden = true; box.classList.remove('is-stopped'); }
+  var wt = document.getElementById('wwd-nc-wait-text'); if (wt) wt.textContent = '';
+}
+function wwdNcResetPageOnLeave_(){
+  var g = wwdNcGps_, w = wwdNcWait_;
+  try { var ae = document.activeElement; if (ae && ae !== document.body && ae.blur) ae.blur(); } catch (eb) {}   // 輸入框還有游標時，重設才會真的蓋掉它的內容
+  // 草稿：旗標 ON → 這一頁自己的草稿鍵全清（最後一步再清一次）；OFF → 先存起來，之後到下次進頁前不再寫（避免被空表單蓋掉）
+  if (!NC_WIPE_DRAFT_ON_LEAVE_) { wwdNcSaveDraft_(); wwdNcDraftFrozen_ = true; }
+  if (wwdNcDraftSaveTimer_) { try { clearTimeout(wwdNcDraftSaveTimer_); } catch (e0) {} wwdNcDraftSaveTimer_ = 0; }
+  // 計時器／等待：作廢還在飛的、清掉計時器；gen 加一，所有舊的定位／檢查／分析回覆都會被 gen 檢查丟掉
+  w.active = 0; w.gen = -1; w.startedAt = 0; w.fails = 0; w.stopped = ''; nightlyWaitClearTimer_();
+  g.gen += 1;
+  g.status = 'idle'; g.startedAt = 0; g.lat = null; g.lng = null; g.accuracy = null; g.at = 0; g.storeId = ''; g.storeName = '';
+  g.distanceM = null; g.allowedM = null; g.nearestName = ''; g.check = 'idle'; g.fileName = ''; g.date = ''; g.message = ''; g.analyzing = false;
+  g.logStatus = 'none'; g.noticeAt = ''; g.shownStore = '';
+  wwdNcStoreGuard_ = '';
+  // 這一頁所有快取：數字、備註、POS 照片、Drive PDF、OCR 結果、server 名單、上傳人簽名、鎖定狀態、錯誤標記
+  resetNightlyClosingForm_();
+  wwdNcReportMismatchAck_ = false; wwdNcRosterCache_ = {}; wwdNcRosterLast_ = null; wwdNcTestPhoto_ = false;
+  // 畫面輸入回到初始
+  var emailEl = document.getElementById('wwd-nc-email-to'); if (emailEl) emailEl.value = '';
+  var dateEl = document.getElementById('wwd-nc-date'); if (dateEl) dateEl.value = '';
+  var tdEl = document.getElementById('wwd-nc-test-date'); if (tdEl) tdEl.value = '';
+  var tsEl = document.getElementById('wwd-nc-test-store'); if (tsEl) tsEl.value = '';
+  wwdNcTestDateUserSet_ = false; wwdNcDateOk_ = ''; wwdNcDateSeq_++; nightlyDateNoteShow_(false);
+  var cntEl = document.getElementById('wwd-nc-server-count'); if (cntEl) cntEl.value = '1';
+  try { syncNightlyServerRows_(); } catch (e1) {}
+  try { paintNightlyEmailPreview_(); } catch (e2) {}
+  setNightlyStatus_('', false);
+  var stEl = document.getElementById('wwd-nc-status'); if (stEl) stEl.classList.remove('ok');
+  nightlyAnalyzeSectionReset_();
+  paintNightlyAnalyze_();
+  if (NC_WIPE_DRAFT_ON_LEAVE_) wwdNcWipeAllDrafts_();   // ← 草稿清除只靠這一行（＋上面的旗標）
+}
+
 function showNightlyClosing(){
+  wwdNcTestDateUserSet_ = false; wwdNcDraftFrozen_ = false;   // v69：每次進頁都是新的一次
   if (!canOpenHomeItem_('closing')) { showHome(); return; }
   wwdNcGps_.check = 'idle';   // v68：上次進頁留下的舊結果不算數（避免用舊狀態先掛一個等待）；重新定位／檢查後才決定
   ensureStoreSelection();
@@ -9834,6 +10123,8 @@ function wwdNcCommitEmptyNumericOnBlur_(el){
   if (!wwdNcIsNumericInput_(el) && !(el.classList && el.classList.contains('wwd-nc-share-amt-input'))) return;
   if (String(el.value || '').trim() !== '') return;
   if (el.id === 'wwd-nc-server-count') return;
+  var blkSpec = nightlyNumericSpecById_(el.id);
+  if (blkSpec && blkSpec.blankDefault) return;   // v69：Cash Tips 2／POS&Other／Online Order 留空就是空（不自動補 0）
   if (el.classList && el.classList.contains('wwd-nc-share-amt-input')) {
     var m = String(el.id || '').match(/^wwd-nc-share-amt-(\d+)$/);
     var rec = (m && wwdNcServers) ? wwdNcServers[Number(m[1])] : null;
@@ -10900,6 +11191,9 @@ function collectNightlyClosingPayload_(){
     testPhoto: !!(ENABLE_TEST_PHOTO_PICKER && wwdNcTestPhoto_),
     cashTips: nightlyPayloadRaw_(nightlyNumericSpecById_('wwd-nc-cash-tips')),
     ccTips: nightlyPayloadRaw_(nightlyNumericSpecById_('wwd-nc-cc-tips')),
+    ccTipsPos: nightlyPayloadRaw_(nightlyNumericSpecById_('wwd-nc-cc-tips-pos')),
+    ccTipsOnline: nightlyPayloadRaw_(nightlyNumericSpecById_('wwd-nc-cc-tips-online')),
+    cashTips2: nightlyPayloadRaw_(nightlyNumericSpecById_('wwd-nc-cash-tips2')),
     serverCount: nightlyPayloadRaw_(nightlyNumericSpecById_('wwd-nc-server-count')),
     voidCount: nightlyPayloadRaw_(nightlyNumericSpecById_('wwd-nc-void-count')),
     voidAmount: nightlyPayloadRaw_(nightlyNumericSpecById_('wwd-nc-void-amount')),
@@ -15968,6 +16262,282 @@ function wwdMtOpenDoc_(meetingId, kind, label, meetingName){
     var bb = wwdMtEl_('wwd-mt-doc-body'); if (bb) bb.scrollTop = 0;
   });
 }
+/* ---- v69：在 app 裡播放音檔（meeting.audio → Blob 網址 → <audio>）。不連到 Google／Drive；讀不到就顯示說明文字。 ----
+ * 長錄音：每 6 分鐘一個檔（v64 起），一支 <audio> 依序播；時間軸是各段長度加起來的「一條連續的拉桿」。一次只載入目前這段（加上前一段／下一段預先載入），其餘的 Blob 網址會釋放。 */
+function wwdMtAudClamp_(ms, total){ ms = Number(ms); if (!isFinite(ms)) ms = 0; total = Math.max(0, Number(total) || 0); return Math.max(0, Math.min(total, ms)); }
+/** 拉桿下的刻度：間隔取最小的 [1,2,5,10,30,60,120,300,600,900,1800] 秒，使整條不超過 6 格；標籤＝分:秒（MM:SS）。 */
+function wwdMtAudTicks_(totalMs){
+  var total = Math.max(0, Number(totalMs) || 0), steps = [1, 2, 5, 10, 30, 60, 120, 300, 600, 900, 1800], step = steps[steps.length - 1] * 1000;
+  for (var i = 0; i < steps.length; i++) { if (total / (steps[i] * 1000) <= 6) { step = steps[i] * 1000; break; } }
+  var out = [];
+  for (var t = 0; t <= total; t += step) out.push({ ms: t, label: wwdMtMmss_(t) });
+  return out;
+}
+function wwdMtB64ToBytes_(b64){ var bin = atob(String(b64 || '')), n = bin.length, u = new Uint8Array(n); for (var i = 0; i < n; i++) u[i] = bin.charCodeAt(i); return u; }
+function wwdMtAudOffsets_(A){ var off = [], acc = 0; A.tracks.forEach(function(t, i){ off[i] = acc; acc += t.dur; }); A.off = off; A.total = acc; return acc; }
+function wwdMtAudPartAt_(A, g){ for (var i = A.tracks.length - 1; i > 0; i--) { if (g >= A.off[i]) return i; } return 0; }
+/** 現在在整條時間軸的位置（毫秒）。換段／拖曳尚未完成時，用目標位置。 */
+function wwdMtAudNow_(A){
+  if (!A) return 0;
+  if (A.target != null) return wwdMtAudClamp_(A.target, A.total);
+  var tr = A.tracks[A.cur]; if (!tr) return 0;
+  var t = A.audio ? (Number(A.audio.currentTime) || 0) * 1000 : 0;
+  return wwdMtAudClamp_(A.off[A.cur] + Math.min(t, tr.dur), A.total);
+}
+function wwdMtAudMsg_(cls, text){
+  var m = wwdMtEl_('wwd-mt-aud-msg'); if (!m) return;
+  m.className = 'wwd-mt-aud-msg' + (cls ? ' ' + cls : ''); m.textContent = text || ''; m.hidden = !text;
+}
+function wwdMtAudErrText_(res){
+  var c = (res && res.code) || '';
+  if (c === 'AUDIO_TOO_LARGE') return wwdT('這個音檔太大，無法在 app 裡播放。', 'This audio file is too large to play in the app.', 'Este archivo de audio es demasiado grande para reproducirlo en la app.');
+  if (c === 'AUDIO_UNSUPPORTED') return wwdT('這個音檔的格式無法在 app 裡播放。', 'This audio format cannot be played in the app.', 'Este formato de audio no se puede reproducir en la app.');
+  if (c === 'AUDIO_UNREADABLE') return wwdT('讀不到這個音檔，請稍後再試，或請管理員確認音檔還在。', 'This audio could not be read. Try again later, or ask an admin to check that the file still exists.', 'No se pudo leer este audio. Inténtelo más tarde o pida a un administrador revisar que el archivo exista.');
+  if (c === 'NOT_FOUND' || c === 'FORBIDDEN' || c === 'NETWORK') return wwdMtErrText_(res);
+  return wwdT('這個音檔暫時無法在 app 裡播放，請稍後再試。', 'This audio cannot be played in the app right now. Please try again later.', 'Este audio no se puede reproducir en la app ahora. Inténtelo más tarde.');
+}
+function wwdMtAudPlayErrText_(){ return wwdT('這個音檔無法在這台裝置上播放（格式不支援或檔案損毀）。', 'This audio cannot be played on this device (unsupported format or damaged file).', 'Este audio no se puede reproducir en este dispositivo (formato no compatible o archivo dañado).'); }
+function wwdMtAudBuild_(A){
+  var body = wwdMtEl_('wwd-mt-aud-body'); body.textContent = '';
+  body.appendChild(wwdMtMk_('p', 'wwd-mt-aud-msg')).id = 'wwd-mt-aud-msg';
+  var pl = wwdMtMk_('div', 'wwd-mt-aud-player'); pl.id = 'wwd-mt-aud-player'; pl.hidden = true;
+  var times = wwdMtMk_('div', 'wwd-mt-aud-times');
+  var cur = wwdMtMk_('span', '', '00:00'); cur.id = 'wwd-mt-aud-cur';
+  var tot = wwdMtMk_('span', '', '00:00'); tot.id = 'wwd-mt-aud-tot';
+  times.appendChild(cur); times.appendChild(tot); pl.appendChild(times);
+  var pn = wwdMtMk_('p', 'wwd-mt-aud-partnote'); pn.id = 'wwd-mt-aud-partnote'; pl.appendChild(pn);
+  var seek = document.createElement('input'); seek.type = 'range'; seek.className = 'wwd-mt-aud-seek'; seek.id = 'wwd-mt-aud-seek';
+  seek.min = '0'; seek.max = '0'; seek.step = '100'; seek.value = '0';
+  seek.setAttribute('aria-label', wwdT('播放位置', 'Playback position', 'Posición de reproducción'));
+  pl.appendChild(seek);
+  var ticks = wwdMtMk_('div', 'wwd-mt-aud-ticks'); ticks.id = 'wwd-mt-aud-ticks'; ticks.setAttribute('aria-hidden', 'true'); pl.appendChild(ticks);
+  var ctl = wwdMtMk_('div', 'wwd-mt-aud-ctl');
+  [['back10', -10000, wwdT('−10 秒', '−10 s', '−10 s'), wwdT('倒退 10 秒', 'Back 10 seconds', 'Retroceder 10 segundos')],
+   ['back1', -1000, wwdT('−1 秒', '−1 s', '−1 s'), wwdT('倒退 1 秒', 'Back 1 second', 'Retroceder 1 segundo')],
+   ['play', 0, '', ''],
+   ['fwd1', 1000, wwdT('+1 秒', '+1 s', '+1 s'), wwdT('快轉 1 秒', 'Forward 1 second', 'Avanzar 1 segundo')],
+   ['fwd10', 10000, wwdT('+10 秒', '+10 s', '+10 s'), wwdT('快轉 10 秒', 'Forward 10 seconds', 'Avanzar 10 segundos')]].forEach(function(d){
+    var b = wwdMtMk_('button', d[0] === 'play' ? 'wwd-mt-aud-play' : '', d[2]); b.type = 'button'; b.id = 'wwd-mt-aud-' + d[0]; b.setAttribute('data-ctl', d[0]);
+    if (d[3]) b.setAttribute('aria-label', d[3]);
+    if (d[0] === 'play') b.addEventListener('click', function(){ wwdMtAudToggle_(); });
+    else b.addEventListener('click', function(){ wwdMtAudSkip_(d[1]); });
+    ctl.appendChild(b);
+  });
+  pl.appendChild(ctl);
+  var parts = wwdMtMk_('div', 'wwd-mt-aud-parts'); parts.id = 'wwd-mt-aud-parts'; pl.appendChild(parts);
+  body.appendChild(pl);
+  seek.addEventListener('input', function(){ A.dragging = true; wwdMtEl_('wwd-mt-aud-cur').textContent = wwdMtMmss_(Number(seek.value) || 0); });
+  seek.addEventListener('change', function(){ A.dragging = false; wwdMtAudSeek_(Number(seek.value) || 0, A.wantPlay); });
+  var au = document.createElement('audio'); au.preload = 'auto'; au.setAttribute('playsinline', ''); au.id = 'wwd-mt-aud-el'; au.hidden = true;
+  body.appendChild(au); A.audio = au;
+  au.addEventListener('loadedmetadata', function(){ wwdMtAudOnMeta_(A); });
+  au.addEventListener('durationchange', function(){ if (A.fixing) wwdMtAudOnMeta_(A); });
+  au.addEventListener('timeupdate', function(){ if (!A.dragging && !A.fixing && A.target == null) wwdMtAudPaintPos_(A); });
+  au.addEventListener('ended', function(){ wwdMtAudOnEnded_(A); });
+  au.addEventListener('play', function(){ if (!A.switching) { A.wantPlay = true; wwdMtAudPaintCtl_(A); } });
+  au.addEventListener('pause', function(){ if (!A.switching && !au.ended) { A.wantPlay = false; wwdMtAudPaintCtl_(A); } });
+  au.addEventListener('error', function(){ if (A.closed || !au.getAttribute('src')) return; A.wantPlay = false; A.switching = false; A.target = null; wwdMtAudMsg_('is-err', wwdMtAudPlayErrText_()); wwdMtAudPaintCtl_(A); });
+}
+function wwdMtAudPaintCtl_(A){
+  var p = wwdMtEl_('wwd-mt-aud-play'); if (!p || A.closed) return;
+  p.textContent = A.wantPlay ? wwdT('暫停', 'Pause', 'Pausa') : wwdT('播放', 'Play', 'Reproducir');
+  p.setAttribute('aria-label', p.textContent); p.setAttribute('data-state', A.wantPlay ? 'playing' : 'paused');
+  var seek = wwdMtEl_('wwd-mt-aud-seek'); if (seek) seek.disabled = !A.ready;
+  ['back10', 'back1', 'play', 'fwd1', 'fwd10'].forEach(function(k){ var b = wwdMtEl_('wwd-mt-aud-' + k); if (b) b.disabled = !A.ready; });
+}
+function wwdMtAudPaintTicks_(A){
+  var box = wwdMtEl_('wwd-mt-aud-ticks'); if (!box) return;
+  box.textContent = '';
+  wwdMtAudTicks_(A.total).forEach(function(t){
+    var e = wwdMtMk_('span', 'wwd-mt-aud-tick'); e.setAttribute('data-ms', String(t.ms));
+    e.style.left = 'calc(14px + (100% - 28px) * ' + (A.total > 0 ? (t.ms / A.total).toFixed(5) : 0) + ')';
+    e.appendChild(document.createElement('i')); e.appendChild(wwdMtMk_('b', '', t.label)); box.appendChild(e);
+  });
+}
+function wwdMtAudPaintParts_(A){
+  var box = wwdMtEl_('wwd-mt-aud-parts'); if (!box) return;
+  box.textContent = '';
+  if (A.tracks.length < 2) return;
+  A.tracks.forEach(function(t, i){
+    var b = wwdMtMk_('button', i === A.cur ? 'is-active' : '', wwdT('第 ' + t.segment + ' 段', 'Part ' + t.segment, 'Parte ' + t.segment) + ' · ' + wwdMtMmss_(A.off[i]));
+    b.type = 'button'; b.setAttribute('data-part', String(i + 1));
+    b.addEventListener('click', function(){ wwdMtAudSeek_(A.off[i], A.wantPlay); });
+    box.appendChild(b);
+  });
+}
+function wwdMtAudPaintPos_(A){
+  if (A.closed) return;
+  var now = wwdMtAudNow_(A), seek = wwdMtEl_('wwd-mt-aud-seek');
+  var c = wwdMtEl_('wwd-mt-aud-cur'); if (c) c.textContent = wwdMtMmss_(now);
+  if (seek && !A.dragging) seek.value = String(Math.round(now));
+  if (seek) seek.setAttribute('aria-valuetext', wwdMtMmss_(now) + ' / ' + wwdMtMmss_(A.total));
+  var pn = wwdMtEl_('wwd-mt-aud-partnote');
+  if (pn) pn.textContent = A.tracks.length > 1 ? wwdT('第 ' + (A.cur + 1) + '／' + A.tracks.length + ' 段', 'Part ' + (A.cur + 1) + ' of ' + A.tracks.length, 'Parte ' + (A.cur + 1) + ' de ' + A.tracks.length) : '';
+}
+function wwdMtAudPaintAll_(A){
+  var seek = wwdMtEl_('wwd-mt-aud-seek'), t = wwdMtEl_('wwd-mt-aud-tot');
+  if (t) t.textContent = wwdMtMmss_(A.total);
+  if (seek) seek.max = String(Math.max(0, Math.round(A.total)));
+  wwdMtAudPaintTicks_(A); wwdMtAudPaintParts_(A); wwdMtAudPaintCtl_(A); wwdMtAudPaintPos_(A);
+}
+function wwdMtAudRecalc_(A){
+  var before = A.total; wwdMtAudOffsets_(A);
+  if (A.total !== before) wwdMtAudPaintAll_(A); else { wwdMtAudPaintParts_(A); wwdMtAudPaintPos_(A); }
+}
+/** 載入第 i 段：用 meeting.audio 一塊一塊拿 base64，接成 Blob 網址。同一段同時被要求多次只載一次。cb(err, track) */
+function wwdMtAudLoadPart_(A, i, cb){
+  var tr = A.tracks[i];
+  if (!tr) { cb({ code: 'BAD_REQUEST' }); return; }
+  if (tr.url) { cb(null, tr); return; }
+  if (tr.loading) { tr.waiters.push(cb); return; }
+  tr.loading = true; tr.waiters = [cb];
+  var chunks = [], got = 0;
+  function finish(err){ tr.loading = false; var w = tr.waiters; tr.waiters = []; if (A.closed) return; w.forEach(function(f){ f(err, tr); }); }
+  (function next(offset, tries){
+    wwdMtCall_('meeting.audio', { meetingId: A.meetingId, part: i + 1, offset: offset }, function(res){
+      if (A.closed) { tr.loading = false; return; }
+      if (res && (res.code === 'BUSY' || res.code === 'NETWORK') && tries < 3) { setTimeout(function(){ next(offset, tries + 1); }, 700 * (tries + 1)); return; }
+      if (!res || !res.ok) { finish(res || { code: 'SERVER_ERROR' }); return; }
+      var u8; try { u8 = wwdMtB64ToBytes_(res.data); } catch (e) { finish({ code: 'AUDIO_UNREADABLE' }); return; }
+      if (!u8.length || res.offset !== offset) { finish({ code: 'AUDIO_UNREADABLE' }); return; }
+      chunks.push(u8); got += u8.length;
+      if (res.done || got >= res.total) {
+        var mime = String(res.mime || 'audio/mp4').replace(/^video\//i, 'audio/');
+        tr.url = URL.createObjectURL(new Blob(chunks, { type: mime })); tr.bytes = got; tr.mime = mime;
+        finish(null); return;
+      }
+      next(got, 0);
+    });
+  })(0, 0);
+}
+/** 釋放離目前這段太遠的 Blob 網址（只留 前一段／目前／下一段）。 */
+function wwdMtAudEvict_(A){
+  A.tracks.forEach(function(t, j){ if (t.url && Math.abs(j - A.cur) > 1 && A.srcPart !== j) { try { URL.revokeObjectURL(t.url); } catch (e) {} t.url = ''; } });
+}
+function wwdMtAudPrefetch_(A){
+  var n = A.cur + 1;
+  if (n < A.tracks.length && !A.tracks[n].url && !A.tracks[n].loading) wwdMtAudLoadPart_(A, n, function(){});
+}
+/** 把第 i 段的 local 秒套到 <audio>（loadedmetadata 之後）。 */
+function wwdMtAudApply_(A){
+  var p = A.pending; if (!p || p.i !== A.srcPart || A.closed) return;
+  var au = A.audio, tr = A.tracks[p.i];
+  A.pending = null; A.fixing = false;
+  var sec = Math.max(0, p.sec);
+  if (isFinite(au.duration) && au.duration > 0 && sec > au.duration) sec = au.duration;
+  try { au.currentTime = sec; } catch (e) {}
+  A.cur = p.i; A.target = null; A.switching = false; A.ready = true;
+  wwdMtAudEvict_(A); wwdMtAudPaintAll_(A);
+  if (p.play) { A.wantPlay = true; var pr = au.play(); if (pr && pr.catch) pr.catch(function(){ A.wantPlay = false; wwdMtAudPaintCtl_(A); }); }
+  else if (!au.paused) { au.pause(); }
+  wwdMtAudPaintCtl_(A);
+  wwdMtAudPrefetch_(A);
+}
+function wwdMtAudOnMeta_(A){
+  if (A.closed || !A.pending) return;
+  var au = A.audio, d = au.duration, tr = A.tracks[A.pending.i];
+  if (d === Infinity && !A.fixing) {
+    // MediaRecorder 的 webm 沒有長度：跳到很後面，瀏覽器就會算出真正長度（再跳回來）。2.5 秒內沒反應就照伺服器記的長度走。
+    A.fixing = true; try { au.currentTime = 1e101; } catch (e) {}
+    clearTimeout(A.fixTimer); A.fixTimer = setTimeout(function(){ if (A.fixing && !A.closed) wwdMtAudApply_(A); }, 2500);
+    return;
+  }
+  if (d === Infinity) return;   // 還在等瀏覽器算出長度（上面的計時器會保底）
+  if (isFinite(d) && d > 0 && tr) {
+    var ms = Math.round(d * 1000);
+    if (Math.abs(ms - tr.dur) > 50) { tr.dur = ms; wwdMtAudRecalc_(A); }
+    // 長度一變，要播的位置（整條時間軸）要用新的位移重算
+    if (A.pending.g != null) A.pending.sec = Math.max(0, (A.pending.g - A.off[A.pending.i]) / 1000);
+  }
+  wwdMtAudApply_(A);
+}
+/** 跳到整條時間軸的 ms（會夾在 0 和總長之間）。autoplay＝跳完要不要接著播。 */
+function wwdMtAudSeek_(ms, autoplay){
+  var A = wwdMt_.aud; if (!A || A.closed || !A.tracks.length) return;
+  var g = wwdMtAudClamp_(ms, A.total), i = wwdMtAudPartAt_(A, g), tr = A.tracks[i];
+  var sec = Math.max(0, (g - A.off[i]) / 1000);
+  A.target = g; wwdMtAudPaintPos_(A);
+  var au = A.audio;
+  if (A.srcPart === i && au.getAttribute('src') && au.readyState >= 1 && !A.fixing) {
+    try { au.currentTime = sec; } catch (e) {}
+    A.target = null; A.cur = i;
+    if (autoplay) { A.wantPlay = true; if (au.paused) { var pr = au.play(); if (pr && pr.catch) pr.catch(function(){ A.wantPlay = false; wwdMtAudPaintCtl_(A); }); } }
+    wwdMtAudPaintPos_(A); wwdMtAudPaintParts_(A); wwdMtAudPaintCtl_(A);
+    return;
+  }
+  var token = A.sel = (A.sel || 0) + 1;
+  A.switching = true; A.ready = false; if (autoplay) A.wantPlay = true;
+  wwdMtAudPaintCtl_(A);
+  wwdMtAudMsg_('is-msg', wwdT('載入音檔中…', 'Loading audio…', 'Cargando audio…'));
+  wwdMtAudLoadPart_(A, i, function(err){
+    if (A.closed || token !== A.sel) return;
+    if (err) { A.switching = false; A.target = null; A.wantPlay = false; A.ready = A.srcPart != null; wwdMtAudMsg_('is-err', wwdMtAudErrText_(err)); wwdMtAudPaintCtl_(A); wwdMtAudPaintPos_(A); return; }
+    wwdMtAudMsg_('', '');
+    A.pending = { i: i, sec: sec, g: g, play: !!autoplay };
+    if (A.srcPart === i && au.getAttribute('src') && au.readyState >= 1) { wwdMtAudApply_(A); return; }
+    A.srcPart = i; au.src = tr.url; try { au.load(); } catch (e) {}
+  });
+}
+function wwdMtAudSkip_(deltaMs){
+  var A = wwdMt_.aud; if (!A || A.closed || !A.ready) return;
+  wwdMtAudSeek_(wwdMtAudNow_(A) + deltaMs, A.wantPlay);
+}
+function wwdMtAudToggle_(){
+  var A = wwdMt_.aud; if (!A || A.closed || !A.ready) return;
+  var au = A.audio;
+  if (A.wantPlay) { A.wantPlay = false; au.pause(); wwdMtAudPaintCtl_(A); return; }
+  if (wwdMtAudNow_(A) >= A.total - 50 && A.total > 0) { wwdMtAudSeek_(0, true); return; }
+  A.wantPlay = true; wwdMtAudPaintCtl_(A);
+  var pr = au.play(); if (pr && pr.catch) pr.catch(function(){ A.wantPlay = false; wwdMtAudPaintCtl_(A); });
+}
+function wwdMtAudOnEnded_(A){
+  if (A.closed || A.switching) return;
+  var n = A.cur + 1;
+  if (n < A.tracks.length) { wwdMtAudSeek_(A.off[n], true); return; }
+  A.wantPlay = false; A.target = null;
+  wwdMtAudPaintCtl_(A);
+  var seek = wwdMtEl_('wwd-mt-aud-seek'), c = wwdMtEl_('wwd-mt-aud-cur');
+  if (seek) seek.value = String(Math.round(A.total)); if (c) c.textContent = wwdMtMmss_(A.total);
+}
+function wwdMtCloseAudio_(){
+  var S = wwdMt_, d = wwdMtEl_('wwd-mt-aud'); if (!d) return;
+  var A = S.aud;
+  if (A && !A.closed) {
+    A.closed = true; clearTimeout(A.fixTimer);
+    if (A.audio) { try { A.audio.pause(); A.audio.removeAttribute('src'); A.audio.load(); } catch (e) {} }
+    A.tracks.forEach(function(t){ if (t.url) { try { URL.revokeObjectURL(t.url); } catch (e) {} t.url = ''; } });
+  }
+  d.hidden = true;
+  var b = wwdMtEl_('wwd-mt-aud-body'); if (b) b.textContent = '';
+  if (S.audOpener && S.audOpener.focus) { try { S.audOpener.focus(); } catch (e) {} }
+  S.audOpener = null;
+}
+/** 開啟播放視窗：先拿清單（meeting.audio，沒有 part），再載入起始那一段，停在起點等人按「播放」（iPhone 要求播放由點擊啟動）。startPart＝從第幾段開始（1 起，預設 1）。 */
+function wwdMtOpenAudio_(meetingId, meetingName, startPart){
+  var S = wwdMt_, d = wwdMtEl_('wwd-mt-aud'); if (!d || !meetingId) return;
+  if (S.aud && !S.aud.closed) wwdMtCloseAudio_();
+  S.audOpener = document.activeElement;
+  var A = S.aud = { closed: false, meetingId: meetingId, tracks: [], off: [], total: 0, cur: 0, srcPart: null, sel: 0, wantPlay: false, ready: false, switching: false, dragging: false, target: null, pending: null, fixing: false };
+  wwdMtEl_('wwd-mt-aud-title').textContent = wwdT('播放音檔', 'Play audio', 'Reproducir audio');
+  wwdMtEl_('wwd-mt-aud-close').textContent = wwdT('關閉', 'Close', 'Cerrar');
+  var sub = wwdMtEl_('wwd-mt-aud-sub');
+  if (meetingName) { sub.textContent = meetingName; sub.hidden = false; } else { sub.textContent = ''; sub.hidden = true; }
+  wwdMtAudBuild_(A);
+  wwdMtAudMsg_('is-msg', wwdT('載入中…', 'Loading…', 'Cargando…'));
+  d.hidden = false;
+  var c = wwdMtEl_('wwd-mt-aud-close'); if (c && c.focus) { try { c.focus(); } catch (e) {} }
+  wwdMtCall_('meeting.audio', { meetingId: meetingId }, function(res){
+    if (A.closed) return;
+    if (!res || !res.ok) { wwdMtAudMsg_('is-err', wwdMtAudErrText_(res)); return; }
+    if (res.empty || !res.tracks || !res.tracks.length) { wwdMtAudMsg_('is-msg', wwdT('這場會議還沒有音檔。', 'This meeting has no audio yet.', 'Esta reunión aún no tiene audio.')); return; }
+    A.tracks = res.tracks.map(function(t){ return { segment: t.segment || 1, dur: Math.max(0, parseInt(t.durationMs, 10) || 0), bytes: t.bytes || 0, mime: t.mime || '', url: '', loading: false, waiters: [] }; });
+    wwdMtAudOffsets_(A);
+    var sp = Math.min(Math.max(1, parseInt(startPart, 10) || 1), A.tracks.length) - 1;
+    wwdMtEl_('wwd-mt-aud-player').hidden = false;
+    wwdMtAudPaintAll_(A);
+    wwdMtAudSeek_(A.off[sp], false);
+  });
+}
 function wwdMtMk_(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function wwdMtSafeUrl_(u){ u = String(u || '').trim(); return /^https:\/\//i.test(u) ? u : ''; }
 function wwdMtStoreLabel_(id, name){ return id === 'all' ? wwdT('全部店', 'All stores', 'Todas las sucursales') : (name || id || ''); }
@@ -16924,17 +17494,21 @@ function wwdMtPaintResult_(){
     b.addEventListener('click', function(){ wwdMtOpenDoc_(m.meetingId, kind, label, m.name); });
     links.appendChild(b);
   }
-  addSafeLink_(m.audioUrl, wwdT('開啟音檔（Drive）', 'Open the audio (Drive)', 'Abrir el audio (Drive)'), '');
+  // v69（Todd 12/6 22:51）：音檔不再連到 Drive，改在 app 裡播放（meeting.audio）。
+  function addAudioButton_(label, startPart, cls){
+    var b = wwdMtMk_('button', 'wwd-mt-doclink wwd-mt-audlink ' + (cls || ''), label); b.type = 'button'; b.setAttribute('data-audio', String(startPart || 1));
+    b.addEventListener('click', function(){ wwdMtOpenAudio_(m.meetingId, m.name, startPart || 1); });
+    links.appendChild(b);
+  }
+  if (String(m.audioUrl || '').trim() || m.hasAudioSaved || (m.parts && m.parts.length)) addAudioButton_(wwdT('播放音檔', 'Play the audio', 'Reproducir el audio'), 1, 'wwd-mt-audio-play');
   // v64（Todd 12/6 18:40）：不再顯示 app 自建的空「逐字稿文件」連結；有 Meeting Minutes（或舊列）的有效網址才顯示。summary_url＝會議紀錄。
   // v67：逐字稿、會議紀錄不再連到 Google Docs／Drive，改在 app 裡開視窗看內容（meeting.doc）。
   addDocButton_(m.transcriptUrl, 'transcript', wwdT('開啟逐字稿', 'Open the transcript', 'Abrir la transcripción'), 'wwd-mt-mm-transcript');
   addDocButton_(m.summaryUrl, 'summary', wwdT('開啟會議紀錄', 'Open the meeting minutes', 'Abrir el acta'), 'wwd-mt-mm-minutes');
   addSafeLink_(m.captionTxtUrl, wwdT('完整即時字幕（純文字檔）', 'Full live captions (text file)', 'Subtítulos completos (archivo de texto)'), 'wwd-mt-caption-txt');
   // v64：每 6 分鐘一個音檔 → 列出每一段
-  if (m.parts && m.parts.length > 1) m.parts.forEach(function(g){
-    var u = wwdMtSafeUrl_(g.url); if (!u) return;
-    var a = wwdMtMk_('a', '', wwdT('第 ' + g.segment + ' 段音檔', 'Audio part ' + g.segment, 'Audio parte ' + g.segment) + (g.durationMs ? '（' + wwdMtMmss_(g.durationMs) + '）' : ''));
-    a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.className = 'wwd-mt-seglink'; links.appendChild(a);
+  if (m.parts && m.parts.length > 1) m.parts.forEach(function(g, gi){
+    addAudioButton_(wwdT('播放第 ' + g.segment + ' 段', 'Play part ' + g.segment, 'Reproducir parte ' + g.segment) + (g.durationMs ? '（' + wwdMtMmss_(g.durationMs) + '）' : ''), gi + 1, 'wwd-mt-seglink');
   });
   if (links.children.length) box.appendChild(links);
   if (m.transcript) {
@@ -17011,6 +17585,7 @@ function wwdMtPaintRecords_(){
     [[r.audioUrl, wwdT('音檔', 'Audio', 'Audio'), 'audio'], [r.transcriptUrl, wwdT('逐字稿', 'Transcript', 'Transcripción'), 'transcript'], [r.summaryUrl, wwdT('會議紀錄', 'Meeting minutes', 'Acta'), 'summary']].forEach(function(x){
       var u = wwdMtSafeUrl_(String(x[0] || '').split(' ')[0]);
       if (u && (x[2] === 'transcript' || x[2] === 'summary')) { var db = wwdMtMk_('button', 'wwd-mt-doclink', x[1]); db.type = 'button'; db.setAttribute('data-link', x[2]); db.setAttribute('data-doc', x[2]); (function(kind, label){ db.addEventListener('click', function(){ wwdMtOpenDoc_(r.meetingId, kind, label, r.name); }); })(x[2], x[1]); links.appendChild(db); }
+      else if (x[2] === 'audio' && String(x[0] || '').trim()) { var ab = wwdMtMk_('button', 'wwd-mt-doclink wwd-mt-audlink', x[1]); ab.type = 'button'; ab.setAttribute('data-link', 'audio'); ab.setAttribute('data-audio', '1'); ab.addEventListener('click', function(){ wwdMtOpenAudio_(r.meetingId, r.name, 1); }); links.appendChild(ab); }
       else if (u) { var a = wwdMtMk_('a', '', x[1]); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-link', x[2]); links.appendChild(a); }
       else { var sp = wwdMtMk_('span', '', x[1] + '：' + wwdT('待補', 'pending', 'pendiente')); sp.setAttribute('data-link', x[2]); links.appendChild(sp); }
     });
@@ -17026,6 +17601,7 @@ function wwdMtPaintRecords_(){
 function wwdMtStopAll_(){
   var S = wwdMt_;
   try { wwdMtCloseDoc_(); } catch (e) {}
+  try { wwdMtCloseAudio_(); } catch (e) {}
   wwdMtStopPoll_();
   wwdMtStopSttPoll_();
   wwdMtCapAbort_();
@@ -17055,6 +17631,8 @@ function wwdMtBind_(){
   wwdMtEl_('wwd-mt-start').addEventListener('click', wwdMtStart_);
   wwdMtEl_('wwd-mt-doc-close').addEventListener('click', wwdMtCloseDoc_);
   document.addEventListener('keydown', function(e){ var d = wwdMtEl_('wwd-mt-doc'); if (e.key === 'Escape' && d && !d.hidden) wwdMtCloseDoc_(); });
+  wwdMtEl_('wwd-mt-aud-close').addEventListener('click', wwdMtCloseAudio_);
+  document.addEventListener('keydown', function(e){ var d = wwdMtEl_('wwd-mt-aud'); if (e.key === 'Escape' && d && !d.hidden) wwdMtCloseAudio_(); });
   wwdMtEl_('wwd-mt-test').addEventListener('click', wwdMtRunMicTest_);
   wwdMtEl_('wwd-mt-end').addEventListener('click', function(){ wwdMtEnd_(false); });
   wwdMtEl_('wwd-mt-retry').addEventListener('click', wwdMtRetry_);
