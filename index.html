@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v67">
+<meta name="wwd-standalone" content="v68">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v67"></script>
+<script src="config.js?v=v68"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -819,6 +819,15 @@ body.wwd-verdict-open #wwd-restaurant-audit-screen{overflow:hidden}
 .wwd-nc-analyze-btn{display:block;width:100%;min-height:48px;border:0;border-radius:12px;background:#1f4e79;color:#fff;font-size:1.05em;font-weight:700;padding:12px 16px}
 .wwd-nc-analyze-btn:disabled{background:#b8c2cc;color:#fff;cursor:not-allowed}
 .wwd-nc-analyze-note{margin:8px 0 0;font-size:.92em;color:#455a64;min-height:1.2em}
+.wwd-nc-wait{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#eef3f8;color:#1f4e79;font-size:.95em;font-weight:600}
+.wwd-nc-wait[hidden]{display:none}
+.wwd-nc-wait-dots{display:inline-flex;gap:5px;align-items:center}
+.wwd-nc-wait-dots i{display:block;width:9px;height:9px;border-radius:50%;background:#1f4e79;opacity:.25;animation:wwd-nc-wait-pulse 1.2s infinite ease-in-out}
+.wwd-nc-wait-dots i:nth-child(2){animation-delay:.2s}
+.wwd-nc-wait-dots i:nth-child(3){animation-delay:.4s}
+.wwd-nc-wait.is-stopped .wwd-nc-wait-dots{display:none}
+@keyframes wwd-nc-wait-pulse{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.wwd-nc-wait-dots i{animation:none;opacity:.7}}
 .wwd-nc-gray{opacity:.42;filter:grayscale(1);pointer-events:none;user-select:none;-webkit-user-select:none}
 #wwd-nightly-closing-screen.is-closing-locked #wwd-nc-section-numbers,
 #wwd-nightly-closing-screen.is-closing-locked #wwd-nc-section-tips{background:#f4f9f2;box-shadow:0 0 0 2px #c5e1a5}
@@ -1629,6 +1638,11 @@ body{min-height:100vh;min-height:100dvh;padding-bottom:0}
 /* version label: small centred line at the end of the scrolling content (no longer a fixed strip) */
 #wwd-app-version{position:static!important;left:auto;right:auto;bottom:auto;z-index:auto;display:block;margin:18px auto 2px;padding:0 10px;background:transparent!important;border-top:0!important;text-align:center;font-size:11px;line-height:1.3;font-weight:500;letter-spacing:.04em;color:#8a96a3;pointer-events:auto;cursor:pointer}
 body.wwd-view-login>#wwd-app-version{display:none!important}
+/* v68：連點 5 下的版本字樣——點擊範圍加大到至少 44px 高（字大小不變）、關掉 iPhone 連點放大（touch-action）。 */
+#wwd-app-version,#wwd-login-version{min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;padding-top:10px;padding-bottom:10px}
+#wwd-app-version{padding-left:24px;padding-right:24px}
+#wwd-login-version{min-width:96px;padding-left:16px;padding-right:16px;justify-content:flex-start}
+body.wwd-view-login>#wwd-app-version{display:none!important}
 /* ===== end v47b ===== */
 
 /* ===== v48 ===== */
@@ -1766,7 +1780,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </head>
 <body class="wwd-view-login">
 <div class="wwd-testbar" id="wwd-testbar" hidden><span id="wwd-testbar-text">測試模式</span><button type="button" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
-<p id="wwd-app-version">版本 v67 · 2026-12-06</p>
+<p id="wwd-app-version">版本 v68 · 2026-12-06</p>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
   <div class="wwd-test-box">
     <h2 id="wwd-test-title" data-i18n-en="Test mode" data-i18n-es="Modo de prueba">測試模式</h2>
@@ -1814,7 +1828,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v67</p>
+      <p class="wwd-app-version" id="wwd-login-version">v68</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
@@ -2388,6 +2402,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <section class="wwd-nc-card wwd-nc-analyze-card" id="wwd-nc-section-analyze">
       <button type="button" class="wwd-nc-analyze-btn" id="wwd-nc-analyze-btn" disabled data-i18n-skip>analyze today's report</button>
       <p class="wwd-nc-analyze-note" id="wwd-nc-analyze-note" role="status" data-i18n-skip></p>
+      <div class="wwd-nc-wait" id="wwd-nc-wait" role="status" aria-live="polite" hidden data-i18n-skip><span class="wwd-nc-wait-dots" id="wwd-nc-wait-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wwd-nc-wait-text" id="wwd-nc-wait-text"></span></div>
       <p id="wwd-nc-ocr-status" hidden></p>
       <p id="wwd-nc-ocr-hint" role="status" hidden></p>
       <p id="wwd-nc-extract-method" hidden></p>
@@ -3939,6 +3954,7 @@ function setView_(name){
   if (checkinScreen) checkinScreen.hidden = name !== 'checkin';
   var meetingScreen = document.getElementById('wwd-mt-screen');
   if (meetingScreen) meetingScreen.hidden = name !== 'meeting';
+  if (typeof nightlyWaitSync_ === 'function') nightlyWaitSync_();   // v68：離開 Totals Report 頁 → 停止等報表
   if (name !== 'server-tips' && typeof closeServerTipsPeriodPicker_ === 'function') closeServerTipsPeriodPicker_();
   if (name !== 'restaurant-audit' && typeof stopAllRestaurantAuditPolls_ === 'function') {
     stopAllRestaurantAuditPolls_();
@@ -6259,6 +6275,7 @@ function ensureStoreSelection(){
 }
 
 function showHome(){
+  if (typeof dcTestValidateAtLoad_ === 'function') dcTestValidateAtLoad_(true);   // v68：載入時沒問成（例如離線）→ 登入後再問一次
   ensureStoreSelection();
   paintHome();
   setView_('home');
@@ -8887,7 +8904,7 @@ var NC_GPS_RETRY_TIMEOUT_MS = 10000;       // 逾時／暫時取不到時自動�
 var NC_GPS_RETRY_DELAY_MS = 1500;
 var NC_GPS_DEBOUNCE_MS = 1500;
 var wwdNcGps_ = { gen: 0, status: 'idle', startedAt: 0, lat: null, lng: null, accuracy: null, at: 0, storeId: '', storeName: '',
-  distanceM: null, allowedM: null, nearestName: '', check: 'idle', fileName: '', date: '', message: '', analyzing: false };
+  distanceM: null, allowedM: null, nearestName: '', check: 'idle', fileName: '', date: '', message: '', analyzing: false, logStatus: 'none', noticeAt: '' };
 var wwdNcStoreGuard_ = '';
 var wwdNcGpsBound_ = false;
 
@@ -8899,10 +8916,66 @@ var dcTestTokenValue_ = '';
 var dcTestTaps_ = [];
 var dcTestBound_ = false;
 
+/* v68（Todd 12/6 21:45）：測試權杖過期／無效就當作「不在測試模式」並立刻清掉；App 一載入就先驗，不用等連點 5 下。
+ * 權杖格式 base64url(JSON{v,exp}).簽章；前端只讀 exp（到期時間，毫秒）來判斷「已過期」，真正的驗證在伺服器（validateTestToken）。
+ * 讀不到 exp（無法解碼）就不在前端判斷；伺服器連不上時，不清掉 exp 還沒到期的權杖（避免網路瞬斷就把好權杖洗掉）。 */
+var dcTestDropping_ = false;
+var dcTestValidated_ = false;
+var dcTestValidating_ = false;
+var dcTestValSeq_ = 0;
+function dcTestTokenExp_(tok){
+  try {
+    var b = String(tok || '').split('.')[0];
+    if (!b) return 0;
+    var t = b.replace(/-/g, '+').replace(/_/g, '/');
+    while (t.length % 4) t += '=';
+    var o = JSON.parse(atob(t));
+    var n = Number(o && o.exp);
+    return (isFinite(n) && n > 0) ? n : 0;
+  } catch (e) { return 0; }
+}
+function dcTestTokenExpired_(tok){
+  var e = dcTestTokenExp_(tok);
+  return !!(e && e <= Date.now());
+}
+/** 清掉權杖並把畫面切回一般模式（隱藏「測試模式」橫條）。不改別的。 */
+function dcTestDropToken_(why){
+  dcTestTokenValue_ = '';
+  try { localStorage.removeItem(DC_TEST_LS); } catch (e) {}
+  if (dcTestDropping_) return;
+  dcTestDropping_ = true;
+  try { if (typeof applyDcTestModeUi_ === 'function') applyDcTestModeUi_(); }
+  finally { dcTestDropping_ = false; }
+}
 function dcTestToken_(){
-  if (dcTestTokenValue_) return dcTestTokenValue_;
-  try { dcTestTokenValue_ = localStorage.getItem(DC_TEST_LS) || ''; } catch (e) { dcTestTokenValue_ = ''; }
+  if (!dcTestTokenValue_) {
+    try { dcTestTokenValue_ = localStorage.getItem(DC_TEST_LS) || ''; } catch (e) { dcTestTokenValue_ = ''; }
+  }
+  if (dcTestTokenValue_ && dcTestTokenExpired_(dcTestTokenValue_)) { dcTestDropToken_('expired'); return ''; }
   return dcTestTokenValue_;
+}
+/** 權杖有變（解鎖成功／被清掉）→ 會議畫面重新讀一次設定，「每 N 分鐘一個檔」立刻對。 */
+function dcTestAfterChange_(){
+  if (typeof wwdMtRefreshPerms_ === 'function') wwdMtRefreshPerms_();
+}
+/** App 載入（登入畫面）與登入後各驗一次，直到伺服器給出明確答案為止。 */
+function dcTestValidateAtLoad_(force){
+  var tok = dcTestToken_();                       // 已過期會在這裡直接清掉
+  if (!tok) { dcTestValidated_ = true; return; }
+  if (dcTestValidated_ || (dcTestValidating_ && !force)) return;   // force：登入後重問，前一個沒回來的請求作廢
+  if (typeof hasAppsScript !== 'function' || !hasAppsScript()) return;   // 本機預覽沒有伺服器可問
+  dcTestValidating_ = true;
+  var sent = tok, seq = ++dcTestValSeq_;
+  runServer_('validateTestToken', [tok], function(res){
+    if (seq !== dcTestValSeq_) return;            // 已被較新的一次驗證取代
+    dcTestValidating_ = false;
+    if (dcTestTokenValue_ !== sent) return;       // 期間已換成別的權杖
+    if (res && res.ok && res.valid === false) { dcTestValidated_ = true; dcTestDropToken_('invalid'); dcTestAfterChange_(); }
+    else if (res && res.ok && res.valid === true) { dcTestValidated_ = true; }
+  }, function(){
+    if (seq !== dcTestValSeq_) return;
+    dcTestValidating_ = false;                    // 連不上：不動它（exp 還沒到期就保留）；登入後會再試
+  });
 }
 function isDcTestMode_(){ return !!dcTestToken_(); }
 function setDcTestToken_(tok){
@@ -8916,6 +8989,7 @@ function setDcTestToken_(tok){
 function exitDcTestMode_(){
   setDcTestToken_('');
   closeDcTestModal_();
+  dcTestAfterChange_();
   if (typeof wwdNcIsOnPage_ === 'function' && wwdNcIsOnPage_()) startNightlyGps_();
 }
 
@@ -9002,12 +9076,12 @@ function nightlyTestCheckSelectedStore_(){
   var gen = g.gen;
   g.lat = null; g.lng = null; g.accuracy = null; g.at = Date.now();
   if (id !== 'plano' && id !== 'lewisville') {
-    g.status = 'idle'; g.check = 'idle'; g.storeId = ''; g.storeName = ''; g.fileName = ''; g.message = '';
+    g.status = 'idle'; g.check = 'idle'; g.storeId = ''; g.storeName = ''; g.fileName = ''; g.message = ''; g.logStatus = 'none'; g.noticeAt = '';
     paintNightlyAnalyze_();
     return;
   }
   var name = id === 'plano' ? 'Plano 1505' : 'Lewisville 2505';
-  g.status = 'checking'; g.check = 'checking'; g.storeId = id; g.storeName = name; g.fileName = ''; g.message = '';
+  g.status = 'checking'; g.check = 'checking'; g.storeId = id; g.storeName = name; g.fileName = ''; g.message = ''; g.logStatus = 'none'; g.noticeAt = '';
   nightlyGpsStoreChanged_(id);
   paintNightlyAnalyze_();
   if (!hasAppsScript()) {
@@ -9049,8 +9123,10 @@ function submitDcTestPasscode_(){
   }
   function ok(res){
     if (res && res.ok && res.token) {
+      dcTestValidated_ = true;
       setDcTestToken_(res.token);
       closeDcTestModal_();
+      dcTestAfterChange_();      // v68：解鎖後立刻重讀會議設定（不用離開畫面）
       return;
     }
     var text = (res && (res.error || res.status)) ? String(res.error || res.status) : '';
@@ -9111,6 +9187,7 @@ function bindDcTestMode_(){
     dateEl.addEventListener('change', function(){ nightlyOnTestDateChange_(); });
   }
   applyDcTestModeUi_();
+  dcTestValidateAtLoad_();   // v68：載入時就驗證儲存的測試權杖（過期／無效 → 立刻清掉、一般模式）
 }
 
 function fillDashYmSelectV61_(){
@@ -9342,11 +9419,11 @@ function nightlyAnalyzeNoteText_(){
   if (g.status === 'locating' || g.status === 'checking') return wwdT('定位完成後才能分析。', 'You can analyze once locating finishes.', 'Podrá analizar cuando termine la ubicación.');
   if (g.status !== 'matched') return wwdT('需要先定位到門市才能分析。', 'You must be located at a store before analyzing.', 'Primero debe estar ubicado en una sucursal para analizar.');
   if (g.check === 'checking') return isToday
-    ? wwdT('正在確認 Drive 有沒有今天的報表…', "Checking Drive for today's report…", 'Revisando en Drive si existe el reporte de hoy…')
+    ? wwdT('正在確認今天的報表狀態…', "Checking today's report status…", 'Revisando el estado del reporte de hoy…')
     : wwdT('正在確認 Drive 有沒有 ' + g.date + ' 的報表…', 'Checking Drive for the ' + g.date + ' report…', 'Revisando en Drive si existe el reporte del ' + g.date + '…');
   if (g.check === 'missing') return isToday
-    ? wwdT('Drive 還沒有 ' + g.storeName + ' 今天（' + g.date + '）的 Totals Report PDF。', "Drive does not have today's (" + g.date + ') Totals Report PDF for ' + g.storeName + ' yet.', 'Drive aún no tiene el PDF del Totals Report de hoy (' + g.date + ') de ' + g.storeName + '.')
-    : wwdT('Drive 沒有 ' + g.storeName + '（' + g.date + '）的 Totals Report PDF。', 'Drive does not have the ' + g.date + ' Totals Report PDF for ' + g.storeName + '.', 'Drive no tiene el PDF del Totals Report del ' + g.date + ' de ' + g.storeName + '.');
+    ? wwdT(g.storeName + ' 今天（' + g.date + '）的 Totals Report 還沒到。', "Today's (" + g.date + ') Totals Report for ' + g.storeName + ' has not arrived yet.', 'El Totals Report de hoy (' + g.date + ') de ' + g.storeName + ' aún no ha llegado.')
+    : wwdT(g.storeName + '（' + g.date + '）的 Totals Report 還沒到。', 'The ' + g.date + ' Totals Report for ' + g.storeName + ' has not arrived yet.', 'El Totals Report del ' + g.date + ' de ' + g.storeName + ' aún no ha llegado.');
   if (g.check === 'error') return wwdT('無法確認 Drive 的報表：' + (g.message || ''), 'Could not check the report in Drive: ' + (g.message || ''), 'No se pudo revisar el reporte en Drive: ' + (g.message || ''));
   if (g.check === 'found') return isToday
     ? wwdT('找到今天的報表：' + g.fileName, "Found today's report: " + g.fileName, 'Reporte de hoy encontrado: ' + g.fileName)
@@ -9398,11 +9475,17 @@ function paintNightlyAnalyze_(){
   var note = document.getElementById('wwd-nc-analyze-note');
   if (note) note.textContent = nightlyAnalyzeNoteText_();
   applyNightlyClosingLockUi_();
+  if (typeof nightlyWaitSync_ === 'function') nightlyWaitSync_();
 }
 
 function nightlyGpsApplyServer_(res, gen){
   if (gen !== wwdNcGps_.gen) return;
   var g = wwdNcGps_;
+  if (res && res.code === 'TEST_TOKEN_INVALID') {   // v68：測試權杖過期／無效 → 清掉、回到一般模式、重新用 GPS 定位
+    dcTestDropToken_('invalid'); dcTestValidated_ = true;
+    startNightlyGps_();
+    return;
+  }
   if (!res || res.ok === false || !res.gps) {
     g.status = 'error'; g.storeId = ''; g.storeName = ''; g.check = 'error';
     g.message = (res && (res.error || res.status)) ? String(res.error || res.status) : '';
@@ -9416,6 +9499,7 @@ function nightlyGpsApplyServer_(res, gen){
     g.status = 'matched'; g.storeId = sg.storeId; g.storeName = sg.storeName || sg.storeId;
     g.date = res.date || ''; g.fileName = res.fileName || '';
     g.check = res.found ? 'found' : 'missing';
+    g.logStatus = res.logStatus || (res.found ? 'ready' : 'none'); g.noticeAt = res.noticeAt || '';
     nightlyGpsStoreChanged_(g.storeId);
   } else {
     g.status = sg.status === 'low_accuracy' ? 'low_accuracy' : 'outside';
@@ -9487,7 +9571,7 @@ function startNightlyGps_(){
   if (g.startedAt && (now - g.startedAt) < NC_GPS_DEBOUNCE_MS && (g.status === 'locating' || g.status === 'checking')) return;
   g.startedAt = now;
   g.gen += 1;
-  g.status = 'locating'; g.check = 'idle'; g.storeId = ''; g.storeName = ''; g.fileName = ''; g.message = ''; g.at = 0;
+  g.status = 'locating'; g.check = 'idle'; g.storeId = ''; g.storeName = ''; g.fileName = ''; g.message = ''; g.at = 0; g.logStatus = 'none'; g.noticeAt = '';
   paintNightlyAnalyze_();
   if (typeof navigator === 'undefined' || !navigator.geolocation) { nightlyGpsFail_('unavailable', g.gen); return; }
   nightlyGpsRequest_(g.gen, 1);
@@ -9498,6 +9582,10 @@ function bindNightlyGps_(){
   wwdNcGpsBound_ = true;
   document.addEventListener('visibilitychange', function(){
     if (document.visibilityState === 'visible' && wwdNcIsOnPage_()) startNightlyGps_();
+    else if (typeof nightlyWaitSync_ === 'function') nightlyWaitSync_();   // v68：頁面隱藏 → 停止等報表（不再掛新的請求）
+  });
+  window.addEventListener('pagehide', function(){
+    if (typeof nightlyWaitSync_ === 'function') { wwdNcWait_.active = 0; wwdNcWait_.stopped = 'pagehide'; nightlyWaitClearTimer_(); }   // 分頁關閉／離開：不再掛新的請求（從上一頁回來 pageshow 會重新定位、重新開始）
   });
   window.addEventListener('pageshow', function(ev){
     if (ev && ev.persisted && wwdNcIsOnPage_()) startNightlyGps_();
@@ -9550,8 +9638,120 @@ function analyzeNightlyTodayReport_(){
   });
 }
 
+/* ===== v68：等報表（掛住的請求，不是定時輪詢）=====
+ * Todd 12/6 21:34：頁面開著、今天的報表狀態還不是 ready 時，按鈕灰色並顯示「等待報表中…」動畫；
+ * 狀態一改變（Email Bot 通知→紀錄寫成 ready）就立刻亮起來。Apps Script 不能主動推給頁面，所以頁面呼叫一個伺服器函式
+ * （waitTotalsReportReady），伺服器掛住最多 45 秒、只看一個快取旗標，狀態一變就回傳；逾時就再掛一個新的。
+ * 規則：同一頁同一時間只有一個掛住的請求（舊的還沒回來就不開新的）；按鈕亮起、頁面隱藏、離開 Totals Report 頁、已送出關帳、
+ * 重新定位（舊結果作廢）時停止；頁面不掃 Drive、不定時輪詢。 */
+var NC_WAIT_MIN_GAP_MS = 1000;            // 兩次掛住之間至少隔這麼久（伺服器若立刻回傳也不會狂打）
+var NC_WAIT_RETRY_MS = 10000;             // 連線失敗後多久再掛
+var NC_WAIT_MAX_FAILS = 5;                // 連續失敗幾次就停
+var NC_WAIT_CAP_MS = 2 * 60 * 60 * 1000;  // 同一次進頁最久等 2 小時，之後停（重新進入此頁會再試）
+var wwdNcWait_ = { inflight: false, active: 0, seq: 0, gen: -1, startedAt: 0, lastArmAt: 0, fails: 0, stopped: '', timer: 0, calls: 0 };
+
+function nightlyWaitWanted_(){
+  var g = wwdNcGps_, w = wwdNcWait_;
+  if (w.stopped) return false;
+  if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return false;
+  return !!(wwdNcIsOnPage_() && g.status === 'matched' && g.check === 'missing' && !g.analyzing && !wwdNcClosingLocked_ && hasAppsScript());
+}
+function nightlyWaitShowing_(){
+  var g = wwdNcGps_;
+  return !!(wwdNcIsOnPage_() && g.status === 'matched' && g.check === 'missing' && hasAppsScript());
+}
+function nightlyWaitPaint_(){
+  var box = document.getElementById('wwd-nc-wait');
+  if (!box) return;
+  var g = wwdNcGps_, w = wwdNcWait_;
+  var show = nightlyWaitShowing_();
+  box.hidden = !show;
+  box.classList.toggle('is-stopped', !!w.stopped);
+  if (!show) return;
+  var txt;
+  if (w.stopped) txt = wwdT('已停止自動等待。重新進入此頁會再試。', 'Stopped waiting. Re-enter this page to try again.', 'Se detuvo la espera. Vuelva a entrar a esta página para intentar de nuevo.');
+  else txt = wwdT('等待報表中…', 'Waiting for the report…', 'Esperando el reporte…');
+  if (!w.stopped && g.logStatus === 'received') {
+    txt += ' ' + wwdT('已收到報表通知' + (g.noticeAt ? '（' + g.noticeAt + '）' : '') + '，PDF 還沒進資料夾。', 'Report notice received' + (g.noticeAt ? ' (' + g.noticeAt + ')' : '') + '; the PDF is not in the folder yet.', 'Aviso del reporte recibido' + (g.noticeAt ? ' (' + g.noticeAt + ')' : '') + '; el PDF aún no está en la carpeta.');
+  }
+  var t = document.getElementById('wwd-nc-wait-text');
+  if (t) t.textContent = txt;
+}
+function nightlyWaitClearTimer_(){
+  var w = wwdNcWait_;
+  if (w.timer) { clearTimeout(w.timer); w.timer = 0; }
+}
+/** 每次畫面狀態改變（paintNightlyAnalyze_）、頁面顯示／隱藏、換頁時呼叫；可重複呼叫。 */
+function nightlyWaitSync_(){
+  var w = wwdNcWait_, g = wwdNcGps_;
+  if (w.gen !== g.gen) { w.gen = g.gen; w.startedAt = 0; w.fails = 0; w.stopped = ''; nightlyWaitClearTimer_(); }
+  if (!nightlyWaitWanted_()) {
+    w.active = 0;                 // 還在飛的那個請求回來時一律作廢（伺服器那邊最多再掛 45 秒）
+    nightlyWaitClearTimer_();
+    nightlyWaitPaint_();
+    return;
+  }
+  if (!w.inflight && !w.timer) nightlyWaitArm_(0);
+  nightlyWaitPaint_();
+}
+function nightlyWaitArm_(delayMs){
+  var w = wwdNcWait_;
+  nightlyWaitClearTimer_();
+  var gap = NC_WAIT_MIN_GAP_MS - (Date.now() - w.lastArmAt);
+  var d = Math.max(delayMs || 0, w.lastArmAt && gap > 0 ? gap : 0);
+  if (d <= 0) { nightlyWaitFire_(); return; }
+  w.timer = setTimeout(function(){ w.timer = 0; nightlyWaitSync_(); if (!w.inflight && !w.timer && nightlyWaitWanted_()) nightlyWaitFire_(); }, d);
+}
+function nightlyWaitFire_(){
+  var w = wwdNcWait_, g = wwdNcGps_;
+  if (w.inflight || !nightlyWaitWanted_()) return;
+  var now = Date.now();
+  if (!w.startedAt) w.startedAt = now;
+  if (now - w.startedAt > NC_WAIT_CAP_MS) { w.stopped = 'cap'; nightlyWaitPaint_(); return; }
+  w.inflight = true; w.lastArmAt = now; w.calls++;
+  w.seq++; var tok = w.seq; w.active = tok;
+  var gen = g.gen;
+  var args = [wwdToken, nightlyTotalsGeoPayload_({ lat: g.lat, lng: g.lng, accuracy: g.accuracy, known: g.logStatus === 'received' ? 'received' : 'none' })];
+  runServer_('waitTotalsReportReady', args, function(res){
+    w.inflight = false;
+    if (w.active !== tok || gen !== g.gen) { nightlyWaitSync_(); return; }   // 作廢的舊請求：只看要不要再掛
+    nightlyWaitApply_(res, gen);
+  }, function(err){
+    w.inflight = false;
+    if (w.active !== tok || gen !== g.gen) { nightlyWaitSync_(); return; }
+    w.fails++;
+    if (w.fails >= NC_WAIT_MAX_FAILS) { w.stopped = 'error'; nightlyWaitPaint_(); return; }
+    nightlyWaitArm_(NC_WAIT_RETRY_MS);
+    nightlyWaitPaint_();
+  });
+}
+function nightlyWaitApply_(res, gen){
+  var w = wwdNcWait_, g = wwdNcGps_;
+  if (!res || res.ok === false) {
+    var code = res && res.code;
+    if (code === 'NO_SESSION' || code === 'FORBIDDEN' || code === 'TEST_TOKEN_INVALID' || code === 'TEST_DATE_INVALID' || code === 'TEST_DATE_FUTURE' || code === 'TEST_STORE_NOT_ALLOWED') { w.stopped = 'error'; nightlyWaitPaint_(); return; }
+    w.fails++;
+    if (w.fails >= NC_WAIT_MAX_FAILS) { w.stopped = 'error'; nightlyWaitPaint_(); return; }
+    nightlyWaitArm_(NC_WAIT_RETRY_MS);
+    nightlyWaitPaint_();
+    return;
+  }
+  w.fails = 0;
+  var sg = res.gps;
+  if (sg && sg.status === 'matched' && sg.storeId === g.storeId) {
+    if (res.date) g.date = res.date;
+    if (res.found) {
+      g.check = 'found'; g.fileName = res.fileName || ''; g.logStatus = 'ready'; g.noticeAt = res.noticeAt || g.noticeAt;
+    } else {
+      if (res.logStatus === 'received') { g.logStatus = 'received'; g.noticeAt = res.noticeAt || g.noticeAt; }
+    }
+  }
+  paintNightlyAnalyze_();   // 亮起（found）或繼續等（內部會再呼叫 nightlyWaitSync_ → 再掛一個新的）
+}
+
 function showNightlyClosing(){
   if (!canOpenHomeItem_('closing')) { showHome(); return; }
+  wwdNcGps_.check = 'idle';   // v68：上次進頁留下的舊結果不算數（避免用舊狀態先掛一個等待）；重新定位／檢查後才決定
   ensureStoreSelection();
   paintWho();
   var dateEl = document.getElementById('wwd-nc-date');
@@ -15773,12 +15973,21 @@ function wwdMtSafeUrl_(u){ u = String(u || '').trim(); return /^https:\/\//i.tes
 function wwdMtStoreLabel_(id, name){ return id === 'all' ? wwdT('全部店', 'All stores', 'Todas las sucursales') : (name || id || ''); }
 
 /* ---- 伺服器呼叫：meetingApi(token, 'meeting.xxx', data) ---- */
-function wwdMtCall_(action, data, cb){
+function wwdMtCall_(action, data, cb, retried){
   data = data || {};
   if (typeof isDcTestMode_ === 'function' && isDcTestMode_()) { data.testToken = dcTestToken_(); data.testMode = true; }
   runServer_('meetingApi', [wwdToken, action, data || {}], function(res){
     res = res || { ok: false, code: 'SERVER_ERROR' };
     if (res.code === 'NO_SESSION') { wwdMtSessionLost_(); return; }
+    if (res.code === 'TEST_TOKEN_INVALID') {
+      // v68：伺服器說測試權杖過期／無效 → 清掉、橫條隱藏、改用一般模式重送一次（錄音已經開始的話不能中斷）
+      dcTestDropToken_('invalid'); dcTestValidated_ = true;
+      if (!retried) {
+        delete data.testToken; delete data.testMode;
+        wwdMtCall_(action, data, function(r2){ if (r2) r2.testTokenDropped = true; cb(r2); }, true);
+        return;
+      }
+    }
     cb(res);
   }, function(err){
     cb({ ok: false, code: 'NETWORK', error: (err && err.message) || '' });
@@ -15804,12 +16013,28 @@ function wwdMtErrText_(res){
     EMPTY_TRANSCRIPT: wwdT('錄音裡聽不到說話的聲音，沒有產生逐字稿。', 'No speech could be heard in the recording, so no transcript was made.', 'No se oyó voz en la grabación, así que no se generó transcripción.'),
     DRIVE_SAVE_FAILED: wwdT('音檔存到 Drive 失敗。', 'Could not save the audio to Drive.', 'No se pudo guardar el audio en Drive.'),
     DOC_FAILED: wwdT('建立文件失敗（逐字稿和摘要已產生，按「重試」會再存一次）。', 'Could not create the documents (transcript and summary are ready; Retry will save them again).', 'No se pudieron crear los documentos (la transcripción y el resumen están listos; Reintentar los guardará de nuevo).'),
+    TEST_TOKEN_INVALID: wwdT('測試模式已過期，已回到一般模式。', 'Test mode expired; back to normal mode.', 'El modo de prueba expiró; volvió al modo normal.'),
     TOO_LONG: wwdT('會議超過 ' + wwdMtMaxMin_() + ' 分鐘上限。', 'The meeting is over the ' + wwdMtMaxMin_() + '-minute limit.', 'La reunión supera el límite de ' + wwdMtMaxMin_() + ' minutos.'),
     TOO_MANY_SEGMENTS: wwdT('會議超過 ' + wwdMtMaxSegs_() + ' 段（' + wwdMtMaxMin_() + ' 分鐘）上限。', 'The meeting is over the ' + wwdMtMaxSegs_() + '-part (' + wwdMtMaxMin_() + '-minute) limit.', 'La reunión supera el límite de ' + wwdMtMaxSegs_() + ' partes (' + wwdMtMaxMin_() + ' minutos).')
   };
   if (map[c]) return map[c];
   if (/^GEMINI_HTTP_/.test(c)) return wwdT('Gemini 服務回應錯誤（' + c.replace('GEMINI_HTTP_', '') + '），請稍後按「重試」。', 'The Gemini service returned an error (' + c.replace('GEMINI_HTTP_', '') + '). Tap Retry in a moment.', 'El servicio Gemini devolvió un error (' + c.replace('GEMINI_HTTP_', '') + '). Toque Reintentar en un momento.');
   return wwdT('發生錯誤（' + c + '），請再試一次。', 'Something went wrong (' + c + '). Please try again.', 'Ocurrió un error (' + c + '). Inténtelo de nuevo.');
+}
+
+/** v68：測試權杖有變（解鎖成功／離開測試模式／被清掉）→ 設定畫面重讀一次伺服器設定，「每 N 分鐘一個檔」與上限提示立刻對。錄音中／結束中不動。 */
+function wwdMtRefreshPerms_(){
+  var S = wwdMt_;
+  var scr = document.getElementById('wwd-mt-screen');
+  if (!scr || scr.hidden) return;
+  if (S.screen === 'record' || S.ending || S.creating || S.starting) return;
+  wwdMtCall_('meeting.people', {}, function(res){
+    if (!res || !res.ok || !res.perms) return;
+    S.perms = res.perms;
+    wwdMtApplyTiming_(res.perms);
+    S.testMode = (typeof isDcTestMode_ === 'function' && isDcTestMode_());
+    wwdMtPaintAll_();
+  });
 }
 
 /* ---- 畫面切換 ---- */
@@ -16192,7 +16417,9 @@ function wwdMtStart_(){
       S.creating = false;
       if (!res.ok || !res.meeting) { wwdMtAbortRecording_(wwdMtErrText_(res)); return; }
       S.meetingId = res.meeting.meetingId; S.meeting = res.meeting;
+      S.testMode = (res.meeting.test === true);   // v68：這場是不是測試，以伺服器那一列為準（本機權杖過期時不會再誤送 test=true）
       wwdMtApplyTiming_(res.meeting);
+      if (res.testTokenDropped) { var tn = wwdMtEl_('wwd-mt-rec-note'); if (tn) { tn.hidden = false; tn.textContent = wwdT('測試模式已過期，這場改用一般模式（每 ' + Math.round(wwdMtSegMs_() / 60000) + ' 分鐘一個檔）。', 'Test mode expired; this meeting uses normal mode (one file every ' + Math.round(wwdMtSegMs_() / 60000) + ' minutes).', 'El modo de prueba expiró; esta reunión usa el modo normal (un archivo cada ' + Math.round(wwdMtSegMs_() / 60000) + ' minutos).'); } }
       if (res.perms) wwdMtApplyTiming_(res.perms);
       wwdMtEl_('wwd-mt-rec-name').textContent = res.meeting.name || '';
       wwdMtPaintAll_();
