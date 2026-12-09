@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v79">
+<meta name="wwd-standalone" content="v80">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v79"></script>
+<script src="config.js?v=v80"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1836,7 +1836,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v79 · 2026-12-09</p>
+<p id="wwd-app-version">版本 v80 · 2026-12-09</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -1886,7 +1886,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v79</p>
+      <p class="wwd-app-version" id="wwd-login-version">v80</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -16978,6 +16978,10 @@ function wwdMtLoadRecent_(){
     wwdMtPaintRecent_();
   });
 }
+/* v80（Todd 12/9 確認）：會議秘書的會議清單和會議詳細頁加「開會人」＝建立者帳號（creatorAccount）；空白顯示「待補」。 */
+function wwdMtOpenerAccount_(r){
+  return String((r && r.creatorAccount) || '').replace(/\s+/g, ' ').trim() || wwdT('待補', 'pending', 'pendiente');
+}
 function wwdMtPaintRecent_(){
   var box = wwdMtEl_('wwd-mt-recent'), card = wwdMtEl_('wwd-mt-recent-card');
   if (!box) return;
@@ -16989,6 +16993,7 @@ function wwdMtPaintRecent_(){
     var main = wwdMtMk_('button', 'wwd-mt-row-main'); main.type = 'button';
     main.appendChild(wwdMtMk_('b', '', r.name || r.meetingId));
     main.appendChild(wwdMtMk_('small', '', (r.date || '') + (r.startTime ? ' ' + r.startTime : '') + ' · ' + wwdMtStoreLabel_(r.storeId, r.store)));
+    main.appendChild(wwdMtMk_('small', 'wwd-mt-opener', wwdT('開會人：', 'Opened by: ', 'Abierta por: ') + wwdMtOpenerAccount_(r)));   // v80
     main.addEventListener('click', function(){ wwdMtOpen_(r.meetingId, 'setup'); });
     var b = wwdMtBadge_(r);
     row.appendChild(main); row.appendChild(wwdMtMk_('span', 'wwd-mt-badge ' + b.c, b.t));
@@ -17806,6 +17811,7 @@ function wwdMtPaintResult_(){
   row(wwdT('店別', 'Store', 'Sucursal'), wwdMtStoreLabel_(m.storeId, m.store));
   row(wwdT('與會者', 'Attendees', 'Asistentes'), m.attendees);
   if (m.audioMs) row(wwdT('錄音長度', 'Length', 'Duración'), wwdMtMmss_(m.audioMs));
+  row(wwdT('開會人', 'Opened by', 'Abierta por'), wwdMtOpenerAccount_(m));   // v80：一律顯示，空白＝待補
   row(wwdT('記錄人', 'Recorded by', 'Registrado por'), m.savedBy || m.creator);
   box.appendChild(dl);
   if (m.bgPending) {   // v70：音檔已存、整段音檔與會議紀錄還在伺服器背景製作
@@ -17973,6 +17979,7 @@ function wwdMtPaintRecords_(){
     card.appendChild(top);
     card.appendChild(wwdMtMk_('p', 'wwd-mt-rmeta', (r.date || '') + (r.startTime ? ' ' + r.startTime : '') + ' · ' + wwdMtStoreLabel_(r.storeId, r.store)));
     if (r.attendees) card.appendChild(wwdMtMk_('p', 'wwd-mt-rmeta', wwdT('與會者：', 'Attendees: ', 'Asistentes: ') + r.attendees));
+    card.appendChild(wwdMtMk_('p', 'wwd-mt-rmeta wwd-mt-opener', wwdT('開會人：', 'Opened by: ', 'Abierta por: ') + wwdMtOpenerAccount_(r)));   // v80
     var links = wwdMtMk_('div', 'wwd-mt-rlinks');
     [[r.audioUrl, wwdT('音檔', 'Audio', 'Audio'), 'audio'], [r.transcriptUrl, wwdT('逐字稿', 'Transcript', 'Transcripción'), 'transcript'], [r.summaryUrl, wwdT('會議紀錄', 'Meeting minutes', 'Acta'), 'summary']].forEach(function(x){
       var u = wwdMtSafeUrl_(String(x[0] || '').split(' ')[0]);
