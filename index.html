@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v78">
+<meta name="wwd-standalone" content="v79">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v78"></script>
+<script src="config.js?v=v79"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1034,6 +1034,17 @@ body.wwd-view-check #wwd-lang-toggle .wwd-lang-opt.active{background:#fff;color:
 .wwd-mt-person input{width:22px;height:22px;flex:0 0 22px;margin:0;min-height:0;accent-color:#1f4e79}
 .wwd-mt-person span{min-width:0;overflow-wrap:anywhere}
 .wwd-mt-person small{display:block;font-size:11px;color:#5f7183}
+/* v79：與會者欄＋「選擇」按鈕＋小視窗 */
+.wwd-mt-att-row{display:flex;gap:8px;align-items:stretch}
+.wwd-mt-att-row input{flex:1 1 auto;min-width:0}
+.wwd-mt-att-pick{flex:0 0 auto;min-height:44px;padding:0 14px;border:1px solid #9bb6ce;border-radius:10px;background:#edf5ff;color:#1f4e79;font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+.wwd-mt-att-box{max-height:86vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.wwd-mt-modal>div.wwd-mt-att-box{max-width:440px}
+.wwd-mt-att-box h2{margin:0 0 8px;font-size:18px;color:#14324f}
+.wwd-mt-att-box label.wwd-mt-att-lbl{display:block;margin:10px 0 4px;font-size:15px;font-weight:700;color:#14324f}
+.wwd-mt-att-box input[type=text]{width:100%;box-sizing:border-box;min-height:44px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid #9bb6ce;border-radius:10px}
+.wwd-mt-att-acts{display:flex;gap:10px;margin-top:6px}
+.wwd-mt-att-acts .wwd-mt-btn{flex:1 1 0}
 .wwd-mt-note{margin:8px 0 0;font-size:12.5px;line-height:1.45;color:#5f7183}
 .wwd-mt-err{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:#fdecec;border:1px solid #e8b4b4;color:#8a1c1c;font-size:14px;line-height:1.45}
 .wwd-mt-btn{display:block;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:10px;background:#1f4e79;color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer}
@@ -1825,7 +1836,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v78 · 2026-12-09</p>
+<p id="wwd-app-version">版本 v79 · 2026-12-09</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -1875,7 +1886,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v78</p>
+      <p class="wwd-app-version" id="wwd-login-version">v79</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2051,14 +2062,32 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
       </div>
       <div class="wwd-mt-card">
         <h2 data-i18n-en="Attendees" data-i18n-es="Asistentes">與會人員</h2>
-        <div class="wwd-mt-tools">
-          <button type="button" class="wwd-mt-link" id="wwd-mt-all" data-i18n-en="Select all" data-i18n-es="Seleccionar todos">全選</button>
-          <button type="button" class="wwd-mt-link" id="wwd-mt-none" data-i18n-en="Clear" data-i18n-es="Borrar">清除</button>
+        <label for="wwd-mt-attendees" data-i18n-en="Attendees (separate with commas)" data-i18n-es="Asistentes (separe con comas)">與會者（用逗號分隔）</label>
+        <div class="wwd-mt-att-row">
+          <input type="text" id="wwd-mt-attendees" maxlength="500" autocomplete="off">
+          <button type="button" class="wwd-mt-att-pick" id="wwd-mt-att-pick" data-i18n-en="Choose" data-i18n-es="Elegir">選擇</button>
         </div>
-        <div class="wwd-mt-people" id="wwd-mt-people"></div>
-        <p class="wwd-mt-note" id="wwd-mt-people-note"></p>
-        <label for="wwd-mt-extra" data-i18n-en="Other attendees (separate with commas)" data-i18n-es="Otros asistentes (separe con comas)">其他與會者（用逗號分隔）</label>
-        <input type="text" id="wwd-mt-extra" maxlength="300" autocomplete="off">
+        <div hidden>
+          <div class="wwd-mt-tools"><button type="button" class="wwd-mt-link" id="wwd-mt-all">全選</button><button type="button" class="wwd-mt-link" id="wwd-mt-none">清除</button></div>
+          <div class="wwd-mt-people" id="wwd-mt-people"></div><p id="wwd-mt-people-note"></p><input type="text" id="wwd-mt-extra">
+        </div>
+      </div>
+      <div class="wwd-mt-modal" id="wwd-mt-att" role="dialog" aria-modal="true" aria-labelledby="wwd-mt-att-title" hidden>
+        <div class="wwd-mt-att-box">
+          <h2 id="wwd-mt-att-title" data-i18n-en="Choose attendees" data-i18n-es="Elegir asistentes">選擇與會者</h2>
+          <div class="wwd-mt-tools" id="wwd-mt-att-tools">
+            <button type="button" class="wwd-mt-link" id="wwd-mt-att-all" data-i18n-en="Select all" data-i18n-es="Seleccionar todos">全選</button>
+            <button type="button" class="wwd-mt-link" id="wwd-mt-att-none" data-i18n-en="Clear" data-i18n-es="Borrar">清除</button>
+          </div>
+          <div class="wwd-mt-people" id="wwd-mt-att-list"></div>
+          <p class="wwd-mt-note" id="wwd-mt-att-note"></p>
+          <label class="wwd-mt-att-lbl" for="wwd-mt-att-other" data-i18n-en="Other attendees (separate with commas)" data-i18n-es="Otros asistentes (separe con comas)">其他與會者（用逗號分隔）</label>
+          <input type="text" id="wwd-mt-att-other" maxlength="500" autocomplete="off">
+          <div class="wwd-mt-att-acts">
+            <button type="button" class="wwd-mt-btn is-secondary" id="wwd-mt-att-cancel" data-i18n-en="Cancel" data-i18n-es="Cancelar">取消</button>
+            <button type="button" class="wwd-mt-btn" id="wwd-mt-att-ok" data-i18n-en="OK" data-i18n-es="Aceptar">確定</button>
+          </div>
+        </div>
       </div>
       <div class="wwd-mt-card">
         <p class="wwd-mt-note" id="wwd-mt-maxnote" style="margin:0"></p>
@@ -16781,6 +16810,7 @@ function showMeeting_(){
   wwdMtResumeOnce_();
   if (S.screen === 'record' || S.ending) { setView_('meeting'); return; }
   S.perms = null; S.people = []; S.peopleState = 'loading'; S.micErr = null; S.records = null;
+  if (S.peopleCache) { S.people = S.peopleCache.people; S.peopleState = S.peopleCache.state; S.perms = S.peopleCache.perms; }   // v79：上次的名單先用，背景再更新
   setView_('meeting');
   wwdMtShow_('setup');
   wwdMtPaintWho_();
@@ -16789,13 +16819,15 @@ function showMeeting_(){
   wwdMtSetupStatus_('');
   wwdMtPaintAll_();
   wwdMtCall_('meeting.people', {}, function(res){
-    if (!res.ok) { S.peopleState = 'error'; S.peopleErr = res; wwdMtPaintAll_(); return; }
+    if (!res.ok) { if (!S.peopleCache) S.peopleState = 'error'; S.peopleErr = res; wwdMtPaintAll_(); wwdMtAttRefresh_(); return; }
     S.perms = res.perms; S.people = res.people || []; S.peopleState = res.partial ? 'partial' : 'ok';
+    S.peopleCache = { people: S.people, state: S.peopleState, perms: S.perms };
     S.testMode = (typeof isDcTestMode_ === 'function' && isDcTestMode_());
     if (res.perms) wwdMtApplyTiming_(res.perms);
     wwdMtFillStore_();
     wwdMtShow_(S.screen);
     wwdMtPaintAll_();
+    wwdMtAttRefresh_();
   });
   wwdMtLoadRecent_();
 }
@@ -16854,14 +16886,78 @@ function wwdMtPaintPeople_(){
   note.textContent = list.length ? (S.peopleState === 'partial' ? wwdT('部分名單沒有載入（可能少了一些人）。', 'Part of the list could not be loaded (some people may be missing).', 'Parte de la lista no se pudo cargar (pueden faltar personas).') : '')
     : wwdT('這間店還沒有人員名單，請在下方輸入與會者。', 'No people are listed for this store yet. Type attendees below.', 'Aún no hay personas para esta sucursal. Escriba los asistentes abajo.');
 }
-function wwdMtAttendees_(){
-  var names = [], seen = {};
-  function add(n){ n = String(n || '').replace(/\s+/g, ' ').trim(); var k = n.toLowerCase(); if (n && !seen[k]) { seen[k] = 1; names.push(n); } }
-  var boxes = wwdMtEl_('wwd-mt-people').querySelectorAll('input[type=checkbox]');
-  for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) add(boxes[i].value);
-  String((wwdMtEl_('wwd-mt-extra') || {}).value || '').split(/[,，、;；\n]+/).forEach(add);
-  return names.join(', ');
+/* v79（Todd 12/9 14:05 CT）：與會者＝一個文字欄＋旁邊「選擇」按鈕；按下立刻開小視窗（不換頁、不重畫整頁）。
+   名單＝該店 Employee Master 員工（meeting.people 裡 sources 含 employee 的人），進會議秘書時就在背景載入並留在記憶體快取。 */
+function wwdMtSplitNames_(s, re){
+  var out = [], seen = {};
+  String(s || '').split(re || /[,，]+/).forEach(function(n){ n = String(n || '').replace(/\s+/g, ' ').trim(); var k = n.toLowerCase(); if (n && !seen[k]) { seen[k] = 1; out.push(n); } });
+  return out;
 }
+function wwdMtAttendees_(){
+  return wwdMtSplitNames_((wwdMtEl_('wwd-mt-attendees') || {}).value, /[,，、;；\n]+/).join(', ');
+}
+function wwdMtAttEmployees_(){
+  var seen = {};
+  return wwdMtVisiblePeople_().filter(function(p){
+    if (!p || !p.name || (p.sources && p.sources.indexOf('employee') < 0)) return false;
+    var k = p.name.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true;
+  });
+}
+/** 純邏輯：欄位內容 → { checked:{小寫名:1}, other:[不在名單的名字] } */
+function wwdMtAttSplit_(fieldVal, emps){
+  var known = {}; (emps || []).forEach(function(p){ known[p.name.toLowerCase()] = 1; });
+  var checked = {}, other = [];
+  wwdMtSplitNames_(fieldVal, /[,，、;；\n]+/).forEach(function(n){ if (known[n.toLowerCase()]) checked[n.toLowerCase()] = 1; else other.push(n); });
+  return { checked: checked, other: other };
+}
+/** 純邏輯：勾選（名單順序）＋其他與會者（, 或 ，）→ 去重後用「, 」串起來 */
+function wwdMtAttJoin_(checkedNames, otherText){
+  return wwdMtSplitNames_((checkedNames || []).join(',') + ',' + String(otherText || '')).join(', ');
+}
+function wwdMtAttPaintList_(checked){
+  var S = wwdMt_, box = wwdMtEl_('wwd-mt-att-list'), note = wwdMtEl_('wwd-mt-att-note'), tools = wwdMtEl_('wwd-mt-att-tools');
+  if (!box) return;
+  box.innerHTML = '';
+  var emps = (S.peopleState === 'ok' || S.peopleState === 'partial') ? wwdMtAttEmployees_() : [];
+  var allStores = (wwdMtEl_('wwd-mt-store') || {}).value === 'all';
+  emps.forEach(function(p){
+    var lab = wwdMtMk_('label', 'wwd-mt-person');
+    var cb = document.createElement('input'); cb.type = 'checkbox'; cb.value = p.name; cb.checked = !!checked[p.name.toLowerCase()];
+    var sp = wwdMtMk_('span', '', p.name);
+    if (allStores && p.store) sp.appendChild(wwdMtMk_('small', '', p.store));
+    lab.appendChild(cb); lab.appendChild(sp); box.appendChild(lab);
+  });
+  box.hidden = !emps.length; if (tools) tools.hidden = !emps.length;
+  var t = '';
+  if (S.peopleState === 'loading') t = wwdT('正在載入員工名單…（可以先在下方輸入）', 'Loading the staff list… (you can type below meanwhile)', 'Cargando la lista de empleados… (puede escribir abajo mientras tanto)');
+  else if (S.peopleState === 'error') t = wwdT('無法載入員工名單，請在下方輸入與會者。', 'Could not load the staff list. Type attendees below.', 'No se pudo cargar la lista de empleados. Escriba los asistentes abajo.');
+  else if (!emps.length) t = wwdT('這間店的員工名單還沒有人，請在下方輸入與會者。', 'This store has no staff in the employee list yet. Type attendees below.', 'Esta sucursal aún no tiene empleados en la lista. Escriba los asistentes abajo.');
+  else if (S.peopleState === 'partial') t = wwdT('部分名單沒有載入（可能少了一些人）。', 'Part of the list could not be loaded (some people may be missing).', 'Parte de la lista no se pudo cargar (pueden faltar personas).');
+  note.textContent = t; note.hidden = !t;
+}
+function wwdMtAttOpen_(){
+  var d = wwdMtEl_('wwd-mt-att'); if (!d) return;
+  var sp = wwdMtAttSplit_(wwdMtEl_('wwd-mt-attendees').value, wwdMtAttEmployees_());
+  wwdMtAttPaintList_(sp.checked);
+  wwdMtEl_('wwd-mt-att-other').value = sp.other.join(', ');
+  d.hidden = false;
+}
+/** 名單晚到：小視窗開著時只重畫清單，保留使用者已勾的與已打的字（已打的名字若在名單裡 → 改成勾選）。 */
+function wwdMtAttRefresh_(){
+  var d = wwdMtEl_('wwd-mt-att'); if (!d || d.hidden) return;
+  var cur = wwdMtAttCurrent_();
+  var sp = wwdMtAttSplit_(cur, wwdMtAttEmployees_());
+  wwdMtAttPaintList_(sp.checked);
+  wwdMtEl_('wwd-mt-att-other').value = sp.other.join(', ');
+}
+function wwdMtAttCurrent_(){
+  var names = [], boxes = wwdMtEl_('wwd-mt-att-list').querySelectorAll('input[type=checkbox]');
+  for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) names.push(boxes[i].value);
+  return wwdMtAttJoin_(names, wwdMtEl_('wwd-mt-att-other').value);
+}
+function wwdMtAttOk_(){ wwdMtEl_('wwd-mt-attendees').value = wwdMtAttCurrent_(); wwdMtAttClose_(); }
+function wwdMtAttClose_(){ var d = wwdMtEl_('wwd-mt-att'); if (d) d.hidden = true; }
+function wwdMtAttSetAll_(on){ var b = wwdMtEl_('wwd-mt-att-list').querySelectorAll('input[type=checkbox]'); for (var i = 0; i < b.length; i++) b[i].checked = !!on; }
 function wwdMtSetupStatus_(msg){ var el = wwdMtEl_('wwd-mt-setup-status'); if (el) el.textContent = msg || ''; }
 
 var WWD_MT_STATE_TXT_ = null;
@@ -17817,7 +17913,7 @@ function wwdMtBackToSetup_(){
   var S = wwdMt_;
   wwdMtStopSttPoll_(); clearTimeout(S.bgTimer);
   S.meetingId = ''; S.meeting = null; S.st = null; S.procErr = null; S.screen = 'setup'; S.localStopped = false; S.transcribed = [];
-  wwdMtEl_('wwd-mt-name').value = ''; wwdMtEl_('wwd-mt-extra').value = ''; S.checked = {};
+  wwdMtEl_('wwd-mt-name').value = ''; wwdMtEl_('wwd-mt-extra').value = ''; wwdMtEl_('wwd-mt-attendees').value = ''; wwdMtAttClose_(); S.checked = {};
   wwdMtShow_('setup'); wwdMtPaintAll_(); wwdMtLoadRecent_();
 }
 
@@ -17941,6 +18037,13 @@ function wwdMtBind_(){
   wwdMtEl_('wwd-mt-all').addEventListener('click', function(){ wwdMtVisiblePeople_().forEach(function(p){ wwdMt_.checked[wwdMtPersonKey_(p)] = true; }); wwdMtPaintPeople_(); });
   wwdMtEl_('wwd-mt-none').addEventListener('click', function(){ wwdMt_.checked = {}; wwdMtPaintPeople_(); });
   wwdMtEl_('wwd-mt-store').addEventListener('change', wwdMtPaintPeople_);
+  wwdMtEl_('wwd-mt-att-pick').addEventListener('click', wwdMtAttOpen_);
+  wwdMtEl_('wwd-mt-att-ok').addEventListener('click', wwdMtAttOk_);
+  wwdMtEl_('wwd-mt-att-cancel').addEventListener('click', wwdMtAttClose_);
+  wwdMtEl_('wwd-mt-att-all').addEventListener('click', function(){ wwdMtAttSetAll_(true); });
+  wwdMtEl_('wwd-mt-att-none').addEventListener('click', function(){ wwdMtAttSetAll_(false); });
+  wwdMtEl_('wwd-mt-att').addEventListener('click', function(e){ if (e.target === this) wwdMtAttClose_(); });
+  document.addEventListener('keydown', function(e){ var d = wwdMtEl_('wwd-mt-att'); if (e.key === 'Escape' && d && !d.hidden) wwdMtAttClose_(); });
   wwdMtEl_('wwd-mt-tab-record').addEventListener('click', function(){ wwdMt_.tab = 'record'; wwdMtShow_('setup'); wwdMtLoadRecent_(); });
   wwdMtEl_('wwd-mt-tab-records').addEventListener('click', wwdMtShowRecords_);
   ['wwd-mt-f-store', 'wwd-mt-f-month', 'wwd-mt-f-from', 'wwd-mt-f-to'].forEach(function(id){ wwdMtEl_(id).addEventListener('change', wwdMtLoadRecords_); });
