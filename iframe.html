@@ -15,6 +15,8 @@
 <title>五味鼎 Daily Check</title>
 <style>
   html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #1f4e79; overscroll-behavior: none; }
+  /* v82: lock the wrapper document (position fixed, dynamic-viewport height with fallbacks) so iOS rubber-band cannot move it. */
+  html, body { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100vh; height: 100dvh; }
   /* Full-viewport iframe. On iPhone (black-translucent status bar) the page runs under the status bar / notch,
      so the frame starts below the top safe area and respects left/right insets in landscape.
      Outside iOS standalone env() = 0, so the frame is exactly inset 0, 100vw x 100dvh. */

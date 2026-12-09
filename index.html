@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v81">
+<meta name="wwd-standalone" content="v82">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v81"></script>
+<script src="config.js?v=v82"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1833,10 +1833,24 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 }
 /* ===== end v49 ===== */
 
+/* ===== v82（Todd 12/9 電話）：iPhone 往上撥／往下拉時整個視窗跟著上下彈（rubber-band）。外層 html/body 固定不動，只有頁面內的捲動區可以捲。 ===== */
+html,body{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;height:100dvh;margin:0;overflow:hidden;overscroll-behavior:none}
+/* 檢查紀錄頁原本 position:relative，會排在 body 文件流裡，把外層文件撐高；改回和其他畫面一樣的 fixed */
+#wwd-records-screen{position:fixed!important;top:0;left:0;right:0}
+/* 內層捲動區：捲到頂／底時不再把捲動傳給外層 */
+.wwd-gate-screen,.wwd-check-wrap,.wwd-sticky-bar,#wwd-records-report-scroll,
+#wwd-restaurant-audit-bot .wwd-ra-detail-body,#wwd-restaurant-audit-detail .wwd-ra-detail-body,#wwd-dashboard-detail .wwd-ra-detail-body,#wwd-audit-verdict-body,
+.wwd-summary-dialog,.wwd-nc-drive-pdf-dialog,.wwd-nc-roster-dialog,.wwd-nc-leave-dialog,.wwd-tips-period-dialog,
+.wwd-mt-people,.wwd-mt-att-box,.wwd-mt-doc-body,.wwd-mt-aud-body,.wwd-dash-table-wrap,.wwd-v56-toast,#wwd-login-timing{
+overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* 照片檢視器不捲動：整個吃掉手勢的捲動，不傳給外層（左右滑換照片仍由原本的 touchend 處理） */
+#wwd-photo-lightbox{overscroll-behavior:none}
+textarea{overscroll-behavior:contain}
+/* ===== end v82 ===== */
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v81 · 2026-12-09</p>
+<p id="wwd-app-version">版本 v82 · 2026-12-09</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -1886,7 +1900,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v81</p>
+      <p class="wwd-app-version" id="wwd-login-version">v82</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -19326,6 +19340,49 @@ document.addEventListener('DOMContentLoaded', function(){
   startGeolocation();
   restoreSession();
 });
+
+/* ===== v82（Todd 12/9 電話）：iOS Safari 的 touchmove 保險。手指上下拖、而手指下沒有還能往那個方向捲的內層捲動區時，
+   取消這次 touchmove，外層視窗就不會跟著彈。只在單指、垂直方向為主時作用；雙指縮放、簽名畫布、左右滑（照片換張）不碰。 ===== */
+(function(){
+  if (window.__wwd82BounceGuard) return;
+  window.__wwd82BounceGuard = true;
+  var startX = 0, startY = 0;
+  function scrollableY_(el){
+    if (!el || el.nodeType !== 1 || el === document.body || el === document.documentElement) return false;
+    var oy = getComputedStyle(el).overflowY;
+    return (oy === 'auto' || oy === 'scroll' || oy === 'overlay') && el.scrollHeight - el.clientHeight > 1;
+  }
+  function skip_(el){
+    for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
+      var tag = (n.tagName || '').toLowerCase();
+      if (tag === 'canvas') return true;
+      var ta = getComputedStyle(n).touchAction;
+      if (ta === 'none') return true;
+    }
+    return false;
+  }
+  document.addEventListener('touchstart', function(e){
+    if (!e.touches || e.touches.length !== 1) return;
+    startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+  }, { passive: true, capture: true });
+  document.addEventListener('touchmove', function(e){
+    if (!e.cancelable || !e.touches || e.touches.length !== 1) return;
+    var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+    if (Math.abs(dy) <= Math.abs(dx)) return;          // 左右滑：不處理
+    if (skip_(e.target)) return;                         // 簽名等 touch-action:none 元件：不處理
+    for (var n = e.target; n && n.nodeType === 1 && n !== document.body && n !== document.documentElement; n = n.parentElement) {
+      var fixedLayer = getComputedStyle(n).position === 'fixed';
+      if (!scrollableY_(n)) { if (fixedLayer) break; continue; }
+      var atTop = n.scrollTop <= 0;
+      var atBottom = n.scrollTop + n.clientHeight >= n.scrollHeight - 1;
+      if (dy > 0 && !atTop) return;                       // 往下拉、內容還能往上捲 → 讓內層捲
+      if (dy < 0 && !atBottom) return;                     // 往上撥、內容還能往下捲 → 讓內層捲
+      if (fixedLayer) break;                               // 彈窗／浮層（fixed）底下的頁面不算：手勢不會捲到它後面
+    }
+    e.preventDefault();
+  }, { passive: false, capture: true });
+})();
+/* ===== end v82 ===== */
 </script>
 </body>
 </html>
