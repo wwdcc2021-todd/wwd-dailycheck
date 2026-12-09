@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v80">
+<meta name="wwd-standalone" content="v81">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v80"></script>
+<script src="config.js?v=v81"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1836,7 +1836,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v80 · 2026-12-09</p>
+<p id="wwd-app-version">版本 v81 · 2026-12-09</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -1886,7 +1886,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v80</p>
+      <p class="wwd-app-version" id="wwd-login-version">v81</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -14198,6 +14198,63 @@ function runServer_(method, args, onOk, onErr){
   }
 }
 
+/* v81：登入計時（預設關閉，不改正式行為）。網址加 ?timing=1 才開；或伺服器 Script Property LOGIN_TIMING=on 時回傳 timing 也會顯示。
+   伺服器只在新的 Postgres 登入路徑量：查帳號（Mac /auth/lookup）、密碼雜湊、比對、記錄結果（Mac /auth/result）、伺服器總計。
+   前端另外量：送出→伺服器收到、回傳→瀏覽器（兩邊時鐘相減，推論值）、按下→收到、showHome() 畫面完成。 */
+var WWD_LOGIN_TIMING_PAGE = false;
+function wwdLoginTimingFlag_(){
+  try {
+    if (WWD_LOGIN_TIMING_PAGE === true) return true;
+    return /(?:^|[?&])timing=1(?:&|$)/.test(String((window.location && window.location.search) || ''));
+  } catch (e) { return false; }
+}
+function wwdLoginTimingFmt_(v){
+  return (typeof v === 'number' && isFinite(v)) ? (Math.round(v) + ' ms') : '待補';
+}
+function wwdLoginTimingRows_(t){
+  var s = t.server || {};
+  return [
+    ['up', '前端送出 → 伺服器收到（推論）', (s.server_received_at && t.sentAt) ? s.server_received_at - t.sentAt : null],
+    ['lookup', '查帳號（Mac /auth/lookup 來回）', s.lookup_ms],
+    ['lookup_pg', '　└ Mac 端（含 Postgres 讀）', s.mac_lookup_pg_ms],
+    ['hash', '密碼雜湊（1151 次）', s.hash_ms],
+    ['compare', '比對', s.compare_ms],
+    ['result', '記錄結果（Mac /auth/result 來回）', s.result_ms],
+    ['result_pg', '　└ Mac 端（含 Postgres 寫）', s.mac_result_pg_ms],
+    ['server', '伺服器總計（Apps Script login）', s.server_total_ms],
+    ['down', '回傳到瀏覽器（推論）', (s.server_done_at && t.recvAt) ? t.recvAt - s.server_done_at : null],
+    ['roundtrip', '按下登入 → 收到回應', t.roundtrip],
+    ['render', 'showHome() 畫面完成', t.render],
+    ['total', '按下登入 → 主畫面完成', t.total]
+  ];
+}
+function wwdLoginTimingShow_(t){
+  var rows = wwdLoginTimingRows_(t);
+  try { console.log('[wwd-login-timing]', JSON.stringify(rows.map(function(r){ return [r[0], r[2] == null ? null : Math.round(r[2])]; }))); } catch (e0) {}
+  var box = document.getElementById('wwd-login-timing');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'wwd-login-timing';
+    box.setAttribute('role', 'status');
+    box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483000;background:#fffbe6;border:1px solid #d9b100;border-radius:8px;padding:8px 10px;font:12px/1.45 ui-monospace,Menlo,monospace;color:#333;max-height:45vh;overflow:auto;box-shadow:0 2px 8px rgba(0,0,0,.15)';
+    document.body.appendChild(box);
+  }
+  box.textContent = '';
+  var head = document.createElement('div');
+  head.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font-weight:bold;margin-bottom:4px';
+  var ttl = document.createElement('span'); ttl.textContent = '登入計時（' + (t.ok ? '成功' : '失敗') + (t.server && t.server.backend ? '，' + t.server.backend : '') + '）';
+  var x = document.createElement('button'); x.type = 'button'; x.textContent = '關閉'; x.style.cssText = 'font-size:12px;padding:2px 8px';
+  x.addEventListener('click', function(){ box.hidden = true; });
+  head.appendChild(ttl); head.appendChild(x); box.appendChild(head);
+  rows.forEach(function(r){
+    var line = document.createElement('div');
+    line.setAttribute('data-step', r[0]);
+    line.textContent = r[1] + '：' + wwdLoginTimingFmt_(r[2]);
+    box.appendChild(line);
+  });
+  box.hidden = false;
+}
+
 function bindLogin(){
   var form = document.getElementById('wwd-login-form');
   if (!form || form.dataset.wwdBound) return;
@@ -14217,10 +14274,20 @@ function bindLogin(){
       return;
     }
     if (btn) btn.disabled = true;
-    runServer_('login', [accountId, password], function(res){
+    var tmOn = wwdLoginTimingFlag_();   // v81：預設 false → 與 v80 完全相同（只送兩個參數、不量、不顯示）
+    var tmT0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    var tmInfo = { sentAt: Date.now() };
+    var loginArgs = tmOn ? [accountId, password, { timing: true, clientSentAt: tmInfo.sentAt }] : [accountId, password];
+    runServer_('login', loginArgs, function(res){
       if (btn) btn.disabled = false;
+      var tmShow = tmOn || !!(res && res.timing);
+      if (tmShow) {
+        var tmR = (window.performance && performance.now) ? performance.now() : Date.now();
+        tmInfo.recvAt = Date.now(); tmInfo.roundtrip = tmR - tmT0; tmInfo.server = (res && res.timing) || null; tmInfo.ok = !!(res && res.ok);
+      }
       if (!res || !res.ok) {
         if (err) err.textContent = (res && res.error) ? res.error : wwdT('登入失敗','Sign-in failed', 'Error al iniciar sesión');
+        if (tmShow) wwdLoginTimingShow_(tmInfo);
         return;
       }
       wwdToken = res.token || '';
@@ -14233,7 +14300,15 @@ function bindLogin(){
       };
       applySessionHomeItems_(res);
       try { sessionStorage.setItem('wwd-daily-check-token', wwdToken); } catch (ex) {}
+      if (!tmShow) { showHome(); return; }
+      var tmH0 = (window.performance && performance.now) ? performance.now() : Date.now();
       showHome();
+      var tmDone = function(){
+        var tmH1 = (window.performance && performance.now) ? performance.now() : Date.now();
+        tmInfo.render = tmH1 - tmH0; tmInfo.total = tmH1 - tmT0;
+        wwdLoginTimingShow_(tmInfo);
+      };
+      if (window.requestAnimationFrame) requestAnimationFrame(function(){ setTimeout(tmDone, 0); }); else setTimeout(tmDone, 0);
     }, function(e){
       if (btn) btn.disabled = false;
       if (err) err.textContent = (e && e.message) ? e.message : wwdT('登入失敗','Sign-in failed', 'Error al iniciar sesión');
