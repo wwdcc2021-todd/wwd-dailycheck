@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v74">
+<meta name="wwd-standalone" content="v75">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v74"></script>
+<script src="config.js?v=v75"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1169,6 +1169,9 @@ input.wwd-mt-aud-seek::-moz-range-thumb{width:22px;height:22px;border-radius:50%
 .wwd-mt-rlinks a{background:#edf5ff;color:#1f4e79;border:1px solid #9bb6ce}
 .wwd-mt-rlinks span{background:#f1f3f5;color:#7b8a99;border:1px dashed #c3cfda}
 .wwd-mt-rlinks button{background:#1f4e79;color:#fff;border:0;cursor:pointer}
+/* v73：「開啟會議紀錄」一律顯示；沒有 summary_url 時灰色、不能按 */
+button.wwd-mt-doclink:disabled,button.wwd-mt-doclink.is-disabled{color:#9aa5b1;text-decoration:none;cursor:not-allowed}
+.wwd-mt-rlinks button.wwd-mt-doclink:disabled,.wwd-mt-rlinks button.wwd-mt-doclink.is-disabled{background:#e3e7eb;color:#8a96a3;border:1px dashed #c3cfda;cursor:not-allowed}
 .wwd-mt-rstatus{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:#5f7183}
 
 #wwd-checkin-screen{background:#f6f7f9}
@@ -1822,7 +1825,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v74 · 2026-12-08</p>
+<p id="wwd-app-version">版本 v75 · 2026-12-08</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -1872,7 +1875,7 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v74</p>
+      <p class="wwd-app-version" id="wwd-login-version">v75</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -16327,6 +16330,10 @@ function wwdMtLoadStt_(cb){
   wwdMtCall_('meeting.segments', { meetingId: S.meetingId }, function(res){
     var segs = (res && res.ok && Array.isArray(res.segments)) ? res.segments : [];
     wwdMtApplyTranscribed_(segs);
+    // v73：會議紀錄剛產生（summaryUrl 出現）→ 重新讀這場會議，按鈕變成可以按
+    if (res && res.ok && res.summaryUrl && S.screen === 'result' && S.meeting && S.meeting.meetingId === res.meetingId && String(S.meeting.summaryUrl || '').split(' ')[0] !== res.summaryUrl) {
+      wwdMtCall_('meeting.get', { meetingId: res.meetingId }, function(g){ var T = wwdMt_; if (g && g.ok && g.meeting && T.screen === 'result' && T.meeting && T.meeting.meetingId === g.meeting.meetingId) { T.meeting = g.meeting; wwdMtPaintResult_(); } });
+    }
     if (cb) cb(segs);
   });
 }
@@ -17724,16 +17731,17 @@ function wwdMtPaintResult_(){
   function pairLi(li, it){ var p = wwdMtPair_(it); li.appendChild(document.createTextNode(p.main)); if (p.sub) li.appendChild(wwdMtMk_('small', '', p.sub)); }
   var pendingSummary = !m.hasSummary && (!!m.transcript || !!(m.parts && m.parts.length) || !!m.hasAudioSaved);   // v64：音檔存好、摘要由 Meeting Minutes 處理
   if (pendingSummary) {
-    box.appendChild(wwdMtMk_('p', 'wwd-mt-note', m.transcript ? wwdT('摘要由 Meeting Minutes 製作中（待補）；逐字稿已存。', 'The summary is being prepared by Meeting Minutes (pending); the transcript is saved.', 'El resumen lo prepara Meeting Minutes (pendiente); la transcripción está guardada.')
-      : wwdT('逐字稿和摘要由 Meeting Minutes 在背景處理（待補）；音檔已存。', 'Meeting Minutes makes the transcript and summary in the background (pending); the audio is saved.', 'Meeting Minutes hace la transcripción y el resumen en segundo plano (pendiente); el audio está guardado.')));
-    var wh = m.webhookStatus || '';
-    var whTxt = wh === 'sent' ? wwdT('已送到 Meeting Minutes。', 'Sent to Meeting Minutes.', 'Enviado a Meeting Minutes.')
-      : wh === 'sending' ? wwdT('正在送到 Meeting Minutes…', 'Sending to Meeting Minutes…', 'Enviando a Meeting Minutes…')
-      : (wh === 'failed' ? wwdT('送到 Meeting Minutes 失敗，可以按下面的按鈕重送。', 'Sending to Meeting Minutes failed; tap the button below to send again.', 'Falló el envío a Meeting Minutes; toque el botón para enviar de nuevo.')
-      : (wh ? wwdT('Meeting Minutes 連線尚未設定（待補）。', 'The Meeting Minutes connection is not set up yet (pending).', 'La conexión con Meeting Minutes aún no está configurada (pendiente).') : ''));
-    if (whTxt) { var wp = wwdMtMk_('p', 'wwd-mt-note', whTxt); wp.id = 'wwd-mt-webhook-note'; box.appendChild(wp); }
-    if (wh === 'failed' || wh === '待補') {
-      var rb = wwdMtMk_('button', 'wwd-mt-btn', wwdT('重新送到 Meeting Minutes', 'Send to Meeting Minutes again', 'Enviar de nuevo a Meeting Minutes')); rb.type = 'button'; rb.id = 'wwd-mt-webhook-retry';
+    // v73：不再送 Meeting Minutes；會議紀錄由 app 等 Mac 逐字稿到齊後用 Gemini 產生
+    var ss0 = m.summaryState || '';
+    var miss0 = (m.summaryMissing && m.summaryMissing.length) ? m.summaryMissing.join('、') : '';
+    var noteTxt = ss0 === 'waiting' ? wwdT('會議紀錄待補：等 Mac 逐字稿完成後自動產生' + (miss0 ? '（還缺第 ' + miss0 + ' 段）' : '') + '；音檔已存。', 'Meeting minutes pending: they are made automatically once the Mac transcript is ready' + (miss0 ? ' (still missing part ' + miss0 + ')' : '') + '; the audio is saved.', 'Acta pendiente: se genera automáticamente cuando la transcripción de la Mac esté lista' + (miss0 ? ' (falta la parte ' + miss0 + ')' : '') + '; el audio está guardado.')
+      : ss0 === 'sending' ? wwdT('會議紀錄製作中…', 'Making the meeting minutes…', 'Preparando el acta…')
+      : ss0 === 'no_key' ? wwdT('會議紀錄待補：尚未設定 Gemini 金鑰；音檔已存。', 'Meeting minutes pending: the Gemini key is not set; the audio is saved.', 'Acta pendiente: falta la clave de Gemini; el audio está guardado.')
+      : ss0 === 'failed' ? wwdT('會議紀錄沒有產生成功，可以按下面的按鈕再試一次。', 'The meeting minutes could not be made; tap the button below to try again.', 'No se pudo generar el acta; toque el botón para intentar de nuevo.')
+      : wwdT('會議紀錄待補；音檔已存。', 'Meeting minutes pending; the audio is saved.', 'Acta pendiente; el audio está guardado.');
+    var wp = wwdMtMk_('p', 'wwd-mt-note', noteTxt); wp.id = 'wwd-mt-summary-note'; box.appendChild(wp);
+    if (ss0 === 'failed' || !ss0) {
+      var rb = wwdMtMk_('button', 'wwd-mt-btn', wwdT('再試一次產生會議紀錄', 'Try making the meeting minutes again', 'Intentar de nuevo el acta')); rb.type = 'button'; rb.id = 'wwd-mt-summary-retry';
       rb.addEventListener('click', function(){
         rb.disabled = true;
         wwdMtCall_('meeting.webhook', { meetingId: m.meetingId }, function(r){ if (r.ok && r.meeting) { S.meeting = r.meeting; wwdMtPaintResult_(); } else rb.disabled = false; });
@@ -17760,6 +17768,7 @@ function wwdMtPaintResult_(){
     });
     box.appendChild(tb);
   }
+  section(wwdT('未決問題', 'Open questions', 'Preguntas pendientes'), sm.open_questions, pairLi);   // v73
   section(wwdT('各店問題', 'Per-store issues', 'Problemas por sucursal'), sm.store_issues, function(li, it){ var p = wwdMtPair_(it); li.appendChild(document.createTextNode((it.store ? it.store + '：' : '') + p.main)); if (p.sub) li.appendChild(wwdMtMk_('small', '', p.sub)); });
   }
   var links = wwdMtMk_('div', 'wwd-mt-links');
@@ -17768,10 +17777,13 @@ function wwdMtPaintResult_(){
     if (!u) return;
     var a = wwdMtMk_('a', cls || '', label); a.href = u; a.target = '_blank'; a.rel = 'noopener'; links.appendChild(a);
   }
-  function addDocButton_(url, kind, label, cls){
-    if (!wwdMtSafeUrl_(String(url || '').split(' ')[0])) return;
+  function addDocButton_(url, kind, label, cls, alwaysShow){
+    var has = !!wwdMtSafeUrl_(String(url || '').split(' ')[0]);
+    if (!has && !alwaysShow) return;
     var b = wwdMtMk_('button', 'wwd-mt-doclink ' + (cls || ''), label); b.type = 'button'; b.setAttribute('data-doc', kind);
-    b.addEventListener('click', function(){ wwdMtOpenDoc_(m.meetingId, kind, label, m.name); });
+    if (!has) {   // v73：沒有連結 → 灰色、不能按
+      b.disabled = true; b.className += ' is-disabled'; b.setAttribute('aria-disabled', 'true'); b.title = wwdT('會議紀錄待補', 'Meeting minutes pending', 'Acta pendiente');
+    } else b.addEventListener('click', function(){ wwdMtOpenDoc_(m.meetingId, kind, label, m.name); });
     links.appendChild(b);
   }
   // v69（Todd 12/6 22:51）：音檔不再連到 Drive，改在 app 裡播放（meeting.audio）。
@@ -17784,7 +17796,7 @@ function wwdMtPaintResult_(){
   // v64（Todd 12/6 18:40）：不再顯示 app 自建的空「逐字稿文件」連結；有 Meeting Minutes（或舊列）的有效網址才顯示。summary_url＝會議紀錄。
   // v67：逐字稿、會議紀錄不再連到 Google Docs／Drive，改在 app 裡開視窗看內容（meeting.doc）。
   addDocButton_(m.transcriptUrl, 'transcript', wwdT('開啟逐字稿', 'Open the transcript', 'Abrir la transcripción'), 'wwd-mt-mm-transcript');
-  addDocButton_(m.summaryUrl, 'summary', wwdT('開啟會議紀錄', 'Open the meeting minutes', 'Abrir el acta'), 'wwd-mt-mm-minutes');
+  addDocButton_(m.summaryUrl, 'summary', wwdT('開啟會議紀錄', 'Open the meeting minutes', 'Abrir el acta'), 'wwd-mt-mm-minutes', true);   // v73：一律顯示
   addSafeLink_(m.captionTxtUrl, wwdT('完整即時字幕（純文字檔）', 'Full live captions (text file)', 'Subtítulos completos (archivo de texto)'), 'wwd-mt-caption-txt');
   // v64：每 6 分鐘一個音檔 → 列出每一段
   if (m.parts && m.parts.length > 1) m.parts.forEach(function(g, gi){
@@ -17868,7 +17880,8 @@ function wwdMtPaintRecords_(){
     var links = wwdMtMk_('div', 'wwd-mt-rlinks');
     [[r.audioUrl, wwdT('音檔', 'Audio', 'Audio'), 'audio'], [r.transcriptUrl, wwdT('逐字稿', 'Transcript', 'Transcripción'), 'transcript'], [r.summaryUrl, wwdT('會議紀錄', 'Meeting minutes', 'Acta'), 'summary']].forEach(function(x){
       var u = wwdMtSafeUrl_(String(x[0] || '').split(' ')[0]);
-      if (u && (x[2] === 'transcript' || x[2] === 'summary')) { var db = wwdMtMk_('button', 'wwd-mt-doclink', x[1]); db.type = 'button'; db.setAttribute('data-link', x[2]); db.setAttribute('data-doc', x[2]); (function(kind, label){ db.addEventListener('click', function(){ wwdMtOpenDoc_(r.meetingId, kind, label, r.name); }); })(x[2], x[1]); links.appendChild(db); }
+      if (!u && x[2] === 'summary') { var dz = wwdMtMk_('button', 'wwd-mt-doclink is-disabled', x[1]); dz.type = 'button'; dz.disabled = true; dz.setAttribute('aria-disabled', 'true'); dz.setAttribute('data-link', 'summary'); dz.setAttribute('data-doc', 'summary'); dz.title = wwdT('會議紀錄待補', 'Meeting minutes pending', 'Acta pendiente'); links.appendChild(dz); }   // v73：一律顯示，沒有連結＝灰色不能按
+      else if (u && (x[2] === 'transcript' || x[2] === 'summary')) { var db = wwdMtMk_('button', 'wwd-mt-doclink', x[1]); db.type = 'button'; db.setAttribute('data-link', x[2]); db.setAttribute('data-doc', x[2]); (function(kind, label){ db.addEventListener('click', function(){ wwdMtOpenDoc_(r.meetingId, kind, label, r.name); }); })(x[2], x[1]); links.appendChild(db); }
       else if (x[2] === 'audio' && String(x[0] || '').trim()) { var ab = wwdMtMk_('button', 'wwd-mt-doclink wwd-mt-audlink', x[1]); ab.type = 'button'; ab.setAttribute('data-link', 'audio'); ab.setAttribute('data-audio', '1'); ab.addEventListener('click', function(){ wwdMtOpenAudio_(r.meetingId, r.name, 1); }); links.appendChild(ab); }
       else if (u) { var a = wwdMtMk_('a', '', x[1]); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-link', x[2]); links.appendChild(a); }
       else { var sp = wwdMtMk_('span', '', x[1] + '：' + wwdT('待補', 'pending', 'pendiente')); sp.setAttribute('data-link', x[2]); links.appendChild(sp); }
