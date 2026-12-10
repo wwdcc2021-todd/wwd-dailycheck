@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v86">
+<meta name="wwd-standalone" content="v87">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v86"></script>
+<script src="config.js?v=v87"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1189,12 +1189,12 @@ button.wwd-mt-doclink:disabled,button.wwd-mt-doclink.is-disabled{color:#9aa5b1;t
 #wwd-checkin-screen .wwd-check-wrap{max-width:760px}
 /* c8: iPhone-style bottom tab bar for 出勤系統 (fixed order: 補打卡 / 半月工時 / 新增員工). Bar is a non-scrolling flex child under .wwd-check-wrap, so it never covers content. Bottom safe area is already inside the screen's bottom gap (--wwd-version-gap). */
 .wwd-ci-tabbar{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(249,249,251,.96);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-top:1px solid rgba(60,60,67,.29);position:relative;z-index:60}
-.wwd-ci-tabbar button{min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0;padding:5px 2px 4px;border:0;border-radius:0;background:transparent;color:#7b8794;font:inherit;font-size:11px;line-height:1.15;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.wwd-ci-tabbar button{min-height:var(--wwd-tab-h,40px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0;padding:5px 2px 4px;border:0;border-radius:0;background:transparent;color:#7b8794;font:inherit;font-size:11px;line-height:1.15;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .wwd-ci-tabbar button svg{width:24px;height:24px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .wwd-ci-tabbar button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wwd-ci-tabbar button.is-active{color:#1f4e79}
 .wwd-ci-tabbar button.is-active svg{stroke-width:2.2}
-@media (orientation:landscape) and (max-height:500px){.wwd-ci-tabbar button{flex-direction:row;gap:6px;min-height:36px;padding:3px 4px;font-size:12px}.wwd-ci-tabbar button svg{width:20px;height:20px}}
+@media (orientation:landscape) and (max-height:500px){.wwd-ci-tabbar button{flex-direction:row;gap:6px;min-height:var(--wwd-tab-h,40px);padding:3px 4px;font-size:12px}.wwd-ci-tabbar button svg{width:20px;height:20px}}
 .wwd-ci-idprev{margin:12px 0 0;padding:10px 12px;border:1px dashed #9bb6ce;border-radius:8px;background:#eef6ff;color:#14324f;font-size:15px}
 .wwd-ci-idprev b{font-size:18px;letter-spacing:.03em}
 .wwd-ci-card .wwd-ci-req-row{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 2px;border-top:1px solid #e3e9ef;margin:0;font-size:16px;font-weight:600;color:#14324f}
@@ -1374,18 +1374,18 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
 /* --- 4. iOS bottom tab bar on 檢查紀錄 / 會議秘書 / 餐館 Audit / 檢視儀表板 (same look as .wwd-ci-tabbar) --- */
 #wwd-dashboard-screen>.wwd-ios-tabbar,#wwd-dashboard-screen .wwd-dash-tabs{display:none!important}
 #wwd-records-screen>.wwd-ios-tabbar,#wwd-mt-screen>.wwd-ios-tabbar,#wwd-restaurant-audit-screen>.wwd-ios-tabbar,#wwd-dashboard-screen>.wwd-ios-tabbar{flex:0 0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;gap:0;margin:0;padding:0;border:0;border-top:1px solid rgba(60,60,67,.29);border-radius:0;background:rgba(249,249,251,.96);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);position:relative;z-index:60;box-shadow:none;flex-wrap:nowrap}
-#wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab{flex:none;width:auto;min-width:0;height:auto;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0;padding:5px 3px 4px;border:0;border-radius:0;background:transparent;color:#7b8794;font:inherit;font-size:11px;line-height:1.15;font-weight:600;white-space:normal;overflow:hidden;text-overflow:clip;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:none}
+#wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab{flex:none;width:auto;min-width:0;height:auto;min-height:var(--wwd-tab-h,40px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0;padding:5px 3px 4px;border:0;border-radius:0;background:transparent;color:#7b8794;font:inherit;font-size:11px;line-height:1.15;font-weight:600;white-space:normal;overflow:hidden;text-overflow:clip;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:none}
 #wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab svg,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab svg,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab svg,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab svg{width:24px;height:24px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab span,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab span,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab span,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:100%;overflow:hidden;text-align:center;overflow-wrap:anywhere}
 #wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab.is-active,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab.is-active,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab.is-active,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab.is-active{background:transparent;color:#1f4e79;border:0}
 #wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab.is-active svg,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab.is-active svg,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab.is-active svg,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab.is-active svg{stroke-width:2.2}
 #wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab:focus-visible,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab:focus-visible,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab:focus-visible,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab:focus-visible{outline:2px solid #1f4e79;outline-offset:-3px}
 @media (orientation:landscape) and (max-height:500px){
-  #wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab{flex-direction:row;gap:6px;min-height:44px;padding:3px 4px;font-size:12px}
+  #wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab{flex-direction:row;gap:6px;min-height:var(--wwd-tab-h,40px);padding:3px 4px;font-size:12px}
   #wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab svg,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab svg,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab svg,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab svg{width:20px;height:20px}
   #wwd-records-screen>.wwd-ios-tabbar>.wwd-ios-tab span,#wwd-mt-screen>.wwd-ios-tabbar>.wwd-ios-tab span,#wwd-restaurant-audit-screen>.wwd-ios-tabbar>.wwd-ios-tab span,#wwd-dashboard-screen>.wwd-ios-tabbar>.wwd-ios-tab span{-webkit-line-clamp:1}
 }
-@media (orientation:landscape) and (max-height:500px){.wwd-ci-tabbar button{min-height:44px}}
+@media (orientation:landscape) and (max-height:500px){.wwd-ci-tabbar button{min-height:var(--wwd-tab-h,40px)}}
 
 /* --- 5. grouped inset cards (content) --- */
 .wwd-ios-group{background:#fff;border-radius:12px;padding:12px 16px;margin:0 0 16px;box-shadow:none;border:0}
@@ -1446,7 +1446,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{content:"";position:fixed
 /* ===== v46 bottom tab bars: 前台早上例行檢查 / 小籠包夜間檢查 / 服務生小費查詢 (same look as .wwd-ci-tabbar) ===== */
 #wwd-check-screen>.wwd-v46-tabbar,#wwd-server-tips-screen>.wwd-v46-tabbar{flex:0 0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;gap:0;margin:0;border:0;border-top:1px solid rgba(60,60,67,.29);border-radius:0;background:rgba(249,249,251,.96);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);position:relative;z-index:60;box-shadow:none}
 #wwd-check-screen>.wwd-v46-tabbar[hidden],#wwd-server-tips-screen>.wwd-v46-tabbar[hidden]{display:none!important}
-#wwd-check-screen>.wwd-v46-tabbar>button,#wwd-server-tips-screen>.wwd-v46-tabbar>button{position:relative;flex:none;width:auto;min-width:0;height:auto;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0;padding:5px 3px 4px;border:0;border-radius:0;background:transparent;color:#7b8794;font:inherit;font-size:11px;line-height:1.15;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:none}
+#wwd-check-screen>.wwd-v46-tabbar>button,#wwd-server-tips-screen>.wwd-v46-tabbar>button{position:relative;flex:none;width:auto;min-width:0;height:auto;min-height:var(--wwd-tab-h,40px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0;padding:5px 3px 4px;border:0;border-radius:0;background:transparent;color:#7b8794;font:inherit;font-size:11px;line-height:1.15;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:none}
 #wwd-check-screen>.wwd-v46-tabbar>button svg,#wwd-server-tips-screen>.wwd-v46-tabbar>button svg{width:24px;height:24px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #wwd-check-screen>.wwd-v46-tabbar>button span.wwd-v46-tab-label,#wwd-server-tips-screen>.wwd-v46-tabbar>button span.wwd-v46-tab-label{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:100%;overflow:hidden;text-align:center;overflow-wrap:anywhere}
 #wwd-check-screen>.wwd-v46-tabbar>button.is-active,#wwd-server-tips-screen>.wwd-v46-tabbar>button.is-active{color:#1f4e79}
@@ -1457,7 +1457,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{content:"";position:fixed
 .wwd-v46-badge.is-done{background:#1d8a3c}
 .wwd-v46-badge[hidden]{display:none!important}
 @media (orientation:landscape) and (max-height:500px){
-  #wwd-check-screen>.wwd-v46-tabbar>button,#wwd-server-tips-screen>.wwd-v46-tabbar>button{flex-direction:row;gap:6px;min-height:44px;padding:3px 4px;font-size:12px}
+  #wwd-check-screen>.wwd-v46-tabbar>button,#wwd-server-tips-screen>.wwd-v46-tabbar>button{flex-direction:row;gap:6px;min-height:var(--wwd-tab-h,40px);padding:3px 4px;font-size:12px}
   #wwd-check-screen>.wwd-v46-tabbar>button svg,#wwd-server-tips-screen>.wwd-v46-tabbar>button svg{width:20px;height:20px}
   #wwd-check-screen>.wwd-v46-tabbar>button span.wwd-v46-tab-label,#wwd-server-tips-screen>.wwd-v46-tabbar>button span.wwd-v46-tab-label{-webkit-line-clamp:1}
   .wwd-v46-badge{top:1px;left:calc(50% + 40px)}
@@ -1477,7 +1477,6 @@ body.wwd-view-login::before,body.wwd-view-home::before{content:"";position:fixed
 #wwd-check-screen>.wwd-v46-submit-foot .wwd-check-actions .wwd-gate-primary{margin-top:0;min-height:48px;border-radius:12px}
 #wwd-check-screen>.wwd-v46-submit-foot #wwd-check-status{margin:0}
 #wwd-check-screen>.wwd-v46-submit-foot #wwd-check-status:not(:empty){margin-top:6px}
-#wwd-check-screen>.wwd-v46-submit-foot + .wwd-v46-tabbar{border-top:0}
 /* 送出 tab: grouped cards (progress + 檢查摘要) */
 .wwd-v46-review{margin:0;padding:0;background:transparent}
 .wwd-v46-card{margin:0 0 14px;padding:12px 16px 8px;background:#fff;border-radius:12px;color:#153e67}
@@ -1766,63 +1765,8 @@ html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
 }
 /* ===== end v48b tabbar ===== */
 
-/* ===== v49（Todd 12/3 6:13–6:17 PM）：分頁列收成一列 49px＋安全區；捲動內容不要多留空白 =====
-   原因：有分頁列的頁面，.wwd-check-wrap 仍留著 v47 的 padding-bottom:28px，版本列又有 margin 18px 2px，
-   捲到底時最後一項到分頁列頂會空出約 62px（版本列下方約 30px）。那塊空白看起來像留給 home indicator，
-   但分頁列自己已經有 padding-bottom:var(--wwd-sab)。
-   另外分頁鈕 min-height:50px 且 label 允許兩行（-webkit-line-clamp:2）。 */
-.wwd-gate-screen > .wwd-ios-tabbar,
-.wwd-gate-screen > .wwd-ci-tabbar,
-.wwd-gate-screen > .wwd-v46-tabbar{
-  padding-top:0;
-  padding-bottom:var(--wwd-sab)!important;
-  min-height:0;
-  height:auto;
-  zoom:1!important;
-  font-size:10px;
-  line-height:1.2;
-}
-.wwd-gate-screen > .wwd-ios-tabbar > .wwd-ios-tab,
-.wwd-gate-screen > .wwd-ci-tabbar > button,
-.wwd-gate-screen > .wwd-v46-tabbar > button{
-  min-height:49px!important;
-  height:49px!important;
-  max-height:49px!important;
-  padding:4px 2px 3px!important;
-  gap:1px!important;
-  flex-direction:column!important;
-  box-sizing:border-box;
-  font-size:10px!important;
-  line-height:1.2!important;
-  zoom:1!important;
-}
-.wwd-gate-screen > .wwd-ios-tabbar > .wwd-ios-tab svg,
-.wwd-gate-screen > .wwd-ci-tabbar > button svg,
-.wwd-gate-screen > .wwd-v46-tabbar > button svg{
-  width:22px!important;
-  height:22px!important;
-}
-.wwd-gate-screen > .wwd-ios-tabbar > .wwd-ios-tab span,
-.wwd-gate-screen > .wwd-ci-tabbar > button span,
-.wwd-gate-screen > .wwd-v46-tabbar > button span.wwd-v46-tab-label{
-  -webkit-line-clamp:1!important;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  display:block;
-  max-height:12px;
-  font-size:10px!important;
-  line-height:12px!important;
-}
-@media (orientation:landscape) and (max-height:500px){
-  .wwd-gate-screen > .wwd-ios-tabbar > .wwd-ios-tab,
-  .wwd-gate-screen > .wwd-ci-tabbar > button,
-  .wwd-gate-screen > .wwd-v46-tabbar > button{
-    flex-direction:row!important;
-    gap:6px!important;
-    padding:3px 4px!important;
-  }
-}
+/* ===== v49（Todd 12/3 6:13–6:17 PM）：捲動內容不要多留空白。
+   v87：分頁列本身的尺寸規則（原本在這裡、v85 夜間頁、v45/v46 各頁各一份）全部搬到檔案最後面的「v87 底部分頁列：唯一定義」。 ===== */
 .wwd-gate-screen.wwd48-tabbed > .wwd-check-wrap,
 .wwd-gate-screen.wwd-v47-has-tabbar > .wwd-check-wrap{
   padding-bottom:16px!important;
@@ -1847,39 +1791,76 @@ overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #wwd-photo-lightbox{overscroll-behavior:none}
 textarea{overscroll-behavior:contain}
 /* ===== end v82 ===== */
-/* ===== v85（Todd 12/9 約 10:10 PM 電話，10:21 PM 補充）：小籠包夜間檢查頁底部操作欄（「檢查」／「送出」分頁列）高度縮小，
-   目標比 v84 多出至少 25–30px 內容空間（檢查分頁與送出分頁都要）。
-   1) 分頁鈕維持圖示在上、文字在下，高 40px（v84 是 49px；仍在 40px 以上可點範圍）。底部安全區 padding 不變。
-   2) 送出分頁：狀態列（#wwd-check-status）空白時不保留 16.9px；有訊息時照常顯示，這一列會自動變高。
-   大「送出」鈕（48px）和它上下 8px 的 padding 不變。只限夜間頁；早上頁與其他頁不變。
-   畫面底部留白 --wwd48-tabbar-h 由 JS 量分頁列實際高度，會自動跟著變小。 ===== */
-#wwd-check-screen[data-check-mode="xlb_night"] > #wwd-v46-check-tabs-xlb_night > button{
+/* ===== v87 底部分頁列：唯一定義（Todd 12/9 10:37 PM 螢幕截圖＋電話：「底下那個 tab 太高，統一 iPhone style 改到整個 script file」）=====
+   原因：v45/v46 各頁各寫一份分頁列規則（出勤 .wwd-ci-tabbar、檢查紀錄／會議秘書／餐館 Audit／儀表板 .wwd-ios-tabbar、
+   前台早上／小籠包夜間／服務生小費 .wwd-v46-tabbar），v49 又統一成 49px；v85 只把小籠包夜間頁（#wwd-check-screen[data-check-mode="xlb_night"]）
+   縮成 40px，早上頁與其他頁仍是 49px＋圖示 22px。所以早上頁的分頁列比夜間頁高，而且送出頁底部多出狀態列空白那一行。
+   現在：全部頁面共用同一份——按鈕高度只看 --wwd-tab-h（40px），圖示 --wwd-tab-icon（20px），底部安全區 padding 只加一次
+   （padding-bottom:var(--wwd-sab)）。之後要調高度只改這兩個變數。只改外觀，沒有改 id、事件或文字。 */
+:root{--wwd-tab-h:40px;--wwd-tab-icon:20px}
+.wwd-gate-screen > .wwd-ios-tabbar,
+.wwd-gate-screen > .wwd-ci-tabbar,
+.wwd-gate-screen > .wwd-v46-tabbar{
+  padding-top:0;
+  padding-bottom:var(--wwd-sab)!important;
+  min-height:0;
+  height:auto;
+  border-top:1px solid rgba(60,60,67,.29)!important;
+  zoom:1!important;
+  font-size:12px;
+  line-height:14px;
+}
+.wwd-gate-screen > .wwd-ios-tabbar > .wwd-ios-tab,
+.wwd-gate-screen > .wwd-ci-tabbar > button,
+.wwd-gate-screen > .wwd-v46-tabbar > button{
   flex-direction:column!important;
   align-items:center!important;
   justify-content:center!important;
   gap:0!important;
-  min-height:40px!important;
-  height:40px!important;
-  max-height:40px!important;
+  min-height:var(--wwd-tab-h)!important;
+  height:var(--wwd-tab-h)!important;
+  max-height:var(--wwd-tab-h)!important;
   padding:0 4px!important;
-}
-#wwd-check-screen[data-check-mode="xlb_night"] > #wwd-v46-check-tabs-xlb_night > button svg{
-  width:20px!important;
-  height:20px!important;
-}
-#wwd-check-screen[data-check-mode="xlb_night"] > #wwd-v46-check-tabs-xlb_night > button span.wwd-v46-tab-label{
+  box-sizing:border-box;
   font-size:12px!important;
   line-height:14px!important;
-  max-height:14px!important;
+  zoom:1!important;
 }
-#wwd-check-screen[data-check-mode="xlb_night"] > #wwd-v46-submit-foot #wwd-check-status:empty{
+.wwd-gate-screen > .wwd-ios-tabbar > .wwd-ios-tab svg,
+.wwd-gate-screen > .wwd-ci-tabbar > button svg,
+.wwd-gate-screen > .wwd-v46-tabbar > button svg{
+  width:var(--wwd-tab-icon)!important;
+  height:var(--wwd-tab-icon)!important;
+}
+.wwd-gate-screen > .wwd-ios-tabbar > .wwd-ios-tab span,
+.wwd-gate-screen > .wwd-ci-tabbar > button span,
+.wwd-gate-screen > .wwd-v46-tabbar > button span.wwd-v46-tab-label{
+  -webkit-line-clamp:1!important;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  display:block;
+  max-height:14px!important;
+  font-size:12px!important;
+  line-height:14px!important;
+}
+@media (orientation:landscape) and (max-height:500px){
+  .wwd-gate-screen > .wwd-ios-tabbar > .wwd-ios-tab,
+  .wwd-gate-screen > .wwd-ci-tabbar > button,
+  .wwd-gate-screen > .wwd-v46-tabbar > button{
+    flex-direction:row!important;
+    gap:6px!important;
+  }
+}
+/* 前台早上／小籠包夜間的送出列：狀態列沒有訊息時不佔那一行（原本只有夜間頁，v85）；有訊息（送出失敗等）照常顯示 */
+#wwd-check-screen > #wwd-v46-submit-foot #wwd-check-status:empty{
   display:none!important;
 }
-/* ===== end v85 ===== */
+/* ===== end v87 ===== */
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v86 · 2026-12-09</p>
+<p id="wwd-app-version">版本 v87 · 2026-12-09</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -1929,7 +1910,7 @@ textarea{overscroll-behavior:contain}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v86</p>
+      <p class="wwd-app-version" id="wwd-login-version">v87</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
