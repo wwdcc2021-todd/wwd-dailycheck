@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v89">
+<meta name="wwd-standalone" content="v92">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v89"></script>
+<script src="config.js?v=v92"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1732,6 +1732,11 @@ body.wwd-view-login>#wwd-app-version{display:none!important}
 /* ===== end v48 ===== */
 /* ===== v48b（Todd 12/3 5:26 PM）===== */
 /* 小籠包區：兩個子格（xlb_area_1／xlb_area_2）並排，和煮麵區的兩格一樣 */
+#wwd-check-list-xlb .wwd-ik-extra{grid-column:1/-1;display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed #c5d3e0}
+#wwd-check-list-xlb .wwd-ik-extra-label{font-weight:700;color:#153e67;font-size:calc(14px * var(--wwd-font-scale, 1.5) / 1.5)}
+#wwd-check-list-xlb .wwd-ik-extra .wwd-rating-wrap{justify-content:flex-start;justify-self:start}
+#wwd-check-list-xlb .wwd-ik-extra .wwd-rating{min-width:160px;font-size:calc(14px * var(--wwd-font-scale, 1.5) / 1.5)}
+#wwd-check-list-xlb .wwd-ik-extra .wwd-note-row textarea{font-size:calc(14px * var(--wwd-font-scale, 1.5) / 1.5);min-height:56px}
 #wwd-check-list-xlb .wwd-check-item.has-named-groups > .wwd-photo-groups{flex-direction:row;flex-wrap:wrap;gap:8px}
 #wwd-check-list-xlb .wwd-check-item.has-named-groups .wwd-photo-group{flex:0 0 auto}
 /* 早上頁「檢查」分頁不顯示送出鈕（含分頁列上方的固定送出列）；只有「送出」分頁有 */
@@ -1868,7 +1873,7 @@ textarea{overscroll-behavior:contain}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v89 · 2026-12-09</p>
+<p id="wwd-app-version">版本 v92 · 2026-12-10</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -1918,7 +1923,7 @@ textarea{overscroll-behavior:contain}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v89</p>
+      <p class="wwd-app-version" id="wwd-login-version">v92</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -1957,7 +1962,7 @@ textarea{overscroll-behavior:contain}
       <button type="button" class="wwd-home-btn" id="wwd-btn-evening" data-home-item="evening" data-i18n-en="Front-of-house evening routine check" data-i18n-es="Revisión vespertina de rutina del área de servicio">前台晚上例行檢查</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-audit" data-home-item="restaurant_audit" data-i18n-en="Restaurant audit" data-i18n-es="Auditoría del restaurante">餐館 Audit</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-xlb-night" data-home-item="xlb_night" data-i18n-en="XLB kitchen night sanitation check" data-i18n-es="Revisión nocturna de higiene de la cocina de xiaolongbao">小籠包廚房夜間衛生檢查</button>
-      <button type="button" class="wwd-home-btn" id="wwd-btn-inner-kitchen-night" data-home-item="inner_kitchen_night" data-i18n-en="Inner kitchen night sanitation check" data-i18n-es="Revisión nocturna de higiene de la cocina interior">內廚房衛生夜間衛生檢查</button>
+      <button type="button" class="wwd-home-btn" id="wwd-btn-inner-kitchen-night" data-home-item="inner_kitchen_night" data-i18n-en="Inner Kitchen Hygiene Check" data-i18n-es="Inspección de higiene de la cocina interior">內廚房衛生檢查</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-check-records" data-home-item="check_records" data-i18n-en="Collection records" data-i18n-es="Registros de conjunto">集合紀錄</button>
       <a class="wwd-home-btn" id="wwd-btn-weekly-meeting" data-home-item="weekly_meeting" href="#" target="_blank" rel="noopener" data-i18n-en="Meeting secretary" data-i18n-es="Secretario de reuniones">會議秘書</a>
       <p class="wwd-home-meeting-status" id="wwd-weekly-meeting-status" role="status" hidden></p>
@@ -2298,7 +2303,7 @@ textarea{overscroll-behavior:contain}
     </section>
     <section id="wwd-ci-employee" hidden>
       <div class="wwd-ci-card">
-        <p class="wwd-ci-note" style="margin:0 0 4px" data-i18n-en="Adds one new row to the Employee Master (the ADP employee list). It never changes existing employees or the punch records." data-i18n-es="Agrega una fila nueva a la lista maestra de empleados (ADP). Nunca cambia empleados existentes ni las marcaciones.">新增一列到「員工資料庫」（ADP 員工名單）。不會改到現有員工，也不會動打卡紀錄。</p>
+        <p class="wwd-ci-note" style="margin:0 0 4px" data-i18n-en="Adds one new row to the employee list (Mac database, shared with the clock-in app). It never changes existing employees or the punch records." data-i18n-es="Agrega una fila nueva a la lista de empleados (base de datos Mac, compartida con la app de marcación). Nunca cambia empleados existentes ni las marcaciones.">新增一列到員工名單（Mac 資料庫，和員工打卡 App 共用）。不會改到現有員工，也不會動打卡紀錄。</p>
         <div class="wwd-ci-grid2">
           <div><label for="wwd-ci-e-first" data-i18n-en="First name" data-i18n-es="Nombre">名字</label><input id="wwd-ci-e-first" type="text" maxlength="40" autocomplete="off"></div>
           <div><label for="wwd-ci-e-last" data-i18n-en="Last name" data-i18n-es="Apellido">姓氏</label><input id="wwd-ci-e-last" type="text" maxlength="60" autocomplete="off"></div>
@@ -2942,8 +2947,20 @@ var MORNING_CHECK_ITEMS = CHECK_ITEMS;
 var WWD_CHECK_MODE = 'morning';
 var XLB_NIGHT_TITLE = { zh: '小籠包廚房夜間衛生檢查', en: 'XLB kitchen night sanitation check', es: 'Revisión nocturna de higiene de la cocina de xiaolongbao' };
 var MORNING_TITLE = { zh: '前台早上例行檢查', en: 'Front-of-house morning routine check', es: 'Revisión matutina de rutina del área de servicio' };
-function allCheckItems_(){ return MORNING_CHECK_ITEMS.concat(XLB_NIGHT_CHECK_ITEMS); }
-function checkListRoot_(){ return document.getElementById(WWD_CHECK_MODE === 'xlb_night' ? 'wwd-check-list-xlb' : 'wwd-check-list'); }
+/* ===== v92：內廚房衛生檢查（Todd 2026-12-10 電話）：照「小籠包廚房夜間衛生檢查」整頁複製，只換標題與區名。type key = inner_kitchen_night（既有的首頁項目 key，權限沿用）。
+   區順序（Todd 12/10 更正）：出菜口 → Deep Fried 區（原小籠包區）→ wok 區（原煮麵區，共 3 張照片）→ 備菜區（新，2 張）→ Drama 台區（原二槽水槽，v92b 改 3 張照片，Todd 沒指定位置，暫放最後）。
+   照片鍵一律用 ik_ 前綴，和 XLB 頁（main_area／xlb_area／sink_2comp／pass_window）完全分開，兩頁的照片互不影響。 */
+var INNER_KITCHEN_TITLE = { zh: '內廚房衛生檢查', en: 'Inner Kitchen Hygiene Check', es: 'Inspección de higiene de la cocina interior' };
+var INNER_KITCHEN_CHECK_ITEMS = [
+  { id: 'ik_pass_window', sectionNo: 1, label: '出菜口', labelEn: 'Food pass window', labelEs: 'Ventanilla de salida de platos', photoKey: 'ik_pass_window', photoMax: 2, photoRequired: 2, photoOnly: true },
+  { id: 'ik_deep_fry', sectionNo: 2, label: 'Deep Fried 區', labelEn: 'Deep Fried Area', labelEs: 'Área de fritura', photoKey: 'ik_deep_fry', photoMax: 2, photoRequired: 2, photoOnly: true },
+  { id: 'ik_wok', sectionNo: 3, label: 'wok 區', labelEn: 'Wok area', labelEs: 'Área de wok', photoKey: 'ik_wok', photoMax: 3, photoRequired: 3, photoOnly: true },
+  { id: 'ik_prep', sectionNo: 4, label: '備菜區', labelEn: 'Prep Area', labelEs: 'Área de preparación', photoKey: 'ik_prep', photoMax: 2, photoRequired: 2, photoOnly: true, rating: true },
+  { id: 'ik_dish', sectionNo: 5, label: 'Drama 台區', labelEn: 'Drama Area (Prep Refrigerator)', labelEs: 'Área Drama (refrigerador de preparación)', photoKey: 'ik_dish', photoMax: 3, photoRequired: 3, photoOnly: true }
+];
+function wwdNightFamily_(){ return WWD_CHECK_MODE === 'xlb_night' || WWD_CHECK_MODE === 'inner_kitchen_night'; }
+function allCheckItems_(){ return MORNING_CHECK_ITEMS.concat(XLB_NIGHT_CHECK_ITEMS, INNER_KITCHEN_CHECK_ITEMS); }
+function checkListRoot_(){ return document.getElementById(wwdNightFamily_() ? 'wwd-check-list-xlb' : 'wwd-check-list'); }
 function modePhotoKeys_(){
   var keys = [];
   CHECK_ITEMS.forEach(function(it){
@@ -2954,13 +2971,13 @@ function modePhotoKeys_(){
   return keys;
 }
 function setCheckMode_(mode){
-  WWD_CHECK_MODE = mode === 'xlb_night' ? 'xlb_night' : 'morning';
-  CHECK_ITEMS = WWD_CHECK_MODE === 'xlb_night' ? XLB_NIGHT_CHECK_ITEMS : MORNING_CHECK_ITEMS;
+  WWD_CHECK_MODE = mode === 'xlb_night' ? 'xlb_night' : (mode === 'inner_kitchen_night' ? 'inner_kitchen_night' : 'morning');
+  CHECK_ITEMS = WWD_CHECK_MODE === 'xlb_night' ? XLB_NIGHT_CHECK_ITEMS : (WWD_CHECK_MODE === 'inner_kitchen_night' ? INNER_KITCHEN_CHECK_ITEMS : MORNING_CHECK_ITEMS);
   var m = document.getElementById('wwd-check-list');
   var x = document.getElementById('wwd-check-list-xlb');
   if (m) m.hidden = WWD_CHECK_MODE !== 'morning';
-  if (x) x.hidden = WWD_CHECK_MODE !== 'xlb_night';
-  var t = WWD_CHECK_MODE === 'xlb_night' ? XLB_NIGHT_TITLE : MORNING_TITLE;
+  if (x) x.hidden = !wwdNightFamily_();   // v92：內廚房頁共用同一個夜間清單容器（#wwd-check-list-xlb），切頁時重建內容
+  var t = WWD_CHECK_MODE === 'xlb_night' ? XLB_NIGHT_TITLE : (WWD_CHECK_MODE === 'inner_kitchen_night' ? INNER_KITCHEN_TITLE : MORNING_TITLE);
   var h = document.getElementById('wwd-check-title');
   if (h) {
     h.setAttribute('data-i18n-zh', t.zh);
@@ -2969,11 +2986,14 @@ function setCheckMode_(mode){
     h.textContent = wwdPick_(t.zh, t.en, t.es);
   }
   var screen = document.getElementById('wwd-check-screen');
-  if (screen) screen.setAttribute('data-check-mode', WWD_CHECK_MODE);
+  if (screen) {
+    screen.setAttribute('data-check-mode', wwdNightFamily_() ? 'xlb_night' : 'morning');   // v92：夜間版面規則（CSS 以 xlb_night 為準）內廚房頁共用
+    if (WWD_CHECK_MODE === 'inner_kitchen_night') screen.setAttribute('data-check-page', 'inner_kitchen_night'); else screen.removeAttribute('data-check-page');
+  }
 }
 
 var RATING_OPTIONS = ['Excellent', 'Good', 'Normal', 'Bad', 'Failed'];
-var RATING_ITEM_IDS = ['signage','glass','pos_boot','pos_print','counter','soda_ice','restroom','tables','floor_sweep_mop','menu_board'];
+var RATING_ITEM_IDS = ['signage','glass','pos_boot','pos_print','counter','soda_ice','restroom','tables','floor_sweep_mop','menu_board','ik_prep'];   // v92：ik_prep（內廚房頁備菜區）只在內廚房頁的 CHECK_ITEMS 裡
 
 var PHOTO_SLOTS = {
   restroom_log: { max: 1, title: '拍清潔紀錄', titleEn: 'Photograph cleaning log', titleEs: 'Fotografiar el registro de limpieza' },
@@ -2985,7 +3005,12 @@ var PHOTO_SLOTS = {
   xlb_area_1: { max: 1, title: '小籠包區照片1', titleEn: 'XLB area photo 1', titleEs: 'Foto del área XLB 1' },
   xlb_area_2: { max: 1, title: '小籠包區照片2', titleEn: 'XLB area photo 2', titleEs: 'Foto del área XLB 2' },
   sink_2comp: { max: 1, title: '二槽水槽', titleEn: 'Two-compartment sink', titleEs: 'Fregadero de dos compartimentos', sectionNo: 3 },
-  pass_window: { max: 2, title: '出菜口', titleEn: 'Food pass window', titleEs: 'Ventanilla de salida de platos', sectionNo: 4 }
+  pass_window: { max: 2, title: '出菜口', titleEn: 'Food pass window', titleEs: 'Ventanilla de salida de platos', sectionNo: 4 },
+  ik_pass_window: { max: 2, title: '出菜口', titleEn: 'Food pass window', titleEs: 'Ventanilla de salida de platos', sectionNo: 1 },
+  ik_deep_fry: { max: 2, title: 'Deep Fried 區', titleEn: 'Deep Fried Area', titleEs: 'Área de fritura', sectionNo: 2 },
+  ik_wok: { max: 3, title: 'wok 區', titleEn: 'Wok area', titleEs: 'Área de wok', sectionNo: 3 },
+  ik_prep: { max: 2, title: '備菜區', titleEn: 'Prep Area', titleEs: 'Área de preparación', sectionNo: 4 },
+  ik_dish: { max: 3, title: 'Drama 台區', titleEn: 'Drama Area (Prep Refrigerator)', titleEs: 'Área Drama (refrigerador de preparación)', sectionNo: 5 }
 };
 function wwdEmptyPhotos_(){
   var o = {};
@@ -2994,7 +3019,7 @@ function wwdEmptyPhotos_(){
 }
 
 /** v42：夜間四個區域的節次前綴。中文「一、二、三、四、」；英文／西文「1. 2. 3. 4. 」。 */
-var XLB_SECTION_MARKS_ = ['一', '二', '三', '四'];
+var XLB_SECTION_MARKS_ = ['一', '二', '三', '四', '五'];   // v92：內廚房頁有 5 區
 function xlbSectionPrefix_(n){
   n = parseInt(n, 10);
   if (!isFinite(n) || n < 1) return '';
@@ -3409,6 +3434,7 @@ var WWD_ZH_DICT = {"請先選擇門市":["Please select a store first","Seleccio
 "讀取中…":["Loading…","Cargando…"],
 "小籠包廚房夜間衛生檢查":["XLB kitchen night sanitation check","Revisión nocturna de higiene de la cocina de xiaolongbao"],
 "內廚房衛生夜間衛生檢查":["Inner kitchen night sanitation check","Revisión nocturna de higiene de la cocina interior"],
+"內廚房衛生檢查":["Inner Kitchen Hygiene Check","Inspección de higiene de la cocina interior"],
 "請選擇店別":["Please select a store","Seleccione una sucursal"],
 "請輸入工號":["Please enter the employee ID","Ingrese el número de empleado"],
 "請填寫日期和時間":["Please enter the date and time","Ingrese la fecha y la hora"],
@@ -4188,7 +4214,7 @@ function syncChecklistStoreLock_(){
   if (overlay) overlay.hidden = !locked;
   if (hint) hint.textContent = wwdT('請先選擇門市','Please select a store first', 'Seleccione primero una sucursal');
   var submit = document.getElementById('wwd-btn-submit');
-  if (submit) submit.disabled = locked && WWD_CHECK_MODE !== 'xlb_night'; // v56：夜間頁未選店時按鈕仍可按，按了會顯示「請先選擇店別」
+  if (submit) submit.disabled = locked && !wwdNightFamily_(); // v56：夜間頁未選店時按鈕仍可按，按了會顯示「請先選擇店別」
   var timeEl = document.getElementById('wwd-check-time');
   if (timeEl) timeEl.disabled = true;
   var dateEl = document.getElementById('wwd-check-date');
@@ -4897,9 +4923,12 @@ function bindStepper_(extra, item){
 
 function buildChecklist(){
   var root = checkListRoot_();
-  if (!root || root.dataset.built) return;
+  if (!root) return;
+  if (wwdNightFamily_() && root.dataset.built && root._wwdBuiltMode && root._wwdBuiltMode !== WWD_CHECK_MODE) wwdResetNightRoot_(root);   // v92：XLB ↔ 內廚房切頁：清掉舊內容、重建
+  if (root.dataset.built) return;
   root.dataset.built = '1';
-  var isNight = WWD_CHECK_MODE === 'xlb_night';
+  root._wwdBuiltMode = WWD_CHECK_MODE;
+  var isNight = wwdNightFamily_();
   CHECK_ITEMS.forEach(function(item, idx){
     var row = document.createElement('div');
     var classes = ['wwd-check-item'];
@@ -4950,6 +4979,20 @@ function buildChecklist(){
         wrap.appendChild(gEl);
       });
       row.appendChild(wrap);
+      if (item.rating) {   // v92：備菜區：照片之外多一個評分（和前台早上頁同一個下拉）＋備註欄
+        row.classList.add('has-ik-extra');
+        var ikx = document.createElement('div');
+        ikx.className = 'wwd-ik-extra';
+        var ikl = document.createElement('span');
+        ikl.className = 'wwd-ik-extra-label';
+        ikl.setAttribute('data-i18n-en', 'Rating');
+        ikl.setAttribute('data-i18n-es', 'Calificación');
+        ikl.textContent = '評分';
+        ikx.appendChild(ikl);
+        ikx.appendChild(makeRatingSelect_(item.id, false, ''));
+        ikx.appendChild(makeNoteRow_(item.id));
+        row.appendChild(ikx);
+      }
       root.appendChild(row);
       groups.forEach(function(g){ paintPhotoSlot(g.photoKey); });
       wwd48PaintGroupParentReq_(item);
@@ -5004,7 +5047,32 @@ function buildChecklist(){
     root.appendChild(row);
   });
   // v34e：夜間頁第 3 項之後、送出鈕之前：備註＋麥克風（iPhone 改顯示鍵盤提示）
-  if (isNight) buildXlbNightNote_(root);
+  if (isNight) {
+    if (wwdNightNoteBox_) { root.appendChild(wwdNightNoteBox_); wwdNightNoteBox_ = null; }   // v92：備註區（同一組欄位、麥克風、翻譯鈕）搬到新頁
+    else buildXlbNightNote_(root);
+    wwdSyncNightNoteBox_();
+  }
+}
+/** v92：兩個夜間頁共用同一塊備註區；各頁的備註文字分開暫存，切頁時換回該頁自己的。「最近夜間檢查紀錄」只屬於小籠包頁，內廚房頁不顯示。 */
+var wwdNightNoteBox_ = null;
+var wwdNightNoteStash_ = { xlb_night: '', inner_kitchen_night: '' };
+function wwdResetNightRoot_(root){
+  var prev = root._wwdBuiltMode || 'xlb_night';
+  var box = document.getElementById('wwd-xlb-note-box');
+  var ta = document.getElementById('wwd-xlb-night-note');
+  if (ta) { wwdNightNoteStash_[prev] = ta.value; ta.value = wwdNightNoteStash_[WWD_CHECK_MODE] || ''; }
+  if (box && box.parentNode) box.parentNode.removeChild(box);
+  wwdNightNoteBox_ = box || null;
+  try { clearXlbNightTranslate_(); } catch (e0) {}
+  root.innerHTML = '';
+  delete root.dataset.built;
+}
+function wwdSyncNightNoteBox_(){
+  var wrap = document.getElementById('wwd-xlb-recent-wrap');
+  if (wrap) wrap.hidden = WWD_CHECK_MODE === 'inner_kitchen_night' ? true : !wwdFeatureAllowed_('xlb_recent');
+  if (WWD_CHECK_MODE === 'inner_kitchen_night') { var rl = document.getElementById('wwd-xlb-recent-list'); if (rl) rl.innerHTML = ''; }
+  var tn = document.getElementById('wwd-xlb-night-note');
+  if (tn && tn.getAttribute('style') === '') tn.removeAttribute('style');   // 搬動後留下的空 style 屬性：移除，小籠包頁的 HTML 才和 v91 完全一樣
 }
 
 function relabelCheckItems(){
@@ -5064,7 +5132,7 @@ function collectItems(){
       });
       return;
     }
-    if (item.photoOnly) return;
+    if (item.photoOnly && !item.rating) return;
     var rec = {};
     if (item.money || item.count) {
       rec.checked = !!(document.getElementById('wwd-ck-'+item.id) || {}).checked;
@@ -5782,7 +5850,7 @@ function collectNotes_(){
       item.subs.forEach(function(sub){ out[sub.id] = noteValue_(sub.id); });
       return;
     }
-    if (item.photoOnly) return;
+    if (item.photoOnly && !item.rating) return;
     out[item.id] = noteValue_(item.id);
   });
   return out;
@@ -5817,6 +5885,13 @@ function summarizeCheckItem_(item, num){
     if (upo < item.photoRequired) rec.anomaly = true;
     rec.note = '';
     rec.label = itemLabel_(item);
+    if (item.rating) {   // v92：備菜區：摘要多顯示評分與備註
+      rec.rating = ratingValue_(item.id);
+      rec.isBad = isBadRating_(rec.rating);
+      rec.result += '  ' + (rec.rating || wwdT('未評分','No rating', 'Sin calificar'));
+      rec.note = noteValue_(item.id);
+      if (!rec.rating || rec.isBad) rec.anomaly = true;
+    }
     return rec;
   }
   rec.rating = ratingValue_(item.id);
@@ -5874,7 +5949,7 @@ function collectSummary_(){
     lines.push(rec);
     if (rec.anomaly) anomalies.push(rec);
   });
-  if (WWD_CHECK_MODE === 'xlb_night') {
+  if (wwdNightFamily_()) {
     var nv = xlbNightNoteValue_();
     lines.push({ num: '', label: wwdT('備註', 'Note', 'Nota'), result: '', photoText: '', note: nv || wwdT('（無）', '(none)', '(ninguna)'), anomaly: false, kind: 'item' });
   }
@@ -6122,7 +6197,7 @@ function confirmSummary_(){
   if (!wwdSignHasStroke) { block(wwdT('請先簽字。','Please sign first.', 'Firme primero.')); return; }
   if (!selectedStoreId()) { block(wwdT('請選擇店別後再送出。','Please select a store before submitting.', 'Seleccione una sucursal antes de enviar.')); return; }
   if (!checkTimeValue_()) { block(wwdT('請填寫檢查時間。','Please enter the check time.', 'Ingrese la hora de la revisión.')); return; }
-  if (WWD_CHECK_MODE === 'xlb_night' && xlbNightNoteValue_() && !xlbNightNoteReady_()) {
+  if (wwdNightFamily_() && xlbNightNoteValue_() && !xlbNightNoteReady_()) {
     wwdSignFeedback_('error', xlbNeedTranslatePrompt_()); return;
   }
   if (anyUnfinishedPhotos_()) { block(wwdT('還有照片未上傳或上傳失敗，請先返回修改。','Some photos are still pending or failed. Go back and finish them first.', 'Algunas fotos siguen pendientes o fallaron. Regrese y termínelas primero.')); return; }
@@ -6203,6 +6278,11 @@ function submitChecklistNow_(fail){
     payload.note = xlbNightNoteForSubmit_();
     delete payload.items;
     delete payload.notes;
+  } else if (WWD_CHECK_MODE === 'inner_kitchen_night') {
+    // v92：內廚房衛生檢查：同一個送出入口 submitChecklist，以 checkType 分流（伺服器 submitInnerKitchenCheck_）；備註一樣由伺服器轉成雙語
+    payload.checkType = 'inner_kitchen_night';
+    payload.note = xlbNightNoteForSubmit_();
+    // payload.items／payload.notes 只含備菜區：{ ik_prep: { rating } } 與 { ik_prep: 備註 }
   }
   runServerTimed_('submitChecklist', [wwdToken, payload], function(res){
     if (!res || !res.ok) {
@@ -6285,9 +6365,13 @@ function bindSignaturePad(){
 
 function resetChecklistSessionExtras_(){
   wwdSignature = { dataUrl: '', url: '', fileId: '', name: '' };
-  if (WWD_CHECK_MODE === 'xlb_night') {
+  if (wwdNightFamily_()) {
     // v34d-local：夜間頁送出後只清夜間照片與備註，早上頁填到一半的內容不動
     modePhotoKeys_().forEach(function(k){ wwdPhotos[k] = []; paintPhotoSlot(k); });
+    var ikr = document.getElementById('wwd-rate-ik_prep');   // v92：備菜區評分與備註一併清空
+    if (ikr && WWD_CHECK_MODE === 'inner_kitchen_night') { ikr.value = ''; ikr.classList.add('is-empty'); ikr.classList.remove('is-bad'); syncRatingSelect_(ikr); }
+    var ikn = document.getElementById('wwd-note-ik_prep');
+    if (ikn && WWD_CHECK_MODE === 'inner_kitchen_night') ikn.value = '';
     var xn = document.getElementById('wwd-xlb-night-note');
     if (xn) xn.value = '';
     clearXlbNightTranslate_();
@@ -6297,7 +6381,7 @@ function resetChecklistSessionExtras_(){
     return;
   }
   var keepNight = {};
-  ['main_area','xlb_area','xlb_area_1','xlb_area_2','sink_2comp','pass_window'].forEach(function(k){ keepNight[k] = wwdPhotos[k] || []; });
+  ['main_area','xlb_area','xlb_area_1','xlb_area_2','sink_2comp','pass_window','ik_pass_window','ik_deep_fry','ik_wok','ik_prep','ik_dish'].forEach(function(k){ keepNight[k] = wwdPhotos[k] || []; });
   wwdPhotos = wwdEmptyPhotos_();
   Object.keys(keepNight).forEach(function(k){ wwdPhotos[k] = keepNight[k]; });
   var notes = document.querySelectorAll('textarea[id^="wwd-note-"]');
@@ -6345,7 +6429,7 @@ function showSubmitSuccess_(res){
   st.appendChild(document.createTextNode('✓ ' + wwdT('已送出，謝謝。','Submitted. Thank you.', 'Enviado. Gracias.')));
   wwdFlash_(st);
   var url = res && res.pdfUrl;
-  if (url && WWD_CHECK_MODE !== 'xlb_night') {
+  if (url && !wwdNightFamily_()) {
     st.appendChild(document.createTextNode(' '));
     var a = document.createElement('a');
     a.href = url;
@@ -6354,7 +6438,7 @@ function showSubmitSuccess_(res){
     a.textContent = (res && res.pdfName) ? res.pdfName : wwdT('查看 PDF','View PDF', 'Ver PDF');
     st.appendChild(a);
   }
-  if (WWD_CHECK_MODE === 'xlb_night') {
+  if (wwdNightFamily_()) {
     // 夜間檢查不送稽核；顯示伺服器存下的雙語備註
     if (res && res.note) {
       var nl = document.createElement('span');
@@ -6547,14 +6631,20 @@ function showXlbNight_(){
   openCheckScreen_('xlb_night');
 }
 
+/** v92：內廚房衛生檢查（照小籠包夜間頁整頁複製；首頁既有的 inner_kitchen_night 按鈕，權限沿用）。 */
+function showInnerKitchen_(){
+  if (!canOpenHomeItem_('inner_kitchen_night')) { showHome(); return; }
+  openCheckScreen_('inner_kitchen_night');
+}
+
 function openCheckScreen_(mode){
-  if (WWD_CHECK_MODE !== mode && WWD_CHECK_MODE === 'xlb_night') stopXlbNightMic_();
+  if (WWD_CHECK_MODE !== mode && wwdNightFamily_()) stopXlbNightMic_();
   setCheckMode_(mode);
   buildChecklist();
   applyCheckFontSize_(savedCheckFontSize_());
   fillCheckTime_(true);
   ensureStoreSelection();
-  if (mode === 'xlb_night') wwdEnterXlbStore_(); // v56：夜間頁店別可自選、不預選
+  if (mode === 'xlb_night' || mode === 'inner_kitchen_night') wwdEnterXlbStore_(); // v56：夜間頁店別可自選、不預選
   paintWho();
   paintCheckGeo();
   var st = document.getElementById('wwd-check-status');
@@ -16227,9 +16317,12 @@ function bindHomeNav(){
     attendanceBtn.dataset.wwdBound = '1';
     attendanceBtn.addEventListener('click', function(){ showCheckin_('manual'); });
   }
-  var placeholders = [
-    { id: 'wwd-btn-inner-kitchen-night', itemId: 'inner_kitchen_night', title: '內廚房衛生夜間衛生檢查' }
-  ];
+  var placeholders = [];   // v92：內廚房頁已不是「內容待補」的占位頁
+  var innerKitchen = document.getElementById('wwd-btn-inner-kitchen-night');
+  if (innerKitchen && !innerKitchen.dataset.wwdBound) {
+    innerKitchen.dataset.wwdBound = '1';
+    innerKitchen.addEventListener('click', function(){ showInnerKitchen_(); });
+  }
   for (var p = 0; p < placeholders.length; p++) {
     (function(item){
       var btn = document.getElementById(item.id);
@@ -16274,7 +16367,7 @@ function bindSubmit(){
     var dateEl = document.getElementById('wwd-check-date');
     if (st) { st.textContent = ''; st.classList.remove('ok', 'is-error'); }
     if (!storeId) {
-      if (st) st.textContent = WWD_CHECK_MODE === 'xlb_night'
+      if (st) st.textContent = wwdNightFamily_()
         ? wwdT('請先選擇店別（Plano 1505 或 Lewisville 2505）再送出。','Please select a store (Plano 1505 or Lewisville 2505) before submitting.', 'Seleccione una sucursal (Plano 1505 o Lewisville 2505) antes de enviar.')
         : wwdT('請選擇店別','Please select a store', 'Seleccione una sucursal');
       var ssel = document.getElementById('wwd-check-store');
@@ -16289,7 +16382,7 @@ function bindSubmit(){
       if (st) st.textContent = wwdT('請填寫檢查時間','Please enter the check time', 'Ingrese la hora de la revisión');
       return;
     }
-    if (WWD_CHECK_MODE === 'xlb_night' && xlbNightNoteValue_() && !xlbNightNoteReady_()) {
+    if (wwdNightFamily_() && xlbNightNoteValue_() && !xlbNightNoteReady_()) {
       if (st) st.textContent = xlbNeedTranslatePrompt_();
       return;
     }
@@ -18678,7 +18771,7 @@ var wwd46CheckTab_ = { morning: 'items', xlb_night: 'photos' };
 var wwd46ObsTimer_ = 0;
 
 function wwd46Mk_(tag, cls){ var e = document.createElement(tag); if (cls) e.className = cls; return e; }
-function wwd46Mode_(){ return WWD_CHECK_MODE === 'xlb_night' ? 'xlb_night' : 'morning'; }
+function wwd46Mode_(){ return wwdNightFamily_() ? 'xlb_night' : 'morning'; }   // v92：內廚房頁共用夜間分頁列
 function wwd46CheckTabNow_(){
   var m = wwd46Mode_(), keys = WWD46_TABS_[m].map(function(t){ return t.key; });
   return keys.indexOf(wwd46CheckTab_[m]) >= 0 ? wwd46CheckTab_[m] : keys[0];
@@ -18725,6 +18818,13 @@ function wwd46SyncCheck_(){
   var scr = document.getElementById('wwd-check-screen');
   if (!scr) return;
   var mode = wwd46Mode_(), tab = wwd46CheckTabNow_();
+  var navN = document.getElementById('wwd-v46-check-tabs-xlb_night');   // v92：夜間分頁列的無障礙名稱跟著頁面
+  if (navN) {
+    var ik = WWD_CHECK_MODE === 'inner_kitchen_night';
+    navN.setAttribute('aria-label', ik ? '內廚房檢查' : '小籠包夜間檢查');
+    navN.setAttribute('data-i18n-en-aria-label', ik ? 'Inner kitchen check sections' : 'XLB night check sections');
+    navN.setAttribute('data-i18n-es-aria-label', ik ? 'Secciones de la revisión de cocina interior' : 'Secciones de la revisión nocturna XLB');
+  }
   scr.setAttribute('data-v46-tab', tab);
   var rows = wwd46CheckRows_(), firstOf = {};
   rows.forEach(function(r){ if (!r.hasAttribute('data-item-id') && r.id !== 'wwd-xlb-note-box') return; var g = wwd46RowGroup_(r); if (!firstOf[g]) firstOf[g] = r; });
@@ -18783,6 +18883,10 @@ function wwd46AfterSubmitClick_(){
   var mode = wwd46Mode_(), target = '', focusEl = null;
   if (!selectedStoreId() || !checkDateValue_() || !checkTimeValue_()) return; // store / date / time are in the title bar, always visible
   if (mode === 'xlb_night' && xlbNightNoteValue_() && !xlbNightNoteReady_()) { target = 'photos'; focusEl = document.getElementById('wwd-xlb-night-note'); }
+  if (!target && mode === 'xlb_night') {   // v92：備菜區沒評分 → 跳到檢查分頁、對準評分下拉
+    var mrk = missingRatings_();
+    if (mrk.length && !anyUnfinishedPhotos_() && !shortRequiredPhotos_().length) { target = 'photos'; focusEl = document.getElementById('wwd-rate-' + mrk[0].id); }
+  }
   if (!target) {
     var un = anyUnfinishedPhotos_();
     if (un) { target = wwd46TabOfPhotoKey_(un); focusEl = wwd46PhotoRow_(un); }
@@ -18846,12 +18950,16 @@ function wwd46ProgressRows_(){
     rows.push({ tab: 'items', staff: true, label: wwdT('人數', 'Staff count', 'Personal'), done: staffDone, total: staff.length }); // v48b：跳到「檢查」分頁並捲到人數區
   } else {
     var bySection = {};
-    XLB_NIGHT_CHECK_ITEMS.forEach(function(it){
+    CHECK_ITEMS.forEach(function(it){   // v92：目前夜間頁的區（小籠包頁＝XLB_NIGHT_CHECK_ITEMS，內廚房頁＝INNER_KITCHEN_CHECK_ITEMS）
       var n = it.sectionNo || 0, g = bySection[n] || (bySection[n] = { tab: 'photos', label: withSectionPrefix_(wwdPick_(it.label, it.labelEn, it.labelEs), n), done: 0, total: 0 });
       var defs = it.photoGroups && it.photoGroups.length ? it.photoGroups : [it];
       defs.forEach(function(d){ var need = d.photoRequired || 0; g.total += need; g.done += Math.min(uploadedPhotoCount_(d.photoKey), need); });
     });
     Object.keys(bySection).sort().forEach(function(k){ rows.push(bySection[k]); });
+    CHECK_ITEMS.forEach(function(it){   // v92：備菜區評分（只有 item.rating 的項目）
+      if (!it.rating) return;
+      rows.push({ tab: 'photos', label: withSectionPrefix_(wwdPick_(it.label, it.labelEn, it.labelEs), it.sectionNo) + wwdT(' 評分', ' rating', ' calificación'), done: ratingValue_(it.id) ? 1 : 0, total: 1, text: ratingValue_(it.id) || wwdT('未評分', 'Not rated', 'Sin calificar') });
+    });
     var note = xlbNightNoteValue_(), ok = !note || xlbNightNoteReady_();
     rows.push({ tab: 'photos', label: wwdT('備註（選填）', 'Note (optional)', 'Nota (opcional)'), done: ok ? 1 : 0, total: 1, optional: true,
       text: !note ? wwdT('未填', 'None', 'Ninguna') : (ok ? wwdT('已翻譯', 'Translated', 'Traducida') : wwdT('待翻譯', 'Not translated', 'Sin traducir')) });
