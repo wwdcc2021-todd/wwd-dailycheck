@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v93">
+<meta name="wwd-standalone" content="v95">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v93"></script>
+<script src="config.js?v=v95"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1873,7 +1873,7 @@ textarea{overscroll-behavior:contain}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v93 · 2026-12-10</p>
+<p id="wwd-app-version">版本 v95 · 2026-12-10</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -1923,7 +1923,7 @@ textarea{overscroll-behavior:contain}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v93</p>
+      <p class="wwd-app-version" id="wwd-login-version">v95</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2939,7 +2939,7 @@ var XLB_NIGHT_CHECK_ITEMS = [
     { id: 'xlb_area_1', photoKey: 'xlb_area_1', label: '小籠包區照片1', labelEn: 'XLB area photo 1', labelEs: 'Foto del área XLB 1', photoMax: 1, photoRequired: 1 },
     { id: 'xlb_area_2', photoKey: 'xlb_area_2', label: '小籠包區照片2', labelEn: 'XLB area photo 2', labelEs: 'Foto del área XLB 2', photoMax: 1, photoRequired: 1 }
   ]},
-  { id: 'sink_2comp', sectionNo: 3, label: '二槽水槽', labelEn: 'Two-compartment sink', labelEs: 'Fregadero de dos compartimentos', photoKey: 'sink_2comp', photoMax: 1, photoRequired: 1, photoOnly: true },
+  { id: 'sink_2comp', sectionNo: 3, label: '水槽', labelEn: 'Sink', labelEs: 'Fregadero', photoKey: 'sink_2comp', photoMax: 1, photoRequired: 1, photoOnly: true },   // v94：顯示名「二槽水槽」→「水槽」（photoKey 不變）
   { id: 'pass_window', sectionNo: 4, label: '出菜口', labelEn: 'Food pass window', labelEs: 'Ventanilla de salida de platos', photoKey: 'pass_window', photoMax: 2, photoRequired: 2, photoOnly: true }
 ];
 var MORNING_CHECK_ITEMS = CHECK_ITEMS;
@@ -2955,7 +2955,7 @@ var INNER_KITCHEN_CHECK_ITEMS = [
   { id: 'ik_pass_window', sectionNo: 1, label: '出菜口', labelEn: 'Food pass window', labelEs: 'Ventanilla de salida de platos', photoKey: 'ik_pass_window', photoMax: 2, photoRequired: 2, photoOnly: true },
   { id: 'ik_deep_fry', sectionNo: 2, label: 'Deep Fried 區', labelEn: 'Deep Fried Area', labelEs: 'Área de fritura', photoKey: 'ik_deep_fry', photoMax: 2, photoRequired: 2, photoOnly: true },
   { id: 'ik_wok', sectionNo: 3, label: 'wok 區', labelEn: 'Wok area', labelEs: 'Área de wok', photoKey: 'ik_wok', photoMax: 3, photoRequired: 3, photoOnly: true },
-  { id: 'ik_prep', sectionNo: 4, label: '備菜區', labelEn: 'Prep Area', labelEs: 'Área de preparación', photoKey: 'ik_prep', photoMax: 2, photoRequired: 2, photoOnly: true, rating: true },
+  { id: 'ik_prep', sectionNo: 4, label: '備菜區', labelEn: 'Prep Area', labelEs: 'Área de preparación', photoKey: 'ik_prep', photoMax: 2, photoRequired: 2, photoOnly: true },   // v95：拿掉評分與備註
   { id: 'ik_dish', sectionNo: 5, label: 'Drama 台區', labelEn: 'Drama Area (Prep Refrigerator)', labelEs: 'Área Drama (refrigerador de preparación)', photoKey: 'ik_dish', photoMax: 3, photoRequired: 3, photoOnly: true }
 ];
 function wwdNightFamily_(){ return WWD_CHECK_MODE === 'xlb_night' || WWD_CHECK_MODE === 'inner_kitchen_night'; }
@@ -2993,7 +2993,7 @@ function setCheckMode_(mode){
 }
 
 var RATING_OPTIONS = ['Excellent', 'Good', 'Normal', 'Bad', 'Failed'];
-var RATING_ITEM_IDS = ['signage','glass','pos_boot','pos_print','counter','soda_ice','restroom','tables','floor_sweep_mop','menu_board','ik_prep'];   // v92：ik_prep（內廚房頁備菜區）只在內廚房頁的 CHECK_ITEMS 裡
+var RATING_ITEM_IDS = ['signage','glass','pos_boot','pos_print','counter','soda_ice','restroom','tables','floor_sweep_mop','menu_board'];   // v95：ik_prep 評分已拿掉（內廚房頁不再有任何必填評分）
 
 var PHOTO_SLOTS = {
   restroom_log: { max: 1, title: '拍清潔紀錄', titleEn: 'Photograph cleaning log', titleEs: 'Fotografiar el registro de limpieza' },
@@ -3004,7 +3004,7 @@ var PHOTO_SLOTS = {
   xlb_area: { max: 2, title: '小籠包區', titleEn: 'Xiaolongbao (XLB) station', titleEs: 'Área de xiaolongbao (XLB)', sectionNo: 2 },
   xlb_area_1: { max: 1, title: '小籠包區照片1', titleEn: 'XLB area photo 1', titleEs: 'Foto del área XLB 1' },
   xlb_area_2: { max: 1, title: '小籠包區照片2', titleEn: 'XLB area photo 2', titleEs: 'Foto del área XLB 2' },
-  sink_2comp: { max: 1, title: '二槽水槽', titleEn: 'Two-compartment sink', titleEs: 'Fregadero de dos compartimentos', sectionNo: 3 },
+  sink_2comp: { max: 1, title: '水槽', titleEn: 'Sink', titleEs: 'Fregadero', sectionNo: 3 },   // v94
   pass_window: { max: 2, title: '出菜口', titleEn: 'Food pass window', titleEs: 'Ventanilla de salida de platos', sectionNo: 4 },
   ik_pass_window: { max: 2, title: '出菜口', titleEn: 'Food pass window', titleEs: 'Ventanilla de salida de platos', sectionNo: 1 },
   ik_deep_fry: { max: 2, title: 'Deep Fried 區', titleEn: 'Deep Fried Area', titleEs: 'Área de fritura', sectionNo: 2 },
@@ -3633,6 +3633,8 @@ var WWD_ZH_DICT = {"請先選擇門市":["Please select a store first","Seleccio
 "小籠包區照片2":["XLB area photo 2","Foto del área XLB 2"],
 "煮麵區":["Noodle cooking area","Área de cocción de fideos"],
 "二槽水槽":["Two-compartment sink","Fregadero de dos compartimentos"],
+"水槽":["Sink","Fregadero"],
+"水槽照片1":["Sink photo 1","Foto del fregadero 1"],
 "出菜口":["Food pass window","Ventanilla de salida de platos"],
 "舊版無此照片":["No photo in the old version","No hay foto en la versión anterior"],
 "洗手槽／三槽槽":["Hand-wash sink / 3-compartment sink","Lavamanos / fregadero de tres compartimentos"],
@@ -4979,20 +4981,7 @@ function buildChecklist(){
         wrap.appendChild(gEl);
       });
       row.appendChild(wrap);
-      if (item.rating) {   // v92：備菜區：照片之外多一個評分（和前台早上頁同一個下拉）＋備註欄
-        row.classList.add('has-ik-extra');
-        var ikx = document.createElement('div');
-        ikx.className = 'wwd-ik-extra';
-        var ikl = document.createElement('span');
-        ikl.className = 'wwd-ik-extra-label';
-        ikl.setAttribute('data-i18n-en', 'Rating');
-        ikl.setAttribute('data-i18n-es', 'Calificación');
-        ikl.textContent = '評分';
-        ikx.appendChild(ikl);
-        ikx.appendChild(makeRatingSelect_(item.id, false, ''));
-        ikx.appendChild(makeNoteRow_(item.id));
-        row.appendChild(ikx);
-      }
+      // v95：備菜區不再有評分與備註（原 .wwd-ik-extra 區塊拿掉）
       root.appendChild(row);
       groups.forEach(function(g){ paintPhotoSlot(g.photoKey); });
       wwd48PaintGroupParentReq_(item);
@@ -5047,7 +5036,7 @@ function buildChecklist(){
     root.appendChild(row);
   });
   // v34e：夜間頁第 3 項之後、送出鈕之前：備註＋麥克風（iPhone 改顯示鍵盤提示）
-  if (isNight) {
+  if (isNight && WWD_CHECK_MODE !== 'inner_kitchen_night') {   // v95：內廚房頁不放總備註欄（備註區只屬於小籠包頁）
     if (wwdNightNoteBox_) { root.appendChild(wwdNightNoteBox_); wwdNightNoteBox_ = null; }   // v92：備註區（同一組欄位、麥克風、翻譯鈕）搬到新頁
     else buildXlbNightNote_(root);
     wwdSyncNightNoteBox_();
@@ -5058,9 +5047,10 @@ var wwdNightNoteBox_ = null;
 var wwdNightNoteStash_ = { xlb_night: '', inner_kitchen_night: '' };
 function wwdResetNightRoot_(root){
   var prev = root._wwdBuiltMode || 'xlb_night';
-  var box = document.getElementById('wwd-xlb-note-box');
-  var ta = document.getElementById('wwd-xlb-night-note');
-  if (ta) { wwdNightNoteStash_[prev] = ta.value; ta.value = wwdNightNoteStash_[WWD_CHECK_MODE] || ''; }
+  var attached = document.getElementById('wwd-xlb-note-box');   // v95：進內廚房頁時備註區不放回頁面，先收在 wwdNightNoteBox_，回小籠包頁再放回（文字不丟）
+  var box = attached || wwdNightNoteBox_;
+  var ta = box ? box.querySelector('#wwd-xlb-night-note') : null;
+  if (ta) { if (attached) wwdNightNoteStash_[prev] = ta.value; ta.value = wwdNightNoteStash_[WWD_CHECK_MODE] || ''; }
   if (box && box.parentNode) box.parentNode.removeChild(box);
   wwdNightNoteBox_ = box || null;
   try { clearXlbNightTranslate_(); } catch (e0) {}
@@ -5885,13 +5875,6 @@ function summarizeCheckItem_(item, num){
     if (upo < item.photoRequired) rec.anomaly = true;
     rec.note = '';
     rec.label = itemLabel_(item);
-    if (item.rating) {   // v92：備菜區：摘要多顯示評分與備註
-      rec.rating = ratingValue_(item.id);
-      rec.isBad = isBadRating_(rec.rating);
-      rec.result += '  ' + (rec.rating || wwdT('未評分','No rating', 'Sin calificar'));
-      rec.note = noteValue_(item.id);
-      if (!rec.rating || rec.isBad) rec.anomaly = true;
-    }
     return rec;
   }
   rec.rating = ratingValue_(item.id);
@@ -5949,7 +5932,7 @@ function collectSummary_(){
     lines.push(rec);
     if (rec.anomaly) anomalies.push(rec);
   });
-  if (wwdNightFamily_()) {
+  if (wwdNightFamily_() && WWD_CHECK_MODE !== 'inner_kitchen_night') {   // v95：內廚房頁沒有備註欄，確認摘要也不列「備註：（無）」
     var nv = xlbNightNoteValue_();
     lines.push({ num: '', label: wwdT('備註', 'Note', 'Nota'), result: '', photoText: '', note: nv || wwdT('（無）', '(none)', '(ninguna)'), anomaly: false, kind: 'item' });
   }
@@ -6281,8 +6264,9 @@ function submitChecklistNow_(fail){
   } else if (WWD_CHECK_MODE === 'inner_kitchen_night') {
     // v92：內廚房衛生檢查：同一個送出入口 submitChecklist，以 checkType 分流（伺服器 submitInnerKitchenCheck_）；備註一樣由伺服器轉成雙語
     payload.checkType = 'inner_kitchen_night';
-    payload.note = xlbNightNoteForSubmit_();
-    // payload.items／payload.notes 只含備菜區：{ ik_prep: { rating } } 與 { ik_prep: 備註 }
+    payload.note = '';   // v95：這一頁沒有任何備註欄位，送空字串（伺服器仍會把這一頁若有的文字翻成英文）
+    delete payload.items;   // v95：備菜區評分／備註拿掉
+    delete payload.notes;
   }
   runServerTimed_('submitChecklist', [wwdToken, payload], function(res){
     if (!res || !res.ok) {
@@ -6369,10 +6353,6 @@ function resetChecklistSessionExtras_(){
   if (wwdNightFamily_()) {
     // v34d-local：夜間頁送出後只清夜間照片與備註，早上頁填到一半的內容不動
     modePhotoKeys_().forEach(function(k){ wwdPhotos[k] = []; paintPhotoSlot(k); });
-    var ikr = document.getElementById('wwd-rate-ik_prep');   // v92：備菜區評分與備註一併清空
-    if (ikr && WWD_CHECK_MODE === 'inner_kitchen_night') { ikr.value = ''; ikr.classList.add('is-empty'); ikr.classList.remove('is-bad'); syncRatingSelect_(ikr); }
-    var ikn = document.getElementById('wwd-note-ik_prep');
-    if (ikn && WWD_CHECK_MODE === 'inner_kitchen_night') ikn.value = '';
     var xn = document.getElementById('wwd-xlb-night-note');
     if (xn) xn.value = '';
     clearXlbNightTranslate_();
@@ -12585,6 +12565,7 @@ var wwdRaAuditPolls_ = {};
 function restaurantAuditXlbNoteHtml_(row){
   row = row || {};
   var blank = row.noteBlank === true || (!String(row.noteOriginal || '').trim() && !String(row.noteEn || '').trim() && !String(row.note || '').trim());
+  if (blank && String(row.checkKind || '') === 'inner_kitchen_night') return '';   // v95：內廚房頁已沒有備註欄；新資料不再顯示「備註：未填」（舊資料有備註照常顯示）
   if (blank) {
     return '<p class="wwd-ra-note is-empty"><span class="wwd-ra-note-k">' + escapeHtml(wwdT('備註', 'Note', 'Nota')) + '：</span>' + escapeHtml(wwdT('未填', 'not filled in', 'no se completó')) + '</p>';
   }
@@ -12945,7 +12926,7 @@ function restaurantAuditXlbAreasHtml_(row){
   var areas = [
     { id: 'main_area', sectionNo: 1, label: '煮麵區', labelEn: 'Noodle cooking area', labelEs: 'Área de cocción de fideos', headers: ['煮麵區照片1', '煮麵區照片2'] },
     { id: 'xlb_area', sectionNo: 2, label: '小籠包區', labelEn: 'Xiaolongbao (XLB) station', labelEs: 'Área de xiaolongbao (XLB)', headers: ['小籠包區照片1', '小籠包區照片2'] },
-    { id: 'sink_2comp', sectionNo: 3, label: '二槽水槽', labelEn: 'Two-compartment sink', labelEs: 'Fregadero de dos compartimentos', headers: ['二槽水槽照片1'] },
+    { id: 'sink_2comp', sectionNo: 3, label: '水槽', labelEn: 'Sink', labelEs: 'Fregadero', headers: ['二槽水槽照片1'], displayHeaders: ['水槽照片1'] },   // v94：headers 是對照片資料的鍵，不改；displayHeaders 只是畫面文字
     { id: 'pass_window', sectionNo: 4, label: '出菜口', labelEn: 'Food pass window', labelEs: 'Ventanilla de salida de platos', headers: ['出菜口照片1', '出菜口照片2'] }
   ];
   var byHeader = {};
@@ -12975,12 +12956,13 @@ function restaurantAuditXlbAreasHtml_(row){
     html += '<p class="wwd-ra-item-title">' + escapeHtml(withSectionPrefix_(wwdPick_(area.label, area.labelEn, area.labelEs), area.sectionNo)) + '</p>';
     for (var h = 0; h < area.headers.length; h++) {
       var header = area.headers[h];
+      var shown = (area.displayHeaders && area.displayHeaders[h]) || header;   // v94：畫面文字；header 仍是資料鍵（byHeader、照片鍵）
       var rec = byHeader[header] || null;
       var url = rec && rec.url ? String(rec.url).trim() : '';
-      html += '<p class="wwd-ra-item-val"><span class="wwd-ra-k">' + escapeHtml(header) + '：</span>';
+      html += '<p class="wwd-ra-item-val"><span class="wwd-ra-k">' + escapeHtml(shown) + '：</span>';
       if (/^https:\/\//.test(url)) {
         html += '</p>';
-        html += restaurantAuditPhotoHtml_([url], header, row.sheetRow, header);
+        html += restaurantAuditPhotoHtml_([url], shown, row.sheetRow, header);
       } else {
         html += escapeHtml(missingText_(header, rec)) + '</p>';
       }
@@ -13018,7 +13000,7 @@ function restaurantAuditIkAreasHtml_(row){
       }
     }
     if (grp.id === 'ik_prep') {
-      html += '<p class="wwd-ra-item-val"><span class="wwd-ra-k">' + escapeHtml(wwdT('評分', 'Rating', 'Calificación')) + '：</span>' + escapeHtml(row.prepRating || wwdT('待補', 'TBD', 'Pendiente')) + '</p>';
+      if (String(row.prepRating || '').trim()) html += '<p class="wwd-ra-item-val"><span class="wwd-ra-k">' + escapeHtml(wwdT('評分', 'Rating', 'Calificación')) + '：</span>' + escapeHtml(row.prepRating) + '</p>';   // v95：評分已拿掉；舊資料有才顯示，沒有就不顯示（不寫待補）
       if (String(row.prepNote || '').trim()) html += '<p class="wwd-ra-item-note"><span class="wwd-ra-k">' + escapeHtml(wwdT('備註', 'Note', 'Nota')) + '：</span>' + escapeHtml(row.prepNote) + '</p>';
     }
     html += '</div>';
@@ -19052,13 +19034,11 @@ function wwd46ProgressRows_(){
       defs.forEach(function(d){ var need = d.photoRequired || 0; g.total += need; g.done += Math.min(uploadedPhotoCount_(d.photoKey), need); });
     });
     Object.keys(bySection).sort().forEach(function(k){ rows.push(bySection[k]); });
-    CHECK_ITEMS.forEach(function(it){   // v92：備菜區評分（只有 item.rating 的項目）
-      if (!it.rating) return;
-      rows.push({ tab: 'photos', label: withSectionPrefix_(wwdPick_(it.label, it.labelEn, it.labelEs), it.sectionNo) + wwdT(' 評分', ' rating', ' calificación'), done: ratingValue_(it.id) ? 1 : 0, total: 1, text: ratingValue_(it.id) || wwdT('未評分', 'Not rated', 'Sin calificar') });
-    });
-    var note = xlbNightNoteValue_(), ok = !note || xlbNightNoteReady_();
-    rows.push({ tab: 'photos', label: wwdT('備註（選填）', 'Note (optional)', 'Nota (opcional)'), done: ok ? 1 : 0, total: 1, optional: true,
-      text: !note ? wwdT('未填', 'None', 'Ninguna') : (ok ? wwdT('已翻譯', 'Translated', 'Traducida') : wwdT('待翻譯', 'Not translated', 'Sin traducir')) });
+    if (WWD_CHECK_MODE !== 'inner_kitchen_night') {   // v95：內廚房頁沒有總備註欄，確認列也不顯示備註
+      var note = xlbNightNoteValue_(), ok = !note || xlbNightNoteReady_();
+      rows.push({ tab: 'photos', label: wwdT('備註（選填）', 'Note (optional)', 'Nota (opcional)'), done: ok ? 1 : 0, total: 1, optional: true,
+        text: !note ? wwdT('未填', 'None', 'Ninguna') : (ok ? wwdT('已翻譯', 'Translated', 'Traducida') : wwdT('待翻譯', 'Not translated', 'Sin traducir')) });
+    }
   }
   return rows;
 }
