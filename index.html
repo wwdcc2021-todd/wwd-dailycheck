@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v95">
+<meta name="wwd-standalone" content="v96">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v95"></script>
+<script src="config.js?v=v96"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -294,6 +294,8 @@ body.wwd-photo-open #wwd-lang-toggle,body.wwd-summary-open #wwd-lang-toggle{disp
 .wwd-ra-audit-side{flex:0 0 auto;align-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:8px 4px 8px 0;min-width:56px;max-width:132px}
 .wwd-ra-audit-btn{flex:0 0 auto;align-self:center;margin:0;box-sizing:border-box;min-width:52px;min-height:44px;padding:6px 8px;border:1px solid #9bb6ce;border-radius:10px;background:#edf5ff;color:#1f4e79;font:inherit;font-size:12px;font-weight:700;line-height:1.25;cursor:pointer;text-align:center}
 .wwd-ra-audit-btn.is-ready{background:#e8f6ec;border-color:#8ec99a;color:#1b7a3a}
+.wwd-ra-audit-btn.is-not-audited{background:#f4f4f4;border-color:#b5b5b5;color:#555;max-width:120px;white-space:normal}   /* v96 */
+.wwd-ra-not-audited-banner{margin:0 0 10px;padding:8px 10px;border:1px solid #d0d0d0;border-radius:8px;background:#f7f7f7;color:#444;font-weight:700}   /* v96 */
 .wwd-ra-audit-btn.is-loading{background:#f3faf4;border-color:#8ec99a;cursor:wait;min-width:48px;padding:6px}
 .wwd-ra-audit-btn.is-loading .wwd-ra-audit-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 .wwd-ra-audit-progress{margin:0;font-size:11px;line-height:1.3;font-weight:700;color:#1b7a3a;text-align:center;word-break:break-word;white-space:pre-line}
@@ -1873,7 +1875,7 @@ textarea{overscroll-behavior:contain}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v95 · 2026-12-10</p>
+<p id="wwd-app-version">版本 v96 · 2026-12-10</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -1923,7 +1925,7 @@ textarea{overscroll-behavior:contain}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v95</p>
+      <p class="wwd-app-version" id="wwd-login-version">v96</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -3328,6 +3330,8 @@ var WWD_ZH_DICT = {"請先選擇門市":["Please select a store first","Seleccio
 "尚未開始":["Not started","No iniciado"],
 "找不到此筆報告編號":["Report number not found","No se encontró el número de reporte"],
 "無法開始稽核":["Couldn't start the audit","No se pudo iniciar la auditoría"],
+"稽核失敗":["Audit failed","Auditoría fallida"],
+"逾時，請通知 Audit Bot":["Timed out, please notify Audit Bot","Tiempo agotado, avise a Audit Bot"],
 "稽核逾時，請稍後再試":["Audit timed out; please try again later","La auditoría tardó demasiado; inténtelo más tarde"],
 "整體稽核":["Overall audit","Auditoría general"],
 "稽核時間：":["Audit time:","Hora de la auditoría:"],
@@ -12536,10 +12540,17 @@ function restaurantAuditRowHtml_(row, index){
   }
   html += '</div>';
   var auditState = String(row.auditState || '').trim() || (audited ? 'legacy_done' : 'none');
-  var btnState = (auditState === 'done' || auditState === 'legacy_done') ? 'ready' : (auditState === 'running' ? 'loading' : 'idle');
+  var notAuditedReason = restaurantAuditNotAuditedReason_(row);   // v96
+  if (notAuditedReason && auditState !== 'running') auditState = 'not_audited';
+  var btnState = (auditState === 'not_audited' || auditState === 'timed_out') ? auditState : ((auditState === 'done' || auditState === 'legacy_done') ? 'ready' : (auditState === 'running' ? 'loading' : 'idle'));
   var progress = '';
   var progressKind = '';
-  if (auditState === 'running') {
+  if (auditState === 'not_audited') {
+    progress = notAuditedReason;
+  } else if (auditState === 'timed_out') {
+    progress = WWD_RA_AUDIT_TIMEOUT_NOTE_;
+    progressKind = 'fail';
+  } else if (auditState === 'running') {
     progress = restaurantAuditRunningLabel_(row.auditOverall, row.auditItemCount != null ? row.auditItemCount : row.auditPhotoCount);
   } else if (auditState === 'failed') {
     var failReason = String((row.auditOverall && row.auditOverall.reason) || '').trim();
@@ -12559,6 +12570,27 @@ function restaurantAuditRowHtml_(row, index){
 
 var WWD_RA_AUDIT_POLL_MS = 10000;
 var WWD_RA_AUDIT_TIMEOUT_MS = 15 * 60 * 1000;
+/* v96：Audit Bot 對測試列／不在範圍的送件寫「失敗／不符」結果，理由以「未稽核：」開頭 → 按鈕主標籤顯示「稽核失敗」，不算真正的稽核失敗。 */
+var WWD_RA_NOT_AUDITED_PREFIX_ = '未稽核：';
+var WWD_RA_AUDIT_FAILED_LABEL_ = '稽核失敗';   // v96（Todd 12/10 4:42 PM）：「未稽核：」結果與 15 分鐘逾時，按鈕主標籤一律「稽核失敗」
+var WWD_RA_AUDIT_TIMEOUT_NOTE_ = '逾時，請通知 Audit Bot';
+function restaurantAuditNotAuditedReason_(input){
+  if (!input) return '';
+  if (input.notAuditedReason && String(input.notAuditedReason).trim().indexOf(WWD_RA_NOT_AUDITED_PREFIX_) === 0) return String(input.notAuditedReason).trim();
+  var rows = [];
+  if (input.overall) rows.push(input.overall);
+  if (input.auditOverall) rows.push(input.auditOverall);
+  var lists = [input.photos, input.auditPhotos, input.auditResults];
+  for (var l = 0; l < lists.length; l++) {
+    var arr = lists[l];
+    if (arr && arr.length) for (var i = 0; i < arr.length; i++) rows.push(arr[i]);
+  }
+  for (var j = 0; j < rows.length; j++) {
+    var reason = String((rows[j] && rows[j].reason) || '').trim();
+    if (reason.indexOf(WWD_RA_NOT_AUDITED_PREFIX_) === 0) return reason;
+  }
+  return '';
+}
 var WWD_RA_AUDIT_WAIT_MS = 2 * 60 * 1000;
 var wwdRaAuditPolls_ = {};
 
@@ -12580,8 +12612,8 @@ function restaurantAuditXlbNoteHtml_(row){
 
 function restaurantAuditBotBtnHtml_(reportKey, state, progress, progressKind, checkKind){
   state = state || 'idle';
-  var label = state === 'ready' ? '查看稽核' : (state === 'loading' ? '稽核中' : '稽核');
-  var cls = 'wwd-ra-audit-btn' + (state === 'ready' ? ' is-ready' : '') + (state === 'loading' ? ' is-loading' : '');
+  var label = (state === 'not_audited' || state === 'timed_out') ? WWD_RA_AUDIT_FAILED_LABEL_ : (state === 'ready' ? '查看稽核' : (state === 'loading' ? '稽核中' : '稽核'));   // v96
+  var cls = 'wwd-ra-audit-btn' + (state === 'ready' ? ' is-ready' : '') + (state === 'loading' ? ' is-loading' : '') + (state === 'not_audited' ? ' is-not-audited' : '');
   var html = '<div class="wwd-ra-audit-side">';
   html += '<button type="button" class="' + cls + '" data-report-key="' + escapeHtml(reportKey || '') + '" data-check-type="' + escapeHtml(checkKind || '') + '" data-state="' + state + '" aria-label="' + escapeHtml(label) + '">';
   if (state === 'loading') html += '<span class="wwd-ra-atom" aria-hidden="true"><i></i><i></i><i></i><b></b></span>';
@@ -12644,10 +12676,12 @@ function setRestaurantAuditBtnState_(btn, state, progress, progressKind){
   var key = btn.getAttribute('data-report-key') || '';
   var ready = state === 'ready';
   var loading = state === 'loading';
+  var notAudited = state === 'not_audited';   // v96
   btn.setAttribute('data-state', state);
   btn.classList.toggle('is-ready', ready);
   btn.classList.toggle('is-loading', loading);
-  var label = ready ? '查看稽核' : (loading ? '稽核中' : '稽核');
+  btn.classList.toggle('is-not-audited', notAudited || state === 'timed_out');
+  var label = (notAudited || state === 'timed_out') ? WWD_RA_AUDIT_FAILED_LABEL_ : (ready ? '查看稽核' : (loading ? '稽核中' : '稽核'));
   btn.setAttribute('aria-label', label);
   btn.setAttribute('aria-busy', loading ? 'true' : 'false');
   var atom = '';
@@ -12661,7 +12695,9 @@ function setRestaurantAuditBtnState_(btn, state, progress, progressKind){
     rec = wwdRestaurantAuditRows_[i];
     if (rec && rec.reportKey === key) {
       rec.audited = ready;
-      if (ready) rec.auditState = rec.auditState === 'legacy_done' ? 'legacy_done' : 'done';
+      if (notAudited) rec.auditState = 'not_audited';   // v96
+      else if (state === 'timed_out') rec.auditState = 'timed_out';   // v96：重新渲染時不再自動恢復輪詢
+      else if (ready) rec.auditState = rec.auditState === 'legacy_done' ? 'legacy_done' : 'done';
       else if (loading) rec.auditState = rec.auditState === 'running' ? 'running' : 'running';
     }
   }
@@ -12693,6 +12729,7 @@ function rememberRestaurantAuditStatus_(key, res){
     rec = wwdRestaurantAuditRows_[i];
     if (!rec || rec.reportKey !== key) continue;
     rec.auditState = (res && res.state) || rec.auditState;
+    if (res && (res.state === 'not_audited' || restaurantAuditNotAuditedReason_(res))) rec.auditState = 'not_audited';   // v96
     rec.audited = rec.auditState === 'done' || rec.auditState === 'legacy_done' || rec.auditState === 'failed';
     rec.auditOverall = res && res.overall ? res.overall : rec.auditOverall;
     rec.auditPhotos = res && res.photos ? res.photos : rec.auditPhotos;
@@ -12703,6 +12740,14 @@ function rememberRestaurantAuditStatus_(key, res){
 
 function applyRestaurantAuditPollStatus_(btn, key, res, started){
   var state = (res && res.state) || 'none';
+  var notAuditedReason = restaurantAuditNotAuditedReason_(res);   // v96：任何「未稽核：」結果 → 停止輪詢
+  if (state === 'not_audited' || notAuditedReason) {
+    stopRestaurantAuditPoll_(key);
+    rememberRestaurantAuditStatus_(key, res);
+    setRestaurantAuditBtnState_(btn, 'not_audited', notAuditedReason, 'fail');
+    flashRestaurantAuditMsg_('');
+    return true;
+  }
   if (state === 'done' || state === 'legacy_done') {
     stopRestaurantAuditPoll_(key);
     rememberRestaurantAuditStatus_(key, res);
@@ -12734,7 +12779,7 @@ function onRestaurantAuditBotBtn_(btn){
   var key = btn.getAttribute('data-report-key') || '';
   var state = btn.getAttribute('data-state') || 'idle';
   if (state === 'loading') return;
-  if (state === 'ready') {
+  if (state === 'ready' || state === 'not_audited') {   // v96：未稽核列按下去只看理由，不重送稽核
     openRestaurantAuditBot_(key, null, btn.getAttribute('data-check-type') || '');
     return;
   }
@@ -12749,6 +12794,10 @@ function onRestaurantAuditBotBtn_(btn){
     if (!res || res.ok === false) {
       setRestaurantAuditBtnState_(btn, 'idle');
       flashRestaurantAuditMsg_((res && res.reason) ? res.reason : '無法開始稽核');
+      return;
+    }
+    if (res.state === 'not_audited') {   // v96：伺服器已有「未稽核：」結果，不再輪詢
+      applyRestaurantAuditPollStatus_(btn, key, res, Date.now());
       return;
     }
     if (res.running && res.state === 'running') {
@@ -12769,9 +12818,9 @@ function startRestaurantAuditPoll_(btn, key, checkType){
     if (!wwdRaAuditPolls_[key]) return;
     if (Date.now() - started >= WWD_RA_AUDIT_TIMEOUT_MS) {
       stopRestaurantAuditPoll_(key);
-      setRestaurantAuditBtnState_(btn, 'idle');
-      flashRestaurantAuditMsg_('稽核逾時，請稍後再試');
-      setRestaurantAuditProgress_(btn, '稽核逾時，請稍後再試', 'fail');
+      setRestaurantAuditBtnState_(btn, 'timed_out');   // v96：主標籤「稽核失敗」，下面小字「逾時，請通知 Audit Bot」
+      flashRestaurantAuditMsg_('');
+      setRestaurantAuditProgress_(btn, WWD_RA_AUDIT_TIMEOUT_NOTE_, 'fail');
       return;
     }
     runServer_('getAuditStatusForReport', [wwdToken, key, kind], function(res){
@@ -12781,9 +12830,9 @@ function startRestaurantAuditPoll_(btn, key, checkType){
       }
       if (Date.now() - started >= WWD_RA_AUDIT_TIMEOUT_MS) {
         stopRestaurantAuditPoll_(key);
-        setRestaurantAuditBtnState_(btn, 'idle');
-        flashRestaurantAuditMsg_('稽核逾時，請稍後再試');
-        setRestaurantAuditProgress_(btn, '稽核逾時，請稍後再試', 'fail');
+        setRestaurantAuditBtnState_(btn, 'timed_out');   // v96
+        flashRestaurantAuditMsg_('');
+        setRestaurantAuditProgress_(btn, WWD_RA_AUDIT_TIMEOUT_NOTE_, 'fail');
       }
     }, function(){});
   }
@@ -12847,6 +12896,11 @@ function openRestaurantAuditBot_(key, results, checkType){
     var html = '';
     if (isSample) html += '<p class="wwd-ra-detail-sample">此為範例資料，非正式稽核紀錄</p>';
     var photos = pack.photos || [];
+    var notAuditedReason = restaurantAuditNotAuditedReason_(pack);   // v96
+    if (notAuditedReason) {
+      html += '<div class="wwd-ra-not-audited-banner"><p style="margin:0">' + escapeHtml(WWD_RA_AUDIT_FAILED_LABEL_) + '</p>';
+      html += '<p class="wwd-audit-reason" style="margin:4px 0 0;font-weight:400"><span class="wwd-audit-k">理由：</span>' + escapeHtml(notAuditedReason) + '</p></div>';
+    }
     if (!pack.overall && !photos.length) {
       html += '<p class="wwd-ra-status is-empty">尚無稽核結果</p>';
     } else {
