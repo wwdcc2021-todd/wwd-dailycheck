@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v102">
+<meta name="wwd-standalone" content="v103">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v102"></script>
+<script src="config.js?v=v103"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -27,7 +27,7 @@ body{font-family:-apple-system,Helvetica,Arial,"PingFang TC","Noto Sans TC","Not
 :focus-visible{outline:3px solid #d29812;outline-offset:2px}
 .pbtn{display:inline-block;background:#fff;color:#1f4e79;font-size:13px;line-height:18px;font-weight:bold;padding:4px 8px;border-radius:6px;border:0;text-decoration:none;cursor:pointer}
 
-.wwd-gate-screen{position:fixed;top:0;left:0;right:0;bottom:var(--wwd-version-gap);z-index:2400;background:#f4f6f8;overflow:auto;-webkit-overflow-scrolling:touch;padding:24px 16px}
+.wwd-gate-screen{position:fixed;top:0;left:0;right:0;bottom:var(--wwd-version-gap);z-index:2400;background:#f4f6f8;overflow:auto;padding:24px 16px}
 .wwd-gate-card{max-width:440px;margin:6vh auto 24px;background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 12px #0002}
 .wwd-gate-card h1{font-size:22px;line-height:1.3;color:#1f4e79;margin:12px 0 8px}
 .wwd-gate-sub{color:#536579;font-size:13px;margin:0 0 16px;line-height:1.45}
@@ -114,8 +114,8 @@ body.wwd-photo-open #wwd-lang-toggle,body.wwd-summary-open #wwd-lang-toggle{disp
 /* v32h field styling lives at the end of this stylesheet so it wins over later page rules */
 /* v32f wwd-sticky-bar: title/control bar stays put; only the data area scrolls */
 /* v41: the title bar is a non-scrolling flex child; only .wwd-check-wrap scrolls (no position:sticky inside a fixed overflow:auto box - iOS Safari bug) */
-.wwd-gate-screen.wwd-sticky-page{padding:0 var(--wwd-sar) 0 var(--wwd-sal);display:flex;flex-direction:column;overflow:hidden;-webkit-overflow-scrolling:auto;box-sizing:border-box}
-.wwd-sticky-bar{position:relative;top:auto;flex:0 0 auto;max-height:55%;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:50;background:#f6f7f9;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.wwd-gate-screen.wwd-sticky-page{padding:0 var(--wwd-sar) 0 var(--wwd-sal);display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
+.wwd-sticky-bar{position:relative;top:auto;flex:0 0 auto;max-height:55%;overflow-y:auto;z-index:50;background:#f6f7f9;}
 /* v44: viewport-fit=cover (Login.html line 5) makes the fixed .wwd-gate-screen start at y=0, under the
    iPhone status bar / Dynamic Island. Login and home already pad with var(--wwd-sat)
    (rule at #wwd-login-screen,#wwd-home-screen). Sticky pages zeroed padding-top, so a short title
@@ -318,7 +318,7 @@ body.wwd-photo-open #wwd-lang-toggle,body.wwd-summary-open #wwd-lang-toggle{disp
 #wwd-restaurant-audit-bot .wwd-ra-detail-head{flex:0 0 auto;background:#1f4e79;color:#fff;padding:12px 16px 14px}
 #wwd-restaurant-audit-bot .wwd-ra-detail-head h2{margin:0;font-size:18px;line-height:1.35;color:#fff}
 #wwd-restaurant-audit-bot .wwd-ra-detail-kicker{margin:0 0 4px;font-size:12px;opacity:.9;letter-spacing:.06em}
-#wwd-restaurant-audit-bot .wwd-ra-detail-body{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 16px}
+#wwd-restaurant-audit-bot .wwd-ra-detail-body{flex:1 1 auto;overflow:auto;padding:12px 12px 16px}
 #wwd-restaurant-audit-bot .wwd-ra-detail-foot{flex:0 0 auto;padding:10px 12px 16px;background:#fff;box-shadow:0 -1px 4px #0001}
 #wwd-restaurant-audit-bot-close{width:100%;min-height:48px;margin:0;background:#1f4e79;color:#fff;border:0;border-radius:10px;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
 #wwd-restaurant-audit-bot .wwd-audit-list{--wwd-font-scale:1.5}
@@ -349,7 +349,7 @@ body.wwd-photo-open #wwd-lang-toggle,body.wwd-summary-open #wwd-lang-toggle{disp
 #wwd-restaurant-audit-detail .wwd-ra-detail-head{flex:0 0 auto;background:#1f4e79;color:#fff;padding:12px 16px 14px}
 #wwd-restaurant-audit-detail .wwd-ra-detail-head h2{margin:0;font-size:18px;line-height:1.35;color:#fff}
 #wwd-restaurant-audit-detail .wwd-ra-detail-kicker{margin:0 0 4px;font-size:12px;opacity:.9;letter-spacing:.06em}
-#wwd-restaurant-audit-detail .wwd-ra-detail-body{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 16px}
+#wwd-restaurant-audit-detail .wwd-ra-detail-body{flex:1 1 auto;overflow:auto;padding:12px 12px 16px}
 #wwd-restaurant-audit-detail .wwd-ra-detail-foot{flex:0 0 auto;padding:10px 12px 16px;background:#fff;box-shadow:0 -1px 4px #0001}
 #wwd-restaurant-audit-detail-close{width:100%;min-height:48px;margin:0;background:#1f4e79;color:#fff;border:0;border-radius:10px;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
 .wwd-ra-detail-sample{margin:0 0 12px;padding:8px 12px;border-radius:8px;background:#fff6d8;color:#8a5a00;font-size:13px;font-weight:700;text-align:center}
@@ -396,7 +396,7 @@ body.wwd-photo-open #wwd-lang-toggle,body.wwd-summary-open #wwd-lang-toggle{disp
 .wwd-weekly-counts,.wwd-weekly-repeats{margin:4px 0 0;font-size:13px;color:#536579;line-height:1.45}
 .wwd-dash-flags{margin:0;padding:0;list-style:none;color:#a12626;font-weight:700;line-height:1.5}
 .wwd-dash-flags li{margin:0 0 6px}
-.wwd-dash-table-wrap{overflow:auto;-webkit-overflow-scrolling:touch}
+.wwd-dash-table-wrap{overflow:auto;}
 .wwd-dash-table{width:100%;border-collapse:collapse;font-size:13px}
 .wwd-dash-table th,.wwd-dash-table td{border:1px solid #d5e0ea;padding:6px 8px;text-align:center;vertical-align:middle}
 .wwd-dash-table th{background:#1f4e79;color:#fff;font-weight:700}
@@ -413,7 +413,7 @@ body.wwd-photo-open #wwd-lang-toggle,body.wwd-summary-open #wwd-lang-toggle{disp
 #wwd-dashboard-detail .wwd-ra-detail-head{flex:0 0 auto;background:#1f4e79;color:#fff;padding:12px 16px 14px}
 #wwd-dashboard-detail .wwd-ra-detail-head h2{margin:0;font-size:18px;line-height:1.35;color:#fff}
 #wwd-dashboard-detail .wwd-ra-detail-kicker{margin:0 0 4px;font-size:12px;opacity:.9;letter-spacing:.06em}
-#wwd-dashboard-detail .wwd-ra-detail-body{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px}
+#wwd-dashboard-detail .wwd-ra-detail-body{flex:1 1 auto;overflow:auto;padding:12px}
 #wwd-dashboard-detail .wwd-ra-detail-foot{flex:0 0 auto;padding:10px 12px 16px;background:#fff;box-shadow:0 -1px 4px #0001}
 #wwd-dashboard-detail-close{width:100%;min-height:48px;margin:0;background:#1f4e79;color:#fff;border:0;border-radius:10px;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
 #wwd-dashboard-detail .wwd-audit-list{--wwd-font-scale:1.5}
@@ -453,7 +453,7 @@ body.wwd-photo-open #wwd-lang-toggle,body.wwd-summary-open #wwd-lang-toggle{disp
 #wwd-audit-verdict-modal .wwd-ra-detail-kicker{margin:0 0 4px;font-size:12px;opacity:.9;letter-spacing:.06em}
 #wwd-audit-verdict-close{flex:0 0 auto;min-height:36px;margin:0;padding:6px 12px;border:1px solid rgba(255,255,255,.45);border-radius:8px;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 body.wwd-verdict-open #wwd-lang-toggle{display:none!important}
-#wwd-audit-verdict-body{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 16px}
+#wwd-audit-verdict-body{flex:1 1 auto;overflow:auto;padding:12px 12px 16px}
 #wwd-audit-verdict-foot{flex:0 0 auto;padding:10px 12px calc(12px + var(--wwd-sab));background:#fff;box-shadow:0 -1px 4px #0001}
 #wwd-audit-verdict-status{margin:0 0 8px;font-size:13px;line-height:1.45;color:#536579;font-weight:700;text-align:center}
 #wwd-audit-verdict-status.is-error{color:#a12626}
@@ -658,6 +658,9 @@ body.wwd-verdict-open #wwd-restaurant-audit-screen{overflow:hidden}
 .wwd-nc-row[hidden]{display:none!important}
 .wwd-nc-date-note{margin-top:6px;color:#b71c1c;font-size:13px;font-weight:700;line-height:1.35}
 .wwd-nc-date-note[hidden]{display:none!important}
+/* v103（Todd 12/10 電話）：Totals Report 只能確認／送出「當天（芝加哥）」的營業日；過去或未來日期僅供檢視 */
+.wwd-nc-viewonly-note{margin:10px 0 0;padding:8px 10px;border-radius:8px;background:#fff4e5;border:1px solid #f0c27b;color:#7a4b00;font-size:14px;font-weight:700;line-height:1.4}
+.wwd-nc-viewonly-note[hidden]{display:none!important}
 /* v69：紅框（同 .is-report-changed 的 #b71c1c）：Number of Void／Total Void（唯讀）與 Cash Tips（可改） */
 .wwd-money input.wwd-nc-redbox{border:2px solid #b71c1c;box-shadow:0 0 0 1px #b71c1c;border-radius:6px}
 .wwd-money input.wwd-nc-redbox[readonly]{background:#fff5f5;cursor:not-allowed;-webkit-text-fill-color:currentColor;opacity:1}
@@ -1046,7 +1049,7 @@ body.wwd-view-check #wwd-lang-toggle .wwd-lang-opt.active{background:#fff;color:
 .wwd-mt-card select:disabled{background:#f1f3f5;color:#5f7183}
 .wwd-mt-tools{display:flex;gap:8px;margin:0 0 6px}
 .wwd-mt-link{border:0;background:none;color:#1f4e79;font:inherit;font-size:14px;font-weight:700;padding:6px 4px;min-height:36px;cursor:pointer;text-decoration:underline}
-.wwd-mt-people{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;max-height:300px;overflow:auto;-webkit-overflow-scrolling:touch}
+.wwd-mt-people{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;max-height:300px;overflow:auto;}
 .wwd-mt-card label.wwd-mt-person,.wwd-mt-person{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:2px 6px;border-radius:8px;font-size:15px;font-weight:400;color:#14324f;cursor:pointer}
 .wwd-mt-person:hover{background:#eef6ff}
 .wwd-mt-person input{width:22px;height:22px;flex:0 0 22px;margin:0;min-height:0;accent-color:#1f4e79}
@@ -1056,7 +1059,7 @@ body.wwd-view-check #wwd-lang-toggle .wwd-lang-opt.active{background:#fff;color:
 .wwd-mt-att-row{display:flex;gap:8px;align-items:stretch}
 .wwd-mt-att-row input{flex:1 1 auto;min-width:0}
 .wwd-mt-att-pick{flex:0 0 auto;min-height:44px;padding:0 14px;border:1px solid #9bb6ce;border-radius:10px;background:#edf5ff;color:#1f4e79;font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
-.wwd-mt-att-box{max-height:86vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.wwd-mt-att-box{max-height:86vh;overflow:auto;}
 .wwd-mt-modal>div.wwd-mt-att-box{max-width:440px}
 .wwd-mt-att-box h2{margin:0 0 8px;font-size:18px;color:#14324f}
 .wwd-mt-att-box label.wwd-mt-att-lbl{display:block;margin:10px 0 4px;font-size:15px;font-weight:700;color:#14324f}
@@ -1095,7 +1098,7 @@ body.wwd-view-check #wwd-lang-toggle .wwd-lang-opt.active{background:#fff;color:
 /* v39 即時字幕：唯讀顯示區（div，不是輸入框；固定最大高度、可上下捲動） */
 .wwd-mt-cap{margin-top:14px}
 .wwd-mt-cap-title{margin:0 0 6px;font-size:16px;font-weight:800;color:#14324f}
-.wwd-mt-cap-box{max-height:180px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #cfd9e3;border-radius:8px;background:#f7fafc;padding:10px 12px;font-size:17px;line-height:1.55;color:#14324f;white-space:pre-wrap;word-break:break-word;cursor:default;caret-color:transparent}
+.wwd-mt-cap-box{max-height:180px;overflow-y:auto;overscroll-behavior:contain;border:1px solid #cfd9e3;border-radius:8px;background:#f7fafc;padding:10px 12px;font-size:17px;line-height:1.55;color:#14324f;white-space:pre-wrap;word-break:break-word;cursor:default;caret-color:transparent}
 .wwd-mt-cap-final>span{display:inline}
 .wwd-mt-cap-interim{color:#8a97a5}
 .wwd-mt-cap-ph{color:#8a97a5}
@@ -1148,7 +1151,7 @@ body.wwd-view-check #wwd-lang-toggle .wwd-lang-opt.active{background:#fff;color:
 .wwd-mt-doc-bar h2{margin:0;flex:1 1 auto;min-width:0;font-size:17px;font-weight:700;color:#14324f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wwd-mt-doc-close{flex:0 0 auto;min-height:44px;min-width:56px;padding:0 6px;border:0;background:transparent;color:#007aff;font-size:17px;font-weight:600;cursor:pointer}
 .wwd-mt-doc-sub{flex:0 0 auto;margin:0;padding:8px calc(16px + var(--wwd-sar)) 0 calc(16px + var(--wwd-sal));font-size:13px;color:#5f7183}
-.wwd-mt-doc-body{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px calc(16px + var(--wwd-sar)) calc(18px + var(--wwd-sab)) calc(16px + var(--wwd-sal));font-size:16px;line-height:1.6;color:#14324f;white-space:pre-wrap;overflow-wrap:anywhere;outline:none}
+.wwd-mt-doc-body{flex:1 1 auto;overflow:auto;padding:12px calc(16px + var(--wwd-sar)) calc(18px + var(--wwd-sab)) calc(16px + var(--wwd-sal));font-size:16px;line-height:1.6;color:#14324f;white-space:pre-wrap;overflow-wrap:anywhere;outline:none}
 .wwd-mt-doc-body.is-msg{color:#5f7183;white-space:normal}
 .wwd-mt-doc-body.is-err{color:#8a1c1c;font-weight:700;white-space:normal}
 button.wwd-mt-doclink{border:0;background:transparent;padding:0;margin:0;color:#1f4e79;font-weight:700;font-size:15px;text-align:left;text-decoration:underline;cursor:pointer;min-height:32px;font-family:inherit}
@@ -1156,7 +1159,7 @@ button.wwd-mt-doclink{border:0;background:transparent;padding:0;margin:0;color:#
 .wwd-mt-links button.wwd-mt-audlink{min-height:44px}
 .wwd-mt-rlinks button.wwd-mt-audlink{min-height:44px}
 /* v69：app 內音檔播放器（跟 #wwd-mt-doc 同一種全螢幕視窗）。所有可點的都 ≥ 44 px。 */
-.wwd-mt-aud-body{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px calc(16px + var(--wwd-sar)) calc(18px + var(--wwd-sab)) calc(16px + var(--wwd-sal));color:#14324f;outline:none}
+.wwd-mt-aud-body{flex:1 1 auto;overflow:auto;padding:14px calc(16px + var(--wwd-sar)) calc(18px + var(--wwd-sab)) calc(16px + var(--wwd-sal));color:#14324f;outline:none}
 .wwd-mt-aud-msg{margin:0 0 12px;font-size:16px;line-height:1.5;color:#5f7183}
 .wwd-mt-aud-msg[hidden]{display:none}
 .wwd-mt-aud-msg.is-err{color:#8a1c1c;font-weight:700}
@@ -1329,7 +1332,7 @@ button.wwd-mt-doclink:disabled,button.wwd-mt-doclink.is-disabled{color:#9aa5b1;t
 }
 /* ===== v41 iPhone layout fix (appended last so it wins) ===== */
 /* 1. only the content area scrolls; wrap is centred with padding so the scrollbar sits at the window edge */
-.wwd-gate-screen.wwd-sticky-page>.wwd-check-wrap{flex:1 1 auto;min-height:0;box-sizing:border-box;width:100%;max-width:none!important;margin:0!important;padding-left:max(12px,calc((100% - var(--wwd-wrap-max,720px))/2))!important;padding-right:max(12px,calc((100% - var(--wwd-wrap-max,720px))/2))!important;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.wwd-gate-screen.wwd-sticky-page>.wwd-check-wrap{flex:1 1 auto;min-height:0;box-sizing:border-box;width:100%;max-width:none!important;margin:0!important;padding-left:max(12px,calc((100% - var(--wwd-wrap-max,720px))/2))!important;padding-right:max(12px,calc((100% - var(--wwd-wrap-max,720px))/2))!important;overflow:auto;overscroll-behavior:contain}
 #wwd-mt-screen{--wwd-wrap-max:640px}
 #wwd-checkin-screen,#wwd-records-screen{--wwd-wrap-max:760px}
 /* 2. language toggle lives inside the login/home screen (top row) or inside the title bar; never fixed on the viewport */
@@ -1652,7 +1655,7 @@ body.wwd-view-login>#wwd-test-exit-row{display:none!important}
 #wwd-records-report{position:absolute;inset:0;z-index:80;background:#f6f7f9;display:flex;flex-direction:column;min-height:0}
 #wwd-records-report[hidden]{display:none!important}
 #wwd-records-report .wwd-check-header{flex:0 0 auto}
-#wwd-records-report-scroll{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 12px calc(28px + var(--wwd-sab));max-width:760px;margin:0 auto;width:100%;box-sizing:border-box}
+#wwd-records-report-scroll{flex:1 1 auto;overflow:auto;padding:12px 12px calc(28px + var(--wwd-sab));max-width:760px;margin:0 auto;width:100%;box-sizing:border-box}
 .wwd-coll-empty{margin:36px 16px;padding:28px 16px;text-align:center;background:#fff;border-radius:12px;box-shadow:0 1px 3px #0002;font-size:16px;font-weight:700;color:#1f4e79}
 .wwd-coll-sec{margin:0 0 16px}
 .wwd-coll-sec h2{margin:0 0 8px;font-size:16px;color:#1f4e79}
@@ -1810,7 +1813,7 @@ html,body{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;he
 #wwd-restaurant-audit-bot .wwd-ra-detail-body,#wwd-restaurant-audit-detail .wwd-ra-detail-body,#wwd-dashboard-detail .wwd-ra-detail-body,#wwd-audit-verdict-body,
 .wwd-summary-dialog,.wwd-nc-drive-pdf-dialog,.wwd-nc-roster-dialog,.wwd-nc-leave-dialog,.wwd-tips-period-dialog,
 .wwd-mt-people,.wwd-mt-att-box,.wwd-mt-doc-body,.wwd-mt-aud-body,.wwd-dash-table-wrap,.wwd-v56-toast,#wwd-login-timing{
-overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+overscroll-behavior:contain;}
 /* 照片檢視器不捲動：整個吃掉手勢的捲動，不傳給外層（左右滑換照片仍由原本的 touchend 處理） */
 #wwd-photo-lightbox{overscroll-behavior:none}
 textarea{overscroll-behavior:contain}
@@ -1922,10 +1925,17 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 #wwd-restaurant-audit-list .wwd-ra-row:has(.wwd-ra-del-wrap) .wwd-ra-row-top{padding-right:24px}
 .wwd-v101-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 /* ===== end v101 ===== */
+/* ===== v103（Todd 12/10 電話）：v101 的順暢捲動套到「每一頁」=====
+   - 所有 -webkit-overflow-scrolling（舊式慣性捲動）、backface-visibility 合成層全部拿掉，捲動完全交給瀏覽器原生；
+   - 毛玻璃（backdrop-filter）整頁一律關掉（v101 只關底部列），改不透明底色；
+   - 每個會捲動的區塊都只能上下捲、不把回彈傳出去。 */
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.wwd-gate-screen,.wwd-check-wrap,.wwd-mt-cap-box,.wwd-v47-sheet,.wwd-sticky-bar,.wwd-ra-detail-body,#wwd-restaurant-audit-list,#wwd-records-report-scroll,#wwd-home-screen{overscroll-behavior-y:contain}
+/* ===== end v103 scroll ===== */
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v102 · 2026-12-10</p>
+<p id="wwd-app-version">版本 v103 · 2026-12-10</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -1975,7 +1985,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v102</p>
+      <p class="wwd-app-version" id="wwd-login-version">v103</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2625,6 +2635,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
       <p id="wwd-nc-share-msg" hidden></p>
       <div id="wwd-nc-share-table-wrap"></div>
       <button type="button" class="wwd-nc-add-server" id="wwd-nc-add-server" data-i18n-en="+ Add server" data-i18n-es="+ Agregar mesero">＋新增服務生</button>
+      <p class="wwd-nc-viewonly-note" id="wwd-nc-viewonly-note" role="status" hidden data-i18n-skip></p>
       <div class="wwd-nc-lock-actions" id="wwd-nc-lock-actions">
         <button type="button" class="wwd-nc-confirm-all" id="wwd-nc-confirm-all" data-i18n-en="Confirm" data-i18n-es="Confirmar">確認</button>
         <button type="button" class="wwd-nc-unlock-all" id="wwd-nc-unlock-all" hidden data-i18n-en="Edit again" data-i18n-es="Editar de nuevo">重新修改</button>
@@ -2660,6 +2671,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     </section>
 
     <div class="wwd-check-actions">
+      <p class="wwd-nc-viewonly-note" id="wwd-nc-viewonly-note2" role="status" hidden data-i18n-skip></p>
       <button type="button" class="wwd-nc-submit" id="wwd-nc-submit" data-i18n-en="Submit Totals Report" data-i18n-es="Enviar Totals Report">送出 Totals Report</button>
       <p id="wwd-nc-status" role="status"></p>
     </div>
@@ -8514,6 +8526,7 @@ function closeNightlyShareTypeMenus_(exceptWrap){
     var menu = menus[i];
     var wrap = menu.parentNode;
     if (exceptWrap && wrap === exceptWrap) continue;
+    if (menu.hidden && !(wrap && wrap.classList && wrap.classList.contains('is-open')) && !menu.style.position) continue;   // v103：沒開著就不碰 DOM（每次手指一碰就改屬性會讓分頁列／版本字重算）
     menu.hidden = true;
     menu.style.position = '';
     menu.style.top = '';
@@ -8525,7 +8538,7 @@ function closeNightlyShareTypeMenus_(exceptWrap){
   for (i = 0; i < btns.length; i++) {
     var wrapB = btns[i].parentNode;
     if (exceptWrap && wrapB === exceptWrap) continue;
-    btns[i].setAttribute('aria-expanded', 'false');
+    if (btns[i].getAttribute('aria-expanded') !== 'false') btns[i].setAttribute('aria-expanded', 'false');   // v103：值沒變就不寫
   }
 }
 
@@ -8607,7 +8620,7 @@ function bindNightlyShareTypeMenuChrome_(){
   });
   var screen = document.getElementById('wwd-nightly-closing-screen');
   if (screen) {
-    screen.addEventListener('scroll', function(){ closeNightlyShareTypeMenus_(); }, { passive: true });
+    screen.addEventListener('scroll', function(){ if (document.querySelector('.wwd-nc-share-type-menu:not([hidden])')) closeNightlyShareTypeMenus_(); }, { passive: true });   // v103：捲動時沒有開著的選單就什麼都不做
   }
 }
 
@@ -9087,14 +9100,16 @@ function applyNightlyClosingLockUi_(){
   var confirmBtn = document.getElementById('wwd-nc-confirm-all');
   var unlockBtn = document.getElementById('wwd-nc-unlock-all');
   var banner = document.getElementById('wwd-nc-lock-banner');
-  if (confirmBtn) confirmBtn.hidden = locked;
+  if (confirmBtn) confirmBtn.hidden = locked || nightlyViewOnly_();   // v103：非當天 → 不能確認
   if (unlockBtn) unlockBtn.hidden = !locked;
   if (banner) banner.hidden = !locked;
   applyNightlyGrayControls_();
+  nightlyViewOnlyApply_();   // v103
 }
 
 function confirmNightlyClosingLock_(){
   if (wwdNcClosingLocked_) return;
+  if (nightlyViewOnly_()) { nightlyViewOnlyApply_(); setNightlyShareMsg_(nightlyViewOnlyText_(), true); return; }   // v103
   var fig = computeNightlyClosingFigures_();
   var err = nightlyShareValidationError_(fig.net, true);
   if (err) {
@@ -9410,6 +9425,7 @@ function applyNightlyReportMeta_(res){
   setNightlyReportFieldChanged_(storeEl, 'wwd-nc-store-changed', storeChanged);
   setNightlyReportFieldChanged_(dateEl, 'wwd-nc-date-changed', dateChanged);
   paintNightlyReportMetaNote_(notes, hasError || storeChanged || dateChanged);
+  nightlyViewOnlyApply_();   // v103：報表日期帶進表單後重新判斷「當天／過去」
   if (storeApplied && !dateApplied && typeof onNightlyClosingDateChange_ === 'function') {
     onNightlyClosingDateChange_();
   }
@@ -10055,6 +10071,36 @@ function nightlyTodayYmd_(){
   if (typeof chicagoTodayYmd_ === 'function') return chicagoTodayYmd_();
   return '';
 }
+/* ===== v103（Todd 12/10 電話）：只能確認／送出「當天」的 Totals Report =====
+ * 表單上的營業日（#wwd-nc-date）不是今天（芝加哥）→ 整頁只供檢視：「確認」鈕隱藏、「送出」鈕灰掉並顯示一行說明。分析、看數字照舊。
+ * 伺服端另外擋（submitNightlyClosing → DATE_NOT_TODAY），前端繞不過。 */
+function nightlyViewOnlyText_(){
+  var d = document.getElementById('wwd-nc-date');
+  var v = d ? String(d.value || '').trim() : '';
+  var t = nightlyTodayYmd_();
+  if (v && t && v > t) return wwdT('只能確認當天報表，未來日期不能確認或送出', "Only today's report can be confirmed; future dates cannot be confirmed or submitted", 'Solo se puede confirmar el reporte de hoy; no se pueden confirmar ni enviar fechas futuras');
+  return wwdT('只能確認當天報表，過去日期僅供檢視', "Only today's report can be confirmed; past dates are view-only", 'Solo se puede confirmar el reporte de hoy; las fechas pasadas son solo de consulta');
+}
+function nightlyViewOnly_(){
+  var d = document.getElementById('wwd-nc-date');
+  var v = d ? String(d.value || '').trim() : '';
+  var t = nightlyTodayYmd_();
+  return !!(v && t && v !== t);
+}
+function nightlyViewOnlyApply_(){
+  var vo = nightlyViewOnly_();
+  var txt = vo ? nightlyViewOnlyText_() : '';
+  ['wwd-nc-viewonly-note', 'wwd-nc-viewonly-note2'].forEach(function(id){
+    var n = document.getElementById(id);
+    if (!n) return;
+    n.hidden = !vo;
+    if (n.textContent !== txt) n.textContent = txt;
+  });
+  var confirmBtn = document.getElementById('wwd-nc-confirm-all');
+  if (confirmBtn) confirmBtn.hidden = vo || !!wwdNcClosingLocked_;
+  var sub = document.getElementById('wwd-nc-submit');
+  if (sub) { if (vo) sub.disabled = true; else if (!wwdNcBusy) sub.disabled = false; }
+}
 function nightlyTestDate_(){
   var el = document.getElementById('wwd-nc-test-date');
   var today = nightlyTodayYmd_();
@@ -10066,6 +10112,7 @@ function nightlySyncFormDateFromTest_(){
   var form = document.getElementById('wwd-nc-date');
   var d = nightlyTestDate_();
   if (form && d) form.value = d;
+  nightlyViewOnlyApply_();   // v103
 }
 function nightlyPrepareTestDate_(){
   var el = document.getElementById('wwd-nc-test-date');
@@ -10082,6 +10129,9 @@ function nightlyPrepareTestDate_(){
   nightlyDateNoteShow_(false);
   nightlySyncFormDateFromTest_();
 }
+
+document.addEventListener('change', function(e){ var t = e && e.target; if (t && (t.id === 'wwd-nc-date' || t.id === 'wwd-nc-test-date')) nightlyViewOnlyApply_(); });   // v103
+document.addEventListener('input', function(e){ var t = e && e.target; if (t && t.id === 'wwd-nc-date') nightlyViewOnlyApply_(); });   // v103
 
 /* ===== v69（Todd 12/6 23:13）：測試模式日期：這家店這一天「已經送出過報表」的日期不能選 =====
  * <input type=date> 不能把單一天灰掉，所以改成：換日期時問伺服器（checkNightlyDateSubmitted，只讀），
@@ -10114,6 +10164,7 @@ function nightlyLeaveTestDate_(){
   var today = nightlyTodayYmd_();
   var form = document.getElementById('wwd-nc-date');
   if (form && today) form.value = today;
+  nightlyViewOnlyApply_();   // v103
 }
 function nightlyOnTestDateChange_(){
   wwdNcTestDateUserSet_ = true;   // v69：使用者自己改了日期 → 這次進頁期間保留
@@ -12147,6 +12198,7 @@ function resetNightlyClosingForm_(){
 
 function submitNightlyClosing_(){
   if (wwdNcBusy) return;
+  if (nightlyViewOnly_()) { nightlyViewOnlyApply_(); setNightlyStatus_(nightlyViewOnlyText_(), true); return; }   // v103
   var errs = collectNightlyClosingClientErrors_();
   if (errs.length) {
     var first = paintNightlyItemErrors_(errs, true);
@@ -12177,6 +12229,7 @@ function submitNightlyClosing_(){
   function restore(){
     wwdNcBusy = false;
     if (btn) btn.disabled = false;
+    nightlyViewOnlyApply_();   // v103
   }
 
   function afterUploads(ok, msg){
@@ -20321,7 +20374,7 @@ function wwd47BottomInit_(){
   // tab bars are shown / hidden by mode (早上 / 小籠包夜間) after the view change; follow DOM changes cheaply
   if (typeof MutationObserver !== 'undefined') {
     var t = 0;
-    new MutationObserver(function(){ if (t) return; t = setTimeout(function(){ t = 0; wwd47PlaceVersion_(); }, 50); })
+    new MutationObserver(function(list){ if (t || !wwd103MutRelevant_(list)) return; t = setTimeout(function(){ t = 0; wwd47PlaceVersion_(); }, 50); })
       .observe(document.body, { attributes: true, attributeFilter: ['hidden', 'class'], childList: true, subtree: true });
   }
 }
@@ -20330,6 +20383,21 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
 /* ===== v48b（Todd 12/3 5:26 PM）：底部分頁列固定貼齊畫面底部 ===== */
 var WWD48_TABBARS_ = '.wwd-ios-tabbar,.wwd-ci-tabbar,.wwd-v46-tabbar';
+/* ===== v103（Todd 12/10 電話）：全部頁面都套用 v101 的順暢捲動 =====
+ * 底部分頁列／版本字的重算（wwd47PlaceVersion_、wwd48Update_）只在「畫面或分頁列本身」變動時才排程；
+ * 內容區裡的小變動（按鈕 class、選單 hidden…）不會再觸發重算。捲動本身不改 DOM → 捲動中重算 0 次。 */
+var wwd103VvKey_ = '';
+function wwd103MutRelevant_(list){
+  for (var i = 0; i < list.length; i++) {
+    var t = list[i].target;
+    if (!t || t.nodeType !== 1) return true;
+    if (t === document.body || t === document.documentElement) return true;
+    if (t.matches && t.matches('.wwd-gate-screen,.wwd-ios-tabbar,.wwd-ci-tabbar,.wwd-v46-tabbar,#wwd-app-version,#wwd-test-exit-row')) return true;
+    var p = t.parentElement;
+    if (p && p.matches && p.matches('.wwd-gate-screen,.wwd-ios-tabbar,.wwd-ci-tabbar,.wwd-v46-tabbar,.wwd-check-wrap,.wwd-home-card')) return true;
+  }
+  return false;
+}
 var wwd48FullH_ = 0, wwd48Width_ = 0, wwd48Timer_ = 0, wwd48Healed_ = 0;
 function wwd48Probe_(unit){
   var p = document.createElement('div');
@@ -20415,12 +20483,12 @@ function wwd48Init_(){
   window.addEventListener('pageshow', wwd48Schedule_);
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', wwd48Schedule_);
-    window.visualViewport.addEventListener('scroll', wwd48Schedule_);
+    window.visualViewport.addEventListener('scroll', function(){ var vv = window.visualViewport, k = Math.round(vv.offsetTop) + '|' + Math.round(vv.offsetLeft) + '|' + vv.scale; if (k === wwd103VvKey_) return; wwd103VvKey_ = k; wwd48Schedule_(); });   // v103：可見區域沒位移／縮放就不重算
   }
   document.addEventListener('focusin', wwd48Schedule_);
   document.addEventListener('focusout', function(){ setTimeout(wwd48Schedule_, 120); setTimeout(wwd48Schedule_, 500); });
   if (typeof MutationObserver !== 'undefined') {
-    new MutationObserver(wwd48Schedule_).observe(document.body, { attributes: true, attributeFilter: ['hidden', 'class', 'data-check-mode', 'data-v46-tab'], childList: true, subtree: true });
+    new MutationObserver(function(list){ if (wwd103MutRelevant_(list)) wwd48Schedule_(); }).observe(document.body, { attributes: true, attributeFilter: ['hidden', 'class', 'data-check-mode', 'data-v46-tab'], childList: true, subtree: true });
   }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wwd48Init_); else wwd48Init_();
