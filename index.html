@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v106">
+<meta name="wwd-standalone" content="v107">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v106"></script>
+<script src="config.js?v=v107"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1829,7 +1829,7 @@ overscroll-behavior:contain;}
 #wwd-a106-ref p{margin:2px 0;word-break:break-word}
 .wwd-a106-k{font-weight:700;color:#9fc3e6}
 #wwd-a105-panel{order:3;flex:0 0 auto;box-sizing:border-box;margin:8px 10px 8px;padding:10px 12px;background:#fff;color:#152330;border-radius:14px;text-align:left;touch-action:auto}
-#wwd-photo-lightbox.a105-open .wwd-photo-lightbox-nav,#wwd-photo-lightbox.a105-open .wwd-photo-lightbox-caption,#wwd-photo-lightbox.a105-open #wwd-a105-mic{display:none!important}
+#wwd-photo-lightbox.a105-open .wwd-photo-lightbox-caption,#wwd-photo-lightbox.a105-open #wwd-a105-mic{display:none!important}
 .wwd-a105-title{margin:0;font-size:15px;font-weight:800}
 .wwd-a105-item{margin:0 0 6px;font-size:12px;color:#536579;line-height:1.3}
 .wwd-a106-rec-row{display:flex;gap:10px;align-items:center;margin:0 0 6px}
@@ -1848,6 +1848,32 @@ overscroll-behavior:contain;}
 .wwd-v56-toast.wwd-a105-ok{background:#1e7d3a}
 .wwd-v56-toast.wwd-a105-top{top:calc(60px + var(--wwd-sat,0px));bottom:auto}
 /* ===== end v105／v106 css ===== */
+/* ===== v107（Todd 12/11 核准的設計圖）：稽核結果點照片 → 直接進 owner 錄音畫面。由上到下＝頂列（← 離開／稽核照片 n / N）→ 這張照片的 AI 原文＋分數 → 照片（縮小、可兩指放大到 5 倍、左右鍵或滑動換照片、圓點）→ 即時文字 → 麥克風＋「儲存筆記」並排。按下錄音後照片鎖定（箭頭隱藏、不能滑動／方向鍵換張，兩指放大照樣可用）。 ===== */
+#wwd-a107-bar{display:none}
+#wwd-photo-lightbox.a105-open #wwd-a107-bar{order:0;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;min-height:48px;margin:0 0 8px;padding:4px 10px;padding-top:calc(4px + var(--wwd-sat,0px));background:#1f4e79;color:#fff}
+#wwd-a107-exit{margin:0;min-height:40px;padding:6px 12px 6px 6px;border:0;border-radius:10px;background:transparent;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px}
+#wwd-a107-title{margin:0;font-size:16px;font-weight:700;white-space:nowrap}
+#wwd-photo-lightbox.wwd-photo-viewer.a105-open .wwd-photo-lightbox-box{padding-top:0}
+#wwd-photo-lightbox.a105-open #wwd-photo-lightbox-close{display:none!important}
+#wwd-photo-lightbox.a105-open .wwd-photo-lightbox-nav{display:block}
+#wwd-photo-lightbox.a105-open .wwd-photo-lightbox-nav[hidden],#wwd-photo-lightbox.a107-locked .wwd-photo-lightbox-nav{display:none!important}
+#wwd-photo-lightbox.a105-open #wwd-photo-stage{margin:0 10px;border-radius:10px;background:#000}
+#wwd-a107-dots{display:none}
+#wwd-photo-lightbox.a105-open #wwd-a107-dots{order:3;flex:0 0 auto;display:flex;justify-content:center;gap:7px;margin:6px 0 0;min-height:12px}
+#wwd-photo-lightbox.a105-open #wwd-a107-dots[hidden],#wwd-photo-lightbox.a107-locked #wwd-a107-dots{visibility:hidden}
+.wwd-a107-dot{width:10px;height:10px;border-radius:50%;border:1.5px solid #c9d6e2;box-sizing:border-box}
+.wwd-a107-dot.is-on{background:#fff;border-color:#fff}
+#wwd-a107-lock{position:absolute;top:8px;right:8px;z-index:4;margin:0;padding:4px 10px;border-radius:999px;background:#c0392b;color:#fff;font-size:13px;font-weight:700;pointer-events:none}
+#wwd-a107-lock[hidden]{display:none!important}
+#wwd-photo-lightbox.a105-open #wwd-a105-panel{order:4;margin:8px 10px calc(8px + var(--wwd-sab,0px))}
+.wwd-a107-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wwd-a107-actions{display:flex;gap:12px;align-items:center;margin-top:8px}
+#wwd-a105-rec{width:58px;height:58px;flex:0 0 58px;background:#e03b2f}
+#wwd-a105-rec.is-on{background:#c0392b}
+#wwd-a105-save{flex:1;min-height:40px;margin:0;padding:6px 10px;font:inherit;font-size:15px;font-weight:700;border-radius:10px;cursor:pointer;background:#2e7d32;color:#fff;border:0}
+#wwd-a105-save.is-empty{background:#9db3a3}
+#wwd-a105-status{margin:4px 0 0}
+/* ===== end v107 css ===== */
 textarea{overscroll-behavior:contain}
 /* ===== end v82 ===== */
 /* ===== v87 底部分頁列：唯一定義（Todd 12/9 10:37 PM 螢幕截圖＋電話：「底下那個 tab 太高，統一 iPhone style 改到整個 script file」）=====
@@ -1967,7 +1993,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v106 · 2026-12-11</p>
+<p id="wwd-app-version">版本 v107 · 2026-12-11</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2017,7 +2043,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v106</p>
+      <p class="wwd-app-version" id="wwd-login-version">v107</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2857,27 +2883,27 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 <div id="wwd-photo-lightbox" hidden>
   <div class="wwd-photo-lightbox-box" role="dialog" aria-modal="true" aria-labelledby="wwd-photo-lightbox-status">
     <button type="button" id="wwd-photo-lightbox-close" data-i18n-en="Close" data-i18n-es="Cerrar">關閉</button>
+    <div id="wwd-a107-bar"><button type="button" id="wwd-a107-exit" data-i18n-en="← Exit" data-i18n-es="← Salir">← 離開</button><p id="wwd-a107-title" data-i18n-skip></p></div>
     <div id="wwd-photo-stage">
       <div id="wwd-photo-lightbox-status" class="wwd-photo-lightbox-status" role="status"></div>
       <img id="wwd-photo-lightbox-img" alt="照片" hidden data-i18n-en-alt="Photo" data-i18n-es-alt="Foto">
+      <button type="button" id="wwd-photo-lightbox-prev" class="wwd-photo-lightbox-nav" aria-label="上一張" data-i18n-en-aria-label="Previous photo" data-i18n-es-aria-label="Foto anterior" hidden>‹</button>
+      <button type="button" id="wwd-photo-lightbox-next" class="wwd-photo-lightbox-nav" aria-label="下一張" data-i18n-en-aria-label="Next photo" data-i18n-es-aria-label="Foto siguiente" hidden>›</button>
+      <p id="wwd-a107-lock" hidden data-i18n-en="🔒 Recording" data-i18n-es="🔒 Grabando">🔒 錄音中</p>
     </div>
-    <button type="button" id="wwd-photo-lightbox-prev" class="wwd-photo-lightbox-nav" aria-label="上一張" data-i18n-en-aria-label="Previous photo" data-i18n-es-aria-label="Foto anterior" hidden>‹</button>
-    <button type="button" id="wwd-photo-lightbox-next" class="wwd-photo-lightbox-nav" aria-label="下一張" data-i18n-en-aria-label="Next photo" data-i18n-es-aria-label="Foto siguiente" hidden>›</button>
+    <div id="wwd-a107-dots" aria-hidden="true" hidden></div>
     <p id="wwd-photo-lightbox-caption" class="wwd-photo-lightbox-caption" hidden></p>
     <!-- v105：Todd 口述稽核標準（只有 owner；只在餐館 Audit 稽核結果的照片） -->
     <button type="button" id="wwd-a105-mic" hidden aria-label="口述這張照片的稽核標準" data-i18n-en-aria-label="Dictate the audit standard for this photo" data-i18n-es-aria-label="Dictar el estándar de auditoría de esta foto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/><path d="M8 22h8"/></svg><span data-i18n-en="Standard" data-i18n-es="Estándar">標準</span></button>
     <div id="wwd-a106-ref" role="note" aria-live="polite" data-i18n-skip hidden></div>
     <div id="wwd-a105-panel" role="group" aria-labelledby="wwd-a105-title" hidden>
-      <p class="wwd-a105-title" id="wwd-a105-title" data-i18n-en="Audit standard note" data-i18n-es="Nota de estándar de auditoría">稽核標準筆記</p>
+      <p class="wwd-a105-title wwd-a107-sr" id="wwd-a105-title" data-i18n-en="Audit standard note" data-i18n-es="Nota de estándar de auditoría">稽核標準筆記</p>
       <p class="wwd-a105-item" id="wwd-a105-item" data-i18n-skip></p>
-      <div class="wwd-a106-rec-row">
+      <textarea id="wwd-a105-text" rows="3" maxlength="4000" placeholder="按麥克風開始講，文字會即時出現在這裡（可以直接改錯字）" data-i18n-en-placeholder="Tap the mic and speak; the text shows up here live (you can fix typos)" data-i18n-es-placeholder="Toque el micrófono y hable; el texto aparece aquí al instante (puede corregirlo)" aria-label="稽核標準" data-i18n-en-aria-label="Audit standard" data-i18n-es-aria-label="Estándar de auditoría" data-i18n-skip></textarea>
+      <p class="wwd-a105-status" id="wwd-a105-status" role="status" aria-live="polite" data-i18n-skip></p>
+      <div class="wwd-a107-actions">
         <button type="button" id="wwd-a105-rec" aria-pressed="false" aria-label="語音輸入" data-i18n-en-aria-label="Voice input" data-i18n-es-aria-label="Entrada por voz" title="語音輸入" data-i18n-en-title="Voice input" data-i18n-es-title="Entrada por voz"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/><path d="M8 22h8"/></svg></button>
-        <p class="wwd-a105-status" id="wwd-a105-status" role="status" aria-live="polite" data-i18n-skip></p>
-      </div>
-      <textarea id="wwd-a105-text" rows="3" maxlength="4000" placeholder="說出這張照片的標準與分數，或直接打字" data-i18n-en-placeholder="Say the standard and the score for this photo, or type it" data-i18n-es-placeholder="Diga el estándar y la puntuación de esta foto, o escríbalos" aria-label="稽核標準" data-i18n-en-aria-label="Audit standard" data-i18n-es-aria-label="Estándar de auditoría" data-i18n-skip></textarea>
-      <div class="wwd-a105-actions">
-        <button type="button" id="wwd-a105-cancel" data-i18n-en="Cancel" data-i18n-es="Cancelar">取消</button>
-        <button type="button" id="wwd-a105-save" data-i18n-en="Save" data-i18n-es="Guardar">儲存</button>
+        <button type="button" id="wwd-a105-save" data-i18n-en="Save note" data-i18n-es="Guardar nota">儲存筆記</button>
       </div>
     </div>
   </div>
@@ -15166,6 +15192,7 @@ function loadPhotoViewerCurrent_(){
 function stepPhotoViewer_(delta){
   var n = wwdPhotoViewer_.items.length;
   if (n < 2) return;
+  if (typeof a107Locked_ === 'function' && a107Locked_()) return;   // v107：錄音中（或儲存中）照片鎖定，不能換張
   wwdPhotoViewer_.index = (wwdPhotoViewer_.index + delta + n) % n;
   loadPhotoViewerCurrent_();
 }
@@ -15203,6 +15230,7 @@ function openVerdictPhotoLightbox_(btn){
   wwdPhotoViewer_.index = idx >= 0 ? idx : 0;
   box.hidden = false;
   loadPhotoViewerCurrent_();
+  try { a107AutoEnter_(); } catch (eA107) {}   // v107：owner 從稽核結果點照片 → 直接進錄音畫面
 }
 
 function closeVerdictPhotoLightbox_(){
@@ -15221,7 +15249,7 @@ function closeVerdictPhotoLightbox_(){
    瀏覽器語音辨識（SpeechRecognition／webkitSpeechRecognition，continuous＋interimResults，預設 zh-TW）；不支援時照樣可以打字。
    儲存走 saveAuditStandardNote（伺服器再檢查 owner）→ Mac /standards/note_write。照片壓縮、照片載入都沒動。 */
 var wwdA105Reg_ = { list: [], ctxRow: null, checkType: '', sample: false };
-var wwdA105_ = { ctx: null, open: false, rec: null, recOn: false, base: '', finals: '', busy: false, st: '', stErr: false, stExtra: '', draftKey: '', bound: false };
+var wwdA105_ = { ctx: null, open: false, rec: null, recOn: false, base: '', finals: '', busy: false, st: '', stErr: false, stExtra: '', draftKey: '', bound: false, drafts: {} };   // v107：drafts＝每張照片各自的草稿
 var A105_MSG_ = {
   listening: ['正在聽…說完再按一次麥克風停止', 'Listening… tap the mic again to stop', 'Escuchando… toque el micrófono otra vez para detener'],
   stopped: ['已停止錄音，可以修改文字後按「儲存」', 'Recording stopped. Edit the text if needed, then tap Save', 'Grabación detenida. Edite el texto si hace falta y toque Guardar'],
@@ -15231,6 +15259,7 @@ var A105_MSG_ = {
   nospeech: ['沒有聽到聲音，再按一次麥克風重試', 'No speech heard. Tap the mic to try again', 'No se oyó voz. Toque el micrófono para intentar de nuevo'],
   recerr: ['語音輸入發生問題，請直接打字', 'Voice input had a problem. Please type', 'Hubo un problema con la entrada por voz. Escriba'],
   empty: ['請先說或輸入稽核標準內容', 'Please speak or type the audit standard first', 'Primero diga o escriba el estándar de auditoría'],
+  ready: ['先左右換照片，再按麥克風開始錄音', 'Browse the photos, then tap the mic to start recording', 'Revise las fotos y luego toque el micrófono para grabar'],
   saving: ['儲存中…', 'Saving…', 'Guardando…'],
   saved: ['已儲存稽核標準', 'Audit standard saved', 'Estándar de auditoría guardado'],
   failed: ['儲存失敗，文字還在，可以再按一次「儲存」', 'Save failed. Your text is kept; you can tap Save again', 'No se pudo guardar. Su texto se conserva; puede tocar Guardar otra vez']
@@ -15310,10 +15339,12 @@ function a105PaintRec_(){
   b.classList.toggle('is-on', !!wwdA105_.recOn);
   b.setAttribute('aria-pressed', wwdA105_.recOn ? 'true' : 'false');
   b.disabled = !!wwdA105_.busy;
+  try { a107PaintLock_(); } catch (eA107) {}   // v107
 }
 function a105SyncSave_(){
   var s = a105El_('wwd-a105-save');
   if (s) s.disabled = !!wwdA105_.busy;
+  var t107 = a105El_('wwd-a105-text'); if (s) s.classList.toggle('is-empty', !(t107 && String(t107.value || '').trim()));   // v107：沒字時儲存鈕變淡（還是可以按，會提示）
 }
 function a105Join_(base, add){
   base = String(base || ''); add = String(add || '').trim();
@@ -15330,12 +15361,12 @@ function a105BindUi_(){
   ['touchstart', 'touchmove', 'touchend', 'click'].forEach(function(ev){ panel.addEventListener(ev, function(e){ e.stopPropagation(); }, { passive: true }); var rf = a105El_('wwd-a106-ref'); if (rf) rf.addEventListener(ev, function(e){ e.stopPropagation(); }, { passive: true }); });   // v106：參考文字區也不要觸發換照片／關閉
   panel.addEventListener('keydown', function(e){
     e.stopPropagation();   // 方向鍵／Esc 不要換照片或關掉檢視器
-    if (e.key === 'Escape') { if (wwdA105_.recOn) a105StopRec_(false); else a105ClosePanel_(); }
+    if (e.key === 'Escape') { if (wwdA105_.recOn) a105StopRec_(false); else closeVerdictPhotoLightbox_(); }   // v107：沒有中間的檢視畫面了，Esc＝離開
   });
   a105El_('wwd-a105-rec').addEventListener('click', function(){ if (wwdA105_.recOn) a105StopRec_(false); else a105StartRec_(); });
   a105El_('wwd-a105-save').addEventListener('click', a105Save_);
-  a105El_('wwd-a105-cancel').addEventListener('click', function(){ a105ClosePanel_(); });
-  a105El_('wwd-a105-text').addEventListener('input', function(){ if (wwdA105_.recOn) { a105StopRec_(false); a105Status_('typing', false); } });
+  var ex = a105El_('wwd-a107-exit'); if (ex) ex.addEventListener('click', function(e){ e.stopPropagation(); closeVerdictPhotoLightbox_(); });   // v107：← 離開
+  a105El_('wwd-a105-text').addEventListener('input', function(){ if (wwdA105_.recOn) { a105StopRec_(false); a105Status_('typing', false); } a107KeepDraft_(); a105SyncSave_(); });
 }
 function a105SyncMic_(){
   a105BindUi_();
@@ -15343,8 +15374,10 @@ function a105SyncMic_(){
   if (!mic) return;
   var btn = wwdPhotoViewer_.items[wwdPhotoViewer_.index];
   var ctx = (typeof isOwnerRole_ === 'function' && isOwnerRole_()) ? a105CtxFor_(btn) : null;
-  if (wwdA105_.open && (!ctx || a105CtxKey_(ctx) !== a105CtxKey_(wwdA105_.ctx))) a105ClosePanel_();
+  if (wwdA105_.open && !ctx) a105ClosePanel_();
+  else if (wwdA105_.open && a105CtxKey_(ctx) !== a105CtxKey_(wwdA105_.ctx)) a107SwitchCtx_(ctx);   // v107：換照片時面板不關，換成這張照片的 AI 原文與草稿
   mic.hidden = !ctx;
+  try { a107PaintNav_(); } catch (eA107) {}
 }
 function a105OpenPanel_(){
   if (!(typeof isOwnerRole_ === 'function' && isOwnerRole_())) return;
@@ -15353,18 +15386,19 @@ function a105OpenPanel_(){
   var panel = a105El_('wwd-a105-panel'), box = a105El_('wwd-photo-lightbox'), ta = a105El_('wwd-a105-text');
   if (!panel || !ta) return;
   var key = a105CtxKey_(ctx);
-  if (key !== wwdA105_.draftKey) { ta.value = ''; wwdA105_.draftKey = key; }
+  if (key !== wwdA105_.draftKey) { ta.value = wwdA105_.drafts[key] || ''; wwdA105_.draftKey = key; }
   wwdA105_.ctx = ctx; wwdA105_.open = true;
   applyStaticI18n(panel);
+  try { applyStaticI18n(a105El_('wwd-a107-bar')); applyStaticI18n(a105El_('wwd-photo-stage')); } catch (eA107) {}
   a105PaintItem_();
   panel.hidden = false;
   if (box) box.classList.add('a105-open');
   try { a106ZoomReset_(); a106PaintRef_(); } catch (eA106) {}   // v106：參考文字＋照片縮小重排
-  a105Status_('', false);
   a105SyncSave_();
-  if (a105SpeechCtor_()) a105StartRec_();
-  else { a105Status_('nosupport', false); try { ta.focus(); } catch (e) {} }
+  if (a105SpeechCtor_()) a105Status_('ready', false);   // v107：進來不自動錄音，先看照片
+  else a105Status_('nosupport', false);
   a105PaintRec_();
+  try { a107PaintNav_(); } catch (eA107) {}
 }
 function a105ClosePanel_(){
   a105StopRec_(true);
@@ -15397,6 +15431,7 @@ function a105StartRec_(){
     }
     wwdA105_.finals = fin;
     ta.value = a105Join_(wwdA105_.base, fin + interim);
+    a107KeepDraft_(); a105SyncSave_();
   };
   rec.onerror = function(ev){
     if (wwdA105_.rec !== rec) return;
@@ -15443,9 +15478,10 @@ function a105Save_(){
     wwdA105_.busy = false;
     a105SyncSave_(); a105PaintRec_();
     if (res && res.ok === true) {
-      ta.value = ''; wwdA105_.draftKey = '';
-      a105Status_('saved', false);
-      a105ClosePanel_();
+      delete wwdA105_.drafts[a105CtxKey_(c)];
+      if (wwdA105_.open && a105CtxKey_(wwdA105_.ctx) === a105CtxKey_(c)) ta.value = '';
+      a105SyncSave_();
+      a105Status_('saved', false);   // v107：存完留在錄音畫面，可以換下一張照片
       a105Toast_(a105Msg_('saved'), true);
       return;
     }
@@ -15461,6 +15497,7 @@ function a105Relabel_(){
   if (!wwdA105_.open) return;
   a105PaintItem_();
   try { a106PaintRef_(); } catch (eA106) {}   // v106
+  try { a107PaintNav_(); } catch (eA107) {}   // v107
   a105Status_(wwdA105_.st, wwdA105_.stErr, wwdA105_.stExtra);
 }
 /* ===== end v105 ===== */
@@ -15578,6 +15615,53 @@ function a106PaintRef_(){
   el.hidden = false;
 }
 /* ===== end v106 ===== */
+/* ===== v107（Todd 12/11 核准設計圖）：稽核結果的照片直接進 owner 錄音畫面 =====
+   - owner＋稽核結果（#wwd-restaurant-audit-bot-body）的照片：一點就直接打開錄音面板（不自動錄音）；其他人／其他地方照舊是一般照片檢視器。
+   - 錄音前可以用左右鍵、滑動、方向鍵瀏覽這份稽核結果的全部照片；頂列「稽核照片 n / N」＋圓點；上方 AI 原文＋分數跟著換成那張照片的。
+   - 按下錄音（或儲存中）照片鎖定：箭頭／圓點隱藏、不能換張（stepPhotoViewer_ 擋住），兩指放大照樣可用；停止／儲存完就解鎖。
+   - 草稿每張照片各自保存；儲存寫的是目前這張照片（同一條 saveAuditStandardNote）。 */
+function a107Locked_(){ return !!(wwdA105_.open && (wwdA105_.recOn || wwdA105_.busy)); }
+function a107KeepDraft_(){
+  var ta = a105El_('wwd-a105-text');
+  if (!ta || !wwdA105_.open || !wwdA105_.draftKey) return;
+  var v = String(ta.value || '');
+  if (v) wwdA105_.drafts[wwdA105_.draftKey] = v; else delete wwdA105_.drafts[wwdA105_.draftKey];
+}
+function a107AutoEnter_(){
+  if (wwdA105_.open) return;
+  if (!(typeof isOwnerRole_ === 'function' && isOwnerRole_())) return;
+  if (!a105CtxFor_(wwdPhotoViewer_.items[wwdPhotoViewer_.index])) return;
+  a105OpenPanel_();
+}
+function a107SwitchCtx_(ctx){
+  if (wwdA105_.recOn) a105StopRec_(true);
+  a107KeepDraft_();
+  var ta = a105El_('wwd-a105-text'), key = a105CtxKey_(ctx);
+  wwdA105_.ctx = ctx; wwdA105_.draftKey = key;
+  if (ta) ta.value = wwdA105_.drafts[key] || '';
+  a105PaintItem_();
+  try { a106ZoomReset_(); a106PaintRef_(); } catch (eA106) {}
+  a105Status_(a105SpeechCtor_() ? 'ready' : 'nosupport', false);
+  a105SyncSave_(); a105PaintRec_();
+}
+function a107PaintNav_(){
+  var t = a105El_('wwd-a107-title'), d = a105El_('wwd-a107-dots');
+  var n = wwdPhotoViewer_.items.length, i = wwdPhotoViewer_.index;
+  if (t) t.textContent = wwdT('稽核照片 ', 'Audit photo ', 'Foto de auditoría ') + (n ? (i + 1) + ' / ' + n : '');
+  if (d) {
+    var h = '';
+    for (var k = 0; k < n && n > 1; k++) h += '<span class="wwd-a107-dot' + (k === i ? ' is-on' : '') + '"></span>';
+    d.innerHTML = h; d.hidden = n < 2;
+  }
+  a107PaintLock_();
+}
+function a107PaintLock_(){
+  var box = a105El_('wwd-photo-lightbox'), lk = a105El_('wwd-a107-lock');
+  var on = !!(wwdA105_.open && wwdA105_.recOn);
+  if (box) box.classList.toggle('a107-locked', a107Locked_());
+  if (lk) lk.hidden = !on;
+}
+/* ===== end v107 ===== */
 
 var wwdAuditVerdictReport_ = null;
 
