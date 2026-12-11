@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v99">
+<meta name="wwd-standalone" content="v100">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v99"></script>
+<script src="config.js?v=v100"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -584,6 +584,11 @@ body.wwd-verdict-open #wwd-restaurant-audit-screen{overflow:hidden}
 }
 #wwd-check-status.ok a{color:#1b5e20;font-weight:700;margin-left:.35em;word-break:break-all}
 
+/* v100：第 10 項文字框＋右側麥克風 */
+#wwd-check-list-xlb .wwd-po-note-block{width:100%;min-width:0}
+#wwd-check-list-xlb .wwd-po-note-block .wwd-xlb-note-row{display:flex;gap:10px;align-items:flex-start}
+#wwd-check-list-xlb .wwd-po-note-block .wwd-po-note{flex:1 1 auto;width:auto;min-width:0}
+#wwd-check-list-xlb .wwd-po-note-block .wwd-xlb-note-preview,#wwd-check-list-xlb .wwd-po-note-block .wwd-xlb-voice-lang{white-space:pre-wrap;margin:6px 0 0}
 /* v99：開店前檢查第 9、10 項 */
 #wwd-check-list-xlb .wwd-check-item.wwd-po-custom{grid-template-columns:1fr;grid-template-areas:"label" "groups"}
 #wwd-check-list-xlb .wwd-po-fields{display:flex;flex-direction:row;flex-wrap:wrap;gap:12px;align-items:flex-end}
@@ -1887,7 +1892,7 @@ textarea{overscroll-behavior:contain}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v99 · 2026-12-10</p>
+<p id="wwd-app-version">版本 v100 · 2026-12-10</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -1937,7 +1942,7 @@ textarea{overscroll-behavior:contain}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v99</p>
+      <p class="wwd-app-version" id="wwd-login-version">v100</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -4055,6 +4060,7 @@ function setLang(l){
   if (typeof paintNightlyAnalyze_ === 'function') paintNightlyAnalyze_();
   paintHome();
   relabelCheckItems();
+  try { wwdV100PaintLeave_(); } catch (eV100) {}   // v100
   // v34b-local: JS 產生的中文介面字（狀態、錯誤、報表、儀表板…）依字典翻譯；只改畫面，不改送出的資料。
   try { document.title = wwdZh('五味鼎 每日例行檢查'); } catch (e) {}
   if (typeof wwdMtRerender_ === 'function') wwdMtRerender_();
@@ -4266,7 +4272,7 @@ function syncChecklistStoreLock_(){
   if (overlay) overlay.hidden = !locked;
   if (hint) hint.textContent = wwdT('請先選擇門市','Please select a store first', 'Seleccione primero una sucursal');
   var submit = document.getElementById('wwd-btn-submit');
-  if (submit) submit.disabled = locked && !wwdNightFamily_(); // v56：夜間頁未選店時按鈕仍可按，按了會顯示「請先選擇店別」
+  if (submit) submit.disabled = locked && !wwdNightFamily_() && !wwdV100Leave_; // v56：夜間頁未選店時按鈕仍可按，按了會顯示「請先選擇店別」；v100：「離開」狀態一律可按
   var timeEl = document.getElementById('wwd-check-time');
   if (timeEl) timeEl.disabled = true;
   var dateEl = document.getElementById('wwd-check-date');
@@ -6509,6 +6515,7 @@ function showSubmitSuccess_(res){
 
 function onChecklistSubmitOk_(res){
   wwdSubmitting = false;
+  wwdV100MarkSubmitted_();   // v100
   closeSummaryModal_();
   resetChecklistSessionExtras_();
   showSubmitSuccess_(res);
@@ -6718,6 +6725,143 @@ function ikAuditFlush_(){
   } catch (e) {}
 }
 
+
+/* ===== v100（Todd 12/10 6:07 PM，線上 v99 的問題）：開店前檢查第 10 項「今天注意事項」文字框右邊加上麥克風。
+   麥克風按鈕的外觀、錄音、語音辨識都沿用小籠包夜間頁的同一套（toggleXlbNightMic_ → 錄音 → transcribeXlbNightAudio，或瀏覽器語音辨識），
+   只是把結果寫進第 10 項的文字框。翻譯：中文／西文 → 英文；英文 → 中文（伺服器 translatePreOpenNote）。 */
+var wwdPoNoteTranslated_ = null;   // 已翻譯的原文
+var wwdPoNoteTrans_ = null;       // { lang, en, zh }
+function poNoteTarget_(){ return WWD_CHECK_MODE === 'pre_open'; }
+function poBuildNoteMicBlock_(ta){
+  var box = document.createElement('div');
+  box.className = 'wwd-po-note-block';
+  var row = document.createElement('div');
+  row.className = 'wwd-xlb-note-row';
+  row.appendChild(ta);
+  var mic = document.createElement('button');
+  mic.type = 'button';
+  mic.className = 'wwd-xlb-mic';
+  mic.id = 'wwd-po-note-mic';
+  mic.setAttribute('aria-pressed', 'false');
+  mic.setAttribute('aria-label', '語音輸入');
+  mic.setAttribute('data-i18n-en-aria-label', 'Voice input');
+  mic.setAttribute('data-i18n-es-aria-label', 'Entrada por voz');
+  mic.setAttribute('title', '語音輸入');
+  mic.setAttribute('data-i18n-en-title', 'Voice input');
+  mic.setAttribute('data-i18n-es-title', 'Entrada por voz');
+  mic.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/><path d="M8 22h8"/></svg>';
+  mic.addEventListener('click', function(){ toggleXlbNightMic_(); });
+  row.appendChild(mic);
+  box.appendChild(row);
+  var hint = document.createElement('p');
+  hint.className = 'wwd-xlb-mic-hint';
+  hint.id = 'wwd-po-mic-hint';
+  hint.hidden = true;
+  hint.textContent = '請用鍵盤上的麥克風說話';
+  hint.setAttribute('data-i18n-en', 'Use the microphone on your keyboard to speak.');
+  hint.setAttribute('data-i18n-es', 'Use el micrófono de su teclado para hablar.');
+  box.appendChild(hint);
+  var vl = document.createElement('p');
+  vl.className = 'wwd-xlb-voice-lang';
+  vl.id = 'wwd-po-voice-lang';
+  vl.hidden = true;
+  vl.setAttribute('data-i18n-skip', '');
+  box.appendChild(vl);
+  var prev = document.createElement('p');
+  prev.className = 'wwd-xlb-note-preview';
+  prev.id = 'wwd-po-note-preview';
+  prev.hidden = true;
+  prev.setAttribute('data-i18n-skip', '');
+  box.appendChild(prev);
+  var st = document.createElement('p');
+  st.className = 'wwd-xlb-mic-status';
+  st.id = 'wwd-po-mic-status';
+  st.setAttribute('role', 'status');
+  box.appendChild(st);
+  var t;
+  ta.addEventListener('input', function(){
+    clearTimeout(t);
+    t = setTimeout(function(){ poTranslateNote_(); }, 900);
+  });
+  setTimeout(function(){
+    applyStaticI18n(box);
+    syncXlbNightMic_();
+    loadXlbVoiceConfig_();
+    if (typeof syncChecklistStoreLock_ === 'function') syncChecklistStoreLock_();
+  }, 0);
+  return box;
+}
+function poNoteValue_(){
+  var ta = document.getElementById('wwd-po-note');
+  return ta ? String(ta.value || '').trim() : '';
+}
+function poClearNoteTranslation_(){
+  wwdPoNoteTranslated_ = null;
+  wwdPoNoteTrans_ = null;
+  var prev = document.getElementById('wwd-po-note-preview');
+  if (prev) { prev.hidden = true; prev.textContent = ''; prev.classList.remove('is-pending'); }
+  var vl = document.getElementById('wwd-po-voice-lang');
+  if (vl) { vl.hidden = true; vl.textContent = ''; }
+}
+function poShowNoteTranslation_(src, tr){
+  var prev = document.getElementById('wwd-po-note-preview');
+  if (!prev) return;
+  if (!src || !tr) { prev.hidden = true; prev.textContent = ''; return; }
+  var line;
+  if (tr.lang === 'en') line = '中文: ' + (tr.zh || wwdT('待補', 'TBD', 'Pendiente'));
+  else line = 'EN: ' + (tr.en && tr.en !== XLB_PENDING_MARK_ ? tr.en : wwdT('英文翻譯待補', 'English translation pending', 'Traducción al inglés pendiente'));
+  prev.hidden = false;
+  prev.classList.toggle('is-pending', !!tr.failed);
+  prev.textContent = line;
+}
+var XLB_PENDING_MARK_ = '(EN translation 待補)';
+/** 依第 10 項目前的文字向伺服器要翻譯（中文→英文；英文→中文）。 */
+function poTranslateNote_(){
+  var src = poNoteValue_();
+  if (!src) { poClearNoteTranslation_(); return; }
+  if (wwdPoNoteTranslated_ === src) return;
+  if (!hasAppsScript() || !wwdToken) return;
+  runServer_('translatePreOpenNote', [wwdToken, src], function(res){
+    if (poNoteValue_() !== src) return;
+    if (!res || !res.ok) { poShowNoteTranslation_(src, { lang: 'zh', en: '', failed: true }); return; }
+    wwdPoNoteTranslated_ = src;
+    wwdPoNoteTrans_ = { lang: res.lang, en: res.en, zh: res.zh, failed: !!res.failed };
+    poShowNoteTranslation_(src, wwdPoNoteTrans_);
+  }, function(){ poShowNoteTranslation_(src, { lang: 'zh', en: '', failed: true }); });
+}
+/** 語音辨識（錄音→伺服器）結果寫進第 10 項。 */
+function poApplyVoiceResult_(res){
+  if (!res || !res.ok) {
+    var code = res && res.code;
+    if (code === 'STT_UNAVAILABLE') { wwdXlbVoice_.stt = false; syncXlbNightMic_(); return; }
+    if (code === 'AUDIO_INVALID') poVoiceSetError_(wwdT('錄音格式不正確，請再錄一次。', 'The recording could not be read. Please record again.', 'No se pudo leer la grabación. Grabe de nuevo.'));
+    else if (code === 'NO_SESSION') poVoiceSetError_(wwdT('請重新登入', 'Please sign in again', 'Vuelva a iniciar sesión'));
+    else poVoiceSetError_(wwdT('語音辨識失敗，請再試一次或直接打字。', 'Voice recognition failed. Try again or type.', 'Falló el reconocimiento de voz. Intente de nuevo o escriba.'));
+    return;
+  }
+  if (res.empty || !res.text) {
+    poVoiceSetError_(wwdT('沒有聽到說話，請再試一次。', 'No speech was heard. Please try again.', 'No se escuchó ninguna voz. Intente de nuevo.'));
+    return;
+  }
+  var ta = document.getElementById('wwd-po-note');
+  if (!ta) return;
+  var prior = String(ta.value || '').replace(/\s+$/, '');
+  var joiner = !prior ? '' : (res.lang === 'zh' && /[\u3400-\u9fff。，！？]$/.test(prior) ? '' : ' ');
+  ta.value = (prior + joiner + res.text).slice(0, PRE_OPEN_NOTE_MAX_);
+  var vl = document.getElementById('wwd-po-voice-lang');
+  if (vl) {
+    vl.hidden = false;
+    vl.setAttribute('data-voice-lang', res.lang || '');
+    vl.textContent = wwdT('偵測語言：', 'Detected language: ', 'Idioma detectado: ') + xlbVoiceLangName_(res.lang);
+  }
+  wwdPoNoteTranslated_ = null;
+  poTranslateNote_();
+}
+function poVoiceSetError_(text){
+  var st = document.getElementById('wwd-po-mic-status');
+  if (st) { st.classList.add('is-error'); st.textContent = text; }
+}
+
 /* ===== v99：開店前檢查（pre_open）的專屬控制項、驗證、稽核請求 ===== */
 function poPick_(o){ return wwdPick_(o.zh, o.en, o.es); }
 function poShiftValue_(id){
@@ -6769,7 +6913,7 @@ function poBuildCustomControls_(item){
     ta.maxLength = PRE_OPEN_NOTE_MAX_;
     ta.setAttribute('placeholder', wwdT('今天注意事項（選填）', 'Notes for today (optional)', 'Notas de hoy (opcional)'));
     ta.setAttribute('aria-label', poPick_(PRE_OPEN_NOTE_LABEL));
-    wrap.appendChild(ta);
+    wrap.appendChild(poBuildNoteMicBlock_(ta));   // v100：文字框右邊放和小籠包頁一樣的麥克風
   }
   return wrap;
 }
@@ -6805,6 +6949,7 @@ function poSummarizeCustom_(item, rec){
   return rec;
 }
 function poResetFields_(){
+  try { poClearNoteTranslation_(); } catch (ePc) {}
   ['wwd-po-morning', 'wwd-po-evening'].forEach(function(id){ var el = document.getElementById(id); if (el) el.value = ''; });
   var ta = document.getElementById('wwd-po-note');
   if (ta) ta.value = '';
@@ -6904,6 +7049,7 @@ function openCheckScreen_(mode){
   paintCheckGeo();
   var st = document.getElementById('wwd-check-status');
   if (st) { st.textContent = ''; st.classList.remove('ok', 'is-error'); }
+  wwdV100ResetLeave_();   // v100：重新進入頁面一律回到「送出」
   setView_('check');
   applyStaticI18n(document.getElementById('wwd-check-screen'));
   syncChecklistStoreLock_();
@@ -7105,9 +7251,10 @@ function translateXlbNightNote_(){
   });
 }
 function syncXlbNightMic_(){
-  var mic = document.getElementById('wwd-xlb-night-mic');
-  var st = document.getElementById('wwd-xlb-mic-status');
-  var hint = document.getElementById('wwd-xlb-mic-hint');
+  var po = poNoteTarget_() && !!document.getElementById('wwd-po-note-mic');   // v100
+  var mic = document.getElementById(po ? 'wwd-po-note-mic' : 'wwd-xlb-night-mic');
+  var st = document.getElementById(po ? 'wwd-po-mic-status' : 'wwd-xlb-mic-status');
+  var hint = document.getElementById(po ? 'wwd-po-mic-hint' : 'wwd-xlb-mic-hint');
   var fallback = xlbUseKeyboardMicHint_();
   if (hint) hint.hidden = !fallback;
   if (!mic) return;
@@ -7146,8 +7293,8 @@ function toggleXlbNightMic_(){
   if (xlbUseKeyboardMicHint_()) { syncXlbNightMic_(); return; }
   if (wwdXlbRec_) { stopXlbNightMic_(); return; }
   var Ctor = xlbSpeechCtor_();
-  var ta = document.getElementById('wwd-xlb-night-note');
-  var st = document.getElementById('wwd-xlb-mic-status');
+  var ta = document.getElementById(poNoteTarget_() ? 'wwd-po-note' : 'wwd-xlb-night-note');   // v100
+  var st = document.getElementById(poNoteTarget_() ? 'wwd-po-mic-status' : 'wwd-xlb-mic-status');
   if (!Ctor || !ta) { syncXlbNightMic_(); return; }
   if (st) st.classList.remove('is-error');
   var rec;
@@ -7163,8 +7310,8 @@ function toggleXlbNightMic_(){
       var t = ev.results[i][0] ? ev.results[i][0].transcript : '';
       if (ev.results[i].isFinal) finals += t; else interim += t;
     }
-    ta.value = (wwdXlbRecBase_ + finals + interim).slice(0, 2000);
-    syncXlbTranslateBtn_();
+    ta.value = (wwdXlbRecBase_ + finals + interim).slice(0, poNoteTarget_() ? PRE_OPEN_NOTE_MAX_ : 2000);
+    if (!poNoteTarget_()) syncXlbTranslateBtn_();
   };
   rec.onerror = function(ev){
     var code = ev && ev.error;
@@ -7182,8 +7329,8 @@ function toggleXlbNightMic_(){
   };
   rec.onend = function(){
     if (wwdXlbRec_ === rec) wwdXlbRec_ = null;
-    ta.value = (wwdXlbRecBase_ + finals).slice(0, 2000);
-    syncXlbTranslateBtn_();
+    ta.value = (wwdXlbRecBase_ + finals).slice(0, poNoteTarget_() ? PRE_OPEN_NOTE_MAX_ : 2000);
+    if (poNoteTarget_()) { try { poTranslateNote_(); } catch (ePo) {} } else syncXlbTranslateBtn_();
     syncXlbNightMic_();
   };
   wwdXlbRec_ = rec;
@@ -7227,6 +7374,7 @@ function xlbVoiceLangName_(lang){
   return wwdT('無法判斷', 'Unknown', 'Desconocido');
 }
 function xlbVoiceSetError_(text){
+  if (poNoteTarget_() && document.getElementById('wwd-po-mic-status')) { poVoiceSetError_(text); return; }   // v100
   var st = document.getElementById('wwd-xlb-mic-status');
   if (st) { st.classList.add('is-error'); st.textContent = text; }
 }
@@ -7328,7 +7476,7 @@ function sendXlbVoiceAudio_(audio){
   runServer_('transcribeXlbNightAudio', [wwdToken, audio], function(res){
     wwdXlbVoiceBusy_ = false;
     syncXlbNightMic_();
-    applyXlbVoiceResult_(res);
+    if (poNoteTarget_()) poApplyVoiceResult_(res); else applyXlbVoiceResult_(res);   // v100
   }, function(){
     wwdXlbVoiceBusy_ = false;
     syncXlbNightMic_();
@@ -12805,6 +12953,19 @@ function wwdAccountCodeV98_(){
   return isFinite(n) ? n : 0;
 }
 function wwdCanDeleteAuditV98_(){ return wwdAccountCodeV98_() === WWD_OWNER_ACCOUNT_CODE_V98_; }
+var WWD_RA_SHORT_TYPES_V100_ = {
+  morning: { zh: '開店', en: 'Opening', es: 'Apertura' },
+  evening: { zh: '打烊', en: 'Closing', es: 'Cierre' },
+  xlb_night: { zh: '小籠包', en: 'XLB', es: 'XLB' },
+  inner_kitchen_night: { zh: '內廚房', en: 'Inner kitchen', es: 'Cocina interior' },
+  pre_open: { zh: '開店前檢查', en: 'Pre-Opening Check', es: 'Revisión antes de abrir' }
+};
+function raShortTypeLabelV100_(row){
+  var k = String((row && row.checkKind) || '');
+  var id = (k === 'nightly_closing') ? 'evening' : (k === 'opening' || !k ? 'morning' : k);
+  var t = WWD_RA_SHORT_TYPES_V100_[id];
+  return t ? wwdPick_(t.zh, t.en, t.es) : raTypeLabelV98_(row);
+}
 function raTypeLabelV98_(row){
   var k = String((row && row.checkKind) || '');
   var id = (k === 'nightly_closing') ? 'evening' : (k === 'opening' || !k ? 'morning' : k);
@@ -12860,6 +13021,7 @@ function restaurantAuditRowHtml_(row, index){
   var audited = !!row.audited;
   var html = '<article class="wwd-ra-row">';
   html += '<div class="wwd-ra-row-main" data-ra-index="' + index + '" role="button" tabindex="0">';
+  if (restaurantAuditCollection_() === 'all') when = when + ' · ' + raShortTypeLabelV100_(row);   // v100（Todd 12/10 6:09 PM）：「全部」時每一列在時間後面寫出檢查類型
   html += '<div class="wwd-ra-row-top"><p class="wwd-ra-row-date">' + escapeHtml(when) + '</p>';
   html += '<div class="wwd-ra-row-badges">';
   html += verdictBadgeHtml_(row.verdict);
@@ -16863,11 +17025,50 @@ function bindLogout(){
   });
 }
 
+
+/* ===== v100（Todd 2026-12-10 6:07 PM）：檢查頁送出「成功」後，送出鈕變成「離開」（en Leave／es Salir）。
+   按「離開」回主畫面，並把這一頁的內容清成空白，下次進入是全新的表單。送出失敗時按鈕維持「送出」，可以重試。
+   適用：共用 #wwd-btn-submit 的四個檢查頁：前台早上例行檢查、小籠包廚房夜間衛生檢查、內廚房衛生檢查、開店前檢查。
+   稽核請求的補送（localStorage 裡待補送的 submission_id）不受影響：離開時不清 localStorage，重新進入頁面時照舊補送。 */
+var wwdV100Leave_ = false;
+var WWD_V100_LEAVE_LABEL_ = { zh: '離開', en: 'Leave', es: 'Salir' };
+var WWD_V100_SUBMIT_LABEL_ = { zh: '送出', en: 'Submit', es: 'Enviar' };
+function wwdV100PaintLeave_(){
+  var btn = document.getElementById('wwd-btn-submit');
+  if (!btn) return;
+  var L = wwdV100Leave_ ? WWD_V100_LEAVE_LABEL_ : WWD_V100_SUBMIT_LABEL_;
+  btn.setAttribute('data-i18n-zh', L.zh);
+  btn.setAttribute('data-i18n-en', L.en);
+  btn.setAttribute('data-i18n-es', L.es);
+  btn.textContent = wwdPick_(L.zh, L.en, L.es);
+  btn.classList.toggle('wwd-v100-leave', wwdV100Leave_);
+  if (wwdV100Leave_) btn.disabled = false;
+}
+function wwdV100MarkSubmitted_(){
+  wwdV100Leave_ = true;
+  wwdV100PaintLeave_();
+}
+function wwdV100ResetLeave_(){
+  wwdV100Leave_ = false;
+  wwdV100PaintLeave_();
+}
+function wwdV100LeaveNow_(){
+  if (wwdSubmitting) return;
+  wwdV100Leave_ = false;
+  try { resetChecklistSessionExtras_(); } catch (e0) {}
+  try { poResetFields_(); } catch (e1) {}
+  var st = document.getElementById('wwd-check-status');
+  if (st) { st.textContent = ''; st.classList.remove('ok', 'is-error'); }
+  wwdV100PaintLeave_();
+  showHome();
+}
+
 function bindSubmit(){
   var btn = document.getElementById('wwd-btn-submit');
   if (!btn || btn.dataset.wwdBound) return;
   btn.dataset.wwdBound = '1';
   btn.addEventListener('click', function(){
+    if (wwdV100Leave_) { wwdV100LeaveNow_(); return; }   // v100：送出成功後這顆按鈕是「離開」
     var st = document.getElementById('wwd-check-status');
     var storeId = selectedStoreId();
     var dateEl = document.getElementById('wwd-check-date');
