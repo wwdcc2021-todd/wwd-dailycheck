@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v103">
+<meta name="wwd-standalone" content="v105">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v103"></script>
+<script src="config.js?v=v105"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1816,6 +1816,32 @@ html,body{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;he
 overscroll-behavior:contain;}
 /* 照片檢視器不捲動：整個吃掉手勢的捲動，不傳給外層（左右滑換照片仍由原本的 touchend 處理） */
 #wwd-photo-lightbox{overscroll-behavior:none}
+/* ===== v105：稽核照片上 Todd 口述稽核標準（只有 owner 看得到麥克風） ===== */
+#wwd-a105-mic{position:absolute;top:calc(10px + var(--wwd-sat,0px));left:calc(10px + var(--wwd-sal,0px));z-index:4;display:flex;align-items:center;gap:6px;min-height:40px;margin:0;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(192,57,43,.88);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+#wwd-a105-mic[hidden],#wwd-a105-panel[hidden]{display:none!important}
+#wwd-a105-panel{position:absolute;left:0;right:0;bottom:0;z-index:5;max-height:78%;overflow:auto;background:#fff;color:#152330;border-radius:16px 16px 0 0;padding:14px 14px calc(14px + var(--wwd-sab,0px));box-shadow:0 -6px 24px rgba(0,0,0,.5);text-align:left;overscroll-behavior:contain;touch-action:auto}
+#wwd-photo-lightbox.a105-open .wwd-photo-lightbox-nav,#wwd-photo-lightbox.a105-open .wwd-photo-lightbox-caption,#wwd-photo-lightbox.a105-open #wwd-a105-mic{display:none!important}
+.wwd-a105-title{margin:0 0 4px;font-size:16px;font-weight:800}
+.wwd-a105-item{margin:0 0 8px;font-size:13px;color:#536579;line-height:1.35}
+.wwd-a105-row{display:flex;gap:8px;align-items:flex-start}
+#wwd-a105-text{flex:1;min-width:0;min-height:110px;font:inherit;font-size:16px;line-height:1.4;padding:8px;border:1px solid #b8c4d0;border-radius:10px;resize:vertical;color:#152330;background:#fff}
+#wwd-a105-rec{width:52px;height:52px;flex:0 0 52px;margin:0;padding:0;border-radius:50%;border:0;background:#1f4e79;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#wwd-a105-rec.is-on{background:#c0392b;animation:wwdA105Pulse 1.2s infinite}
+#wwd-a105-rec:disabled{opacity:.45}
+@keyframes wwdA105Pulse{0%{box-shadow:0 0 0 0 rgba(192,57,43,.6)}70%{box-shadow:0 0 0 10px rgba(192,57,43,0)}100%{box-shadow:0 0 0 0 rgba(192,57,43,0)}}
+.wwd-a105-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 0;font-size:14px}
+#wwd-a105-score{width:92px;font:inherit;font-size:16px;padding:6px 8px;border:1px solid #b8c4d0;border-radius:8px}
+#wwd-a105-lang{font:inherit;font-size:15px;padding:6px;border-radius:8px;border:1px solid #b8c4d0;background:#fff;color:#152330}
+.wwd-a105-status{margin:8px 0 0;font-size:13px;color:#536579;min-height:1.2em;line-height:1.35}
+.wwd-a105-status.is-error{color:#b42318;font-weight:700}
+.wwd-a105-actions{display:flex;gap:10px;margin-top:10px}
+.wwd-a105-actions button{flex:1;min-height:44px;margin:0;font:inherit;font-size:16px;font-weight:700;border-radius:10px;cursor:pointer}
+#wwd-a105-save{background:#1f4e79;color:#fff;border:0}
+#wwd-a105-save:disabled{opacity:.55}
+#wwd-a105-cancel{background:#fff;color:#1f4e79;border:1px solid #1f4e79}
+.wwd-v56-toast.wwd-a105-ok{background:#1e7d3a}
+.wwd-v56-toast.wwd-a105-top{top:calc(60px + var(--wwd-sat,0px));bottom:auto}
+/* ===== end v105 css ===== */
 textarea{overscroll-behavior:contain}
 /* ===== end v82 ===== */
 /* ===== v87 底部分頁列：唯一定義（Todd 12/9 10:37 PM 螢幕截圖＋電話：「底下那個 tab 太高，統一 iPhone style 改到整個 script file」）=====
@@ -1935,7 +1961,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v103 · 2026-12-10</p>
+<p id="wwd-app-version">版本 v105 · 2026-12-10</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -1985,7 +2011,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v103</p>
+      <p class="wwd-app-version" id="wwd-login-version">v105</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2830,6 +2856,27 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <button type="button" id="wwd-photo-lightbox-prev" class="wwd-photo-lightbox-nav" aria-label="上一張" data-i18n-en-aria-label="Previous photo" data-i18n-es-aria-label="Foto anterior" hidden>‹</button>
     <button type="button" id="wwd-photo-lightbox-next" class="wwd-photo-lightbox-nav" aria-label="下一張" data-i18n-en-aria-label="Next photo" data-i18n-es-aria-label="Foto siguiente" hidden>›</button>
     <p id="wwd-photo-lightbox-caption" class="wwd-photo-lightbox-caption" hidden></p>
+    <!-- v105：Todd 口述稽核標準（只有 owner；只在餐館 Audit 稽核結果的照片） -->
+    <button type="button" id="wwd-a105-mic" hidden aria-label="口述這張照片的稽核標準" data-i18n-en-aria-label="Dictate the audit standard for this photo" data-i18n-es-aria-label="Dictar el estándar de auditoría de esta foto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/><path d="M8 22h8"/></svg><span data-i18n-en="Standard" data-i18n-es="Estándar">標準</span></button>
+    <div id="wwd-a105-panel" role="group" aria-labelledby="wwd-a105-title" hidden>
+      <p class="wwd-a105-title" id="wwd-a105-title" data-i18n-en="Audit standard note" data-i18n-es="Nota de estándar de auditoría">稽核標準筆記</p>
+      <p class="wwd-a105-item" id="wwd-a105-item" data-i18n-skip></p>
+      <div class="wwd-a105-row">
+        <textarea id="wwd-a105-text" rows="4" maxlength="4000" placeholder="按麥克風說出這張照片的標準，或直接打字" data-i18n-en-placeholder="Tap the mic and say the standard for this photo, or type it" data-i18n-es-placeholder="Toque el micrófono y diga el estándar de esta foto, o escríbalo" aria-label="稽核標準" data-i18n-en-aria-label="Audit standard" data-i18n-es-aria-label="Estándar de auditoría" data-i18n-skip></textarea>
+        <button type="button" id="wwd-a105-rec" aria-pressed="false" aria-label="語音輸入" data-i18n-en-aria-label="Voice input" data-i18n-es-aria-label="Entrada por voz" title="語音輸入" data-i18n-en-title="Voice input" data-i18n-es-title="Entrada por voz"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/><path d="M8 22h8"/></svg></button>
+      </div>
+      <div class="wwd-a105-meta">
+        <label for="wwd-a105-lang" data-i18n-en="Voice language" data-i18n-es="Idioma de voz">語音語言</label>
+        <select id="wwd-a105-lang" data-i18n-skip><option value="zh-TW">中文</option><option value="en-US">English</option><option value="es-US">Español</option></select>
+        <label for="wwd-a105-score" data-i18n-en="Todd score (optional)" data-i18n-es="Puntuación de Todd (opcional)">Todd 分數（選填）</label>
+        <input id="wwd-a105-score" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="0–100">
+      </div>
+      <p class="wwd-a105-status" id="wwd-a105-status" role="status" aria-live="polite" data-i18n-skip></p>
+      <div class="wwd-a105-actions">
+        <button type="button" id="wwd-a105-cancel" data-i18n-en="Cancel" data-i18n-es="Cancelar">取消</button>
+        <button type="button" id="wwd-a105-save" data-i18n-en="Save" data-i18n-es="Guardar">儲存</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -4115,6 +4162,8 @@ function setLang(l){
     if (typeof syncRestaurantAuditPickers_ === 'function') syncRestaurantAuditPickers_();
     if (typeof rerenderRestaurantAuditVisible_ === 'function' && wwdRestaurantAuditRows_) rerenderRestaurantAuditVisible_();
   } catch (eRa) {}
+  try { if (typeof a104Relabel_ === 'function') a104Relabel_(document); } catch (eA104) {}   // v104：稽核結果／理由的文字，已開著的畫面也直接換語言
+  try { if (typeof a105Relabel_ === 'function') a105Relabel_(); } catch (eA105) {}   // v105：稽核標準筆記的狀態字
   if (typeof wwdLocalizeDom_ === 'function') wwdLocalizeDom_(document.body);
   if (typeof dcTestPaintVersionUi_ === 'function') dcTestPaintVersionUi_(typeof isDcTestMode_ === 'function' && isDcTestMode_());   // v70：測試模式的版本字尾、小標籤跟著語言
 }
@@ -6164,6 +6213,7 @@ function wwdToast_(text){
     el.addEventListener('click', function(){ el.hidden = true; });
     document.body.appendChild(el);
   }
+  el.classList.remove('wwd-a105-ok', 'wwd-a105-top');   // v105：稽核標準筆記的提示樣式只用在那一次
   if (!text) { el.hidden = true; return; }
   el.textContent = text;
   el.hidden = false;
@@ -13039,7 +13089,7 @@ function restaurantAuditBotBadgeHtml_(row){
   if (oc97 === 'ok' || (!oc97 && v === 'pass')) return '<span class="wwd-ra-bot-badge is-pass">OK</span>';
   if (oc97 === 'fail' || (!oc97 && v === 'fail')) {
     var n = parseInt(row && row.botFailCount, 10);
-    return '<span class="wwd-ra-bot-badge is-fail">' + escapeHtml(WWD_RA_RESULT_FAIL_LABEL_) + (isFinite(n) && n > 0 ? ' ' + n : '') + '</span>';
+    return '<span class="wwd-ra-bot-badge is-fail">' + escapeHtml(raFailLabelV104_()) + (isFinite(n) && n > 0 ? ' ' + n : '') + '</span>';
   }
   return '';   // v97：還沒有結果就不放徽章（不再顯示「尚未稽核」）
 }
@@ -13264,7 +13314,7 @@ function restaurantAuditRowHtml_(row, index){
   var progress = '';
   var progressKind = '';
   if (btnState === 'result_fail') {
-    progress = outcome97.reason || String((row.auditOverall && row.auditOverall.reason) || '').trim();
+    progress = outcome97.reason || (row.auditOverall ? a104ReasonOf_(row.auditOverall) : '');   // v104
     progressKind = 'fail';
   } else if (auditState === 'timed_out') {
     progress = WWD_RA_AUDIT_TIMEOUT_NOTE_;
@@ -13303,7 +13353,7 @@ function auditRowOutcomeV97_(row){
 function restaurantAuditOutcomeV97_(input){
   if (!input) return { outcome: '', reason: '' };
   var so = String(input.auditOutcome || '').trim();
-  if (so === 'ok' || so === 'fail') return { outcome: so, reason: so === 'fail' ? String(input.auditOutcomeReason || '').trim() : '' };
+  if (so === 'ok' || so === 'fail') return { outcome: so, reason: so === 'fail' ? a104Pick_('reason', input.auditOutcomeReason, input.auditOutcomeReasonEn, input.auditOutcomeReasonEs) : '' };   // v104：reason 已是目前語言
   var rows = [];
   if (input.overall) rows.push(input.overall);
   if (input.auditOverall) rows.push(input.auditOverall);
@@ -13312,13 +13362,14 @@ function restaurantAuditOutcomeV97_(input){
     var arr = lists[l];
     if (arr && arr.length) for (var i = 0; i < arr.length; i++) if (arr[i] && rows.indexOf(arr[i]) < 0) rows.push(arr[i]);
   }
-  var seen = 0, fail = false, reason = '';
+  var seen = 0, fail = false, reason = '', reasonRow = null;
   for (var j = 0; j < rows.length; j++) {
     var o = auditRowOutcomeV97_(rows[j]);
     if (!o) continue;
     seen++;
-    if (o === 'fail') { fail = true; if (!reason) reason = String(rows[j].reason || '').trim(); }
+    if (o === 'fail') { fail = true; if (!reasonRow || !String(reasonRow.reason || '').trim()) reasonRow = rows[j]; }
   }
+  if (reasonRow) reason = a104ReasonOf_(reasonRow);   // v104：reason 已是目前語言
   if (!seen) {
     var bv = String(input.botVerdict || '').trim().toLowerCase();
     if (bv === 'pass' || bv === 'fail') return { outcome: bv === 'pass' ? 'ok' : 'fail', reason: '' };
@@ -13326,10 +13377,73 @@ function restaurantAuditOutcomeV97_(input){
   }
   return { outcome: fail ? 'fail' : 'ok', reason: fail ? reason : '' };
 }
-function restaurantAuditResultLabelV97_(outcome){ return outcome === 'ok' ? WWD_RA_RESULT_OK_LABEL_ : WWD_RA_RESULT_FAIL_LABEL_; }
+/* ===== v104（Todd 12/10 晚上，經 Audit Bot）：稽核結果、理由跟著頁面語言（zh／en／es） =====
+   伺服器每一列多帶 auditResultEn／auditResultEs／reasonEn／reasonEs（可能是空字串，舊伺服器則整個沒有這幾個欄位）。
+   - 理由：英文／西班牙文欄位有值就用；沒有就退回中文，絕不機器翻譯（退回中文時標 data-i18n-skip，連頁面的字典翻譯也不碰）。
+   - 結果字：同上；欄位是空的時候，只有「結果這個字」可以用下面的對照表在前端翻（和 Audit Bot 的對照相同）。
+   - 畫面只顯示 OK／失敗（v97）：徽章文字用語言版本的 OK／Fail／Fallo；不在 OK／失敗 的原始結果字才直接顯示翻譯後的結果字。
+   - 這些文字都放在帶 data-a104 的元素裡，切換語言時 a104Relabel_ 直接改字，不用重新整理。 */
+var WWD_AUDIT_RESULT_I18N_V104_ = {
+  'OK': ['OK', 'OK'], 'ok': ['OK', 'OK'], '通過': ['Pass', 'Aprobado'], '失敗': ['Fail', 'Fallo'], '符合': ['Compliant', 'Conforme'],
+  '不符': ['Non-compliant', 'Incumplimiento'], '待人確認': ['Pending review', 'Pendiente de revisión'], '待補': ['Pending data', 'Datos pendientes']
+};
+function a104Cjk_(s){ return WWD_CJK_RE.test(String(s == null ? '' : s)); }
+/** kind：'reason'（只認 _en／_es，否則中文）、'result'（可用對照表）、'label'（OK／失敗 徽章，三語都有值）。 */
+var WWD_A104_PLACEHOLDER_RE_ = /^(translation pending|traducci[oó]n pendiente)\s*\.?$/i;   // Audit Bot 翻譯還沒好時的佔位字：當作空，退回中文
+function a104Pick_(kind, zh, en, es){
+  zh = String(zh == null ? '' : zh).trim(); en = String(en == null ? '' : en).trim(); es = String(es == null ? '' : es).trim();
+  if (WWD_A104_PLACEHOLDER_RE_.test(en)) en = '';
+  if (WWD_A104_PLACEHOLDER_RE_.test(es)) es = '';
+  if (wwdLang === 'zh') return zh;
+  var own = wwdLang === 'es' ? es : en;
+  if (own) return own;
+  if (kind === 'result') {
+    var m = WWD_AUDIT_RESULT_I18N_V104_[zh];
+    if (m) return wwdLang === 'es' ? m[1] : m[0];
+  }
+  return zh;
+}
+function a104SkipNow_(kind, text, zh){
+  return kind === 'reason' && wwdLang !== 'zh' && String(text) === String(zh == null ? '' : zh).trim() && a104Cjk_(text);
+}
+/** 一段會跟著語言換字的 <span>。cls 可為空；extra 是額外屬性字串。 */
+function a104Html_(kind, cls, zh, en, es, extra){
+  var t = a104Pick_(kind, zh, en, es);
+  if (!t && kind === 'result') t = '—';
+  return '<span' + (cls ? ' class="' + cls + '"' : '') + ' data-a104="' + kind + '" data-a-zh="' + escapeHtml(String(zh == null ? '' : zh).trim()) + '" data-a-en="' + escapeHtml(String(en == null ? '' : en).trim()) +
+    '" data-a-es="' + escapeHtml(String(es == null ? '' : es).trim()) + '"' + (a104SkipNow_(kind, t, zh) ? ' data-i18n-skip' : '') + (extra || '') + '>' + escapeHtml(t) + '</span>';
+}
+function a104Relabel_(root){
+  var list = (root || document).querySelectorAll('[data-a104]');
+  for (var i = 0; i < list.length; i++) {
+    var el = list[i];
+    var kind = el.getAttribute('data-a104') || '';
+    var zh = el.getAttribute('data-a-zh') || '';
+    var t = a104Pick_(kind, zh, el.getAttribute('data-a-en'), el.getAttribute('data-a-es'));
+    if (!t && kind === 'result') t = '—';
+    if (a104SkipNow_(kind, t, zh)) el.setAttribute('data-i18n-skip', ''); else el.removeAttribute('data-i18n-skip');
+    if (el.textContent !== t) el.textContent = t;
+  }
+}
+function a104ReasonOf_(row){ return a104Pick_('reason', row && row.reason, row && row.reasonEn, row && row.reasonEs); }
+function a104ReasonHtml_(row, zhPlaceholder){
+  var zh = String((row && row.reason) || '').trim();
+  if (!zh && !String((row && row.reasonEn) || '').trim() && !String((row && row.reasonEs) || '').trim() && zhPlaceholder) {
+    return a104Html_('reason', '', zhPlaceholder, 'Pending data', 'Datos pendientes');   // v97：失敗一定要有理由，沒寫就「待補」
+  }
+  return a104Html_('reason', '', row && row.reason, row && row.reasonEn, row && row.reasonEs);
+}
+/** 有理由（任何語言）就回 span html；全部空白回 ''。 */
+function a104ReasonHtmlRaw_(row){
+  if (!row) return '';
+  if (!String(row.reason || '').trim() && !String(row.reasonEn || '').trim() && !String(row.reasonEs || '').trim()) return '';
+  return a104Html_('reason', '', row.reason, row.reasonEn, row.reasonEs);
+}
+function raFailLabelV104_(){ return wwdT(WWD_RA_RESULT_FAIL_LABEL_, 'Fail', 'Fallo'); }
+function restaurantAuditResultLabelV97_(outcome){ return outcome === 'ok' ? WWD_RA_RESULT_OK_LABEL_ : raFailLabelV104_(); }
 function restaurantAuditBtnLabelV97_(state){
   if (state === 'result_ok') return WWD_RA_RESULT_OK_LABEL_;
-  if (state === 'result_fail' || state === 'timed_out') return WWD_RA_RESULT_FAIL_LABEL_;
+  if (state === 'result_fail' || state === 'timed_out') return raFailLabelV104_();   // v104
   if (state === 'ready') return '查看稽核';
   if (state === 'loading') return '稽核中';
   return '稽核';
@@ -13337,12 +13451,18 @@ function restaurantAuditBtnLabelV97_(state){
 /** 稽核畫面：單一結果列 → OK／失敗徽章（進行中不改）。 */
 function auditResultBadgeV97_(row){
   var o = auditRowOutcomeV97_(row);
-  if (!o) return '<span class="wwd-audit-badge is-other">' + escapeHtml(String((row && row.auditResult) || '').trim() || '—') + '</span>';
-  return '<span class="wwd-audit-badge ' + (o === 'ok' ? 'is-pass' : 'is-fail') + '">' + escapeHtml(restaurantAuditResultLabelV97_(o)) + '</span>';
+  if (!o) return a104Html_('result', 'wwd-audit-badge is-other', row && row.auditResult, row && row.auditResultEn, row && row.auditResultEs);   // v104
+  return a104Html_('label', 'wwd-audit-badge ' + (o === 'ok' ? 'is-pass' : 'is-fail'), o === 'ok' ? WWD_RA_RESULT_OK_LABEL_ : WWD_RA_RESULT_FAIL_LABEL_, o === 'ok' ? 'OK' : 'Fail', o === 'ok' ? 'OK' : 'Fallo');
 }
 function auditResultTextV97_(row){
   var o = auditRowOutcomeV97_(row);
-  return o ? restaurantAuditResultLabelV97_(o) : (String((row && row.auditResult) || '').trim() || '—');
+  return o ? restaurantAuditResultLabelV97_(o) : (a104Pick_('result', row && row.auditResult, row && row.auditResultEn, row && row.auditResultEs) || '—');
+}
+/** v104：「稽核：xxx」那一行的結果字（會跟著語言換字的 span）。 */
+function auditResultTextHtmlV104_(row){
+  var o = auditRowOutcomeV97_(row);
+  if (!o) return a104Html_('result', '', row && row.auditResult, row && row.auditResultEn, row && row.auditResultEs);
+  return a104Html_('label', '', o === 'ok' ? WWD_RA_RESULT_OK_LABEL_ : WWD_RA_RESULT_FAIL_LABEL_, o === 'ok' ? 'OK' : 'Fail', o === 'ok' ? 'OK' : 'Fallo');
 }
 var WWD_RA_AUDIT_WAIT_MS = 2 * 60 * 1000;
 var wwdRaAuditPolls_ = {};
@@ -13373,7 +13493,7 @@ function restaurantAuditBotBtnHtml_(reportKey, state, progress, progressKind, ch
   html += '<span class="wwd-ra-audit-label">' + escapeHtml(label) + '</span></button>';
   if (progress) {
     if (progressKind === 'fail' && state === 'result_fail') {
-      html += '<p class="wwd-ra-audit-progress is-fail wwd-v101-fold is-collapsed" role="button" tabindex="0" aria-expanded="false" data-v101-n="' + raFailCountV101_(row) + '" data-v101-summary="' + escapeHtml(raFailSummaryV101_(raFailCountV101_(row), false)) + '">' + escapeHtml(progress) + '</p>';
+      html += '<p class="wwd-ra-audit-progress is-fail wwd-v101-fold is-collapsed"' + (wwdLang !== 'zh' && a104Cjk_(progress) ? ' data-i18n-skip' : '') + ' role="button" tabindex="0" aria-expanded="false" data-v101-n="' + raFailCountV101_(row) + '" data-v101-summary="' + escapeHtml(raFailSummaryV101_(raFailCountV101_(row), false)) + '">' + escapeHtml(progress) + '</p>';
     } else html += '<p class="wwd-ra-audit-progress' + (progressKind === 'fail' ? ' is-fail' : '') + '">' + escapeHtml(progress) + '</p>';
   } else {
     html += '<p class="wwd-ra-audit-progress" hidden></p>';
@@ -13484,6 +13604,7 @@ function setRestaurantAuditProgress_(btn, text, kind){
   p.hidden = false;
   p.textContent = text;
   p.className = 'wwd-ra-audit-progress' + (kind === 'fail' ? ' is-fail' : '');
+  if (btn.getAttribute('data-state') === 'result_fail' && wwdLang !== 'zh' && a104Cjk_(text)) p.setAttribute('data-i18n-skip', ''); else p.removeAttribute('data-i18n-skip');   // v104：退回中文的理由不要再被字典翻譯
   try { raFoldFailProgressV101_(p, null); } catch (eF) {}   // v101
 }
 
@@ -13543,7 +13664,7 @@ function rememberRestaurantAuditStatus_(key, res){
     rec = wwdRestaurantAuditRows_[i];
     if (!rec || rec.reportKey !== key) continue;
     rec.auditState = (res && res.state) || rec.auditState;
-    if (res && (res.auditOutcome === 'ok' || res.auditOutcome === 'fail')) { rec.auditOutcome = res.auditOutcome; rec.auditOutcomeReason = res.auditOutcomeReason || ''; }   // v97
+    if (res && (res.auditOutcome === 'ok' || res.auditOutcome === 'fail')) { rec.auditOutcome = res.auditOutcome; rec.auditOutcomeReason = res.auditOutcomeReason || ''; rec.auditOutcomeReasonEn = res.auditOutcomeReasonEn || ''; rec.auditOutcomeReasonEs = res.auditOutcomeReasonEs || ''; }   // v97／v104
     rec.audited = rec.auditState === 'done' || rec.auditState === 'legacy_done' || rec.auditState === 'failed';
     rec.auditOverall = res && res.overall ? res.overall : rec.auditOverall;
     rec.auditPhotos = res && res.photos ? res.photos : rec.auditPhotos;
@@ -13559,7 +13680,7 @@ function applyRestaurantAuditPollStatus_(btn, key, res, started){
     rememberRestaurantAuditStatus_(key, res);
     var oc = restaurantAuditOutcomeV97_(res);
     if (oc.outcome === 'ok') setRestaurantAuditBtnState_(btn, 'result_ok');
-    else setRestaurantAuditBtnState_(btn, 'result_fail', oc.reason || String((res.overall && res.overall.reason) || '').trim(), 'fail');
+    else setRestaurantAuditBtnState_(btn, 'result_fail', oc.reason || (res.overall ? a104ReasonOf_(res.overall) : ''), 'fail');   // v104
     flashRestaurantAuditMsg_('');
     return true;
   }
@@ -13662,8 +13783,7 @@ function restaurantAuditPackFrom_(input){
 
 function restaurantAuditOverallHtml_(overall){
   if (!overall) return '';
-  var result = String(overall.auditResult || '').trim() || '—';
-  var reason = String(overall.reason || '').trim();
+  var reason = a104ReasonHtmlRaw_(overall);   // v104
   var time = String(overall.auditTime || '').trim();
   var html = '<div class="wwd-ra-overall">';
   html += '<div class="wwd-ra-overall-head"><h3>整體稽核</h3>';
@@ -13671,8 +13791,8 @@ function restaurantAuditOverallHtml_(overall){
   if (time) html += '<p class="wwd-audit-meta">' + escapeHtml('稽核時間：' + time) + '</p>';
   var scoreLine = auditScoreLine_(overall);
   if (scoreLine) html += '<p class="wwd-audit-score">' + scoreLine + '</p>';
-  if (!reason && auditRowOutcomeV97_(overall) === 'fail') reason = '待補';   // v97
-  if (reason) html += '<p class="wwd-audit-reason"><span class="wwd-audit-k">理由：</span>' + escapeHtml(reason) + '</p>';
+  if (!reason && auditRowOutcomeV97_(overall) === 'fail') reason = a104ReasonHtml_(overall, '待補');   // v97／v104
+  if (reason) html += '<p class="wwd-audit-reason"><span class="wwd-audit-k">理由：</span>' + reason + '</p>';
   html += '</div>';
   return html;
 }
@@ -13706,6 +13826,7 @@ function openRestaurantAuditBot_(key, results, checkType){
       html += '</div>';
     }
     body.innerHTML = html;
+    try { a105TagAuditPhotos_(body, pack, ctxRow, wwdPhotoContextCheckType_, isSample); } catch (eA105) {}   // v105
     bindPhotoClicks_(body);
     loadPhotoThumbnails_(body);
     prefetchReportPhotos_(body);
@@ -14278,9 +14399,9 @@ function auditBotResultHtml_(rec, sheetRow){
   if (rec.managerRating) html += '<p><span class="wwd-ra-k">主管評分：</span>' + escapeHtml(displayPending_(rec.managerRating)) + '</p>';
   var scoreLine = (typeof auditScoreLine_ === 'function') ? auditScoreLine_(rec) : '';
   if (scoreLine) html += '<p class="wwd-audit-score">' + scoreLine + '</p>';
-  var reason97 = String(rec.reason || '').trim();
-  if (!reason97 && auditRowOutcomeV97_(rec) === 'fail') reason97 = '待補';
-  if (reason97) html += '<p><span class="wwd-ra-k">理由：</span>' + escapeHtml(reason97) + '</p>';
+  var reason97 = a104ReasonHtmlRaw_(rec);   // v104
+  if (!reason97 && auditRowOutcomeV97_(rec) === 'fail') reason97 = a104ReasonHtml_(rec, '待補');
+  if (reason97) html += '<p><span class="wwd-ra-k">理由：</span>' + reason97 + '</p>';
   var auditPhotos = (typeof auditPhotoUrls_ === 'function') ? auditPhotoUrls_(rec.photoUrl) : [];
   if (auditPhotos.length) {
     html += '<p><span class="wwd-ra-k">稽核照片：</span></p>';
@@ -14997,6 +15118,7 @@ function paintPhotoViewerChrome_(){
     cap.textContent = [label, count].filter(function(x){ return !!x; }).join('　·　');
     cap.hidden = !cap.textContent;
   }
+  try { a105SyncMic_(); } catch (eA105) {}   // v105：owner 才有「口述稽核標準」麥克風
 }
 
 function loadPhotoViewerCurrent_(){
@@ -15082,10 +15204,263 @@ function closeVerdictPhotoLightbox_(){
   var box = document.getElementById('wwd-photo-lightbox');
   var img = document.getElementById('wwd-photo-lightbox-img');
   var status = document.getElementById('wwd-photo-lightbox-status');
+  try { a105ClosePanel_(); var m105 = document.getElementById('wwd-a105-mic'); if (m105) m105.hidden = true; } catch (eA105) {}   // v105
   if (box) box.hidden = true;
   if (img) { img.hidden = true; img.removeAttribute('src'); }
   if (status) { status.hidden = false; status.textContent = ''; status.className = 'wwd-photo-lightbox-status'; }
 }
+
+/* ===== v105（Todd 12/10 11:15 PM CST 親自同意）：稽核照片上的「口述稽核標準」=====
+   只有 owner 看得到麥克風；只出現在餐館 Audit「稽核結果」（#wwd-restaurant-audit-bot-body，四種檢查類型）打開的照片檢視器。
+   瀏覽器語音辨識（SpeechRecognition／webkitSpeechRecognition，continuous＋interimResults，預設 zh-TW）；不支援時照樣可以打字。
+   儲存走 saveAuditStandardNote（伺服器再檢查 owner）→ Mac /standards/note_write。照片壓縮、照片載入都沒動。 */
+var wwdA105Reg_ = { list: [], ctxRow: null, checkType: '', sample: false };
+var wwdA105_ = { ctx: null, open: false, rec: null, recOn: false, base: '', finals: '', busy: false, st: '', stErr: false, stExtra: '', draftKey: '', bound: false };
+var A105_MSG_ = {
+  listening: ['正在聽…說完再按一次麥克風停止', 'Listening… tap the mic again to stop', 'Escuchando… toque el micrófono otra vez para detener'],
+  stopped: ['已停止錄音，可以修改文字後按「儲存」', 'Recording stopped. Edit the text if needed, then tap Save', 'Grabación detenida. Edite el texto si hace falta y toque Guardar'],
+  typing: ['你在打字，錄音已停止', 'You are typing, so recording stopped', 'Está escribiendo, así que la grabación se detuvo'],
+  nosupport: ['這個瀏覽器不支援語音輸入，請直接打字（也可以用鍵盤上的麥克風）', 'This browser does not support voice input. Please type (or use the keyboard microphone)', 'Este navegador no admite entrada por voz. Escriba (o use el micrófono del teclado)'],
+  denied: ['麥克風權限被拒絕，請直接打字', 'Microphone permission was denied. Please type', 'Se negó el permiso del micrófono. Escriba'],
+  nospeech: ['沒有聽到聲音，再按一次麥克風重試', 'No speech heard. Tap the mic to try again', 'No se oyó voz. Toque el micrófono para intentar de nuevo'],
+  recerr: ['語音輸入發生問題，請直接打字', 'Voice input had a problem. Please type', 'Hubo un problema con la entrada por voz. Escriba'],
+  empty: ['請先說或輸入稽核標準內容', 'Please speak or type the audit standard first', 'Primero diga o escriba el estándar de auditoría'],
+  badscore: ['分數要是 0 到 100，或留空', 'Score must be 0 to 100, or blank', 'La puntuación debe ser de 0 a 100, o quedar en blanco'],
+  saving: ['儲存中…', 'Saving…', 'Guardando…'],
+  saved: ['已儲存稽核標準', 'Audit standard saved', 'Estándar de auditoría guardado'],
+  failed: ['儲存失敗，文字還在，可以再按一次「儲存」', 'Save failed. Your text is kept; you can tap Save again', 'No se pudo guardar. Su texto se conserva; puede tocar Guardar otra vez']
+};
+function a105Toast_(text, good){
+  wwdToast_(text);
+  var el = document.getElementById('wwd-v56-toast');
+  if (el && text) { el.classList.add('wwd-a105-top'); if (good) el.classList.add('wwd-a105-ok'); }
+}
+function a105Msg_(k){ var m = A105_MSG_[k]; return m ? wwdPick_(m[0], m[1], m[2]) : ''; }
+function a105SpeechCtor_(){ try { return window.SpeechRecognition || window.webkitSpeechRecognition || null; } catch (e) { return null; } }
+function a105ErrText_(e){
+  var s = String((e && (e.error || e.message)) || '').trim();
+  var parts = s.split(' | ');
+  return parts.length === 3 ? wwdPick_(parts[0], parts[1], parts[2]) : s;
+}
+/** 稽核結果畫完後，把每顆照片按鈕對到它的稽核列（只加 data-a105-i 屬性，不改畫面）。 */
+function a105TagAuditPhotos_(body, pack, ctxRow, checkType, isSample){
+  if (!body) return;
+  var photos = (pack && pack.photos) || [];
+  var cards = body.querySelectorAll('.wwd-audit-card');
+  var list = [];
+  for (var i = 0; i < cards.length && i < photos.length; i++) {
+    var row = photos[i] || {};
+    var urls = auditPhotoUrls_(row.photoUrl);
+    var btns = cards[i].querySelectorAll('.wwd-photo-icon-btn');
+    for (var j = 0; j < btns.length; j++) {
+      list.push({ row: row, url: urls[j] || '', idx: j, count: btns.length });
+      btns[j].setAttribute('data-a105-i', String(list.length - 1));
+    }
+  }
+  wwdA105Reg_ = { list: list, ctxRow: ctxRow || null, checkType: String(checkType || ''), sample: !!isSample };
+}
+function a105CtxFor_(btn){
+  if (!btn || !btn.closest || !btn.closest('#wwd-restaurant-audit-bot-body')) return null;
+  var R = wwdA105Reg_;
+  var i = parseInt(btn.getAttribute('data-a105-i'), 10);
+  if (!R || R.sample || isNaN(i) || !R.list[i]) return null;
+  var e = R.list[i], row = e.row || {}, cr = R.ctxRow || {};
+  var ct = btn.getAttribute('data-photo-check-type') || R.checkType || '';
+  var store = String(row.store || '').trim();
+  if (!store || store === 'TEST' || store === '待補') store = String(cr.store || '').trim();
+  var code = String(row.itemCode || '').trim();
+  var field = code || String(row.areaId || '').trim();
+  if (field && e.count > 1) field += ':' + (e.idx + 1);
+  return { store: store, check_type: ct, item_code: code, item: String(row.itemRaw || row.item || '').trim(),
+    submission_id: String(row.submissionId || cr.submissionId || '').trim(), photo_field: field, photo_url: e.url,
+    ai_score: (row.score === undefined ? null : row.score), ai_max_score: (row.maxScore === undefined ? null : row.maxScore),
+    label: String(row.item || '').trim() };
+}
+function a105CtxKey_(c){ return c ? [c.check_type, c.submission_id, c.item_code, c.item, c.photo_field, c.photo_url].join('|') : ''; }
+function a105El_(id){ return document.getElementById(id); }
+function a105Status_(key, isErr, extra){
+  wwdA105_.st = key || ''; wwdA105_.stErr = !!isErr; wwdA105_.stExtra = extra || '';
+  var el = a105El_('wwd-a105-status');
+  if (!el) return;
+  var t = a105Msg_(key);
+  if (extra) t = t ? (t + '（' + extra + '）') : extra;
+  el.textContent = t;
+  el.className = 'wwd-a105-status' + (isErr ? ' is-error' : '');
+}
+function a105TypeLabel_(ct){
+  var m = { pre_open: ['開店前檢查', 'Pre-opening check', 'Revisión antes de abrir'], morning: ['前台早上例行檢查', 'Morning front check', 'Revisión matutina'],
+    opening: ['前台早上例行檢查', 'Morning front check', 'Revisión matutina'], xlb_night: ['小籠包廚房夜間衛生檢查', 'XLB kitchen night check', 'Revisión nocturna de cocina XLB'],
+    inner_kitchen_night: ['內廚房衛生夜間檢查', 'Inner kitchen night check', 'Revisión nocturna de cocina interior'] }[ct];
+  return m ? wwdPick_(m[0], m[1], m[2]) : String(ct || '');
+}
+function a105PaintItem_(){
+  var el = a105El_('wwd-a105-item'), c = wwdA105_.ctx;
+  if (!el) return;
+  if (!c) { el.textContent = ''; return; }
+  el.textContent = [wwdT('項目：', 'Item: ', 'Elemento: ') + (c.label || c.item || c.item_code || '—'), c.store, a105TypeLabel_(c.check_type)].filter(function(x){ return !!x; }).join(' · ');
+}
+function a105PaintRec_(){
+  var b = a105El_('wwd-a105-rec');
+  if (!b) return;
+  b.classList.toggle('is-on', !!wwdA105_.recOn);
+  b.setAttribute('aria-pressed', wwdA105_.recOn ? 'true' : 'false');
+  b.disabled = !!wwdA105_.busy;
+}
+function a105SyncSave_(){
+  var s = a105El_('wwd-a105-save');
+  if (s) s.disabled = !!wwdA105_.busy;
+}
+function a105Join_(base, add){
+  base = String(base || ''); add = String(add || '').trim();
+  if (!add) return base.slice(0, 4000);
+  var sep = (!base || /[\s\n]$/.test(base)) ? '' : (/[\u3000-\u9fff\uff00-\uffef]$/.test(base) || /^[\u3000-\u9fff\uff00-\uffef]/.test(add) ? '' : ' ');
+  return (base + sep + add).slice(0, 4000);
+}
+function a105BindUi_(){
+  if (wwdA105_.bound) return;
+  var mic = a105El_('wwd-a105-mic'), panel = a105El_('wwd-a105-panel');
+  if (!mic || !panel) return;
+  wwdA105_.bound = true;
+  mic.addEventListener('click', function(e){ e.stopPropagation(); a105OpenPanel_(); });
+  ['touchstart', 'touchmove', 'touchend', 'click'].forEach(function(ev){ panel.addEventListener(ev, function(e){ e.stopPropagation(); }, { passive: true }); });
+  panel.addEventListener('keydown', function(e){
+    e.stopPropagation();   // 方向鍵／Esc 不要換照片或關掉檢視器
+    if (e.key === 'Escape') { if (wwdA105_.recOn) a105StopRec_(false); else a105ClosePanel_(); }
+  });
+  a105El_('wwd-a105-rec').addEventListener('click', function(){ if (wwdA105_.recOn) a105StopRec_(false); else a105StartRec_(); });
+  a105El_('wwd-a105-save').addEventListener('click', a105Save_);
+  a105El_('wwd-a105-cancel').addEventListener('click', function(){ a105ClosePanel_(); });
+  a105El_('wwd-a105-text').addEventListener('input', function(){ if (wwdA105_.recOn) { a105StopRec_(false); a105Status_('typing', false); } });
+  a105El_('wwd-a105-lang').addEventListener('change', function(){ if (wwdA105_.recOn) { a105StopRec_(false); a105StartRec_(); } });
+}
+function a105SyncMic_(){
+  a105BindUi_();
+  var mic = a105El_('wwd-a105-mic');
+  if (!mic) return;
+  var btn = wwdPhotoViewer_.items[wwdPhotoViewer_.index];
+  var ctx = (typeof isOwnerRole_ === 'function' && isOwnerRole_()) ? a105CtxFor_(btn) : null;
+  if (wwdA105_.open && (!ctx || a105CtxKey_(ctx) !== a105CtxKey_(wwdA105_.ctx))) a105ClosePanel_();
+  mic.hidden = !ctx;
+}
+function a105OpenPanel_(){
+  if (!(typeof isOwnerRole_ === 'function' && isOwnerRole_())) return;
+  var ctx = a105CtxFor_(wwdPhotoViewer_.items[wwdPhotoViewer_.index]);
+  if (!ctx) return;
+  var panel = a105El_('wwd-a105-panel'), box = a105El_('wwd-photo-lightbox'), ta = a105El_('wwd-a105-text');
+  if (!panel || !ta) return;
+  var key = a105CtxKey_(ctx);
+  if (key !== wwdA105_.draftKey) { ta.value = ''; a105El_('wwd-a105-score').value = ''; wwdA105_.draftKey = key; }
+  wwdA105_.ctx = ctx; wwdA105_.open = true;
+  applyStaticI18n(panel);
+  a105PaintItem_();
+  panel.hidden = false;
+  if (box) box.classList.add('a105-open');
+  a105Status_('', false);
+  a105SyncSave_();
+  if (a105SpeechCtor_()) a105StartRec_();
+  else { a105Status_('nosupport', false); try { ta.focus(); } catch (e) {} }
+  a105PaintRec_();
+}
+function a105ClosePanel_(){
+  a105StopRec_(true);
+  var panel = a105El_('wwd-a105-panel'), box = a105El_('wwd-photo-lightbox');
+  if (panel) panel.hidden = true;
+  if (box) box.classList.remove('a105-open');
+  wwdA105_.open = false; wwdA105_.ctx = null;
+}
+function a105StartRec_(){
+  var C = a105SpeechCtor_(), ta = a105El_('wwd-a105-text');
+  if (!ta) return;
+  if (!C) { a105Status_('nosupport', false); try { ta.focus(); } catch (e0) {} return; }
+  if (wwdA105_.recOn || wwdA105_.busy) return;
+  var rec;
+  try { rec = new C(); } catch (e1) { a105Status_('nosupport', false); return; }
+  rec.lang = (a105El_('wwd-a105-lang') || {}).value || 'zh-TW';
+  rec.continuous = true;
+  rec.interimResults = true;
+  try { rec.maxAlternatives = 1; } catch (e2) {}
+  wwdA105_.base = String(ta.value || '');
+  wwdA105_.finals = '';
+  rec.onresult = function(ev){
+    if (wwdA105_.rec !== rec) return;
+    var fin = '', interim = '';
+    var res = ev && ev.results ? ev.results : [];
+    for (var i = 0; i < res.length; i++) {
+      var r = res[i], t = r && r[0] ? String(r[0].transcript || '') : '';
+      if (r && r.isFinal) fin += t; else interim += t;
+    }
+    wwdA105_.finals = fin;
+    ta.value = a105Join_(wwdA105_.base, fin + interim);
+  };
+  rec.onerror = function(ev){
+    if (wwdA105_.rec !== rec) return;
+    var code = ev && ev.error ? String(ev.error) : '';
+    if (code === 'not-allowed' || code === 'service-not-allowed') a105Status_('denied', true);
+    else if (code === 'no-speech') a105Status_('nospeech', false);
+    else if (code !== 'aborted') a105Status_('recerr', true);
+  };
+  rec.onend = function(){
+    if (wwdA105_.rec !== rec) return;
+    wwdA105_.rec = null; wwdA105_.recOn = false;
+    if (wwdA105_.st === 'listening') a105Status_('stopped', false);
+    a105PaintRec_();
+  };
+  wwdA105_.rec = rec; wwdA105_.recOn = true;
+  a105Status_('listening', false);
+  a105PaintRec_();
+  try { rec.start(); } catch (e3) { wwdA105_.rec = null; wwdA105_.recOn = false; a105Status_('recerr', true); a105PaintRec_(); }
+}
+function a105StopRec_(abort){
+  var r = wwdA105_.rec;
+  wwdA105_.rec = null;
+  var was = wwdA105_.recOn;
+  wwdA105_.recOn = false;
+  if (r) { try { if (abort) r.abort(); else r.stop(); } catch (e) {} }
+  if (was && !abort && wwdA105_.st === 'listening') a105Status_('stopped', false);
+  a105PaintRec_();
+}
+function a105Save_(){
+  if (wwdA105_.busy || !wwdA105_.ctx) return;
+  if (!(typeof isOwnerRole_ === 'function' && isOwnerRole_())) { a105ClosePanel_(); return; }
+  a105StopRec_(false);
+  var ta = a105El_('wwd-a105-text'), sEl = a105El_('wwd-a105-score'), lEl = a105El_('wwd-a105-lang');
+  var text = String(ta.value || '').trim();
+  if (!text) { a105Status_('empty', true); try { ta.focus(); } catch (e0) {} return; }
+  var sv = String(sEl.value || '').trim();
+  var bad = !!(sEl.validity && sEl.validity.badInput);
+  var score = sv === '' ? null : Number(sv);
+  if (bad || (sv !== '' && (!isFinite(score) || score < 0 || score > 100))) { a105Status_('badscore', true); try { sEl.focus(); } catch (e1) {} return; }
+  var c = wwdA105_.ctx;
+  var payload = { store_id: '', store: c.store, check_type: c.check_type, item_code: c.item_code, item: c.item, submission_id: c.submission_id,
+    photo_field: c.photo_field, photo_url: c.photo_url, ai_score: c.ai_score, ai_max_score: c.ai_max_score, todd_score: score,
+    transcript: text.slice(0, 4000), lang: (lEl && lEl.value) || 'zh-TW' };
+  wwdA105_.busy = true;
+  a105SyncSave_(); a105PaintRec_();
+  a105Status_('saving', false);
+  function done(res){
+    wwdA105_.busy = false;
+    a105SyncSave_(); a105PaintRec_();
+    if (res && res.ok === true) {
+      ta.value = ''; sEl.value = ''; wwdA105_.draftKey = '';
+      a105Status_('saved', false);
+      a105ClosePanel_();
+      a105Toast_(a105Msg_('saved'), true);
+      return;
+    }
+    var why = a105ErrText_(res);
+    a105Status_('failed', true, why);
+    a105Toast_(a105Msg_('failed') + (why ? '：' + why : ''), false);
+  }
+  try {
+    runServer_('saveAuditStandardNote', [wwdToken, payload], done, function(e){ done({ ok: false, error: (e && e.message) || '' }); });
+  } catch (e2) { done({ ok: false, error: String(e2 && e2.message || '') }); }
+}
+function a105Relabel_(){
+  if (!wwdA105_.open) return;
+  a105PaintItem_();
+  a105Status_(wwdA105_.st, wwdA105_.stErr, wwdA105_.stExtra);
+}
+/* ===== end v105 ===== */
 
 var wwdAuditVerdictReport_ = null;
 
@@ -15181,9 +15556,8 @@ function auditCardHtml_(row){
   var inspector = String(row.inspector || '').trim() || '—';
   var time = String(row.auditTime || '').trim() || '—';
   var store = String(row.store || '').trim();
-  var result = String(row.auditResult || '').trim() || '—';
   var manager = String(row.managerRating || '').trim() || '—';
-  var reason = String(row.reason || '').trim();
+  var reason = a104ReasonHtmlRaw_(row);   // v104
   var ocr = String(row.photoText || '').trim();
   var badge = auditResultBadgeV97_(row);   // v97：OK／失敗
   var html = '<article class="wwd-audit-card">';
@@ -15200,14 +15574,14 @@ function auditCardHtml_(row){
   }
   var scoreLine = auditScoreLine_(row);
   if (scoreLine) html += '<p class="wwd-audit-score">' + scoreLine + '</p>';
-  if (!reason && auditRowOutcomeV97_(row) === 'fail') reason = '待補';   // v97：失敗一定要有理由（沒寫就待補）
+  if (!reason && auditRowOutcomeV97_(row) === 'fail') reason = a104ReasonHtml_(row, '待補');   // v97：失敗一定要有理由（沒寫就待補）／v104
   if (reason) {
-    html += '<p class="wwd-audit-reason"><span class="wwd-audit-k">' + escapeHtml(wwdT('理由：','Reason: ', 'Motivo: ')) + '</span>' + escapeHtml(reason) + '</p>';
+    html += '<p class="wwd-audit-reason"><span class="wwd-audit-k">' + escapeHtml(wwdT('理由：','Reason: ', 'Motivo: ')) + '</span>' + reason + '</p>';
   }
   if (ocr) {
     html += '<p class="wwd-audit-ocr"><span class="wwd-audit-k">' + escapeHtml(wwdT('照片中讀到的文字：','Text read from photo: ', 'Texto leído de la foto: ')) + '</span>' + escapeHtml(ocr) + '</p>';
   }
-  html += '<p class="wwd-audit-compare">' + escapeHtml(wwdT('主管評分：','Manager rating: ', 'Calificación del gerente: ') + manager + ' ｜ ' + wwdT('稽核：','Audit: ', 'Auditoría: ') + auditResultTextV97_(row)) + '</p>';
+  html += '<p class="wwd-audit-compare">' + escapeHtml(wwdT('主管評分：','Manager rating: ', 'Calificación del gerente: ') + manager + ' ｜ ' + wwdT('稽核：','Audit: ', 'Auditoría: ')) + auditResultTextHtmlV104_(row) + '</p>';   // v104
   if (auditIsMismatch_(row)) {
     html += '<p class="wwd-audit-mismatch">' + escapeHtml(wwdT('主管評分為優良，但稽核結果為失敗。','Manager rated this Excellent/Good, but the audit result is Failed.', 'El gerente lo calificó Excellent/Good, pero el resultado de la auditoría es Fallido.')) + '</p>';
   }
