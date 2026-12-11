@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v105">
+<meta name="wwd-standalone" content="v106">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v105"></script>
+<script src="config.js?v=v106"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1816,32 +1816,38 @@ html,body{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;he
 overscroll-behavior:contain;}
 /* 照片檢視器不捲動：整個吃掉手勢的捲動，不傳給外層（左右滑換照片仍由原本的 touchend 處理） */
 #wwd-photo-lightbox{overscroll-behavior:none}
-/* ===== v105：稽核照片上 Todd 口述稽核標準（只有 owner 看得到麥克風） ===== */
+/* ===== v105／v106：稽核照片上 Todd 口述稽核標準（只有 owner 看得到麥克風）。v106：錄音面板打開時整頁往下排，由上到下＝稽核原文參考（含 AI 得分）→ 照片（縮小置中、可兩指放大）→ 麥克風 → 編輯框 → 儲存 ===== */
 #wwd-a105-mic{position:absolute;top:calc(10px + var(--wwd-sat,0px));left:calc(10px + var(--wwd-sal,0px));z-index:4;display:flex;align-items:center;gap:6px;min-height:40px;margin:0;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(192,57,43,.88);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-#wwd-a105-mic[hidden],#wwd-a105-panel[hidden]{display:none!important}
-#wwd-a105-panel{position:absolute;left:0;right:0;bottom:0;z-index:5;max-height:78%;overflow:auto;background:#fff;color:#152330;border-radius:16px 16px 0 0;padding:14px 14px calc(14px + var(--wwd-sab,0px));box-shadow:0 -6px 24px rgba(0,0,0,.5);text-align:left;overscroll-behavior:contain;touch-action:auto}
+#wwd-a105-mic[hidden],#wwd-a105-panel[hidden],#wwd-a106-ref[hidden]{display:none!important}
+#wwd-photo-stage{position:relative;order:2;flex:1 1 auto;align-self:stretch;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#wwd-photo-lightbox.wwd-photo-viewer #wwd-photo-lightbox-img{transform-origin:50% 50%;transition:none;will-change:transform;-webkit-user-drag:none}
+#wwd-photo-lightbox.wwd-photo-viewer.a105-open .wwd-photo-lightbox-box{flex-direction:column;align-items:stretch;justify-content:flex-start;padding-top:calc(54px + var(--wwd-sat,0px));padding-bottom:var(--wwd-sab,0px);padding-left:var(--wwd-sal,0px);padding-right:var(--wwd-sar,0px)}
+#wwd-photo-lightbox.a105-open #wwd-photo-stage{flex:1 1 0;min-height:96px}
+#wwd-photo-lightbox.wwd-photo-viewer.a105-open #wwd-photo-lightbox-img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+#wwd-a106-ref{order:1;flex:0 0 auto;box-sizing:border-box;margin:0 10px 8px;padding:8px 12px;border-radius:12px;background:#12263a;color:#e8f0f8;font-size:14px;line-height:1.4;max-height:22vh;max-height:22dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;text-align:left}
+.wwd-a106-ref-h{margin:0 0 3px;font-size:12px;font-weight:800;color:#9fc3e6;letter-spacing:.02em}
+#wwd-a106-ref p{margin:2px 0;word-break:break-word}
+.wwd-a106-k{font-weight:700;color:#9fc3e6}
+#wwd-a105-panel{order:3;flex:0 0 auto;box-sizing:border-box;margin:8px 10px 8px;padding:10px 12px;background:#fff;color:#152330;border-radius:14px;text-align:left;touch-action:auto}
 #wwd-photo-lightbox.a105-open .wwd-photo-lightbox-nav,#wwd-photo-lightbox.a105-open .wwd-photo-lightbox-caption,#wwd-photo-lightbox.a105-open #wwd-a105-mic{display:none!important}
-.wwd-a105-title{margin:0 0 4px;font-size:16px;font-weight:800}
-.wwd-a105-item{margin:0 0 8px;font-size:13px;color:#536579;line-height:1.35}
-.wwd-a105-row{display:flex;gap:8px;align-items:flex-start}
-#wwd-a105-text{flex:1;min-width:0;min-height:110px;font:inherit;font-size:16px;line-height:1.4;padding:8px;border:1px solid #b8c4d0;border-radius:10px;resize:vertical;color:#152330;background:#fff}
-#wwd-a105-rec{width:52px;height:52px;flex:0 0 52px;margin:0;padding:0;border-radius:50%;border:0;background:#1f4e79;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.wwd-a105-title{margin:0;font-size:15px;font-weight:800}
+.wwd-a105-item{margin:0 0 6px;font-size:12px;color:#536579;line-height:1.3}
+.wwd-a106-rec-row{display:flex;gap:10px;align-items:center;margin:0 0 6px}
+#wwd-a105-text{display:block;width:100%;box-sizing:border-box;min-height:72px;font:inherit;font-size:16px;line-height:1.4;padding:8px;border:1px solid #b8c4d0;border-radius:10px;resize:none;color:#152330;background:#fff}
+#wwd-a105-rec{width:46px;height:46px;flex:0 0 46px;margin:0;padding:0;border-radius:50%;border:0;background:#1f4e79;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
 #wwd-a105-rec.is-on{background:#c0392b;animation:wwdA105Pulse 1.2s infinite}
 #wwd-a105-rec:disabled{opacity:.45}
 @keyframes wwdA105Pulse{0%{box-shadow:0 0 0 0 rgba(192,57,43,.6)}70%{box-shadow:0 0 0 10px rgba(192,57,43,0)}100%{box-shadow:0 0 0 0 rgba(192,57,43,0)}}
-.wwd-a105-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 0;font-size:14px}
-#wwd-a105-score{width:92px;font:inherit;font-size:16px;padding:6px 8px;border:1px solid #b8c4d0;border-radius:8px}
-#wwd-a105-lang{font:inherit;font-size:15px;padding:6px;border-radius:8px;border:1px solid #b8c4d0;background:#fff;color:#152330}
-.wwd-a105-status{margin:8px 0 0;font-size:13px;color:#536579;min-height:1.2em;line-height:1.35}
+.wwd-a105-status{flex:1;min-width:0;margin:0;font-size:13px;color:#536579;min-height:1.2em;line-height:1.35}
 .wwd-a105-status.is-error{color:#b42318;font-weight:700}
-.wwd-a105-actions{display:flex;gap:10px;margin-top:10px}
+.wwd-a105-actions{display:flex;gap:10px;margin-top:8px}
 .wwd-a105-actions button{flex:1;min-height:44px;margin:0;font:inherit;font-size:16px;font-weight:700;border-radius:10px;cursor:pointer}
 #wwd-a105-save{background:#1f4e79;color:#fff;border:0}
 #wwd-a105-save:disabled{opacity:.55}
 #wwd-a105-cancel{background:#fff;color:#1f4e79;border:1px solid #1f4e79}
 .wwd-v56-toast.wwd-a105-ok{background:#1e7d3a}
 .wwd-v56-toast.wwd-a105-top{top:calc(60px + var(--wwd-sat,0px));bottom:auto}
-/* ===== end v105 css ===== */
+/* ===== end v105／v106 css ===== */
 textarea{overscroll-behavior:contain}
 /* ===== end v82 ===== */
 /* ===== v87 底部分頁列：唯一定義（Todd 12/9 10:37 PM 螢幕截圖＋電話：「底下那個 tab 太高，統一 iPhone style 改到整個 script file」）=====
@@ -1961,7 +1967,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v105 · 2026-12-10</p>
+<p id="wwd-app-version">版本 v106 · 2026-12-11</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2011,7 +2017,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v105</p>
+      <p class="wwd-app-version" id="wwd-login-version">v106</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2851,27 +2857,24 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 <div id="wwd-photo-lightbox" hidden>
   <div class="wwd-photo-lightbox-box" role="dialog" aria-modal="true" aria-labelledby="wwd-photo-lightbox-status">
     <button type="button" id="wwd-photo-lightbox-close" data-i18n-en="Close" data-i18n-es="Cerrar">關閉</button>
-    <div id="wwd-photo-lightbox-status" class="wwd-photo-lightbox-status" role="status"></div>
-    <img id="wwd-photo-lightbox-img" alt="照片" hidden data-i18n-en-alt="Photo" data-i18n-es-alt="Foto">
+    <div id="wwd-photo-stage">
+      <div id="wwd-photo-lightbox-status" class="wwd-photo-lightbox-status" role="status"></div>
+      <img id="wwd-photo-lightbox-img" alt="照片" hidden data-i18n-en-alt="Photo" data-i18n-es-alt="Foto">
+    </div>
     <button type="button" id="wwd-photo-lightbox-prev" class="wwd-photo-lightbox-nav" aria-label="上一張" data-i18n-en-aria-label="Previous photo" data-i18n-es-aria-label="Foto anterior" hidden>‹</button>
     <button type="button" id="wwd-photo-lightbox-next" class="wwd-photo-lightbox-nav" aria-label="下一張" data-i18n-en-aria-label="Next photo" data-i18n-es-aria-label="Foto siguiente" hidden>›</button>
     <p id="wwd-photo-lightbox-caption" class="wwd-photo-lightbox-caption" hidden></p>
     <!-- v105：Todd 口述稽核標準（只有 owner；只在餐館 Audit 稽核結果的照片） -->
     <button type="button" id="wwd-a105-mic" hidden aria-label="口述這張照片的稽核標準" data-i18n-en-aria-label="Dictate the audit standard for this photo" data-i18n-es-aria-label="Dictar el estándar de auditoría de esta foto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/><path d="M8 22h8"/></svg><span data-i18n-en="Standard" data-i18n-es="Estándar">標準</span></button>
+    <div id="wwd-a106-ref" role="note" aria-live="polite" data-i18n-skip hidden></div>
     <div id="wwd-a105-panel" role="group" aria-labelledby="wwd-a105-title" hidden>
       <p class="wwd-a105-title" id="wwd-a105-title" data-i18n-en="Audit standard note" data-i18n-es="Nota de estándar de auditoría">稽核標準筆記</p>
       <p class="wwd-a105-item" id="wwd-a105-item" data-i18n-skip></p>
-      <div class="wwd-a105-row">
-        <textarea id="wwd-a105-text" rows="4" maxlength="4000" placeholder="按麥克風說出這張照片的標準，或直接打字" data-i18n-en-placeholder="Tap the mic and say the standard for this photo, or type it" data-i18n-es-placeholder="Toque el micrófono y diga el estándar de esta foto, o escríbalo" aria-label="稽核標準" data-i18n-en-aria-label="Audit standard" data-i18n-es-aria-label="Estándar de auditoría" data-i18n-skip></textarea>
-        <button type="button" id="wwd-a105-rec" aria-pressed="false" aria-label="語音輸入" data-i18n-en-aria-label="Voice input" data-i18n-es-aria-label="Entrada por voz" title="語音輸入" data-i18n-en-title="Voice input" data-i18n-es-title="Entrada por voz"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/><path d="M8 22h8"/></svg></button>
+      <div class="wwd-a106-rec-row">
+        <button type="button" id="wwd-a105-rec" aria-pressed="false" aria-label="語音輸入" data-i18n-en-aria-label="Voice input" data-i18n-es-aria-label="Entrada por voz" title="語音輸入" data-i18n-en-title="Voice input" data-i18n-es-title="Entrada por voz"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/><path d="M8 22h8"/></svg></button>
+        <p class="wwd-a105-status" id="wwd-a105-status" role="status" aria-live="polite" data-i18n-skip></p>
       </div>
-      <div class="wwd-a105-meta">
-        <label for="wwd-a105-lang" data-i18n-en="Voice language" data-i18n-es="Idioma de voz">語音語言</label>
-        <select id="wwd-a105-lang" data-i18n-skip><option value="zh-TW">中文</option><option value="en-US">English</option><option value="es-US">Español</option></select>
-        <label for="wwd-a105-score" data-i18n-en="Todd score (optional)" data-i18n-es="Puntuación de Todd (opcional)">Todd 分數（選填）</label>
-        <input id="wwd-a105-score" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="0–100">
-      </div>
-      <p class="wwd-a105-status" id="wwd-a105-status" role="status" aria-live="polite" data-i18n-skip></p>
+      <textarea id="wwd-a105-text" rows="3" maxlength="4000" placeholder="說出這張照片的標準與分數，或直接打字" data-i18n-en-placeholder="Say the standard and the score for this photo, or type it" data-i18n-es-placeholder="Diga el estándar y la puntuación de esta foto, o escríbalos" aria-label="稽核標準" data-i18n-en-aria-label="Audit standard" data-i18n-es-aria-label="Estándar de auditoría" data-i18n-skip></textarea>
       <div class="wwd-a105-actions">
         <button type="button" id="wwd-a105-cancel" data-i18n-en="Cancel" data-i18n-es="Cancelar">取消</button>
         <button type="button" id="wwd-a105-save" data-i18n-en="Save" data-i18n-es="Guardar">儲存</button>
@@ -15130,6 +15133,7 @@ function loadPhotoViewerCurrent_(){
   img.hidden = true;
   img.removeAttribute('src');
   img.style.transform = '';
+  try { a106ZoomReset_(); } catch (eA106) {}   // v106
   status.hidden = false;
   status.className = 'wwd-photo-lightbox-status';
   status.innerHTML = '<div class="wwd-photo-spinner" aria-hidden="true"></div>' + escapeHtml(wwdT('載入中…', 'Loading…', 'Cargando…'));
@@ -15172,7 +15176,7 @@ function bindPhotoViewerSwipe_(){
   wwdPhotoViewer_.swipeBound = true;
   var x0 = null, y0 = null, t0 = 0;
   box.addEventListener('touchstart', function(e){
-    if (!e.touches || e.touches.length !== 1) { x0 = null; return; }
+    if (!e.touches || e.touches.length !== 1 || (typeof a106Zoomed_ === 'function' && a106Zoomed_())) { x0 = null; return; }   // v106：放大時單指是拖曳，不換照片
     x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
   }, { passive: true });
   box.addEventListener('touchend', function(e){
@@ -15190,6 +15194,7 @@ function openVerdictPhotoLightbox_(btn){
   bindPhotoLightboxUi_();
   bindPhotoCacheUnload_();
   bindPhotoViewerSwipe_();
+  try { a106BindZoom_(); } catch (eA106) {}   // v106：兩指放大／拖曳
   var box = document.getElementById('wwd-photo-lightbox');
   if (!box || !btn) return;
   var items = photoViewerItemsFrom_(btn);
@@ -15205,6 +15210,7 @@ function closeVerdictPhotoLightbox_(){
   var img = document.getElementById('wwd-photo-lightbox-img');
   var status = document.getElementById('wwd-photo-lightbox-status');
   try { a105ClosePanel_(); var m105 = document.getElementById('wwd-a105-mic'); if (m105) m105.hidden = true; } catch (eA105) {}   // v105
+  try { a106ZoomReset_(); } catch (eA106) {}   // v106
   if (box) box.hidden = true;
   if (img) { img.hidden = true; img.removeAttribute('src'); }
   if (status) { status.hidden = false; status.textContent = ''; status.className = 'wwd-photo-lightbox-status'; }
@@ -15225,7 +15231,6 @@ var A105_MSG_ = {
   nospeech: ['沒有聽到聲音，再按一次麥克風重試', 'No speech heard. Tap the mic to try again', 'No se oyó voz. Toque el micrófono para intentar de nuevo'],
   recerr: ['語音輸入發生問題，請直接打字', 'Voice input had a problem. Please type', 'Hubo un problema con la entrada por voz. Escriba'],
   empty: ['請先說或輸入稽核標準內容', 'Please speak or type the audit standard first', 'Primero diga o escriba el estándar de auditoría'],
-  badscore: ['分數要是 0 到 100，或留空', 'Score must be 0 to 100, or blank', 'La puntuación debe ser de 0 a 100, o quedar en blanco'],
   saving: ['儲存中…', 'Saving…', 'Guardando…'],
   saved: ['已儲存稽核標準', 'Audit standard saved', 'Estándar de auditoría guardado'],
   failed: ['儲存失敗，文字還在，可以再按一次「儲存」', 'Save failed. Your text is kept; you can tap Save again', 'No se pudo guardar. Su texto se conserva; puede tocar Guardar otra vez']
@@ -15274,7 +15279,7 @@ function a105CtxFor_(btn){
   return { store: store, check_type: ct, item_code: code, item: String(row.itemRaw || row.item || '').trim(),
     submission_id: String(row.submissionId || cr.submissionId || '').trim(), photo_field: field, photo_url: e.url,
     ai_score: (row.score === undefined ? null : row.score), ai_max_score: (row.maxScore === undefined ? null : row.maxScore),
-    label: String(row.item || '').trim() };
+    label: String(row.item || '').trim(), row: row };
 }
 function a105CtxKey_(c){ return c ? [c.check_type, c.submission_id, c.item_code, c.item, c.photo_field, c.photo_url].join('|') : ''; }
 function a105El_(id){ return document.getElementById(id); }
@@ -15322,7 +15327,7 @@ function a105BindUi_(){
   if (!mic || !panel) return;
   wwdA105_.bound = true;
   mic.addEventListener('click', function(e){ e.stopPropagation(); a105OpenPanel_(); });
-  ['touchstart', 'touchmove', 'touchend', 'click'].forEach(function(ev){ panel.addEventListener(ev, function(e){ e.stopPropagation(); }, { passive: true }); });
+  ['touchstart', 'touchmove', 'touchend', 'click'].forEach(function(ev){ panel.addEventListener(ev, function(e){ e.stopPropagation(); }, { passive: true }); var rf = a105El_('wwd-a106-ref'); if (rf) rf.addEventListener(ev, function(e){ e.stopPropagation(); }, { passive: true }); });   // v106：參考文字區也不要觸發換照片／關閉
   panel.addEventListener('keydown', function(e){
     e.stopPropagation();   // 方向鍵／Esc 不要換照片或關掉檢視器
     if (e.key === 'Escape') { if (wwdA105_.recOn) a105StopRec_(false); else a105ClosePanel_(); }
@@ -15331,7 +15336,6 @@ function a105BindUi_(){
   a105El_('wwd-a105-save').addEventListener('click', a105Save_);
   a105El_('wwd-a105-cancel').addEventListener('click', function(){ a105ClosePanel_(); });
   a105El_('wwd-a105-text').addEventListener('input', function(){ if (wwdA105_.recOn) { a105StopRec_(false); a105Status_('typing', false); } });
-  a105El_('wwd-a105-lang').addEventListener('change', function(){ if (wwdA105_.recOn) { a105StopRec_(false); a105StartRec_(); } });
 }
 function a105SyncMic_(){
   a105BindUi_();
@@ -15349,12 +15353,13 @@ function a105OpenPanel_(){
   var panel = a105El_('wwd-a105-panel'), box = a105El_('wwd-photo-lightbox'), ta = a105El_('wwd-a105-text');
   if (!panel || !ta) return;
   var key = a105CtxKey_(ctx);
-  if (key !== wwdA105_.draftKey) { ta.value = ''; a105El_('wwd-a105-score').value = ''; wwdA105_.draftKey = key; }
+  if (key !== wwdA105_.draftKey) { ta.value = ''; wwdA105_.draftKey = key; }
   wwdA105_.ctx = ctx; wwdA105_.open = true;
   applyStaticI18n(panel);
   a105PaintItem_();
   panel.hidden = false;
   if (box) box.classList.add('a105-open');
+  try { a106ZoomReset_(); a106PaintRef_(); } catch (eA106) {}   // v106：參考文字＋照片縮小重排
   a105Status_('', false);
   a105SyncSave_();
   if (a105SpeechCtor_()) a105StartRec_();
@@ -15367,6 +15372,7 @@ function a105ClosePanel_(){
   if (panel) panel.hidden = true;
   if (box) box.classList.remove('a105-open');
   wwdA105_.open = false; wwdA105_.ctx = null;
+  try { a106ZoomReset_(); a106PaintRef_(); } catch (eA106) {}   // v106
 }
 function a105StartRec_(){
   var C = a105SpeechCtor_(), ta = a105El_('wwd-a105-text');
@@ -15375,7 +15381,7 @@ function a105StartRec_(){
   if (wwdA105_.recOn || wwdA105_.busy) return;
   var rec;
   try { rec = new C(); } catch (e1) { a105Status_('nosupport', false); return; }
-  rec.lang = (a105El_('wwd-a105-lang') || {}).value || 'zh-TW';
+  rec.lang = 'zh-TW';   // v106：固定中文辨識（國語＋一些英文）；存檔時再依內容判斷 lang
   rec.continuous = true;
   rec.interimResults = true;
   try { rec.maxAlternatives = 1; } catch (e2) {}
@@ -15423,17 +15429,13 @@ function a105Save_(){
   if (wwdA105_.busy || !wwdA105_.ctx) return;
   if (!(typeof isOwnerRole_ === 'function' && isOwnerRole_())) { a105ClosePanel_(); return; }
   a105StopRec_(false);
-  var ta = a105El_('wwd-a105-text'), sEl = a105El_('wwd-a105-score'), lEl = a105El_('wwd-a105-lang');
+  var ta = a105El_('wwd-a105-text');
   var text = String(ta.value || '').trim();
   if (!text) { a105Status_('empty', true); try { ta.focus(); } catch (e0) {} return; }
-  var sv = String(sEl.value || '').trim();
-  var bad = !!(sEl.validity && sEl.validity.badInput);
-  var score = sv === '' ? null : Number(sv);
-  if (bad || (sv !== '' && (!isFinite(score) || score < 0 || score > 100))) { a105Status_('badscore', true); try { sEl.focus(); } catch (e1) {} return; }
   var c = wwdA105_.ctx;
   var payload = { store_id: '', store: c.store, check_type: c.check_type, item_code: c.item_code, item: c.item, submission_id: c.submission_id,
-    photo_field: c.photo_field, photo_url: c.photo_url, ai_score: c.ai_score, ai_max_score: c.ai_max_score, todd_score: score,
-    transcript: text.slice(0, 4000), lang: (lEl && lEl.value) || 'zh-TW' };
+    photo_field: c.photo_field, photo_url: c.photo_url, ai_score: c.ai_score, ai_max_score: c.ai_max_score,
+    transcript: text.slice(0, 4000), lang: a106DetectLang_(text) };   // v106：不再送 todd_score（分數直接口述在內容裡）；lang 依內容自動判斷
   wwdA105_.busy = true;
   a105SyncSave_(); a105PaintRec_();
   a105Status_('saving', false);
@@ -15441,7 +15443,7 @@ function a105Save_(){
     wwdA105_.busy = false;
     a105SyncSave_(); a105PaintRec_();
     if (res && res.ok === true) {
-      ta.value = ''; sEl.value = ''; wwdA105_.draftKey = '';
+      ta.value = ''; wwdA105_.draftKey = '';
       a105Status_('saved', false);
       a105ClosePanel_();
       a105Toast_(a105Msg_('saved'), true);
@@ -15458,9 +15460,124 @@ function a105Save_(){
 function a105Relabel_(){
   if (!wwdA105_.open) return;
   a105PaintItem_();
+  try { a106PaintRef_(); } catch (eA106) {}   // v106
   a105Status_(wwdA105_.st, wwdA105_.stErr, wwdA105_.stExtra);
 }
 /* ===== end v105 ===== */
+/* ===== v106（Todd 12/10 11:5x PM 電話）：口述面板重排＋照片縮小可兩指放大＋語言自動判斷＋拿掉分數欄 =====
+   1) 面板打開：由上到下＝稽核原文參考（Audit Bot 的結果／AI 得分／理由，照目前頁面語言＋v104 退回中文規則）→ 照片（contain，縮進剩下的空間）→ 麥克風 → 編輯框 → 儲存。各塊不重疊。
+   2) 照片放在 #wwd-photo-stage（overflow:hidden）：兩指放大（最大 5 倍）、放大後單指拖曳、雙擊還原；沒放大時左右滑照樣換照片。
+   3) 辨識語言固定 zh-TW；存檔時 a106DetectLang_ 依文字判斷 zh-TW／es-US／en-US。
+   4) 不再有 todd_score 欄位，前端不送；分數直接口述在文字裡（伺服器仍收 todd_score，留白）。 */
+var WWD_A106_ZOOM_MAX_ = 5;
+var wwdA106Zoom_ = { s: 1, tx: 0, ty: 0, mode: '', d0: 1, s0: 1, ux: 0, uy: 0, px: 0, py: 0, t0x: 0, t0y: 0, lastTap: 0, lastX: 0, lastY: 0, bound: false };
+function a106Stage_(){ return document.getElementById('wwd-photo-stage'); }
+function a106Img_(){ return document.getElementById('wwd-photo-lightbox-img'); }
+function a106Zoomed_(){ return wwdA106Zoom_.s > 1.01; }
+function a106ZoomApply_(){
+  var z = wwdA106Zoom_, img = a106Img_();
+  if (!img) return;
+  img.style.transform = (z.s <= 1.001 && !z.tx && !z.ty) ? '' : 'translate(' + z.tx.toFixed(1) + 'px,' + z.ty.toFixed(1) + 'px) scale(' + z.s.toFixed(4) + ')';
+}
+function a106ZoomReset_(){
+  var z = wwdA106Zoom_;
+  z.s = 1; z.tx = 0; z.ty = 0; z.mode = '';
+  var img = a106Img_();
+  if (img) img.style.transform = '';
+}
+function a106ClampPan_(){
+  var z = wwdA106Zoom_, st = a106Stage_(), img = a106Img_();
+  if (!st || !img) return;
+  var SW = st.clientWidth, SH = st.clientHeight;
+  var ew = img.offsetWidth || SW, eh = img.offsetHeight || SH;
+  var nw = img.naturalWidth || ew, nh = img.naturalHeight || eh;
+  var f = Math.min(ew / nw, eh / nh);
+  var mx = Math.max(0, (nw * f * z.s - SW) / 2), my = Math.max(0, (nh * f * z.s - SH) / 2);
+  z.tx = Math.max(-mx, Math.min(mx, z.tx)); z.ty = Math.max(-my, Math.min(my, z.ty));
+}
+function a106BindZoom_(){
+  var z = wwdA106Zoom_, st = a106Stage_();
+  if (!st || z.bound) return;
+  z.bound = true;
+  function rel(cx, cy){ var r = st.getBoundingClientRect(); return { x: cx - r.left - r.width / 2, y: cy - r.top - r.height / 2 }; }
+  function dist(a, b){ var dx = a.clientX - b.clientX, dy = a.clientY - b.clientY; return Math.sqrt(dx * dx + dy * dy); }
+  function mid(a, b){ return rel((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2); }
+  st.addEventListener('touchstart', function(e){
+    var T = e.touches;
+    if (T.length >= 2) {
+      var m = mid(T[0], T[1]);
+      z.mode = 'pinch'; z.d0 = Math.max(1, dist(T[0], T[1])); z.s0 = z.s;
+      z.ux = (m.x - z.tx) / z.s; z.uy = (m.y - z.ty) / z.s;
+    } else if (T.length === 1) {
+      var now = Date.now(), t = T[0];
+      if (z.s > 1.01 && now - z.lastTap < 320 && Math.abs(t.clientX - z.lastX) < 30 && Math.abs(t.clientY - z.lastY) < 30) { a106ZoomReset_(); z.lastTap = 0; return; }   // 雙擊還原
+      z.lastTap = now; z.lastX = t.clientX; z.lastY = t.clientY;
+      if (z.s > 1.01) { z.mode = 'pan'; z.px = t.clientX; z.py = t.clientY; z.t0x = z.tx; z.t0y = z.ty; } else z.mode = '';
+    }
+  }, { passive: true });
+  st.addEventListener('touchmove', function(e){
+    var T = e.touches;
+    if (z.mode === 'pinch' && T.length >= 2) {
+      if (e.cancelable) e.preventDefault();
+      var s2 = Math.max(1, Math.min(WWD_A106_ZOOM_MAX_, z.s0 * dist(T[0], T[1]) / z.d0));
+      var m = mid(T[0], T[1]);
+      z.s = s2; z.tx = m.x - z.ux * s2; z.ty = m.y - z.uy * s2;
+      a106ClampPan_(); a106ZoomApply_();
+    } else if (z.mode === 'pan' && T.length === 1) {
+      if (e.cancelable) e.preventDefault();
+      z.tx = z.t0x + (T[0].clientX - z.px); z.ty = z.t0y + (T[0].clientY - z.py);
+      a106ClampPan_(); a106ZoomApply_();
+    }
+  }, { passive: false });
+  function end(e){
+    var T = e.touches;
+    if (T.length >= 2) return;
+    if (T.length === 1 && z.s > 1.01) { z.mode = 'pan'; z.px = T[0].clientX; z.py = T[0].clientY; z.t0x = z.tx; z.t0y = z.ty; return; }
+    z.mode = '';
+    if (z.s <= 1.01) a106ZoomReset_();
+  }
+  st.addEventListener('touchend', end, { passive: true });
+  st.addEventListener('touchcancel', end, { passive: true });
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function(ev){ st.addEventListener(ev, function(e){ if (e.cancelable) e.preventDefault(); }); });   // iOS Safari：不要縮放整個頁面
+}
+/** 依文字判斷語言：多數是中日韓字 → zh-TW；有西班牙文記號（ñ á é í ó ú ü ¿ ¡）或 2 個以上常見西班牙文單字（3 個字以內的短句 1 個就算）→ es-US；其餘拉丁字母 → en-US。沒有任何字母 → zh-TW。 */
+var WWD_A106_ES_WORDS_ = { el:1, la:1, los:1, las:1, del:1, que:1, por:1, para:1, con:1, sin:1, una:1, unos:1, unas:1, muy:1, pero:1, esta:1, estan:1, hay:1, como:1, cuando:1, donde:1, porque:1, tambien:1, todo:1, todos:1, nada:1, limpio:1, limpia:1, sucio:1, sucia:1, falta:1, debe:1, deben:1, tiene:1, tienen:1, puerta:1, refrigerador:1, congelador:1, temperatura:1, piso:1, cocina:1, mesa:1, sus:1, grasa:1, estandar:1 };
+function a106DetectLang_(text){
+  var t = String(text == null ? '' : text);
+  var cjk = (t.match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af]/g) || []).length;
+  var lat = (t.match(/[A-Za-z\u00c0-\u024f]/g) || []).length;
+  if (!cjk && !lat) return 'zh-TW';
+  if (cjk * 3 >= lat) return 'zh-TW';
+  if (/[ñáéíóúü¿¡]/i.test(t)) return 'es-US';
+  var words = t.toLowerCase().match(/[a-z\u00e0-\u00ff]+/g) || [];
+  var hits = 0;
+  for (var i = 0; i < words.length; i++) {
+    var w = words[i].normalize ? words[i].normalize('NFD').replace(/[\u0300-\u036f]/g, '') : words[i];
+    if (WWD_A106_ES_WORDS_[w] === 1) hits++;
+  }
+  if (hits >= 2 || (hits >= 1 && words.length <= 3)) return 'es-US';
+  return 'en-US';
+}
+/** 參考文字：這張照片那一列的 Audit Bot 稽核原文（結果、得分、理由），用 v104 的 data-a104 span：跟著語言換字，沒有英／西文就退回中文原文。 */
+function a106PaintRef_(){
+  var el = a105El_('wwd-a106-ref');
+  if (!el) return;
+  var c = wwdA105_.ctx, row = c && c.row;
+  if (!wwdA105_.open || !c || !row) { el.innerHTML = ''; el.hidden = true; return; }
+  var o = auditRowOutcomeV97_(row);
+  var h = '<p class="wwd-a106-ref-h">' + escapeHtml(wwdT('AI 稽核原文（參考）', 'Original AI audit (reference)', 'Auditoría original de la IA (referencia)')) + '</p>';
+  h += '<p><span class="wwd-a106-k">' + escapeHtml(wwdT('稽核結果：', 'Audit result: ', 'Resultado: ')) + '</span>' + auditResultTextHtmlV104_(row);
+  var sc = (row.score == null || row.score === '') ? '' : String(row.score);
+  var mx = (row.maxScore == null || row.maxScore === '') ? '' : String(row.maxScore);
+  if (sc) h += '　<span class="wwd-a106-k">' + escapeHtml(wwdT('AI 得分：', 'AI score: ', 'Puntuación de la IA: ')) + '</span>' + escapeHtml(sc + (mx ? ' / ' + mx : ''));
+  h += '</p>';
+  var reason = a104ReasonHtmlRaw_(row);
+  if (!reason && o === 'fail') reason = a104ReasonHtml_(row, '待補');
+  h += '<p><span class="wwd-a106-k">' + escapeHtml(wwdT('理由：', 'Reason: ', 'Motivo: ')) + '</span>' + (reason || '—') + '</p>';
+  el.innerHTML = h;
+  el.hidden = false;
+}
+/* ===== end v106 ===== */
 
 var wwdAuditVerdictReport_ = null;
 
