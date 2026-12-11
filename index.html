@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v107">
+<meta name="wwd-standalone" content="v108">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v107"></script>
+<script src="config.js?v=v108"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1868,12 +1868,30 @@ overscroll-behavior:contain;}
 #wwd-photo-lightbox.a105-open #wwd-a105-panel{order:4;margin:8px 10px calc(8px + var(--wwd-sab,0px))}
 .wwd-a107-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wwd-a107-actions{display:flex;gap:12px;align-items:center;margin-top:8px}
-#wwd-a105-rec{width:58px;height:58px;flex:0 0 58px;background:#e03b2f}
+#wwd-a105-rec{width:58px;height:58px;flex:0 0 58px;background:#1f4e79}   /* v108：沒在錄音時是藍色（原本的一般樣式），只有錄音中才變紅 */
+#wwd-a105-rec:disabled{opacity:.45}
 #wwd-a105-rec.is-on{background:#c0392b}
 #wwd-a105-save{flex:1;min-height:40px;margin:0;padding:6px 10px;font:inherit;font-size:15px;font-weight:700;border-radius:10px;cursor:pointer;background:#2e7d32;color:#fff;border:0}
 #wwd-a105-save.is-empty{background:#9db3a3}
 #wwd-a105-status{margin:4px 0 0}
 /* ===== end v107 css ===== */
+/* ===== v108：以前的筆記（📓） ===== */
+.wwd-a108-right{display:flex;align-items:center;gap:8px}
+#wwd-a108-notes{margin:0;min-height:36px;padding:2px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:19px;line-height:1.2;cursor:pointer;display:flex;align-items:center;gap:3px}
+#wwd-a108-notes[hidden]{display:none!important}
+#wwd-a108-notes-n{font-size:13px;font-weight:700}
+#wwd-a108-sheet{position:absolute;inset:0;z-index:9;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+#wwd-a108-sheet[hidden]{display:none!important}
+.wwd-a108-card{width:100%;max-height:78%;display:flex;flex-direction:column;background:#fff;color:#152330;border-radius:16px 16px 0 0;padding:12px 14px calc(14px + var(--wwd-sab,0px));box-sizing:border-box}
+.wwd-a108-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+#wwd-a108-sheet-title{margin:0;font-size:16px;font-weight:800}
+#wwd-a108-sheet-close{margin:0;min-height:36px;padding:4px 12px;border:1px solid #1f4e79;border-radius:8px;background:#fff;color:#1f4e79;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+#wwd-a108-list{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.wwd-a108-note{border:1px solid #d5dee7;border-radius:10px;padding:8px 10px;margin:0 0 8px}
+.wwd-a108-meta{margin:0 0 4px;font-size:12px;color:#536579}
+.wwd-a108-text{margin:0;font-size:15px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.wwd-a108-msg{margin:8px 0;font-size:14px;color:#536579;text-align:center}
+/* ===== end v108 css ===== */
 textarea{overscroll-behavior:contain}
 /* ===== end v82 ===== */
 /* ===== v87 底部分頁列：唯一定義（Todd 12/9 10:37 PM 螢幕截圖＋電話：「底下那個 tab 太高，統一 iPhone style 改到整個 script file」）=====
@@ -1993,7 +2011,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v107 · 2026-12-11</p>
+<p id="wwd-app-version">版本 v108 · 2026-12-11</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2043,7 +2061,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v107</p>
+      <p class="wwd-app-version" id="wwd-login-version">v108</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2883,7 +2901,8 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 <div id="wwd-photo-lightbox" hidden>
   <div class="wwd-photo-lightbox-box" role="dialog" aria-modal="true" aria-labelledby="wwd-photo-lightbox-status">
     <button type="button" id="wwd-photo-lightbox-close" data-i18n-en="Close" data-i18n-es="Cerrar">關閉</button>
-    <div id="wwd-a107-bar"><button type="button" id="wwd-a107-exit" data-i18n-en="← Exit" data-i18n-es="← Salir">← 離開</button><p id="wwd-a107-title" data-i18n-skip></p></div>
+    <div id="wwd-a107-bar"><button type="button" id="wwd-a107-exit" data-i18n-en="← Exit" data-i18n-es="← Salir">← 離開</button><div class="wwd-a108-right"><button type="button" id="wwd-a108-notes" hidden aria-label="以前的筆記" data-i18n-en-aria-label="Previous notes" data-i18n-es-aria-label="Notas anteriores" title="以前的筆記" data-i18n-en-title="Previous notes" data-i18n-es-title="Notas anteriores">📓<span id="wwd-a108-notes-n"></span></button><p id="wwd-a107-title" data-i18n-skip></p></div></div>
+    <div id="wwd-a108-sheet" role="dialog" aria-modal="true" aria-labelledby="wwd-a108-sheet-title" hidden><div class="wwd-a108-card"><div class="wwd-a108-head"><p id="wwd-a108-sheet-title" data-i18n-en="Previous notes for this photo" data-i18n-es="Notas anteriores de esta foto">這張照片以前的筆記</p><button type="button" id="wwd-a108-sheet-close" data-i18n-en="Close" data-i18n-es="Cerrar">關閉</button></div><div id="wwd-a108-list" data-i18n-skip></div></div></div>
     <div id="wwd-photo-stage">
       <div id="wwd-photo-lightbox-status" class="wwd-photo-lightbox-status" role="status"></div>
       <img id="wwd-photo-lightbox-img" alt="照片" hidden data-i18n-en-alt="Photo" data-i18n-es-alt="Foto">
@@ -15249,6 +15268,8 @@ function closeVerdictPhotoLightbox_(){
    瀏覽器語音辨識（SpeechRecognition／webkitSpeechRecognition，continuous＋interimResults，預設 zh-TW）；不支援時照樣可以打字。
    儲存走 saveAuditStandardNote（伺服器再檢查 owner）→ Mac /standards/note_write。照片壓縮、照片載入都沒動。 */
 var wwdA105Reg_ = { list: [], ctxRow: null, checkType: '', sample: false };
+var wwdA108_ = { all: [], pending: null, timer: 0, seq: 0, stopping: false };   // v108：all＝還沒結束的辨識器（含正在停止的）；pending＝等辨識器結束後要做的事（儲存）
+function a108StopPending_(){ return !!wwdA108_.pending; }
 var wwdA105_ = { ctx: null, open: false, rec: null, recOn: false, base: '', finals: '', busy: false, st: '', stErr: false, stExtra: '', draftKey: '', bound: false, drafts: {} };   // v107：drafts＝每張照片各自的草稿
 var A105_MSG_ = {
   listening: ['正在聽…說完再按一次麥克風停止', 'Listening… tap the mic again to stop', 'Escuchando… toque el micrófono otra vez para detener'],
@@ -15399,12 +15420,14 @@ function a105OpenPanel_(){
   else a105Status_('nosupport', false);
   a105PaintRec_();
   try { a107PaintNav_(); } catch (eA107) {}
+  try { a108NotesSync_(); } catch (eA108) {}   // v108
 }
 function a105ClosePanel_(){
   a105StopRec_(true);
   var panel = a105El_('wwd-a105-panel'), box = a105El_('wwd-photo-lightbox');
   if (panel) panel.hidden = true;
   if (box) box.classList.remove('a105-open');
+  try { a108NotesClose_(); a108NotesHideIcon_(); } catch (eA108) {}   // v108
   wwdA105_.open = false; wwdA105_.ctx = null;
   try { a106ZoomReset_(); a106PaintRef_(); } catch (eA106) {}   // v106
 }
@@ -15412,9 +15435,11 @@ function a105StartRec_(){
   var C = a105SpeechCtor_(), ta = a105El_('wwd-a105-text');
   if (!ta) return;
   if (!C) { a105Status_('nosupport', false); try { ta.focus(); } catch (e0) {} return; }
-  if (wwdA105_.recOn || wwdA105_.busy) return;
+  if (wwdA105_.recOn || wwdA105_.busy || wwdA108_.pending) return;
+  a108RetireAll_();   // v108：上一個辨識器若還沒結束，先讓它退場（之後的事件一律忽略）
   var rec;
   try { rec = new C(); } catch (e1) { a105Status_('nosupport', false); return; }
+  wwdA108_.all.push(rec);
   rec.lang = 'zh-TW';   // v106：固定中文辨識（國語＋一些英文）；存檔時再依內容判斷 lang
   rec.continuous = true;
   rec.interimResults = true;
@@ -15422,7 +15447,8 @@ function a105StartRec_(){
   wwdA105_.base = String(ta.value || '');
   wwdA105_.finals = '';
   rec.onresult = function(ev){
-    if (wwdA105_.rec !== rec) return;
+    if (rec.__a108Dead) return;
+    if (wwdA105_.rec !== rec && !rec.__a108Tail) return;   // v108：按停止後、辨識器結束前送來的最後結果也收
     var fin = '', interim = '';
     var res = ev && ev.results ? ev.results : [];
     for (var i = 0; i < res.length; i++) {
@@ -15434,14 +15460,16 @@ function a105StartRec_(){
     a107KeepDraft_(); a105SyncSave_();
   };
   rec.onerror = function(ev){
-    if (wwdA105_.rec !== rec) return;
+    if (rec.__a108Dead || (wwdA105_.rec !== rec && !rec.__a108Tail)) return;
     var code = ev && ev.error ? String(ev.error) : '';
     if (code === 'not-allowed' || code === 'service-not-allowed') a105Status_('denied', true);
     else if (code === 'no-speech') a105Status_('nospeech', false);
     else if (code !== 'aborted') a105Status_('recerr', true);
   };
   rec.onend = function(){
-    if (wwdA105_.rec !== rec) return;
+    a108Forget_(rec);
+    if (wwdA108_.pending && wwdA108_.pending.rec === rec) { a108PendingDone_(); return; }   // v108：辨識器真的結束了 → 接著儲存
+    if (rec.__a108Dead || wwdA105_.rec !== rec) return;
     wwdA105_.rec = null; wwdA105_.recOn = false;
     if (wwdA105_.st === 'listening') a105Status_('stopped', false);
     a105PaintRec_();
@@ -15449,10 +15477,13 @@ function a105StartRec_(){
   wwdA105_.rec = rec; wwdA105_.recOn = true;
   a105Status_('listening', false);
   a105PaintRec_();
-  try { rec.start(); } catch (e3) { wwdA105_.rec = null; wwdA105_.recOn = false; a105Status_('recerr', true); a105PaintRec_(); }
+  try { rec.start(); } catch (e3) { rec.__a108Dead = true; a108Forget_(rec); wwdA105_.rec = null; wwdA105_.recOn = false; a105Status_('recerr', true); a105PaintRec_(); }
 }
 function a105StopRec_(abort){
+  if (abort && wwdA108_.pending) a108PendingDone_(true);   // v108：換照片／離開時不等了
   var r = wwdA105_.rec;
+  if (r && abort) r.__a108Dead = true;
+  if (r && !abort) r.__a108Tail = true;   // v108
   wwdA105_.rec = null;
   var was = wwdA105_.recOn;
   wwdA105_.recOn = false;
@@ -15461,9 +15492,23 @@ function a105StopRec_(abort){
   a105PaintRec_();
 }
 function a105Save_(){
-  if (wwdA105_.busy || !wwdA105_.ctx) return;
+  if (wwdA105_.busy || !wwdA105_.ctx || wwdA108_.pending) return;
   if (!(typeof isOwnerRole_ === 'function' && isOwnerRole_())) { a105ClosePanel_(); return; }
+  var rec = wwdA105_.rec;
+  if (rec && wwdA105_.recOn) {   // v108：先停止錄音，等辨識器結束（最後一句結果收進來）再儲存
+    wwdA105_.rec = null; wwdA105_.recOn = false;
+    rec.__a108Tail = true;   // v108: keep final result delivered after stop
+    var pd = wwdA108_.pending = { rec: rec, ctxKey: a105CtxKey_(wwdA105_.ctx), seq: ++wwdA108_.seq };
+    wwdA105_.busy = true; a105SyncSave_(); a105PaintRec_();
+    a105Status_('saving', false);
+    try { rec.stop(); } catch (eS) {}
+    wwdA108_.timer = setTimeout(function(){ if (wwdA108_.pending === pd) { rec.__a108Dead = true; try { rec.abort(); } catch (eA) {} a108PendingDone_(); } }, 2500);   // 辨識器一直不結束就最多等 2.5 秒
+    return;
+  }
   a105StopRec_(false);
+  a105SaveDo_();
+}
+function a105SaveDo_(){
   var ta = a105El_('wwd-a105-text');
   var text = String(ta.value || '').trim();
   if (!text) { a105Status_('empty', true); try { ta.focus(); } catch (e0) {} return; }
@@ -15478,10 +15523,12 @@ function a105Save_(){
     wwdA105_.busy = false;
     a105SyncSave_(); a105PaintRec_();
     if (res && res.ok === true) {
+      a108RetireAll_();   // v108
       delete wwdA105_.drafts[a105CtxKey_(c)];
       if (wwdA105_.open && a105CtxKey_(wwdA105_.ctx) === a105CtxKey_(c)) ta.value = '';
       a105SyncSave_();
       a105Status_('saved', false);   // v107：存完留在錄音畫面，可以換下一張照片
+      try { a108NotesSync_(true); } catch (eA108) {}   // v108：存完重新讀以前的筆記
       a105Toast_(a105Msg_('saved'), true);
       return;
     }
@@ -15643,6 +15690,7 @@ function a107SwitchCtx_(ctx){
   try { a106ZoomReset_(); a106PaintRef_(); } catch (eA106) {}
   a105Status_(a105SpeechCtor_() ? 'ready' : 'nosupport', false);
   a105SyncSave_(); a105PaintRec_();
+  try { a108NotesSync_(); } catch (eA108) {}   // v108
 }
 function a107PaintNav_(){
   var t = a105El_('wwd-a107-title'), d = a105El_('wwd-a107-dots');
@@ -15662,6 +15710,87 @@ function a107PaintLock_(){
   if (lk) lk.hidden = !on;
 }
 /* ===== end v107 ===== */
+/* ===== v108（Todd 12/11）：麥克風沒錄音時不紅；儲存筆記先停錄音、等辨識器結束再存；存完換照片再按麥克風可正常重新錄音 ===== */
+function a108Forget_(rec){ var a = wwdA108_.all, i = a.indexOf(rec); if (i >= 0) a.splice(i, 1); }
+function a108RetireAll_(){
+  var a = wwdA108_.all.slice();
+  wwdA108_.all = [];
+  for (var i = 0; i < a.length; i++) { a[i].__a108Dead = true; try { a[i].abort(); } catch (e) {} }
+}
+function a108PendingDone_(cancelled){
+  var pd = wwdA108_.pending;
+  if (!pd) return;
+  wwdA108_.pending = null;
+  if (wwdA108_.timer) { clearTimeout(wwdA108_.timer); wwdA108_.timer = 0; }
+  a108Forget_(pd.rec);
+  wwdA105_.busy = false;
+  if (cancelled || !wwdA105_.open || !wwdA105_.ctx) { a105SyncSave_(); a105PaintRec_(); return; }
+  a105SaveDo_();
+}
+/* ===== end v108 ===== */
+/* ===== v108：小籠包等稽核照片的「以前的筆記」📓（只有 owner 的錄音畫面）=====
+   讀取走 listAuditStandardNotes（Apps Script → Mac /standards/note_list，唯讀）。Mac 只依店／檢查類型／submission_id 篩選，照片在 Apps Script 端比對。 */
+var wwdA108N_ = { cache: {}, seq: 0, key: '', bound: false, open: false };
+function a108NotesEligible_(){ var c = wwdA105_.ctx; return !!(wwdA105_.open && c && typeof isOwnerRole_ === 'function' && isOwnerRole_()); }
+function a108NotesHideIcon_(){ var b = a105El_('wwd-a108-notes'); if (b) b.hidden = true; wwdA108N_.key = ''; }
+function a108NotesPaintIcon_(list){
+  var b = a105El_('wwd-a108-notes'), n = a105El_('wwd-a108-notes-n');
+  if (!b) return;
+  var k = list ? list.length : 0;
+  b.hidden = !(a108NotesEligible_() && k > 0);
+  if (n) n.textContent = k > 0 ? String(k) : '';
+}
+function a108NotesBind_(){
+  if (wwdA108N_.bound) return;
+  var b = a105El_('wwd-a108-notes'), sh = a105El_('wwd-a108-sheet'), cl = a105El_('wwd-a108-sheet-close');
+  if (!b || !sh) return;
+  wwdA108N_.bound = true;
+  b.addEventListener('click', function(e){ e.stopPropagation(); a108NotesOpen_(); });
+  if (cl) cl.addEventListener('click', function(e){ e.stopPropagation(); a108NotesClose_(); });
+  sh.addEventListener('click', function(e){ e.stopPropagation(); if (e.target === sh) a108NotesClose_(); });
+  ['touchstart', 'touchmove', 'touchend'].forEach(function(ev){ sh.addEventListener(ev, function(e){ e.stopPropagation(); }, { passive: true }); b.addEventListener(ev, function(e){ e.stopPropagation(); }, { passive: true }); });
+  sh.addEventListener('keydown', function(e){ e.stopPropagation(); if (e.key === 'Escape') a108NotesClose_(); });
+}
+function a108NotesSync_(force){
+  a108NotesBind_();
+  a108NotesClose_();
+  if (!a108NotesEligible_()) { a108NotesHideIcon_(); return; }
+  var c = wwdA105_.ctx, key = a105CtxKey_(c), my = ++wwdA108N_.seq;
+  wwdA108N_.key = key;
+  if (!force && wwdA108N_.cache[key]) { a108NotesPaintIcon_(wwdA108N_.cache[key]); return; }
+  a108NotesPaintIcon_(null);
+  var q = { store: c.store, check_type: c.check_type, submission_id: c.submission_id, photo_field: c.photo_field, photo_url: c.photo_url, item_code: c.item_code, item: c.item };
+  function done(res){
+    if (my !== wwdA108N_.seq || wwdA108N_.key !== key) return;   // 已經換照片
+    if (res && res.ok === true && res.notes) { wwdA108N_.cache[key] = res.notes; a108NotesPaintIcon_(res.notes); }
+    else a108NotesPaintIcon_(null);
+  }
+  try { runServer_('listAuditStandardNotes', [wwdToken, q], done, function(){ done(null); }); } catch (e) { done(null); }
+}
+function a108NotesRender_(list, msg){
+  var el = a105El_('wwd-a108-list');
+  if (!el) return;
+  if (msg) { el.innerHTML = '<p class="wwd-a108-msg">' + escapeHtml(msg) + '</p>'; return; }
+  var h = '';
+  for (var i = 0; i < list.length; i++) {
+    var n = list[i] || {};
+    var meta = [n.createdAt ? String(n.createdAt) + ' CST' : '', n.author ? wwdT('記錄人：', 'By: ', 'Por: ') + n.author : ''].filter(function(x){ return !!x; }).join(' · ');
+    h += '<div class="wwd-a108-note"><p class="wwd-a108-meta">' + escapeHtml(meta || '—') + '</p><p class="wwd-a108-text">' + escapeHtml(String(n.text || '')) + '</p></div>';
+  }
+  el.innerHTML = h || '<p class="wwd-a108-msg">' + escapeHtml(wwdT('沒有以前的筆記', 'No previous notes', 'No hay notas anteriores')) + '</p>';
+}
+function a108NotesOpen_(){
+  var sh = a105El_('wwd-a108-sheet');
+  if (!sh || !a108NotesEligible_()) return;
+  var key = a105CtxKey_(wwdA105_.ctx);
+  try { applyStaticI18n(sh); } catch (e) {}
+  sh.hidden = false; wwdA108N_.open = true;
+  var cached = wwdA108N_.cache[key];
+  if (cached) { a108NotesRender_(cached); return; }
+  a108NotesRender_([], wwdT('讀取中…', 'Loading…', 'Cargando…'));
+}
+function a108NotesClose_(){ var sh = a105El_('wwd-a108-sheet'); if (sh) sh.hidden = true; wwdA108N_.open = false; }
+/* ===== end v108 notes ===== */
 
 var wwdAuditVerdictReport_ = null;
 
