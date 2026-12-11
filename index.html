@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v101">
+<meta name="wwd-standalone" content="v102">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v101"></script>
+<script src="config.js?v=v102"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1925,7 +1925,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v101 · 2026-12-10</p>
+<p id="wwd-app-version">版本 v102 · 2026-12-10</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -1975,7 +1975,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v101</p>
+      <p class="wwd-app-version" id="wwd-login-version">v102</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -13171,7 +13171,7 @@ function restaurantAuditRowHtml_(row, index){
   var audited = !!row.audited;
   var html = '<article class="wwd-ra-row">';
   html += '<div class="wwd-ra-row-main" data-ra-index="' + index + '" role="button" tabindex="0">';
-  if (restaurantAuditCollection_() === 'all') when = when + ' · ' + raShortTypeLabelV100_(row);   // v100（Todd 12/10 6:09 PM）：「全部」時每一列在時間後面寫出檢查類型
+  // v102（Todd 12/10）：「全部」已依類型分段並有段標題，每一列不再在時間後面寫檢查類型（回到 v100 之前的樣子）
   html += '<div class="wwd-ra-row-top"><p class="wwd-ra-row-date">' + escapeHtml(when) + '</p>';
   html += '<div class="wwd-ra-row-badges">';
   html += verdictBadgeHtml_(row.verdict);
@@ -17338,6 +17338,8 @@ function bindSubmit(){
     setTimeout(function(){
       var st2 = document.getElementById('wwd-check-status');
       var modal = document.getElementById('wwd-summary-modal');
+      var scrL = document.getElementById('wwd-check-screen');
+      if (scrL && scrL.hidden) return;   // v101-fix：按的是「離開」，已經回主畫面，不要顯示「無法送出」
       if (modal && !modal.hidden) return;
       if (!st2) return;
       if (!String(st2.textContent || '').trim()) {
@@ -17351,6 +17353,8 @@ function bindSubmit(){
       setTimeout(function(){
         var st3 = document.getElementById('wwd-check-status');
         var m3 = document.getElementById('wwd-summary-modal');
+        var scr3 = document.getElementById('wwd-check-screen');
+        if (scr3 && scr3.hidden) return;   // v101-fix
         if (m3 && !m3.hidden) return;
         if (st3 && !st3.classList.contains('ok') && String(st3.textContent || '').trim() && !st3.getClientRects().length) wwdToast_(st3.textContent.trim());
       }, 40);
