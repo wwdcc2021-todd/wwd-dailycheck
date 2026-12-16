@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v111">
+<meta name="wwd-standalone" content="v112">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v111"></script>
+<script src="config.js?v=v112"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -858,6 +858,8 @@ body.wwd-verdict-open #wwd-restaurant-audit-screen{overflow:hidden}
 .wwd-nc-wait.is-stopped .wwd-nc-wait-dots{display:none}
 @keyframes wwd-nc-wait-pulse{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.wwd-nc-wait-dots i{animation:none;opacity:.7}}
+.wwd-nc-wait-recheck{margin-left:auto;padding:6px 12px;border:1px solid #1f4e79;border-radius:8px;background:#fff;color:#1f4e79;font:inherit;font-weight:700;cursor:pointer}
+.wwd-nc-wait-recheck[hidden]{display:none}
 .wwd-nc-gray{opacity:.42;filter:grayscale(1);pointer-events:none;user-select:none;-webkit-user-select:none}
 #wwd-nightly-closing-screen.is-closing-locked #wwd-nc-section-numbers,
 #wwd-nightly-closing-screen.is-closing-locked #wwd-nc-section-tips{background:#f4f9f2;box-shadow:0 0 0 2px #c5e1a5}
@@ -2029,7 +2031,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v111 · 2026-12-15 21:05</p>
+<p id="wwd-app-version">版本 v112 · 2026-12-15 22:11</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2079,7 +2081,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v111 · 2026-12-15 21:05</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v112 · 2026-12-15 22:11</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2684,7 +2686,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <section class="wwd-nc-card wwd-nc-analyze-card" id="wwd-nc-section-analyze">
       <button type="button" class="wwd-nc-analyze-btn" id="wwd-nc-analyze-btn" disabled data-i18n-skip>analyze today's report</button>
       <p class="wwd-nc-analyze-note" id="wwd-nc-analyze-note" role="status" data-i18n-skip></p>
-      <div class="wwd-nc-wait" id="wwd-nc-wait" role="status" aria-live="polite" hidden data-i18n-skip><span class="wwd-nc-wait-dots" id="wwd-nc-wait-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wwd-nc-wait-text" id="wwd-nc-wait-text"></span></div>
+      <div class="wwd-nc-wait" id="wwd-nc-wait" role="status" aria-live="polite" hidden data-i18n-skip><span class="wwd-nc-wait-dots" id="wwd-nc-wait-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wwd-nc-wait-text" id="wwd-nc-wait-text"></span><button type="button" class="wwd-nc-wait-recheck" id="wwd-nc-wait-recheck" hidden>重新檢查</button></div>
       <p id="wwd-nc-ocr-status" hidden></p>
       <p id="wwd-nc-ocr-hint" role="status" hidden></p>
       <p id="wwd-nc-extract-method" hidden></p>
@@ -10687,7 +10689,7 @@ function nightlyTestCheckSelectedStore_(){
     return;
   }
   function runCheck(){
-    runServer_('checkTodayTotalsReport', [wwdToken, nightlyTotalsGeoPayload_({ storeId: id })], function(res){
+    runServer_('checkTodayTotalsReport', [wwdToken, nightlyTotalsGeoPayload_({ storeId: id, fresh: true })], function(res){   // v112：載入時 Mac＋Drive 兩條路都查（Drive 略過沒找到的 60 秒快取）
       nightlyGpsApplyServer_(res, gen);
     }, function(err){
       nightlyGpsApplyServer_({ ok: false, error: serverErrorText_(null, err) || '' }, gen);
@@ -11162,7 +11164,7 @@ function nightlyGpsOnFix_(pos, gen){
   }
   g.status = 'checking'; g.check = 'checking'; g.storeId = ''; g.storeName = '';
   paintNightlyAnalyze_();
-  runServer_('checkTodayTotalsReport', [wwdToken, nightlyTotalsGeoPayload_({ lat: c.latitude, lng: c.longitude, accuracy: c.accuracy })], function(res){
+  runServer_('checkTodayTotalsReport', [wwdToken, nightlyTotalsGeoPayload_({ lat: c.latitude, lng: c.longitude, accuracy: c.accuracy, fresh: true })], function(res){   // v112：載入時 Mac＋Drive 兩條路都查
     nightlyGpsApplyServer_(res, gen);
   }, function(err){
     nightlyGpsApplyServer_({ ok: false, error: serverErrorText_(null, err) || '' }, gen);
@@ -11211,7 +11213,11 @@ function bindNightlyGps_(){
   if (wwdNcGpsBound_) return;
   wwdNcGpsBound_ = true;
   document.addEventListener('visibilitychange', function(){
-    if (document.visibilityState === 'visible' && wwdNcIsOnPage_()) startNightlyGps_();
+    if (document.visibilityState === 'visible' && wwdNcIsOnPage_()) {
+      var gV112 = wwdNcGps_;
+      if (gV112.status === 'matched' && gV112.check === 'missing') nightlyWaitRecheckNow_('visible');   // v112：已定位、還在等報表 → 不重新定位（避免清掉已填內容），立刻查 Mac＋Drive 兩條路並重新開始等
+      else startNightlyGps_();
+    }
     else if (typeof nightlyWaitSync_ === 'function') nightlyWaitSync_();   // v68：頁面隱藏 → 停止等報表（不再掛新的請求）
   });
   window.addEventListener('pagehide', function(){
@@ -11220,6 +11226,14 @@ function bindNightlyGps_(){
   window.addEventListener('pageshow', function(ev){
     if (ev && ev.persisted && wwdNcIsOnPage_()) startNightlyGps_();
   });
+  window.addEventListener('focus', function(){   // v112
+    if (wwdNcIsOnPage_()) nightlyWaitRecheckNow_('focus');
+  });
+  window.addEventListener('online', function(){   // v112
+    if (wwdNcIsOnPage_()) nightlyWaitRecheckNow_('online');
+  });
+  var recheckBtnV112 = document.getElementById('wwd-nc-wait-recheck');   // v112
+  if (recheckBtnV112) recheckBtnV112.addEventListener('click', function(){ nightlyWaitRecheckNow_('button'); });
   var btn = document.getElementById('wwd-nc-analyze-btn');
   if (btn) btn.addEventListener('click', function(){ analyzeNightlyTodayReport_(); });
 }
@@ -11277,8 +11291,10 @@ function analyzeNightlyTodayReport_(){
 var NC_WAIT_MIN_GAP_MS = 1000;            // 兩次掛住之間至少隔這麼久（伺服器若立刻回傳也不會狂打）
 var NC_WAIT_RETRY_MS = 10000;             // 連線失敗後多久再掛
 var NC_WAIT_MAX_FAILS = 5;                // 連續失敗幾次就停
-var NC_WAIT_CAP_MS = 2 * 60 * 60 * 1000;  // 同一次進頁最久等 2 小時，之後停（重新進入此頁會再試）
-var wwdNcWait_ = { inflight: false, active: 0, seq: 0, gen: -1, startedAt: 0, lastArmAt: 0, fails: 0, stopped: '', timer: 0, calls: 0 };
+var NC_WAIT_CAP_MS = 30 * 60 * 1000;      // v112：同一次進頁／重新開始最久等 30 分鐘（原 2 小時），之後停並顯示「重新檢查」按鈕
+var NC_WAIT_STALE_MS = 75000;             // v112：掛住的請求超過這麼久沒回來（伺服器最多 45 秒）＝被中斷，當作沒回來、重新開始
+var wwdNcWait_ = { inflight: false, active: 0, seq: 0, gen: -1, startedAt: 0, lastArmAt: 0, fails: 0, stopped: '', timer: 0, calls: 0,
+  inflightAt: 0, inflightTok: 0, watch: 0, recheck: false, recheckSeq: 0, recheckAt: 0 };   // v112
 
 function nightlyWaitWanted_(){
   var g = wwdNcGps_, w = wwdNcWait_;
@@ -11299,13 +11315,15 @@ function nightlyWaitPaint_(){
   box.classList.toggle('is-stopped', !!w.stopped);
   if (!show) return;
   var txt;
-  if (w.stopped) txt = wwdT('已停止自動等待。重新進入此頁會再試。', 'Stopped waiting. Re-enter this page to try again.', 'Se detuvo la espera. Vuelva a entrar a esta página para intentar de nuevo.');
+  if (w.stopped) txt = wwdT('已停止自動等待。請按「重新檢查」。', 'Stopped waiting. Tap “Check again”.', 'Se detuvo la espera. Toque «Volver a revisar».');   // v112
   else txt = wwdT('等待報表中…', 'Waiting for the report…', 'Esperando el reporte…');
   if (!w.stopped && g.logStatus === 'received') {
     txt += ' ' + wwdT('已收到報表通知' + (g.noticeAt ? '（' + g.noticeAt + '）' : '') + '，PDF 還沒進資料夾。', 'Report notice received' + (g.noticeAt ? ' (' + g.noticeAt + ')' : '') + '; the PDF is not in the folder yet.', 'Aviso del reporte recibido' + (g.noticeAt ? ' (' + g.noticeAt + ')' : '') + '; el PDF aún no está en la carpeta.');
   }
   var t = document.getElementById('wwd-nc-wait-text');
   if (t) t.textContent = txt;
+  var rb = document.getElementById('wwd-nc-wait-recheck');   // v112：停止時（錯誤／30 分鐘上限／被中斷）顯示「重新檢查」
+  if (rb) { rb.hidden = !w.stopped; rb.textContent = wwdT('重新檢查', 'Check again', 'Volver a revisar'); }
 }
 function nightlyWaitClearTimer_(){
   var w = wwdNcWait_;
@@ -11315,14 +11333,62 @@ function nightlyWaitClearTimer_(){
 function nightlyWaitSync_(){
   var w = wwdNcWait_, g = wwdNcGps_;
   if (w.gen !== g.gen) { w.gen = g.gen; w.startedAt = 0; w.fails = 0; w.stopped = ''; nightlyWaitClearTimer_(); }
+  nightlyWaitDropStale_();        // v112：掛住的請求被中斷、一直沒回來 → 放掉，才能再掛
   if (!nightlyWaitWanted_()) {
     w.active = 0;                 // 還在飛的那個請求回來時一律作廢（伺服器那邊最多再掛 45 秒）
     nightlyWaitClearTimer_();
     nightlyWaitPaint_();
     return;
   }
-  if (!w.inflight && !w.timer) nightlyWaitArm_(0);
+  if (!w.inflight && !w.timer && !w.recheck) nightlyWaitArm_(0);
+  nightlyWaitWatch_(w.inflight);
   nightlyWaitPaint_();
+}
+
+/* ===== v112（Todd 12/15 電話）：Totals Report 頁回到前景／網路恢復／按「重新檢查」時，立刻直接查 Mac＋Drive 兩條路 ===== */
+function nightlyWaitDropStale_(){
+  var w = wwdNcWait_;
+  if (w.inflight && w.inflightAt && (Date.now() - w.inflightAt) > NC_WAIT_STALE_MS) {
+    w.inflight = false; w.inflightTok = 0; w.active = 0;   // 舊請求之後若回來，inflightTok 對不上 → 不會動到新的請求
+  }
+  if (w.recheck && w.recheckAt && (Date.now() - w.recheckAt) > NC_WAIT_STALE_MS) { w.recheck = false; w.recheckSeq++; }
+}
+function nightlyWaitWatch_(on){
+  var w = wwdNcWait_;
+  if (w.watch) { clearTimeout(w.watch); w.watch = 0; }
+  if (!on || !w.inflight) return;
+  var left = NC_WAIT_STALE_MS - (Date.now() - (w.inflightAt || Date.now())) + 500;
+  w.watch = setTimeout(function(){ w.watch = 0; nightlyWaitSync_(); }, Math.max(1000, left));
+}
+/** 立刻查一次（fresh：Drive 略過沒找到的 60 秒快取），再重新開始等。 */
+function nightlyWaitRecheckNow_(reason){
+  var w = wwdNcWait_, g = wwdNcGps_;
+  if (!wwdNcIsOnPage_() || !hasAppsScript()) return;
+  if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+  if (g.status !== 'matched' || g.check !== 'missing' || g.analyzing || g.dateSubmitted || wwdNcClosingLocked_) return;
+  w.fails = 0; w.stopped = ''; w.startedAt = 0;
+  w.active = 0;
+  if (w.inflight) { w.inflight = false; w.inflightTok = 0; }   // 休眠時被中斷的掛住請求：放掉
+  nightlyWaitClearTimer_();
+  var payload;
+  if (isDcTestMode_()) payload = nightlyTotalsGeoPayload_({ storeId: g.storeId, fresh: true });
+  else payload = nightlyTotalsGeoPayload_({ lat: g.lat, lng: g.lng, accuracy: g.accuracy, fresh: true });
+  var gen = g.gen;
+  w.recheckSeq++; var rs = w.recheckSeq;
+  w.recheck = true; w.recheckAt = Date.now();
+  nightlyWaitPaint_();
+  function fin(res){
+    if (rs !== w.recheckSeq) return;
+    w.recheck = false; w.recheckAt = 0;
+    if (gen !== g.gen) { nightlyWaitSync_(); return; }
+    if (res && res.ok !== false && res.gps && res.gps.status === 'matched' && res.gps.storeId === g.storeId) {
+      if (res.date) g.date = res.date;
+      if (res.found) { g.check = 'found'; g.fileName = res.fileName || ''; g.logStatus = 'ready'; g.noticeAt = res.noticeAt || g.noticeAt; }
+      else if (res.logStatus === 'received') { g.logStatus = 'received'; g.noticeAt = res.noticeAt || g.noticeAt; }
+    }
+    paintNightlyAnalyze_();   // 亮起，或 nightlyWaitSync_ → 重新掛住等待
+  }
+  runServer_('checkTodayTotalsReport', [wwdToken, payload], fin, function(){ fin(null); });
 }
 function nightlyWaitArm_(delayMs){
   var w = wwdNcWait_;
@@ -11340,14 +11406,15 @@ function nightlyWaitFire_(){
   if (now - w.startedAt > NC_WAIT_CAP_MS) { w.stopped = 'cap'; nightlyWaitPaint_(); return; }
   w.inflight = true; w.lastArmAt = now; w.calls++;
   w.seq++; var tok = w.seq; w.active = tok;
+  w.inflightTok = tok; w.inflightAt = now; nightlyWaitWatch_(true);   // v112
   var gen = g.gen;
   var args = [wwdToken, nightlyTotalsGeoPayload_({ lat: g.lat, lng: g.lng, accuracy: g.accuracy, known: g.logStatus === 'received' ? 'received' : 'none' })];
   runServer_('waitTotalsReportReady', args, function(res){
-    w.inflight = false;
+    if (w.inflightTok === tok) { w.inflight = false; w.inflightTok = 0; }   // v112：被放掉的舊請求不影響新的
     if (w.active !== tok || gen !== g.gen) { nightlyWaitSync_(); return; }   // 作廢的舊請求：只看要不要再掛
     nightlyWaitApply_(res, gen);
   }, function(err){
-    w.inflight = false;
+    if (w.inflightTok === tok) { w.inflight = false; w.inflightTok = 0; }   // v112
     if (w.active !== tok || gen !== g.gen) { nightlyWaitSync_(); return; }
     w.fails++;
     if (w.fails >= NC_WAIT_MAX_FAILS) { w.stopped = 'error'; nightlyWaitPaint_(); return; }
@@ -16426,11 +16493,11 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V111 = 'v111';
+var WWD_CLIENT_VERSION_V112 = 'v112';
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
-  o.clientVersion = WWD_CLIENT_VERSION_V111;
+  o.clientVersion = WWD_CLIENT_VERSION_V112;
   return o;
 }
 function wwdAppOutdatedMsg_(){
