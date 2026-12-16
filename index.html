@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v110">
+<meta name="wwd-standalone" content="v111">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v110"></script>
+<script src="config.js?v=v111"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2029,7 +2029,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v110 · 2026-12-15</p>
+<p id="wwd-app-version">版本 v111 · 2026-12-15 21:05</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2079,7 +2079,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v110</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v111 · 2026-12-15 21:05</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -5653,8 +5653,9 @@ function wwd109ReloginSubmit_(){
   if (!accountId || !password) { err.textContent = wwdT('請輸入帳號和密碼','Please enter your account ID and password', 'Ingrese su ID de cuenta y contraseña'); return; }
   var orig = wwdAccount && wwdAccount.account_id ? String(wwdAccount.account_id) : '';
   wwd109Relogin_.busy = true; go.disabled = true;
-  runServer_('login', [accountId, password], function(res){
+  runServer_('login', [accountId, password, wwdLoginVersionOpts_(null)], function(res){   // v111：帶頁面版本
     wwd109Relogin_.busy = false; go.disabled = false;
+    if (res && res.code === 'APP_OUTDATED') { err.textContent = wwdAppOutdatedMsg_(); return; }   // v111
     if (!res || !res.ok) { err.textContent = (res && res.error) ? res.error : wwdT('登入失敗','Sign-in failed', 'Error al iniciar sesión'); return; }
     var switched = !!orig && String(res.account_id || '').toLowerCase() !== orig.toLowerCase();
     var oldDraftKey = switched ? wwd109DraftKey_() : '';
@@ -16424,6 +16425,18 @@ function wwdLoginTimingShow_(t){
   box.hidden = false;
 }
 
+/* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
+var WWD_CLIENT_VERSION_V111 = 'v111';
+function wwdLoginVersionOpts_(base){
+  var o = {};
+  if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
+  o.clientVersion = WWD_CLIENT_VERSION_V111;
+  return o;
+}
+function wwdAppOutdatedMsg_(){
+  return wwdT('目前不是最新版本，請把程式完全關掉，再重新打開。', 'A newer version is available. Please fully close the app and open it again.', 'Hay una versión nueva. Cierre la aplicación por completo y vuelva a abrirla.');
+}
+
 function bindLogin(){
   var form = document.getElementById('wwd-login-form');
   if (!form || form.dataset.wwdBound) return;
@@ -16446,13 +16459,18 @@ function bindLogin(){
     var tmOn = wwdLoginTimingFlag_();   // v81：預設 false → 與 v80 完全相同（只送兩個參數、不量、不顯示）
     var tmT0 = (window.performance && performance.now) ? performance.now() : Date.now();
     var tmInfo = { sentAt: Date.now() };
-    var loginArgs = tmOn ? [accountId, password, { timing: true, clientSentAt: tmInfo.sentAt }] : [accountId, password];
+    var loginArgs = [accountId, password, wwdLoginVersionOpts_(tmOn ? { timing: true, clientSentAt: tmInfo.sentAt } : null)];   // v111：帶頁面版本，計時參數照舊合併
     runServer_('login', loginArgs, function(res){
       if (btn) btn.disabled = false;
       var tmShow = tmOn || !!(res && res.timing);
       if (tmShow) {
         var tmR = (window.performance && performance.now) ? performance.now() : Date.now();
         tmInfo.recvAt = Date.now(); tmInfo.roundtrip = tmR - tmT0; tmInfo.server = (res && res.timing) || null; tmInfo.ok = !!(res && res.ok);
+      }
+      if (res && res.code === 'APP_OUTDATED') {   // v111：版本不同 → 留在登入畫面
+        if (err) err.textContent = wwdAppOutdatedMsg_();
+        if (tmShow) wwdLoginTimingShow_(tmInfo);
+        return;
       }
       if (!res || !res.ok) {
         if (err) err.textContent = (res && res.error) ? res.error : wwdT('登入失敗','Sign-in failed', 'Error al iniciar sesión');
