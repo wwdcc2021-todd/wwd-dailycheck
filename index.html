@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v109">
+<meta name="wwd-standalone" content="v110">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v109"></script>
+<script src="config.js?v=v110"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2029,7 +2029,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v109 · 2026-12-15</p>
+<p id="wwd-app-version">版本 v110 · 2026-12-15</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2079,7 +2079,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v109</p>
+      <p class="wwd-app-version" id="wwd-login-version">v110</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -3259,6 +3259,7 @@ var wwdLang = 'zh';
 var wwdToken = '';
 var wwdAccount = null;
 var wwdHomeItems_ = null;
+var wwdPermAllowed_ = null;   // v110：伺服器給的可用功能清單（含頁內子功能）；null＝權重表讀不到或舊伺服器 → 沿用角色
 
 /** 與 Code.gs HOME_MENU_ITEMS 對齊：伺服器若回傳 homeItems 則以伺服器為準，否則依 WWD_FEATURE_ROLES_V54 套用。 */
 var HOME_MENU_ITEMS = [
@@ -3320,6 +3321,8 @@ function wwdSessionRole_(){
 }
 
 function wwdFeatureAllowed_(feature){
+  var fid = String(feature || '').trim();
+  if (wwdPermAllowed_) return wwdPermAllowed_.indexOf(fid) >= 0;   // v110：權重表讀得到 → 只看伺服器依權重算出的清單（取代角色名單）
   var list = WWD_FEATURE_ROLES_V54[String(feature || '').trim()];
   if (!list) return false;
   return list.indexOf(wwdSessionRole_()) >= 0;
@@ -3353,10 +3356,12 @@ function isSupervisorRole_(){
 function applySessionHomeItems_(res){
   if (res && res.homeItems && res.homeItems.length) wwdHomeItems_ = res.homeItems.slice();
   else wwdHomeItems_ = null;
+  wwdPermAllowed_ = (res && Array.isArray(res.permAllowed)) ? res.permAllowed.slice() : null;   // v110
   try { if (typeof wwdMtResumeOnce_ === 'function') wwdMtResumeOnce_(); } catch (eR) {}   // v70：打開 app 時補完上次沒做完的會議
 }
 
 function allowedHomeItems_(){
+  if (wwdPermAllowed_ && wwdHomeItems_) return wwdHomeItems_;   // v110：伺服器依權重算出的主畫面（可能不含某些角色原本的頁）
   if (wwdHomeItems_ && wwdHomeItems_.length) return wwdHomeItems_;
   var out = [];
   for (var i = 0; i < HOME_MENU_ITEMS.length; i++) if (wwdFeatureAllowed_(HOME_MENU_ITEMS[i])) out.push(HOME_MENU_ITEMS[i]);
@@ -16559,7 +16564,26 @@ function showDashboard(opt){
   setDashboardView_(opt && opt.view ? opt.view : 'weekly', opt);
 }
 
+/* v110：集合結果分頁沿用 002-13 集合結果的 weight（Todd 12/15：只有主畫面頁面有列，子頁跟著所屬頁面）。permAllowed 為 null → 不限制。 */
+var WWD_DASH_VIEW_IDS_V110 = { weekly: 'dash_weekly', daily: 'dash_daily', store: 'dash_store', compare: 'dash_compare' };
+function wwdDashViewAllowedV110_(name){
+  if (!wwdPermAllowed_) return true;
+  var id = WWD_DASH_VIEW_IDS_V110[name || 'weekly'];
+  return !id || wwdPermAllowed_.indexOf(id) >= 0;
+}
+function wwdApplyDashViewWeightsV110_(){
+  var tabs = document.querySelectorAll('#wwd-dashboard-screen .wwd-dash-tab');
+  for (var i = 0; i < tabs.length; i++) tabs[i].hidden = !wwdDashViewAllowedV110_(tabs[i].getAttribute('data-dash-view') || 'weekly');
+  var sel = document.getElementById('wwd-dash-type');
+  if (sel) for (var j = 0; j < sel.options.length; j++) { var hide = !wwdDashViewAllowedV110_(sel.options[j].value); sel.options[j].hidden = hide; sel.options[j].disabled = hide; }
+}
 function setDashboardView_(name, opt){
+  wwdApplyDashViewWeightsV110_();
+  if (!wwdDashViewAllowedV110_(name || 'weekly')) {
+    var order = ['weekly', 'daily', 'store', 'compare'];
+    name = 'weekly';
+    for (var k = 0; k < order.length; k++) if (wwdDashViewAllowedV110_(order[k])) { name = order[k]; break; }
+  }
   wwdDashView_ = name || 'weekly';
   var typeSel = document.getElementById('wwd-dash-type');
   if (typeSel && typeSel.value !== wwdDashView_) typeSel.value = wwdDashView_;
@@ -18350,7 +18374,7 @@ function bindLogout(){
       var token = wwdToken;
       wwdToken = '';
       wwdAccount = null;
-      wwdHomeItems_ = null;
+      wwdHomeItems_ = null; wwdPermAllowed_ = null;
       try { sessionStorage.removeItem('wwd-daily-check-token'); } catch (ex) {}
       runServer_('logout', [token], function(){ showLogin(); }, function(){ showLogin(); });
       if (!hasAppsScript()) showLogin();
@@ -19037,7 +19061,7 @@ function wwdMtCall_(action, data, cb, retried){
 }
 function wwdMtSessionLost_(){
   wwdMtStopAll_();
-  wwdToken = ''; wwdAccount = null; wwdHomeItems_ = null;
+  wwdToken = ''; wwdAccount = null; wwdHomeItems_ = null; wwdPermAllowed_ = null;
   try { sessionStorage.removeItem('wwd-daily-check-token'); } catch (e) {}
   showLogin();
   var err = document.getElementById('wwd-login-error');
