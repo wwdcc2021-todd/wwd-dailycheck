@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v108">
+<meta name="wwd-standalone" content="v109">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v108"></script>
+<script src="config.js?v=v109"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1892,6 +1892,24 @@ overscroll-behavior:contain;}
 .wwd-a108-text{margin:0;font-size:15px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
 .wwd-a108-msg{margin:8px 0;font-size:14px;color:#536579;text-align:center}
 /* ===== end v108 css ===== */
+/* ===== v109：內廚房／小籠包夜間頁：照片格錯誤原因、原地重新登入、已還原照片 ===== */
+.wwd-v109-slot-err{margin:2px 4px 4px;font-size:11px;line-height:1.3;color:#b71c1c;font-weight:700;text-align:center;word-break:break-word}
+.wwd-v109-restored{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px;background:#eef6ee;color:#1b5e20;font-size:12px;font-weight:700;text-align:center;min-height:72px}
+.wwd-v109-restored a{color:#1f4e79;font-weight:400;font-size:11px}
+#wwd-v109-relogin{position:fixed;inset:0;z-index:100000;background:#dfe7ef;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;overflow:auto;overscroll-behavior:contain}   /* 不透明：底下的照片／簽名／備註完全看不到 */
+body.wwd-v109-masked{overflow:hidden}
+body.wwd-v109-masked #wwd-check-screen,body.wwd-v109-masked #wwd-summary-modal{visibility:hidden !important}
+#wwd-v109-relogin[hidden]{display:none}
+#wwd-v109-relogin .wwd-v109-box{background:#fff;border-radius:14px;max-width:360px;width:100%;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:10px}
+#wwd-v109-relogin h2{margin:0;font-size:18px;color:#1f4e79}
+#wwd-v109-relogin p{margin:0;font-size:14px;line-height:1.45}
+#wwd-v109-relogin input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid #9bb6ce;border-radius:8px}
+#wwd-v109-relogin input[readonly]{background:#f2f5f8}
+#wwd-v109-relogin .wwd-v109-err{color:#b71c1c;font-weight:700;min-height:1em}
+#wwd-v109-relogin .wwd-v109-btns{display:flex;gap:8px;justify-content:flex-end}
+#wwd-v109-relogin button{font:inherit;font-size:15px;padding:8px 14px;border-radius:8px;border:1px solid #1f4e79;background:#fff;color:#1f4e79;cursor:pointer}
+#wwd-v109-relogin button.is-primary{background:#1f4e79;color:#fff}
+/* ===== end v109 css ===== */
 textarea{overscroll-behavior:contain}
 /* ===== end v82 ===== */
 /* ===== v87 底部分頁列：唯一定義（Todd 12/9 10:37 PM 螢幕截圖＋電話：「底下那個 tab 太高，統一 iPhone style 改到整個 script file」）=====
@@ -2011,7 +2029,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v108 · 2026-12-11</p>
+<p id="wwd-app-version">版本 v109 · 2026-12-15</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2061,7 +2079,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">v108</p>
+      <p class="wwd-app-version" id="wwd-login-version">v109</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -4384,6 +4402,7 @@ function wwdXlbStoreChanged_(sel){
       ok = window.confirm(wwdT('更換店別會清除已拍的照片（照片是依店別存放的），確定要換嗎？','Changing the store clears the photos already taken (photos are filed per store). Change anyway?','Cambiar de sucursal borra las fotos ya tomadas (las fotos se guardan por sucursal). ¿Cambiar de todos modos?'));
     } catch (e) { ok = true; }
     if (!ok) { sel.value = wwdStoreId || ''; return; }
+    if (wwd109Mode_()) wwd109ClearDraft_();   // v109：換店清照片 → 舊店草稿也刪
     modePhotoKeys_().forEach(function(k){ wwdPhotos[k] = []; paintPhotoSlot(k); });
   }
   wwdStoreId = next;
@@ -4391,6 +4410,7 @@ function wwdXlbStoreChanged_(sel){
   wwdStoreLocked = false;
   sel.classList.remove('wwd-store-missing');
   syncChecklistStoreLock_();
+  if (wwd109Mode_()) wwd109RestoreDraft_();   // v109：選了店 → 還原這家店今天的草稿
 }
 
 function selectedStoreId(){
@@ -4907,11 +4927,14 @@ function paintOneFixedSlot_(slot){
   slot.innerHTML = '';
   slot.classList.toggle('is-filled', !!(rec && (rec.dataUrl || rec.url)));
   if (rec && (rec.dataUrl || rec.url)) {
+    if (rec.v109Restored && !rec.dataUrl) slot.appendChild(wwd109RestoredTile_(rec));   // v109：重新整理後還原的照片（只有 Drive 網址，沒有影像）
+    else {
     var img = document.createElement('img');
     img.className = 'wwd-photo-slot-img';
     img.src = rec.dataUrl || rec.url;
     img.alt = (idx + 1) + '/' + ((PHOTO_SLOTS[key] && PHOTO_SLOTS[key].max) || '');
     slot.appendChild(img);
+    }
     if (rec.status !== 'uploading') {
       var del = document.createElement('button');
       del.type = 'button';
@@ -4941,6 +4964,7 @@ function paintOneFixedSlot_(slot){
       retry.textContent = wwdT('重試','Retry', 'Reintentar');
       retry.addEventListener('click', function(){ retryPhotoUpload_(key, idx); });
       slot.appendChild(retry);
+      if (wwd109Mode_()) wwd109AppendSlotErr_(slot, wwd109RecErrText_(rec));   // v109：顯示真正原因
     }
     return;
   }
@@ -4954,6 +4978,7 @@ function paintOneFixedSlot_(slot){
     '</label>';
   slot.appendChild(actions);
   bindPhotoFileInput_(actions.querySelector('#'+capId), 'camera', key, idx);
+  if (wwd109Mode_()) wwd109AppendSlotErr_(slot, wwd109PickErrText_(key, idx));   // v109：舊照片／讀不到等，在格子下面說原因
 }
 
 function makeNoteRow_(id){
@@ -5392,6 +5417,332 @@ function wwd48PaintGroupParentReq_(item){
     badges[i].classList.toggle('is-met', need > 0 && up >= need);
   }
 }
+/* ===== v109（Todd 12/15 電話）：內廚房衛生檢查／小籠包夜間檢查兩頁專用（其他頁不走這些）。
+ * (a) 照片上傳／簽名／送出回 NO_SESSION（或沒有登入）→ 同一頁跳出登入框，原地重新登入；照片、簽名畫面、店別、檢查時間都不動；
+ *     重新登入後清掉前端記的簽名網址 → 下次送出一定重傳簽名（新工作階段沒有 signature_url）；因登入失敗的照片自動重傳。只收同一個帳號。
+ * (b) 已上傳成功的照片（只存 Drive 網址／檔案 id／格位，不存影像、不存權杖密碼）存在 localStorage，
+ *     key＝頁面＋店別＋芝加哥日期＋帳號；重新整理後選回同一家店就還原。送出成功、換店清照片時刪除；別天的草稿自動丟掉。
+ * (c) 照片格底下顯示真正的失敗原因（三語）。 */
+var WWD109_DRAFT_PREFIX = 'wwd-v109-draft|';
+var wwd109PickErr_ = {};
+var wwd109Relogin_ = { busy: false };
+function wwd109Mode_(){ return WWD_CHECK_MODE === 'xlb_night' || WWD_CHECK_MODE === 'inner_kitchen_night'; }
+function wwd109Text_(code){
+  if (code === 'SESSION_EXPIRED') return wwdT('登入已過期，請重新登入','Sign-in expired; please sign in again','La sesión expiró; inicie sesión de nuevo');
+  if (code === 'NOT_LOGGED_IN') return wwdT('尚未登入，請先登入','Not signed in; please sign in','No ha iniciado sesión; inicie sesión');
+  if (code === 'OLD_PHOTO') return wwdT('請用現拍的照片（相簿舊照片不收）','Please take a new photo now (old gallery photos are not accepted)','Tome una foto nueva ahora (no se aceptan fotos viejas de la galería)');
+  if (code === 'NETWORK') return wwdT('連線失敗，請確認網路後按重試','Connection failed; check your network and press Retry','Falló la conexión; revise su red y pulse Reintentar');
+  if (code === 'UNREADABLE') return wwdT('無法讀取這張相片，請改拍一張','Could not read that photo; please take a new one','No se pudo leer esa foto; tome una nueva');
+  return '';
+}
+function wwd109ClassifyErr_(res, err){
+  if (!wwdToken) return 'NOT_LOGGED_IN';
+  var r = res;
+  if (r && typeof r === 'string') { try { r = JSON.parse(r); } catch (e) { r = null; } }
+  if (r && r.code === 'NO_SESSION') return 'SESSION_EXPIRED';
+  if (!r && err) {
+    var m = String((err && (err.message || err.error)) || err || '');
+    if (err.name === 'TypeError' || /load failed|failed to fetch|networkerror|network request failed|連線失敗|Connection failed|Falló la conexión/i.test(m)) return 'NETWORK';
+  }
+  return 'OTHER';
+}
+function wwd109RecErrText_(rec){
+  if (!rec) return '';
+  var t = wwd109Text_(rec.v109Code);
+  if (t) return t;
+  return wwdT('上傳失敗：','Upload failed: ','Error al subir: ') + String(rec.error || wwdT('原因不明','unknown reason','motivo desconocido'));
+}
+function wwd109AppendSlotErr_(slot, text){
+  if (!slot || !text) return;
+  var p = document.createElement('p');
+  p.className = 'wwd-v109-slot-err';
+  p.setAttribute('data-i18n-skip', '');
+  p.setAttribute('role', 'alert');
+  p.textContent = text;
+  slot.appendChild(p);
+}
+function wwd109SetPickErr_(key, slot, code){
+  if (!wwd109Mode_() || slot == null || slot === '' || !isFinite(Number(slot))) return;
+  var k = key + '#' + Number(slot);
+  if (code) wwd109PickErr_[k] = code; else delete wwd109PickErr_[k];
+  paintPhotoSlot(key);
+}
+function wwd109PickErrText_(key, idx){ return wwd109Text_(wwd109PickErr_[key + '#' + idx] || ''); }
+function wwd109RestoredTile_(rec){
+  var d = document.createElement('div');
+  d.className = 'wwd-v109-restored';
+  d.setAttribute('data-i18n-skip', '');
+  var t = document.createElement('span');
+  t.textContent = wwdT('✓ 已上傳（已還原）','✓ Uploaded (restored)','✓ Subida (restaurada)');
+  d.appendChild(t);
+  if (rec && rec.url) {
+    var a = document.createElement('a');
+    a.href = rec.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.textContent = wwdT('查看','View','Ver');
+    d.appendChild(a);
+  }
+  return d;
+}
+/* ---- (b) 草稿 ---- */
+function wwd109DraftKey_(){
+  if (!wwd109Mode_()) return '';
+  var store = selectedStoreId();
+  var acct = wwdAccount && wwdAccount.account_id;
+  if (!store || !acct) return '';
+  return WWD109_DRAFT_PREFIX + WWD_CHECK_MODE + '|' + store + '|' + chicagoTodayISO_() + '|' + String(acct).toLowerCase();
+}
+function wwd109PruneDrafts_(){
+  try {
+    var today = chicagoTodayISO_(), drop = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf(WWD109_DRAFT_PREFIX) === 0 && k.split('|')[3] !== today) drop.push(k);
+    }
+    drop.forEach(function(k){ localStorage.removeItem(k); });
+  } catch (e) {}
+}
+/** 存草稿＝合併：畫面上上傳成功的照片寫進去；畫面上空著的格子保留草稿原本的（例如還沒確認登入、還沒還原的）；removed＝使用者刪掉的那一格要從草稿拿掉。 */
+function wwd109SaveDraft_(removed){
+  var k = wwd109DraftKey_();
+  if (!k) return;
+  var photos = {}, n = 0;
+  try {
+    var old = JSON.parse(localStorage.getItem(k) || 'null');
+    if (old && old.v === 1 && old.photos && typeof old.photos === 'object') {
+      Object.keys(old.photos).forEach(function(key){
+        if (!Array.isArray(old.photos[key])) return;
+        old.photos[key].forEach(function(e){ if (e && typeof e.url === 'string') { (photos[key] = photos[key] || {})[String(Number(e.i))] = e; } });
+      });
+    }
+  } catch (e0) { photos = {}; }
+  modePhotoKeys_().forEach(function(key){
+    var list = wwdPhotos[key] || [];
+    for (var i = 0; i < list.length; i++) {
+      var rec = list[i];
+      if (!rec || rec.status !== 'ok' || !rec.url) continue;
+      (photos[key] = photos[key] || {})[String(i)] = { i: i, url: String(rec.url).slice(0, 300), fileId: String(rec.fileId || '').slice(0, 120), name: String(rec.name || '').slice(0, 160), source: String(rec.source || '').slice(0, 20), capturedAt: String(rec.capturedAt || '').slice(0, 40) };
+    }
+  });
+  if (removed && photos[removed.key]) delete photos[removed.key][String(removed.idx)];
+  var out = {};
+  Object.keys(photos).forEach(function(key){
+    var arr = Object.keys(photos[key]).map(function(i){ return photos[key][i]; });
+    if (arr.length) { out[key] = arr; n += arr.length; }
+  });
+  try {
+    if (!n) localStorage.removeItem(k);
+    else localStorage.setItem(k, JSON.stringify({ v: 1, savedAt: Date.now(), photos: out }));
+  } catch (e) {}
+}
+function wwd109ClearDraft_(){
+  var k = wwd109DraftKey_();
+  if (!k) return;
+  try { localStorage.removeItem(k); } catch (e) {}
+}
+/** v109：草稿只在伺服器確認登入有效後才還原（先 checkSession；過期 → 遮住畫面＋登入框；連不上 → 不還原）。 */
+function wwd109RestoreDraft_(){
+  if (!wwd109Mode_()) return;
+  wwd109PruneDrafts_();
+  var k = wwd109DraftKey_();
+  if (!k || !wwdToken) return;
+  var has = false;
+  try { has = !!localStorage.getItem(k); } catch (e) { has = false; }
+  if (!has) return;
+  var tok = wwdToken;
+  runServer_('checkSession', [tok], function(res){
+    if (tok !== wwdToken || k !== wwd109DraftKey_()) return;   // 期間換了帳號／店／頁 → 作廢
+    if (res && res.ok && String(res.account_id || '').toLowerCase() === String((wwdAccount && wwdAccount.account_id) || '').toLowerCase()) wwd109RestoreDraftNow_();
+    else if (res && res.ok === false) wwd109ShowRelogin_('restore', true);
+  }, function(){});
+}
+function wwd109RestoreDraftNow_(){
+  if (!wwd109Mode_()) return 0;
+  var k = wwd109DraftKey_();
+  if (!k) return 0;
+  var d = null;
+  try { d = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { d = null; }
+  if (!d || d.v !== 1 || !d.photos || typeof d.photos !== 'object') return 0;
+  var keys = modePhotoKeys_(), n = 0;
+  Object.keys(d.photos).forEach(function(key){
+    if (keys.indexOf(key) < 0) return;
+    var max = (PHOTO_SLOTS[key] && PHOTO_SLOTS[key].max) || 0;
+    if (!wwdPhotos[key]) wwdPhotos[key] = [];
+    var arr = d.photos[key];
+    if (!Array.isArray(arr)) return;
+    arr.forEach(function(p){
+      if (!p || typeof p.url !== 'string' || !/^https:\/\//.test(p.url)) return;
+      var i = Number(p.i);
+      if (!isFinite(i) || i < 0 || i >= max || wwdPhotos[key][i]) return;   // 畫面上已有的照片不蓋掉
+      wwdPhotos[key][i] = { dataUrl: '', url: p.url, name: String(p.name || ''), fileId: String(p.fileId || ''), source: String(p.source || ''), capturedAt: String(p.capturedAt || ''), status: 'ok', error: '', v109Restored: true };
+      n++;
+    });
+    paintPhotoSlot(key);
+  });
+  if (n) { try { wwdToast_(wwdT('已還原 ' + n + ' 張已上傳的照片', 'Restored ' + n + ' uploaded photo(s)', 'Se restauraron ' + n + ' foto(s) subida(s)')); } catch (eT) {} }
+  return n;
+}
+/* ---- (a) 原地重新登入 ---- */
+function wwd109ReloginEl_(){
+  var ov = document.getElementById('wwd-v109-relogin');
+  if (ov) return ov;
+  ov = document.createElement('div');
+  ov.id = 'wwd-v109-relogin';
+  ov.hidden = true;
+  ov.setAttribute('role', 'dialog');
+  ov.setAttribute('aria-modal', 'true');
+  ov.setAttribute('data-i18n-skip', '');
+  ov.innerHTML = '<form class="wwd-v109-box" novalidate><h2 data-v109="title"></h2><p data-v109="msg"></p>' +
+    '<input type="text" data-v109="acct" autocomplete="username" autocapitalize="off" spellcheck="false">' +
+    '<input type="password" data-v109="pw" autocomplete="current-password">' +
+    '<p class="wwd-v109-err" data-v109="err" role="alert"></p>' +
+    '<div class="wwd-v109-btns"><button type="button" data-v109="later"></button><button type="submit" class="is-primary" data-v109="go"></button></div></form>';
+  document.body.appendChild(ov);
+  var form = ov.querySelector('form');
+  ov.querySelector('[data-v109="later"]').addEventListener('click', function(){ if (ov.dataset.masked === '1') return; ov.hidden = true; wwd109SetMask_(false); });
+  form.addEventListener('submit', function(e){ e.preventDefault(); wwd109ReloginSubmit_(); });
+  return ov;
+}
+function wwd109SetMask_(on){
+  document.body.classList.toggle('wwd-v109-masked', !!on);
+  ['wwd-check-screen', 'wwd-summary-modal'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    try { el.inert = !!on; } catch (e) {}
+    if (on) el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden');
+  });
+}
+function wwd109ShowRelogin_(why, mask){
+  if (!wwd109Mode_()) return;
+  var ov = wwd109ReloginEl_();
+  var masked = !!mask || ov.dataset.masked === '1';
+  ov.dataset.masked = masked ? '1' : '';
+  wwd109SetMask_(true);   // 登入框是不透明的；底下一律遮住、不能點
+  var q = function(n){ return ov.querySelector('[data-v109="' + n + '"]'); };
+  q('title').textContent = wwdT('重新登入', 'Sign in again', 'Inicie sesión de nuevo');
+  q('msg').textContent = (wwdToken ? wwdT('登入已過期。', 'Your sign-in expired. ', 'Su sesión expiró. ') : wwdT('尚未登入。', 'You are not signed in. ', 'No ha iniciado sesión. ')) +
+    wwdT('在這裡重新登入，這一頁已拍的照片、簽名、店別和檢查時間都會保留。', 'Sign in here; the photos, signature, store and check time on this page are kept.', 'Inicie sesión aquí; se conservan las fotos, la firma, la sucursal y la hora de esta página.');
+  var acct = q('acct'), pw = q('pw');
+  acct.placeholder = wwdT('帳號', 'Account ID', 'ID de cuenta');
+  pw.placeholder = wwdT('密碼', 'Password', 'Contraseña');
+  var orig = wwdAccount && wwdAccount.account_id ? String(wwdAccount.account_id) : '';
+  if (ov.hidden) acct.value = orig;
+  acct.readOnly = false;   // 可以換別的帳號登入；換帳號 → 這一頁原本的內容全部清掉、重新開始
+  pw.value = '';
+  q('later').textContent = wwdT('稍後', 'Later', 'Más tarde');
+  q('later').hidden = masked;   // 回到畫面時發現過期（遮罩）→ 沒有「稍後」，一定要先登入才看得到內容
+  q('go').textContent = wwdT('登入', 'Sign in', 'Iniciar sesión');
+  q('go').disabled = false;
+  if (ov.hidden) q('err').textContent = '';
+  ov.dataset.why = why || '';
+  ov.hidden = false;
+  try { (orig ? pw : acct).focus(); } catch (e) {}
+}
+function wwd109ReloginSubmit_(){
+  var ov = wwd109ReloginEl_();
+  var q = function(n){ return ov.querySelector('[data-v109="' + n + '"]'); };
+  if (wwd109Relogin_.busy) return;
+  var accountId = q('acct').value.trim(), password = q('pw').value;
+  q('pw').value = '';
+  var err = q('err'), go = q('go');
+  err.textContent = '';
+  if (!accountId || !password) { err.textContent = wwdT('請輸入帳號和密碼','Please enter your account ID and password', 'Ingrese su ID de cuenta y contraseña'); return; }
+  var orig = wwdAccount && wwdAccount.account_id ? String(wwdAccount.account_id) : '';
+  wwd109Relogin_.busy = true; go.disabled = true;
+  runServer_('login', [accountId, password], function(res){
+    wwd109Relogin_.busy = false; go.disabled = false;
+    if (!res || !res.ok) { err.textContent = (res && res.error) ? res.error : wwdT('登入失敗','Sign-in failed', 'Error al iniciar sesión'); return; }
+    var switched = !!orig && String(res.account_id || '').toLowerCase() !== orig.toLowerCase();
+    var oldDraftKey = switched ? wwd109DraftKey_() : '';
+    wwdToken = res.token || '';
+    wwdAccount = { account_id: res.account_id, display_name: res.display_name, role: res.role, accountCode: res.accountCode, title: res.title || '', storeId: res.storeId || '' };
+    applySessionHomeItems_(res);
+    try { sessionStorage.setItem('wwd-daily-check-token', wwdToken); } catch (ex) {}
+    // 新的工作階段沒有 signature_url → 清掉前端記的簽名網址，下次送出一定重傳簽名（簽名畫面的筆畫不動）
+    if (wwdSignature) { wwdSignature.url = ''; wwdSignature.fileId = ''; wwdSignature.name = ''; }
+    ov.hidden = true;
+    ov.dataset.masked = '';
+    if (switched) {   // 換了帳號：原帳號的內容（記憶體＋草稿）丟掉，不顯示；這一頁重新開始
+      wwd109DiscardForm_(oldDraftKey);
+      wwd109SetMask_(false);
+      var mode = WWD_CHECK_MODE;
+      if (canOpenHomeItem_(mode)) openCheckScreen_(mode); else showHome();
+      wwdToast_(wwdT('已換成 ' + (res.display_name || res.account_id) + ' 登入，原本那一頁的內容已清除。', 'Signed in as ' + (res.display_name || res.account_id) + '; the previous page contents were cleared.', 'Sesión de ' + (res.display_name || res.account_id) + '; se borró el contenido anterior.'));
+      return;
+    }
+    wwd109SetMask_(false);
+    var n = wwd109RetrySessionFailures_();
+    wwd109RestoreDraft_();   // 之前沒確認登入而沒還原的草稿，現在補上（只補空格，不蓋掉畫面上的照片）
+    var modal = document.getElementById('wwd-summary-modal');
+    if (modal && !modal.hidden && !wwdSubmitting) wwdSignFeedback_('error', wwdT('已重新登入，請再按一次送出。', 'Signed in again. Press submit once more.', 'Sesión iniciada de nuevo. Pulse enviar otra vez.'));
+    else wwdToast_(n ? wwdT('已重新登入，正在重傳 ' + n + ' 張照片', 'Signed in again; re-uploading ' + n + ' photo(s)', 'Sesión iniciada; volviendo a subir ' + n + ' foto(s)') : wwdT('已重新登入', 'Signed in again', 'Sesión iniciada de nuevo'));
+  }, function(e){
+    wwd109Relogin_.busy = false; go.disabled = false;
+    err.textContent = (e && e.message) ? e.message : wwdT('登入失敗','Sign-in failed', 'Error al iniciar sesión');
+  });
+}
+function wwd109RetrySessionFailures_(){
+  var n = 0;
+  modePhotoKeys_().forEach(function(key){
+    var list = wwdPhotos[key] || [];
+    for (var i = 0; i < list.length; i++) {
+      var rec = list[i];
+      if (rec && rec.status === 'failed' && rec.dataUrl && (rec.v109Code === 'SESSION_EXPIRED' || rec.v109Code === 'NOT_LOGGED_IN')) { n++; retryPhotoUpload_(key, i); }
+    }
+  });
+  return n;
+}
+function wwd109NoSessionTail_(){
+  var keys = modePhotoKeys_(), any = false, allOk = true;
+  keys.forEach(function(k){ (wwdPhotos[k] || []).forEach(function(rec){ if (!rec) return; any = true; if (rec.status !== 'ok' || !rec.url) allOk = false; }); });
+  return (any && allOk)
+    ? wwdT('（請在跳出的登入框重新登入後再送出；已拍的照片已在 Drive，不用重拍）','(sign in again in the box that pops up, then submit; the photos are already saved)','(inicie sesión de nuevo en el cuadro que aparece y envíe; las fotos ya están guardadas)')
+    : wwdT('（請在跳出的登入框重新登入後再送出）','(sign in again in the box that pops up, then submit)','(inicie sesión de nuevo en el cuadro que aparece y envíe)');
+}
+/** 換帳號：把這一頁原帳號的照片、簽名、備註、選錯原因全部清掉，並刪掉原帳號這一頁的草稿。 */
+function wwd109DiscardForm_(oldDraftKey){
+  if (oldDraftKey) { try { localStorage.removeItem(oldDraftKey); } catch (e) {} }
+  wwd109PickErr_ = {};
+  try { closeSummaryModal_(); } catch (e1) {}
+  try { resetChecklistSessionExtras_(); } catch (e2) {}   // 夜間頁分支：清照片、備註、翻譯、麥克風、簽名畫面、檢查時間
+  wwdSignature = { dataUrl: '', url: '', fileId: '', name: '' };
+  wwdSignHasStroke = false;
+}
+/* v109：內廚房／小籠包夜間頁回到前景（visibilitychange→visible、pageshow 從 bfcache）→ 馬上問伺服器登入還有效嗎。
+ * 過期／沒權杖 → 立刻遮住整頁＋登入框；有效 → 什麼都不做；連不上 → 不遮、不登出，交給下一個動作判斷。
+ * 去抖動：300 ms 內連續切換只算一次，且兩次檢查至少間隔 3 秒。checkSession 走 loadSession_，所以也會延長滑動期限（測試模式帶測試權杖 → 180 秒）。 */
+var wwd109Vis_ = { timer: 0, last: 0, busy: false };
+var WWD109_VIS_MIN_GAP_MS = 3000;
+function wwd109OnCheckPage_(){ return wwd109Mode_() && document.body.classList.contains('wwd-view-check'); }
+function wwd109VerifySession_(why){
+  if (!wwd109OnCheckPage_()) return;
+  if (!wwdToken) { wwd109ShowRelogin_(why, true); return; }
+  if (wwd109Vis_.busy) return;
+  wwd109Vis_.busy = true;
+  var tok = wwdToken;
+  runServer_('checkSession', [tok], function(res){
+    wwd109Vis_.busy = false;
+    if (tok !== wwdToken) return;
+    if (res && res.ok) return;
+    if (res && res.ok === false) wwd109ShowRelogin_(why, true);
+  }, function(){ wwd109Vis_.busy = false; });
+}
+function wwd109OnVisible_(){
+  if (document.visibilityState && document.visibilityState !== 'visible') return;
+  if (!wwd109OnCheckPage_()) return;
+  clearTimeout(wwd109Vis_.timer);
+  wwd109Vis_.timer = setTimeout(function(){
+    var now = Date.now();
+    if (now - wwd109Vis_.last < WWD109_VIS_MIN_GAP_MS) return;
+    wwd109Vis_.last = now;
+    wwd109VerifySession_('visible');
+  }, 300);
+}
+try {
+  document.addEventListener('visibilitychange', wwd109OnVisible_);
+  window.addEventListener('pageshow', function(e){ if (e && e.persisted) wwd109OnVisible_(); });
+} catch (eV109) {}
+/* ===== end v109 helpers ===== */
+
 function paintPhotoSlot(key){
   var list = wwdPhotos[key] || [];
   var max = (PHOTO_SLOTS[key] && PHOTO_SLOTS[key].max) || 0;
@@ -5528,6 +5879,7 @@ function removePhoto(key, idx){
   if (isFixedPhotoKey_(key)) wwdPhotos[key][idx] = null;
   else wwdPhotos[key].splice(idx, 1);
   paintPhotoSlot(key);
+  if (wwd109Mode_()) wwd109SaveDraft_({ key: key, idx: idx });   // v109：刪掉的那一格也從草稿拿掉
 }
 
 function chicagoTodayISO_(){
@@ -5874,12 +6226,14 @@ function acceptPickedFile_(file, source, key, slotIndex){
   var lm = file.lastModified;
   if (lm && isFinite(lm) && lm > 0 && (Date.now() - lm) > 10 * 60 * 1000) {
     setPhotoHintFor_(key, wwdT('請用現拍的照片。','Please take a new photo now.', 'Tome una foto nueva ahora.'), true);
+    wwd109SetPickErr_(key, slot, 'OLD_PHOTO');
     return;
   }
   inspectPhotoDate_(file, function(info){
     var today = chicagoTodayISO_();
     if (info.date && info.date !== today) {
       setPhotoHintFor_(key, '請用現拍的照片，這張不是今天拍的', true);
+      wwd109SetPickErr_(key, slot, 'OLD_PHOTO');
       return;
     }
     var capturedAt = '';
@@ -5888,9 +6242,11 @@ function acceptPickedFile_(file, source, key, slotIndex){
     compressFile_(file, function(dataUrl){
       if (!dataUrl) {
         setPhotoHintFor_(key, wwdT('無法讀取這張相片，請改拍一張。','Could not read that photo; please take a new one.', 'No se pudo leer esa foto; tome una nueva.'), true);
+        wwd109SetPickErr_(key, slot, 'UNREADABLE');
         return;
       }
       setPhotoHintFor_(key, '', false);
+      wwd109SetPickErr_(key, slot, '');
       var extra = { source: source, capturedAt: capturedAt };
       if (slot != null && isFinite(slot)) extra.slotIndex = slot;
       addPhotoFromDataUrl_(key, dataUrl, extra);
@@ -5955,16 +6311,20 @@ function uploadPhotoRecord_(key, n, rec, onDone){
     rec.fileId = res.fileId;
     rec.name = res.name;
     rec.error = '';
+    rec.v109Code = '';
     paintPhotoSlot(key);
+    if (wwd109Mode_()) wwd109SaveDraft_();   // v109：已上傳的照片存草稿
     if (onDone) onDone(true, res);
   }
   function finishFail(res, err){
     var msg = serverErrorText_(res, err);
     rec.status = 'failed';
     rec.error = msg;
+    rec.v109Code = wwd109ClassifyErr_(res, err);
     paintPhotoSlot(key);
     setPhotoHintFor_(key, msg, true);
     try { console.log('uploadCheckPhoto failed', res, err); } catch (e) {}
+    if (wwd109Mode_() && (rec.v109Code === 'SESSION_EXPIRED' || rec.v109Code === 'NOT_LOGGED_IN')) wwd109ShowRelogin_('photo');   // v109
     if (onDone) onDone(false, res || err);
   }
   if (!hasAppsScript()) {
@@ -6360,7 +6720,7 @@ function wwdSubmitFailText_(step, res, err){
   } else if (res && (res.error || res.reason || res.message)) {
     reason = String(res.error || res.reason || res.message);
     code = res.code ? String(res.code) : '';
-    if (code === 'NO_SESSION') reason += wwdT('（請重新登入後再送出；已拍的照片已在 Drive，不用重拍）','(sign in again, then submit; the photos are already saved)','(inicie sesión de nuevo y envíe; las fotos ya están guardadas)');
+    if (code === 'NO_SESSION') reason += wwd109Mode_() ? wwd109NoSessionTail_() : wwdT('（請重新登入後再送出；已拍的照片已在 Drive，不用重拍）','(sign in again, then submit; the photos are already saved)','(inicie sesión de nuevo y envíe; las fotos ya están guardadas)');   // v109：兩頁只有照片真的都在 Drive 才這樣說
   } else if (err && !err.code && (err.name === 'TypeError' || /load failed|failed to fetch|networkerror|network request failed/i.test(String(err.message || err)))) {
     reason = wwdApiNetErr_().message + ' (' + String(err.message || err) + ')';
   } else if (typeof err === 'string' && err) {
@@ -6422,6 +6782,7 @@ function confirmSummary_(){
     try { console.log('summary submit failed', step, res, err); } catch (e) {}
     wwdSetConfirmBtn_('retry');
     if (back) back.disabled = false;
+    if (res && res.code === 'NO_SESSION' && wwd109Mode_()) wwd109ShowRelogin_('submit');   // v109
   }
   if (!hasAppsScript() || !wwdToken) {
     step = 'signature';
@@ -6657,6 +7018,7 @@ function showSubmitSuccess_(res){
 }
 
 function onChecklistSubmitOk_(res){
+  if (wwd109Mode_()) wwd109ClearDraft_();   // v109：送出成功 → 刪草稿
   wwdSubmitting = false;
   wwdV100MarkSubmitted_();   // v100
   closeSummaryModal_();
@@ -7311,6 +7673,7 @@ function openCheckScreen_(mode){
   setView_('check');
   applyStaticI18n(document.getElementById('wwd-check-screen'));
   syncChecklistStoreLock_();
+  if (mode === 'xlb_night' || mode === 'inner_kitchen_night') wwd109RestoreDraft_();   // v109（店別還沒選時不做事）
 }
 
 function showEvening(){
