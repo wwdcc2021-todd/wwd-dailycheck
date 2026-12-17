@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v117">
+<meta name="wwd-standalone" content="v118">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="favicon.ico?v=117" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=117">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=117">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=117">
+<link rel="icon" href="favicon.ico?v=118" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=118">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=118">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=118">
 
-<script src="config.js?v=v117"></script>
+<script src="config.js?v=v118"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2086,7 +2086,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v117 · 2026-12-17 01:16 CST</p>
+<p id="wwd-app-version">版本 v118 · 2026-12-17 09:36 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2136,7 +2136,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v117 · 2026-12-17 01:16 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v118 · 2026-12-17 09:36 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -16582,7 +16582,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v117';   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v118';   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -21338,7 +21338,7 @@ function wwdV115Todo_(){ return wwdT('待補', 'Pending', 'Pendiente'); }
 /* ---------- 以 history（含被取代的原始列）組出每一天 ---------- */
 function wwdV115All_(){
   if (wwdV115_.history) return wwdV115_.history;
-  return (wwdV113_.records || []).map(function(r){ return { rowNo: r.rowNo, date: r.date, time: r.time, type: r.type, store: r.store, source: r.source, note: r.note, recordedBy: r.recordedBy, recordedAt: r.recordedAt, replacedBy: '', replacedAt: '', replacedByRow: null }; });
+  return (wwdV113_.records || []).map(function(r){ return { rowNo: r.rowNo, date: r.date, time: r.time, type: r.type, store: r.store, source: r.source, note: r.note, recordedBy: r.recordedBy, recordedAt: r.recordedAt, replacedBy: '', replacedAt: '', replacedByRow: null, shiftId: r.shiftId == null ? null : r.shiftId, shiftDate: r.shiftDate || '' }; });   // v118：+shiftId；v118b：+shiftDate
 }
 function wwdV115IsReplaced_(r){ return r.replacedByRow != null && String(r.replacedByRow) !== ''; }
 
@@ -21350,6 +21350,14 @@ function wwdV115Root_(r, byNext){
 }
 
 function wwdV115Pair_(ins, outs){
+  var all118 = ins.concat(outs);
+  if (all118.length && all118.every(function(r){ return r.shiftId != null; })) {   // v118：資料庫一段班一列 → 照 shiftId 分段
+    var by = {}, list = [];
+    ins.forEach(function(r){ var k = String(r.shiftId); if (!by[k]) { by[k] = { in: null, out: null }; list.push(by[k]); } if (!by[k].in) by[k].in = r; });
+    outs.forEach(function(r){ var k = String(r.shiftId); if (!by[k]) { by[k] = { in: null, out: null }; list.push(by[k]); } if (!by[k].out) by[k].out = r; });
+    list.sort(function(a, b){ return (a.in || a.out).time.localeCompare((b.in || b.out).time); });
+    return list;
+  }
   var ev = ins.map(function(r){ return { k: 'in', r: r }; }).concat(outs.map(function(r){ return { k: 'out', r: r }; }));
   ev.sort(function(a, b){ return a.r.time.localeCompare(b.r.time) || (a.r.rowNo - b.r.rowNo) || (a.k === 'in' ? -1 : 1); });
   var pairs = [], open = null;
@@ -21360,14 +21368,17 @@ function wwdV115Pair_(ins, outs){
   if (open) pairs.push(open);
   return pairs;
 }
+function wwdV118DayDiff_(a, b){ var pa = String(a).split('-'), pb = String(b).split('-'); return Math.round((Date.UTC(+pb[0], +pb[1] - 1, +pb[2]) - Date.UTC(+pa[0], +pa[1] - 1, +pa[2])) / 86400000); }
+function wwdV118Abs_(r, base){ var m = wwdV115Mins_(r.time); return m + 1440 * wwdV118DayDiff_(base, r.date); }
 function wwdV115Mins_(t){ var p = String(t || '').split(':'); return Number(p[0]) * 60 + Number(p[1] || 0); }
 
 function wwdV115Days_(){
   var all = wwdV115All_(), byNext = {}, days = {}, order = [];
   all.forEach(function(r){ if (wwdV115IsReplaced_(r)) byNext[Number(r.replacedByRow)] = r; });
   all.forEach(function(r){
-    if (!days[r.date]) { days[r.date] = { date: r.date, rows: [], ins: [], outs: [] }; order.push(days[r.date]); }
-    days[r.date].rows.push(r);
+    var dd = r.shiftDate || r.date;   // v118b：跨日班（下班在隔天）整段列在上班那天
+    if (!days[dd]) { days[dd] = { date: dd, rows: [], ins: [], outs: [] }; order.push(days[dd]); }
+    days[dd].rows.push(r);
   });
   order.forEach(function(d){
     d.rows.forEach(function(r){ if (!wwdV115IsReplaced_(r)) (r.type === '下班' ? d.outs : d.ins).push(r); });
@@ -21397,7 +21408,8 @@ function wwdV115Days_(){
     d.pairs.forEach(function(p){
       if (!p.in || !p.out) { miss = true; return; }
       var a = wwdV115Mins_(p.in.time), b = wwdV115Mins_(p.out.time);
-      if (b < a) { miss = true; return; }   // v117：下班早於上班不算跨日，總時數顯示待補
+      if (p.out.date > p.in.date) b += 1440 * wwdV118DayDiff_(p.in.date, p.out.date);   // v118b：跨日班照實際日期算
+      if (b <= a || b - a > 16 * 60) { miss = true; return; }   // v117：下班早於上班不算跨日，總時數顯示待補；v118b：超過 16 小時也待補
       mins += b - a;
     });
     d.minutes = miss ? null : mins;
@@ -21640,7 +21652,8 @@ function wwdV116ByNext_(){
 
 function wwdV116Time_(r, red){
   if (!r) return '—';
-  return '<span class="v115-t' + (red ? ' is-changed' : '') + '">' + escapeHtml(r.time) + '</span>';
+  var nx = (r.type === '下班' && r.shiftDate && r.date > r.shiftDate) ? '<small class="v118-next">' + escapeHtml(r.date.slice(5).replace('-', '/')) + '</small> ' : '';   // v118b：跨日班的下班標示隔天日期
+  return nx + '<span class="v115-t' + (red ? ' is-changed' : '') + '">' + escapeHtml(r.time) + '</span>';
 }
 
 function wwdV116Paint_(){
@@ -21833,7 +21846,16 @@ function wwdV117Validate_(day, ci, co){
   var newIn = ci || (day.inR ? day.inR.time : '');
   var newOut = co || (day.outR ? day.outR.time : '');
   var a = newIn ? wwdV117Mins_(newIn) : null, b = newOut ? wwdV117Mins_(newOut) : null;
-  if (a !== null && b !== null && b <= a) {
+  // v118b：跨日班 → 下班算在隔天；補缺少的下班若不晚於上班 → 視為隔天（一段班最長 16 小時）
+  var overnight = !!(day.inR && day.outR && day.outR.date > day.inR.date);
+  if (a !== null && day.inR) a += 1440 * wwdV118DayDiff_(day.date, day.inR.date);
+  if (b !== null) {
+    if (day.outR) { if (!co) b += 1440 * wwdV118DayDiff_(day.date, day.outR.date);
+    else if (overnight && a !== null && b <= wwdV117Mins_(day.inR.time)) b += 1440;
+    else if (!overnight && day.inR && b <= a && 1440 - (a - b) <= 16 * 60) b += 1440; }
+    else if (a !== null && b <= a && 1440 - (a - b) <= 16 * 60) b += 1440;
+  }
+  if (a !== null && b !== null && (b <= a || b - a > 16 * 60)) {
     return { code: 'PUNCH_ORDER', text: wwdT('下班時間（' + newOut + '）必須晚於上班時間（' + newIn + '），沒有儲存。請修改後再儲存。',
       'Clock-out (' + newOut + ') must be later than clock-in (' + newIn + '). Nothing was saved. Please fix it and save again.',
       'La salida (' + newOut + ') debe ser posterior a la entrada (' + newIn + '). No se guardó. Corríjalo y guarde de nuevo.') };
@@ -21844,7 +21866,7 @@ function wwdV117Validate_(day, ci, co){
     if (keys[j] === myKey) continue;
     var o = wwdV116_.shifts[keys[j]];
     if (!o || o.date !== day.date) continue;
-    var oi = o.inR ? wwdV117Mins_(o.inR.time) : null, oo = o.outR ? wwdV117Mins_(o.outR.time) : null;
+    var oi = o.inR ? wwdV118Abs_(o.inR, day.date) : null, oo = o.outR ? wwdV118Abs_(o.outR, day.date) : null;   // v118b
     var hit = false;
     if (oi !== null && oo !== null && oo > oi) {
       if (a !== null && b !== null) hit = a < oo && oi < b;
