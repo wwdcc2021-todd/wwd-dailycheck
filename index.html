@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v112">
+<meta name="wwd-standalone" content="v113">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v112"></script>
+<script src="config.js?v=v113"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1271,6 +1271,33 @@ button.wwd-mt-doclink:disabled,button.wwd-mt-doclink.is-disabled{color:#9aa5b1;t
 .wwd-ci-pending-sum{margin:4px 0 6px;font-size:13px;font-weight:700;color:#b71c1c}
 .wwd-ci-days tr.is-pending td{background:#fff4f4}
 .wwd-ci-next{font-size:11px;color:#5f7183}
+/* v113：補打卡頁 → 員工搜尋、員工清單、該員工打卡紀錄、修改某一天的小視窗 */
+#wwd-ci-manual .v113-hide{display:none!important}
+#wwd-ci-emp-q{width:100%;box-sizing:border-box;min-height:44px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid #b8c7d6;border-radius:8px}
+#wwd-ci-emp-list{margin-top:6px;border:1px solid #dbe4ee;border-radius:10px;max-height:260px;overflow:auto;background:#fff}
+#wwd-ci-emp-list:empty{display:none}
+.v113-emp{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 12px;border:0;border-bottom:1px solid #eef2f6;background:#fff;color:#14324f;font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.v113-emp:last-child{border-bottom:0}
+.v113-emp.is-selected{background:#e8f1fb;font-weight:800}
+.v113-emp small{color:#5f7183;font-size:13px}
+.v113-empty{margin:0;padding:10px 12px;font-size:13px;color:#5f7183}
+#wwd-ci-emp-records{margin-top:12px}
+.v113-day{display:block;width:100%;margin:0 0 8px;padding:10px 12px;border:1px solid #dbe4ee;border-radius:10px;background:#fff;color:#14324f;font:inherit;text-align:left;cursor:pointer}
+.v113-day h4{margin:0 0 4px;font-size:15px;color:#1f4e79}
+.v113-line{font-size:14px;line-height:1.5}
+.v113-line small{color:#5f7183;font-size:12.5px}
+.v113-edited{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;background:#fff3d6;color:#8a5a00;font-size:12px;font-weight:700}
+#wwd-v113-modal{position:fixed;inset:0;z-index:9990;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,25,40,.45)}
+#wwd-v113-modal[hidden]{display:none}
+.v113-box{width:100%;max-width:420px;max-height:90vh;overflow:auto;box-sizing:border-box;padding:16px;border-radius:14px;background:#fff;color:#14324f}
+.v113-box h3{margin:0;font-size:18px;color:#1f4e79}
+.v113-box .v113-name{margin:2px 0 12px;font-size:15px;font-weight:700}
+.v113-box label{display:block;margin:10px 0 4px;font-size:14px;font-weight:700}
+.v113-box input[type=time],.v113-box select,.v113-box textarea{width:100%;box-sizing:border-box;min-height:44px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid #b8c7d6;border-radius:8px;background:#fff;color:#14324f}
+.v113-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.v113-two>*{min-width:0}
+.v113-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.v113-actions .wwd-ci-btn{margin-top:0}
 
 /* v34e：小籠包廚房夜間衛生檢查 — 備註＋麥克風（桌面／Android）；iPhone 等改顯示鍵盤麥克風提示 */
 #wwd-check-status.ok .wwd-check-status-note{display:block;margin-top:6px;font-size:13px;font-weight:600;color:#153e67;white-space:pre-wrap}
@@ -2031,7 +2058,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v112 · 2026-12-15 22:11</p>
+<p id="wwd-app-version">版本 v113 · 2026-12-16 23:18 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2081,7 +2108,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v112 · 2026-12-15 22:11</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v113 · 2026-12-16 23:18 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2400,6 +2427,24 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
   </div>
 </div>
 
+<div id="wwd-v113-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-v113-date">
+  <div class="v113-box">
+    <h3 id="wwd-v113-date"></h3>
+    <p class="v113-name" id="wwd-v113-name"></p>
+    <div class="v113-two">
+      <div><label for="wwd-v113-in">上班時間</label><input id="wwd-v113-in" type="time"></div>
+      <div><label for="wwd-v113-out">下班時間</label><input id="wwd-v113-out" type="time"></div>
+    </div>
+    <label for="wwd-v113-reason">補刷卡原因（必填）</label>
+    <textarea id="wwd-v113-reason" maxlength="120" placeholder="例如：手機沒電、忘記打卡"></textarea>
+    <p class="wwd-ci-status" id="wwd-v113-status" role="status"></p>
+    <div class="v113-actions">
+      <button type="button" class="wwd-ci-btn is-secondary" id="wwd-v113-cancel">取消</button>
+      <button type="button" class="wwd-ci-btn" id="wwd-v113-save">儲存</button>
+    </div>
+  </div>
+</div>
+
 <div id="wwd-checkin-screen" class="wwd-gate-screen wwd-sticky-page" hidden>
   <div class="wwd-sticky-bar">
     <header class="wwd-check-header">
@@ -2423,22 +2468,26 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
           <option value="fortworth">Fort Worth 3840 NE Loop 820</option>
         </select>
         <label for="wwd-ci-emp" data-i18n-en="Employee (clock-in list)" data-i18n-es="Empleado (lista de asistencia)">員工（打卡名單）</label>
-        <select id="wwd-ci-emp" disabled></select>
-        <label for="wwd-ci-type" data-i18n-en="Type" data-i18n-es="Tipo">類型</label>
-        <select id="wwd-ci-type">
+        <select id="wwd-ci-emp" disabled hidden class="v113-hide"></select>
+        <input id="wwd-ci-emp-q" type="search" autocomplete="off" placeholder="輸入姓名、英文名或工號搜尋" data-i18n-en-placeholder="Search by name or employee ID" data-i18n-es-placeholder="Buscar por nombre o n.º de empleado" aria-label="搜尋員工" disabled>
+        <div id="wwd-ci-emp-list" role="listbox" aria-label="員工"></div>
+        <p class="wwd-ci-note" id="wwd-ci-emp-picked" hidden></p>
+        <label for="wwd-ci-type" class="v113-hide" data-i18n-en="Type" data-i18n-es="Tipo">類型</label>
+        <select id="wwd-ci-type" class="v113-hide" hidden>
           <option value="上班" data-i18n-en="Clock in" data-i18n-es="Entrada">上班</option>
           <option value="下班" data-i18n-en="Clock out" data-i18n-es="Salida">下班</option>
         </select>
-        <div class="wwd-ci-grid2">
+        <div class="wwd-ci-grid2 v113-hide" hidden>
           <div><label for="wwd-ci-date" data-i18n-en="Date" data-i18n-es="Fecha">日期</label><input id="wwd-ci-date" type="date"></div>
           <div><label for="wwd-ci-time" data-i18n-en="Time" data-i18n-es="Hora">時間</label><input id="wwd-ci-time" type="time"></div>
         </div>
-        <p class="wwd-ci-note" data-i18n-en="Times are Texas time (America/Chicago)." data-i18n-es="Las horas son de Texas (America/Chicago).">時間以德州時間（America/Chicago）為準。</p>
-        <label for="wwd-ci-reason" data-i18n-en="Reason for the missed punch (required)" data-i18n-es="Motivo de la marcación olvidada (obligatorio)">補刷卡原因（必填）</label>
-        <textarea id="wwd-ci-reason" maxlength="120" placeholder="例如：手機沒電、忘記打卡" data-i18n-en-placeholder="e.g. phone died, forgot to punch" data-i18n-es-placeholder="p. ej., se descargó el teléfono, olvidó registrar"></textarea>
-        <button type="button" class="wwd-ci-btn" id="wwd-ci-manual-submit" data-i18n-en="Save missed punch" data-i18n-es="Guardar marcación">儲存補刷卡</button>
+        <p class="wwd-ci-note v113-hide" hidden data-i18n-en="Times are Texas time (America/Chicago)." data-i18n-es="Las horas son de Texas (America/Chicago).">時間以德州時間（America/Chicago）為準。</p>
+        <label for="wwd-ci-reason" class="v113-hide" data-i18n-en="Reason for the missed punch (required)" data-i18n-es="Motivo de la marcación olvidada (obligatorio)">補刷卡原因（必填）</label>
+        <textarea id="wwd-ci-reason" class="v113-hide" hidden maxlength="120" placeholder="例如：手機沒電、忘記打卡" data-i18n-en-placeholder="e.g. phone died, forgot to punch" data-i18n-es-placeholder="p. ej., se descargó el teléfono, olvidó registrar"></textarea>
+        <button type="button" class="wwd-ci-btn v113-hide" hidden id="wwd-ci-manual-submit" data-i18n-en="Save missed punch" data-i18n-es="Guardar marcación">儲存補刷卡</button>
         <p class="wwd-ci-status" id="wwd-ci-manual-status" role="status"></p>
       </div>
+      <div id="wwd-ci-emp-records" hidden></div>
     </section>
     <section id="wwd-ci-hours" hidden>
       <div class="wwd-ci-card">
@@ -20555,13 +20604,14 @@ function wwdCiFillEmployees_(){
   var keep = sel.value;
   sel.innerHTML = '';
   function opt(v, t){ var o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); }
-  if (!store) { opt('', wwdT('請先選擇店別', 'Select a store first', 'Seleccione primero una sucursal')); sel.disabled = true; return; }
+  if (!store) { opt('', wwdT('請先選擇店別', 'Select a store first', 'Seleccione primero una sucursal')); sel.disabled = true; return;  if (typeof wwdV113RenderList_ === 'function') wwdV113RenderList_(); return; }
   var list = ((wwdCiRoster_ && wwdCiRoster_.employees) || []).filter(function(e){ return e.store === store; });
-  if (!list.length) { opt('', wwdT('這家店還沒有員工名單', 'No employees on the list for this store yet', 'Aún no hay empleados en la lista de esta sucursal')); sel.disabled = true; return; }
+  if (!list.length) { opt('', wwdT('這家店還沒有員工名單', 'No employees on the list for this store yet', 'Aún no hay empleados en la lista de esta sucursal')); sel.disabled = true; if (typeof wwdV113RenderList_ === 'function') wwdV113RenderList_(); return; }
   opt('', wwdT('請選擇員工', 'Select an employee', 'Seleccione un empleado'));
   list.forEach(function(e){ opt(e.employeeId, wwdCiEmpLabel_(e)); });
   sel.disabled = false;
   if (keep && list.some(function(e){ return e.employeeId === keep; })) sel.value = keep;
+  if (typeof wwdV113RenderList_ === 'function') wwdV113RenderList_();   // v113
 }
 
 function wwdCiLoadRoster_(done){
@@ -20583,6 +20633,7 @@ function wwdCiLoadRoster_(done){
 function showCheckin_(tab){
   if (!canOpenHomeItem_('checkin')) { showHome(); return; }
   bindCheckinScreen_();
+  wwdV113Bind_(); wwdV113Reset_();   // v113
   // 每次開啟都重新讀資料、清掉上次的訊息（訊息與期間文字是當時語言產生的）
   wwdCiHours_ = null;
   ['wwd-ci-manual-status', 'wwd-ci-h-status', 'wwd-ci-e-status', 'wwd-ci-r-status'].forEach(function(id){ wwdCiSetStatus_(id, ''); });
@@ -20894,6 +20945,194 @@ function bindCheckinScreen_(){
   document.getElementById('wwd-ci-r-save').addEventListener('click', wwdCiSaveReq_);
   document.getElementById('wwd-ci-e-save').addEventListener('click', wwdCiSaveEmployee_);
 }
+
+// ===================== v113：補打卡頁員工搜尋＋打卡紀錄＋修改某一天 =====================
+var wwdV113_ = { picked: null, records: null, seq: 0, day: null };
+
+function wwdV113StoreEmps_(){
+  var store = document.getElementById('wwd-ci-store').value;
+  if (!store) return null;
+  return ((wwdCiRoster_ && wwdCiRoster_.employees) || []).filter(function(e){ return e.store === store; });
+}
+
+function wwdV113Match_(e, q){
+  if (!q) return true;
+  var hay = [e.name, e.firstName, e.lastName, ((e.firstName || '') + ' ' + (e.lastName || '')), e.employeeId].join(' ').toLowerCase();
+  return hay.indexOf(q) >= 0;
+}
+
+function wwdV113RenderList_(){
+  var box = document.getElementById('wwd-ci-emp-list');
+  var qEl = document.getElementById('wwd-ci-emp-q');
+  if (!box || !qEl) return;
+  box.innerHTML = '';
+  var list = wwdV113StoreEmps_();
+  if (list === null) { qEl.disabled = true; return; }
+  if (!list.length) { qEl.disabled = true; var p0 = document.createElement('p'); p0.className = 'v113-empty'; p0.textContent = wwdT('這家店還沒有員工名單', 'No employees on the list for this store yet', 'Aún no hay empleados en la lista de esta sucursal'); box.appendChild(p0); return; }
+  qEl.disabled = false;
+  var q = String(qEl.value || '').trim().toLowerCase();
+  var hits = list.filter(function(e){ return wwdV113Match_(e, q); });
+  if (!hits.length) { var p1 = document.createElement('p'); p1.className = 'v113-empty'; p1.textContent = wwdT('沒有符合的員工', 'No matching employees', 'No hay empleados que coincidan'); box.appendChild(p1); return; }
+  hits.forEach(function(e){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'v113-emp'; b.setAttribute('role', 'option');
+    b.setAttribute('data-emp-id', e.employeeId);
+    var on = wwdV113_.picked && wwdV113_.picked.employeeId === e.employeeId && wwdV113_.picked.store === e.store;
+    if (on) { b.classList.add('is-selected'); b.setAttribute('aria-selected', 'true'); }
+    var nm = document.createElement('span'); nm.textContent = e.name || e.employeeId;
+    var id = document.createElement('small'); id.textContent = e.employeeId;
+    b.appendChild(nm); b.appendChild(id);
+    b.addEventListener('click', function(){ wwdV113Pick_(e); });
+    box.appendChild(b);
+  });
+}
+
+function wwdV113Reset_(){
+  wwdV113_.picked = null; wwdV113_.records = null; wwdV113_.seq++;
+  var q = document.getElementById('wwd-ci-emp-q'); if (q) q.value = '';
+  var pk = document.getElementById('wwd-ci-emp-picked'); if (pk) { pk.hidden = true; pk.textContent = ''; }
+  var sel = document.getElementById('wwd-ci-emp'); if (sel) sel.value = '';
+  var rec = document.getElementById('wwd-ci-emp-records'); if (rec) { rec.hidden = true; rec.innerHTML = ''; }
+  wwdV113CloseModal_();
+}
+
+function wwdV113Pick_(e){
+  wwdV113_.picked = e;
+  var sel = document.getElementById('wwd-ci-emp');
+  if (sel) sel.value = e.employeeId;
+  var pk = document.getElementById('wwd-ci-emp-picked');
+  if (pk) { pk.hidden = false; pk.textContent = wwdT('已選擇：', 'Selected: ', 'Seleccionado: ') + wwdCiEmpLabel_(e); }
+  wwdV113RenderList_();
+  wwdV113LoadRecords_();
+}
+
+function wwdV113LoadRecords_(){
+  var e = wwdV113_.picked;
+  var box = document.getElementById('wwd-ci-emp-records');
+  if (!box) return;
+  if (!e) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML = '<p class="v113-empty">' + escapeHtml(wwdT('讀取打卡紀錄中…', 'Loading punches…', 'Cargando registros…')) + '</p>';
+  var seq = ++wwdV113_.seq;
+  runServer_('getEmployeePunchesV113', [wwdToken, { storeId: e.store, employeeId: e.employeeId }], function(res){
+    if (seq !== wwdV113_.seq) return;
+    if (!res || !res.ok) { box.innerHTML = '<p class="v113-empty">' + escapeHtml((res && res.error) || wwdT('讀不到打卡紀錄', 'Could not load punches', 'No se pudieron cargar los registros')) + '</p>'; return; }
+    wwdV113_.records = res.records || [];
+    wwdV113PaintRecords_();
+  }, function(err){
+    if (seq !== wwdV113_.seq) return;
+    box.innerHTML = '<p class="v113-empty">' + escapeHtml(wwdT('讀不到打卡紀錄：', 'Could not load punches: ', 'No se pudieron cargar los registros: ') + ((err && err.message) || '')) + '</p>';
+  });
+}
+
+function wwdV113Days_(){
+  var days = [], map = {};
+  (wwdV113_.records || []).forEach(function(r){
+    if (!map[r.date]) { map[r.date] = { date: r.date, ins: [], outs: [] }; days.push(map[r.date]); }
+    (r.type === '下班' ? map[r.date].outs : map[r.date].ins).push(r);
+  });
+  days.sort(function(a, b){ return b.date.localeCompare(a.date); });
+  return days;
+}
+
+function wwdV113SrcText_(r){
+  var bits = [];
+  if (r.source) bits.push(r.source === 'correction' ? wwdT('主管修改', 'corrected by supervisor', 'corregido') : r.source);
+  if (r.note) bits.push(r.note);
+  if (r.recordedBy && r.source !== 'correction') bits.push(r.recordedBy);
+  return bits.join('・');
+}
+
+function wwdV113PaintRecords_(){
+  var box = document.getElementById('wwd-ci-emp-records');
+  var e = wwdV113_.picked;
+  if (!box || !e) return;
+  var days = wwdV113Days_();
+  var html = '<article class="wwd-ci-emp"><h3>' + escapeHtml(wwdT('打卡紀錄：', 'Punches: ', 'Registros: ') + wwdCiEmpLabel_(e)) + '</h3>';
+  if (!days.length) html += '<p class="wwd-ci-zero">' + escapeHtml(wwdT('這位員工還沒有打卡紀錄。', 'This employee has no punches yet.', 'Este empleado aún no tiene registros.')) + '</p>';
+  html += '</article>';
+  days.forEach(function(d){
+    html += '<button type="button" class="v113-day" data-date="' + escapeHtml(d.date) + '"><h4>' + escapeHtml(d.date) + '</h4>';
+    [['上班', d.ins], ['下班', d.outs]].forEach(function(pair){
+      var label = pair[0] === '上班' ? wwdT('上班', 'In', 'Entrada') : wwdT('下班', 'Out', 'Salida');
+      if (!pair[1].length) { html += '<div class="v113-line">' + escapeHtml(label + '：—') + '</div>'; return; }
+      pair[1].forEach(function(r){
+        var src = wwdV113SrcText_(r);
+        html += '<div class="v113-line">' + escapeHtml(label + '：' + r.time + '・' + r.store) + (src ? ' <small>' + escapeHtml(src) + '</small>' : '') +
+          (r.edited ? '<span class="v113-edited">' + escapeHtml(wwdT('已修改', 'Edited', 'Editado')) + '</span>' : '') + '</div>';
+      });
+    });
+    html += '</button>';
+  });
+  box.innerHTML = html;
+  var btns = box.querySelectorAll('.v113-day');
+  for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function(){ wwdV113OpenDay_(this.getAttribute('data-date')); });
+}
+
+function wwdV113OpenDay_(date){
+  var e = wwdV113_.picked;
+  if (!e) return;
+  var d = null;
+  wwdV113Days_().forEach(function(x){ if (x.date === date) d = x; });
+  if (!d) return;
+  // 同一天同一類型有多筆時，取最晚的一筆當作目前時間
+  var inR = d.ins.slice().sort(function(a, b){ return b.time.localeCompare(a.time); })[0] || null;
+  var outR = d.outs.slice().sort(function(a, b){ return b.time.localeCompare(a.time); })[0] || null;
+  wwdV113_.day = { date: date, inR: inR, outR: outR };
+  document.getElementById('wwd-v113-date').textContent = date;
+  document.getElementById('wwd-v113-name').textContent = wwdCiEmpLabel_(e);
+  document.getElementById('wwd-v113-in').value = inR ? inR.time : '';
+  document.getElementById('wwd-v113-out').value = outR ? outR.time : '';
+  document.getElementById('wwd-v113-reason').value = '';
+  wwdCiSetStatus_('wwd-v113-status', '');
+  document.getElementById('wwd-v113-modal').hidden = false;
+}
+
+function wwdV113CloseModal_(){
+  var m = document.getElementById('wwd-v113-modal');
+  if (m) m.hidden = true;
+  wwdV113_.day = null;
+}
+
+function wwdV113Save_(){
+  var e = wwdV113_.picked, day = wwdV113_.day;
+  if (!e || !day) return;
+  var ci = String(document.getElementById('wwd-v113-in').value || '').slice(0, 5);
+  var co = String(document.getElementById('wwd-v113-out').value || '').slice(0, 5);
+  var reason = String(document.getElementById('wwd-v113-reason').value || '').trim();
+  var S = 'wwd-v113-status';
+  if (!ci && !co) { wwdCiSetStatus_(S, wwdT('請填寫上班或下班時間', 'Enter a clock-in or clock-out time', 'Ingrese una hora')); return; }
+  if (!reason) { wwdCiSetStatus_(S, wwdT('請填寫補刷卡原因', 'Please enter the reason for the missed punch', 'Ingrese el motivo')); return; }
+  var p = { storeId: e.store, employeeId: e.employeeId, date: day.date, checkIn: ci, checkOut: co, reason: reason,
+    origInRow: day.inR ? day.inR.rowNo : null, origOutRow: day.outR ? day.outR.rowNo : null };
+  var btn = document.getElementById('wwd-v113-save');
+  btn.disabled = true;
+  wwdCiSetStatus_(S, wwdT('儲存中…', 'Saving…', 'Guardando…'));
+  runServer_('correctEmployeePunchV113', [wwdToken, p], function(res){
+    btn.disabled = false;
+    if (!res || !res.ok) { wwdCiSetStatus_(S, (res && res.error) || wwdT('儲存失敗，請再試一次', 'Could not save; please try again', 'No se pudo guardar')); return; }
+    if (res.records) wwdV113_.records = res.records;
+    wwdV113CloseModal_();
+    wwdV113PaintRecords_();
+    wwdCiSetStatus_('wwd-ci-manual-status', res.unchanged ? wwdT('時間沒有變更。', 'No change.', 'Sin cambios.') : wwdT('已儲存修改。', 'Changes saved.', 'Cambios guardados.'), true);
+    if (!res.records) wwdV113LoadRecords_();
+    wwdCiHours_ = null;
+  }, function(err){
+    btn.disabled = false;
+    wwdCiSetStatus_(S, wwdT('儲存失敗：', 'Could not save: ', 'No se pudo guardar: ') + ((err && err.message) || ''));
+  });
+}
+
+function wwdV113Bind_(){
+  var q = document.getElementById('wwd-ci-emp-q');
+  if (!q || q.dataset.v113Bound) return;
+  q.dataset.v113Bound = '1';
+  q.addEventListener('input', wwdV113RenderList_);
+  document.getElementById('wwd-ci-store').addEventListener('change', function(){ wwdV113Reset_(); wwdV113RenderList_(); });
+  document.getElementById('wwd-v113-cancel').addEventListener('click', wwdV113CloseModal_);
+  document.getElementById('wwd-v113-save').addEventListener('click', wwdV113Save_);
+}
+// ===================== end v113 =====================
 // =================== end v37 出勤系統 ===================
 
 /* ===== v46: iPhone bottom tab bars on 前台早上例行檢查 / 小籠包夜間檢查 (same #wwd-check-screen) and 服務生小費查詢 =====
