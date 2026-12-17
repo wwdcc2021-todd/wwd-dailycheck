@@ -1,7 +1,7 @@
 {
   "app": "daily-check-standalone",
-  "version": "v114",
-  "build": "2026-12-16",
+  "version": "v115",
+  "build": "2026-12-17",
   "api": "https://script.google.com/macros/s/AKfycbzwrwHEcIVgsc1j2_4ve1gTqAdcmCbQl2swSFKyp96Vage-cT0NMyfuxKvzdaO9LZe_/exec",
-  "build_time": "23:35"
+  "build_time": "00:16"
 }
