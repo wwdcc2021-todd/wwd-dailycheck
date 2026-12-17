@@ -10,11 +10,11 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v113">
+<meta name="wwd-standalone" content="v114">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<script src="config.js?v=v113"></script>
+<script src="config.js?v=v114"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2058,7 +2058,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v113 · 2026-12-16 23:18 CST</p>
+<p id="wwd-app-version">版本 v114 · 2026-12-16 23:35 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2108,7 +2108,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v113 · 2026-12-16 23:18 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v114 · 2026-12-16 23:35 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2435,8 +2435,19 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
       <div><label for="wwd-v113-in">上班時間</label><input id="wwd-v113-in" type="time"></div>
       <div><label for="wwd-v113-out">下班時間</label><input id="wwd-v113-out" type="time"></div>
     </div>
-    <label for="wwd-v113-reason">補刷卡原因（必填）</label>
-    <textarea id="wwd-v113-reason" maxlength="120" placeholder="例如：手機沒電、忘記打卡"></textarea>
+    <label for="wwd-v113-reason-sel" data-i18n-en="Reason for the missed punch (required)" data-i18n-es="Motivo de la marcación olvidada (obligatorio)">補刷卡原因（必填）</label>
+    <select id="wwd-v113-reason-sel" required>
+      <option value="" data-i18n-en="Please select" data-i18n-es="Seleccione">請選擇</option>
+      <option value="忘記打卡" data-i18n-en="Forgot to punch" data-i18n-es="Olvidó registrar">忘記打卡</option>
+      <option value="機器故障" data-i18n-en="Device malfunction" data-i18n-es="Falla del dispositivo">機器故障</option>
+      <option value="網路斷線" data-i18n-en="Network down" data-i18n-es="Sin conexión de red">網路斷線</option>
+      <option value="臨時支援別店" data-i18n-en="Temporarily helping another store" data-i18n-es="Apoyo temporal en otra sucursal">臨時支援別店</option>
+      <option value="請假改班" data-i18n-en="Leave / shift change" data-i18n-es="Permiso / cambio de turno">請假改班</option>
+      <option value="加班延後" data-i18n-en="Overtime / stayed late" data-i18n-es="Horas extra / salida tardía">加班延後</option>
+      <option value="系統異常" data-i18n-en="System error" data-i18n-es="Error del sistema">系統異常</option>
+      <option value="Other">Other</option>
+    </select>
+    <textarea id="wwd-v113-reason" maxlength="113" hidden placeholder="請填寫其他原因" data-i18n-en-placeholder="Please enter the other reason" data-i18n-es-placeholder="Escriba el otro motivo" aria-label="其他原因" data-i18n-en-aria-label="Other reason" data-i18n-es-aria-label="Otro motivo"></textarea>
     <p class="wwd-ci-status" id="wwd-v113-status" role="status"></p>
     <div class="v113-actions">
       <button type="button" class="wwd-ci-btn is-secondary" id="wwd-v113-cancel">取消</button>
@@ -16542,7 +16553,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v113';   // v113 hotfix
+var WWD_CLIENT_VERSION_V112 = 'v114';   // v113 hotfix；v114 改為 v114
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -21084,6 +21095,7 @@ function wwdV113OpenDay_(date){
   document.getElementById('wwd-v113-in').value = inR ? inR.time : '';
   document.getElementById('wwd-v113-out').value = outR ? outR.time : '';
   document.getElementById('wwd-v113-reason').value = '';
+  wwdV114ReasonSel_('');   // v114：原因改下拉選單
   wwdCiSetStatus_('wwd-v113-status', '');
   document.getElementById('wwd-v113-modal').hidden = false;
 }
@@ -21099,10 +21111,18 @@ function wwdV113Save_(){
   if (!e || !day) return;
   var ci = String(document.getElementById('wwd-v113-in').value || '').slice(0, 5);
   var co = String(document.getElementById('wwd-v113-out').value || '').slice(0, 5);
-  var reason = String(document.getElementById('wwd-v113-reason').value || '').trim();
+  var reasonSel = String(document.getElementById('wwd-v113-reason-sel').value || '');   // v114：原因改下拉選單
+  var reason = '';
   var S = 'wwd-v113-status';
   if (!ci && !co) { wwdCiSetStatus_(S, wwdT('請填寫上班或下班時間', 'Enter a clock-in or clock-out time', 'Ingrese una hora')); return; }
-  if (!reason) { wwdCiSetStatus_(S, wwdT('請填寫補刷卡原因', 'Please enter the reason for the missed punch', 'Ingrese el motivo')); return; }
+  if (!reasonSel) { wwdCiSetStatus_(S, wwdT('請選擇補刷卡原因', 'Please select the reason for the missed punch', 'Seleccione el motivo')); return; }
+  if (reasonSel === 'Other') {
+    var otherTxt = String(document.getElementById('wwd-v113-reason').value || '').trim();
+    if (!otherTxt) { wwdCiSetStatus_(S, wwdT('請填寫其他原因', 'Please enter the other reason', 'Escriba el otro motivo')); return; }
+    reason = 'Other: ' + otherTxt;
+  } else {
+    reason = reasonSel;
+  }
   var p = { storeId: e.store, employeeId: e.employeeId, date: day.date, checkIn: ci, checkOut: co, reason: reason,
     origInRow: day.inR ? day.inR.rowNo : null, origOutRow: day.outR ? day.outR.rowNo : null };
   var btn = document.getElementById('wwd-v113-save');
@@ -21131,6 +21151,19 @@ function wwdV113Bind_(){
   document.getElementById('wwd-ci-store').addEventListener('change', function(){ wwdV113Reset_(); wwdV113RenderList_(); });
   document.getElementById('wwd-v113-cancel').addEventListener('click', wwdV113CloseModal_);
   document.getElementById('wwd-v113-save').addEventListener('click', wwdV113Save_);
+  var rsV114 = document.getElementById('wwd-v113-reason-sel');   // v114
+  if (rsV114) rsV114.addEventListener('change', function(){ wwdV114ReasonSel_(this.value); });
+}
+
+/* v114（Todd 12/16 電話）：修改視窗的補刷卡原因改成下拉選單；選 Other 才顯示文字框 */
+function wwdV114ReasonSel_(v){
+  var sel = document.getElementById('wwd-v113-reason-sel');
+  var ta = document.getElementById('wwd-v113-reason');
+  if (sel) sel.value = v || '';
+  if (!ta) return;
+  var other = (sel ? sel.value : v) === 'Other';
+  ta.hidden = !other;
+  if (!other) ta.value = '';
 }
 // ===================== end v113 =====================
 // =================== end v37 出勤系統 ===================
