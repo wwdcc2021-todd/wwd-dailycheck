@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v116">
+<meta name="wwd-standalone" content="v117">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="favicon.ico?v=116" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=116">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=116">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=116">
+<link rel="icon" href="favicon.ico?v=117" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=117">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=117">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=117">
 
-<script src="config.js?v=v116"></script>
+<script src="config.js?v=v117"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2086,7 +2086,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v116 · 2026-12-17 00:27 CST</p>
+<p id="wwd-app-version">版本 v117 · 2026-12-17 01:16 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2136,7 +2136,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v116 · 2026-12-17 00:27 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v117 · 2026-12-17 01:16 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -16582,7 +16582,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v116';   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v117';   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -21397,7 +21397,7 @@ function wwdV115Days_(){
     d.pairs.forEach(function(p){
       if (!p.in || !p.out) { miss = true; return; }
       var a = wwdV115Mins_(p.in.time), b = wwdV115Mins_(p.out.time);
-      if (b < a) b += 24 * 60;
+      if (b < a) { miss = true; return; }   // v117：下班早於上班不算跨日，總時數顯示待補
       mins += b - a;
     });
     d.minutes = miss ? null : mins;
@@ -21759,7 +21759,7 @@ wwdV113Save_ = function(){
   wwdCiSetStatus_(S, wwdT('儲存中…', 'Saving…', 'Guardando…'));
   runServer_('correctEmployeePunchV113', [wwdToken, p], function(res){
     btn.disabled = false;
-    if (!res || !res.ok) { wwdCiSetStatus_(S, (res && res.error) || wwdT('儲存失敗，請再試一次', 'Could not save; please try again', 'No se pudo guardar')); return; }
+    if (!res || !res.ok) { wwdCiSetStatus_(S, wwdV117ServerErr_(res) || wwdT('儲存失敗，請再試一次', 'Could not save; please try again', 'No se pudo guardar')); return; }   // v117：錯誤留在視窗內
     if (res.records) wwdV113_.records = res.records;
     if (res.history) wwdV115_.history = res.history;
     wwdV113CloseModal_();
@@ -21824,6 +21824,77 @@ function wwdV116Bind_(){
   document.getElementById('wwd-ci-store').addEventListener('change', function(){ wwdV116_.browse = false; wwdV116_.collapsed = false; wwdV116RenderList_(); });
 }
 // ===================== end v116 =====================
+
+// ===================== v117：修改打卡前檢查（Todd 2026-12-17：不正確的修改不能儲存，顯示錯誤並可再修改）=====================
+function wwdV117Mins_(t){ var m = String(t || '').match(/^(\d{1,2}):(\d{2})/); return m ? Number(m[1]) * 60 + Number(m[2]) : null; }
+
+/* 回傳 null＝可以；否則 {code, text} */
+function wwdV117Validate_(day, ci, co){
+  var newIn = ci || (day.inR ? day.inR.time : '');
+  var newOut = co || (day.outR ? day.outR.time : '');
+  var a = newIn ? wwdV117Mins_(newIn) : null, b = newOut ? wwdV117Mins_(newOut) : null;
+  if (a !== null && b !== null && b <= a) {
+    return { code: 'PUNCH_ORDER', text: wwdT('下班時間（' + newOut + '）必須晚於上班時間（' + newIn + '），沒有儲存。請修改後再儲存。',
+      'Clock-out (' + newOut + ') must be later than clock-in (' + newIn + '). Nothing was saved. Please fix it and save again.',
+      'La salida (' + newOut + ') debe ser posterior a la entrada (' + newIn + '). No se guardó. Corríjalo y guarde de nuevo.') };
+  }
+  var myKey = day.date + '|' + (day.inR ? day.inR.rowNo : 'x') + '|' + (day.outR ? day.outR.rowNo : 'x');
+  var keys = Object.keys(wwdV116_.shifts || {});
+  for (var j = 0; j < keys.length; j++) {
+    if (keys[j] === myKey) continue;
+    var o = wwdV116_.shifts[keys[j]];
+    if (!o || o.date !== day.date) continue;
+    var oi = o.inR ? wwdV117Mins_(o.inR.time) : null, oo = o.outR ? wwdV117Mins_(o.outR.time) : null;
+    var hit = false;
+    if (oi !== null && oo !== null && oo > oi) {
+      if (a !== null && b !== null) hit = a < oo && oi < b;
+      else if (a !== null) hit = oi < a && a < oo;
+      else if (b !== null) hit = oi < b && b < oo;
+    } else {
+      var pts = [];
+      if (oi !== null) pts.push(oi);
+      if (oo !== null) pts.push(oo);
+      for (var q = 0; q < pts.length; q++) {
+        var x = pts[q];
+        if (a !== null && b !== null) { if (a < x && x < b) hit = true; }
+        else if (a !== null && x === a) hit = true;
+        else if (b !== null && x === b) hit = true;
+      }
+    }
+    if (hit) {
+      var oin = o.inR ? o.inR.time : '—', oout = o.outR ? o.outR.time : '—';
+      return { code: 'PUNCH_OVERLAP', text: wwdV117OverlapText_(oin, oout) };
+    }
+  }
+  return null;
+}
+function wwdV117OverlapText_(oin, oout){
+  return wwdT('修改後的時間和同一天另一段班（上班 ' + oin + '，下班 ' + oout + '）重疊，沒有儲存。請修改後再儲存。',
+    'The new times overlap another shift on the same day (in ' + oin + ', out ' + oout + '). Nothing was saved. Please fix it and save again.',
+    'Las nuevas horas se superponen con otro turno del mismo día (entrada ' + oin + ', salida ' + oout + '). No se guardó. Corríjalo y guarde de nuevo.');
+}
+function wwdV117ServerErr_(res){
+  if (!res) return '';
+  if (res.code === 'PUNCH_ORDER') return wwdT('下班時間（' + (res.outTime || '') + '）必須晚於上班時間（' + (res.inTime || '') + '），沒有儲存。請修改後再儲存。',
+      'Clock-out (' + (res.outTime || '') + ') must be later than clock-in (' + (res.inTime || '') + '). Nothing was saved. Please fix it and save again.',
+      'La salida (' + (res.outTime || '') + ') debe ser posterior a la entrada (' + (res.inTime || '') + '). No se guardó. Corríjalo y guarde de nuevo.');
+  if (res.code === 'PUNCH_OVERLAP') return wwdV117OverlapText_(res.otherIn || '—', res.otherOut || '—');
+  return res.error || '';
+}
+
+var wwdV117SavePrev_ = wwdV113Save_;
+wwdV113Save_ = function(){
+  var day = wwdV113_.day;
+  var S = 'wwd-v113-status';
+  if (day && wwdV113_.picked) {
+    var ci = String(document.getElementById('wwd-v113-in').value || '').slice(0, 5);
+    var co = String(document.getElementById('wwd-v113-out').value || '').slice(0, 5);
+    var bad = wwdV117Validate_(day, ci, co);
+    if (bad) { wwdCiSetStatus_(S, bad.text); return; }   // 不送出；視窗保持開啟、保留輸入
+  }
+  return wwdV117SavePrev_.apply(this, arguments);
+};
+// ===================== end v117 =====================
 // =================== end v37 出勤系統 ===================
 
 /* ===== v46: iPhone bottom tab bars on 前台早上例行檢查 / 小籠包夜間檢查 (same #wwd-check-screen) and 服務生小費查詢 =====
