@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v125">
+<meta name="wwd-standalone" content="v126">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="favicon.ico?v=125" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=125">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=125">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=125">
+<link rel="icon" href="favicon.ico?v=126" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=126">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=126">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=126">
 
-<script src="config.js?v=v125"></script>
+<script src="config.js?v=v126"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1232,6 +1232,7 @@ button.wwd-mt-doclink:disabled,button.wwd-mt-doclink.is-disabled{color:#9aa5b1;t
 .v121-late-tag{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:6px;background:#c62828;color:#fff;font-size:12px;font-weight:700}
 .v121-miss{color:#b71c1c}
 /* v122 */
+.v126-mode{margin:8px 0 4px}.v126-mode label{display:inline-block;margin:0 6px 0 0}.wwd-ci-card .v126-mode select{width:auto;min-width:120px;display:inline-block}.v126-grp td{background:#e8f0f8;color:#1f4e79;font-weight:700}/* v126 */
 .v122-sub{margin:12px 0 6px;font-weight:700;color:#1f4e79}.v122-updated{text-align:right;font-size:12px;color:#6b7785}.v121-toolbar{display:flex;gap:8px;align-items:flex-end}.v121-toolbar>div{flex:1}
 .v121-refresh{display:inline-block;width:auto;min-height:36px;padding:6px 14px;border-radius:8px;border:1px solid #1f4e79;background:#1f4e79;color:#fff;font-weight:600;font-size:14px;cursor:pointer}/* v125 */
 .v119-emp-table{width:100%;border-collapse:collapse;font-size:14px}.v119-emp-table th,.v119-emp-table td{padding:7px 6px;border-bottom:1px solid #e3e8ee;text-align:left;vertical-align:middle}
@@ -2109,7 +2110,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v125 · 2026-12-17 19:07 CST</p>
+<p id="wwd-app-version">版本 v126 · 2026-12-17 19:30 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2159,7 +2160,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v125 · 2026-12-17 19:07 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v126 · 2026-12-17 19:30 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2635,6 +2636,8 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
           </select></div>
           <div><label for="wwd-v121-date">日期</label><input id="wwd-v121-date" type="date"></div>
         </div>
+        <div class="v126-mode"><label for="wwd-v126-mode">顯示方式</label>
+        <select id="wwd-v126-mode"><option value="time">依時間</option><option value="section">依部門</option></select></div>
         <button type="button" class="v121-refresh" id="wwd-v121-refresh">重新整理</button>
         <p class="wwd-ci-note">時間以德州時間（CST）為準。上班打卡晚於 10:05 標示「遲到」。同一天有多段班時，每段班列一列。</p>
         <p class="wwd-ci-status" id="wwd-v121-status" role="status"></p>
@@ -4375,6 +4378,7 @@ function applyStaticI18n(root){
 
 function setLang(l){
   try { if (typeof wwdV123ProfRelabel_ === 'function') setTimeout(wwdV123ProfRelabel_, 0); } catch (eV123) {}   // v123
+  try { if (typeof wwdV126PaintMode_ === 'function') { wwdV126PaintMode_(); if (typeof wwdV121LastRes_ !== 'undefined' && wwdV121LastRes_) wwdV121Render_(wwdV121LastRes_); } } catch (eV126) {}
   wwdLang = wwdNormLang_(l);
   try { localStorage.setItem(LANG_KEY, wwdLang); } catch (e) {}
   paintToggle();
@@ -16656,7 +16660,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v125';   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v126';   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -22947,6 +22951,8 @@ function wwdV121Bind_(){
   st.addEventListener('change', wwdV121Load_);
   dt.addEventListener('change', wwdV121Load_);
   rf.addEventListener('click', wwdV121Load_);
+  var md = document.getElementById('wwd-v126-mode');
+  if (md) md.addEventListener('change', function(){ if (wwdV121LastRes_) wwdV121Render_(wwdV121LastRes_); });   // v126：只重畫，不重新讀取
   wwdV121SyncTab_();
 }
 var wwdV121Seq_ = 0;
@@ -22971,7 +22977,41 @@ function wwdV121Load_(){
     wwdCiSetStatus_('wwd-v121-status', '無法讀取打卡資料' + (err && err.message ? '：' + err.message : ''), false);
   });
 }
+var wwdV121LastRes_ = null;   // v126：切換顯示方式時不重新讀取
+function wwdV126T_(zh, en, es){ return (typeof wwdT === 'function') ? wwdT(zh, en, es) : zh; }
+function wwdV126Mode_(){ var m = document.getElementById('wwd-v126-mode'); return (m && m.value === 'section') ? 'section' : 'time'; }
+function wwdV126PaintMode_(){
+  var m = document.getElementById('wwd-v126-mode'); if (!m) return;
+  var lab = document.querySelector('label[for="wwd-v126-mode"]'); if (lab) lab.textContent = wwdV126T_('顯示方式', 'Display', 'Mostrar');
+  var o = m.options || [];
+  for (var i = 0; i < o.length; i++) { if (o[i].value === 'time') o[i].textContent = wwdV126T_('依時間', 'By time', 'Por hora'); if (o[i].value === 'section') o[i].textContent = wwdV126T_('依部門', 'By section', 'Por sección'); }
+}
+function wwdV126SecLabel_(sec){
+  var map = { '前台': ['前台', 'Front of House', 'Front of House'], '小籠包': ['小籠包', 'Xiaolongbao', 'Xiaolongbao'], 'noodle': ['麵點', 'Noodle', 'Noodle'], 'back kitchen': ['後廚', 'Back Kitchen', 'Back Kitchen'] };
+  if (!sec) return wwdV126T_('未設定部門', 'No section', 'Sin sección');
+  if (map[sec]) return wwdV126T_(map[sec][0], map[sec][1], map[sec][2]);
+  return sec;   // 其他部門：原樣顯示
+}
+var WWD_V126_SEC_ORDER = ['前台', '小籠包', 'noodle', 'back kitchen'];
+function wwdV126Groups_(rows){
+  var groups = {}, keys = [];
+  rows.forEach(function(r){
+    var k = String(r.section || '').trim();
+    if (k && WWD_V126_SEC_ORDER.indexOf(k) < 0) k = '?' + k;   // 其他部門各自一組，排在已知部門之後、未設定之前
+    if (!groups[k]) { groups[k] = []; keys.push(k); }
+    groups[k].push(r);
+  });
+  keys.sort(function(a, b){
+    function rank(k){ if (!k) return 1000; if (k.charAt(0) === '?') return 900; return WWD_V126_SEC_ORDER.indexOf(k); }
+    return rank(a) - rank(b) || a.localeCompare(b);
+  });
+  return keys.map(function(k){
+    var ids = {}; groups[k].forEach(function(r){ ids[r.employeeId] = 1; });
+    return { key: k, label: wwdV126SecLabel_(k.charAt(0) === '?' ? k.slice(1) : k), rows: groups[k], people: Object.keys(ids).length };
+  });
+}
 function wwdV121Render_(res){
+  if (res !== undefined && res !== wwdV121LastRes_) wwdV121LastRes_ = res;
   var tb = document.getElementById('wwd-v121-tbody'), table = document.getElementById('wwd-v121-table'), sum = document.getElementById('wwd-v121-summary');
   var inHead = document.getElementById('wwd-v122-in-head'), inEmpty = document.getElementById('wwd-v122-in-empty');
   var unTb = document.getElementById('wwd-v122-un-tbody'), unTable = document.getElementById('wwd-v122-un-table'), unHead = document.getElementById('wwd-v122-un-head'), unEmpty = document.getElementById('wwd-v122-un-empty');
@@ -22990,7 +23030,7 @@ function wwdV121Render_(res){
     if (am !== bm) return am ? 1 : -1;
     return String(a.inTime || a.outTime).localeCompare(String(b.inTime || b.outTime)) || String(a.employeeId).localeCompare(String(b.employeeId));
   });
-  rows.forEach(function(r){
+  function rowHtml_(r){
     var inTxt = r.inTime ? escapeHtml(r.inTime) + (r.inManual ? '<small>（補）</small>' : '') : '<span class="v121-miss">缺上班</span>';
     if (r.late) inTxt += ' <span class="v121-late-tag">遲到</span>';
     var outTxt;
@@ -22998,12 +23038,22 @@ function wwdV121Render_(res){
     else outTxt = r.missingIn ? '—' : '尚未下班';
     var hrs = (r.hours == null) ? '—' : wwdCiFmtHours_(r.hours) + ' 小時';
     var seg = r.segCount > 1 ? '<br><small>第 ' + r.segNo + ' 段</small>' : '';
-    h += '<tr class="' + (r.late ? 'is-late' : '') + '"><td>' + escapeHtml(r.employeeId) + seg + '</td><td>' + escapeHtml(r.name) + '</td><td class="v121-in">' + inTxt + '</td><td>' + outTxt + '</td><td>' + hrs + '</td></tr>';
-  });
+    var h = '<tr class="' + (r.late ? 'is-late' : '') + '"><td>' + escapeHtml(r.employeeId) + seg + '</td><td>' + escapeHtml(r.name) + '</td><td class="v121-in">' + inTxt + '</td><td>' + outTxt + '</td><td>' + hrs + '</td></tr>';
+    return h;
+  }
+  if (wwdV126Mode_() === 'section') {
+    wwdV126Groups_(rows).forEach(function(g){
+      h += '<tr class="v126-grp"><td colspan="5">' + escapeHtml(g.label) + '（' + g.people + ' 人）</td></tr>';
+      g.rows.forEach(function(r){ h += rowHtml_(r); });
+    });
+  } else {
+    rows.forEach(function(r){ h += rowHtml_(r); });
+  }
   tb.innerHTML = h;
   table.hidden = !rows.length;
   var un = res.unpunched || [];
   inHead.textContent = '已打卡（' + res.employeeCount + ' 人）';
+  wwdV126PaintMode_();
   inEmpty.hidden = !!rows.length;
   unHead.textContent = '尚未打卡（' + un.length + ' 人）';
   unTb.innerHTML = un.map(function(u){ return '<tr><td>' + escapeHtml(u.employeeId) + '</td><td>' + escapeHtml(u.name) + '</td><td>' + escapeHtml(u.jobTitle || '待補') + '</td></tr>'; }).join('');
@@ -23070,7 +23120,7 @@ var WWD_V125_MAP_FALLBACK = [
   ['waiter','男服務生','Waiter','前台','前台','Front of House'], ['waitress','女服務生','Waitress','前台','前台','Front of House'],
   ['bus girl','收桌','Bus Girl','前台','前台','Front of House'], ['food runner','跑菜','Food Runner','前台','前台','Front of House'],
   ['前台經理','前台經理','Front Manager','前台','前台','Front of House'],
-  ['小籠包','小籠包','Xiaolongbao','小籠包','小籠包','Xiaolongbao'], ['noodle','麵點','Noodle','小籠包','小籠包','Xiaolongbao'],
+  ['小籠包','小籠包','Xiaolongbao','小籠包','小籠包','Xiaolongbao'], ['noodle','麵點','Noodle','noodle','麵點','Noodle'],
   ['deep fry','油鍋','Deep Fry','back kitchen','後廚','Back Kitchen'], ['cook','廚師','Cook','back kitchen','後廚','Back Kitchen'],
   ['preparation','打雜','Preparation','back kitchen','後廚','Back Kitchen'], ['dishwash','洗碗','Dishwash','back kitchen','後廚','Back Kitchen'],
   ['後廚經理','後廚經理','Kitchen Manager','back kitchen','後廚','Back Kitchen'], ['back kitchen','後廚','Back Kitchen','back kitchen','後廚','Back Kitchen'],
