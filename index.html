@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v127">
+<meta name="wwd-standalone" content="v128">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v127"></script>
+<script src="config.js?v=v128"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1232,7 +1232,7 @@ button.wwd-mt-doclink:disabled,button.wwd-mt-doclink.is-disabled{color:#9aa5b1;t
 .v121-late-tag{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:6px;background:#c62828;color:#fff;font-size:12px;font-weight:700}
 .v121-miss{color:#b71c1c}
 /* v122 */
-.v126-mode{margin:8px 0 4px}.v126-mode label{display:inline-block;margin:0 6px 0 0}.wwd-ci-card .v126-mode select{width:auto;min-width:120px;display:inline-block}.v126-grp td{background:#e8f0f8;color:#1f4e79;font-weight:700}/* v126 */
+.v126-mode{margin:8px 0 4px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}.v126-mode .v121-refresh{margin-left:4px}.v126-mode label{display:inline-block;margin:0 6px 0 0}.wwd-ci-card .v126-mode select{width:auto;min-width:120px;display:inline-block}.v128-un td{color:#7a8694;background:#fafbfc}.v128-un-tag{display:inline-block;padding:1px 6px;border-radius:6px;background:#eceff3;color:#5b6775;font-size:12px;font-weight:600}.v128-frac{font-weight:800;margin-left:6px}.v128-sub{font-weight:400;font-size:12px;margin-left:8px;color:#4a5b6b}.v126-grp td{background:#e8f0f8;color:#1f4e79;font-weight:700}/* v126 */
 .v122-sub{margin:12px 0 6px;font-weight:700;color:#1f4e79}.v122-updated{text-align:right;font-size:12px;color:#6b7785}.v121-toolbar{display:flex;gap:8px;align-items:flex-end}.v121-toolbar>div{flex:1}
 .v121-refresh{display:inline-block;width:auto;min-height:36px;padding:6px 14px;border-radius:8px;border:1px solid #1f4e79;background:#1f4e79;color:#fff;font-weight:600;font-size:14px;cursor:pointer}/* v125 */
 .v119-emp-table{width:100%;border-collapse:collapse;font-size:14px}.v119-emp-table th,.v119-emp-table td{padding:7px 6px;border-bottom:1px solid #e3e8ee;text-align:left;vertical-align:middle}
@@ -2112,7 +2112,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v127 · 2026-12-17 19:43 CST</p>
+<p id="wwd-app-version">版本 v128 · 2026-12-17 20:07 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2162,7 +2162,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v127 · 2026-12-17 19:43 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v128 · 2026-12-17 20:07 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2639,23 +2639,14 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
           <div><label for="wwd-v121-date">日期</label><input id="wwd-v121-date" type="date"></div>
         </div>
         <div class="v126-mode"><label for="wwd-v126-mode">顯示方式</label>
-        <select id="wwd-v126-mode"><option value="time">依時間</option><option value="section">依部門</option></select></div>
-        <button type="button" class="v121-refresh" id="wwd-v121-refresh">重新整理</button>
-        <p class="wwd-ci-note">時間以德州時間（CST）為準。上班打卡晚於 10:05 標示「遲到」。同一天有多段班時，每段班列一列。</p>
+        <select id="wwd-v126-mode"><option value="time">依時間</option><option value="section">依部門</option></select>
+        <button type="button" class="v121-refresh" id="wwd-v121-refresh">重新整理</button></div>
         <p class="wwd-ci-status" id="wwd-v121-status" role="status"></p>
-        <p class="wwd-ci-note" id="wwd-v121-summary"></p>
-        <p class="v122-sub" id="wwd-v122-in-head">已打卡</p>
         <div class="v119-emp-wrap"><table class="v121-att-table" id="wwd-v121-table" hidden>
           <thead><tr><th>工號</th><th>姓名</th><th>上班打卡時間</th><th>下班時間</th><th>當日工時</th></tr></thead>
           <tbody id="wwd-v121-tbody"></tbody>
         </table></div>
         <p class="wwd-ci-note" id="wwd-v122-in-empty" hidden>這一天沒有打卡紀錄</p>
-        <p class="v122-sub" id="wwd-v122-un-head">尚未打卡</p>
-        <div class="v119-emp-wrap"><table class="v121-att-table" id="wwd-v122-un-table" hidden>
-          <thead><tr><th>工號</th><th>姓名</th><th>職稱</th></tr></thead>
-          <tbody id="wwd-v122-un-tbody"></tbody>
-        </table></div>
-        <p class="wwd-ci-note" id="wwd-v122-un-empty" hidden>這一店的在職員工都已打卡</p>
         <p class="wwd-ci-note v122-updated" id="wwd-v122-updated"></p>
       </div>
     </section>
@@ -16662,7 +16653,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v127';   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v128';   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -23012,6 +23003,27 @@ function wwdV126Groups_(rows){
     return { key: k, label: wwdV126SecLabel_(k.charAt(0) === '?' ? k.slice(1) : k), rows: groups[k], people: Object.keys(ids).length };
   });
 }
+function wwdV128Groups_(rows, un){
+  var groups = {}, keys = [];
+  function keyOf(sec){
+    var k = String(sec || '').trim();
+    if (k && WWD_V126_SEC_ORDER.indexOf(k) < 0) k = '?' + k;
+    if (!groups[k]) { groups[k] = { rows: [], un: [] }; keys.push(k); }
+    return k;
+  }
+  (rows || []).forEach(function(r){ groups[keyOf(r.section)].rows.push(r); });
+  (un || []).forEach(function(u){ groups[keyOf(u.section)].un.push(u); });
+  keys.sort(function(a, b){
+    function rank(k){ if (!k) return 1000; if (k.charAt(0) === '?') return 900; return WWD_V126_SEC_ORDER.indexOf(k); }
+    return rank(a) - rank(b) || a.localeCompare(b);
+  });
+  return keys.map(function(k){
+    var g = groups[k], ids = {};
+    g.rows.forEach(function(r){ ids[r.employeeId] = 1; });
+    var arrived = Object.keys(ids).length, notArrived = g.un.length;
+    return { key: k, label: wwdV126SecLabel_(k.charAt(0) === '?' ? k.slice(1) : k), rows: g.rows, un: g.un, arrived: arrived, notArrived: notArrived, total: arrived + notArrived };
+  });
+}
 function wwdV121Render_(res){
   if (res !== undefined && res !== wwdV121LastRes_) wwdV121LastRes_ = res;
   var tb = document.getElementById('wwd-v121-tbody'), table = document.getElementById('wwd-v121-table'), sum = document.getElementById('wwd-v121-summary');
@@ -23020,7 +23032,7 @@ function wwdV121Render_(res){
   var upd = document.getElementById('wwd-v122-updated');
   if (!tb) return;
   if (!res) {
-    tb.innerHTML = ''; table.hidden = true; sum.textContent = '';
+    tb.innerHTML = ''; table.hidden = true;
     if (unTb) { unTb.innerHTML = ''; unTable.hidden = true; }
     [inHead, inEmpty, unHead, unEmpty].forEach(function(el){ if (el && el !== inHead && el !== unHead) el.hidden = true; });
     if (upd) upd.textContent = '';
@@ -23043,25 +23055,30 @@ function wwdV121Render_(res){
     var h = '<tr class="' + (r.late ? 'is-late' : '') + '"><td>' + escapeHtml(r.employeeId) + seg + '</td><td>' + escapeHtml(r.name) + '</td><td class="v121-in">' + inTxt + '</td><td>' + outTxt + '</td><td>' + hrs + '</td></tr>';
     return h;
   }
+  function unRowHtml_(u){
+    var secTxt = u.section ? ' <small class="v128-un-sec">' + escapeHtml(wwdV126SecLabel_(String(u.section).trim())) + '</small>' : '';
+    return '<tr class="v128-un"><td>' + escapeHtml(u.employeeId) + '</td><td>' + escapeHtml(u.name) + secTxt + '</td><td><span class="v128-un-tag">未打卡</span></td><td>—</td><td>—</td></tr>';
+  }
+  var un = res.unpunched || [];
   if (wwdV126Mode_() === 'section') {
-    wwdV126Groups_(rows).forEach(function(g){
-      h += '<tr class="v126-grp"><td colspan="5">' + escapeHtml(g.label) + '（' + g.people + ' 人）</td></tr>';
+    wwdV128Groups_(rows, un).forEach(function(g){
+      h += '<tr class="v126-grp"><td colspan="5">' + escapeHtml(g.label) + '<span class="v128-frac">' + g.arrived + '/' + g.total + '</span></td></tr>';
       g.rows.forEach(function(r){ h += rowHtml_(r); });
+      g.un.forEach(function(u){ h += unRowHtml_(u); });
     });
   } else {
     rows.forEach(function(r){ h += rowHtml_(r); });
+    un.forEach(function(u){ h += unRowHtml_(u); });
   }
   tb.innerHTML = h;
-  table.hidden = !rows.length;
-  var un = res.unpunched || [];
-  inHead.textContent = '已打卡（' + res.employeeCount + ' 人）';
+  var any = rows.length + un.length;
+  table.hidden = !any;
+  if (inHead) { inHead.textContent = ''; inHead.hidden = true; }
   wwdV126PaintMode_();
-  inEmpty.hidden = !!rows.length;
-  unHead.textContent = '尚未打卡（' + un.length + ' 人）';
-  unTb.innerHTML = un.map(function(u){ return '<tr><td>' + escapeHtml(u.employeeId) + '</td><td>' + escapeHtml(u.name) + '</td><td>' + escapeHtml(u.jobTitle || '待補') + '</td></tr>'; }).join('');
-  unTable.hidden = !un.length;
-  unEmpty.hidden = !!un.length;
-  sum.textContent = '已打卡 ' + res.employeeCount + ' 人・遲到 ' + res.lateCount + ' 人・尚未打卡 ' + un.length + ' 人';
+  if (inEmpty) { inEmpty.hidden = !!any; inEmpty.textContent = '這一天沒有員工資料'; }
+  if (unHead) unHead.hidden = true;
+  if (unTable) unTable.hidden = true;
+  if (unEmpty) unEmpty.hidden = true;
   if (upd) upd.textContent = res.updatedAt ? ('上次更新 ' + res.updatedAt) : '';   // v125
 }
 // =================== end v121 ===================
