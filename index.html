@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v120">
+<meta name="wwd-standalone" content="v121">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="favicon.ico?v=120" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=120">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=120">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=120">
+<link rel="icon" href="favicon.ico?v=121" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=121">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=121">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=121">
 
-<script src="config.js?v=v120"></script>
+<script src="config.js?v=v121"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1222,6 +1222,16 @@ button.wwd-mt-doclink:disabled,button.wwd-mt-doclink.is-disabled{color:#9aa5b1;t
 .wwd-ci-tabbar button.is-active svg{stroke-width:2.2}
 /* v119：員工名單管理分頁 */
 #wwd-checkin-screen .wwd-ci-tabbar.v119-four{grid-template-columns:repeat(4,1fr)}
+/* v121：出勤記錄查詢；分頁列欄數由 wwdV121LayoutTabs_ 依看得到的分頁數設定（3～5 個） */
+#wwd-checkin-screen .wwd-ci-tabbar button[hidden]{display:none}
+#wwd-checkin-screen .wwd-ci-tabbar.v121-many button span{font-size:11px;letter-spacing:-.2px}
+.v121-att-table{width:100%;border-collapse:collapse;font-size:14px}.v121-att-table th,.v121-att-table td{padding:7px 6px;border-bottom:1px solid #e3e8ee;text-align:left;vertical-align:middle}
+.v121-att-table th{background:#1f4e79;color:#fff;font-weight:600}
+.v121-att-table tr.is-late td{background:#ffe0b2}
+.v121-att-table tr.is-late td.v121-in{color:#c62828;font-weight:700}
+.v121-late-tag{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:6px;background:#c62828;color:#fff;font-size:12px;font-weight:700}
+.v121-miss{color:#b71c1c}.v121-toolbar{display:flex;gap:8px;align-items:flex-end}.v121-toolbar>div{flex:1}
+.v121-refresh{min-height:36px;padding:6px 12px;border-radius:8px;border:1px solid #1f4e79;background:#fff;color:#1f4e79}
 .v119-emp-table{width:100%;border-collapse:collapse;font-size:14px}.v119-emp-table th,.v119-emp-table td{padding:7px 6px;border-bottom:1px solid #e3e8ee;text-align:left;vertical-align:middle}
 .v119-emp-table th{background:#1f4e79;color:#fff;font-weight:600}.v119-emp-table tr.is-inactive td{color:#7a8694;background:#f6f7f9}
 .v119-emp-table button{min-height:32px;padding:4px 10px;border-radius:8px;border:1px solid #b71c1c;background:#fff;color:#b71c1c;font-size:13px}
@@ -2093,7 +2103,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v120 · 2026-12-17 16:45 CST</p>
+<p id="wwd-app-version">版本 v121 · 2026-12-17 18:18 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2143,7 +2153,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v120 · 2026-12-17 16:45 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v121 · 2026-12-17 18:18 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2608,6 +2618,27 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
         <p class="wwd-ci-status" id="wwd-ci-r-status" role="status"></p>
       </div>
     </section>
+    <section id="wwd-ci-attlog" hidden>
+      <div class="wwd-ci-card">
+        <p class="wwd-ci-section" style="margin-top:0;padding-top:0;border-top:0">出勤記錄查詢</p>
+        <div class="wwd-ci-grid2">
+          <div><label for="wwd-v121-store">店別</label>
+          <select id="wwd-v121-store">
+            <option value="plano">Plano 1505</option>
+            <option value="lewisville">Lewisville 2505</option>
+          </select></div>
+          <div><label for="wwd-v121-date">日期</label><input id="wwd-v121-date" type="date"></div>
+        </div>
+        <button type="button" class="v121-refresh" id="wwd-v121-refresh">重新整理</button>
+        <p class="wwd-ci-note">時間以德州時間（CST）為準。上班打卡晚於 10:05 標示「遲到」。同一天有多段班時，每段班列一列。</p>
+        <p class="wwd-ci-status" id="wwd-v121-status" role="status"></p>
+        <p class="wwd-ci-note" id="wwd-v121-summary"></p>
+        <div class="v119-emp-wrap"><table class="v121-att-table" id="wwd-v121-table" hidden>
+          <thead><tr><th>工號</th><th>姓名</th><th>上班打卡時間</th><th>下班時間</th><th>當日工時</th></tr></thead>
+          <tbody id="wwd-v121-tbody"></tbody>
+        </table></div>
+      </div>
+    </section>
     <section id="wwd-ci-emplist" hidden>
       <div class="wwd-ci-card">
         <p class="wwd-ci-section" style="margin-top:0;padding-top:0;border-top:0">員工名單管理</p>
@@ -2631,6 +2662,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <button type="button" role="tab" id="wwd-ci-tab-manual" data-ci-tab="manual" class="is-active" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n-en="Missed punch" data-i18n-es="Marcación">補刷卡</span></button>
     <button type="button" role="tab" id="wwd-ci-tab-hours" data-ci-tab="hours" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-i18n-en="Half-month hours" data-i18n-es="Horas quincena">半月工時</span></button>
     <button type="button" role="tab" id="wwd-ci-tab-employee" data-ci-tab="employee" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M19 8v6M16 11h6"/></svg><span data-i18n-en="Add employee" data-i18n-es="Agregar empleado">新增員工</span></button>
+    <button type="button" role="tab" id="wwd-ci-tab-attlog" data-ci-tab="attlog" aria-selected="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M11 7v4l3 2M20 20l-4-4"/></svg><span>出勤記錄查詢</span></button>
     <button type="button" role="tab" id="wwd-ci-tab-emplist" data-ci-tab="emplist" aria-selected="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2.5"/></svg><span>員工名單管理</span></button>
   </nav>
 </div>
@@ -16608,7 +16640,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v120';   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v121';   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -20606,8 +20638,8 @@ function wwdCiSetStatus_(id, text, ok){
 }
 
 function wwdCiShowTab_(tab){
-  tab = (tab === 'hours' || tab === 'employee' || (tab === 'emplist' && wwdV119Allowed_())) ? tab : 'manual';   // v119
-  ['manual', 'hours', 'employee', 'emplist'].forEach(function(t){
+  tab = (tab === 'hours' || tab === 'employee' || (tab === 'emplist' && wwdV119Allowed_()) || (tab === 'attlog' && wwdV121Allowed_())) ? tab : 'manual';   // v119；v121
+  ['manual', 'hours', 'employee', 'attlog', 'emplist'].forEach(function(t){
     var sec = document.getElementById('wwd-ci-' + t);
     if (sec) sec.hidden = t !== tab;
   });
@@ -20615,6 +20647,7 @@ function wwdCiShowTab_(tab){
   for (var i = 0; i < btns.length; i++) { var on = btns[i].getAttribute('data-ci-tab') === tab; btns[i].classList.toggle('is-active', on); btns[i].setAttribute('aria-selected', on ? 'true' : 'false'); }
   if (tab === 'employee') { wwdCiLoadEmpPreview_(); wwdCiLoadReq_(); }
   if (tab === 'emplist') wwdV119Load_();   // v119
+  if (tab === 'attlog') wwdV121Load_();   // v121
   if (tab === 'hours' && !wwdCiHours_) wwdCiQuery_();
 }
 
@@ -20701,6 +20734,7 @@ function showCheckin_(tab){
   if (!canOpenHomeItem_('checkin')) { showHome(); return; }
   bindCheckinScreen_();
   wwdV119SyncTab_();   // v119：每次打開出勤系統依權重決定是否顯示「員工名單管理」
+  wwdV121SyncTab_();   // v121：出勤記錄查詢
   wwdV113Bind_(); wwdV113Reset_();   // v113
   wwdV115Bind_();   // v115
   wwdV116Bind_();   // v116
@@ -21004,6 +21038,7 @@ function bindCheckinScreen_(){
   var tabs = screen.querySelectorAll('[data-ci-tab]');
   for (var i = 0; i < tabs.length; i++) tabs[i].addEventListener('click', function(){ wwdCiShowTab_(this.getAttribute('data-ci-tab')); });
   wwdV119Bind_();   // v119
+  wwdV121Bind_();   // v121
   document.getElementById('wwd-ci-store').addEventListener('change', wwdCiFillEmployees_);
   document.getElementById('wwd-ci-manual-submit').addEventListener('click', wwdCiSubmitManual_);
   document.getElementById('wwd-ci-h-query').addEventListener('click', wwdCiQuery_);
@@ -22799,6 +22834,7 @@ function wwdV119SyncTab_(){
   b.hidden = !ok;
   var nav = b.parentNode;
   if (nav) nav.classList.toggle('v119-four', ok);
+  if (typeof wwdV121LayoutTabs_ === 'function') wwdV121LayoutTabs_();   // v121
   if (!ok) { var sec = document.getElementById('wwd-ci-emplist'); if (sec && !sec.hidden) wwdCiShowTab_('manual'); }
 }
 function wwdV119Bind_(){
@@ -22866,6 +22902,71 @@ function wwdV119Act_(action, rowNo, empId){
   }, function(err){ wwdV119SetStatus_('沒有變更' + (err && err.message ? '：' + err.message : ''), false); });
 }
 // =================== end v119 ===================
+</script>
+<script>
+// ===================== v121 出勤記錄查詢（出勤系統分頁） =====================
+// 是否顯示只看伺服器依 function_permissions 002-15 權重算出的 permAllowed；清單讀不到（null）→ 不顯示。伺服器每次呼叫再檢查一次。
+function wwdV121Allowed_(){ return !!(wwdPermAllowed_ && wwdPermAllowed_.indexOf('checkin_attendance_records') >= 0); }
+function wwdV121LayoutTabs_(){
+  var nav = document.querySelector('#wwd-checkin-screen > nav.wwd-ci-tabbar');
+  if (!nav) return;
+  var n = 0, bs = nav.querySelectorAll('button[data-ci-tab]');
+  for (var i = 0; i < bs.length; i++) if (!bs[i].hidden) n++;
+  nav.style.gridTemplateColumns = 'repeat(' + Math.max(n, 1) + ', 1fr)';
+  nav.classList.toggle('v121-many', n >= 4);
+}
+function wwdV121SyncTab_(){
+  var b = document.getElementById('wwd-ci-tab-attlog');
+  if (b) b.hidden = !wwdV121Allowed_();
+  wwdV121LayoutTabs_();
+  if (b && b.hidden) { var sec = document.getElementById('wwd-ci-attlog'); if (sec && !sec.hidden) wwdCiShowTab_('manual'); }
+}
+function wwdV121Today_(){ return (wwdCiRoster_ && wwdCiRoster_.today) || todayISO(); }
+function wwdV121Bind_(){
+  var st = document.getElementById('wwd-v121-store'), dt = document.getElementById('wwd-v121-date'), rf = document.getElementById('wwd-v121-refresh');
+  if (!st || st.dataset.v121Bound) { wwdV121SyncTab_(); return; }
+  st.dataset.v121Bound = '1';
+  st.addEventListener('change', wwdV121Load_);
+  dt.addEventListener('change', wwdV121Load_);
+  rf.addEventListener('click', wwdV121Load_);
+  wwdV121SyncTab_();
+}
+var wwdV121Seq_ = 0;
+function wwdV121Load_(){
+  wwdV121SyncTab_();
+  if (!wwdV121Allowed_()) return;
+  var st = document.getElementById('wwd-v121-store'), dt = document.getElementById('wwd-v121-date');
+  if (!dt.value) dt.value = wwdV121Today_();
+  if (!st.value) st.value = 'plano';
+  var seq = ++wwdV121Seq_;
+  wwdCiSetStatus_('wwd-v121-status', '讀取中…', false);
+  runServer_('listAttendanceRecordsV121', [wwdToken, { storeId: st.value, date: dt.value }], function(res){
+    if (seq !== wwdV121Seq_) return;
+    if (!res || !res.ok) { wwdV121Render_(null); wwdCiSetStatus_('wwd-v121-status', (res && (res.error || res.message)) || '無法讀取打卡資料', false); return; }
+    wwdCiSetStatus_('wwd-v121-status', '', true);
+    wwdV121Render_(res);
+  }, function(err){ if (seq !== wwdV121Seq_) return; wwdV121Render_(null); wwdCiSetStatus_('wwd-v121-status', '無法讀取打卡資料' + (err && err.message ? '：' + err.message : ''), false); });
+}
+function wwdV121Render_(res){
+  var tb = document.getElementById('wwd-v121-tbody'), table = document.getElementById('wwd-v121-table'), sum = document.getElementById('wwd-v121-summary');
+  if (!tb) return;
+  if (!res) { tb.innerHTML = ''; table.hidden = true; sum.textContent = ''; return; }
+  var rows = res.rows || [], h = '';
+  rows.forEach(function(r){
+    var inTxt = r.inTime ? escapeHtml(r.inTime) + (r.inManual ? '<small>（補）</small>' : '') : '<span class="v121-miss">缺上班</span>';
+    if (r.late) inTxt += ' <span class="v121-late-tag">遲到</span>';
+    var outTxt;
+    if (r.outTime) outTxt = (r.outNextDay ? '<small>' + escapeHtml(String(r.outDate).slice(5).replace('-', '/')) + '</small> ' : '') + escapeHtml(r.outTime) + (r.outManual ? '<small>（補）</small>' : '');
+    else outTxt = r.missingIn ? '—' : '尚未下班';
+    var hrs = (r.hours == null) ? '—' : wwdCiFmtHours_(r.hours) + ' 小時';
+    var seg = r.segCount > 1 ? '<br><small>第 ' + r.segNo + ' 段</small>' : '';
+    h += '<tr class="' + (r.late ? 'is-late' : '') + '"><td>' + escapeHtml(r.employeeId) + seg + '</td><td>' + escapeHtml(r.name) + '</td><td class="v121-in">' + inTxt + '</td><td>' + outTxt + '</td><td>' + hrs + '</td></tr>';
+  });
+  tb.innerHTML = h;
+  table.hidden = !rows.length;
+  sum.textContent = rows.length ? ('共 ' + res.shiftCount + ' 筆打卡紀錄（' + res.employeeCount + ' 人），遲到 ' + res.lateCount + ' 人') : '這一天沒有打卡紀錄';
+}
+// =================== end v121 ===================
 </script>
 </body>
 </html>
