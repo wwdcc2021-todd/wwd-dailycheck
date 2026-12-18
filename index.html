@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v142">
+<meta name="wwd-standalone" content="v143">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v142"></script>
+<script src="config.js?v=v143"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2117,7 +2117,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v142 · 2026-12-18 15:26 CST</p>
+<p id="wwd-app-version">版本 v143 · 2026-12-18 17:26 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2167,7 +2167,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v142 · 2026-12-18 15:26 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v143 · 2026-12-18 17:26 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -16784,7 +16784,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v142';   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v143';   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -19549,16 +19549,17 @@ function wwdMtFillStore_(){
   }
   sel.innerHTML = '';
   var stores = P.stores || [];
+  // v143：Todd 12/18 決定——會議秘書店別下拉不再檢查 owner；能進會議秘書的人都可以選三間店（「全部店」仍只有 owner）
+  stores.forEach(function(s){ var o = document.createElement('option'); o.value = s.id; o.textContent = s.name; sel.appendChild(o); });
   if (P.isOwner) {
-    stores.forEach(function(s){ var o = document.createElement('option'); o.value = s.id; o.textContent = s.name; sel.appendChild(o); });
     var all = document.createElement('option'); all.value = 'all'; all.textContent = wwdMtStoreLabel_('all'); sel.appendChild(all);
-    sel.disabled = false;
-    var pre = keep || (typeof selectedStoreId === 'function' ? selectedStoreId() : '') || (stores[0] && stores[0].id) || '';
-    sel.value = pre;
-  } else {
-    var o2 = document.createElement('option'); o2.value = P.storeId || ''; o2.textContent = P.store || wwdT('（尚未指定店別）', '(no store assigned)', '(sin sucursal asignada)'); sel.appendChild(o2);
-    sel.value = P.storeId || ''; sel.disabled = true;
   }
+  sel.disabled = false;
+  var pre = keep || (typeof selectedStoreId === 'function' ? selectedStoreId() : '') || P.storeId || (stores[0] && stores[0].id) || '';
+  var okPre = false;
+  for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === pre) { okPre = true; break; } }
+  if (!okPre || !pre) pre = (stores[0] && stores[0].id) || '';
+  sel.value = pre;
 }
 function wwdMtVisiblePeople_(){
   var sel = wwdMtEl_('wwd-mt-store'), st = sel ? sel.value : '';
