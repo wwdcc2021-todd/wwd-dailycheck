@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v126">
+<meta name="wwd-standalone" content="v127">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="favicon.ico?v=126" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=126">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=126">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=126">
+<link rel="icon" href="favicon.ico?v=127" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v126"></script>
+<script src="config.js?v=v127"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1239,9 +1239,11 @@ button.wwd-mt-doclink:disabled,button.wwd-mt-doclink.is-disabled{color:#9aa5b1;t
 .v119-emp-table th{background:#1f4e79;color:#fff;font-weight:600}.v119-emp-table tr.is-inactive td{color:#7a8694;background:#f6f7f9}
 .v119-emp-table button{min-height:32px;padding:4px 10px;border-radius:8px;border:1px solid #b71c1c;background:#fff;color:#b71c1c;font-size:13px}
 /* v122 profile */
-.v119-emp-table select.v122-prof{width:100%;min-width:120px;max-width:190px;background:#fff;color:#222;box-sizing:border-box;min-height:32px;padding:4px 6px;border:1px solid #c5d0dc;border-radius:6px;font-size:14px}
+.v119-emp-table select.v122-prof{width:140px;min-width:0;max-width:100%;background:#fff;color:#222;box-sizing:border-box;min-height:32px;padding:4px 6px;border:1px solid #c5d0dc;border-radius:6px;font-size:14px}
 .v119-emp-table button.v122-prof-save{border-color:#1f4e79;color:#1f4e79;margin-right:4px}.v122-prof-msg{font-size:12px;white-space:nowrap}.v122-prof-msg.is-ok{color:#1f7a3a}.v122-prof-msg.is-err{color:#b71c1c}
-@media (max-width:600px){.v119-emp-table select.v122-prof{min-width:104px;font-size:16px}}
+.v119-emp-table select.v122-prof[data-v122-section]{width:112px}.v119-emp-table select.v122-prof[data-v122-title]{width:140px}
+.v127-name{min-width:150px}.v127-acts{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;text-align:left;gap:4px;margin-top:4px}.v127-acts .v122-prof-msg{display:block;flex-basis:100%;text-align:left;min-height:14px}
+@media (max-width:600px){.v119-emp-table select.v122-prof{font-size:14px;padding:3px 4px}.v119-emp-table select.v122-prof[data-v122-section]{width:92px}.v119-emp-table select.v122-prof[data-v122-title]{width:112px}.v127-name{min-width:120px}}/* v127 */
 .v119-emp-table button.v119-restore{border-color:#1f7a3a;color:#1f7a3a}.v119-emp-wrap{overflow-x:auto}
 .wwd-ci-card label.v119-toggle.wwd-switch{position:relative;display:inline-flex;align-items:center;gap:8px;width:auto;margin:8px 0;font-size:14px;font-weight:400;cursor:pointer;user-select:none}.wwd-ci-card label.wwd-switch input[type="checkbox"]{position:absolute;left:0;top:50%;width:1px;height:1px;min-width:0;min-height:0;margin:0;padding:0;opacity:0;pointer-events:none}.wwd-switch-track{position:relative;display:inline-block;flex:0 0 auto;width:36px;height:20px;border-radius:999px;background:#c5d0dc;transition:background .15s}.wwd-switch-knob{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}.wwd-switch input:checked + .wwd-switch-track{background:#1f4e79}.wwd-switch input:checked + .wwd-switch-track .wwd-switch-knob{transform:translateX(16px)}.wwd-switch input:focus-visible + .wwd-switch-track{outline:2px solid #1f4e79;outline-offset:2px}.wwd-switch-text{white-space:nowrap}/* v125 switch */
 @media (orientation:landscape) and (max-height:500px){.wwd-ci-tabbar button{flex-direction:row;gap:6px;min-height:var(--wwd-tab-h,40px);padding:3px 4px;font-size:12px}.wwd-ci-tabbar button svg{width:20px;height:20px}}
@@ -2110,7 +2112,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v126 · 2026-12-17 19:30 CST</p>
+<p id="wwd-app-version">版本 v127 · 2026-12-17 19:43 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2160,7 +2162,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v126 · 2026-12-17 19:30 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v127 · 2026-12-17 19:43 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2669,7 +2671,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
         <label class="v119-toggle wwd-switch"><input type="checkbox" id="wwd-v119-show-inactive" role="switch"><span class="wwd-switch-track" aria-hidden="true"><span class="wwd-switch-knob"></span></span><span class="wwd-switch-text">顯示已停用</span></label>
         <p class="wwd-ci-status" id="wwd-v119-status" role="status"></p>
         <div class="v119-emp-wrap"><table class="v119-emp-table" id="wwd-v119-table" hidden>
-          <thead><tr><th>工號</th><th>姓名</th><th>部門／區域</th><th>職稱</th><th>打卡需求</th><th>狀態</th><th>操作</th></tr></thead>
+          <thead><tr><th>工號</th><th>姓名</th><th>部門／區域</th><th>職稱</th><th>狀態</th></tr></thead>
           <tbody id="wwd-v119-tbody"></tbody>
         </table></div>
         <p class="wwd-ci-note" id="wwd-v119-count"></p>
@@ -16660,7 +16662,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v126';   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v127';   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -22889,7 +22891,7 @@ function wwdV119Render_(){
   if (!tb) return;
   var showInactive = document.getElementById('wwd-v119-show-inactive').checked;
   var rows = wwdV119Rows_ || [];
-  var shown = rows.filter(function(r){ return showInactive || r.status !== 'inactive'; });
+  var shown = rows.filter(function(r){ return showInactive || r.status === 'active'; });
   var h = '';
   shown.forEach(function(r){
     var inactive = r.status === 'inactive';
@@ -22898,7 +22900,7 @@ function wwdV119Render_(){
     var act = inactive
       ? '<button type="button" class="v119-restore" data-v119-action="restore" data-row="' + r.rowNo + '" data-emp="' + escapeHtml(r.employeeId) + '">復職還原</button>'
       : '<button type="button" data-v119-action="deactivate" data-row="' + r.rowNo + '" data-emp="' + escapeHtml(r.employeeId) + '">停用</button>';
-    h += '<tr class="' + (inactive ? 'is-inactive' : '') + '"><td>' + escapeHtml(r.employeeId) + '</td><td>' + escapeHtml(name) + '</td><td>' + wwdV122ProfCell_('section', r) + '</td><td>' + wwdV122ProfCell_('title', r) + '</td><td>' + escapeHtml(r.checkinRequired || '待補') + '</td><td>' + state + '</td><td>' + act + ' ' + wwdV122ProfSaveCell_(r) + '</td></tr>';
+    h += '<tr class="' + (inactive ? 'is-inactive' : '') + '"><td>' + escapeHtml(r.employeeId) + '</td><td class="v127-name"><div class="v127-name-text">' + escapeHtml(name) + '</div><div class="v127-acts">' + wwdV122ProfSaveCell_(r) + ' ' + act + '</div></td><td>' + wwdV122ProfCell_('section', r) + '</td><td>' + wwdV122ProfCell_('title', r) + '</td><td>' + state + '</td></tr>';
   });
   tb.innerHTML = h;
   table.hidden = !shown.length;
