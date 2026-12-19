@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v147">
+<meta name="wwd-standalone" content="v148">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v147"></script>
+<script src="config.js?v=v148"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1221,6 +1221,8 @@ button.wwd-mt-doclink:disabled,button.wwd-mt-doclink.is-disabled{color:#9aa5b1;t
 .wwd-ci-tabbar button.is-active{color:#1f4e79}
 .wwd-ci-tabbar button.is-active svg{stroke-width:2.2}
 /* v147：職位班表 */
+/* v148：日期區間切換 */
+.v148-dg-toggle{display:flex;gap:0;margin:2px 0 6px;border:1px solid #1f4e79;border-radius:999px;overflow:hidden;background:#fff;flex:0 0 auto}.v148-dg-btn{flex:1 1 0;min-width:0;border:0;background:transparent;color:#1f4e79;font:inherit;font-size:14px;font-weight:700;padding:7px 6px;cursor:pointer;white-space:nowrap}.v148-dg-btn.is-on{background:#1f4e79;color:#fff}
 .v147-shifts-btn{margin-left:8px;padding:4px 12px;border:1px solid #1f4e79;border-radius:8px;background:#fff;color:#1f4e79;font-size:14px;font-weight:600;cursor:pointer}.v147-shifts-card{width:min(94vw,520px);max-height:88vh;display:flex;flex-direction:column;padding:14px}.v147-shifts-card .wwd-ci-section{margin-top:0}.v147-shifts-list{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0;margin:4px 0}.v147-title-card{border:1px solid #d5e0ea;border-radius:10px;padding:8px 10px;margin:0 0 8px;background:#f8fafc}.v147-title-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700;margin-bottom:4px}.v147-sec-badge{font-size:12px;font-weight:600;padding:1px 8px;border-radius:8px;background:#e3edf7;color:#1f4e79}.v147-shift-row{display:grid;grid-template-columns:58px minmax(0,1fr) 12px minmax(0,1fr);gap:4px;align-items:center;margin:4px 0}.v147-shift-row .v147-shift-name{font-size:13px;font-weight:600;color:#334}.v147-shift-row select{width:100%;min-width:0;box-sizing:border-box;min-height:38px;font:inherit;font-size:12px;padding:2px 1px;border:1px solid #b8c7d6;border-radius:8px;background:#fff;padding-right:0;font-size:12px!important}.v147-shift-row .v147-tilde{text-align:center;color:#667}.v147-col-head{display:grid;grid-template-columns:58px minmax(0,1fr) 12px minmax(0,1fr);gap:4px;font-size:12px;color:#667;margin:2px 0}.v147-col-head span{text-align:center}.v147-shift-badge{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:6px;background:#e8f0fe;color:#1a4fa0;font-size:12px;font-weight:700}.v147-early-tag{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:6px;background:#ef6c00;color:#fff;font-size:12px;font-weight:700}
 /* v119：員工名單管理分頁 */
 #wwd-checkin-screen .wwd-ci-tabbar.v119-four{grid-template-columns:repeat(4,1fr)}
@@ -2119,7 +2121,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v147 · 2026-12-18 22:10 CST</p>
+<p id="wwd-app-version">版本 v148 · 2026-12-18 23:02 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2169,7 +2171,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v147 · 2026-12-18 22:10 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v148 · 2026-12-18 23:02 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2673,7 +2675,8 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
         <button type="button" class="v147-shifts-btn" id="wwd-v147-shifts-btn">職位班表</button>
         <div class="v132-backdrop" id="wwd-v147-shifts" hidden><div class="v132-card v147-shifts-card" role="dialog" aria-modal="true" aria-labelledby="wwd-v147-shifts-title">
           <p class="wwd-ci-section" id="wwd-v147-shifts-title">職位班表</p>
-          <p class="wwd-ci-note" id="wwd-v147-shifts-note">每個職稱可設定早班、晚班、全天班的上班與下班時間。出勤記錄會依員工當天的上班打卡時間，自動配對最接近的班別判斷遲到（保留 5 分鐘寬限）。</p>
+          <p class="wwd-ci-note" id="wwd-v147-shifts-note">每個職稱可分別設定「週日～週四」與「週五～週六」的早班、晚班、全天班上班與下班時間；切換上方按鈕可查看或修改另一組，按「儲存」會一起儲存兩組。出勤記錄會依員工當天的上班打卡時間，自動配對最接近的班別判斷遲到（保留 5 分鐘寬限）。</p>
+          <div class="v148-dg-toggle" id="wwd-v148-dg-toggle" role="group" aria-label="日期區間"><button type="button" class="v148-dg-btn is-on" id="wwd-v148-dg-sun_thu" aria-pressed="true">週日～週四</button><button type="button" class="v148-dg-btn" id="wwd-v148-dg-fri_sat" aria-pressed="false">週五～週六</button></div>
           <div class="v147-shifts-list" id="wwd-v147-shifts-list"></div>
           <p class="wwd-ci-status" id="wwd-v147-shifts-status" role="status"></p>
           <div class="v131-actions v132-bar"><button type="button" class="wwd-ci-btn" id="wwd-v147-shifts-save">儲存</button> <button type="button" class="v131-cancel" id="wwd-v147-shifts-cancel">取消</button></div>
@@ -16794,7 +16797,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v147';   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v148';   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -23154,6 +23157,147 @@ function wwdV147AttBadge_(r){
   return ' <span class="v147-shift-badge" title="' + escapeHtml(txt + tm) + '">' + escapeHtml(txt) + '</span>';
 }
 // =================== end v147 職位班表 ===================
+
+// ===================== v148：職位班表 週日～週四／週五～週六 切換（Todd 2026-12-18 電話）=====================
+// 視窗上方兩個按鈕：週日～週四（sun_thu）／週五～週六（fri_sat），預設週日～週四。切換時未儲存的修改保留在記憶體，按「儲存」兩組一起存。
+var wwdV148DayGroup_ = 'sun_thu';
+var wwdV148Edits_ = null;   // key: title|day_group|shift_type → [start, end]
+var WWD_V148_GROUPS_ = [['sun_thu', '週日～週四', 'Sun–Thu', 'Dom–Jue'], ['fri_sat', '週五～週六', 'Fri–Sat', 'Vie–Sáb']];
+function wwdV148GroupLabel_(dg){ for (var i = 0; i < WWD_V148_GROUPS_.length; i++) if (WWD_V148_GROUPS_[i][0] === dg) return wwdV132T_(WWD_V148_GROUPS_[i][1], WWD_V148_GROUPS_[i][2], WWD_V148_GROUPS_[i][3]); return ''; }
+function wwdV148GroupShifts_(t, dg){
+  if (t && t.dayShifts && t.dayShifts[dg]) return t.dayShifts[dg];
+  if (t && t.day_shifts && t.day_shifts[dg]) return t.day_shifts[dg];
+  return (t && t.shifts) || {};
+}
+function wwdV148LoadEdits_(titles){
+  var o = {};
+  (titles || []).forEach(function(t){
+    WWD_V148_GROUPS_.forEach(function(g){
+      var sh = wwdV148GroupShifts_(t, g[0]);
+      WWD_V147_TYPES_.forEach(function(tp){ var s = sh[tp[0]] || {}; o[t.title + '|' + g[0] + '|' + tp[0]] = [wwdV147Norm_(s.shiftStart != null ? s.shiftStart : s.shift_start), wwdV147Norm_(s.shiftEnd != null ? s.shiftEnd : s.shift_end)]; });
+    });
+  });
+  return o;
+}
+function wwdV148RenderTabs_(){
+  WWD_V148_GROUPS_.forEach(function(g){
+    var b = document.getElementById('wwd-v148-dg-' + g[0]);
+    if (!b) return;
+    b.textContent = wwdV148GroupLabel_(g[0]);
+    var on = wwdV148DayGroup_ === g[0];
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+wwdV147RenderShifts_ = function(){
+  var box = document.getElementById('wwd-v147-shifts-list');
+  if (!box) return;
+  wwdV148RenderTabs_();
+  var dg = wwdV148DayGroup_, h = '';
+  (wwdV147Titles_ || []).forEach(function(t, ti){
+    var sec = wwdV147SecName_(t);
+    h += '<div class="v147-title-card" data-v147-title="' + escapeHtml(t.title) + '"><div class="v147-title-head"><span>' + escapeHtml(wwdV147TitleName_(t)) + '</span>' + (sec ? '<span class="v147-sec-badge">' + escapeHtml(sec) + '</span>' : '') + '</div>';
+    h += '<div class="v147-col-head"><span></span><span>' + escapeHtml(wwdV132T_('上班', 'Start', 'Entrada')) + '</span><span></span><span>' + escapeHtml(wwdV132T_('下班', 'End', 'Salida')) + '</span></div>';
+    WWD_V147_TYPES_.forEach(function(tp){
+      var v = (wwdV148Edits_ || {})[t.title + '|' + dg + '|' + tp[0]] || ['', ''];
+      h += '<div class="v147-shift-row"><span class="v147-shift-name">' + escapeHtml(wwdV147TypeLabel_(tp[0])) + '</span>' +
+        '<select data-v147-i="' + ti + '" data-v147-type="' + tp[0] + '" data-v147-k="shiftStart" aria-label="' + escapeHtml(wwdV148GroupLabel_(dg) + ' ' + wwdV147TitleName_(t) + ' ' + wwdV147TypeLabel_(tp[0]) + ' ' + wwdV132T_('上班', 'Start', 'Entrada')) + '">' + wwdV147Options_(v[0]) + '</select>' +
+        '<span class="v147-tilde">～</span>' +
+        '<select data-v147-i="' + ti + '" data-v147-type="' + tp[0] + '" data-v147-k="shiftEnd" aria-label="' + escapeHtml(wwdV148GroupLabel_(dg) + ' ' + wwdV147TitleName_(t) + ' ' + wwdV147TypeLabel_(tp[0]) + ' ' + wwdV132T_('下班', 'End', 'Salida')) + '">' + wwdV147Options_(v[1]) + '</select></div>';
+    });
+    h += '</div>';
+  });
+  box.innerHTML = h || '<p class="wwd-ci-note">' + escapeHtml(wwdV132T_('沒有職稱資料', 'No titles', 'Sin puestos')) + '</p>';
+};
+/** 把目前畫面上（目前 day_group）的下拉值寫回記憶體。 */
+function wwdV148Capture_(){
+  if (!wwdV147Titles_ || !wwdV148Edits_) return;
+  var sels = document.querySelectorAll('#wwd-v147-shifts-list select[data-v147-i]');
+  Array.prototype.forEach.call(sels, function(sel){
+    var t = wwdV147Titles_[Number(sel.getAttribute('data-v147-i'))];
+    if (!t) return;
+    var key = t.title + '|' + wwdV148DayGroup_ + '|' + sel.getAttribute('data-v147-type');
+    var v = wwdV148Edits_[key] || ['', ''];
+    v = [v[0], v[1]];
+    v[sel.getAttribute('data-v147-k') === 'shiftStart' ? 0 : 1] = wwdV147Norm_(sel.value);
+    wwdV148Edits_[key] = v;
+  });
+}
+function wwdV148Changed_(){
+  wwdV148Capture_();
+  var out = [];
+  if (!wwdV147Titles_ || !wwdV148Edits_) return out;
+  wwdV147Titles_.forEach(function(t){
+    WWD_V148_GROUPS_.forEach(function(g){
+      WWD_V147_TYPES_.forEach(function(tp){
+        var key = t.title + '|' + g[0] + '|' + tp[0];
+        var c = wwdV148Edits_[key] || ['', ''], o = (wwdV147Orig_ || {})[key] || ['', ''];
+        if (o[0] !== c[0] || o[1] !== c[1]) out.push({ title: t.title, dayGroup: g[0], shiftType: tp[0], shiftStart: c[0], shiftEnd: c[1] });
+      });
+    });
+  });
+  return out;
+}
+wwdV147Collect_ = function(){ var ch = wwdV148Changed_(); return { items: ch, changed: ch }; };
+wwdV147Dirty_ = function(){ return wwdV148Changed_().length > 0; };
+function wwdV148SwitchDayGroup_(dg){
+  if (dg !== 'sun_thu' && dg !== 'fri_sat') return;
+  if (!wwdV147Titles_) { wwdV148DayGroup_ = dg; wwdV148RenderTabs_(); return; }
+  if (dg === wwdV148DayGroup_) return;
+  wwdV148Capture_();
+  wwdV148DayGroup_ = dg;
+  wwdV147RenderShifts_();
+  var list = document.getElementById('wwd-v147-shifts-list'); if (list) list.scrollTop = 0;
+}
+wwdV147OpenShifts_ = function(){
+  var bd = document.getElementById('wwd-v147-shifts');
+  if (!bd) return;
+  bd.hidden = false;
+  wwdV147Titles_ = null; wwdV147Orig_ = null; wwdV148Edits_ = null; wwdV148DayGroup_ = 'sun_thu';
+  wwdV148RenderTabs_();
+  document.getElementById('wwd-v147-shifts-list').innerHTML = '<p class="wwd-ci-note">' + escapeHtml(wwdV132T_('載入中…', 'Loading…', 'Cargando…')) + '</p>';
+  wwdV147Status_('', true);
+  var sv = document.getElementById('wwd-v147-shifts-save'); if (sv) sv.disabled = true;
+  runServer_('getTitleShiftSchedules', [wwdToken, {}], function(res){
+    if (!res || !res.ok) { wwdV147Status_(wwdV132T_('無法讀取職位班表', 'Could not load role shifts', 'No se pudieron cargar los horarios') + (res && (res.message || res.error) ? '：' + (res.message || res.error) : ''), false); return; }
+    wwdV147Titles_ = res.titles || [];
+    wwdV147Orig_ = wwdV148LoadEdits_(wwdV147Titles_);
+    wwdV148Edits_ = wwdV148LoadEdits_(wwdV147Titles_);
+    wwdV147RenderShifts_();
+    if (sv) sv.disabled = false;
+  }, function(err){ wwdV147Status_(wwdV132T_('無法讀取職位班表', 'Could not load role shifts', 'No se pudieron cargar los horarios'), false); });
+};
+wwdV147SaveShifts_ = function(){
+  if (wwdV147Saving_ || !wwdV147Titles_) return;
+  var changed = wwdV148Changed_();
+  if (!changed.length) { wwdV147Status_(wwdV132T_('沒有變更', 'No changes', 'Sin cambios'), true); return; }
+  var sv = document.getElementById('wwd-v147-shifts-save'), cc = document.getElementById('wwd-v147-shifts-cancel');
+  wwdV147Saving_ = true; if (sv) { sv.disabled = true; sv.textContent = wwdV132T_('儲存中…', 'Saving…', 'Guardando…'); } if (cc) cc.disabled = true;
+  wwdV147Status_(wwdV132T_('儲存中…', 'Saving…', 'Guardando…'), true);
+  runServer_('saveTitleShiftSchedules', [wwdToken, { items: changed }], function(res){
+    wwdV147Saving_ = false; if (sv) { sv.disabled = false; sv.textContent = wwdV132T_('儲存', 'Save', 'Guardar'); } if (cc) cc.disabled = false;
+    if (!res || !res.ok) { wwdV147Status_(wwdV132T_('沒有儲存', 'Not saved', 'No guardado') + (res && (res.message || res.error) ? '：' + (res.message || res.error) : ''), false); return; }
+    if (res.titles && res.titles.length) wwdV147Titles_ = res.titles;
+    else changed.forEach(function(c){ var t = wwdV147Titles_.filter(function(x){ return x.title === c.title; })[0]; if (t) { t.dayShifts = t.dayShifts || {}; t.dayShifts[c.dayGroup] = t.dayShifts[c.dayGroup] || {}; t.dayShifts[c.dayGroup][c.shiftType] = { shiftStart: c.shiftStart, shiftEnd: c.shiftEnd }; } });
+    wwdV147Orig_ = wwdV148LoadEdits_(wwdV147Titles_);
+    wwdV148Edits_ = wwdV148LoadEdits_(wwdV147Titles_);
+    wwdV147RenderShifts_();
+    wwdV147Status_(wwdV132T_('已儲存職位班表（週日～週四與週五～週六）', 'Role shifts saved (Sun–Thu and Fri–Sat)', 'Horarios guardados (Dom–Jue y Vie–Sáb)'), true);
+  }, function(err){
+    wwdV147Saving_ = false; if (sv) { sv.disabled = false; sv.textContent = wwdV132T_('儲存', 'Save', 'Guardar'); } if (cc) cc.disabled = false;
+    wwdV147Status_(wwdV132T_('沒有儲存，請稍後再試', 'Not saved, please try again', 'No guardado, inténtelo de nuevo'), false);
+  });
+};
+function wwdV148BindTabs_(){
+  WWD_V148_GROUPS_.forEach(function(g){
+    var b = document.getElementById('wwd-v148-dg-' + g[0]);
+    if (b && !b.dataset.v148Bound) { b.dataset.v148Bound = '1'; b.addEventListener('click', function(){ wwdV148SwitchDayGroup_(g[0]); }); }
+  });
+  var list = document.getElementById('wwd-v147-shifts-list');
+  if (list && !list.dataset.v148Bound) { list.dataset.v148Bound = '1'; list.addEventListener('change', function(e){ if (e.target && e.target.matches && e.target.matches('select[data-v147-i]')) wwdV148Capture_(); }); }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wwdV148BindTabs_); else wwdV148BindTabs_();
+// =================== end v148 職位班表 ===================
 
 // ===================== v119 員工名單管理（出勤系統分頁） =====================
 // 是否顯示只看伺服器依 function_permissions 002-14 權重算出的 permAllowed；清單讀不到（null）→ 不顯示。伺服器每次呼叫再檢查一次。
