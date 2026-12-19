@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v149">
+<meta name="wwd-standalone" content="v150">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v149"></script>
+<script src="config.js?v=v150"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1206,6 +1206,10 @@ input.wwd-mt-aud-seek::-moz-range-thumb{width:22px;height:22px;border-radius:50%
 .wwd-mt-rlinks a{background:#edf5ff;color:#1f4e79;border:1px solid #9bb6ce}
 .wwd-mt-rlinks span{background:#f1f3f5;color:#7b8a99;border:1px dashed #c3cfda}
 .wwd-mt-rlinks button{background:#1f4e79;color:#fff;border:0;cursor:pointer}
+/* v150：會議紀錄 PDF 捷徑 */
+.wwd-mt-links a.wwd-mt-pdf{align-self:flex-start}
+.wwd-mt-links button.wwd-mt-pdf.is-disabled{align-self:flex-start;border:0;background:transparent;padding:0;margin:0;color:#9aa5b1;font-weight:700;font-size:15px;text-align:left;font-family:inherit;cursor:not-allowed}
+.wwd-mt-rlinks a.wwd-mt-pdf{background:#edf5ff;color:#1f4e79;border:1px solid #9bb6ce}
 /* v73：「開啟會議紀錄」一律顯示；沒有 summary_url 時灰色、不能按 */
 button.wwd-mt-doclink:disabled,button.wwd-mt-doclink.is-disabled{color:#9aa5b1;text-decoration:none;cursor:not-allowed}
 .wwd-mt-rlinks button.wwd-mt-doclink:disabled,.wwd-mt-rlinks button.wwd-mt-doclink.is-disabled{background:#e3e7eb;color:#8a96a3;border:1px dashed #c3cfda;cursor:not-allowed}
@@ -2124,7 +2128,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v149 · 2026-12-19 00:01 CST</p>
+<p id="wwd-app-version">版本 v150 · 2026-12-19 11:17 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2174,7 +2178,7 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v149 · 2026-12-19 00:01 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v150 · 2026-12-19 11:17 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -16801,7 +16805,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v149';   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v150';   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -19113,6 +19117,34 @@ function wwdMtPaintResultStt_(){
   box.appendChild(wrap);
   wwdMtPaintSttList_(wrap, list, segs);
 }
+/* ---- v150：會議紀錄 PDF 捷徑（Todd 2026-12-19 電話：「對」，在會議紀錄頁加 PDF 捷徑按鈕）---- */
+function wwdMtPdfUrl_(r){
+  r = r || {};
+  var p = wwdMtSafeUrl_(String(r.pdfUrl || r.pdf_url || '').split(' ')[0]);
+  if (p) return p;
+  var pid = String(r.pdfFileId || r.pdf_file_id || '').trim();
+  if (/^[A-Za-z0-9_-]{10,}$/.test(pid)) return 'https://drive.google.com/file/d/' + pid + '/view';
+  var did = String(r.docId || r.doc_id || '').trim();
+  if (!/^[A-Za-z0-9_-]{10,}$/.test(did)) {
+    var m = /^https:\/\/(?:docs|drive)\.google\.com\/(?:[a-z]\/[^\/?#]+\/)?(?:document|file)\/d\/([A-Za-z0-9_-]{10,})(?:[\/?#]|$)/.exec(String(r.summaryUrl || r.summary_url || '').trim().split(/\s+/)[0] || '');
+    did = m ? m[1] : '';
+  }
+  return did ? 'https://docs.google.com/document/d/' + did + '/export?format=pdf' : '';
+}
+function wwdMtPdfLink_(r, inList){
+  var u = wwdMtPdfUrl_(r), label = 'PDF';
+  var tip = wwdT('開啟會議紀錄 PDF', 'Open the meeting minutes PDF', 'Abrir el PDF del acta');
+  if (!u) {
+    var dz = wwdMtMk_(inList ? 'span' : 'button', inList ? 'wwd-mt-pdf is-disabled' : 'wwd-mt-doclink wwd-mt-pdf is-disabled', inList ? label + '：' + wwdT('待補', 'pending', 'pendiente') : label);
+    if (!inList) { dz.type = 'button'; dz.disabled = true; }
+    dz.setAttribute('aria-disabled', 'true'); dz.setAttribute('data-link', 'pdf');
+    dz.title = wwdT('會議紀錄待補', 'Meeting minutes pending', 'Acta pendiente');
+    return dz;
+  }
+  var a = wwdMtMk_('a', 'wwd-mt-pdf', label); a.href = u; a.target = '_blank'; a.rel = 'noopener';
+  a.setAttribute('data-link', 'pdf'); a.title = tip; a.setAttribute('aria-label', tip);
+  return a;
+}
 /* ---- v67：在 app 裡看逐字稿／會議紀錄（meeting.doc；全程用 textContent，文件內容不當 HTML） ---- */
 function wwdMtDocShow_(cls, text){
   var b = wwdMtEl_('wwd-mt-doc-body'); if (!b) return;
@@ -20638,6 +20670,7 @@ function wwdMtPaintResult_(){
   // v67：逐字稿、會議紀錄不再連到 Google Docs／Drive，改在 app 裡開視窗看內容（meeting.doc）。
   addDocButton_(m.transcriptUrl, 'transcript', wwdT('開啟逐字稿', 'Open the transcript', 'Abrir la transcripción'), 'wwd-mt-mm-transcript');
   addDocButton_(m.summaryUrl, 'summary', wwdT('開啟會議紀錄', 'Open the meeting minutes', 'Abrir el acta'), 'wwd-mt-mm-minutes', true);   // v73：一律顯示
+  links.appendChild(wwdMtPdfLink_(m, false));   // v150：PDF 捷徑，緊接在「開啟會議紀錄」後面
   addSafeLink_(m.captionTxtUrl, wwdT('完整即時字幕（純文字檔）', 'Full live captions (text file)', 'Subtítulos completos (archivo de texto)'), 'wwd-mt-caption-txt');
   // v64：每 6 分鐘一個音檔 → 列出每一段
   if (m.parts && m.parts.length > 1) m.parts.forEach(function(g, gi){
@@ -20736,6 +20769,7 @@ function wwdMtPaintRecords_(){
       else if (u) { var a = wwdMtMk_('a', '', x[1]); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-link', x[2]); links.appendChild(a); }
       else { var sp = wwdMtMk_('span', '', x[1] + '：' + wwdT('待補', 'pending', 'pendiente')); sp.setAttribute('data-link', x[2]); links.appendChild(sp); }
     });
+    links.appendChild(wwdMtPdfLink_(r, true));   // v150：PDF 捷徑，放在「會議紀錄」後面
     var view = wwdMtMk_('button', '', wwdT('查看', 'View', 'Ver')); view.type = 'button';
     view.addEventListener('click', function(){ wwdMtOpen_(r.meetingId, 'records'); });
     links.appendChild(view);
