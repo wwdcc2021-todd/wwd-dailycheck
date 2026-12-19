@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v152">
+<meta name="wwd-standalone" content="v153">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v152"></script>
+<script src="config.js?v=v153"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2160,11 +2160,15 @@ body.wwd-dc-test .wwd-v151-reload-btn{color:#c62828;border-color:#e57373}
 .wwd-v152-pdfstatus.is-err{color:#b3261e}
 @media (max-height:520px){.wwd-v152-pdfpreview{flex-basis:50%}}
 /* ---- end v152 css ---- */
+/* ---- v153：出勤記錄查詢各店分開摺疊＋部門資訊；會議紀錄載入中提示 ---- */
+.v153-stores{margin:6px 0 4px}.v153-stores .v153-store{margin:0 0 10px}.v153-dept-info{margin:0;padding:8px 10px;background:#eef3f8;border-bottom:1px solid #d5e0ea}.v153-dept-info-title{margin:0 0 2px;font-size:13px;font-weight:800;color:#14324f}.v153-dept-info .v149-chip{background:#fff}.v153-dept-info .v149-chip.v149-zero{background:#f1f3f5}.v153-dept-info .v149-chip.v149-late-on{background:#ffe0b2}.v153-dept-info .v149-chip.v149-early-on{background:#ffe0b2}.v153-dept-info .v149-chip.v149-un-on{background:#e3e7ec}.v153-noout-on{background:#fff3cd!important;color:#7a4b00;border-color:#f0c36d}.v153-time-table{margin:0;background:#fff}
+.wwd-v153-mt-loading{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0;padding:18px 12px;border:1px dashed #9bb6ce;border-radius:12px;background:#f4f8fc;color:#1f4e79;font-size:15px;font-weight:700}.wwd-v153-mt-loading[hidden]{display:none}.wwd-v153-mt-spinner{display:inline-block;width:22px;height:22px;border:3px solid #c9d6e3;border-top-color:#1f4e79;border-radius:50%;animation:wwd-v153-spin .8s linear infinite}@keyframes wwd-v153-spin{to{transform:rotate(360deg)}}
+/* ---- end v153 css ---- */
 /* ===== end v103 scroll ===== */
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v152 · 2026-12-19 12:18 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v153 · 2026-12-19 12:39 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2214,7 +2218,7 @@ body.wwd-dc-test .wwd-v151-reload-btn{color:#c62828;border-color:#e57373}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v152 · 2026-12-19 12:18 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v153 · 2026-12-19 12:39 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -5943,7 +5947,7 @@ function wwd109ReloginSubmit_(){
     var switched = !!orig && String(res.account_id || '').toLowerCase() !== orig.toLowerCase();
     var oldDraftKey = switched ? wwd109DraftKey_() : '';
     wwdToken = res.token || '';
-    wwdAccount = { account_id: res.account_id, display_name: res.display_name, role: res.role, accountCode: res.accountCode, title: res.title || '', storeId: res.storeId || '' };
+    wwdAccount = { account_id: res.account_id, display_name: res.display_name, role: res.role, accountCode: res.accountCode, title: res.title || '', storeId: res.storeId || '', accountStoreId: res.accountStoreId || res.storeId || '' };   // v153
     applySessionHomeItems_(res);
     try { sessionStorage.setItem('wwd-daily-check-token', wwdToken); } catch (ex) {}
     // 新的工作階段沒有 signature_url → 清掉前端記的簽名網址，下次送出一定重傳簽名（簽名畫面的筆畫不動）
@@ -16841,7 +16845,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v152';   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v153';   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -16899,7 +16903,8 @@ function bindLogin(){
         role: res.role,
         accountCode: res.accountCode,   // v98
         title: res.title || '',
-        storeId: res.storeId || ''
+        storeId: res.storeId || '',
+        accountStoreId: res.accountStoreId || res.storeId || ''   // v153
       };
       applySessionHomeItems_(res);
       try { sessionStorage.setItem('wwd-daily-check-token', wwdToken); } catch (ex) {}
@@ -19017,7 +19022,7 @@ function restoreSession(){
       if (!res || !res.ok || !res.token) { restoreSessionFromStorage_(); return; }
       wwdToken = res.token;
       try { sessionStorage.setItem('wwd-daily-check-token', wwdToken); } catch (e2) {}
-      wwdAccount = { account_id: res.account_id, display_name: res.display_name, role: res.role, accountCode: res.accountCode, title: res.title || '', storeId: res.storeId || '' };
+      wwdAccount = { account_id: res.account_id, display_name: res.display_name, role: res.role, accountCode: res.accountCode, title: res.title || '', storeId: res.storeId || '', accountStoreId: res.accountStoreId || res.storeId || '' };   // v153
       applySessionHomeItems_(res);
       showHome();
       if (wwdHandoffGo_ === 'meeting' && canOpenHomeItem_('weekly_meeting')) showMeeting_();
@@ -19033,7 +19038,7 @@ function restoreSessionFromStorage_(){
   runServer_('checkSession', [token], function(res){
     if (!res || !res.ok) return;
     wwdToken = token;
-    wwdAccount = { account_id: res.account_id, display_name: res.display_name, role: res.role, accountCode: res.accountCode, title: res.title || '', storeId: res.storeId || '' };
+    wwdAccount = { account_id: res.account_id, display_name: res.display_name, role: res.role, accountCode: res.accountCode, title: res.title || '', storeId: res.storeId || '', accountStoreId: res.accountStoreId || res.storeId || '' };   // v153
     applySessionHomeItems_(res);
     showHome();
   }, function(){});
@@ -23505,12 +23510,15 @@ function wwdV121Load_(){
   if (!wwdV121Allowed_()) return;
   var st = document.getElementById('wwd-v121-store'), dt = document.getElementById('wwd-v121-date');
   if (!dt.value) dt.value = wwdV121Today_();
-  if (!st.value) st.value = 'plano';
+  wwdV153SetupSelect_();
+  if (!st.value) st.value = 'stores';   // v153：預設各店分開
   var seq = ++wwdV121Seq_, store = st.value, date = dt.value;
   var key = store + '|' + date;
   wwdCiSetStatus_('wwd-v121-status', '讀取中…', false);
   function stale(){ return seq !== wwdV121Seq_ || (st.value + '|' + dt.value) !== key; }   // 店別／日期在請求期間改了 → 丟棄
-  if (store === 'all') { wwdV149LoadAll_(seq, date, stale); return; }   // v149：全部＝Plano＋Lewisville
+  wwdV153SetupSelect_();
+  if (wwdV153IsMulti_(st.value)) store = st.value;
+  if (wwdV153IsMulti_(store)) { wwdV149LoadAll_(seq, date, stale); return; }   // v149：全部＝Plano＋Lewisville；v153：各店分開也讀兩店
   runServer_('listAttendanceRecordsV121', [wwdToken, { storeId: store, date: date }], function(res){
     if (stale()) return;
     if (!res || !res.ok) { wwdV121Render_(null); wwdCiSetStatus_('wwd-v121-status', (res && (res.error || res.message)) || '無法讀取打卡資料', false); return; }
@@ -23679,9 +23687,14 @@ function wwdV121Render_(res){
     rows.forEach(function(r){ h += rowHtml_(r); });
     un.slice().sort(function(a, b){ return wwdV129StoreRank_(a.store) - wwdV129StoreRank_(b.store); }).forEach(function(u){ h += unRowHtml_(u, true); });
   }
-  var v149Box_ = wwdV149Box_();
+  var v149Box_ = wwdV153Box_();   // v153：兩種顯示方式都用各店分開的摺疊區塊
   var any = rows.length + un.length;
-  if (v149Sec_ && v149Box_) {
+  if (v149Box_) {
+    tb.innerHTML = '';
+    table.hidden = true;
+    if (any) wwdV153Render_(res, rows, un, rowHtml_, unRowHtml_); else { v149Box_.innerHTML = ''; var o149_ = document.getElementById('wwd-v149-depts'); if (o149_) { o149_.innerHTML = ''; o149_.hidden = true; } }
+    v149Box_.hidden = !any;
+  } else if (false) {
     tb.innerHTML = '';
     table.hidden = true;
     if (any) wwdV149RenderDepts_(v149Box_, res, rows, un, rowHtml_, unRowHtml_); else v149Box_.innerHTML = '';
@@ -24769,6 +24782,329 @@ function closeMeetingPdfModal_(){
   S.opener = null;
 }
 /* ---- end v152 ---- */
+// ===================== v153：出勤記錄查詢 — 各店分開摺疊＋部門摺疊＋會議秘書初次進入（Todd 2026-12-19 12:25／12:30 CST 電話同意）=====================
+// 出勤記錄查詢（#wwd-ci-attlog）：
+//   店別預設「各店分開」（value=stores），不是「全部」；「各店分開」與「全部」都同時讀 Plano 1505 與 Lewisville 2505，但每店各自一個可摺疊區塊。
+//   依部門：店區塊（預設收合）→ 部門區塊（預設收合）→ 展開部門先顯示「部門資訊」（部門名稱、應到、實到、遲到、早退、未打卡、尚未下班、最早上班～最晚下班），再列員工列。
+//   依時間：店區塊（預設收合）→ 展開後員工列依最早上班打卡時間由早到晚（缺上班排最後），未打卡排在最後。
+//   權限沿用 v121：分頁與資料都由伺服器依 function_permissions 002-15（permCodeAllowsV110_）判斷，這裡不看角色名稱。
+var WWD_V153_STORES_ = [['plano', 'Plano 1505'], ['lewisville', 'Lewisville 2505'], ['fortworth', 'Fort Worth']];
+var wwdV153Open_ = { stores: {}, depts: {} };
+var wwdV153Sel_ = '';
+function wwdV153IsMulti_(v){ return v === 'stores' || v === 'all'; }
+function wwdV153SetupSelect_(){
+  var sel = document.getElementById('wwd-v121-store');
+  if (!sel || sel.dataset.v153Init) return;
+  sel.dataset.v153Init = '1';
+  if (!sel.querySelector('option[value="stores"]')) {
+    var o = document.createElement('option'); o.value = 'stores';
+    o.textContent = wwdV132T_('各店分開', 'Each store separately', 'Cada sucursal por separado');
+    sel.insertBefore(o, sel.firstChild);
+  }
+  sel.value = 'stores';   // 第一次進入：預設「各店分開」，不選「全部」、也不停在 Plano
+}
+function wwdV153StoreOf_(x, res){
+  var cands = [x && x.storeId, x && x.store, res && res.storeId];
+  for (var i = 0; i < cands.length; i++) {
+    var l = wwdV129StoreLabel_(cands[i]);
+    if (l === 'Plano 1505') return 'plano';
+    if (l === 'Lewisville 2505') return 'lewisville';
+    if (l === 'Fort Worth') return 'fortworth';
+  }
+  return String((x && (x.storeId || x.store)) || (res && res.storeId) || '');
+}
+function wwdV153StoreLabel_(sid){
+  for (var i = 0; i < WWD_V153_STORES_.length; i++) if (WWD_V153_STORES_[i][0] === sid) return WWD_V153_STORES_[i][1];
+  return wwdV129StoreLabel_(sid) || sid;
+}
+function wwdV153Split_(res, rows, un){
+  var sel = document.getElementById('wwd-v121-store'), sv = sel ? sel.value : '';
+  var ids = [], map = {};
+  function add(sid){ if (!map[sid]) { map[sid] = { sid: sid, rows: [], un: [] }; ids.push(sid); } return map[sid]; }
+  if (wwdV153IsMulti_(res.storeId) || wwdV153IsMulti_(sv)) { WWD_V153_STORES_.slice(0, 2).forEach(function(s){ add(s[0]); }); }
+  else add(wwdV153StoreOf_(null, res) || sv || 'plano');
+  (rows || []).forEach(function(r){ add(wwdV153StoreOf_(r, res)).rows.push(r); });
+  (un || []).forEach(function(u){ add(wwdV153StoreOf_(u, res)).un.push(u); });
+  ids.sort(function(a, b){
+    function rank(s){ for (var i = 0; i < WWD_V153_STORES_.length; i++) if (WWD_V153_STORES_[i][0] === s) return i; return 9; }
+    return rank(a) - rank(b);
+  });
+  return ids.map(function(s){ return map[s]; });
+}
+function wwdV153MissingOut_(rows){
+  var m = {};
+  (rows || []).forEach(function(r){ if (!r.outTime && !r.missingIn) m[wwdV149EmpKey_(r)] = 1; });
+  return Object.keys(m).length;
+}
+function wwdV153TimeRange_(rows){
+  var first = '', last = '';
+  (rows || []).forEach(function(r){
+    if (r.inTime && (!first || String(r.inTime) < first)) first = String(r.inTime);
+    var o = r.outTime ? (r.outNextDay ? '9' : '') + String(r.outTime) : '';
+    if (o && (!last || o > last)) last = o;
+  });
+  if (!first && !last) return '';
+  return (first || '—') + '～' + (last ? (last.charAt(0) === '9' ? wwdV132T_('隔日 ', 'next day ', 'día siguiente ') + last.slice(1) : last) : '—');
+}
+function wwdV153ByTime_(a, b){   // 最早上班打卡由早到晚；缺上班排最後；同時間依工號
+  var am = a.missingIn || !a.inTime, bm = b.missingIn || !b.inTime;
+  if (am !== bm) return am ? 1 : -1;
+  return String(a.inTime || '').localeCompare(String(b.inTime || '')) || String(a.employeeId).localeCompare(String(b.employeeId));
+}
+function wwdV153DeptInfo_(b, sid){
+  var s = wwdV149Stats_(b.rows, b.un);
+  var range = wwdV153TimeRange_(b.rows);
+  return '<div class="v153-dept-info" data-v153-dept-info="' + escapeHtml(sid + '|' + b.key) + '">' +
+    '<p class="v153-dept-info-title">' + escapeHtml(wwdV132T_('部門資訊', 'Section info', 'Información de la sección')) + '：' + escapeHtml(b.label) + '</p>' +
+    wwdV149Chips_(s) +
+    '<span class="v149-stats"><span class="v149-chip v153-noout' + (wwdV153MissingOut_(b.rows) ? ' v153-noout-on' : ' v149-zero') + '">' + escapeHtml(wwdV132T_('尚未下班', 'Not clocked out', 'Sin marcar salida')) + ' <b>' + wwdV153MissingOut_(b.rows) + '</b></span>' +
+    (range ? '<span class="v149-chip v153-range">' + escapeHtml(wwdV132T_('上班～下班', 'In–out', 'Entrada–salida')) + ' <b>' + escapeHtml(range) + '</b></span>' : '') +
+    '</span></div>';
+}
+function wwdV153Box_(){
+  var box = document.getElementById('wwd-v153-stores');
+  if (box) return box;
+  var table = document.getElementById('wwd-v121-table'); if (!table || !table.parentNode) return null;
+  box = document.createElement('div'); box.id = 'wwd-v153-stores'; box.className = 'v153-stores'; box.hidden = true;
+  table.parentNode.insertBefore(box, table.nextSibling);
+  box.addEventListener('click', function(ev){
+    var t = ev.target; if (!t || !t.closest) return;
+    var dept = t.closest('button.v153-dept-head');
+    if (dept && box.contains(dept)) {
+      var dk = dept.getAttribute('data-v153-dept'), dOpen = dept.getAttribute('aria-expanded') !== 'true';
+      wwdV153Open_.depts[dk] = dOpen; wwdV149Toggle_(dept, dOpen); return;
+    }
+    var st = t.closest('button.v153-store-head');
+    if (st && box.contains(st)) {
+      var sk = st.getAttribute('data-v153-store'), sOpen = st.getAttribute('aria-expanded') !== 'true';
+      wwdV153Open_.stores[sk] = sOpen; wwdV149Toggle_(st, sOpen);
+    }
+  });
+  return box;
+}
+function wwdV153Render_(res, rows, un, rowHtml_, unRowHtml_){
+  var box = wwdV153Box_(); if (!box) return false;
+  var sel = document.getElementById('wwd-v121-store'), sv = sel ? sel.value : '';
+  if (sv !== wwdV153Sel_) { wwdV153Open_ = { stores: {}, depts: {} }; wwdV153Sel_ = sv; }   // 換店別 → 全部收合
+  var old = document.getElementById('wwd-v149-depts'); if (old) { old.innerHTML = ''; old.hidden = true; }
+  var table = document.getElementById('wwd-v121-table');
+  var thead = table ? table.querySelector('thead') : null;
+  var headHtml = thead ? thead.outerHTML : '';
+  var bySection = wwdV126Mode_() === 'section';
+  var h = '';
+  wwdV153Split_(res, rows, un).forEach(function(g, gi){
+    var sOpen = !!wwdV153Open_.stores[g.sid], sbid = 'wwd-v153-store-body-' + gi;
+    var st = wwdV149Stats_(g.rows, g.un);
+    h += '<div class="v149-store v153-store" data-v153-store="' + escapeHtml(g.sid) + '">';
+    h += '<button type="button" class="v149-store-head v153-store-head" data-v153-store="' + escapeHtml(g.sid) + '" aria-expanded="' + (sOpen ? 'true' : 'false') + '" aria-controls="' + sbid + '">';
+    h += '<span class="v149-store-top"><span class="v149-chev" aria-hidden="true">' + (sOpen ? '▾' : '▸') + '</span><span class="v149-store-name">' + escapeHtml(wwdV153StoreLabel_(g.sid)) + '</span></span>';
+    h += wwdV149Chips_(st) + '</button>';
+    h += '<div class="v149-store-body v153-store-body" id="' + sbid + '"' + (sOpen ? '' : ' hidden') + '>';
+    if (!(g.rows.length + g.un.length)) {
+      h += '<p class="v149-dept-empty">' + escapeHtml(wwdV132T_('這一天沒有員工資料', 'No employee data for this day', 'No hay datos de empleados este día')) + '</p>';
+    } else if (bySection) {
+      wwdV149Blocks_(g.rows, g.un).forEach(function(b, i){
+        var dk = g.sid + '|' + b.key, open = !!wwdV153Open_.depts[dk], bid = 'wwd-v153-dept-' + gi + '-' + i;
+        h += '<div class="v149-dept v153-dept" data-v153-dept="' + escapeHtml(dk) + '">';
+        h += '<button type="button" class="v149-dept-head v153-dept-head" data-v153-dept="' + escapeHtml(dk) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + bid + '">';
+        h += '<span class="v149-dept-top"><span class="v149-chev" aria-hidden="true">' + (open ? '▾' : '▸') + '</span><span class="v149-dept-name">' + escapeHtml(b.label) + '</span></span>';
+        h += wwdV149Chips_(b) + '</button>';
+        var inner = '';
+        b.rows.slice().sort(wwdV153ByTime_).forEach(function(r){ inner += rowHtml_(r); });
+        b.un.forEach(function(u){ inner += unRowHtml_(u, false); });
+        h += '<div class="v149-dept-body v153-dept-body" id="' + bid + '"' + (open ? '' : ' hidden') + '>';
+        h += wwdV153DeptInfo_(b, g.sid);
+        h += inner ? '<table class="v121-att-table v149-dept-table">' + headHtml + '<tbody>' + inner + '</tbody></table>'
+                   : '<p class="v149-dept-empty">' + escapeHtml(wwdV132T_('這個部門今天沒有員工資料', 'No employees in this section today', 'No hay empleados en esta sección hoy')) + '</p>';
+        h += '</div></div>';
+      });
+    } else {
+      var t = '';
+      g.rows.slice().sort(wwdV153ByTime_).forEach(function(r){ t += rowHtml_(r); });
+      g.un.slice().sort(function(a, b){ return String(a.employeeId).localeCompare(String(b.employeeId)); }).forEach(function(u){ t += unRowHtml_(u, true); });
+      h += '<table class="v121-att-table v153-time-table" data-v153-time-store="' + escapeHtml(g.sid) + '">' + headHtml + '<tbody>' + t + '</tbody></table>';
+    }
+    h += '</div></div>';
+  });
+  box.innerHTML = h;
+  return true;
+}
+
+// ---- v153：會議秘書初次進入立即顯示「錄音」「會議紀錄」分頁；會議紀錄區塊載入中提示 ----
+// 分頁是否顯示仍看權限：伺服器已回 perms 時用 perms.canRecords；還沒回時用登入時伺服器給的 permAllowed（含 meeting_records），不看角色名稱。
+function wwdV153MtCanRecords_(){
+  var S = wwdMt_;
+  if (S && S.perms) return !!S.perms.canRecords;
+  if (typeof wwdPermAllowed_ !== 'undefined' && Array.isArray(wwdPermAllowed_)) return wwdPermAllowed_.indexOf('meeting_records') >= 0;
+  return false;
+}
+var wwdV153RecSeq_ = 0;
+function wwdV153RecLoading_(on){
+  var list = wwdMtEl_('wwd-mt-rec-list'); if (!list) return;
+  var el = document.getElementById('wwd-v153-mt-loading');
+  if (on) {
+    if (!el) {
+      el = wwdMtMk_('div', 'wwd-v153-mt-loading'); el.id = 'wwd-v153-mt-loading'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+      var sp = wwdMtMk_('span', 'wwd-v153-mt-spinner'); sp.setAttribute('aria-hidden', 'true'); el.appendChild(sp);
+      el.appendChild(wwdMtMk_('span', 'wwd-v153-mt-loading-text', ''));
+      list.parentNode.insertBefore(el, list);
+    }
+    el.querySelector('.wwd-v153-mt-loading-text').textContent = wwdT('正在載入會議紀錄…', 'Loading meeting records…', 'Cargando registros de reuniones…');
+    el.hidden = false;
+    list.setAttribute('aria-busy', 'true');
+  } else {
+    if (el) el.hidden = true;
+    list.removeAttribute('aria-busy');
+  }
+}
+(function(){
+  if (typeof wwdMtShow_ === 'function') {
+    var origShow = wwdMtShow_;
+    wwdMtShow_ = function(name){
+      origShow(name);
+      var S = wwdMt_, tabs = wwdMtEl_('wwd-mt-tabs');
+      if (tabs && tabs.hidden && wwdV153MtCanRecords_() && (name === 'setup' || name === 'records' || name === 'result')) {
+        tabs.hidden = false;
+        var tab = name === 'records' ? 'records' : 'record';
+        ['record', 'records'].forEach(function(t){ var b = wwdMtEl_('wwd-mt-tab-' + t); if (b) b.classList.toggle('is-active', t === tab); });
+      }
+    };
+  }
+  if (typeof wwdMtShowRecords_ === 'function') {
+    wwdMtShowRecords_ = function(){
+      var S = wwdMt_;
+      if (!wwdV153MtCanRecords_()) return;
+      S.tab = 'records';
+      wwdMtShow_('records');
+      wwdMtLoadRecords_();
+    };
+  }
+  if (typeof wwdMtLoadRecords_ === 'function') {
+    wwdMtLoadRecords_ = function(){
+      var seq = ++wwdV153RecSeq_;
+      var f = wwdMtFilters_();
+      wwdMtFillFilterStoreEarly_();
+      wwdMtEl_('wwd-mt-f-count').textContent = wwdT('載入中…', 'Loading…', 'Cargando…');
+      wwdV153RecLoading_(true);
+      wwdMtCall_('meeting.records', f, function(res){
+        var S = wwdMt_;
+        if (seq !== wwdV153RecSeq_) return;   // 較舊的查詢晚回來 → 忽略
+        wwdV153RecLoading_(false);
+        if (!res || !res.ok) { wwdMtEl_('wwd-mt-f-count').textContent = wwdMtErrText_(res || { ok: false, code: 'SERVER_ERROR' }); return; }
+        S.records = res;
+        wwdMtFillFilters_();
+        wwdMtPaintRecords_();
+      });
+    };
+  }
+})();
+
+// ---- v153：預設店別 — 定位（GPS）優先，其次帳號上班店別（dc_accounts.store_id：plano／lewisville／fortworth／multiple），都沒有 → 不預選 ----
+// Todd 2026-12-19 12:38 CST：store_id = multiple 且沒有定位 → 「錄音」預設「全部店」(all)，「會議紀錄」預設「三間店」('')。
+function wwdV153NormStore_(v){
+  var l = wwdV129StoreLabel_(v);
+  if (l === 'Plano 1505') return 'plano';
+  if (l === 'Lewisville 2505') return 'lewisville';
+  if (l === 'Fort Worth') return 'fortworth';
+  return '';
+}
+function wwdV153AccountStoreRaw_(){
+  try {
+    if (typeof wwdAccount !== 'undefined' && wwdAccount) return String(wwdAccount.accountStoreId || wwdAccount.storeId || wwdAccount.store_id || '').trim().toLowerCase();
+  } catch (e) {}
+  return '';
+}
+function wwdPreferredStoreIdV153_(){   // GPS 店 → 帳號店（plano／lewisville／fortworth）→ ''
+  try {
+    if (typeof wwdStoreSource !== 'undefined' && wwdStoreSource === 'GPS 定位' && typeof wwdStoreId !== 'undefined') {
+      var g = wwdV153NormStore_(wwdStoreId); if (g) return g;
+    }
+  } catch (eG) {}
+  return wwdV153NormStore_(wwdV153AccountStoreRaw_());
+}
+function wwdV153PrefKind_(){   // 'store'（回傳店 id）｜'multiple'｜'none'
+  var s = wwdPreferredStoreIdV153_();
+  if (s) return { kind: 'store', id: s };
+  if (wwdV153AccountStoreRaw_() === 'multiple') return { kind: 'multiple', id: '' };
+  return { kind: 'none', id: '' };
+}
+function wwdV153HasOpt_(sel, v){ for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === v) return true; return false; }
+function wwdV153AddOpt_(sel, v, text, first){
+  if (wwdV153HasOpt_(sel, v)) return;
+  var o = document.createElement('option'); o.value = v; o.textContent = text;
+  if (first) sel.insertBefore(o, sel.firstChild); else sel.appendChild(o);
+}
+var wwdV153MtStoreTouched_ = false, wwdV153RecStoreTouched_ = false;
+(function(){
+  document.addEventListener('change', function(ev){
+    var t = ev && ev.target; if (!t) return;
+    if (t.id === 'wwd-mt-store') wwdV153MtStoreTouched_ = true;
+    if (t.id === 'wwd-mt-f-store') wwdV153RecStoreTouched_ = true;
+  }, true);
+  var clr = document.getElementById('wwd-mt-f-clear');
+  if (clr) clr.addEventListener('click', function(){ wwdV153RecStoreTouched_ = true; }, true);
+
+  // 「錄音」分頁店別
+  if (typeof wwdMtFillStore_ === 'function') {
+    var origFill = wwdMtFillStore_;
+    wwdMtFillStore_ = function(){
+      var sel = wwdMtEl_('wwd-mt-store');
+      var keepV153 = sel ? sel.value : '';
+      origFill();
+      if (!sel || (typeof isDcTestMode_ === 'function' && isDcTestMode_())) return;
+      var pref = wwdV153PrefKind_();
+      wwdV153AddOpt_(sel, '', wwdT('請選擇店別', 'Choose a store', 'Elija una sucursal'), true);
+      if (pref.kind === 'multiple') wwdV153AddOpt_(sel, 'all', wwdMtStoreLabel_('all'), false);   // multiple 帳號：可選「全部店」
+      sel.disabled = false;   // 不鎖店別
+      if (wwdV153MtStoreTouched_) { sel.value = wwdV153HasOpt_(sel, keepV153) ? keepV153 : ''; return; }   // 使用者自己選過 → 保留
+      if (pref.kind === 'store') sel.value = pref.id;
+      else if (pref.kind === 'multiple' && wwdV153HasOpt_(sel, 'all')) sel.value = 'all';
+      else sel.value = '';
+    };
+  }
+
+  // 「會議紀錄」分頁店別篩選：'' 仍是「三間店」（送給伺服器＝不限店）；「請選擇店別」用 v153choose，查詢時同樣當成不限店
+  function ensureRecOpts_(ss){
+    if (!ss.options.length) return;
+    if (!wwdV153HasOpt_(ss, 'v153choose')) {
+      var o = document.createElement('option'); o.value = 'v153choose'; o.textContent = wwdT('請選擇店別', 'Choose a store', 'Elija una sucursal');
+      ss.insertBefore(o, ss.firstChild);
+    }
+  }
+  function applyRecDefault_(){
+    var ss = wwdMtEl_('wwd-mt-f-store'); if (!ss) return;
+    if (typeof isDcTestMode_ === 'function' && isDcTestMode_()) return;
+    wwdMtFillFilterStoreEarly_();
+    ensureRecOpts_(ss);
+    if (ss.disabled || wwdV153RecStoreTouched_) return;
+    var pref = wwdV153PrefKind_();
+    if (pref.kind === 'store' && wwdV153HasOpt_(ss, pref.id)) ss.value = pref.id;
+    else if (pref.kind === 'multiple') ss.value = '';
+    else ss.value = 'v153choose';
+  }
+  if (typeof wwdMtFillFilterStoreEarly_ === 'function') {
+    var origEarly = wwdMtFillFilterStoreEarly_;
+    wwdMtFillFilterStoreEarly_ = function(){ origEarly(); var ss = wwdMtEl_('wwd-mt-f-store'); if (ss && !(typeof isDcTestMode_ === 'function' && isDcTestMode_())) ensureRecOpts_(ss); };
+  }
+  if (typeof wwdMtFillFilters_ === 'function') {
+    var origFillF = wwdMtFillFilters_;
+    wwdMtFillFilters_ = function(){
+      var ss0 = wwdMtEl_('wwd-mt-f-store'), cur = ss0 ? ss0.value : '';   // 重建選項前先記住（「請選擇店別」）
+      origFillF();
+      var ss = wwdMtEl_('wwd-mt-f-store');
+      if (!ss || (typeof isDcTestMode_ === 'function' && isDcTestMode_())) return; ensureRecOpts_(ss); if (wwdV153HasOpt_(ss, cur)) ss.value = cur;
+    };
+  }
+  if (typeof wwdMtShowRecords_ === 'function') {
+    var origShowRec = wwdMtShowRecords_;
+    wwdMtShowRecords_ = function(){ applyRecDefault_(); origShowRec(); };
+  }
+  if (typeof wwdMtFilters_ === 'function') {
+    var origFilters = wwdMtFilters_;
+    wwdMtFilters_ = function(){ var f = origFilters(); if (f && f.storeId === 'v153choose') f.storeId = ''; return f; };
+  }
+})();
+// =================== end v153 ===================
 </script>
 </body>
 </html>
