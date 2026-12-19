@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v151">
+<meta name="wwd-standalone" content="v152">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v151"></script>
+<script src="config.js?v=v152"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2129,11 +2129,42 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 .wwd-v151-reload-btn:active{background:#eef3f8}
 .wwd-v151-reload-btn:focus-visible{outline:2px solid #1f4e79;outline-offset:1px}
 body.wwd-dc-test .wwd-v151-reload-btn{color:#c62828;border-color:#e57373}
+/* ---- v152：會議紀錄 PDF 預覽與分享視窗 ---- */
+.wwd-mt-links button.wwd-mt-pdf:not(.is-disabled){align-self:flex-start;border:0;background:transparent;padding:0;margin:0;color:#1f4e79;font:inherit;font-weight:700;font-size:15px;text-align:left;text-decoration:underline;cursor:pointer}
+.wwd-mt-rlinks button.wwd-mt-pdf{background:#edf5ff;color:#1f4e79;border:1px solid #9bb6ce;cursor:pointer}
+.wwd-v152-pdfmodal{position:fixed;top:0;left:0;right:0;bottom:var(--wwd-version-gap);z-index:5200;background:rgba(0,0,0,.45);display:flex;align-items:stretch;justify-content:center;box-sizing:border-box;padding:calc(8px + var(--wwd-sat)) calc(8px + var(--wwd-sar)) 8px calc(8px + var(--wwd-sal))}
+.wwd-v152-pdfpanel{display:flex;flex-direction:column;width:100%;max-width:820px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.wwd-v152-pdfbar{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #e3e8ee;background:#f9f9fb}
+.wwd-v152-pdftitle{flex:1 1 auto;margin:0;font-size:17px;color:#14324f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wwd-v152-pdfopen{flex:0 0 auto;color:#007aff;font-size:15px;font-weight:600;text-decoration:none;padding:8px 4px}
+.wwd-v152-pdfclose{flex:0 0 auto;min-height:44px;padding:0 6px;border:0;background:transparent;color:#007aff;font-size:17px;font-weight:600;cursor:pointer}
+.wwd-v152-pdfsub{flex:0 0 auto;margin:0;padding:6px 12px;font-size:13px;color:#5f7183;overflow-wrap:anywhere}
+.wwd-v152-pdfpreview{flex:1 1 60%;min-height:0;overflow-y:auto;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#e9edf1;padding:8px;outline:none;position:relative}
+.wwd-v152-pdfpreview canvas.wwd-v152-pdfpage{display:block;margin:0 auto 8px;max-width:100%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.wwd-v152-pdfframe{display:block;width:100%;height:100%;min-height:320px;border:0;background:#fff}
+.wwd-v152-pdfmsg{margin:24px 8px;text-align:center;color:#536579;font-size:15px}
+.wwd-v152-pdfmsg.is-err{color:#b3261e}
+.wwd-v152-pdfnote{margin:8px;text-align:center;color:#5f7183;font-size:13px}
+.wwd-v152-pdfpages{flex:0 0 auto;margin:0;padding:4px 12px;font-size:12.5px;color:#5f7183;text-align:center;background:#f9f9fb;border-top:1px solid #e3e8ee}
+.wwd-v152-pdfpages:empty{display:none}
+.wwd-v152-pdfbottom{flex:0 0 auto;padding:10px 12px 12px;border-top:1px solid #e3e8ee;background:#fff}
+.wwd-v152-pdfask{margin:0 0 8px;font-size:14px;color:#14324f;font-weight:600}
+.wwd-v152-pdfsend{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wwd-v152-pdfbtn{min-height:48px;border:0;border-radius:10px;font:inherit;font-size:16px;font-weight:700;color:#fff;cursor:pointer;touch-action:manipulation}
+.wwd-v152-pdfbtn-email{background:#1f4e79}
+.wwd-v152-pdfbtn-msg{background:#2e7d32}
+.wwd-v152-pdfalt{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;justify-content:center}
+.wwd-v152-pdfaltbtn{border:0;background:transparent;padding:6px 2px;color:#536579;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.wwd-v152-pdfstatus{margin:6px 0 0;font-size:12.5px;color:#5f7183;text-align:center}
+.wwd-v152-pdfstatus:empty{display:none}
+.wwd-v152-pdfstatus.is-err{color:#b3261e}
+@media (max-height:520px){.wwd-v152-pdfpreview{flex-basis:50%}}
+/* ---- end v152 css ---- */
 /* ===== end v103 scroll ===== */
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v151 · 2026-12-19 11:32 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v152 · 2026-12-19 12:18 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2183,7 +2214,7 @@ body.wwd-dc-test .wwd-v151-reload-btn{color:#c62828;border-color:#e57373}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy · Fort Worth 3840 NE Loop 820</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v151 · 2026-12-19 11:32 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v152 · 2026-12-19 12:18 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -16810,7 +16841,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v151';   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v152';   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -19146,8 +19177,10 @@ function wwdMtPdfLink_(r, inList){
     dz.title = wwdT('會議紀錄待補', 'Meeting minutes pending', 'Acta pendiente');
     return dz;
   }
-  var a = wwdMtMk_('a', 'wwd-mt-pdf', label); a.href = u; a.target = '_blank'; a.rel = 'noopener';
-  a.setAttribute('data-link', 'pdf'); a.title = tip; a.setAttribute('aria-label', tip);
+  // v152：不再直接另開分頁，改開 #meetingPdfModal（上半部可捲動預覽、下半部選 Email／Message）
+  var a = wwdMtMk_('button', 'wwd-mt-pdf', label); a.type = 'button';
+  a.setAttribute('data-link', 'pdf'); a.setAttribute('data-meeting-id', String(r.meetingId || '')); a.title = tip; a.setAttribute('aria-label', tip);
+  (function(rec){ a.addEventListener('click', function(ev){ if (ev) { ev.preventDefault(); ev.stopPropagation(); } openMeetingPdfModal_(rec); }); })(r);
   return a;
 }
 /* ---- v67：在 app 裡看逐字稿／會議紀錄（meeting.doc；全程用 textContent，文件內容不當 HTML） ---- */
@@ -20786,6 +20819,7 @@ function wwdMtPaintRecords_(){
 /* ---- 其他 ---- */
 function wwdMtStopAll_(){
   var S = wwdMt_;
+  try { closeMeetingPdfModal_(); } catch (eP) {}   // v152
   try { wwdMtCloseDoc_(); } catch (e) {}
   try { wwdMtCloseAudio_(); } catch (e) {}
   wwdMtStopPoll_();
@@ -24454,6 +24488,287 @@ function wwdV151Init_(){
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wwdV151Init_);
 else wwdV151Init_();
 /* ---- end v151 ---- */
+/* ---- v152：會議紀錄 PDF 預覽與分享視窗（Todd 2026-12-19 12:16 CST 電話同意）----
+   按 PDF → 開 #meetingPdfModal：上半部可上下捲動的 PDF 預覽（後端 meeting.pdfPreview 回傳 pdfBase64，用 PDF.js 逐頁畫 canvas；
+   載不到 PDF.js 或沒有 pdfBase64 → 改用 Drive /preview iframe＋「另開視窗」）；下半部「用 Email 寄出」「用 Message 傳送」。 */
+var WWD_V152_PDFJS_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+var WWD_V152_PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+var wwdPdfV152_ = { req: 0, opener: null, rec: null, res: null, file: null, blobUrl: '', pdfjs: null, doc: null, bound: false };
+
+function wwdPdfV152EnsureModal_(){
+  var m = document.getElementById('meetingPdfModal');
+  if (m) return m;
+  m = document.createElement('div');
+  m.id = 'meetingPdfModal'; m.className = 'wwd-v152-pdfmodal'; m.hidden = true;
+  m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'meetingPdfModalTitle');
+  m.setAttribute('data-i18n-skip', '');
+  var panel = wwdMtMk_('div', 'wwd-v152-pdfpanel');
+  var bar = wwdMtMk_('div', 'wwd-v152-pdfbar');
+  var h = wwdMtMk_('h2', 'wwd-v152-pdftitle', wwdT('會議紀錄 PDF', 'Meeting minutes PDF', 'PDF del acta')); h.id = 'meetingPdfModalTitle';
+  var openNew = wwdMtMk_('a', 'wwd-v152-pdfopen', wwdT('另開視窗', 'Open in new window', 'Abrir en otra ventana'));
+  openNew.id = 'meetingPdfModalOpenNew'; openNew.target = '_blank'; openNew.rel = 'noopener'; openNew.hidden = true;
+  var close = wwdMtMk_('button', 'wwd-v152-pdfclose', wwdT('關閉', 'Close', 'Cerrar')); close.type = 'button'; close.id = 'meetingPdfModalClose';
+  bar.appendChild(h); bar.appendChild(openNew); bar.appendChild(close);
+  var sub = wwdMtMk_('p', 'wwd-v152-pdfsub', ''); sub.id = 'meetingPdfModalSub';
+  var prev = wwdMtMk_('div', 'wwd-v152-pdfpreview'); prev.id = 'meetingPdfModalPreview'; prev.tabIndex = 0;
+  prev.setAttribute('aria-label', wwdT('PDF 預覽，可上下捲動', 'PDF preview, scroll up and down', 'Vista previa del PDF, desplácese'));
+  var pages = wwdMtMk_('p', 'wwd-v152-pdfpages', ''); pages.id = 'meetingPdfModalPages'; pages.setAttribute('aria-live', 'polite');
+  var bottom = wwdMtMk_('div', 'wwd-v152-pdfbottom');
+  var ask = wwdMtMk_('p', 'wwd-v152-pdfask', wwdT('要把這份 PDF 怎麼送出？', 'How do you want to send this PDF?', '¿Cómo desea enviar este PDF?'));
+  var row = wwdMtMk_('div', 'wwd-v152-pdfsend');
+  var em = wwdMtMk_('button', 'wwd-v152-pdfbtn wwd-v152-pdfbtn-email', wwdT('用 Email 寄出', 'Send by Email', 'Enviar por correo')); em.type = 'button'; em.id = 'meetingPdfModalEmail';
+  var ms = wwdMtMk_('button', 'wwd-v152-pdfbtn wwd-v152-pdfbtn-msg', wwdT('用 Message 傳送', 'Send by Message', 'Enviar por mensaje')); ms.type = 'button'; ms.id = 'meetingPdfModalMessage';
+  row.appendChild(em); row.appendChild(ms);
+  var alt = wwdMtMk_('div', 'wwd-v152-pdfalt'); alt.id = 'meetingPdfModalAlt';
+  function altBtn_(id, text){ var b = wwdMtMk_('button', 'wwd-v152-pdfaltbtn', text); b.type = 'button'; b.id = id; alt.appendChild(b); return b; }
+  altBtn_('meetingPdfModalMailto', wwdT('只寄連結（Email）', 'Send link only (Email)', 'Enviar solo el enlace (correo)'));
+  altBtn_('meetingPdfModalSms', wwdT('只傳連結（簡訊）', 'Send link only (SMS)', 'Enviar solo el enlace (SMS)'));
+  var dl = wwdMtMk_('a', 'wwd-v152-pdfaltbtn', wwdT('下載 PDF', 'Download PDF', 'Descargar PDF')); dl.id = 'meetingPdfModalDownload'; dl.hidden = true; alt.appendChild(dl);
+  var st = wwdMtMk_('p', 'wwd-v152-pdfstatus', ''); st.id = 'meetingPdfModalStatus'; st.setAttribute('aria-live', 'polite');
+  bottom.appendChild(ask); bottom.appendChild(row); bottom.appendChild(alt); bottom.appendChild(st);
+  panel.appendChild(bar); panel.appendChild(sub); panel.appendChild(prev); panel.appendChild(pages); panel.appendChild(bottom);
+  m.appendChild(panel);
+  document.body.appendChild(m);
+  if (!wwdPdfV152_.bound) {
+    wwdPdfV152_.bound = true;
+    close.addEventListener('click', function(){ closeMeetingPdfModal_(); });
+    m.addEventListener('click', function(ev){ if (ev.target === m) closeMeetingPdfModal_(); });
+    document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && !m.hidden) { ev.stopPropagation(); closeMeetingPdfModal_(); } });
+    em.addEventListener('click', function(){ wwdPdfV152SendEmail_(); });
+    ms.addEventListener('click', function(){ wwdPdfV152SendMessage_(); });
+    wwdMtEl_('meetingPdfModalMailto').addEventListener('click', function(){ wwdPdfV152OpenMailto_(); });
+    wwdMtEl_('meetingPdfModalSms').addEventListener('click', function(){ wwdPdfV152OpenSms_(); });
+    prev.addEventListener('scroll', function(){ wwdPdfV152UpdatePages_(); });
+  }
+  return m;
+}
+function wwdPdfV152Status_(text, cls){
+  var s = wwdMtEl_('meetingPdfModalStatus'); if (!s) return;
+  s.textContent = text || ''; s.className = 'wwd-v152-pdfstatus' + (cls ? ' ' + cls : '');
+}
+function wwdPdfV152Info_(r, res){
+  res = res || {}; r = r || {};
+  var storeId = res.storeId || r.storeId || '';
+  var store = wwdMtStoreLabel_(storeId, res.store || r.store || '');
+  return { store: store || '', date: res.date || r.date || '', startTime: res.startTime || r.startTime || '', title: res.title || r.name || '' };
+}
+function wwdPdfV152InfoText_(i){ return [i.store, i.date, i.startTime].filter(function(x){ return !!x; }).join(' '); }
+function wwdPdfV152Subject_(){ var S = wwdPdfV152_, i = wwdPdfV152Info_(S.rec, S.res); return '五味鼎會議紀錄 — ' + wwdPdfV152InfoText_(i); }
+function wwdPdfV152PdfUrl_(){ var S = wwdPdfV152_; return wwdMtSafeUrl_((S.res && S.res.pdfUrl) || '') || wwdMtPdfUrl_(S.rec || {}); }
+function wwdPdfV152EmailBody_(){
+  var S = wwdPdfV152_, i = wwdPdfV152Info_(S.rec, S.res), u = wwdPdfV152PdfUrl_();
+  var L = ['五味鼎會議紀錄'];
+  if (i.title) L.push('會議：' + i.title);
+  if (i.store) L.push('店別：' + i.store);
+  if (i.date || i.startTime) L.push('日期時間：' + [i.date, i.startTime].filter(function(x){ return !!x; }).join(' '));
+  if (u) L.push('', 'PDF：' + u);
+  return L.join('\n');
+}
+function wwdPdfV152MsgText_(){
+  var S = wwdPdfV152_, i = wwdPdfV152Info_(S.rec, S.res), u = wwdPdfV152PdfUrl_();
+  return '五味鼎會議紀錄（' + wwdPdfV152InfoText_(i) + '）' + (u ? '\n' + u : '');
+}
+function wwdPdfV152IsApple_(){
+  try {
+    var ua = String(navigator.userAgent || ''), p = String(navigator.platform || '');
+    return /iPhone|iPad|iPod/.test(ua) || /Mac/.test(p) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+  } catch (e) { return false; }
+}
+function wwdPdfV152CanShareFile_(){
+  var f = wwdPdfV152_.file;
+  try { return !!(f && navigator.share && navigator.canShare && navigator.canShare({ files: [f] })); } catch (e) { return false; }
+}
+function wwdPdfV152ShareFile_(title, text, fallback){
+  var f = wwdPdfV152_.file;
+  try {
+    var p = navigator.share({ files: [f], title: title, text: text });
+    if (p && p.then) p.then(function(){ wwdPdfV152Status_(''); }, function(err){
+      if (err && err.name === 'AbortError') return;   // 使用者自己取消分享
+      wwdPdfV152Status_(wwdT('分享沒有成功，可以改用下面的「只寄連結」或「下載 PDF」。', 'Sharing did not work. Try "Send link only" or "Download PDF" below.', 'No se pudo compartir. Pruebe "Enviar solo el enlace" o "Descargar PDF".'), 'is-err');
+    });
+    return true;
+  } catch (e) { if (fallback) fallback(); return false; }
+}
+function wwdPdfV152Go_(url){
+  try {
+    if (/^(mailto|sms):/i.test(url)) { window.location.href = url; return; }
+    window.open(url, '_blank', 'noopener');
+  } catch (e) {}
+}
+function wwdPdfV152OpenMailto_(){
+  wwdPdfV152Go_('mailto:?subject=' + encodeURIComponent(wwdPdfV152Subject_()) + '&body=' + encodeURIComponent(wwdPdfV152EmailBody_()));
+}
+function wwdPdfV152OpenSms_(){
+  wwdPdfV152Go_((wwdPdfV152IsApple_() ? 'sms:&body=' : 'sms:?body=') + encodeURIComponent(wwdPdfV152MsgText_()));
+}
+function wwdPdfV152SendEmail_(){
+  wwdPdfV152Status_('');
+  if (wwdPdfV152CanShareFile_()) { wwdPdfV152ShareFile_(wwdPdfV152Subject_(), wwdPdfV152EmailBody_(), wwdPdfV152OpenMailto_); return; }
+  wwdPdfV152OpenMailto_();
+  if (wwdPdfV152_.file) wwdPdfV152Status_(wwdT('已開啟 Email，這台裝置不能直接附加 PDF；需要附檔時可按「下載 PDF」再加到信件。', 'Email opened. This device cannot attach the PDF directly; use "Download PDF" and attach it.', 'Se abrió el correo. Este dispositivo no puede adjuntar el PDF directamente; use "Descargar PDF".'));
+}
+function wwdPdfV152SendMessage_(){
+  wwdPdfV152Status_('');
+  if (wwdPdfV152CanShareFile_()) { wwdPdfV152ShareFile_(wwdPdfV152Subject_(), wwdPdfV152MsgText_(), wwdPdfV152OpenSms_); return; }
+  wwdPdfV152OpenSms_();
+}
+function wwdPdfV152LoadPdfJs_(){
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if (wwdPdfV152_.pdfjs) return wwdPdfV152_.pdfjs;
+  wwdPdfV152_.pdfjs = new Promise(function(resolve, reject){
+    var s = document.createElement('script');
+    s.src = WWD_V152_PDFJS_SRC; s.async = true;
+    var t = setTimeout(function(){ reject(new Error('pdfjs timeout')); }, 15000);
+    s.onload = function(){
+      clearTimeout(t);
+      if (!window.pdfjsLib) { reject(new Error('pdfjs missing')); return; }
+      try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = WWD_V152_PDFJS_WORKER; } catch (e) {}
+      resolve(window.pdfjsLib);
+    };
+    s.onerror = function(){ clearTimeout(t); wwdPdfV152_.pdfjs = null; reject(new Error('pdfjs load failed')); };
+    document.head.appendChild(s);
+  });
+  return wwdPdfV152_.pdfjs;
+}
+function wwdPdfV152B64ToBytes_(b64){
+  var bin = atob(String(b64 || '')), n = bin.length, u = new Uint8Array(n);
+  for (var i = 0; i < n; i++) u[i] = bin.charCodeAt(i);
+  return u;
+}
+function wwdPdfV152Msg_(prev, text, cls){
+  prev.textContent = '';
+  prev.appendChild(wwdMtMk_('p', 'wwd-v152-pdfmsg' + (cls ? ' ' + cls : ''), text));
+}
+function wwdPdfV152IframeFallback_(res){
+  var prev = wwdMtEl_('meetingPdfModalPreview'); if (!prev) return;
+  prev.textContent = '';
+  var u = wwdMtSafeUrl_((res && res.previewUrl) || '') || wwdPdfV152PdfUrl_();
+  if (!u) { wwdPdfV152Msg_(prev, wwdT('無法顯示 PDF 預覽。', 'The PDF preview cannot be shown.', 'No se puede mostrar la vista previa del PDF.'), 'is-err'); return; }
+  var f = document.createElement('iframe');
+  f.className = 'wwd-v152-pdfframe'; f.src = u; f.title = wwdT('PDF 預覽', 'PDF preview', 'Vista previa del PDF');
+  f.setAttribute('loading', 'eager');
+  prev.appendChild(f);
+  var note = wwdMtMk_('p', 'wwd-v152-pdfnote', wwdT('如果這裡沒有顯示 PDF（例如沒有登入 Google），請按上方「另開視窗」。', 'If the PDF does not show here (for example, you are not signed in to Google), tap "Open in new window" above.', 'Si el PDF no aparece aquí, pulse "Abrir en otra ventana".'));
+  prev.appendChild(note);
+  var pg = wwdMtEl_('meetingPdfModalPages'); if (pg) pg.textContent = '';
+}
+function wwdPdfV152UpdatePages_(){
+  var prev = wwdMtEl_('meetingPdfModalPreview'), pg = wwdMtEl_('meetingPdfModalPages');
+  if (!prev || !pg) return;
+  var cs = prev.querySelectorAll('canvas.wwd-v152-pdfpage'), n = cs.length;
+  if (!n) return;
+  var top = prev.scrollTop, bot = top + prev.clientHeight, first = 0, last = 0;
+  for (var i = 0; i < n; i++) {
+    var c = cs[i], ct = c.offsetTop - prev.offsetTop, cb = ct + c.offsetHeight;
+    if (cb > top + 2 && ct < bot - 2) { if (!first) first = i + 1; last = i + 1; }
+  }
+  if (!first) { first = 1; last = 1; }
+  pg.textContent = (first === last ? wwdT('第 ' + first + ' 頁', 'Page ' + first, 'Página ' + first) : wwdT('第 ' + first + '–' + last + ' 頁', 'Pages ' + first + '–' + last, 'Páginas ' + first + '–' + last))
+    + wwdT('，共 ' + n + ' 頁', ' of ' + n, ' de ' + n);
+}
+function wwdPdfV152Render_(lib, bytes, req){
+  var S = wwdPdfV152_;
+  return lib.getDocument({ data: bytes }).promise.then(function(doc){
+    if (S.req !== req) { try { doc.destroy(); } catch (e) {} return; }
+    S.doc = doc;
+    var prev = wwdMtEl_('meetingPdfModalPreview'); prev.textContent = '';
+    var dpr = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
+    var cssW = Math.max(200, (prev.clientWidth || 320) - 16);
+    var chain = Promise.resolve();
+    for (var p = 1; p <= doc.numPages; p++) {
+      (function(pn){
+        chain = chain.then(function(){
+          if (S.req !== req) return;
+          return doc.getPage(pn).then(function(page){
+            if (S.req !== req) return;
+            var base = page.getViewport({ scale: 1 });
+            var scale = cssW / base.width;
+            var vp = page.getViewport({ scale: scale * dpr });
+            var c = document.createElement('canvas');
+            c.className = 'wwd-v152-pdfpage'; c.setAttribute('data-page', String(pn));
+            c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+            c.style.width = Math.floor(vp.width / dpr) + 'px'; c.style.height = Math.floor(vp.height / dpr) + 'px';
+            prev.appendChild(c);
+            return page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+          });
+        });
+      })(p);
+    }
+    return chain.then(function(){ if (S.req === req) { prev.scrollTop = 0; wwdPdfV152UpdatePages_(); } });
+  });
+}
+function wwdPdfV152Show_(res, req){
+  var S = wwdPdfV152_;
+  S.res = res;
+  var openNew = wwdMtEl_('meetingPdfModalOpenNew'), u = wwdPdfV152PdfUrl_();
+  if (openNew) { if (u) { openNew.href = u; openNew.hidden = false; } else openNew.hidden = true; }
+  var sub = wwdMtEl_('meetingPdfModalSub');
+  if (sub) {
+    var i = wwdPdfV152Info_(S.rec, res), t = wwdPdfV152InfoText_(i);
+    if (res.sizeBytes) { var mb = res.sizeBytes / (1024 * 1024); t += (t ? ' · ' : '') + (mb < 0.1 ? '< 0.1' : mb.toFixed(1)) + ' megabyte'; }
+    sub.textContent = (i.title ? i.title + ' · ' : '') + t;
+  }
+  var prev = wwdMtEl_('meetingPdfModalPreview');
+  var b64 = String(res.pdfBase64 || '');
+  if (!b64) { wwdPdfV152IframeFallback_(res); return; }
+  var bytes;
+  try { bytes = wwdPdfV152B64ToBytes_(b64); } catch (e) { wwdPdfV152IframeFallback_(res); return; }
+  try {
+    var blob = new Blob([bytes], { type: 'application/pdf' });
+    var name = String(res.fileName || '會議紀錄.pdf');
+    try { S.file = new File([blob], name, { type: 'application/pdf' }); } catch (eF) { S.file = null; }
+    var dl = wwdMtEl_('meetingPdfModalDownload');
+    if (dl && window.URL && URL.createObjectURL) { S.blobUrl = URL.createObjectURL(blob); dl.href = S.blobUrl; dl.download = name; dl.hidden = false; }
+  } catch (eB) { S.file = null; }
+  wwdPdfV152Msg_(prev, wwdT('載入 PDF 預覽中…', 'Loading PDF preview…', 'Cargando vista previa del PDF…'));
+  wwdPdfV152LoadPdfJs_().then(function(lib){
+    if (S.req !== req) return;
+    return wwdPdfV152Render_(lib, bytes, req);
+  }).then(null, function(){
+    if (S.req !== req) return;
+    wwdPdfV152IframeFallback_(res);
+  });
+}
+function wwdPdfV152ErrText_(res){
+  var c = (res && res.code) || '';
+  if (c === 'PDF_PENDING') return wwdT('這場會議還沒有會議紀錄 PDF。', 'This meeting has no minutes PDF yet.', 'Esta reunión aún no tiene PDF del acta.');
+  if (c === 'PDF_UNREADABLE') return wwdT('讀不到這份 PDF，請稍後再試。', 'This PDF could not be read. Try again later.', 'No se pudo leer este PDF. Inténtelo más tarde.');
+  return wwdMtErrText_(res);
+}
+function openMeetingPdfModal_(r){
+  r = r || {};
+  if (!r.meetingId) return;
+  var S = wwdPdfV152_, m = wwdPdfV152EnsureModal_();
+  S.opener = document.activeElement;
+  var req = S.req = (S.req || 0) + 1;
+  S.rec = r; S.res = null; S.file = null;
+  if (S.blobUrl) { try { URL.revokeObjectURL(S.blobUrl); } catch (e) {} S.blobUrl = ''; }
+  var dl = wwdMtEl_('meetingPdfModalDownload'); if (dl) { dl.hidden = true; dl.removeAttribute('href'); }
+  var on = wwdMtEl_('meetingPdfModalOpenNew'); if (on) { var u0 = wwdMtPdfUrl_(r); if (u0) { on.href = u0; on.hidden = false; } else on.hidden = true; }
+  var sub = wwdMtEl_('meetingPdfModalSub'); if (sub) sub.textContent = wwdPdfV152InfoText_(wwdPdfV152Info_(r, null));
+  var pg = wwdMtEl_('meetingPdfModalPages'); if (pg) pg.textContent = '';
+  wwdPdfV152Status_('');
+  wwdPdfV152Msg_(wwdMtEl_('meetingPdfModalPreview'), wwdT('載入 PDF 中…', 'Loading PDF…', 'Cargando PDF…'));
+  m.hidden = false;
+  var c = wwdMtEl_('meetingPdfModalClose'); if (c && c.focus) { try { c.focus(); } catch (e2) {} }
+  wwdMtCall_('meeting.pdfPreview', { meetingId: r.meetingId }, function(res){
+    if (S.req !== req || m.hidden) return;
+    if (!res || !res.ok) { wwdPdfV152Msg_(wwdMtEl_('meetingPdfModalPreview'), wwdPdfV152ErrText_(res), 'is-err'); return; }
+    wwdPdfV152Show_(res, req);
+  });
+}
+function closeMeetingPdfModal_(){
+  var S = wwdPdfV152_, m = document.getElementById('meetingPdfModal'); if (!m) return;
+  S.req = (S.req || 0) + 1;
+  m.hidden = true;
+  if (S.doc) { try { S.doc.destroy(); } catch (e) {} S.doc = null; }
+  var prev = wwdMtEl_('meetingPdfModalPreview'); if (prev) prev.textContent = '';
+  if (S.blobUrl) { try { URL.revokeObjectURL(S.blobUrl); } catch (e2) {} S.blobUrl = ''; }
+  S.file = null; S.res = null;
+  if (S.opener && S.opener.focus) { try { S.opener.focus(); } catch (e3) {} }
+  S.opener = null;
+}
+/* ---- end v152 ---- */
 </script>
 </body>
 </html>
