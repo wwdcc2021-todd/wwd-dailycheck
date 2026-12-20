@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v166">
+<meta name="wwd-standalone" content="v167">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v166"></script>
+<script src="config.js?v=v167"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2376,7 +2376,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v166 · 2026-12-20 13:27 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v167 · 2026-12-20 14:01 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2426,7 +2426,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v166 · 2026-12-20 13:27 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v167 · 2026-12-20 14:01 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2590,6 +2590,8 @@ button.wwd-v160-item{cursor:pointer}
         <input type="text" id="wwd-mt-name" maxlength="120" autocomplete="off" data-i18n-en-placeholder="e.g. Weekly managers meeting" data-i18n-es-placeholder="p. ej. Reunión semanal de gerentes" placeholder="例如：每週經理會議">
         <label for="wwd-mt-store" data-i18n-en="Store" data-i18n-es="Sucursal">店別</label>
         <select id="wwd-mt-store"></select>
+        <label for="wwd-mt-dept" data-i18n-en="Department" data-i18n-es="Departamento">部門</label>
+        <select id="wwd-mt-dept"></select>
       </div>
       <div class="wwd-mt-card">
         <h2 data-i18n-en="Attendees" data-i18n-es="Asistentes">與會人員</h2>
@@ -2646,6 +2648,12 @@ button.wwd-v160-item{cursor:pointer}
             <label for="wwd-mt-f-store" data-i18n-en="Store" data-i18n-es="Sucursal">店別</label>
             <select id="wwd-mt-f-store"></select>
           </div>
+          <div>
+            <label for="wwd-mt-f-dept" data-i18n-en="Department" data-i18n-es="Departamento">部門</label>
+            <select id="wwd-mt-f-dept"></select>
+          </div>
+        </div>
+        <div class="wwd-ci-grid2">
           <div>
             <label for="wwd-mt-f-month" data-i18n-en="Month" data-i18n-es="Mes">月份</label>
             <select id="wwd-mt-f-month"></select>
@@ -3832,6 +3840,8 @@ function applySessionHomeItems_(res){
   wwdPermAllowed_ = (res && Array.isArray(res.permAllowed)) ? res.permAllowed.slice() : null;   // v110
   wwdV166AttOverviewOnly_ = !!(res && res.attendanceOverviewOnly === true);   // v166b
   try { if (typeof wwdV166SyncMode_ === 'function') wwdV166SyncMode_(); } catch (eV166) {}
+  wwdV167HoursHidden_ = !!(res && res.checkinHalfMonthHoursHidden === true);   // v167
+  try { if (typeof wwdV167SyncHoursTab_ === 'function') wwdV167SyncHoursTab_(); } catch (eV167) {}
   wwdPermHidden_ = (res && Array.isArray(res.permHidden)) ? res.permHidden.slice() : null;   // v161
   try { if (typeof wwdMtResumeOnce_ === 'function') wwdMtResumeOnce_(); } catch (eR) {}   // v70：打開 app 時補完上次沒做完的會議
 }
@@ -17074,7 +17084,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v166';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v167';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -20312,7 +20322,7 @@ function wwdMtStart_(){
   if (!storeId) { wwdMtSetupStatus_(wwdMtErrText_({ code: 'STORE_REQUIRED' })); return; }
   wwdMtSetupStatus_('');
   wwdMtEl_('wwd-mt-mic-error').hidden = true; S.micErr = null;
-  var payload = { name: (wwdMtEl_('wwd-mt-name').value || '').trim(), storeId: storeId, attendees: wwdMtAttendees_() };
+  var payload = { name: (wwdMtEl_('wwd-mt-name').value || '').trim(), storeId: storeId, attendees: wwdMtAttendees_(), department: (wwdMtEl_('wwd-mt-dept') || {}).value || '' };   // v167c
   S.starting = true;
   S.testMode = (typeof isDcTestMode_ === 'function' && isDcTestMode_());
   var mime = wwdMtPickMime_();
@@ -21348,6 +21358,7 @@ function wwdCiSetStatus_(id, text, ok){
 
 function wwdCiShowTab_(tab){
   if (tab === 'employee') tab = wwdV119Allowed_() ? 'emplist' : 'manual';   // v131：新增員工已搬進員工名單管理
+  if (tab === 'hours' && wwdV167HoursHiddenNow_()) tab = 'manual';   // v167：例外開通的 002-12 不能開半月工時 → 回補刷卡
   tab = (tab === 'hours' || tab === 'employee' || (tab === 'emplist' && wwdV119Allowed_()) || (tab === 'attlog' && wwdV121Allowed_())) ? tab : 'manual';   // v119；v121
   ['manual', 'hours', 'employee', 'attlog', 'emplist'].forEach(function(t){
     var sec = document.getElementById('wwd-ci-' + t);
@@ -21446,6 +21457,7 @@ function showCheckin_(tab){
   wwdV119SyncTab_();   // v119：每次打開出勤系統依權重決定是否顯示「員工名單管理」
   if (typeof wwdV141ResetFilters_ === 'function') wwdV141ResetFilters_();   // v142：從主畫面進來 → 篩選重設為全部
   wwdV121SyncTab_();   // v121：出勤記錄查詢
+  wwdV167SyncHoursTab_();   // v167：例外開通的 002-12 → 隱藏半月工時分頁
   wwdV113Bind_(); wwdV113Reset_();   // v113
   wwdV115Bind_();   // v115
   wwdV116Bind_();   // v116
@@ -21493,6 +21505,7 @@ function wwdCiSubmitManual_(){
 }
 
 function wwdCiQuery_(){
+  if (wwdV167HoursHiddenNow_()) return;   // v167：例外開通的 002-12 不查半月工時
   var per = String(document.getElementById('wwd-ci-h-period').value || '');
   var m = per.match(/^(\d{4})-(\d{2})-([12])$/);
   var S = 'wwd-ci-h-status';
@@ -21564,6 +21577,7 @@ function wwdCiCsv_(res){
 }
 
 function wwdCiDownloadCsv_(){
+  if (wwdV167HoursHiddenNow_()) return;   // v167
   var res = wwdCiHours_;
   if (!res) return;
   var csv = wwdCiCsv_(res);
@@ -24297,6 +24311,7 @@ function wwdV149LoadAll_(seq, date, stale){
 //   「顯示方式」（依時間／依部門）隱藏。伺服器對這類帳號也不回個人列與未打卡名單，直接呼叫也拿不到部門或個人明細。
 //   attendanceOverviewOnly 不是 true 的帳號：完全照原本行為。
 var wwdV166AttOverviewOnly_ = false;
+var wwdV167HoursHidden_ = false;   // v167：例外開通的 002-12 → 隱藏半月工時（宣告放在 applySessionHomeItems_ 之前）
 function wwdV166OverviewOnly_(){ return wwdV166AttOverviewOnly_ === true; }
 function wwdV166SyncMode_(){
   var on = wwdV166OverviewOnly_();
@@ -26846,6 +26861,93 @@ function closingAuditDetailHtmlV162_(res){
   html += '</div>';
   return html;
 }
+// ===================== v167：例外開通的出勤系統（002-12）→ 隱藏「半月工時」分頁（Todd 2026-12-20 13:37 CST 電話）=====================
+//   伺服器登入／checkSession 回 checkinHalfMonthHoursHidden＝true（只因 dc_accounts.exception_pages 才有 002-12）時：
+//   #wwd-ci-tab-hours 隱藏（hidden＋aria-hidden＋tabindex -1＋disabled），#wwd-ci-hours 保持隱藏，wwdCiShowTab_('hours') 改回「補刷卡」；
+//   底部分頁列欄數由 wwdV121LayoutTabs_ 依看得到的分頁數重算（只剩 補刷卡＋出勤記錄查詢 → repeat(2, 1fr)）。
+//   伺服器 getHalfMonthHours 對這類帳號一律回 FORBIDDEN。旗標不是 true 的帳號：完全照原本行為。
+function wwdV167HoursHiddenNow_(){ return wwdV167HoursHidden_ === true; }
+function wwdV167SyncHoursTab_(){
+  var on = wwdV167HoursHiddenNow_();
+  var b = document.getElementById('wwd-ci-tab-hours');
+  if (b) {
+    b.hidden = on;
+    if (on) { b.setAttribute('aria-hidden', 'true'); b.setAttribute('tabindex', '-1'); b.disabled = true; }
+    else { b.removeAttribute('aria-hidden'); b.removeAttribute('tabindex'); b.disabled = false; }
+  }
+  var wasOpen = false;
+  if (on) { var sec = document.getElementById('wwd-ci-hours'); if (sec) { wasOpen = !sec.hidden; sec.hidden = true; } wwdCiHours_ = null; }
+  if (typeof wwdV121LayoutTabs_ === 'function') wwdV121LayoutTabs_();
+  if (on && b) {
+    var hs = document.getElementById('wwd-ci-hours');
+    if (wasOpen) wwdCiShowTab_('manual');
+    else if (b.classList.contains('is-active')) { b.classList.remove('is-active'); b.setAttribute('aria-selected', 'false'); }
+  }
+}
+// =================== end v167 ===================
+
+/* ===================== v167c（Todd 2026-12-20 13:47 CST）：會議紀錄「部門」篩選＋建立會議「部門」 =====================
+   後端 meeting.records 回 departments（[{id:'front',name:'前台'},{id:'back',name:'後廚'}]）、departmentLocked（綁定部門的帳號＝自己的部門，否則 ''）。
+   綁定部門 → 下拉鎖在自己的部門；不限部門 → 預設「全部部門」，可選前台／後廚。真正的限制在後端。 */
+function wwdMtDeptLabelV167_(id){
+  return id === 'front' ? wwdT('前台', 'Front', 'Frente') : (id === 'back' ? wwdT('後廚', 'Kitchen', 'Cocina') : String(id || ''));
+}
+function wwdMtDeptOptsV167_(res){
+  var d = res && Array.isArray(res.departments) && res.departments.length ? res.departments : [{ id: 'front' }, { id: 'back' }];
+  return d.map(function(x){ return { id: String(x.id || x), name: wwdMtDeptLabelV167_(String(x.id || x)) }; });
+}
+function wwdMtHasOptV167_(sel, v){ return [].some.call(sel.options, function(op){ return op.value === v; }); }
+function wwdMtFillDeptFilterV167_(){
+  var sel = wwdMtEl_('wwd-mt-f-dept'); if (!sel) return;
+  var res = wwdMt_.records || {}, keep = sel.value;
+  var locked = res.departmentLocked ? String(res.departmentLocked) : '';
+  sel.innerHTML = '';
+  if (locked && locked !== '__unknown__') {
+    var o = document.createElement('option'); o.value = locked; o.textContent = wwdMtDeptLabelV167_(locked); sel.appendChild(o);
+    sel.value = locked; sel.disabled = true; return;
+  }
+  var a = document.createElement('option'); a.value = ''; a.textContent = wwdT('全部部門', 'All departments', 'Todos los departamentos'); sel.appendChild(a);
+  wwdMtDeptOptsV167_(res).forEach(function(x){ var o = document.createElement('option'); o.value = x.id; o.textContent = x.name; sel.appendChild(o); });
+  sel.disabled = false;
+  sel.value = wwdMtHasOptV167_(sel, keep) ? keep : '';
+}
+function wwdMtFillDeptCreateV167_(){
+  var sel = wwdMtEl_('wwd-mt-dept'); if (!sel) return;
+  var P = wwdMt_.perms || {}, keep = sel.value;
+  var locked = P.departmentLocked ? String(P.department || '') : '';
+  sel.innerHTML = '';
+  if (P.departmentLocked && locked) {
+    var o = document.createElement('option'); o.value = locked; o.textContent = wwdMtDeptLabelV167_(locked); sel.appendChild(o);
+    sel.value = locked; sel.disabled = true; return;
+  }
+  var a = document.createElement('option'); a.value = ''; a.textContent = wwdT('不分部門', 'No department', 'Sin departamento'); sel.appendChild(a);
+  wwdMtDeptOptsV167_(P).forEach(function(x){ var o = document.createElement('option'); o.value = x.id; o.textContent = x.name; sel.appendChild(o); });
+  sel.disabled = !!P.departmentLocked;
+  sel.value = wwdMtHasOptV167_(sel, keep) ? keep : '';
+}
+(function(){
+  if (typeof wwdMtFilters_ === 'function') {
+    var of = wwdMtFilters_;
+    wwdMtFilters_ = function(){ var f = of(); var d = wwdMtEl_('wwd-mt-f-dept'); f.department = d ? (d.value || '') : ''; return f; };
+  }
+  if (typeof wwdMtFillFilters_ === 'function') {
+    var off = wwdMtFillFilters_;
+    wwdMtFillFilters_ = function(){ off(); wwdMtFillDeptFilterV167_(); };
+  }
+  if (typeof wwdMtFillFilterStoreEarly_ === 'function') {
+    var oe = wwdMtFillFilterStoreEarly_;
+    wwdMtFillFilterStoreEarly_ = function(){ oe(); var d = wwdMtEl_('wwd-mt-f-dept'); if (d && !d.options.length) wwdMtFillDeptFilterV167_(); };
+  }
+  if (typeof wwdMtFillStore_ === 'function') {
+    var os = wwdMtFillStore_;
+    wwdMtFillStore_ = function(){ os(); wwdMtFillDeptCreateV167_(); };
+  }
+  var ds = document.getElementById('wwd-mt-f-dept');
+  if (ds) ds.addEventListener('change', function(){ wwdMtLoadRecords_(); });
+  var clr = document.getElementById('wwd-mt-f-clear');
+  if (clr) clr.addEventListener('click', function(){ var d = wwdMtEl_('wwd-mt-f-dept'); if (d && !d.disabled) d.value = ''; }, true);
+})();
+/* ===================== end v167c ===================== */
 </script>
 <style>
 /* v162 晚上結帳稽核 */
@@ -26864,3 +26966,4 @@ button.wwd-mt-stt-toggle-v165{display:inline-flex;align-items:center;margin:0 0 
 </style>
 </body>
 </html>
+
