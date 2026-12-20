@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v157">
+<meta name="wwd-standalone" content="v158">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v157"></script>
+<script src="config.js?v=v158"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2189,7 +2189,7 @@ tr.v154-edit-note td{border-bottom:1px solid #e3e8ee;padding:0 6px 5px;color:#dc
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v157 · 2026-12-19 19:00 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v158 · 2026-12-19 19:27 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2239,21 +2239,12 @@ tr.v154-edit-note td{border-bottom:1px solid #e3e8ee;padding:0 6px 5px;color:#dc
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v157 · 2026-12-19 19:00 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v158 · 2026-12-19 19:27 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
     <div class="wwd-gps-details" id="wwd-gps-details" hidden></div>
-    <div id="wwd-store-wrap" hidden>
-      <label for="wwd-store-select" data-i18n-en="Store" data-i18n-es="Sucursal">店別</label>
-      <p class="wwd-check-inspector" id="wwd-store-readonly" hidden></p>
-      <select id="wwd-store-select" aria-label="店別" data-i18n-en-aria-label="Store" data-i18n-es-aria-label="Sucursal">
-        <option value="" data-i18n-en="Please select a store" data-i18n-es="Seleccione una sucursal">請選擇店別</option>
-        <option value="plano">Plano 1505 N Central Expy</option>
-        <option value="lewisville">Lewisville 2505 S Stemmons Fwy</option>
-      </select>
-      <p id="wwd-store-auto" hidden></p>
-    </div>
+    <!-- v158：登入畫面底部的「請選擇店別」店別下拉整個移除 -->
   </div>
 </div>
 
@@ -16856,7 +16847,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v157';   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v158';   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -25295,8 +25286,10 @@ function wwdV155SyncSelect_(sel, kind){
   // 2) 補上 open 清單裡還沒有的店（依 STORES 順序，插在「全部」之前）
   var have = {}; Array.prototype.forEach.call(sel.options, function(o){ have[o.value] = 1; });
   var allOpt = null; Array.prototype.forEach.call(sel.options, function(o){ if (o.value === 'all' && !allOpt) allOpt = o; });
+  var v158b_ = (typeof wwdV158Bound_ === 'function') ? wwdV158Bound_() : '';   // v158：綁定店帳號不補回其他店
   STORES.forEach(function(s){
     if (have[s.id]) return;
+    if (v158b_ && s.id !== v158b_) return;
     var o = document.createElement('option');
     o.value = s.id; o.textContent = wwdV155Label_(s, kind); o.setAttribute('data-i18n-skip', '');
     if (allOpt) sel.insertBefore(o, allOpt); else sel.appendChild(o);
@@ -25355,6 +25348,123 @@ function wwdLoadOpenStoresV155_(){
   } catch (e) {}
 })();
 // =================== end v155 stores ===================
+</script>
+<script>
+// ===================== v158：全站店別選單依帳號綁定店（dc_accounts.store_id）統一過濾（Todd 2026-12-19 電話同意）=====================
+//   multiple／all／空白 → 不限店：看得到所有 open 店（v155 規則，coming_soon／closed 仍隱藏），有「全部」的頁面保留「全部」。
+//   綁定單一店（plano／lewisville）→ 每一個店別下拉只留自己那一店；拿掉「全部」「各店分開」「請選擇店別」「三間店」；自動選自己的店並鎖住。
+//   出勤記錄查詢：「各店分開」(stores) 整個拿掉；不限店帳號預設「全部」；綁定店帳號只有自己的店。
+var WWD_V158_LOCK_IDS_ = ['wwd-check-store', 'wwd-nc-test-store', 'wwd-home-store-test', 'wwd-mt-store'];
+function wwdV158AcctRaw_(){
+  try { if (typeof wwdAccount !== 'undefined' && wwdAccount) return String(wwdAccount.accountStoreId || wwdAccount.storeId || wwdAccount.store_id || '').trim().toLowerCase(); } catch (e) {}
+  return '';
+}
+function wwdV158LoggedIn_(){ try { return typeof wwdAccount !== 'undefined' && !!wwdAccount; } catch (e) { return false; } }
+function wwdV158StoreIdOf_(v){   // 任何寫法 → open 店 id；不是 open 店 → ''
+  var s = String(v == null ? '' : v).trim(); if (!s) return '';
+  var l = s.toLowerCase();
+  for (var i = 0; i < STORES.length; i++) { var st = STORES[i]; if (st.id === l || String(st.name || '').toLowerCase() === l || String(st.shortName || '').toLowerCase() === l) return st.id; }
+  var lab = (typeof wwdV129StoreLabel_ === 'function') ? wwdV129StoreLabel_(s) : '';
+  for (var j = 0; j < STORES.length; j++) { if (lab && (STORES[j].shortName === lab || String(STORES[j].shortName || '').split(/\s+/)[0] === lab.split(/\s+/)[0]) && lab !== 'Fort Worth') return STORES[j].id; }
+  return '';
+}
+function wwdV158Bound_(){   // '' ＝不限店；否則綁定店 id（可能不在 open 清單）
+  if (!wwdV158LoggedIn_()) return '';
+  try { if (typeof isDcTestMode_ === 'function' && isDcTestMode_()) return ''; } catch (e) {}
+  var raw = wwdV158AcctRaw_();
+  if (!raw || raw === 'multiple' || raw === 'all') return '';
+  return wwdV158StoreIdOf_(raw) || raw;
+}
+function wwdV158IsStoreSelect_(sel){
+  if (!sel || sel.tagName !== 'SELECT') return false;
+  if (sel.id === 'wwd-store-select') return false;
+  if (typeof WWD_V155_STORE_SELECTS_ !== 'undefined' && WWD_V155_STORE_SELECTS_[sel.id]) return true;
+  var hit = false;
+  Array.prototype.forEach.call(sel.options, function(o){
+    var v = o.value;
+    if (v === 'plano' || v === 'lewisville' || v === 'fortworth') hit = true;
+    else if (v && wwdV158StoreIdOf_(v)) hit = true;
+  });
+  return hit;
+}
+function wwdV158IsAllOpt_(v){ return v === 'all' || v === 'stores'; }
+function wwdV158IsPlaceholder_(o){
+  var v = o.value, t = String(o.textContent || '').trim();
+  if (v === 'v153choose') return true;
+  if (v === '') return true;   // 「請選擇店別」或「全部店／三間店」
+  return false;
+}
+function wwdV158FilterSelect_(sel, bound){
+  var before = sel.value;
+  Array.prototype.slice.call(sel.options).forEach(function(o){
+    var v = o.value;
+    if (v === 'stores') { sel.removeChild(o); return; }
+    if (!bound) return;
+    if (wwdV158IsAllOpt_(v) || wwdV158IsPlaceholder_(o)) { sel.removeChild(o); return; }
+    if (wwdV158StoreIdOf_(v) !== bound) sel.removeChild(o);
+  });
+  if (bound) {
+    var has = false; Array.prototype.forEach.call(sel.options, function(o){ if (wwdV158StoreIdOf_(o.value) === bound) has = true; });
+    if (!has) { var st = storeById(bound); if (st) { var o2 = document.createElement('option'); o2.value = bound; o2.textContent = st.shortName || st.name || bound; sel.appendChild(o2); } }
+    var pick = null; Array.prototype.forEach.call(sel.options, function(o){ if (!pick && wwdV158StoreIdOf_(o.value) === bound) pick = o; });
+    if (pick && sel.value !== pick.value) sel.value = pick.value;
+    if (!pick && sel.options.length) sel.selectedIndex = 0;
+    if (WWD_V158_LOCK_IDS_.indexOf(sel.id) >= 0 || sel.options.length <= 1) { if (!sel.disabled) sel.disabled = true; sel.setAttribute('data-v158-locked', '1'); }
+  } else {
+    if (sel.getAttribute('data-v158-locked') === '1') { sel.disabled = false; sel.removeAttribute('data-v158-locked'); }
+    if (sel.id === 'wwd-v121-store' && (!sel.value || sel.value === 'stores')) sel.value = 'all';
+    else if (before === 'stores' && sel.id === 'wwd-v121-store') sel.value = 'all';
+  }
+  if (before !== sel.value) { try { sel.dispatchEvent(new Event('change', { bubbles: false })); } catch (e) {} sel.setAttribute('data-v158-changed', '1'); }
+}
+function wwdV158Apply_(){
+  try {
+    // 先拿掉出勤記錄的「各店分開」（所有人）
+    var att = document.getElementById('wwd-v121-store');
+    var bound = wwdV158Bound_();
+    if (!wwdV158LoggedIn_()) { if (att) wwdV158FilterSelect_(att, ''); return; }
+    Array.prototype.forEach.call(document.querySelectorAll('select'), function(sel){
+      if (sel === att || wwdV158IsStoreSelect_(sel)) wwdV158FilterSelect_(sel, bound);
+    });
+    if (bound) {
+      try { if (typeof wwdStoreId !== 'undefined' && wwdStoreId !== bound && storeById(bound)) { wwdStoreId = bound; } } catch (e1) {}
+    }
+  } catch (e) {}
+}
+// 出勤記錄：v153 會加入「各店分開」並預設它 → 改成不加入，預設「全部」
+if (typeof wwdV153SetupSelect_ === 'function') {
+  wwdV153SetupSelect_ = function(){
+    var sel = document.getElementById('wwd-v121-store');
+    if (!sel) return;
+    var so = sel.querySelector('option[value="stores"]'); if (so) sel.removeChild(so);
+    var bound = wwdV158Bound_();
+    if (!sel.dataset.v158Init) {
+      sel.dataset.v158Init = '1';
+      sel.value = bound || 'all';
+    }
+    if (sel.value === 'stores' || !sel.value) sel.value = bound || 'all';
+    if (bound && sel.value !== bound) sel.value = bound;
+  };
+}
+// 綁定店帳號：全域店別不能被 GPS 或其他店蓋掉
+if (typeof setSelectedStore === 'function') {
+  var wwdV158OrigSetStore_ = setSelectedStore;
+  setSelectedStore = function(id, auto, fromMenu){
+    var b = wwdV158Bound_();
+    if (b && storeById(b)) { id = b; }
+    return wwdV158OrigSetStore_.call(this, id, auto, fromMenu);
+  };
+}
+(function(){
+  function start(){ wwdV158Apply_(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  try {
+    var t = null;
+    new MutationObserver(function(){ if (t) return; t = setTimeout(function(){ t = null; if (typeof wwdV155SyncAllSelects_ === 'function') { /* v155 先同步 */ } wwdV158Apply_(); }, 220); })
+      .observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+})();
+// =================== end v158 store binding ===================
 </script>
 </body>
 </html>
