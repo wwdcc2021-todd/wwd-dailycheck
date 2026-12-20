@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v159">
+<meta name="wwd-standalone" content="v160">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v159"></script>
+<script src="config.js?v=v160"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2192,10 +2192,62 @@ tr.v154-edit-note td{border-bottom:1px solid #e3e8ee;padding:0 6px 5px;color:#dc
 .v159-note-detail[hidden]{display:none!important}
 /* ---- end v159 css ---- */
 /* ===== end v103 scroll ===== */
+
+/* ---- v160：餐館 Audit 改 iPhone 風格底部 Tab（Overview｜Audit Bot 稽核｜人工稽核）＋ Overview 總覽頁（Todd 2026-12-19 22:19 CST 電話）---- */
+#wwd-restaurant-audit-screen>.wwd-v160-tabbar{flex:0 0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;margin:0;padding:0 0 var(--wwd-sab,0px);border:0;border-top:.5px solid rgba(60,60,67,.29);background:rgba(249,249,251,.96);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);position:relative;z-index:60;box-sizing:border-box}
+#wwd-restaurant-audit-screen>.wwd-v160-tabbar[hidden]{display:none!important}
+#wwd-restaurant-audit-screen>.wwd-v160-tabbar>.wwd-v160-tab{min-width:0;min-height:49px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0;padding:6px 3px 4px;border:0;border-radius:0;background:transparent;color:#8e8e93;font:inherit;font-size:10.5px;line-height:1.15;font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:none}
+#wwd-restaurant-audit-screen>.wwd-v160-tabbar>.wwd-v160-tab svg{width:25px;height:25px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#wwd-restaurant-audit-screen>.wwd-v160-tabbar>.wwd-v160-tab span{max-width:100%;overflow:hidden;text-align:center;white-space:nowrap;text-overflow:ellipsis}
+#wwd-restaurant-audit-screen>.wwd-v160-tabbar>.wwd-v160-tab.is-active{color:#1f4e79;font-weight:600}
+#wwd-restaurant-audit-screen>.wwd-v160-tabbar>.wwd-v160-tab.is-active svg{stroke-width:2.2}
+#wwd-restaurant-audit-screen>.wwd-v160-tabbar>.wwd-v160-tab:focus-visible{outline:2px solid #1f4e79;outline-offset:-3px}
+#wwd-restaurant-audit-screen .wwd-ra-v52-tabs[data-v160-moved]{display:none!important}
+@media (min-width:900px){#wwd-restaurant-audit-screen>.wwd-v160-tabbar>.wwd-v160-tab{flex-direction:row;gap:8px;font-size:13px;min-height:46px}#wwd-restaurant-audit-screen>.wwd-v160-tabbar>.wwd-v160-tab svg{width:22px;height:22px}}
+@media (orientation:landscape) and (max-height:500px){#wwd-restaurant-audit-screen>.wwd-v160-tabbar>.wwd-v160-tab{flex-direction:row;gap:6px;min-height:38px;padding:3px 4px;font-size:12px}#wwd-restaurant-audit-screen>.wwd-v160-tabbar>.wwd-v160-tab svg{width:20px;height:20px}}
+#wwd-v160-overview{margin:0 0 8px}
+#wwd-v160-overview[hidden]{display:none!important}
+.wwd-v160-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px;padding:10px;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.wwd-v160-f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.wwd-v160-f label{font-size:12px;color:#6b7280;font-weight:600}
+.wwd-v160-f select,.wwd-v160-f input{width:100%;min-width:0;box-sizing:border-box;height:36px;padding:4px 8px;border:1px solid #d1d5db;border-radius:9px;background:#f9fafb;font:inherit;font-size:14px;color:#111827}
+.wwd-v160-f select:disabled{opacity:.75;color:#374151}
+@media (max-width:420px){.wwd-v160-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.wwd-v160-f-date{grid-column:1 / -1}}
+.wwd-v160-status{margin:4px 2px 8px;font-size:13px;color:#6b7280}
+.wwd-v160-status.is-error{color:#b91c1c}
+.wwd-v160-card{background:#fff;border-radius:14px;margin:0 0 12px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden}
+.wwd-v160-head{width:100%;display:flex;align-items:center;gap:10px;padding:13px 14px;border:0;background:#fff;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wwd-v160-head-main{flex:1 1 auto;min-width:0}
+.wwd-v160-store{display:block;font-size:17px;font-weight:700;color:#111827}
+.wwd-v160-sum{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:12.5px;color:#4b5563}
+.wwd-v160-sum b{font-weight:700;color:#111827}
+.wwd-v160-sum .is-missing{color:#b45309;font-weight:600}
+.wwd-v160-sum .is-fail{color:#b91c1c;font-weight:600}
+.wwd-v160-chev{flex:0 0 auto;width:11px;height:11px;border-right:2px solid #9ca3af;border-bottom:2px solid #9ca3af;transform:rotate(-45deg);transition:transform .18s ease;margin-right:4px}
+.wwd-v160-card.is-open .wwd-v160-chev{transform:rotate(45deg)}
+.wwd-v160-body{border-top:.5px solid #e5e7eb}
+.wwd-v160-body[hidden]{display:none!important}
+.wwd-v160-item{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:11px 14px;border:0;border-bottom:.5px solid #f0f1f3;background:#fff;font:inherit;text-align:left;color:inherit}
+button.wwd-v160-item{cursor:pointer}
+.wwd-v160-item:last-child{border-bottom:0}
+.wwd-v160-item-main{flex:1 1 auto;min-width:0}
+.wwd-v160-item-name{display:block;font-size:15px;font-weight:600;color:#111827}
+.wwd-v160-item-meta{display:block;margin-top:2px;font-size:12.5px;color:#6b7280}
+.wwd-v160-badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;flex:0 0 auto;max-width:48%}
+.wwd-v160-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:#eef2f7;color:#334155;white-space:nowrap}
+.wwd-v160-badge.is-done{background:#e6f4ea;color:#166534}
+.wwd-v160-badge.is-ok{background:#e6f4ea;color:#166534}
+.wwd-v160-badge.is-fail{background:#fde8e8;color:#b91c1c}
+.wwd-v160-badge.is-missing{background:#fff4e5;color:#b45309}
+.wwd-v160-badge.is-alert{background:#fde8e8;color:#b91c1c}
+.wwd-v160-arrow{flex:0 0 auto;color:#c7c7cc;font-size:20px;line-height:1}
+#wwd-restaurant-audit-screen #wwd-ra-ctl-v52[hidden],#wwd-restaurant-audit-screen>.wwd-ra-v52-sub[hidden]{display:none!important}
+/* ---- end v160 css ---- */
+#wwd-restaurant-audit-screen [data-v160-hide]{display:none!important}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v159 · 2026-12-19 20:44 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v160 · 2026-12-19 22:23 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2245,7 +2297,7 @@ tr.v154-edit-note td{border-bottom:1px solid #e3e8ee;padding:0 6px 5px;color:#dc
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v159 · 2026-12-19 20:44 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v160 · 2026-12-19 22:23 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -3079,10 +3131,6 @@ tr.v154-edit-note td{border-bottom:1px solid #e3e8ee;padding:0 6px 5px;color:#dc
       <button type="button" class="pbtn wwd-btn-back" data-i18n-en="Back to home" data-i18n-es="Volver al inicio">返回主畫面</button>
     </div>
         <div class="wwd-check-meta wwd-restaurant-audit-filters wwd-ra-filters-v52" id="wwd-ra-ctl-v52">
-      <div class="wwd-ra-dd">
-        <label class="wwd-ra-dd-k" for="wwd-ra-type-select" data-i18n-en="Audit type" data-i18n-es="Tipo de auditoría">稽核類型</label>
-        <select class="wwd-ra-dd-sel" id="wwd-ra-type-select" aria-label="稽核類型" data-i18n-en-aria-label="Audit type" data-i18n-es-aria-label="Tipo de auditoría"></select>
-      </div>
       <div class="wwd-ra-dd wwd-ra-store">
         <label class="wwd-ra-dd-k" for="wwd-restaurant-audit-store" data-i18n-en="Store" data-i18n-es="Sucursal">分店</label>
         <select class="wwd-ra-dd-sel" id="wwd-restaurant-audit-store" aria-label="分店" data-i18n-en-aria-label="Store" data-i18n-es-aria-label="Sucursal">
@@ -3091,6 +3139,11 @@ tr.v154-edit-note td{border-bottom:1px solid #e3e8ee;padding:0 6px 5px;color:#dc
           <option value="all" data-i18n-en="All" data-i18n-es="Todas">全部</option>
         </select>
       </div>
+      
+      <div class="wwd-ra-dd">
+        <label class="wwd-ra-dd-k" for="wwd-ra-type-select" data-i18n-en="Audit type" data-i18n-es="Tipo de auditoría">稽核類型</label>
+        <select class="wwd-ra-dd-sel" id="wwd-ra-type-select" aria-label="稽核類型" data-i18n-en-aria-label="Audit type" data-i18n-es-aria-label="Tipo de auditoría"></select>
+      </div>
       <div class="wwd-ra-dd">
         <label class="wwd-ra-dd-k" for="wwd-ra-ym-select" data-i18n-en="Year / month" data-i18n-es="Año / mes">年月</label>
         <select class="wwd-ra-dd-sel" id="wwd-ra-ym-select" aria-label="年月" data-i18n-en-aria-label="Year / month" data-i18n-es-aria-label="Año / mes"></select>
@@ -3098,9 +3151,9 @@ tr.v154-edit-note td{border-bottom:1px solid #e3e8ee;padding:0 6px 5px;color:#dc
       <div class="wwd-ra-dd">
         <label class="wwd-ra-dd-k" for="wwd-ra-period-select" data-i18n-en="Period" data-i18n-es="Período">期間</label>
         <select class="wwd-ra-dd-sel" id="wwd-ra-period-select" aria-label="期間" data-i18n-en-aria-label="Period" data-i18n-es-aria-label="Período">
-          <option value="today" data-i18n-en="Today" data-i18n-es="Hoy">今日</option>
+          <option value="today" data-i18n-en="Today" data-i18n-es="Hoy" selected>今日</option>
           <option value="week" data-i18n-en="This week" data-i18n-es="Esta semana">本週</option>
-          <option value="month" data-i18n-en="This month" data-i18n-es="Este mes" selected>本月</option>
+          <option value="month" data-i18n-en="This month" data-i18n-es="Este mes">本月</option>
         </select>
       </div>
     </div>
@@ -13267,7 +13320,7 @@ var WWD_AUDIT_STORES_ = [
   { id: 'lewisville' }
 ];   // v155：Fort Worth 隱藏
 var WWD_RA_YM_LOOKBACK_ = 12; // 年月選單至少列出目前月份往前 12 個月（推論：資料從 2026-09 開始）
-var wwdRaFilter_ = { mode: 'month', year: 0, month: 0 }; // mode（期間）: today（今日）| week（本週）| month（本月）
+var wwdRaFilter_ = { mode: 'today', year: 0, month: 0 };   // v160：期間預設今日 // mode（期間）: today（今日）| week（本週）| month（本月）
 var wwdRaKnownMonths_ = {}; // 載入過的檢查紀錄所在月份 'YYYY-MM' → true
 var wwdRaAuditTab_ = 'bot'; // 'bot'（Audit Bot 稽核）| 'human'（人工稽核）
 var wwdRaStatusFilter_ = { bot: 'all', human: 'all' }; // bot: all|pass|fail；human: all|pass|fail|pending
@@ -13575,7 +13628,7 @@ function restoreRestaurantAuditFilters_(){
   var today = chicagoTodayYmd_();
   wwdRaFilter_.year = Number(today.slice(0, 4));
   wwdRaFilter_.month = Number(today.slice(5, 7));
-  wwdRaFilter_.mode = 'month';
+  wwdRaFilter_.mode = 'today';   // v160：每次進頁期間預設今日
   var store = document.getElementById('wwd-restaurant-audit-store');
   if (store) {
     var def = restaurantAuditDefaultStore_();
@@ -13614,6 +13667,7 @@ function showRestaurantAudit(opt){
   setRestaurantAuditCollection_(restaurantAuditCollection_());
   closeRestaurantAuditDetail_(true);
   setView_('restaurant-audit');
+  try { wwdV160Enter_(); } catch (e160) {}   // v160
   if (opt && opt.results) {
     renderRestaurantAuditList_(opt.results, !!(opt.sample));
     if (opt.openDetailIndex != null && wwdRestaurantAuditRows_[opt.openDetailIndex]) {
@@ -16853,7 +16907,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v159';   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v160';   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -25516,6 +25570,313 @@ if (typeof setSelectedStore === 'function') {
   } catch (e) {}
 })();
 // =================== end v158 store binding ===================
+
+// ===================== v160：餐館 Audit iPhone 底部 Tab ＋ Overview 總覽（Todd 2026-12-19 22:19 CST 電話）=====================
+//   底部 Tab：Overview（總覽）｜Audit Bot 稽核｜人工稽核；每次進頁預設 Overview。
+//   Overview：分店（v158 綁定規則）｜檢查類型（預設全部）｜日期（預設今天 CT）；以餐館為單位可收合；沒做的檢查標「尚未檢查」。
+var wwdV160Tab_ = 'overview';
+var wwdV160Ov_ = { store: '', type: 'all', date: '' };
+var wwdV160OvOpen_ = {};
+var wwdV160OvData_ = {};
+var wwdV160OvSeq_ = 0;
+var wwdV160OvState_ = 'idle';   // idle | loading | done | error
+var wwdV160OvErr_ = '';
+var WWD_V160_JOBS_ = {
+  morning: { method: 'getOpeningCheckList', kind: 'opening' },
+  evening: { method: 'getNightlyClosingAuditList', kind: 'evening' },
+  xlb_night: { method: 'getXlbNightAuditList', kind: 'xlb_night' },
+  inner_kitchen_night: { method: 'getInnerKitchenAuditList', kind: 'inner_kitchen_night' },
+  inner_kitchen_other: { method: 'getInnerKitchenOtherAuditList', kind: 'inner_kitchen_other' },
+  pre_open: { method: 'getPreOpenAuditList', kind: 'pre_open' }
+};
+function wwdV160OpenStores_(){
+  var out = [];
+  try { for (var i = 0; i < STORES.length; i++) if (STORES[i] && STORES[i].id) out.push(STORES[i]); } catch (e) {}
+  return out;
+}
+function wwdV160Bound_(){ try { return (typeof wwdV158Bound_ === 'function') ? String(wwdV158Bound_() || '') : ''; } catch (e) { return ''; } }
+function wwdV160VisibleStores_(){
+  var all = wwdV160OpenStores_(), bound = wwdV160Bound_(), sel = wwdV160Ov_.store, out = [];
+  for (var i = 0; i < all.length; i++) {
+    if (bound && all[i].id !== bound) continue;
+    if (!bound && sel && sel !== 'all' && all[i].id !== sel) continue;
+    out.push(all[i]);
+  }
+  return out;
+}
+function wwdV160Types_(){
+  var types = wwdAuditCheckTypesForSession_(), sel = wwdV160Ov_.type || 'all', out = [];
+  for (var i = 0; i < types.length; i++) if (sel === 'all' || types[i].id === sel) out.push(types[i]);
+  return out;
+}
+function wwdV160RowStoreId_(row){
+  var s = String((row && (row.store || row.storeId || row.storeLabel)) || '').trim();
+  if (!s) return '';
+  var lab = wwdV129StoreLabel_(s);
+  var all = wwdV160OpenStores_();
+  for (var i = 0; i < all.length; i++) if (lab === (all[i].shortName || all[i].name) || s.toLowerCase() === all[i].id) return all[i].id;
+  return '';
+}
+function wwdV160BuildTabbar_(){
+  var screen = document.getElementById('wwd-restaurant-audit-screen');
+  if (!screen || document.getElementById('wwd-v160-tabbar')) return;
+  var nav = document.createElement('nav');
+  nav.id = 'wwd-v160-tabbar';
+  nav.className = 'wwd-v160-tabbar';
+  nav.setAttribute('role', 'tablist');
+  nav.setAttribute('aria-label', '餐館 Audit 分頁');
+  var icons = {
+    overview: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>',
+    bot: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7.5" width="14" height="11" rx="3"/><path d="M12 3.5v4M9 12.5h.01M15 12.5h.01M9.5 15.8h5"/></svg>',
+    human: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.8-3.8 3.7-6 7.2-6s6.4 2.2 7.2 6"/></svg>'
+  };
+  nav.innerHTML = '<button type="button" class="wwd-v160-tab" data-v160-tab="overview" role="tab" aria-selected="false">' + icons.overview + '<span data-i18n-en="Overview" data-i18n-es="Resumen">Overview</span></button>'
+    + '<button type="button" class="wwd-v160-tab" data-v160-tab="bot" role="tab" aria-selected="false">' + icons.bot + '<span data-i18n-en="Audit Bot audit" data-i18n-es="Auditoría de Audit Bot">Audit Bot 稽核</span></button>'
+    + '<button type="button" class="wwd-v160-tab" data-v160-tab="human" role="tab" aria-selected="false">' + icons.human + '<span data-i18n-en="Human audit" data-i18n-es="Auditoría humana">人工稽核</span></button>';
+  screen.appendChild(nav);
+  var old = document.getElementById('wwd-ra-v52-tabs');
+  if (old) old.setAttribute('data-v160-moved', '1');
+  nav.addEventListener('click', function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-v160-tab]') : null;
+    if (!b || !nav.contains(b)) return;
+    wwdV160SetTab_(b.getAttribute('data-v160-tab'));
+  });
+  var wrap = screen.querySelector(':scope > .wwd-check-wrap');
+  if (wrap && !document.getElementById('wwd-v160-overview')) {
+    var ov = document.createElement('div');
+    ov.id = 'wwd-v160-overview';
+    ov.hidden = true;
+    wrap.insertBefore(ov, wrap.firstChild);
+    ov.addEventListener('change', function(ev){
+      var t = ev.target; if (!t) return;
+      if (t.id === 'wwd-v160-store') { wwdV160Ov_.store = t.value || 'all'; wwdV160OvOpen_ = {}; wwdV160RenderOverview_(); }
+      else if (t.id === 'wwd-v160-type') { wwdV160Ov_.type = t.value || 'all'; wwdV160LoadOverview_(); }
+      else if (t.id === 'wwd-v160-date') { var v = String(t.value || ''); wwdV160Ov_.date = /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : chicagoTodayYmd_(); wwdV160LoadOverview_(); }
+    });
+    ov.addEventListener('click', function(ev){
+      var h = ev.target && ev.target.closest ? ev.target.closest('[data-v160-store-head]') : null;
+      if (h && ov.contains(h)) {
+        var sid = h.getAttribute('data-v160-store-head');
+        wwdV160OvOpen_[sid] = !wwdV160IsOpen_(sid, wwdV160VisibleStores_().length);
+        wwdV160RenderOverview_();
+        return;
+      }
+      var it = ev.target && ev.target.closest ? ev.target.closest('[data-v160-row]') : null;
+      if (it && ov.contains(it)) {
+        var k = it.getAttribute('data-v160-row').split('|');
+        var rows = (wwdV160OvData_[k[1]] || {})[k[0]] || [];
+        var r = rows[parseInt(k[2], 10)];
+        if (r) openRestaurantAuditDetail_(r);
+      }
+    });
+  }
+}
+function wwdV160SetTab_(tab){
+  wwdV160Tab_ = (tab === 'bot' || tab === 'human') ? tab : 'overview';
+  if (wwdV160Tab_ !== 'overview') { try { setRestaurantAuditV52Tab_(wwdV160Tab_); } catch (e) {} }
+  wwdV160SyncTabbar_();
+}
+function wwdV160SyncTabbar_(){
+  wwdV160BuildTabbar_();
+  var nav = document.getElementById('wwd-v160-tabbar');
+  if (!nav) return;
+  var tabs = nav.querySelectorAll('[data-v160-tab]');
+  for (var i = 0; i < tabs.length; i++) {
+    var on = tabs[i].getAttribute('data-v160-tab') === wwdV160Tab_;
+    tabs[i].classList.toggle('is-active', on);
+    tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  var ov = wwdV160Tab_ === 'overview';
+  var screen = document.getElementById('wwd-restaurant-audit-screen');
+  var setH = function(el, h){ if (el) el.hidden = h; };
+  setH(document.getElementById('wwd-v160-overview'), !ov);
+  setH(document.getElementById('wwd-restaurant-audit-list'), ov);
+  setH(document.getElementById('wwd-ra-ctl-v52'), ov);
+  var sub = document.getElementById('wwd-ra-v52-sub');
+  if (sub) {
+    var chips = document.getElementById('wwd-ra-v52-chips');
+    sub.hidden = ov || !(chips && chips.children.length);
+    if (!ov) sub.hidden = false;
+  }
+  if (ov) {
+    ['wwd-restaurant-audit-status', 'wwd-restaurant-audit-sample', 'wwd-restaurant-audit-flash', 'wwd-restaurant-audit-tab-score'].forEach(function(id){ var e = document.getElementById(id); if (e) e.setAttribute('data-v160-hide', '1'); });
+  } else {
+    ['wwd-restaurant-audit-status', 'wwd-restaurant-audit-sample', 'wwd-restaurant-audit-flash', 'wwd-restaurant-audit-tab-score'].forEach(function(id){ var e = document.getElementById(id); if (e) e.removeAttribute('data-v160-hide'); });
+  }
+  if (screen) screen.setAttribute('data-v160-tab', wwdV160Tab_);
+}
+function wwdV160ResetOverview_(){
+  wwdV160Ov_.store = wwdV160Bound_() || 'all';
+  wwdV160Ov_.type = 'all';
+  wwdV160Ov_.date = chicagoTodayYmd_();
+  wwdV160OvOpen_ = {};
+}
+function wwdV160Enter_(){
+  wwdV160BuildTabbar_();
+  wwdV160Tab_ = 'overview';
+  wwdV160ResetOverview_();
+  wwdV160SyncTabbar_();
+  wwdV160LoadOverview_();
+}
+function wwdV160LoadOverview_(){
+  var seq = ++wwdV160OvSeq_;
+  var date = wwdV160Ov_.date || chicagoTodayYmd_();
+  var types = wwdV160Types_();
+  var bound = wwdV160Bound_();
+  var storeArg = bound || 'all';
+  wwdV160OvData_ = {};
+  wwdV160OvErr_ = '';
+  if (!types.length) { wwdV160OvState_ = 'done'; wwdV160RenderOverview_(); return; }
+  wwdV160OvState_ = 'loading';
+  wwdV160RenderOverview_();
+  var left = types.length, failed = 0;
+  types.forEach(function(t){
+    var job = WWD_V160_JOBS_[t.id];
+    var finish = function(res, err){
+      if (seq !== wwdV160OvSeq_) return;
+      if (err || !res || res.ok === false) { failed++; wwdV160OvErr_ = (res && res.error) || (err && err.message) || ''; wwdV160OvData_[t.id] = null; }
+      else {
+        var rows = tagRestaurantAuditRows_(res.results || [], job ? job.kind : t.id, t.zh);
+        var by = {};
+        for (var i = 0; i < rows.length; i++) {
+          var d = String(rows[i].date || '').trim().slice(0, 10);
+          if (d && d !== date) continue;
+          var sid = wwdV160RowStoreId_(rows[i]);
+          if (!sid) continue;
+          (by[sid] = by[sid] || []).push(rows[i]);
+        }
+        wwdV160OvData_[t.id] = by;
+      }
+      left--;
+      if (left > 0) return;
+      wwdV160OvState_ = (failed === types.length) ? 'error' : 'done';
+      if (failed && failed < types.length) wwdV160OvErr_ = 'partial';
+      wwdV160RenderOverview_();
+    };
+    if (!job) { finish(null, { message: 'no source' }); return; }
+    try {
+      runServer_(job.method, [wwdToken, storeArg, date, date], function(res){ finish(res, null); }, function(e){ finish(null, e || { message: '' }); });
+    } catch (e2) { finish(null, e2); }
+  });
+}
+function wwdV160IsOpen_(sid, nStores){
+  if (Object.prototype.hasOwnProperty.call(wwdV160OvOpen_, sid)) return !!wwdV160OvOpen_[sid];
+  return nStores <= 1;
+}
+function wwdV160StoreOptionsHtml_(){
+  var bound = wwdV160Bound_(), all = wwdV160OpenStores_(), html = '';
+  if (!bound) html += '<option value="all"' + ((wwdV160Ov_.store || 'all') === 'all' ? ' selected' : '') + '>' + escapeHtml(wwdT('全部', 'All', 'Todas')) + '</option>';
+  for (var i = 0; i < all.length; i++) {
+    if (bound && all[i].id !== bound) continue;
+    var on = bound ? true : wwdV160Ov_.store === all[i].id;
+    html += '<option value="' + escapeHtml(all[i].id) + '"' + (on ? ' selected' : '') + ' data-i18n-skip>' + escapeHtml(all[i].shortName || all[i].name || all[i].id) + '</option>';
+  }
+  return html;
+}
+function wwdV160TypeOptionsHtml_(){
+  var types = wwdAuditCheckTypesForSession_(), cur = wwdV160Ov_.type || 'all';
+  var html = '<option value="all"' + (cur === 'all' ? ' selected' : '') + '>' + escapeHtml(wwdT('全部', 'All', 'Todos')) + '</option>';
+  for (var i = 0; i < types.length; i++) html += '<option value="' + escapeHtml(types[i].id) + '"' + (cur === types[i].id ? ' selected' : '') + '>' + escapeHtml(wwdPick_(types[i].zh, types[i].en, types[i].es)) + '</option>';
+  return html;
+}
+function wwdV160FiltersHtml_(){
+  var bound = wwdV160Bound_();
+  return '<div class="wwd-v160-filters" id="wwd-v160-filters">'
+    + '<div class="wwd-v160-f"><label for="wwd-v160-store">' + escapeHtml(wwdT('分店', 'Store', 'Sucursal')) + '</label><select id="wwd-v160-store"' + (bound ? ' disabled data-v160-locked="1"' : '') + '>' + wwdV160StoreOptionsHtml_() + '</select></div>'
+    + '<div class="wwd-v160-f"><label for="wwd-v160-type">' + escapeHtml(wwdT('檢查類型', 'Check type', 'Tipo de revisión')) + '</label><select id="wwd-v160-type">' + wwdV160TypeOptionsHtml_() + '</select></div>'
+    + '<div class="wwd-v160-f wwd-v160-f-date"><label for="wwd-v160-date">' + escapeHtml(wwdT('日期', 'Date', 'Fecha')) + '</label><input type="date" id="wwd-v160-date" value="' + escapeHtml(wwdV160Ov_.date || chicagoTodayYmd_()) + '"></div>'
+    + '</div>';
+}
+function wwdV160ItemInfo_(row){
+  var oc = '';
+  try { oc = restaurantAuditOutcomeV97_(row).outcome || ''; } catch (e) { oc = ''; }
+  var n = parseInt(row && row.anomalyCount, 10);
+  return { outcome: oc, anomalies: isFinite(n) ? n : 0 };
+}
+function wwdV160RenderOverview_(){
+  var ov = document.getElementById('wwd-v160-overview');
+  if (!ov) return;
+  var keepFocus = document.activeElement && ov.contains(document.activeElement) ? document.activeElement.id : '';
+  var html = wwdV160FiltersHtml_();
+  var date = wwdV160Ov_.date || chicagoTodayYmd_();
+  if (wwdV160OvState_ === 'loading') {
+    html += '<p class="wwd-v160-status" role="status">' + escapeHtml(wwdT('載入中…', 'Loading…', 'Cargando…')) + '</p>';
+  } else if (wwdV160OvState_ === 'error') {
+    html += '<p class="wwd-v160-status is-error" role="status">' + escapeHtml(wwdT('無法載入檢查紀錄', 'Could not load check records', 'No se pudieron cargar los registros')) + (wwdV160OvErr_ && wwdV160OvErr_ !== 'partial' ? '：' + escapeHtml(wwdV160OvErr_) : '') + '</p>';
+  } else {
+    if (wwdV160OvErr_ === 'partial') html += '<p class="wwd-v160-status is-error" role="status">' + escapeHtml(wwdT('部分檢查類型載入失敗，該類型狀態顯示「待補」', 'Some check types failed to load; their status shows 待補', 'Algunos tipos no se cargaron')) + '</p>';
+    var stores = wwdV160VisibleStores_(), types = wwdV160Types_();
+    if (!stores.length) html += '<p class="wwd-v160-status">' + escapeHtml(wwdT('沒有可顯示的分店', 'No stores to show', 'No hay sucursales')) + '</p>';
+    for (var s = 0; s < stores.length; s++) {
+      var st = stores[s], sid = st.id, open = wwdV160IsOpen_(sid, stores.length);
+      var done = 0, missing = 0, okN = 0, failN = 0, alertN = 0, items = '';
+      for (var k = 0; k < types.length; k++) {
+        var t = types[k], name = wwdPick_(t.zh, t.en, t.es);
+        var data = wwdV160OvData_[t.id];
+        if (data === null || data === undefined) {
+          items += '<div class="wwd-v160-item" data-v160-type="' + escapeHtml(t.id) + '" data-v160-state="unknown"><span class="wwd-v160-item-main"><span class="wwd-v160-item-name">' + escapeHtml(name) + '</span></span><span class="wwd-v160-badges"><span class="wwd-v160-badge">待補</span></span></div>';
+          continue;
+        }
+        var rows = data[sid] || [];
+        if (!rows.length) {
+          missing++;
+          items += '<div class="wwd-v160-item" data-v160-type="' + escapeHtml(t.id) + '" data-v160-state="missing"><span class="wwd-v160-item-main"><span class="wwd-v160-item-name">' + escapeHtml(name) + '</span></span><span class="wwd-v160-badges"><span class="wwd-v160-badge is-missing">' + escapeHtml(wwdT('尚未檢查', 'Not checked yet', 'Aún sin revisar')) + '</span></span></div>';
+          continue;
+        }
+        done++;
+        for (var r = 0; r < rows.length; r++) {
+          var row = rows[r], info = wwdV160ItemInfo_(row);
+          if (info.outcome === 'ok') okN++; else if (info.outcome === 'fail') failN++;
+          if (info.anomalies > 0) alertN++;
+          var time = String(row.checkTime || '').trim(), insp = String(row.inspector || '').trim();
+          var meta = [];
+          if (time) meta.push(time);
+          if (insp) meta.push(insp);
+          if (rows.length > 1) meta.push(wwdT('第 ', '#', 'N.º ') + (r + 1) + wwdT(' 筆', '', ''));
+          var badges = '<span class="wwd-v160-badge is-done">' + escapeHtml(wwdT('已檢查', 'Checked', 'Revisado')) + '</span>';
+          if (info.outcome === 'ok') badges += '<span class="wwd-v160-badge is-ok">' + escapeHtml(wwdT('稽核 OK', 'Audit OK', 'Auditoría OK')) + '</span>';
+          else if (info.outcome === 'fail') badges += '<span class="wwd-v160-badge is-fail">' + escapeHtml(wwdT('稽核失敗', 'Audit failed', 'Auditoría fallida')) + '</span>';
+          if (info.anomalies > 0) badges += '<span class="wwd-v160-badge is-alert">' + escapeHtml(wwdT('異常 ', 'Issues ', 'Anomalías ') + info.anomalies) + '</span>';
+          var score = null;
+          try { score = restaurantAuditRowScore_(row); } catch (e3) { score = null; }
+          if (score != null) meta.push(wwdT('分數 ', 'Score ', 'Puntuación ') + score);
+          items += '<button type="button" class="wwd-v160-item" data-v160-type="' + escapeHtml(t.id) + '" data-v160-state="done" data-v160-row="' + escapeHtml(sid + '|' + t.id + '|' + r) + '">'
+            + '<span class="wwd-v160-item-main"><span class="wwd-v160-item-name">' + escapeHtml(name) + '</span>'
+            + (meta.length ? '<span class="wwd-v160-item-meta" data-i18n-skip>' + escapeHtml(meta.join(' ｜ ')) + '</span>' : '')
+            + '</span><span class="wwd-v160-badges">' + badges + '</span><span class="wwd-v160-arrow" aria-hidden="true">›</span></button>';
+        }
+      }
+      var sum = '<span><b>' + done + '</b>/' + types.length + ' ' + escapeHtml(wwdT('已檢查', 'checked', 'revisadas')) + '</span>'
+        + '<span class="' + (missing ? 'is-missing' : '') + '">' + escapeHtml(wwdT('尚未檢查 ', 'Not checked ', 'Sin revisar ')) + missing + '</span>'
+        + (okN ? '<span>' + escapeHtml(wwdT('稽核 OK ', 'Audit OK ', 'Auditoría OK ')) + okN + '</span>' : '')
+        + (failN ? '<span class="is-fail">' + escapeHtml(wwdT('稽核失敗 ', 'Audit failed ', 'Auditoría fallida ')) + failN + '</span>' : '')
+        + (alertN ? '<span class="is-fail">' + escapeHtml(wwdT('有異常 ', 'With issues ', 'Con anomalías ')) + alertN + '</span>' : '');
+      html += '<section class="wwd-v160-card' + (open ? ' is-open' : '') + '" data-v160-store="' + escapeHtml(sid) + '">'
+        + '<button type="button" class="wwd-v160-head" data-v160-store-head="' + escapeHtml(sid) + '" aria-expanded="' + (open ? 'true' : 'false') + '">'
+        + '<span class="wwd-v160-head-main"><span class="wwd-v160-store" data-i18n-skip>' + escapeHtml(st.shortName || st.name || sid) + '</span><span class="wwd-v160-sum">' + sum + '</span></span>'
+        + '<span class="wwd-v160-chev" aria-hidden="true"></span></button>'
+        + '<div class="wwd-v160-body"' + (open ? '' : ' hidden') + '>' + items + '</div></section>';
+    }
+  }
+  html += '<p class="wwd-v160-status wwd-v160-date-note" data-i18n-skip>' + escapeHtml(date) + '</p>';
+  ov.innerHTML = html;
+  if (keepFocus) { var f = document.getElementById(keepFocus); if (f && f.focus) try { f.focus(); } catch (e4) {} }
+}
+// 舊的 Audit Bot／人工稽核 分頁若被其他程式切換，底部 Tab 跟著同步（Overview 顯示中不動）
+if (typeof setRestaurantAuditV52Tab_ === 'function') {
+  var wwdV160OrigSetV52_ = setRestaurantAuditV52Tab_;
+  setRestaurantAuditV52Tab_ = function(tab){
+    var r = wwdV160OrigSetV52_.apply(this, arguments);
+    if (wwdV160Tab_ !== 'overview') { wwdV160Tab_ = tab === 'human' ? 'human' : 'bot'; wwdV160SyncTabbar_(); }
+    return r;
+  };
+}
+if (typeof rerenderRestaurantAuditVisible_ === 'function') {
+  var wwdV160OrigRerender_ = rerenderRestaurantAuditVisible_;
+  rerenderRestaurantAuditVisible_ = function(){ var r = wwdV160OrigRerender_.apply(this, arguments); if (document.getElementById('wwd-v160-tabbar')) wwdV160SyncTabbar_(); return r; };
+}
+// =================== end v160 ===================
+
 </script>
 </body>
 </html>
