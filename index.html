@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v158">
+<meta name="wwd-standalone" content="v159">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v158"></script>
+<script src="config.js?v=v159"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2185,11 +2185,17 @@ tr.v154-edit-note td{border-bottom:1px solid #e3e8ee;padding:0 6px 5px;color:#dc
 #wwd-v154-edit-ov .v154-clear[hidden]{display:none}
 #wwd-v154-edit-ov label{margin-top:4px}
 /* ---- end v154 css ---- */
+/* ---- v159：修改／清除資訊收進員工名字後面的小 Note 盒（Todd 2026-12-19 20:42 CST 電話）---- */
+.v159-note-btn{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid #dc2626;border-radius:5px;background:#fff;color:#dc2626;font-size:11px;line-height:16px;font-weight:600;vertical-align:middle;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.v159-note-btn[aria-expanded="true"]{background:#dc2626;color:#fff}
+.v159-note-detail{display:block;margin-top:3px;padding:3px 6px;border:1px solid #f3b4b4;border-radius:5px;background:#fff5f5;color:#dc2626;font-size:11px;line-height:1.35;font-weight:400;white-space:normal}
+.v159-note-detail[hidden]{display:none!important}
+/* ---- end v159 css ---- */
 /* ===== end v103 scroll ===== */
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v158 · 2026-12-19 19:27 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v159 · 2026-12-19 20:44 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2239,7 +2245,7 @@ tr.v154-edit-note td{border-bottom:1px solid #e3e8ee;padding:0 6px 5px;color:#dc
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v158 · 2026-12-19 19:27 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v159 · 2026-12-19 20:44 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -16847,7 +16853,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v158';   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v159';   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -23672,13 +23678,13 @@ function wwdV121Render_(res){
     if (r.earlyLeave) outTxt += ' <span class="v147-early-tag">' + escapeHtml(wwdV132T_('早退', 'Left early', 'Salió temprano')) + '</span>';   // v147
     var hrs = (r.hours == null) ? '—' : wwdCiFmtHours_(r.hours) + ' 小時';
     var seg = r.segCount > 1 ? '<br><small>第 ' + r.segNo + ' 段</small>' : '';
-    var h = '<tr class="v129-in-row v154-att-row' + (r.late ? ' is-late' : '') + '"' + wwdV154RowAttrs_(r, res) + '><td>' + escapeHtml(r.employeeId) + seg + '</td><td>' + escapeHtml(r.name) + wwdV129StoreBadge_(r, res.storeId) + wwdV133AttTitle_(r) + wwdV147AttBadge_(r) + '</td><td class="v121-in"><span class="v129-badge v129-badge-in">' + escapeHtml(wwdV126T_('已打卡', 'Clocked in', 'Marcó entrada')) + '</span> ' + inTxt + '</td><td>' + outTxt + '</td><td>' + hrs + '</td></tr>' + wwdV154NoteRow_(r);
+    var h = '<tr class="v129-in-row v154-att-row' + (r.late ? ' is-late' : '') + '"' + wwdV154RowAttrs_(r, res) + '><td>' + escapeHtml(r.employeeId) + seg + '</td><td>' + escapeHtml(r.name) + wwdV159NoteBox_(r) + wwdV129StoreBadge_(r, res.storeId) + wwdV133AttTitle_(r) + wwdV147AttBadge_(r) + '</td><td class="v121-in"><span class="v129-badge v129-badge-in">' + escapeHtml(wwdV126T_('已打卡', 'Clocked in', 'Marcó entrada')) + '</span> ' + inTxt + '</td><td>' + outTxt + '</td><td>' + hrs + '</td></tr>';   /* v159：修改註記改放名字後的 Note 盒 */
     return h;
   }
   function unRowHtml_(u, showSec){
     var k129 = u.section ? wwdV129SecKey_(u.section) : '';
     var secTxt = (showSec && k129) ? ' <small class="v128-un-sec">' + escapeHtml(wwdV126SecLabel_(k129.charAt(0) === '?' ? k129.slice(1) : k129)) + '</small>' : '';
-    return '<tr class="v128-un"><td>' + escapeHtml(u.employeeId) + '</td><td>' + escapeHtml(u.name) + wwdV129StoreBadge_(u, res.storeId) + wwdV133AttTitle_(u) + secTxt + '</td><td><span class="v128-un-tag">' + escapeHtml(wwdV126T_('未打卡', 'Not clocked in', 'Sin marcar')) + '</span></td><td>—</td><td>—</td></tr>' + wwdV154NoteRow_(u);
+    return '<tr class="v128-un"><td>' + escapeHtml(u.employeeId) + '</td><td>' + escapeHtml(u.name) + wwdV159NoteBox_(u) + wwdV129StoreBadge_(u, res.storeId) + wwdV133AttTitle_(u) + secTxt + '</td><td><span class="v128-un-tag">' + escapeHtml(wwdV126T_('未打卡', 'Not clocked in', 'Sin marcar')) + '</span></td><td>—</td><td>—</td></tr>';   /* v159 */
   }
   var un = res.unpunched || [];
   var v149Sec_ = wwdV126Mode_() === 'section';
@@ -25235,7 +25241,7 @@ function wwdV154Save_(){
 // 長按：pointerdown 後 550ms；移動超過 10px、捲動、放開、取消 → 取消。iOS：contextmenu 擋掉，不跳出選字。
 (function(){
   var LP_MS = 550, timer = null, startEl = null, sx = 0, sy = 0, fired = false;
-  function rowOf_(t){ var el = t && t.closest ? t.closest('tr.v154-att-row') : null; return el; }
+  function rowOf_(t){ if (t && t.closest && t.closest('.v159-note-btn, .v159-note-detail')) return null;   /* v159：Note 不算長按 */ var el = t && t.closest ? t.closest('tr.v154-att-row') : null; return el; }
   function cancel_(){ if (timer) { clearTimeout(timer); timer = null; } if (startEl) startEl.classList.remove('v154-pressing'); startEl = null; }
   document.addEventListener('pointerdown', function(e){
     var tr = rowOf_(e.target); if (!tr) return;
@@ -25251,6 +25257,51 @@ function wwdV154Save_(){
   document.addEventListener('click', function(e){ if (fired && rowOf_(e.target)) { fired = false; e.preventDefault(); e.stopPropagation(); } }, true);
 })();
 // =================== end v154 ===================
+
+// ===================== v159：出勤記錄查詢 — 修改／清除資訊收進員工名字後面的小「Note」盒，點開才顯示（Todd 2026-12-19 20:42 CST 電話）=====================
+// 內容與 v154 原本列在紀錄下方的紅字完全相同（由 ○○ 修改／由 ○○ 清除上班／清除下班（原 HH:MM）＋時間 CST）。只有有修改或清除資訊的列才有 Note。
+var wwdV159NoteSeq_ = 0;
+function wwdV159NoteParts_(r){
+  var parts = [];
+  if (!r) return parts;
+  if (r.editedBy) {
+    var txt = wwdV126T_('由 ' + r.editedBy + ' 修改', 'Edited by ' + r.editedBy, 'Modificado por ' + r.editedBy);
+    if (r.editedAt) txt += '（' + String(r.editedAt).slice(0, 16) + ' CST）';
+    parts.push(txt);
+  }
+  (r.clearedNotes || []).forEach(function(n){
+    var zh = '由 ' + n.by + (n.side === 'in' ? ' 清除上班' : ' 清除下班'), en = 'Clock-' + n.side + ' cleared by ' + n.by, es = (n.side === 'in' ? 'Entrada' : 'Salida') + ' borrada por ' + n.by;
+    var t = wwdV126T_(zh, en, es);
+    if (n.time) t += wwdV126T_('（原 ' + n.time + '）', ' (was ' + n.time + ')', ' (era ' + n.time + ')');
+    if (n.at) t += '（' + String(n.at).slice(0, 16) + ' CST）';
+    parts.push(t);
+  });
+  return parts;
+}
+function wwdV159NoteBox_(r){
+  try {
+    var parts = wwdV159NoteParts_(r);
+    if (!parts.length) return '';
+    var id = 'wwd-v159-note-' + (++wwdV159NoteSeq_);
+    return ' <button type="button" class="v159-note-btn" aria-expanded="false" aria-controls="' + id + '">Note</button>' +
+      '<span class="v159-note-detail v154-edited-by" id="' + id + '" hidden>' + parts.map(wwdV154Esc_).join('<br>') + '</span>';
+  } catch (e) { return ''; }
+}
+(function(){
+  var dn = null;
+  function noteBtn_(t){ return t && t.closest ? t.closest('.v159-note-btn') : null; }
+  document.addEventListener('click', function(e){
+    var b = noteBtn_(e.target); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var det = document.getElementById(b.getAttribute('aria-controls') || ''); if (!det) return;
+    var open = det.hidden;          // 目前關著 → 打開；目前開著 → 收起
+    det.hidden = !open;
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }, true);
+  // 在 Note 上長按不觸發該列的長按修改：先擋掉往上傳的 pointerdown
+  document.addEventListener('pointerdown', function(e){ if (noteBtn_(e.target) || (e.target && e.target.closest && e.target.closest('.v159-note-detail'))) e.stopPropagation(); }, false);
+})();
+// =================== end v159 ===================
 </script>
 <script>
 
