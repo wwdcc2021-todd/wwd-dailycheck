@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v171">
+<meta name="wwd-standalone" content="v172">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v171"></script>
+<script src="config.js?v=v172"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2377,7 +2377,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v171 · 2026-12-20 17:28 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v172 · 2026-12-20 17:51 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2427,7 +2427,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v171 · 2026-12-20 17:28 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v172 · 2026-12-20 17:51 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -17088,7 +17088,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v171';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v172';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -27044,6 +27044,7 @@ button.wwd-mt-stt-toggle-v165{display:inline-flex;align-items:center;margin:0 0 
     <div id="wwd-sch-rules-panel" class="wwd-sch-rules" hidden></div>
     <div id="wwd-sch-strip" class="wwd-sch-strip"></div>
     <div class="wwd-sch-legend">點一下格子切換：<b>休</b> → <b>整天</b> → <b>晚 16:00+</b> → 休；也可以直接按 休／整／晚。</div>
+    <div id="wwd-sch-base-warn" class="wwd-sch-base-warn" role="alert" hidden></div>   <!-- v172 -->
     <div id="wwd-sch-table-wrap" class="wwd-sch-table-wrap"></div>
   </div>
 </div>
@@ -27135,6 +27136,14 @@ table.wwd-sch-table tfoot td{background:#f7f9fb;font-size:12px}
 #wwd-schedule-screen table.wwd-sch-table thead .wwd-sch-badge{white-space:nowrap}
 #wwd-schedule-screen table.wwd-sch-table thead td.wwd-sch-rec{overflow:hidden;max-width:120px}
 /* ===== end v171 ===== */
+/* ===== v172（Todd 2026-12-20 17:31／17:45 CST）：前台最低人數底線＋忙日加人數 ===== */
+#wwd-schedule-screen .wwd-sch-cmp.below{background:#fadbd8;color:#922b21;font-weight:700}
+#wwd-schedule-screen .wwd-sch-cmp.low{background:#fdebd0;color:#9c640c}
+#wwd-schedule-screen .wwd-sch-cmp.meet{background:#d5f5e3;color:#196f3d}
+#wwd-schedule-screen .wwd-sch-base-tag{display:block;font-size:10px;line-height:1.2;color:#555;margin-top:1px;white-space:nowrap}
+#wwd-schedule-screen .wwd-sch-base-warn{margin:6px 0;padding:6px 10px;border:1px solid #e6b0aa;border-left:4px solid #c0392b;background:#fdedec;color:#922b21;border-radius:6px;font-size:13px;font-weight:600}
+#wwd-schedule-screen .wwd-sch-rules input.wwd-sch-base-inp{width:64px}
+/* ===== end v172 ===== */
 </style>
 <script>
 /* ===== v170：排班系統（002-17）===== */
@@ -27213,19 +27222,59 @@ function sch170CmpText_(n, rec){ return n + ' / ' + (rec == null ? '待補' : re
 
 /** v171：已排/建議，精簡斜線格式（例：5/7、0/待補）。 */
 function sch171Slash_(n, rec){ return n + '/' + (rec == null ? '待補' : rec); }
+/** v172：伺服器有回 staffing（底線）就用 v172 規則；沒有就沿用 v171 算法。 */
+function sch172Has_(day){ return !!(day && day.staffing && day.staffing.front && day.staffing.back); }
 function sch171DayInfo_(dep, day){
   var other = dep === 'front' ? 'back' : 'front';
   var busy = day.forecast_missing || !day.busy_level ? '' : day.busy_level;
   var mine = busy ? sch170Rule_(dep, busy) : null, oth = busy ? sch170Rule_(other, busy) : null;
   var c = sch170Count_(dep, day.date), o = sch170Count_(other, day.date);
-  return { busy: busy, mine: mine, c: c, o: o,
+  var info = { busy: busy, mine: mine, c: c, o: o, v172: false,
     rec: mine ? Number(mine.recommended_total) : null,
     recAll: (mine && oth) ? Number(mine.recommended_total) + Number(oth.recommended_total) : null };
+  if (sch172Has_(day)) {
+    var a = day.staffing[dep] || {}, b = day.staffing[other] || {};
+    info.v172 = true;
+    info.closed = busy === '公休';
+    info.missing = !busy;
+    info.base = a.base_min == null ? 0 : Number(a.base_min);
+    info.extra = a.extra_staff == null ? null : Number(a.extra_staff);
+    info.rec = a.recommended_staff == null ? null : Number(a.recommended_staff);
+    info.baseOther = b.base_min == null ? 0 : Number(b.base_min);
+    var rb = b.recommended_staff == null ? null : Number(b.recommended_staff);
+    info.recAll = (info.rec != null && rb != null) ? info.rec + rb : null;
+    info.baseAll = info.base + info.baseOther;
+  }
+  return info;
+}
+/** v172 顏色：紅＝低於底線；橘＝已達底線但低於建議；綠＝達到建議。 */
+function sch172CmpClass_(n, base, rec){
+  if (base != null && base > 0 && n < base) return 'below';
+  if (rec == null) return (base != null && base > 0) ? 'meet' : 'na';
+  if (n < rec) return 'low';
+  return 'meet';
+}
+function sch172Slash_(n, rec, base, missing){
+  if (missing && base > 0) return n + '/底' + base;   // v172：預估待補但底線仍適用 → 0/底7
+  if (rec == null) return n + '/' + (base > 0 ? '底' + base : '待補');
+  return n + '/' + rec;
+}
+function sch172Tag_(f, rec, base, extra){
+  if (!f.v172 || f.closed) return '';
+  if (base > 0 && rec != null && rec > base) return '<span class="wwd-sch-base-tag">底' + base + (extra != null && extra > 0 ? ' +' + extra : '') + '</span>';
+  if (base > 0 && f.missing) return '<span class="wwd-sch-base-tag">底線</span>';
+  return '';
 }
 /** v171：上方每日卡片改成一行圖例（每天的忙閒、建議人數、已排/建議移到表格固定表頭）。 */
 function sch170RenderStrip_(){
   var box = document.getElementById('wwd-sch-strip'); if (!box || !SCH170.data) return;
   var dep = SCH170.dept;
+  var v172 = ((SCH170.data && SCH170.data.days) || []).some(sch172Has_);
+  if (v172) {
+    box.innerHTML = '<span class="wwd-sch-leg"><b>建議人數</b>＝底線＋忙日加人數；<b>' + sch170DeptName_(dep) + '</b>、<b>全餐廳</b>＝已排/建議</span>'
+      + '<span class="wwd-sch-cmp below">低於底線</span><span class="wwd-sch-cmp low">已達底線，未達建議</span><span class="wwd-sch-cmp meet">達到建議</span><span class="wwd-sch-cmp na">待補</span>';
+    return;
+  }
   box.innerHTML = '<span class="wwd-sch-leg">表格上方：<b>建議人數</b>＝系統預估；<b>' + sch170DeptName_(dep) + '</b>、<b>全餐廳</b>＝已排/建議</span>'
     + '<span class="wwd-sch-cmp under">不足</span><span class="wwd-sch-cmp ok">剛好</span><span class="wwd-sch-cmp over">多排</span><span class="wwd-sch-cmp na">待補</span>';
 }
@@ -27246,8 +27295,13 @@ function sch170RenderTable_(){
     var tip = sch170Md_(day.date) + ' ' + (day.weekday_zh || '') + '：' + (busy || '預估待補');
     h += '<td class="wwd-sch-rec" data-date="' + day.date + '" title="' + sch170Esc_(tip) + '"><span class="wwd-sch-badge b-' + (busy || '待補') + '">' + (busy ? sch170Esc_(busy) : '待補') + '</span>';
     (day.events || []).forEach(function(ev){ h += ' <span class="wwd-sch-ev" title="' + sch170Esc_(ev.name) + '">' + sch170Esc_(ev.name) + '</span>'; });
+    if (f.v172) {
+      h += '<span class="rec' + (f.rec == null ? ' na' : '') + '">' + (f.missing && f.base > 0 ? '底' + f.base : (f.rec == null ? '待補' : f.rec)) + '</span>';
+      if (!f.closed && f.base > 0) h += '<span class="wwd-sch-base-tag">底' + f.base + (f.extra != null && f.extra > 0 && f.rec != null && f.rec > f.base ? ' +' + f.extra : '') + '</span>';
+    } else {
     h += '<span class="rec' + (f.rec == null ? ' na' : '') + '">' + (f.rec == null ? '待補' : f.rec) + '</span>';
-    if (dep === 'front' && f.mine) {
+    }
+    if (dep === 'front' && f.mine && !f.v172) {
       var rf = f.mine.recommended_full_day, re = f.mine.recommended_evening;
       if (rf != null && re != null) h += '<span class="sub">整' + Number(rf) + '/晚' + Number(re) + '</span>';
     }
@@ -27259,6 +27313,17 @@ function sch170RenderTable_(){
   var r4 = '<tr class="wwd-sch-hr-all"><th class="emp" scope="row">全餐廳<small>已排/建議</small></th>';
   days.forEach(function(day, i){
     var f = infos[i], c = f.c;
+    if (f.v172) {
+      var cls = sch172CmpClass_(c.total, f.base, f.rec);
+      var tip2 = sch170DeptName_(dep) + ' 已排 ' + c.total + ' / 建議 ' + (f.rec == null ? '待補' : f.rec) + (f.closed ? '' : '，最低底線 ' + f.base)
+        + (cls === 'below' ? '（低於最低底線）' : (cls === 'low' ? '（已達底線，忙日建議加人）' : ''));
+      var inner2 = '<span class="wwd-sch-cmp ' + cls + '">' + sch172Slash_(c.total, f.rec, f.base, f.missing) + '</span>' + sch172Tag_(f, f.rec, f.base, f.extra);
+      h += '<td class="wwd-sch-live" data-date="' + day.date + '" title="' + sch170Esc_(tip2) + '">' + inner2 + '</td>';
+      var all2 = c.total + f.o.total;
+      var clsA = sch172CmpClass_(all2, f.baseAll, f.recAll);
+      r4 += '<td class="wwd-sch-live-all" data-date="' + day.date + '" title="' + sch170Esc_('全餐廳 已排 ' + all2 + ' / 建議 ' + (f.recAll == null ? '待補' : f.recAll) + (f.closed ? '' : '，最低底線 ' + f.baseAll)) + '"><span class="wwd-sch-cmp ' + clsA + '">' + sch172Slash_(all2, f.recAll, f.baseAll, f.missing) + '</span></td>';
+      return;
+    }
     var tip = sch170DeptName_(dep) + ' 已排 ' + c.total + ' / 建議 ' + (f.rec == null ? '待補' : f.rec);
     var inner = '<span class="wwd-sch-cmp ' + sch170CmpClass_(c.total, f.rec) + '">' + sch171Slash_(c.total, f.rec) + '</span>';
     if (dep === 'front') {
@@ -27301,8 +27366,29 @@ function sch171FixHeadOffsets_(box){
     if (rows[i]) top += rows[i].getBoundingClientRect().height || rows[i].offsetHeight || 0;
   }
 }
+/** v172：本週目前部門有日期低於底線 → 非阻擋式警示（仍可儲存草稿）。 */
+function sch172UnderBase_(){
+  var dep = SCH170.dept, out = [];
+  if (!SCH170.data) return out;
+  (SCH170.data.days || []).forEach(function(day){
+    if (!sch172Has_(day)) return;
+    var f = sch171DayInfo_(dep, day);
+    if (f.base > 0 && f.c.total < f.base) out.push((day.weekday_zh || sch170Md_(day.date)) + ' ' + f.c.total + '/' + f.base);
+  });
+  return out;
+}
+function sch172WarnText_(){
+  var u = sch172UnderBase_();
+  return u.length ? ('以下日期' + sch170DeptName_(SCH170.dept) + '低於最低人數底線：' + u.join('、') + '（仍可先儲存草稿）') : '';
+}
+function sch172RenderWarn_(){
+  var el = document.getElementById('wwd-sch-base-warn'); if (!el) return;
+  var t = sch172WarnText_();
+  el.textContent = t ? '⚠ ' + t : '';
+  el.hidden = !t;
+}
 function sch170Render_(){
-  sch170RenderStrip_(); sch170RenderTable_();
+  sch170RenderStrip_(); sch170RenderTable_(); sch172RenderWarn_();
   var el = document.getElementById('wwd-sch-dirty'); if (el) el.hidden = !SCH170.dirty;
   if (SCH170.data) document.getElementById('wwd-sch-range').textContent = SCH170.data.week_start + ' ～ ' + SCH170.data.week_end;
 }
@@ -27357,7 +27443,8 @@ function sch170Save_(){
     if (!res || res.ok !== true) { sch170Msg_((res && (res.message || res.error)) || '儲存失敗', 'err'); return; }
     SCH170.data.schedules = res.all_rows || [];
     sch170BuildGrid_(); sch170Render_();
-    sch170Msg_('已儲存' + sch170DeptName_(SCH170.dept) + '班表（' + SCH170.data.week_start + ' 起這一週）', 'ok');
+    var warn172 = sch172WarnText_();
+    sch170Msg_('已儲存' + sch170DeptName_(SCH170.dept) + '班表（' + SCH170.data.week_start + ' 起這一週）' + (warn172 ? '。⚠ ' + warn172 : ''), warn172 ? 'err' : 'ok');
   }, function(err){ sch170Msg_((err && err.message) || '儲存失敗', 'err'); });
 }
 function sch170Copy_(){
@@ -27372,8 +27459,38 @@ function sch170Copy_(){
   }, function(err){ sch170Msg_((err && err.message) || '複製失敗', 'err'); });
 }
 
+/** v172：規則資料有底線欄位（weekday_base）才用新版規則設定。 */
+function sch172RulesV172_(dep){
+  var r = sch170Rule_(dep, '普通') || sch170Rule_(dep, '最忙');
+  return !!(r && r.weekday_base != null);
+}
+function sch172RenderRules_(p, dep){
+  var order = ['公休', '最淡', '偏淡', '普通', '次忙', '最忙'];
+  var base = sch170Rule_(dep, '普通') || {};
+  var dn = sch170DeptName_(dep);
+  var h = '<b>排班規則設定：' + dn + '（' + sch170Esc_(SCH170.data.store_name) + '）</b>';
+  h += '<div class="wwd-sch-base-row" style="margin:6px 0">最低人數底線：週一～週四 <input type="number" min="0" max="200" class="wwd-sch-base-inp" id="wwd-sch-base-weekday" value="' + (base.weekday_base == null ? 0 : base.weekday_base) + '"> 人　'
+    + '週五～週日 <input type="number" min="0" max="200" class="wwd-sch-base-inp" id="wwd-sch-base-weekend" value="' + (base.weekend_base == null ? 0 : base.weekend_base) + '"> 人</div>';
+  if (dep === 'front') {
+    h += '<div style="font-size:12px;color:#555">建議人數＝底線＋忙日加人數；公休為 0。</div><table><tr><th>忙閒</th><th>底線上加人數</th><th>版本</th></tr>';
+  } else {
+    h += '<div style="font-size:12px;color:#555">後廚：建議人數沿用各忙閒等級的建議總人數；若要改成「底線＋加人數」，請填「底線上加人數」（空白＝沿用建議總人數）。底線 0＝不設底線。</div>'
+      + '<table><tr><th>忙閒</th><th>建議總人數</th><th>底線上加人數</th><th>版本</th></tr>';
+  }
+  order.forEach(function(b){
+    var r = sch170Rule_(dep, b) || {};
+    h += '<tr data-busy="' + b + '"><td>' + b + '</td>';
+    if (dep === 'back') h += '<td><input type="number" min="0" max="200" data-k="recommended_total" value="' + (r.recommended_total == null ? '' : r.recommended_total) + '"></td>';
+    if (b === '公休') h += '<td>0（公休）</td>';
+    else h += '<td><input type="number" min="0" max="200" data-k="extra_staff" value="' + (r.extra_staff == null ? '' : r.extra_staff) + '"></td>';
+    h += '<td>' + sch170Esc_(r.rule_version || '') + '</td></tr>';
+  });
+  h += '</table><div style="margin-top:6px"><button type="button" class="pbtn wwd-sch-primary" id="wwd-sch-rules-save">儲存排班規則</button> <button type="button" class="pbtn" id="wwd-sch-rules-close">關閉</button></div>';
+  p.innerHTML = h; p.hidden = false;
+}
 function sch170RenderRules_(){
   var p = document.getElementById('wwd-sch-rules-panel'); if (!p || !SCH170.data) return;
+  if (sch172RulesV172_(SCH170.dept)) { sch172RenderRules_(p, SCH170.dept); return; }
   var dep = SCH170.dept, order = ['公休', '最淡', '偏淡', '普通', '次忙', '最忙'];
   var h = '<b>調整' + sch170DeptName_(dep) + '建議人數（' + sch170Esc_(SCH170.data.store_name) + '）</b><table><tr><th>忙閒</th><th>建議總人數</th>' + (dep === 'front' ? '<th>整天</th><th>晚班 16:00+</th>' : '') + '<th>版本</th></tr>';
   order.forEach(function(b){
@@ -27393,11 +27510,28 @@ function sch170SaveRules_(){
     Array.prototype.forEach.call(tr.querySelectorAll('input[data-k]'), function(inp){ if (inp.value !== '') r[inp.getAttribute('data-k')] = Number(inp.value); });
     rules.push(r);
   });
-  sch170Msg_('儲存建議人數中…');
+  var v172 = sch172RulesV172_(SCH170.dept);
+  if (v172) {
+    var bw = p.querySelector('#wwd-sch-base-weekday'), be = p.querySelector('#wwd-sch-base-weekend');
+    rules.forEach(function(r){
+      if (bw && bw.value !== '') r.weekday_base = Number(bw.value);
+      if (be && be.value !== '') r.weekend_base = Number(be.value);
+      if (r.busy_level === '公休') r.extra_staff = 0;
+    });
+  }
+  sch170Msg_(v172 ? '儲存排班規則中…' : '儲存建議人數中…');
   runServer_('saveStaffingRulesV170', [wwdToken, { storeId: SCH170.store, department: SCH170.dept, rules: rules }], function(res){
     if (!res || res.ok !== true) { sch170Msg_((res && (res.message || res.error)) || '儲存失敗', 'err'); return; }
     var keep = (SCH170.data.rules || []).filter(function(r){ return r.department !== SCH170.dept; });
     SCH170.data.rules = keep.concat(res.rules || []);
+    if (v172) {
+      // 重新讀取本週，讓每天的底線／建議人數依新規則重算
+      sch170RenderRules_();
+      if (SCH170.dirty) { sch170Render_(); sch170Msg_('已儲存排班規則。班表有未儲存的變更，儲存或重新讀取後會套用新規則', 'ok'); return; }
+      sch170Load_(SCH170.week);
+      sch170Msg_('已儲存排班規則', 'ok');
+      return;
+    }
     sch170RenderRules_(); sch170Render_();
     sch170Msg_('已儲存建議人數', 'ok');
   }, function(err){ sch170Msg_((err && err.message) || '儲存失敗', 'err'); });
