@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v165">
+<meta name="wwd-standalone" content="v166">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v165"></script>
+<script src="config.js?v=v166"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2376,7 +2376,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v165 · 2026-12-20 12:11 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v166 · 2026-12-20 13:27 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2426,7 +2426,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v165 · 2026-12-20 12:11 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v166 · 2026-12-20 13:27 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -3830,6 +3830,8 @@ function applySessionHomeItems_(res){
   if (res && res.homeItems && res.homeItems.length) wwdHomeItems_ = res.homeItems.slice();
   else wwdHomeItems_ = null;
   wwdPermAllowed_ = (res && Array.isArray(res.permAllowed)) ? res.permAllowed.slice() : null;   // v110
+  wwdV166AttOverviewOnly_ = !!(res && res.attendanceOverviewOnly === true);   // v166b
+  try { if (typeof wwdV166SyncMode_ === 'function') wwdV166SyncMode_(); } catch (eV166) {}
   wwdPermHidden_ = (res && Array.isArray(res.permHidden)) ? res.permHidden.slice() : null;   // v161
   try { if (typeof wwdMtResumeOnce_ === 'function') wwdMtResumeOnce_(); } catch (eR) {}   // v70：打開 app 時補完上次沒做完的會議
 }
@@ -17072,7 +17074,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v165';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v166';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -24083,9 +24085,19 @@ function wwdV121Render_(res){
   if (!res) {
     tb.innerHTML = ''; table.hidden = true;
     var v149BoxN_ = document.getElementById('wwd-v149-depts'); if (v149BoxN_) { v149BoxN_.innerHTML = ''; v149BoxN_.hidden = true; }   // v149
+    if (wwdV166OverviewOnly_()) { var v166BoxN_ = document.getElementById('wwd-v153-stores'); if (v166BoxN_) { v166BoxN_.innerHTML = ''; v166BoxN_.hidden = true; } }   // v166b
     if (unTb) { unTb.innerHTML = ''; unTable.hidden = true; }
     [inHead, inEmpty, unHead, unEmpty].forEach(function(el){ if (el && el !== inHead && el !== unHead) el.hidden = true; });
     if (upd) upd.textContent = '';
+    return;
+  }
+  if (res.attendanceOverviewOnly === true || res.attendanceOverviewOnly === false) wwdV166AttOverviewOnly_ = res.attendanceOverviewOnly;   // v166b：以伺服器查詢回應為準
+  wwdV166SyncMode_();
+  if (wwdV166OverviewOnly_()) {   // v166b：只畫全店總覽
+    wwdV166RenderOverview_(res);
+    [inHead, inEmpty, unHead, unEmpty].forEach(function(el){ if (el) el.hidden = true; });
+    if (unTb) { unTb.innerHTML = ''; unTable.hidden = true; }
+    if (upd) upd.textContent = res.updatedAt ? ('上次更新 ' + res.updatedAt) : '';
     return;
   }
   var rows = (res.rows || []).slice(), h = '';
@@ -24260,8 +24272,11 @@ function wwdV149LoadAll_(seq, date, stale){
     if (failed) { wwdV121Render_(null); wwdCiSetStatus_('wwd-v121-status', failed, false); return; }
     var a = got.plano, b = got.lewisville;
     wwdCiSetStatus_('wwd-v121-status', '', true);
+    var ov166_ = !!(a.attendanceOverviewOnly || b.attendanceOverviewOnly);   // v166b
     wwdV121Render_({ ok: true, storeId: 'all', date: a.date || b.date, rows: (a.rows || []).concat(b.rows || []), unpunched: (a.unpunched || []).concat(b.unpunched || []),
-      updatedAt: a.updatedAt || b.updatedAt, stores: ['plano', 'lewisville'] });
+      updatedAt: a.updatedAt || b.updatedAt, stores: ['plano', 'lewisville'],
+      attendanceOverviewOnly: ov166_,
+      storeOverviews: ov166_ ? [{ storeId: 'plano', overview: a.overview || null }, { storeId: 'lewisville', overview: b.overview || null }] : null });
   }
   ids.forEach(function(sid){
     runServer_('listAttendanceRecordsV121', [wwdToken, { storeId: sid, date: date }], function(res){
@@ -24275,6 +24290,48 @@ function wwdV149LoadAll_(seq, date, stale){
   });
 }
 // =================== end v149 ===================
+
+// ===================== v166b：例外開通的出勤記錄查詢 → 只顯示整個餐館 check in／check out 總覽（Todd 2026-12-20 13:24 CST 電話）=====================
+//   伺服器登入／checkSession 回 attendanceOverviewOnly＝true（只因 dc_accounts.exception_pages 才有 002-15，例如 Julio）時：
+//   只畫每店一個總覽區塊（店名＋應到／實到／遲到／早退／未打卡），不是按鈕、不能展開；不產生店內員工列、部門區塊、部門資訊；
+//   「顯示方式」（依時間／依部門）隱藏。伺服器對這類帳號也不回個人列與未打卡名單，直接呼叫也拿不到部門或個人明細。
+//   attendanceOverviewOnly 不是 true 的帳號：完全照原本行為。
+var wwdV166AttOverviewOnly_ = false;
+function wwdV166OverviewOnly_(){ return wwdV166AttOverviewOnly_ === true; }
+function wwdV166SyncMode_(){
+  var on = wwdV166OverviewOnly_();
+  var m = document.getElementById('wwd-v126-mode');
+  var lab = document.querySelector('label[for="wwd-v126-mode"]');
+  if (m) { if (m.hidden !== on) m.hidden = on; m.disabled = on; }
+  if (lab && lab.hidden !== on) lab.hidden = on;
+}
+function wwdV166RenderOverview_(res){
+  var box = wwdV153Box_();
+  var tb = document.getElementById('wwd-v121-tbody'), table = document.getElementById('wwd-v121-table');
+  if (tb) tb.innerHTML = '';
+  if (table) table.hidden = true;
+  var old = document.getElementById('wwd-v149-depts'); if (old) { old.innerHTML = ''; old.hidden = true; }
+  if (!box) return;
+  var list;
+  if (res.storeOverviews && res.storeOverviews.length) list = res.storeOverviews;
+  else {
+    var sid = res.storeId;
+    if (wwdV153IsMulti_(sid)) sid = wwdV153StoreOf_(null, res);
+    list = [{ storeId: sid, overview: res.overview || null }];
+  }
+  var h = '';
+  list.forEach(function(g){
+    var ov = g.overview || { total: 0, arrived: 0, late: 0, early: 0, unpunched: 0 };
+    h += '<div class="v149-store v153-store v166-overview-only" data-v166-overview="' + escapeHtml(String(g.storeId || '')) + '">';
+    h += '<div class="v149-store-head v153-store-head v166-overview-head">';
+    h += '<span class="v149-store-top"><span class="v149-store-name">' + escapeHtml(wwdV153StoreLabel_(g.storeId)) + '</span></span>';
+    h += wwdV149Chips_(ov);
+    h += '</div></div>';
+  });
+  box.innerHTML = h;
+  box.hidden = false;
+}
+// =================== end v166b ===================
 
 </script>
 <script>
