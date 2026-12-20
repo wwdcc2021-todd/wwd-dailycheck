@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v162">
+<meta name="wwd-standalone" content="v163">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v162"></script>
+<script src="config.js?v=v163"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2376,7 +2376,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v162 · 2026-12-20 00:45 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v163 · 2026-12-20 01:55 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2426,7 +2426,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v162 · 2026-12-20 00:45 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v163 · 2026-12-20 01:55 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -13464,13 +13464,21 @@ function wwdAuditCheckType_(id){
 
 function wwdAuditCheckTypesForSession_(){
   var all = WWD_AUDIT_CHECK_TYPES_;
-  if (!isSupervisorRole_()) return all.slice();
-  var out = [];
-  for (var i = 0; i < WWD_SUPERVISOR_AUDIT_CHECK_TYPE_IDS.length; i++) {
-    var id = WWD_SUPERVISOR_AUDIT_CHECK_TYPE_IDS[i];
-    for (var j = 0; j < all.length; j++) if (all[j].id === id) { out.push(all[j]); break; }
+  var base;
+  if (!isSupervisorRole_()) base = all.slice();
+  else {
+    var out = [];
+    for (var i = 0; i < WWD_SUPERVISOR_AUDIT_CHECK_TYPE_IDS.length; i++) {
+      var id = WWD_SUPERVISOR_AUDIT_CHECK_TYPE_IDS[i];
+      for (var j = 0; j < all.length; j++) if (all[j].id === id) { out.push(all[j]); break; }
+    }
+    base = out.length ? out : all.slice();
   }
-  return out.length ? out : all.slice();
+  return base.filter(function(t){ return t.id !== 'closing_audit' || wwdClosingAuditAllowedV163_(); });   // v163
+}
+/* v163（Todd 2026-12-20 電話）：「晚上結帳稽核」類別只給權重 999。只看伺服器依 function_permissions 002-16 算出的 permAllowed 清單，不看角色名；清單沒有（權重表讀不到）→ 不顯示。 */
+function wwdClosingAuditAllowedV163_(){
+  return Array.isArray(wwdPermAllowed_) && wwdPermAllowed_.indexOf('closing_audit') >= 0;
 }
 
 function raYmKey_(y, m){
@@ -13884,6 +13892,7 @@ function loadRestaurantAuditList_(){
     });
     return;
   }
+  if (collection === 'closing_audit' && !wwdClosingAuditAllowedV163_()) { setRestaurantAuditCollection_('all'); loadRestaurantAuditList_(); return; }   // v163：沒有權限 → 不讀
   if (collection === 'closing_audit') {   // v162：晚上結帳稽核（nightly_closing ＋ /audit/cash_list）
     runServer_('getClosingAuditListV162', [wwdToken, storeVal, range.start, range.end], function(res){
       if (!res || res.ok === false) {
@@ -13947,7 +13956,7 @@ function loadRestaurantAuditAllV98_(storeVal, range){
   try { poAuditFlush_(); } catch (e0b) {}   // v99
   try { xlbAuditFlush_(); } catch (e1) {}
   var seq = ++wwdRaLoadSeqV98_;
-  var jobs = WWD_RA_ALL_JOBS_V98_;
+  var jobs = WWD_RA_ALL_JOBS_V98_.filter(function(job){ return job.kind !== 'closing_audit' || wwdClosingAuditAllowedV163_(); });   // v163
   var left = jobs.length, merged = [], failed = [], lastErr = '';
   function done(){
     if (seq !== wwdRaLoadSeqV98_) return;
