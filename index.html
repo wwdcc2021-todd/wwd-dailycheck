@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v156">
+<meta name="wwd-standalone" content="v157">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v156"></script>
+<script src="config.js?v=v157"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2189,7 +2189,7 @@ tr.v154-edit-note td{border-bottom:1px solid #e3e8ee;padding:0 6px 5px;color:#dc
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v156 · 2026-12-19 17:00 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v157 · 2026-12-19 19:00 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2239,7 +2239,7 @@ tr.v154-edit-note td{border-bottom:1px solid #e3e8ee;padding:0 6px 5px;color:#dc
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v156 · 2026-12-19 17:00 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v157 · 2026-12-19 19:00 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -16856,7 +16856,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v156';   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v157';   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -25279,7 +25279,7 @@ function wwdV155Label_(s, kind){
   return s.shortName || s.name || s.id;
 }
 function wwdV155IsStoreOption_(v){
-  if (!v || v === 'all') return false;
+  if (!v || v === 'all' || v === 'stores' || v === 'v153choose') return false;   // v157：「各店分開」「請選擇店別」不是店，不能刪
   return true;
 }
 function wwdV155SyncSelect_(sel, kind){
