@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v163">
+<meta name="wwd-standalone" content="v164">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v163"></script>
+<script src="config.js?v=v164"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2376,7 +2376,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v163 · 2026-12-20 01:55 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v164 · 2026-12-20 11:50 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2426,7 +2426,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v163 · 2026-12-20 01:55 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v164 · 2026-12-20 11:50 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -17072,7 +17072,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v161';   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v164';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -20321,26 +20321,75 @@ function wwdMtNewSeg_(rec, n){
     var item = { kind: 'chunk', segment: n, seq: seg.seq, blob: ev.data, elapsedMs: Date.now() - rec.startedAt, mime: seg.mime };
     S.sent[n + '-' + seg.seq] = item; S.queue.push(item); wwdMtPump_();
   };
-  seg.stopped = new Promise(function(res){
-    mr.onstop = function(){
-      if (!seg.endMs) seg.endMs = Date.now() - rec.startedAt;
-      // 這段的最後一個小檔（dataavailable）一定在 stop 之前送進佇列 → 接著排「存成一段音檔」
-      if (!rec.aborted && seg.seq > 0) {
-        S.queue.push({ kind: 'seg', segment: n, lastSeq: seg.seq, startMs: seg.startMs, durationMs: Math.max(0, seg.endMs - seg.startMs), isFinal: seg.isFinal || n >= wwdMtMaxSegs_() });
-        wwdMtPump_();
-      }
-      res();
-    };
-  });
+  // v164：seg.stopped 最多只 resolve 一次；onerror 或錄音器已經 inactive 時也能結束等待，不會永遠卡住
+  var settledV164 = false, resolveV164 = null;
+  seg.stopped = new Promise(function(res){ resolveV164 = res; });
+  var resolveStopped = function(){ if (settledV164) return; settledV164 = true; resolveV164(); };
+  seg.forceResolve = resolveStopped;
+  var queueSegSaveV164_ = function(){
+    if (seg.segQueued) return; seg.segQueued = true;
+    // 這段的最後一個小檔（dataavailable）一定在 stop 之前送進佇列 → 接著排「存成一段音檔」
+    if (!rec.aborted && seg.seq > 0) {
+      S.queue.push({ kind: 'seg', segment: n, lastSeq: seg.seq, startMs: seg.startMs, durationMs: Math.max(0, seg.endMs - seg.startMs), isFinal: seg.isFinal || n >= wwdMtMaxSegs_() });
+      wwdMtPump_();
+    }
+  };
+  seg.queueSegSave = queueSegSaveV164_;
+  mr.onstop = function(){
+    if (!seg.endMs) seg.endMs = Date.now() - rec.startedAt;
+    queueSegSaveV164_();
+    resolveStopped();
+  };
+  mr.onerror = function(ev){
+    var er = ev && ev.error;
+    try { console.warn('meeting recorder error (segment ' + n + ')', er || ev); } catch (eW) {}
+    try { wwdMtDiag_('recorder_error', { segment: n, error: (er && er.name) || 'Error', message: String((er && er.message) || '').slice(0, 180) }); } catch (eD) {}
+    if (!seg.endMs) seg.endMs = Date.now() - rec.startedAt;
+    if (!mr || mr.state === 'inactive') queueSegSaveV164_();
+    resolveStopped();
+  };
   mr.start(rec.chunkMs);
   rec.segs.push(seg); rec.cur = seg;
   return seg;
 }
 /** 換段：新的先開始錄，舊的才停 → 兩段之間沒有空白（最多重疊幾百毫秒）。新的開不起來就讓舊的繼續錄、5 秒後再試（錄音不中斷）。 */
+/** v164：iPhone／iPad Safari（audio/mp4）同一個麥克風串流不能同時跑兩個 MediaRecorder → 先停舊的，等它停好再開新的。 */
+function wwdMtSerialRolloverV164_(rec){
+  try {
+    var m = String(rec.mime || rec.mimeWanted || (rec.cur && rec.cur.mime) || '');
+    if (/audio\/(mp4|aac|x-m4a)/i.test(m)) return true;
+    var ua = String((typeof navigator !== 'undefined' && navigator.userAgent) || '');
+    if (/iPhone|iPad|iPod/i.test(ua)) return true;
+    if (/Macintosh/i.test(ua) && typeof navigator !== 'undefined' && navigator.maxTouchPoints > 1) return true;   // iPadOS 桌面版 UA
+  } catch (e) {}
+  return false;
+}
 function wwdMtRollover_(rec){
+  var S = wwdMt_;
   var old = rec.cur;
   if (!old || rec.state !== 'recording' || rec.rolling) return;
   rec.rolling = true;
+  if (wwdMtSerialRolloverV164_(rec)) {
+    old.endMs = Date.now() - rec.startedAt;
+    try {
+      if (old.mr && old.mr.state !== 'inactive') old.mr.stop();
+      else if (typeof old.forceResolve === 'function') old.forceResolve();
+    } catch (e0) { if (typeof old.forceResolve === 'function') old.forceResolve(); }
+    var waitOld = (old.stopped && typeof old.stopped.then === 'function') ? old.stopped : Promise.resolve();
+    Promise.race([waitOld, new Promise(function(res){ setTimeout(res, 1500); })]).then(function(){
+      // 等舊段期間使用者按了「結束錄音」或錄音已停止 → 不再開新的一段
+      if (rec.state !== 'recording' || rec.aborted || S.ending || rec.cur !== old) { rec.rolling = false; return; }
+      try { wwdMtNewSeg_(rec, old.n + 1); }
+      catch (e1) {
+        rec.rolling = false; rec.rollRetryAt = Date.now() + 5000;
+        wwdMtDiag_('segment_rollover_failed', { error: (e1 && e1.name) || 'Error', message: String((e1 && e1.message) || '').slice(0, 180), serial: true });
+        return;
+      }
+      rec.rolling = false;
+      wwdMtPaintUpload_();
+    }, function(){ rec.rolling = false; });
+    return;
+  }
   try { wwdMtNewSeg_(rec, old.n + 1); }
   catch (e) {
     rec.rolling = false; rec.cur = old; rec.rollRetryAt = Date.now() + 5000;
@@ -20376,8 +20425,22 @@ function wwdMtStopRec_(rec){
   rec.endedMs = Math.min(Date.now() - rec.startedAt, rec.maxMs || Infinity); rec.state = 'stopping';
   clearInterval(rec.tick);
   var cur = rec.cur;
-  if (cur) { cur.isFinal = true; if (!cur.endMs) cur.endMs = rec.endedMs; try { if (cur.mr && cur.mr.state !== 'inactive') cur.mr.stop(); } catch (e) {} }
-  return Promise.all((rec.segs || []).map(function(g){ return g.stopped; })).then(function(){
+  if (cur) { cur.isFinal = true; if (!cur.endMs) cur.endMs = rec.endedMs; }
+  // v164：每一段都處理；已經 inactive 或 stop() 丟錯的段直接結束等待，不再死等 onstop
+  (rec.segs || []).forEach(function(g){
+    var fr = function(){ if (typeof g.forceResolve === 'function') g.forceResolve(); };
+    if (g.mr && g.mr.state !== 'inactive') {
+      try { g.mr.stop(); } catch (e) { fr(); }
+    } else {
+      if (typeof g.queueSegSave === 'function') { try { g.queueSegSave(); } catch (eQ) {} }
+      fr();
+    }
+  });
+  // v164：最多等 3 秒，之後一律關掉麥克風並繼續往下（wwdMtEnd_ 一定會走到 wwdMtFinish_）
+  var allStopped = Promise.all((rec.segs || []).map(function(g){ return g.stopped || Promise.resolve(); }));
+  var hardTimeout = new Promise(function(res){ setTimeout(function(){ res('timeout'); }, 3000); });
+  return Promise.race([allStopped, hardTimeout]).then(function(why){
+    if (why === 'timeout') { try { wwdMtDiag_('stop_recording_timeout', { segments: (rec.segs || []).length }); } catch (eT) {} }
     rec.state = 'stopped';
     if (rec.meter) rec.meter.stop();
     if (rec.stream) rec.stream.getTracks().forEach(function(t){ try { t.stop(); } catch (e) {} });
@@ -24683,6 +24746,8 @@ function wwdCheckAppUpdateV151_(initial){
       done();
       if (!(data && data.version && typeof data.version === 'string')) return;
       if (data.version === WWD_CLIENT_VERSION_V112) return;   // 已是最新
+      // v164：會議錄音中、結束中或音檔上傳中不自動重整（重整會清掉還沒上傳的錄音，也會閃一下登入頁）
+      if (typeof wwdMt_ !== 'undefined' && wwdMt_ && (wwdMt_.rec || wwdMt_.ending || wwdMt_.creating || wwdMt_.uploading || (wwdMt_.queue && wwdMt_.queue.length > 0))) return;
       var g = wwdV151ReadGuard_(), t = Date.now();
       if (g && g.v === data.version && typeof g.t === 'number' && t - g.t >= 0 && t - g.t < WWD_V151_LOOP_GUARD_MS) return;   // 60 秒內已為這個版本重整過 → 不再重整，避免無限循環
       wwdV151WriteGuard_(data.version);
