@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v180">
+<meta name="wwd-standalone" content="v181">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v180"></script>
+<script src="config.js?v=v181"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2387,11 +2387,14 @@ button.wwd-v160-item{cursor:pointer}
 .wwd-nc-note-panel[hidden]{display:none!important}
 .wwd-nc-note-panel .wwd-nc-note-line{margin:0 0 4px}
 .wwd-nc-note-panel .wwd-nc-note-line:last-child{margin:0}
+.wwd-nc-row-indent1{padding-left:24px}   /* v181：G、H 兩列縮排 1 tab（Todd 2026-12-21） */
+.wwd-nc-note-indent1{margin-left:24px}
+.wwd-nc-label-titleline{display:inline-flex;align-items:center;flex-wrap:wrap}   /* v181：列標題後接 [註解] 小按鈕 */
 /* ---- end v175 css ---- */
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v180 · 2026-12-20 23:52 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v181 · 2026-12-21 00:06 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2441,7 +2444,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v180 · 2026-12-20 23:52 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v181 · 2026-12-21 00:06 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -3203,14 +3206,20 @@ button.wwd-v160-item{cursor:pointer}
       </div>
       <div class="wwd-nc-row"><span class="wwd-nc-label">A. Credit Tips</span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-cc-tips" aria-label="Credit Tips" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-cc-tips" hidden></span></span></div>
       <div class="wwd-nc-row" id="wwd-nc-row-online-togo-tips"><span class="wwd-nc-label">B. Online + To Go Tips</span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-online-togo-tips" aria-label="Online + To Go Tips" value=""></span><span class="wwd-nc-field-tag" data-for="wwd-nc-online-togo-tips" hidden></span></span></div>
-      <div class="wwd-nc-row" id="wwd-nc-row-dinein-cc-tips"><span class="wwd-nc-label">C. Dine-in Credit Tips</span><span class="wwd-nc-computed" id="wwd-nc-dinein-cc-tips">$0.00</span></div>
+      <div class="wwd-nc-row" id="wwd-nc-row-dinein-cc-tips"><span class="wwd-nc-label"><span class="wwd-nc-label-titleline">C. Dine-in Credit Tips<button type="button" class="wwd-nc-note-pill" data-nc-note="row-c" aria-expanded="false" aria-controls="wwd-nc-note-row-c" data-i18n-en="[Note]" data-i18n-es="[Nota]">[註解]</button></span></span><span class="wwd-nc-computed" id="wwd-nc-dinein-cc-tips">$0.00</span></div>
+      <div class="wwd-nc-note-panel" id="wwd-nc-note-row-c" hidden><p class="wwd-nc-note-line" data-i18n-en="C = A − B" data-i18n-es="C = A − B">C = A − B</p></div>
       <div class="wwd-nc-row" id="wwd-nc-row-cashier-cash-tips"><span class="wwd-nc-label">D. Cash Tips</span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-cashier-cash-tips" aria-label="Cash Tips" value=""></span><span class="wwd-nc-field-tag" data-for="wwd-nc-cashier-cash-tips" hidden></span></span></div>
-      <div class="wwd-nc-row" id="wwd-nc-row-dinein-cc-after-fee"><span class="wwd-nc-label" data-i18n-en="E. Dine-in Credit Tips (After 4% Fee)" data-i18n-es="E. Propinas tarjeta salón (menos 4%)">E. Dine-in Credit Tips（扣 4% 手續費後）</span><span class="wwd-nc-computed" id="wwd-nc-dinein-cc-after-fee">$0.00</span></div>
-      <div class="wwd-nc-row" id="wwd-nc-row-online-togo-after-fee"><span class="wwd-nc-label" data-i18n-en="F. Online + To Go Tips (After 4% Fee)" data-i18n-es="F. Propinas Online + To Go (menos 4%)">F. Online + To Go Tips（扣 4% 手續費後）</span><span class="wwd-nc-computed" id="wwd-nc-online-togo-after-fee">$0.00</span></div>
-      <div class="wwd-nc-row" id="wwd-nc-row-formula-1"><span class="wwd-nc-label" data-i18n-en="G. Formula 1" data-i18n-es="G. Fórmula 1">G. 計算式 1</span><span class="wwd-nc-computed" id="wwd-nc-formula-1">$0.00</span></div>
-      <div class="wwd-nc-row" id="wwd-nc-row-formula-2"><span class="wwd-nc-label" data-i18n-en="H. Formula 2" data-i18n-es="H. Fórmula 2">H. 計算式 2</span><span class="wwd-nc-computed" id="wwd-nc-formula-2">$0.00</span></div>
+      <div class="wwd-nc-row" id="wwd-nc-row-dinein-cc-after-fee"><span class="wwd-nc-label"><span class="wwd-nc-label-titleline"><span data-i18n-en="E. Dine-in Credit Tips (After 4% Fee)" data-i18n-es="E. Propinas tarjeta salón (menos 4%)">E. Dine-in Credit Tips（扣 4% 手續費後）</span><button type="button" class="wwd-nc-note-pill" data-nc-note="row-e" aria-expanded="false" aria-controls="wwd-nc-note-row-e" data-i18n-en="[Note]" data-i18n-es="[Nota]">[註解]</button></span></span><span class="wwd-nc-computed" id="wwd-nc-dinein-cc-after-fee">$0.00</span></div>
+      <div class="wwd-nc-note-panel" id="wwd-nc-note-row-e" hidden><p class="wwd-nc-note-line" data-i18n-en="C minus 4% fee" data-i18n-es="C menos 4% de comisión">C 減掉 4% 手續費</p></div>
+      <div class="wwd-nc-row" id="wwd-nc-row-online-togo-after-fee"><span class="wwd-nc-label"><span class="wwd-nc-label-titleline"><span data-i18n-en="F. Online + To Go Tips (After 4% Fee)" data-i18n-es="F. Propinas Online + To Go (menos 4%)">F. Online + To Go Tips（扣 4% 手續費後）</span><button type="button" class="wwd-nc-note-pill" data-nc-note="row-f" aria-expanded="false" aria-controls="wwd-nc-note-row-f" data-i18n-en="[Note]" data-i18n-es="[Nota]">[註解]</button></span></span><span class="wwd-nc-computed" id="wwd-nc-online-togo-after-fee">$0.00</span></div>
+      <div class="wwd-nc-note-panel" id="wwd-nc-note-row-f" hidden><p class="wwd-nc-note-line" data-i18n-en="B minus 4% fee" data-i18n-es="B menos 4% de comisión">B 減掉 4% 手續費</p></div>
+      <div class="wwd-nc-row wwd-nc-row-indent1" id="wwd-nc-row-formula-1"><span class="wwd-nc-label"><span class="wwd-nc-label-titleline"><span data-i18n-en="G. Formula 1" data-i18n-es="G. Fórmula 1">G. 計算式 1</span><button type="button" class="wwd-nc-note-pill" data-nc-note="row-g" aria-expanded="false" aria-controls="wwd-nc-note-row-g" data-i18n-en="[Note]" data-i18n-es="[Nota]">[註解]</button></span></span><span class="wwd-nc-computed" id="wwd-nc-formula-1">$0.00</span></div>
+      <div class="wwd-nc-note-panel wwd-nc-note-indent1" id="wwd-nc-note-row-g" hidden><p class="wwd-nc-note-line" data-i18n-en="E + D (Cash Tips)" data-i18n-es="E + D (Propinas en efectivo)">E ＋ D 現金小費</p></div>
+      <div class="wwd-nc-row wwd-nc-row-indent1" id="wwd-nc-row-formula-2"><span class="wwd-nc-label"><span class="wwd-nc-label-titleline"><span data-i18n-en="H. Formula 2" data-i18n-es="H. Fórmula 2">H. 計算式 2</span><button type="button" class="wwd-nc-note-pill" data-nc-note="row-h" aria-expanded="false" aria-controls="wwd-nc-note-row-h" data-i18n-en="[Note]" data-i18n-es="[Nota]">[註解]</button></span></span><span class="wwd-nc-computed" id="wwd-nc-formula-2">$0.00</span></div>
+      <div class="wwd-nc-note-panel wwd-nc-note-indent1" id="wwd-nc-note-row-h" hidden><p class="wwd-nc-note-line" data-i18n-en="G minus 10% support tip (= I)" data-i18n-es="G menos 10% de propina de support (= I)">G 減掉 10% 的 support 小費，等於 I</p></div>
       <div class="wwd-nc-row" id="wwd-nc-row-formula-1-support"><span class="wwd-nc-label" data-i18n-en="I. Support Staff Tips (10%)" data-i18n-es="I. Propinas Support Staff (10%)">I. Support staff 小費（10%）</span><span class="wwd-nc-computed" id="wwd-nc-formula-1-support">$0.00</span></div>
-      <div class="wwd-nc-row"><span class="wwd-nc-label" data-i18n-en="J. Credit card fee (Dine-in Credit Tips × 4% + Online + To Go Tips × 4%)" data-i18n-es="J. Credit card fee (Propinas tarjeta salón × 4% + Propinas Online + To Go × 4%)">J. Credit card fee（Dine-in Credit Tips × 4% ＋ Online + To Go Tips × 4%）</span><span class="wwd-nc-computed" id="wwd-nc-cc-fee">$0.00</span></div>
+      <div class="wwd-nc-row" id="wwd-nc-row-cc-fee"><span class="wwd-nc-label"><span class="wwd-nc-label-titleline">J. Credit card fee<button type="button" class="wwd-nc-note-pill" data-nc-note="row-j" aria-expanded="false" aria-controls="wwd-nc-note-row-j" data-i18n-en="[Note]" data-i18n-es="[Nota]">[註解]</button></span></span><span class="wwd-nc-computed" id="wwd-nc-cc-fee">$0.00</span></div>
+      <div class="wwd-nc-note-panel" id="wwd-nc-note-row-j" hidden><p class="wwd-nc-note-line" data-i18n-en="C × 4% + B × 4%" data-i18n-es="C × 4% + B × 4%">C × 4% ＋ B × 4%</p></div>
       <div class="wwd-nc-row" id="wwd-nc-row-waiter-togo-share"><span class="wwd-nc-label" data-i18n-en="K. Waiter To Go Share (50%)" data-i18n-es="K. Parte de meseros To Go (50%)">K. Waiter 分 To Go</span><span class="wwd-nc-computed" id="wwd-nc-waiter-togo-share">$0.00</span></div>
       <div class="wwd-nc-row" id="wwd-nc-row-online-support"><span class="wwd-nc-label" data-i18n-en="L. Total Tip Split" data-i18n-es="L. Total de reparto">L. 分潤總和</span><span class="wwd-nc-computed" id="wwd-nc-online-support">$0.00</span></div>
       <button type="button" class="wwd-nc-pick-servers" id="wwd-nc-pick-servers" data-i18n-en="Choose today's tip-share servers" data-i18n-es="Elegir los meseros del reparto de hoy">選擇今日分潤服務生</button>
@@ -17254,7 +17263,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v180';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v181';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
