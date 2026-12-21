@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v172">
+<meta name="wwd-standalone" content="v173">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v172"></script>
+<script src="config.js?v=v173"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2377,7 +2377,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v172 · 2026-12-20 17:51 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v173 · 2026-12-20 20:41 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2427,7 +2427,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v172 · 2026-12-20 17:51 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v173 · 2026-12-20 20:41 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -17088,7 +17088,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v172';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v173';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -27015,11 +27015,20 @@ button.wwd-mt-stt-toggle-v165{display:inline-flex;align-items:center;margin:0 0 
   <div class="wwd-sticky-bar">
     <header class="wwd-check-header">
     <div class="wwd-check-header-top">
-      <div>
+      <div class="wwd-sch-head-title">
         <p class="wwd-check-kicker">五味鼎</p>
-        <h1>排班系統</h1>
+        <div class="wwd-sch-title-row">
+          <h1>排班系統</h1>
+          <span id="wwd-sch-status-badge" class="wwd-sch-st-badge st-none">尚未存檔</span>
+          <span id="wwd-sch-dirty" class="wwd-sch-dirty" hidden>● 有未存修改</span>
+        </div>
       </div>
-      <button type="button" class="pbtn wwd-btn-back">返回主畫面</button>
+      <div class="wwd-sch-header-right">
+        <button type="button" class="pbtn wwd-btn-back">返回主畫面</button>
+        <button type="button" class="pbtn wwd-sch-share-btn is-disabled" id="wwd-sch-share-btn" aria-label="分享班表" title="分享班表" aria-disabled="true">
+          <svg class="wwd-sch-share-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 10H6.5A1.5 1.5 0 0 0 5 11.5v7A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 17.5 10H15.5"/><path d="M12 15V3.5"/><path d="M8.25 7.25 12 3.5l3.75 3.75"/></svg>
+        </button>
+      </div>
     </div>
     </header>
   </div>
@@ -27035,128 +27044,207 @@ button.wwd-mt-stt-toggle-v165{display:inline-flex;align-items:center;margin:0 0 
       </div>
       <div class="wwd-sch-actions">
         <button type="button" class="pbtn" id="wwd-sch-copy">複製上週班表</button>
-        <button type="button" class="pbtn wwd-sch-primary" id="wwd-sch-save">儲存班表</button>
+        <button type="button" class="pbtn wwd-sch-draft-btn" id="wwd-sch-save-draft">暫存</button>
+        <button type="button" class="pbtn wwd-sch-primary" id="wwd-sch-save">確定存檔</button>
         <button type="button" class="pbtn" id="wwd-sch-rules-btn" hidden>調整建議人數</button>
-        <span id="wwd-sch-dirty" class="wwd-sch-dirty" hidden>● 有未儲存的變更</span>
       </div>
+      <span id="wwd-sch-msg" class="wwd-sch-msg" role="status" hidden></span>
     </div>
-    <p id="wwd-sch-msg" class="wwd-sch-msg" role="status"></p>
     <div id="wwd-sch-rules-panel" class="wwd-sch-rules" hidden></div>
-    <div id="wwd-sch-strip" class="wwd-sch-strip"></div>
-    <div class="wwd-sch-legend">點一下格子切換：<b>休</b> → <b>整天</b> → <b>晚 16:00+</b> → 休；也可以直接按 休／整／晚。</div>
-    <div id="wwd-sch-base-warn" class="wwd-sch-base-warn" role="alert" hidden></div>   <!-- v172 -->
+    <div id="wwd-sch-strip" class="wwd-sch-strip" hidden></div>
+    <div id="wwd-sch-base-warn" class="wwd-sch-base-warn" role="alert" hidden></div>
     <div id="wwd-sch-table-wrap" class="wwd-sch-table-wrap"></div>
   </div>
 </div>
+
+<!-- v173：未儲存變更確認視窗（取代 window.confirm，避免 iOS PWA／iframe 被阻擋） -->
+<div id="wwd-sch-leave-modal" class="wwd-sch-modal-bg" role="dialog" aria-modal="true" aria-labelledby="wwd-sch-leave-title" hidden>
+  <div class="wwd-sch-modal-card">
+    <h2 id="wwd-sch-leave-title">尚有未儲存的班表修改</h2>
+    <p id="wwd-sch-leave-desc">切換後未儲存的修改會遺失，請選擇要如何處理：</p>
+    <div class="wwd-sch-modal-btns">
+      <button type="button" class="pbtn wwd-sch-primary" id="wwd-sch-leave-draft">先暫存再切換</button>
+      <button type="button" class="pbtn wwd-sch-danger-btn" id="wwd-sch-leave-discard">不存直接切換</button>
+      <button type="button" class="pbtn" id="wwd-sch-leave-cancel">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- v173：班表 PDF 分享預覽全螢幕頁 -->
+<div id="wwd-sch-share-page" class="wwd-sch-share-page" role="dialog" aria-modal="true" aria-labelledby="wwd-sch-share-title" hidden>
+  <div class="wwd-sch-share-topbar">
+    <button type="button" class="pbtn" id="wwd-sch-share-close">返回排班</button>
+    <div class="wwd-sch-share-headtxt">
+      <h2 id="wwd-sch-share-title">班表分享預覽</h2>
+      <div id="wwd-sch-share-sub" class="wwd-sch-share-sub"></div>
+    </div>
+    <div class="wwd-sch-share-toptools">
+      <span id="wwd-sch-share-pageinfo" class="wwd-sch-share-pageinfo"></span>
+      <button type="button" class="pbtn wwd-sch-primary" id="wwd-sch-share-dl">下載 PDF</button>
+    </div>
+  </div>
+  <div class="wwd-sch-share-preview" id="wwd-sch-share-preview">
+    <div id="wwd-sch-pdf-viewer" class="wwd-sch-pdf-viewer"></div>
+  </div>
+  <div class="wwd-sch-share-footer">
+    <div id="wwd-sch-share-status" class="wwd-sch-share-status" role="status" hidden></div>
+    <div class="wwd-sch-share-bar">
+      <button type="button" class="wwd-sch-out-btn is-sms" id="wwd-sch-share-sms">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>簡訊</span>
+      </button>
+      <button type="button" class="wwd-sch-out-btn is-print" id="wwd-sch-share-print">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>列印</span>
+      </button>
+      <button type="button" class="wwd-sch-out-btn is-email" id="wwd-sch-share-email">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span>Email</span>
+      </button>
+    </div>
+    <p class="wwd-sch-share-hint">iPhone／手機可直接將 PDF 傳送至簡訊或 Email；電腦版會先下載 PDF 並開啟簡訊或郵件供附檔。</p>
+  </div>
+</div>
+<div id="wwd-sch-print-root" class="wwd-sch-print-root" aria-hidden="true"></div>
+
 <style>
-#wwd-schedule-screen .wwd-sch-controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
-#wwd-schedule-screen label{font-weight:700;display:inline-flex;gap:6px;align-items:center}
-#wwd-schedule-screen select{font:inherit;padding:6px 8px;border:1px solid #9bb6ce;border-radius:8px;background:#fff}
+#wwd-schedule-screen .wwd-check-header{padding:8px 12px}
+#wwd-schedule-screen .wwd-sch-head-title{min-width:0;flex:1 1 auto}
+#wwd-schedule-screen .wwd-sch-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+#wwd-schedule-screen .wwd-sch-title-row h1{margin:0;font-size:20px;line-height:1.2}
+#wwd-schedule-screen .wwd-sch-header-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+#wwd-schedule-screen .wwd-sch-share-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:34px;padding:0;border-radius:8px;background:#fff;color:#1f4e79;border:1px solid #b6c8da;cursor:pointer;transition:opacity .15s,background .15s}
+#wwd-schedule-screen .wwd-sch-share-btn:hover:not(.is-disabled){background:#eef5fc}
+#wwd-schedule-screen .wwd-sch-share-btn.is-disabled{opacity:.42;color:#7f8c8d;background:#eef2f6;border-color:#d5dee8;cursor:not-allowed}
+#wwd-schedule-screen .wwd-sch-share-ico{display:block;width:19px;height:19px;pointer-events:none}
+#wwd-schedule-screen .wwd-sch-st-badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:700;line-height:1.35;white-space:nowrap}
+#wwd-schedule-screen .wwd-sch-st-badge.st-none{background:#e5e7eb;color:#4b5563}
+#wwd-schedule-screen .wwd-sch-st-badge.st-draft{background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
+#wwd-schedule-screen .wwd-sch-st-badge.st-final{background:#d1fae5;color:#065f46;border:1px solid #10b981}
+#wwd-schedule-screen .wwd-sch-wrap{padding:6px 10px 8px}
+#wwd-schedule-screen .wwd-sch-controls{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 6px}
+#wwd-schedule-screen label{font-weight:700;font-size:13px;display:inline-flex;gap:5px;align-items:center}
+#wwd-schedule-screen select{font:inherit;padding:4px 7px;border:1px solid #9bb6ce;border-radius:8px;background:#fff}
 #wwd-schedule-screen select:disabled{background:#eef2f6;color:#444}
-.wwd-sch-weeknav,.wwd-sch-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.wwd-sch-range{font-weight:700;color:#1f4e79}
+.wwd-sch-weeknav,.wwd-sch-actions{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.wwd-sch-range{font-weight:700;color:#1f4e79;font-size:13px}
 .wwd-sch-primary{background:#1f4e79!important;color:#fff!important}
-.wwd-sch-dirty{color:#c0392b;font-weight:700}
-.wwd-sch-msg{min-height:1.2em;margin:4px 0;font-weight:700}
-.wwd-sch-msg.is-err{color:#c0392b}.wwd-sch-msg.is-ok{color:#1e8449}
-.wwd-sch-strip{display:grid;grid-template-columns:repeat(7,minmax(120px,1fr));gap:6px;overflow-x:auto;margin:6px 0 10px}
-.wwd-sch-day{border:1px solid #d5dee8;border-radius:10px;padding:6px;background:#fff;font-size:13px;min-width:120px}
-.wwd-sch-day .d{font-weight:700;color:#1f4e79}
-.wwd-sch-badge{display:inline-block;padding:1px 7px;border-radius:10px;font-weight:700;font-size:12px;background:#e8eef5;color:#1f4e79}
+.wwd-sch-draft-btn{background:#fff8e1!important;color:#8a5300!important;border:1px solid #e6b85c!important}
+.wwd-sch-dirty{color:#ffe082;background:#b71c1c;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;white-space:nowrap}
+.wwd-sch-msg{margin:0;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:700;line-height:1.35;background:#eef3f8;color:#1f4e79}
+.wwd-sch-msg.is-err{background:#fdedec;color:#b71c1c}.wwd-sch-msg.is-ok{background:#e8f6ef;color:#1e8449}
+.wwd-sch-strip{display:none!important}
+.wwd-sch-base-warn{display:none!important}
+.wwd-sch-badge{display:inline-block;padding:1px 6px;border-radius:10px;font-weight:700;font-size:11px;background:#e8eef5;color:#1f4e79}
 .wwd-sch-badge.b-最忙{background:#f9d6d5;color:#922b21}.wwd-sch-badge.b-次忙{background:#fdebd0;color:#9c640c}
 .wwd-sch-badge.b-普通{background:#e8eef5;color:#1f4e79}.wwd-sch-badge.b-偏淡{background:#e8f6ef;color:#1e8449}
 .wwd-sch-badge.b-最淡{background:#eafaf1;color:#196f3d}.wwd-sch-badge.b-公休{background:#e5e7e9;color:#555}
 .wwd-sch-badge.b-待補{background:#fcf3cf;color:#7d6608}
-.wwd-sch-ev{display:inline-block;margin:2px 2px 0 0;padding:0 5px;border-radius:6px;background:#f4ecf7;color:#6c3483;font-size:11px}
-.wwd-sch-line{margin-top:3px}
-.wwd-sch-cmp{font-weight:700;border-radius:6px;padding:0 4px}
-.wwd-sch-cmp.under{background:#fadbd8;color:#922b21}.wwd-sch-cmp.ok{background:#d5f5e3;color:#196f3d}.wwd-sch-cmp.over{background:#fdebd0;color:#9c640c}.wwd-sch-cmp.na{background:#eee;color:#555}
-.wwd-sch-table-wrap{overflow-x:auto}
-table.wwd-sch-table{border-collapse:collapse;width:100%;min-width:760px;background:#fff}
-table.wwd-sch-table th,table.wwd-sch-table td{border:1px solid #d5dee8;padding:4px;text-align:center;vertical-align:middle}
-table.wwd-sch-table th{background:#eef3f8;color:#1f4e79;font-size:13px}
-table.wwd-sch-table td.emp{text-align:left;white-space:nowrap;position:sticky;left:0;background:#fff;z-index:1}
-table.wwd-sch-table td.emp small{display:block;color:#666;font-weight:400}
-.wwd-sch-cell{cursor:pointer;min-width:84px;user-select:none}
-.wwd-sch-cell .st{font-weight:700;font-size:14px}
-.wwd-sch-cell .tm{font-size:11px;color:#555}
-.wwd-sch-cell.s-full_day{background:#eaf2fb}.wwd-sch-cell.s-evening{background:#fef5e7}.wwd-sch-cell.s-morning{background:#eafaf1}.wwd-sch-cell.s-off{background:#fafafa;color:#999}
-.wwd-sch-pills{display:flex;gap:2px;justify-content:center;margin-top:3px}
-.wwd-sch-pills button{font:inherit;font-size:11px;padding:1px 5px;border:1px solid #b8c6d4;border-radius:6px;background:#fff;cursor:pointer}
-.wwd-sch-pills button.on{background:#1f4e79;color:#fff;border-color:#1f4e79}
-table.wwd-sch-table tfoot td{background:#f7f9fb;font-size:12px}
-.wwd-sch-rules{border:1px solid #9bb6ce;border-radius:10px;padding:8px;margin:6px 0;background:#f8fbfe}
-.wwd-sch-rules table{border-collapse:collapse}.wwd-sch-rules td,.wwd-sch-rules th{border:1px solid #d5dee8;padding:3px 6px;text-align:center}
-.wwd-sch-rules input{width:56px;font:inherit;text-align:center}
-@media (max-width:640px){.wwd-sch-strip{grid-template-columns:repeat(7,minmax(110px,1fr))}}
-
-/* ===== v171（Todd 2026-12-20 電話）：排班表版面調整（前台排班＋後廚排班共用）===== */
-#wwd-schedule-screen{--wwd-wrap-max:1180px}
-/* 上方每日卡片改成一行精簡圖例，不再重複每天的已排人數 */
-#wwd-schedule-screen .wwd-sch-strip{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin:2px 0 6px;font-size:12px;color:#444;overflow:visible}
-#wwd-schedule-screen .wwd-sch-strip .wwd-sch-cmp{font-size:11px;padding:0 5px}
-/* 排班表自己是捲動容器（左右＋上下），員工姓名欄固定在左、表頭三列固定在上 */
-#wwd-schedule-screen .wwd-sch-table-wrap{overflow:auto;max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px);min-height:220px;border:1px solid #d5dee8;border-radius:8px;background:#fff;-webkit-overflow-scrolling:touch}
-#wwd-schedule-screen table.wwd-sch-table{border-collapse:separate;border-spacing:0;width:100%;min-width:0}
-#wwd-schedule-screen table.wwd-sch-table th,#wwd-schedule-screen table.wwd-sch-table td{border:0;border-right:1px solid #d5dee8;border-bottom:1px solid #d5dee8}
-#wwd-schedule-screen table.wwd-sch-table th:first-child,#wwd-schedule-screen table.wwd-sch-table td:first-child{border-left:1px solid #d5dee8}
-#wwd-schedule-screen table.wwd-sch-table thead tr:first-child th{border-top:1px solid #d5dee8}
-/* 左側員工姓名欄：固定、縮小 */
-#wwd-schedule-screen table.wwd-sch-table td.emp,#wwd-schedule-screen table.wwd-sch-table th.emp{position:sticky;left:0;z-index:3;width:96px;min-width:92px;max-width:108px;box-sizing:border-box;padding:3px 5px;text-align:left;white-space:normal;overflow:hidden;background:#fff;background-clip:padding-box;box-shadow:2px 0 4px rgba(31,78,121,.14);font-size:13px;line-height:1.2}
-#wwd-schedule-screen table.wwd-sch-table td.emp .nm{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#wwd-schedule-screen table.wwd-sch-table td.emp small{display:block;color:#666;font-weight:400;font-size:10px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* 上方表頭固定 */
-#wwd-schedule-screen table.wwd-sch-table thead th,#wwd-schedule-screen table.wwd-sch-table thead td{position:sticky;z-index:4;background:#eef3f8;background-clip:padding-box;padding:3px 3px}
-#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-date th,#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-date td{top:var(--sch171-top1,0px)}
-#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-rec th,#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-rec td{top:var(--sch171-top2,26px)}
-#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-dept th,#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-dept td{top:var(--sch171-top3,70px)}
-#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-all th,#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-all td{top:var(--sch171-top4,94px);border-bottom:2px solid #9bb6ce}
-#wwd-schedule-screen table.wwd-sch-table thead th.emp{z-index:6;background:#e3ecf5;font-size:12px;white-space:nowrap;text-overflow:ellipsis}
-#wwd-schedule-screen table.wwd-sch-table thead th.emp small{display:block;font-weight:400;font-size:10px;color:#5b6b7b;line-height:1.1}
-#wwd-schedule-screen table.wwd-sch-table thead th.day{min-width:84px;white-space:nowrap}
-#wwd-schedule-screen table.wwd-sch-table thead .dt{font-weight:700}
-#wwd-schedule-screen table.wwd-sch-table thead .wd{font-weight:600;font-size:12px;margin-left:2px}
-#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-rec th{font-weight:400;vertical-align:top}
-#wwd-schedule-screen table.wwd-sch-table thead .wwd-sch-badge{font-size:11px;padding:0 6px}
-#wwd-schedule-screen table.wwd-sch-table thead .wwd-sch-ev{font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
-#wwd-schedule-screen table.wwd-sch-table thead .rec{display:block;font-size:18px;font-weight:800;color:#1f4e79;line-height:1.2;margin-top:1px}
-#wwd-schedule-screen table.wwd-sch-table thead .rec.na{font-size:13px;color:#7d6608}
-#wwd-schedule-screen table.wwd-sch-table thead .sub{display:block;font-size:10px;color:#555;line-height:1.15;white-space:nowrap}
-#wwd-schedule-screen table.wwd-sch-table thead .wwd-sch-cmp{display:inline-block;font-size:15px;line-height:1.35;padding:0 6px;white-space:nowrap}
-#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-dept th,#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-all th{padding:2px 3px}
-#wwd-schedule-screen .wwd-sch-cell{min-width:76px}
-@media (max-width:640px){
-  #wwd-schedule-screen table.wwd-sch-table td.emp,#wwd-schedule-screen table.wwd-sch-table th.emp{width:84px;min-width:76px;max-width:92px;padding:3px 4px;font-size:12px}
-  #wwd-schedule-screen .wwd-sch-cell{min-width:70px;padding:3px 2px}
-  #wwd-schedule-screen table.wwd-sch-table thead .rec{font-size:16px}
-  #wwd-schedule-screen .wwd-sch-table-wrap{max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px)}
-}
-/* v171 fix：「本週班數」欄不直排；忙閒標籤不拆字；節慶名稱限制在該日欄內 */
-#wwd-schedule-screen table.wwd-sch-table th.cnt,#wwd-schedule-screen table.wwd-sch-table td.cnt{white-space:nowrap;min-width:40px;width:44px;padding-left:3px;padding-right:3px}
-#wwd-schedule-screen table.wwd-sch-table thead .wwd-sch-badge{white-space:nowrap}
-#wwd-schedule-screen table.wwd-sch-table thead td.wwd-sch-rec{overflow:hidden;max-width:120px}
-/* ===== end v171 ===== */
-/* ===== v172（Todd 2026-12-20 17:31／17:45 CST）：前台最低人數底線＋忙日加人數 ===== */
+.wwd-sch-ev{display:inline-block;margin:1px 2px 0 0;padding:0 5px;border-radius:6px;background:#f4ecf7;color:#6c3483;font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.wwd-sch-cmp{display:inline-block;padding:1px 6px;border-radius:8px;font-weight:700;font-size:12px}
+.wwd-sch-cmp.under{background:#fadbd8;color:#922b21}.wwd-sch-cmp.ok{background:#d5f5e3;color:#196f3d}
+.wwd-sch-cmp.over{background:#d6eaf8;color:#1b4f72}.wwd-sch-cmp.na{background:#eee;color:#666}
 #wwd-schedule-screen .wwd-sch-cmp.below{background:#fadbd8;color:#922b21;font-weight:700}
 #wwd-schedule-screen .wwd-sch-cmp.low{background:#fdebd0;color:#9c640c}
 #wwd-schedule-screen .wwd-sch-cmp.meet{background:#d5f5e3;color:#196f3d}
-#wwd-schedule-screen .wwd-sch-base-tag{display:block;font-size:10px;line-height:1.2;color:#555;margin-top:1px;white-space:nowrap}
-#wwd-schedule-screen .wwd-sch-base-warn{margin:6px 0;padding:6px 10px;border:1px solid #e6b0aa;border-left:4px solid #c0392b;background:#fdedec;color:#922b21;border-radius:6px;font-size:13px;font-weight:600}
+#wwd-schedule-screen .wwd-sch-table-wrap{overflow:auto;max-height:calc(100vh - 172px);max-height:calc(100dvh - 172px);min-height:240px;border:1px solid #d5dee8;border-radius:8px;background:#fff;-webkit-overflow-scrolling:touch}
+#wwd-schedule-screen table.wwd-sch-table{border-collapse:separate;border-spacing:0;width:100%;min-width:0;font-size:13px}
+#wwd-schedule-screen table.wwd-sch-table th,#wwd-schedule-screen table.wwd-sch-table td{border:0;border-right:1px solid #d5dee8;border-bottom:1px solid #d5dee8;text-align:center;vertical-align:middle}
+#wwd-schedule-screen table.wwd-sch-table th:first-child,#wwd-schedule-screen table.wwd-sch-table td:first-child{border-left:1px solid #d5dee8}
+#wwd-schedule-screen table.wwd-sch-table thead tr:first-child th{border-top:1px solid #d5dee8}
+#wwd-schedule-screen table.wwd-sch-table td.emp,#wwd-schedule-screen table.wwd-sch-table th.emp{position:sticky;left:0;z-index:3;width:96px;min-width:92px;max-width:108px;box-sizing:border-box;padding:4px 5px;text-align:left;white-space:normal;overflow:hidden;background:#fff;background-clip:padding-box;box-shadow:2px 0 4px rgba(31,78,121,.14);font-size:13px;line-height:1.2}
+#wwd-schedule-screen table.wwd-sch-table td.emp .nm{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wwd-schedule-screen table.wwd-sch-table td.emp small{display:block;color:#666;font-weight:400;font-size:10px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wwd-schedule-screen table.wwd-sch-table thead th,#wwd-schedule-screen table.wwd-sch-table thead td{position:sticky;z-index:4;background:#eef3f8;background-clip:padding-box;padding:3px 3px}
+#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-date th,#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-date td{top:var(--sch171-top1,0px)}
+#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-rec th,#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-rec td{top:var(--sch171-top2,28px)}
+#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-dept th,#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-dept td{top:var(--sch171-top3,28px)}
+#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-all th,#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-all td{top:var(--sch171-top4,94px)}
+#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-last th,#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-last td{border-bottom:2px solid #9bb6ce}
+#wwd-schedule-screen table.wwd-sch-table thead th.emp{z-index:6;background:#e3ecf5;font-size:12px;white-space:nowrap;text-overflow:ellipsis}
+#wwd-schedule-screen table.wwd-sch-table thead th.emp small{display:block;font-weight:400;font-size:10px;color:#5b6b7b;line-height:1.1}
+#wwd-schedule-screen table.wwd-sch-table thead th.day{min-width:86px;white-space:nowrap}
+#wwd-schedule-screen table.wwd-sch-table thead .dt{font-weight:700}
+#wwd-schedule-screen table.wwd-sch-table thead .wd{font-weight:600;font-size:12px;margin-left:2px}
+#wwd-schedule-screen table.wwd-sch-table thead .wwd-sch-dt-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;margin-top:2px}
+#wwd-schedule-screen table.wwd-sch-table thead tr.wwd-sch-hr-rec th{font-weight:400;vertical-align:top}
+#wwd-schedule-screen table.wwd-sch-table thead .rec{display:block;font-size:17px;font-weight:800;color:#1f4e79;line-height:1.2;margin-top:1px}
+#wwd-schedule-screen table.wwd-sch-table thead .rec.na{font-size:13px;color:#7d6608}
+#wwd-schedule-screen table.wwd-sch-table thead .sub{display:block;font-size:10px;color:#555;line-height:1.15;margin-top:1px;white-space:nowrap}
+#wwd-schedule-screen table.wwd-sch-table thead .wwd-sch-cmp{font-size:13px;padding:1px 7px;white-space:nowrap}
+#wwd-schedule-screen table.wwd-sch-table th.cnt,#wwd-schedule-screen table.wwd-sch-table td.cnt{width:54px;min-width:50px;font-weight:700;background:#fafbfd}
+#wwd-schedule-screen table.wwd-sch-table td.wwd-sch-cell{cursor:pointer;user-select:none;min-width:86px;min-height:46px;padding:7px 4px;transition:background .1s}
+#wwd-schedule-screen table.wwd-sch-table td.wwd-sch-cell:active{filter:brightness(.95)}
+.wwd-sch-cell.s-off{background:#f8f9fa;color:#888}
+.wwd-sch-cell.s-full_day{background:#e8f6ef;color:#145a32}
+.wwd-sch-cell.s-evening{background:#fdebd0;color:#7e5109}
+.wwd-sch-cell.s-morning{background:#d6eaf8;color:#1b4f72}
+.wwd-sch-cell .st{font-weight:700;font-size:14px;line-height:1.2}
+.wwd-sch-cell .tm{font-size:11px;opacity:.85;margin-top:2px;line-height:1.15}
+.wwd-sch-rules{border:1px solid #9bb6ce;border-radius:10px;padding:10px;background:#f8fbff;margin:4px 0 8px}
+.wwd-sch-rules table{border-collapse:collapse;width:100%;max-width:620px;font-size:13px}
+.wwd-sch-rules th,.wwd-sch-rules td{border:1px solid #d5dee8;padding:4px 6px;text-align:center}
+.wwd-sch-rules input{width:64px;font:inherit;padding:3px 5px;text-align:center}
 #wwd-schedule-screen .wwd-sch-rules input.wwd-sch-base-inp{width:64px}
-/* ===== end v172 ===== */
+.wwd-sch-modal-bg{position:fixed;inset:0;z-index:2700;background:rgba(15,23,42,.48);display:flex;align-items:center;justify-content:center;padding:16px}
+.wwd-sch-modal-card{width:100%;max-width:380px;background:#fff;border-radius:12px;padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.22)}
+.wwd-sch-modal-card h2{margin:0 0 8px;font-size:18px;color:#1f4e79}
+.wwd-sch-modal-card p{margin:0 0 14px;font-size:14px;color:#444;line-height:1.45}
+.wwd-sch-modal-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.wwd-sch-danger-btn{background:#fdecea!important;color:#b71c1c!important;border:1px solid #f5c6cb!important}
+.wwd-sch-share-page{position:fixed;top:0;left:0;right:0;bottom:var(--wwd-version-gap);z-index:2600;background:#f4f6f8;display:flex;flex-direction:column;overflow:hidden}
+.wwd-sch-share-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#1f4e79;color:#fff;flex:0 0 auto}
+.wwd-sch-share-headtxt{flex:1 1 auto;min-width:0;text-align:center}
+.wwd-sch-share-headtxt h2{margin:0;font-size:17px;line-height:1.25;color:#fff}
+.wwd-sch-share-sub{font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wwd-sch-share-toptools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.wwd-sch-share-pageinfo{font-size:12px;background:rgba(255,255,255,.18);padding:3px 8px;border-radius:10px;white-space:nowrap}
+.wwd-sch-share-preview{flex:1 1 auto;overflow:auto;background:#334155;padding:14px;-webkit-overflow-scrolling:touch}
+.wwd-sch-pdf-viewer{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:14px;align-items:center}
+.wwd-sch-pdf-sheet{width:100%;background:#fff;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.32);overflow:hidden}
+.wwd-sch-pdf-page-img{display:block;width:100%;height:auto}
+.wwd-sch-pdf-pgcap{text-align:center;font-size:11px;color:#64748b;padding:4px 0;background:#f8fafc;border-top:1px solid #e2e8f0}
+.wwd-sch-share-footer{flex:0 0 auto;background:#fff;border-top:1px solid #d5dee8;padding:10px 14px 12px}
+.wwd-sch-share-status{margin:0 0 8px;padding:6px 10px;border-radius:8px;font-size:13px;font-weight:700;text-align:center;background:#e8f6ef;color:#1e8449}
+.wwd-sch-share-status.is-err{background:#fdedec;color:#b71c1c}
+.wwd-sch-share-bar{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;max-width:560px;margin:0 auto}
+.wwd-sch-out-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;padding:8px 10px;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;color:#1f4e79;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.wwd-sch-out-btn.is-sms{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}
+.wwd-sch-out-btn.is-print{background:#1f4e79;border-color:#1f4e79;color:#fff;box-shadow:0 2px 8px rgba(31,78,121,.25)}
+.wwd-sch-out-btn.is-email{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8}
+.wwd-sch-share-hint{margin:8px 0 0;text-align:center;font-size:11px;color:#64748b;line-height:1.35}
+.wwd-sch-print-root{display:none}
+@media print{
+  @page{size:landscape;margin:6mm}
+  body.wwd-sch-printing > *:not(#wwd-sch-print-root){display:none!important}
+  body.wwd-sch-printing #wwd-sch-print-root{display:block!important;position:static;margin:0;padding:0;background:#fff}
+  body.wwd-sch-printing #wwd-sch-print-root img{display:block;width:100%;height:auto;page-break-after:always;break-after:page}
+  body.wwd-sch-printing #wwd-sch-print-root img:last-child{page-break-after:auto;break-after:auto}
+}
+@media (max-width:520px){
+  #wwd-schedule-screen table.wwd-sch-table td.emp,#wwd-schedule-screen table.wwd-sch-table th.emp{width:84px;min-width:80px;max-width:92px}
+  #wwd-schedule-screen table.wwd-sch-table thead th.day,#wwd-schedule-screen table.wwd-sch-table td.wwd-sch-cell{min-width:74px}
+  #wwd-schedule-screen .wwd-sch-table-wrap{max-height:calc(100vh - 205px);max-height:calc(100dvh - 205px)}
+}
 </style>
 <script>
-/* ===== v170：排班系統（002-17）===== */
-var SCH170 = { data: null, store: '', dept: 'front', week: '', grid: {}, saved: {}, dirty: false, loading: false, seq: 0 };
+/* ===== v170–v173：排班系統（002-17）===== */
+var SCH170 = {
+  data: null, store: '', dept: 'front', week: '', grid: {}, saved: {}, dirty: false, loading: false, seq: 0,
+  weekCache: {}, prefetchInFlight: {}, prefetchTimer: null, savedStatus: {}, pendingLeaveCb: null, sharePdf: null
+};
 var SCH170_DAYS = ['週一', '週二', '週三', '週四', '週五', '週六', '週日'];
 var SCH170_LABEL = { off: '休', full_day: '整天', evening: '晚 16:00+', morning: '早班' };
+var SCH173_PDF_LABEL = { off: '休', full_day: '全天', evening: '晚', morning: '早' };
+var SCH173_CACHE_TTL_MS = 60000;
+var SCH173_ROWS_PER_PAGE = 14;
 
 function sch170Esc_(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function sch170Pad_(n){ return (n < 10 ? '0' : '') + n; }
 function sch170Ymd_(d){ return d.getFullYear() + '-' + sch170Pad_(d.getMonth() + 1) + '-' + sch170Pad_(d.getDate()); }
 function sch170Parse_(s){ var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
-function sch170AddDays_(s, n){ var d = sch170Parse_(s); d.setDate(d.getDate() + n); return sch170Ymd_(d); }
-function sch170Monday_(s){ var d = s ? sch170Parse_(s) : new Date(); if (!s) d = new Date(d.getFullYear(), d.getMonth(), d.getDate()); var w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return sch170Ymd_(d); }
+function sch170Monday_(s){ var d = s ? sch170Parse_(s) : new Date(); if (!d) d = new Date(); d = new Date(d.getFullYear(), d.getMonth(), d.getDate()); var w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return sch170Ymd_(d); }
+function sch170AddDays_(s, n){ var d = sch170Parse_(s) || sch170Parse_(sch170Monday_()); d.setDate(d.getDate() + n); return sch170Ymd_(d); }
 function sch170Md_(s){ var d = sch170Parse_(s); return d ? (d.getMonth() + 1) + '/' + d.getDate() : ''; }
 function sch170Cycle_(st){ return st === 'full_day' ? 'evening' : (st === 'evening' || st === 'morning') ? 'off' : 'full_day'; }
 function sch170Works_(st){ return st === 'full_day' || st === 'evening' || st === 'morning'; }
@@ -27166,13 +27254,106 @@ function sch170Employees_(dept){
   var es = (SCH170.data && SCH170.data.employees) || [];
   return es.filter(function(e){ return e.department === dept; });
 }
-function sch170DayGroup_(date){ var d = sch170Parse_(date); var w = d.getDay(); return (w === 5 || w === 6) ? 'fri_sat' : 'sun_thu'; }
+function sch170DayGroup_(date){ var d = sch170Parse_(date) || new Date(); var w = d.getDay(); return (w === 5 || w === 6) ? 'fri_sat' : 'sun_thu'; }
 function sch170Times_(emp, date, st){
   if (!sch170Works_(st)) return null;
   var ts = (SCH170.data && SCH170.data.title_shifts) || {};
   var t = String((emp && emp.title) || '').toLowerCase(), g = sch170DayGroup_(date);
   var pick = function(title, grp, type){ var a = ts[title] && ts[title][grp] && ts[title][grp][type]; return (a && (a.start || a.end)) ? a : null; };
   return pick(t, g, st) || pick(t, 'sun_thu', st) || pick('waiter', g, st) || pick(t, g, 'full_day') || pick('cook', g, 'full_day') || null;
+}
+
+/** v173：是否為 Owner（role_weight >= 999），不寫死角色名或帳號。 */
+function sch173CanEditRules_(d){
+  if (!d || d.canEditRules !== true) return false;
+  if (d.roleWeight != null && Number(d.roleWeight) < 999) return false;
+  return true;
+}
+
+function sch173StatusKey_(store, week, dep){
+  return String(store || '') + '|' + String(week || '') + '|' + String(dep || 'front');
+}
+
+/** v173：取得目前店／週／部門的存檔狀態（none / draft / final）與更新時間／人。 */
+function sch173DeptStatus_(dep){
+  dep = dep || SCH170.dept || 'front';
+  var d = SCH170.data;
+  if (!d) return { status: 'none', updated_at: null, updated_by: null };
+  var byDep = d.schedule_status_by_dept && d.schedule_status_by_dept[dep];
+  if (byDep && (byDep.status === 'draft' || byDep.status === 'final' || byDep.status === 'none')) {
+    return byDep;
+  }
+  var key = sch173StatusKey_(SCH170.store || d.store_id, SCH170.week || d.week_start, dep);
+  if (SCH170.savedStatus[key]) return SCH170.savedStatus[key];
+  var rows = (d.schedules || []).filter(function(r){ return r.department === dep; });
+  if (!rows.length) {
+    if (d.department === dep && (d.schedule_status === 'draft' || d.schedule_status === 'final')) {
+      return { status: d.schedule_status, updated_at: d.schedule_updated_at || null, updated_by: d.schedule_updated_by || null };
+    }
+    return { status: 'none', updated_at: null, updated_by: null };
+  }
+  var isDraft = rows.some(function(r){ return r.status === 'draft'; });
+  var latest = rows[0];
+  rows.forEach(function(r){ if (String(r.updated_at || '') > String((latest && latest.updated_at) || '')) latest = r; });
+  return { status: isDraft ? 'draft' : 'final', updated_at: latest && latest.updated_at || null, updated_by: latest && latest.updated_by || null };
+}
+
+function sch173HasSavedSchedule_(){
+  return sch173DeptStatus_(SCH170.dept).status === 'final';
+}
+function sch173CanShare_(){
+  return !!(SCH170.data && !SCH170.loading && !SCH170.dirty && sch173HasSavedSchedule_());
+}
+
+function sch173FmtCst_(iso){
+  try {
+    var dt = iso ? new Date(iso) : new Date();
+    if (isNaN(dt.getTime())) return '';
+    if (typeof Intl !== 'undefined' && Intl.DateTimeFormat) {
+      var parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(dt);
+      var m = {}; parts.forEach(function(p){ m[p.type] = p.value; });
+      return m.year + '-' + m.month + '-' + m.day + ' ' + m.hour + ':' + m.minute + ' CST';
+    }
+    return sch170Ymd_(dt) + ' ' + sch170Pad_(dt.getHours()) + ':' + sch170Pad_(dt.getMinutes()) + ' CST';
+  } catch (e) { return ''; }
+}
+
+function sch173FmtShortTime_(iso){
+  if (!iso) return '';
+  var s = sch173FmtCst_(iso);
+  return s ? s.slice(5, 16) : '';
+}
+
+function sch173RenderStatusBadge_(){
+  var el = document.getElementById('wwd-sch-status-badge'); if (!el) return;
+  var info = sch173DeptStatus_(SCH170.dept);
+  var st = info.status || 'none';
+  var meta = [];
+  var tm = sch173FmtShortTime_(info.updated_at);
+  if (tm) meta.push(tm);
+  if (info.updated_by) meta.push(info.updated_by);
+  var suffix = meta.length ? ' · ' + meta.join(' ') : '';
+  if (st === 'draft') {
+    el.className = 'wwd-sch-st-badge st-draft';
+    el.textContent = '暫存草稿（尚未確定）' + suffix;
+  } else if (st === 'final') {
+    el.className = 'wwd-sch-st-badge st-final';
+    el.textContent = '已確定存檔' + suffix;
+  } else {
+    el.className = 'wwd-sch-st-badge st-none';
+    el.textContent = '尚未存檔';
+  }
+}
+
+function sch173UpdateShareBtn_(){
+  var btn = document.getElementById('wwd-sch-share-btn'); if (!btn) return;
+  var ok = sch173CanShare_();
+  btn.setAttribute('aria-disabled', ok ? 'false' : 'true');
+  if (ok) btn.classList.remove('is-disabled');
+  else btn.classList.add('is-disabled');
 }
 
 /** 由伺服器資料建立本週格子：grid[dept][empId][date] = shift_type（沒有列＝休）。 */
@@ -27200,13 +27381,13 @@ function sch170Set_(dept, empId, date, st){
 function sch170RecomputeDirty_(){
   SCH170.dirty = JSON.stringify(SCH170.grid) !== JSON.stringify(SCH170.saved);
   var el = document.getElementById('wwd-sch-dirty'); if (el) el.hidden = !SCH170.dirty;
+  sch173UpdateShareBtn_();
 }
 function sch170Rule_(dept, busy){
   var rs = (SCH170.data && SCH170.data.rules) || [];
   for (var i = 0; i < rs.length; i++) if (rs[i].department === dept && rs[i].busy_level === busy) return rs[i];
   return null;
 }
-/** 某天某部門已排人數（含整天／晚班拆分）。只算目前在職員工。 */
 function sch170Count_(dept, date){
   var c = { total: 0, full: 0, evening: 0, morning: 0 };
   sch170Employees_(dept).forEach(function(e){
@@ -27219,10 +27400,8 @@ function sch170Count_(dept, date){
 }
 function sch170CmpClass_(n, rec){ if (rec == null) return 'na'; return n < rec ? 'under' : (n > rec ? 'over' : 'ok'); }
 function sch170CmpText_(n, rec){ return n + ' / ' + (rec == null ? '待補' : rec); }
-
-/** v171：已排/建議，精簡斜線格式（例：5/7、0/待補）。 */
 function sch171Slash_(n, rec){ return n + '/' + (rec == null ? '待補' : rec); }
-/** v172：伺服器有回 staffing（底線）就用 v172 規則；沒有就沿用 v171 算法。 */
+
 function sch172Has_(day){ return !!(day && day.staffing && day.staffing.front && day.staffing.back); }
 function sch171DayInfo_(dep, day){
   var other = dep === 'front' ? 'back' : 'front';
@@ -27233,50 +27412,39 @@ function sch171DayInfo_(dep, day){
     rec: mine ? Number(mine.recommended_total) : null,
     recAll: (mine && oth) ? Number(mine.recommended_total) + Number(oth.recommended_total) : null };
   if (sch172Has_(day)) {
-    var a = day.staffing[dep] || {}, b = day.staffing[other] || {};
+    var sa = day.staffing[dep], sb = day.staffing[other];
     info.v172 = true;
-    info.closed = busy === '公休';
+    info.base = Number(sa.base_min || 0);
+    info.baseOther = Number(sb.base_min || 0);
+    info.extra = sa.extra_staff == null ? null : Number(sa.extra_staff);
+    info.closed = !!sa.closed;
     info.missing = !busy;
-    info.base = a.base_min == null ? 0 : Number(a.base_min);
-    info.extra = a.extra_staff == null ? null : Number(a.extra_staff);
-    info.rec = a.recommended_staff == null ? null : Number(a.recommended_staff);
-    info.baseOther = b.base_min == null ? 0 : Number(b.base_min);
-    var rb = b.recommended_staff == null ? null : Number(b.recommended_staff);
+    info.rec = sa.recommended_staff == null ? null : Number(sa.recommended_staff);
+    var rb = sb.recommended_staff == null ? null : Number(sb.recommended_staff);
     info.recAll = (info.rec != null && rb != null) ? info.rec + rb : null;
     info.baseAll = info.base + info.baseOther;
   }
   return info;
 }
-/** v172 顏色：紅＝低於底線；橘＝已達底線但低於建議；綠＝達到建議。 */
 function sch172CmpClass_(n, base, rec){
   if (base != null && base > 0 && n < base) return 'below';
   if (rec == null) return (base != null && base > 0) ? 'meet' : 'na';
   if (n < rec) return 'low';
   return 'meet';
 }
+/** v173：純淨數字顯示（不加「底」等微註解）。 */
 function sch172Slash_(n, rec, base, missing){
-  if (missing && base > 0) return n + '/底' + base;   // v172：預估待補但底線仍適用 → 0/底7
-  if (rec == null) return n + '/' + (base > 0 ? '底' + base : '待補');
+  if (missing && base > 0) return n + '/' + base;
+  if (rec == null) return n + '/' + (base > 0 ? base : '待補');
   return n + '/' + rec;
 }
-function sch172Tag_(f, rec, base, extra){
-  if (!f.v172 || f.closed) return '';
-  if (base > 0 && rec != null && rec > base) return '<span class="wwd-sch-base-tag">底' + base + (extra != null && extra > 0 ? ' +' + extra : '') + '</span>';
-  if (base > 0 && f.missing) return '<span class="wwd-sch-base-tag">底線</span>';
-  return '';
-}
-/** v171：上方每日卡片改成一行圖例（每天的忙閒、建議人數、已排/建議移到表格固定表頭）。 */
+function sch172Tag_(){ return ''; }
+
+/** v173：移除全部說明文字條（前台與後廚皆不顯示說明註解）。 */
 function sch170RenderStrip_(){
-  var box = document.getElementById('wwd-sch-strip'); if (!box || !SCH170.data) return;
-  var dep = SCH170.dept;
-  var v172 = ((SCH170.data && SCH170.data.days) || []).some(sch172Has_);
-  if (v172) {
-    box.innerHTML = '<span class="wwd-sch-leg"><b>建議人數</b>＝底線＋忙日加人數；<b>' + sch170DeptName_(dep) + '</b>、<b>全餐廳</b>＝已排/建議</span>'
-      + '<span class="wwd-sch-cmp below">低於底線</span><span class="wwd-sch-cmp low">已達底線，未達建議</span><span class="wwd-sch-cmp meet">達到建議</span><span class="wwd-sch-cmp na">待補</span>';
-    return;
-  }
-  box.innerHTML = '<span class="wwd-sch-leg">表格上方：<b>建議人數</b>＝系統預估；<b>' + sch170DeptName_(dep) + '</b>、<b>全餐廳</b>＝已排/建議</span>'
-    + '<span class="wwd-sch-cmp under">不足</span><span class="wwd-sch-cmp ok">剛好</span><span class="wwd-sch-cmp over">多排</span><span class="wwd-sch-cmp na">待補</span>';
+  var box = document.getElementById('wwd-sch-strip'); if (!box) return;
+  box.innerHTML = '';
+  box.hidden = true;
 }
 
 function sch170RenderTable_(){
@@ -27284,58 +27452,62 @@ function sch170RenderTable_(){
   var sl = box.scrollLeft, st0 = box.scrollTop;
   var dep = SCH170.dept, days = SCH170.data.days || [], emps = sch170Employees_(dep);
   var infos = days.map(function(day){ return sch171DayInfo_(dep, day); });
-  // 第 1 列：日期
+  var isFront = (dep === 'front');
+
+  // 第 1 列：日期（前台將忙閒等級與節慶／假期精簡放在日期格內，不額外多佔一列）
   var h = '<table class="wwd-sch-table wwd-sch-table-v171"><thead><tr class="wwd-sch-hr-date"><th class="emp" scope="col">員工</th>';
-  days.forEach(function(day){ h += '<th class="day" scope="col" data-date="' + day.date + '"><span class="dt">' + sch170Md_(day.date) + '</span> <span class="wd">' + sch170Esc_(day.weekday_zh) + '</span></th>'; });
-  h += '<th class="cnt" scope="col">本週班數</th></tr>';
-  // 第 2 列：系統預估／建議人數
-  h += '<tr class="wwd-sch-hr-rec"><th class="emp" scope="row">建議人數<small>系統預估</small></th>';
   days.forEach(function(day, i){
     var f = infos[i], busy = f.busy;
-    var tip = sch170Md_(day.date) + ' ' + (day.weekday_zh || '') + '：' + (busy || '預估待補');
-    h += '<td class="wwd-sch-rec" data-date="' + day.date + '" title="' + sch170Esc_(tip) + '"><span class="wwd-sch-badge b-' + (busy || '待補') + '">' + (busy ? sch170Esc_(busy) : '待補') + '</span>';
-    (day.events || []).forEach(function(ev){ h += ' <span class="wwd-sch-ev" title="' + sch170Esc_(ev.name) + '">' + sch170Esc_(ev.name) + '</span>'; });
-    if (f.v172) {
-      h += '<span class="rec' + (f.rec == null ? ' na' : '') + '">' + (f.missing && f.base > 0 ? '底' + f.base : (f.rec == null ? '待補' : f.rec)) + '</span>';
-      if (!f.closed && f.base > 0) h += '<span class="wwd-sch-base-tag">底' + f.base + (f.extra != null && f.extra > 0 && f.rec != null && f.rec > f.base ? ' +' + f.extra : '') + '</span>';
-    } else {
-    h += '<span class="rec' + (f.rec == null ? ' na' : '') + '">' + (f.rec == null ? '待補' : f.rec) + '</span>';
+    h += '<th class="day" scope="col" data-date="' + day.date + '"><span class="dt">' + sch170Md_(day.date) + '</span> <span class="wd">' + sch170Esc_(day.weekday_zh) + '</span>';
+    if (isFront) {
+      h += '<div class="wwd-sch-dt-meta">';
+      if (busy) h += '<span class="wwd-sch-badge b-' + sch170Esc_(busy) + '">' + sch170Esc_(busy) + '</span>';
+      (day.events || []).forEach(function(ev){ h += '<span class="wwd-sch-ev" title="' + sch170Esc_(ev.name) + '">' + sch170Esc_(ev.name) + '</span>'; });
+      h += '</div>';
     }
-    if (dep === 'front' && f.mine && !f.v172) {
-      var rf = f.mine.recommended_full_day, re = f.mine.recommended_evening;
-      if (rf != null && re != null) h += '<span class="sub">整' + Number(rf) + '/晚' + Number(re) + '</span>';
-    }
-    h += '</td>';
+    h += '</th>';
   });
-  h += '<td></td></tr>';
-  // 第 3、4 列：已排/建議（只放數字）
-  h += '<tr class="wwd-sch-hr-dept"><th class="emp" scope="row">' + sch170DeptName_(dep) + '<small>已排/建議</small></th>';
-  var r4 = '<tr class="wwd-sch-hr-all"><th class="emp" scope="row">全餐廳<small>已排/建議</small></th>';
+  h += '<th class="cnt" scope="col">本週班數</th></tr>';
+
+  // 後廚維持第 2 列（建議人數）；前台不渲染此列
+  if (!isFront) {
+    h += '<tr class="wwd-sch-hr-rec"><th class="emp" scope="row">建議人數</th>';
+    days.forEach(function(day, i){
+      var f = infos[i], busy = f.busy;
+      var tip = sch170Md_(day.date) + ' ' + (day.weekday_zh || '') + '：' + (busy || '待補');
+      h += '<td class="wwd-sch-rec" data-date="' + day.date + '" title="' + sch170Esc_(tip) + '"><span class="wwd-sch-badge b-' + (busy || '待補') + '">' + (busy ? sch170Esc_(busy) : '待補') + '</span>';
+      (day.events || []).forEach(function(ev){ h += ' <span class="wwd-sch-ev" title="' + sch170Esc_(ev.name) + '">' + sch170Esc_(ev.name) + '</span>'; });
+      var recVal = (f.v172 && f.missing && f.base > 0) ? f.base : (f.rec == null ? '待補' : f.rec);
+      h += '<span class="rec' + (recVal === '待補' ? ' na' : '') + '">' + recVal + '</span></td>';
+    });
+    h += '<td></td></tr>';
+  }
+
+  // 部門已排/建議列（前台為最後一列；後廚接續全餐廳列）
+  h += '<tr class="wwd-sch-hr-dept' + (isFront ? ' wwd-sch-hr-last' : '') + '"><th class="emp" scope="row">' + sch170DeptName_(dep) + '<small>已排/建議</small></th>';
+  var r4 = !isFront ? '<tr class="wwd-sch-hr-all wwd-sch-hr-last"><th class="emp" scope="row">全餐廳<small>已排/建議</small></th>' : '';
   days.forEach(function(day, i){
     var f = infos[i], c = f.c;
     if (f.v172) {
       var cls = sch172CmpClass_(c.total, f.base, f.rec);
-      var tip2 = sch170DeptName_(dep) + ' 已排 ' + c.total + ' / 建議 ' + (f.rec == null ? '待補' : f.rec) + (f.closed ? '' : '，最低底線 ' + f.base)
-        + (cls === 'below' ? '（低於最低底線）' : (cls === 'low' ? '（已達底線，忙日建議加人）' : ''));
-      var inner2 = '<span class="wwd-sch-cmp ' + cls + '">' + sch172Slash_(c.total, f.rec, f.base, f.missing) + '</span>' + sch172Tag_(f, f.rec, f.base, f.extra);
-      h += '<td class="wwd-sch-live" data-date="' + day.date + '" title="' + sch170Esc_(tip2) + '">' + inner2 + '</td>';
-      var all2 = c.total + f.o.total;
-      var clsA = sch172CmpClass_(all2, f.baseAll, f.recAll);
-      r4 += '<td class="wwd-sch-live-all" data-date="' + day.date + '" title="' + sch170Esc_('全餐廳 已排 ' + all2 + ' / 建議 ' + (f.recAll == null ? '待補' : f.recAll) + (f.closed ? '' : '，最低底線 ' + f.baseAll)) + '"><span class="wwd-sch-cmp ' + clsA + '">' + sch172Slash_(all2, f.recAll, f.baseAll, f.missing) + '</span></td>';
+      var tip2 = sch170DeptName_(dep) + ' 已排 ' + c.total + ' / 建議 ' + (f.rec == null ? '待補' : f.rec);
+      h += '<td class="wwd-sch-live" data-date="' + day.date + '" title="' + sch170Esc_(tip2) + '"><span class="wwd-sch-cmp ' + cls + '">' + sch172Slash_(c.total, f.rec, f.base, f.missing) + '</span></td>';
+      if (!isFront) {
+        var all2 = c.total + f.o.total;
+        var clsA = sch172CmpClass_(all2, f.baseAll, f.recAll);
+        r4 += '<td class="wwd-sch-live-all" data-date="' + day.date + '" title="' + sch170Esc_('全餐廳 已排 ' + all2 + ' / 建議 ' + (f.recAll == null ? '待補' : f.recAll)) + '"><span class="wwd-sch-cmp ' + clsA + '">' + sch172Slash_(all2, f.recAll, f.baseAll, f.missing) + '</span></td>';
+      }
       return;
     }
     var tip = sch170DeptName_(dep) + ' 已排 ' + c.total + ' / 建議 ' + (f.rec == null ? '待補' : f.rec);
-    var inner = '<span class="wwd-sch-cmp ' + sch170CmpClass_(c.total, f.rec) + '">' + sch171Slash_(c.total, f.rec) + '</span>';
-    if (dep === 'front') {
-      var rf = f.mine ? Number(f.mine.recommended_full_day) : null, re = f.mine ? Number(f.mine.recommended_evening) : null;
-      inner += '<span class="sub">整' + sch171Slash_(c.full + c.morning, f.mine ? rf : null) + ' 晚' + sch171Slash_(c.evening, f.mine ? re : null) + '</span>';
-      tip += '；整天 ' + (c.full + c.morning) + '/' + (f.mine ? rf : '待補') + '，晚班 ' + c.evening + '/' + (f.mine ? re : '待補');
+    h += '<td class="wwd-sch-live" data-date="' + day.date + '" title="' + sch170Esc_(tip) + '"><span class="wwd-sch-cmp ' + sch170CmpClass_(c.total, f.rec) + '">' + sch171Slash_(c.total, f.rec) + '</span></td>';
+    if (!isFront) {
+      var all = c.total + f.o.total;
+      r4 += '<td class="wwd-sch-live-all" data-date="' + day.date + '" title="' + sch170Esc_('全餐廳 已排 ' + all + ' / 建議 ' + (f.recAll == null ? '待補' : f.recAll)) + '"><span class="wwd-sch-cmp ' + sch170CmpClass_(all, f.recAll) + '">' + sch171Slash_(all, f.recAll) + '</span></td>';
     }
-    h += '<td class="wwd-sch-live" data-date="' + day.date + '" title="' + sch170Esc_(tip) + '">' + inner + '</td>';
-    var all = c.total + f.o.total;
-    r4 += '<td class="wwd-sch-live-all" data-date="' + day.date + '" title="' + sch170Esc_('全餐廳 已排 ' + all + ' / 建議 ' + (f.recAll == null ? '待補' : f.recAll)) + '"><span class="wwd-sch-cmp ' + sch170CmpClass_(all, f.recAll) + '">' + sch171Slash_(all, f.recAll) + '</span></td>';
   });
-  h += '<td></td></tr>' + r4 + '<td></td></tr></thead><tbody>';
+  h += '<td></td></tr>' + (!isFront ? (r4 + '<td></td></tr>') : '') + '</thead><tbody>';
+
   if (!emps.length) h += '<tr><td colspan="9">這家店目前沒有' + sch170DeptName_(dep) + '在職員工</td></tr>';
   emps.forEach(function(e){
     var n = 0;
@@ -27345,9 +27517,9 @@ function sch170RenderTable_(){
       var st = sch170Get_(dep, e.employee_id, day.date);
       if (sch170Works_(st)) n++;
       var tm = sch170Times_(e, day.date, st);
-      h += '<td class="wwd-sch-cell s-' + st + '" data-emp="' + sch170Esc_(e.employee_id) + '" data-date="' + day.date + '" data-st="' + st + '">'
+      h += '<td class="wwd-sch-cell s-' + st + '" role="button" tabindex="0" data-emp="' + sch170Esc_(e.employee_id) + '" data-date="' + day.date + '" data-st="' + st + '">'
         + '<div class="st">' + SCH170_LABEL[st] + '</div>' + (tm ? '<div class="tm">' + sch170Esc_(tm.start) + '–' + sch170Esc_(tm.end) + '</div>' : '')
-        + '<div class="wwd-sch-pills">' + [['off', '休'], ['full_day', '整'], ['evening', '晚']].map(function(p){ return '<button type="button" data-pick="' + p[0] + '"' + (st === p[0] ? ' class="on"' : '') + '>' + p[1] + '</button>'; }).join('') + '</div></td>';
+        + '</td>';
     });
     h += '<td class="cnt">' + n + '</td></tr>';
   });
@@ -27356,17 +27528,25 @@ function sch170RenderTable_(){
   sch171FixHeadOffsets_(box);
   box.scrollLeft = sl; box.scrollTop = st0;
 }
-/** v171：依實際列高設定表頭各列 sticky top，讓日期／建議人數／已排建議列一起固定在上方。 */
+
+/** v171/v173：動態依實際存在的 thead 列高設定 sticky top（前台 2 列、後廚 4 列皆對齊）。 */
 function sch171FixHeadOffsets_(box){
   var t = box && box.querySelector('table.wwd-sch-table-v171'); if (!t) return;
-  var rows = ['wwd-sch-hr-date', 'wwd-sch-hr-rec', 'wwd-sch-hr-dept', 'wwd-sch-hr-all'].map(function(c){ return t.querySelector('thead tr.' + c); });
+  var map = [
+    ['wwd-sch-hr-date', '--sch171-top1'],
+    ['wwd-sch-hr-rec', '--sch171-top2'],
+    ['wwd-sch-hr-dept', '--sch171-top3'],
+    ['wwd-sch-hr-all', '--sch171-top4']
+  ];
   var top = 0;
-  for (var i = 0; i < rows.length; i++) {
-    t.style.setProperty('--sch171-top' + (i + 1), top + 'px');
-    if (rows[i]) top += rows[i].getBoundingClientRect().height || rows[i].offsetHeight || 0;
+  for (var i = 0; i < map.length; i++) {
+    var row = t.querySelector('thead tr.' + map[i][0]);
+    t.style.setProperty(map[i][1], top + 'px');
+    if (row) top += row.getBoundingClientRect().height || row.offsetHeight || 0;
   }
 }
-/** v172：本週目前部門有日期低於底線 → 非阻擋式警示（仍可儲存草稿）。 */
+
+/** v172/v173：保留計算函式供內部查詢，不顯示表格上方紅色警示橫幅。 */
 function sch172UnderBase_(){
   var dep = SCH170.dept, out = [];
   if (!SCH170.data) return out;
@@ -27377,22 +27557,26 @@ function sch172UnderBase_(){
   });
   return out;
 }
-function sch172WarnText_(){
-  var u = sch172UnderBase_();
-  return u.length ? ('以下日期' + sch170DeptName_(SCH170.dept) + '低於最低人數底線：' + u.join('、') + '（仍可先儲存草稿）') : '';
-}
+function sch172WarnText_(){ return ''; }
 function sch172RenderWarn_(){
-  var el = document.getElementById('wwd-sch-base-warn'); if (!el) return;
-  var t = sch172WarnText_();
-  el.textContent = t ? '⚠ ' + t : '';
-  el.hidden = !t;
+  var el = document.getElementById('wwd-sch-base-warn');
+  if (!el) return;
+  el.textContent = '';
+  el.hidden = true;
 }
+
 function sch170Render_(){
   sch170RenderStrip_(); sch170RenderTable_(); sch172RenderWarn_();
+  sch173RenderStatusBadge_(); sch173UpdateShareBtn_();
   var el = document.getElementById('wwd-sch-dirty'); if (el) el.hidden = !SCH170.dirty;
   if (SCH170.data) document.getElementById('wwd-sch-range').textContent = SCH170.data.week_start + ' ～ ' + SCH170.data.week_end;
 }
-function sch170Msg_(text, kind){ var m = document.getElementById('wwd-sch-msg'); if (!m) return; m.textContent = text || ''; m.className = 'wwd-sch-msg' + (kind ? ' is-' + kind : ''); }
+function sch170Msg_(text, kind){
+  var m = document.getElementById('wwd-sch-msg'); if (!m) return;
+  m.textContent = text || '';
+  m.className = 'wwd-sch-msg' + (kind ? ' is-' + kind : '');
+  m.hidden = !text;
+}
 
 function sch170ApplyMeta_(){
   var d = SCH170.data; if (!d) return;
@@ -27405,26 +27589,106 @@ function sch170ApplyMeta_(){
   SCH170.dept = d.department || SCH170.dept || 'front';
   ds.value = SCH170.dept;
   ds.disabled = !!d.departmentLocked;
-  document.getElementById('wwd-sch-rules-btn').hidden = !d.canEditRules;
-  if (!d.canEditRules) document.getElementById('wwd-sch-rules-panel').hidden = true;
+  var canRules = sch173CanEditRules_(d);
+  document.getElementById('wwd-sch-rules-btn').hidden = !canRules;
+  if (!canRules) document.getElementById('wwd-sch-rules-panel').hidden = true;
 }
 
-function sch170ConfirmLeave_(){
-  if (!SCH170.dirty) return true;
-  return window.confirm('有未儲存的班表變更，離開後會遺失。確定要繼續嗎？');
+/** v173：改用內建確認視窗（不呼叫 window.confirm），避免 iOS PWA／iframe 阻擋切換週次。 */
+function sch173ConfirmLeave_(onProceed, onCancel){
+  if (!SCH170.dirty) { onProceed(); return; }
+  SCH170.pendingLeaveCb = { proceed: onProceed, cancel: onCancel || null };
+  var modal = document.getElementById('wwd-sch-leave-modal');
+  if (modal) modal.hidden = false;
+  else onProceed();
+}
+function sch173CloseLeaveModal_(runCancel){
+  var modal = document.getElementById('wwd-sch-leave-modal');
+  if (modal) modal.hidden = true;
+  var cb = SCH170.pendingLeaveCb;
+  SCH170.pendingLeaveCb = null;
+  if (runCancel && cb && cb.cancel) cb.cancel();
 }
 
-function sch170Load_(week){
+function sch173CacheKey_(store, week){ return String(store || '') + '|' + String(week || ''); }
+function sch173PutCache_(res){
+  if (!res || !res.store_id || !res.week_start) return;
+  SCH170.weekCache[sch173CacheKey_(res.store_id, res.week_start)] = {
+    data: JSON.parse(JSON.stringify(res)),
+    ts: Date.now()
+  };
+}
+function sch173ClearStoreCache_(store){
+  var prefix = String(store || '') + '|';
+  Object.keys(SCH170.weekCache).forEach(function(k){ if (k.indexOf(prefix) === 0) delete SCH170.weekCache[k]; });
+}
+function sch173SchedulePrefetch_(){
+  if (SCH170.prefetchTimer) { clearTimeout(SCH170.prefetchTimer); SCH170.prefetchTimer = null; }
+  if (!SCH170.store || !SCH170.week) return;
+  var st = SCH170.store, wk = SCH170.week, dep = SCH170.dept;
+  SCH170.prefetchTimer = setTimeout(function(){
+    SCH170.prefetchTimer = null;
+    [sch170AddDays_(wk, 7), sch170AddDays_(wk, -7)].forEach(function(tw){
+      var k = sch173CacheKey_(st, tw);
+      var hit = SCH170.weekCache[k];
+      if ((hit && (Date.now() - hit.ts) < SCH173_CACHE_TTL_MS) || SCH170.prefetchInFlight[k]) return;
+      SCH170.prefetchInFlight[k] = true;
+      runServer_('getScheduleWeekV170', [wwdToken, { storeId: st, weekStart: tw, department: dep }], function(res){
+        delete SCH170.prefetchInFlight[k];
+        if (res && res.ok === true) sch173PutCache_(res);
+      }, function(){ delete SCH170.prefetchInFlight[k]; });
+    });
+  }, 250);
+}
+
+function sch170Load_(week, opts){
+  opts = opts || {};
+  var targetWeek = sch170Monday_(week || SCH170.week || '');
   var seq = ++SCH170.seq;
+  var cacheKey = SCH170.store ? sch173CacheKey_(SCH170.store, targetWeek) : '';
+  var cached = (!opts.force && cacheKey) ? SCH170.weekCache[cacheKey] : null;
+
+  if (cached && cached.data) {
+    SCH170.loading = false;
+    var clone = JSON.parse(JSON.stringify(cached.data));
+    clone.department = SCH170.dept || clone.department || 'front';
+    SCH170.data = clone;
+    SCH170.week = clone.week_start;
+    sch170ApplyMeta_(); sch170BuildGrid_(); sch170Render_(); sch170Msg_('');
+    sch173SchedulePrefetch_();
+    if ((Date.now() - cached.ts) >= SCH173_CACHE_TTL_MS) {
+      var bgStore = SCH170.store, bgWeek = targetWeek, bgDep = SCH170.dept;
+      runServer_('getScheduleWeekV170', [wwdToken, { storeId: bgStore, weekStart: bgWeek, department: bgDep }], function(res){
+        if (!res || res.ok !== true) return;
+        sch173PutCache_(res);
+        if (seq !== SCH170.seq || SCH170.dirty || SCH170.store !== bgStore || SCH170.week !== bgWeek) return;
+        SCH170.data = res; SCH170.week = res.week_start;
+        sch170ApplyMeta_(); sch170BuildGrid_(); sch170Render_();
+      }, function(){});
+    }
+    return;
+  }
+
   SCH170.loading = true;
+  SCH170.week = targetWeek;
+  var rng = document.getElementById('wwd-sch-range');
+  if (rng) rng.textContent = targetWeek + ' ～ ' + sch170AddDays_(targetWeek, 6);
+  sch173UpdateShareBtn_();
   sch170Msg_('讀取中…');
-  runServer_('getScheduleWeekV170', [wwdToken, { storeId: SCH170.store || '', weekStart: week || SCH170.week || '', department: SCH170.dept || '' }], function(res){
+  runServer_('getScheduleWeekV170', [wwdToken, { storeId: SCH170.store || '', weekStart: targetWeek, department: SCH170.dept || '' }], function(res){
     if (seq !== SCH170.seq) return;
     SCH170.loading = false;
-    if (!res || res.ok !== true) { sch170Msg_((res && (res.message || res.error)) || '讀取失敗', 'err'); return; }
+    if (!res || res.ok !== true) { sch170Msg_((res && (res.message || res.error)) || '讀取失敗', 'err'); sch173UpdateShareBtn_(); return; }
+    sch173PutCache_(res);
     SCH170.data = res; SCH170.week = res.week_start;
     sch170ApplyMeta_(); sch170BuildGrid_(); sch170Render_(); sch170Msg_('');
-  }, function(err){ if (seq !== SCH170.seq) return; SCH170.loading = false; sch170Msg_((err && err.message) || '讀取失敗', 'err'); });
+    sch173SchedulePrefetch_();
+  }, function(err){
+    if (seq !== SCH170.seq) return;
+    SCH170.loading = false;
+    sch170Msg_((err && err.message) || '讀取失敗', 'err');
+    sch173UpdateShareBtn_();
+  });
 }
 
 function sch170RowsForSave_(){
@@ -27436,30 +27700,56 @@ function sch170RowsForSave_(){
   });
   return rows;
 }
-function sch170Save_(){
+
+function sch173SaveWithMode_(saveMode, onDone){
   if (!SCH170.data) return;
-  sch170Msg_('儲存中…');
-  runServer_('saveScheduleWeekV170', [wwdToken, { storeId: SCH170.store, weekStart: SCH170.week, department: SCH170.dept, rows: sch170RowsForSave_() }], function(res){
-    if (!res || res.ok !== true) { sch170Msg_((res && (res.message || res.error)) || '儲存失敗', 'err'); return; }
+  saveMode = (saveMode === 'draft') ? 'draft' : 'final';
+  sch170Msg_(saveMode === 'draft' ? '暫存中…' : '確定存檔中…');
+  runServer_('saveScheduleWeekV170', [wwdToken, { storeId: SCH170.store, weekStart: SCH170.week, department: SCH170.dept, saveMode: saveMode, rows: sch170RowsForSave_() }], function(res){
+    if (!res || res.ok !== true) { sch170Msg_((res && (res.message || res.error)) || '儲存失敗', 'err'); if (onDone) onDone(false); return; }
     SCH170.data.schedules = res.all_rows || [];
+    if (res.schedule_status_by_dept) {
+      SCH170.data.schedule_status_by_dept = res.schedule_status_by_dept;
+    } else {
+      if (!SCH170.data.schedule_status_by_dept) SCH170.data.schedule_status_by_dept = {};
+      SCH170.data.schedule_status_by_dept[SCH170.dept] = {
+        status: res.schedule_status || saveMode,
+        updated_at: res.schedule_updated_at || new Date().toISOString(),
+        updated_by: res.schedule_updated_by || null
+      };
+    }
+    SCH170.data.schedule_status = res.schedule_status || saveMode;
+    SCH170.data.schedule_updated_at = res.schedule_updated_at || new Date().toISOString();
+    SCH170.data.schedule_updated_by = res.schedule_updated_by || null;
+    SCH170.savedStatus[sch173StatusKey_(SCH170.store, SCH170.week, SCH170.dept)] = SCH170.data.schedule_status_by_dept[SCH170.dept];
+    sch173PutCache_(SCH170.data);
     sch170BuildGrid_(); sch170Render_();
-    var warn172 = sch172WarnText_();
-    sch170Msg_('已儲存' + sch170DeptName_(SCH170.dept) + '班表（' + SCH170.data.week_start + ' 起這一週）' + (warn172 ? '。⚠ ' + warn172 : ''), warn172 ? 'err' : 'ok');
-  }, function(err){ sch170Msg_((err && err.message) || '儲存失敗', 'err'); });
+    sch170Msg_(saveMode === 'draft'
+      ? ('已暫存' + sch170DeptName_(SCH170.dept) + '草稿（' + SCH170.data.week_start + '）')
+      : ('已確定存檔' + sch170DeptName_(SCH170.dept) + '正式班表（' + SCH170.data.week_start + '）'), 'ok');
+    if (onDone) onDone(true);
+  }, function(err){ sch170Msg_((err && err.message) || '儲存失敗', 'err'); if (onDone) onDone(false); });
 }
+function sch170Save_(){ sch173SaveWithMode_('final'); }
+function sch173SaveDraft_(){ sch173SaveWithMode_('draft'); }
+
 function sch170Copy_(){
   if (!SCH170.data) return;
-  if (!window.confirm('要把上週的' + sch170DeptName_(SCH170.dept) + '班表複製到這一週嗎？這一週目前的' + sch170DeptName_(SCH170.dept) + '班表會被覆蓋。')) return;
   sch170Msg_('複製中…');
   runServer_('copyLastWeekScheduleV170', [wwdToken, { storeId: SCH170.store, weekStart: SCH170.week, department: SCH170.dept }], function(res){
     if (!res || res.ok !== true) { sch170Msg_((res && (res.message || res.error)) || '複製失敗', 'err'); return; }
     SCH170.data.schedules = res.all_rows || [];
+    if (res.schedule_status_by_dept) SCH170.data.schedule_status_by_dept = res.schedule_status_by_dept;
+    else {
+      if (!SCH170.data.schedule_status_by_dept) SCH170.data.schedule_status_by_dept = {};
+      SCH170.data.schedule_status_by_dept[SCH170.dept] = { status: res.copied ? 'draft' : 'none', updated_at: new Date().toISOString(), updated_by: null };
+    }
+    sch173PutCache_(SCH170.data);
     sch170BuildGrid_(); sch170Render_();
-    sch170Msg_(res.copied ? ('已複製上週班表，共 ' + res.copied + ' 筆') : '上週沒有班表可以複製，這一週已清空', res.copied ? 'ok' : '');
+    sch170Msg_(res.copied ? ('已複製上週班表（暫存草稿），共 ' + res.copied + ' 筆') : '上週沒有班表可以複製，這一週已清空', res.copied ? 'ok' : '');
   }, function(err){ sch170Msg_((err && err.message) || '複製失敗', 'err'); });
 }
 
-/** v172：規則資料有底線欄位（weekday_base）才用新版規則設定。 */
 function sch172RulesV172_(dep){
   var r = sch170Rule_(dep, '普通') || sch170Rule_(dep, '最忙');
   return !!(r && r.weekday_base != null);
@@ -27472,10 +27762,9 @@ function sch172RenderRules_(p, dep){
   h += '<div class="wwd-sch-base-row" style="margin:6px 0">最低人數底線：週一～週四 <input type="number" min="0" max="200" class="wwd-sch-base-inp" id="wwd-sch-base-weekday" value="' + (base.weekday_base == null ? 0 : base.weekday_base) + '"> 人　'
     + '週五～週日 <input type="number" min="0" max="200" class="wwd-sch-base-inp" id="wwd-sch-base-weekend" value="' + (base.weekend_base == null ? 0 : base.weekend_base) + '"> 人</div>';
   if (dep === 'front') {
-    h += '<div style="font-size:12px;color:#555">建議人數＝底線＋忙日加人數；公休為 0。</div><table><tr><th>忙閒</th><th>底線上加人數</th><th>版本</th></tr>';
+    h += '<table><tr><th>忙閒</th><th>底線上加人數</th><th>版本</th></tr>';
   } else {
-    h += '<div style="font-size:12px;color:#555">後廚：建議人數沿用各忙閒等級的建議總人數；若要改成「底線＋加人數」，請填「底線上加人數」（空白＝沿用建議總人數）。底線 0＝不設底線。</div>'
-      + '<table><tr><th>忙閒</th><th>建議總人數</th><th>底線上加人數</th><th>版本</th></tr>';
+    h += '<table><tr><th>忙閒</th><th>建議總人數</th><th>底線上加人數</th><th>版本</th></tr>';
   }
   order.forEach(function(b){
     var r = sch170Rule_(dep, b) || {};
@@ -27490,6 +27779,7 @@ function sch172RenderRules_(p, dep){
 }
 function sch170RenderRules_(){
   var p = document.getElementById('wwd-sch-rules-panel'); if (!p || !SCH170.data) return;
+  if (!sch173CanEditRules_(SCH170.data)) { p.hidden = true; sch170Msg_('只有 Owner 可以調整建議人數', 'err'); return; }
   if (sch172RulesV172_(SCH170.dept)) { sch172RenderRules_(p, SCH170.dept); return; }
   var dep = SCH170.dept, order = ['公休', '最淡', '偏淡', '普通', '次忙', '最忙'];
   var h = '<b>調整' + sch170DeptName_(dep) + '建議人數（' + sch170Esc_(SCH170.data.store_name) + '）</b><table><tr><th>忙閒</th><th>建議總人數</th>' + (dep === 'front' ? '<th>整天</th><th>晚班 16:00+</th>' : '') + '<th>版本</th></tr>';
@@ -27503,6 +27793,7 @@ function sch170RenderRules_(){
   p.innerHTML = h; p.hidden = false;
 }
 function sch170SaveRules_(){
+  if (!sch173CanEditRules_(SCH170.data)) { sch170Msg_('只有 Owner 可以調整建議人數', 'err'); return; }
   var p = document.getElementById('wwd-sch-rules-panel');
   var rules = [];
   Array.prototype.forEach.call(p.querySelectorAll('tr[data-busy]'), function(tr){
@@ -27512,10 +27803,12 @@ function sch170SaveRules_(){
   });
   var v172 = sch172RulesV172_(SCH170.dept);
   if (v172) {
-    var bw = p.querySelector('#wwd-sch-base-weekday'), be = p.querySelector('#wwd-sch-base-weekend');
+    var wdEl = document.getElementById('wwd-sch-base-weekday'), weEl = document.getElementById('wwd-sch-base-weekend');
+    var wd = wdEl && wdEl.value !== '' ? Number(wdEl.value) : null;
+    var we = weEl && weEl.value !== '' ? Number(weEl.value) : null;
     rules.forEach(function(r){
-      if (bw && bw.value !== '') r.weekday_base = Number(bw.value);
-      if (be && be.value !== '') r.weekend_base = Number(be.value);
+      if (wd != null) r.weekday_base = wd;
+      if (we != null) r.weekend_base = we;
       if (r.busy_level === '公休') r.extra_staff = 0;
     });
   }
@@ -27524,11 +27817,11 @@ function sch170SaveRules_(){
     if (!res || res.ok !== true) { sch170Msg_((res && (res.message || res.error)) || '儲存失敗', 'err'); return; }
     var keep = (SCH170.data.rules || []).filter(function(r){ return r.department !== SCH170.dept; });
     SCH170.data.rules = keep.concat(res.rules || []);
+    sch173ClearStoreCache_(SCH170.store);
     if (v172) {
-      // 重新讀取本週，讓每天的底線／建議人數依新規則重算
       sch170RenderRules_();
-      if (SCH170.dirty) { sch170Render_(); sch170Msg_('已儲存排班規則。班表有未儲存的變更，儲存或重新讀取後會套用新規則', 'ok'); return; }
-      sch170Load_(SCH170.week);
+      if (SCH170.dirty) { sch170Render_(); sch170Msg_('已儲存排班規則', 'ok'); return; }
+      sch170Load_(SCH170.week, { force: true });
       sch170Msg_('已儲存排班規則', 'ok');
       return;
     }
@@ -27537,8 +27830,400 @@ function sch170SaveRules_(){
   }, function(err){ sch170Msg_((err && err.message) || '儲存失敗', 'err'); });
 }
 
+/* ===== v173：班表 PDF 生成器（純前端 Canvas → 標準多頁 PDF 1.4，零營業額）＋ 分享預覽 ===== */
+var SCH173_FALLBACK_JPEG_B64 = '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==';
+
+function sch173B64ToBytes_(b64){
+  var bin = atob(b64), len = bin.length, out = new Uint8Array(len);
+  for (var i = 0; i < len; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function sch173StrToBytes_(s){
+  var out = new Uint8Array(s.length);
+  for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i) & 0xff;
+  return out;
+}
+function sch173ConcatBytes_(chunks){
+  var total = 0, i;
+  for (i = 0; i < chunks.length; i++) total += chunks[i].length;
+  var out = new Uint8Array(total), pos = 0;
+  for (i = 0; i < chunks.length; i++) { out.set(chunks[i], pos); pos += chunks[i].length; }
+  return out;
+}
+function sch173SafeToken_(s){
+  return String(s || 'Store').replace(/[^A-Za-z0-9_-]+/g, '') || 'Store';
+}
+
+function sch173BuildScheduleModel_(){
+  var d = SCH170.data || {};
+  var dep = SCH170.dept || 'front';
+  var days = (d.days || []).slice(0, 7);
+  var emps = sch170Employees_(dep);
+  var storeName = d.store_name || SCH170.store || '';
+  var stores = d.stores || [];
+  for (var si = 0; si < stores.length; si++) {
+    if (stores[si].store_id === (d.store_id || SCH170.store)) {
+      storeName = stores[si].short_name || stores[si].store_name || storeName;
+      break;
+    }
+  }
+  var rows = emps.map(function(e){
+    var shifts = [], cnt = 0;
+    days.forEach(function(day){
+      var st = sch170Get_(dep, e.employee_id, day.date);
+      if (sch170Works_(st)) cnt++;
+      var tm = sch170Times_(e, day.date, st);
+      shifts.push({
+        shiftType: st,
+        label: SCH173_PDF_LABEL[st] || '休',
+        time: tm ? (tm.start + '–' + tm.end) : ''
+      });
+    });
+    return { name: e.name || e.employee_id, title: e.title_zh || e.title || '', shifts: shifts, weeklyCount: cnt };
+  });
+  var dailyTotals = days.map(function(day){ return sch170Count_(dep, day.date).total; });
+  var totalShifts = dailyTotals.reduce(function(a, b){ return a + b; }, 0);
+  var pages = [];
+  if (!rows.length) {
+    pages.push([]);
+  } else {
+    for (var i = 0; i < rows.length; i += SCH173_ROWS_PER_PAGE) {
+      pages.push(rows.slice(i, i + SCH173_ROWS_PER_PAGE));
+    }
+  }
+  var fileName = 'WuWeiDin_Schedule_' + sch173SafeToken_(storeName) + '_' + sch173SafeToken_(dep) + '_' + (d.week_start || SCH170.week || 'week') + '.pdf';
+  return {
+    storeName: storeName,
+    dept: dep,
+    deptName: sch170DeptName_(dep),
+    weekStart: d.week_start || SCH170.week || '',
+    weekEnd: d.week_end || sch170AddDays_(d.week_start || SCH170.week || '', 6),
+    generatedCst: sch173FmtCst_(),
+    days: days.map(function(day){ return { date: day.date, md: sch170Md_(day.date), wd: day.weekday_zh || '' }; }),
+    rows: rows,
+    dailyTotals: dailyTotals,
+    totalShifts: totalShifts,
+    pages: pages,
+    fileName: fileName
+  };
+}
+
+function sch173RenderPageCanvas_(model, pageRows, pageIdx, totalPages){
+  var W = 1584, H = 1224;
+  var canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  var ctx = null;
+  try { ctx = canvas.getContext && canvas.getContext('2d'); } catch (e) { ctx = null; }
+  if (!ctx) {
+    return {
+      width: 1, height: 1,
+      dataUrl: 'data:image/jpeg;base64,' + SCH173_FALLBACK_JPEG_B64,
+      jpegBytes: sch173B64ToBytes_(SCH173_FALLBACK_JPEG_B64)
+    };
+  }
+  var fontSans = '-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",Helvetica,Arial,sans-serif';
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = '#1f4e79';
+  ctx.fillRect(0, 0, W, 118);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 38px ' + fontSans;
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  ctx.fillText('五味鼎 ' + model.storeName + ' · ' + model.deptName + '排班表', 44, 46);
+  ctx.font = '600 24px ' + fontSans;
+  ctx.fillStyle = '#dbeafe';
+  ctx.fillText('週次：' + model.weekStart + ' ～ ' + model.weekEnd, 44, 90);
+  ctx.textAlign = 'right';
+  ctx.font = '500 20px ' + fontSans;
+  ctx.fillText('產出時間：' + model.generatedCst, W - 44, 46);
+  ctx.fillText('第 ' + (pageIdx + 1) + ' / ' + totalPages + ' 頁', W - 44, 88);
+
+  var padX = 40, topY = 144, tableW = W - padX * 2;
+  var nameW = 220, cntW = 104, dayW = Math.floor((tableW - nameW - cntW) / 7);
+  var headH = 56, footH = 52;
+  var availH = H - topY - 44 - headH - footH;
+  var rowH = Math.min(62, Math.max(46, Math.floor(availH / Math.max(pageRows.length, 1))));
+
+  var xs = [padX, padX + nameW];
+  for (var di = 0; di < 7; di++) xs.push(padX + nameW + dayW * (di + 1));
+  xs.push(padX + tableW);
+
+  ctx.fillStyle = '#e3ecf5';
+  ctx.fillRect(padX, topY, tableW, headH);
+  ctx.strokeStyle = '#9bb6ce';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(padX, topY, tableW, headH);
+  ctx.fillStyle = '#153e67';
+  ctx.font = 'bold 22px ' + fontSans;
+  ctx.textAlign = 'center';
+  ctx.fillText('員工', padX + nameW / 2, topY + headH / 2);
+  for (var hi = 0; hi < model.days.length; hi++) {
+    var cx = xs[hi + 1] + dayW / 2;
+    ctx.fillText(model.days[hi].wd + ' ' + model.days[hi].md, cx, topY + headH / 2);
+  }
+  ctx.fillText('本週班數', xs[8] + (xs[9] - xs[8]) / 2, topY + headH / 2);
+
+  var y = topY + headH;
+  var bgMap = { full_day: '#e8f6ef', evening: '#fdebd0', morning: '#d6eaf8', off: '#f8f9fa' };
+  var fgMap = { full_day: '#145a32', evening: '#7e5109', morning: '#1b4f72', off: '#95a5a6' };
+  for (var ri = 0; ri < pageRows.length; ri++) {
+    var r = pageRows[ri];
+    ctx.fillStyle = (ri % 2 === 0) ? '#ffffff' : '#fafbfd';
+    ctx.fillRect(padX, y, nameW, rowH);
+    ctx.fillStyle = '#1e293b';
+    ctx.font = 'bold 22px ' + fontSans;
+    ctx.textAlign = 'left';
+    ctx.fillText(String(r.name).slice(0, 14), padX + 12, y + (r.title ? rowH * 0.38 : rowH * 0.5));
+    if (r.title) {
+      ctx.fillStyle = '#64748b';
+      ctx.font = '400 15px ' + fontSans;
+      ctx.fillText(String(r.title).slice(0, 18), padX + 12, y + rowH * 0.72);
+    }
+    for (var ci = 0; ci < r.shifts.length; ci++) {
+      var sh = r.shifts[ci];
+      var sx = xs[ci + 1], sw = dayW;
+      ctx.fillStyle = bgMap[sh.shiftType] || '#ffffff';
+      ctx.fillRect(sx, y, sw, rowH);
+      ctx.fillStyle = fgMap[sh.shiftType] || '#222222';
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 21px ' + fontSans;
+      ctx.fillText(sh.label, sx + sw / 2, y + (sh.time ? rowH * 0.36 : rowH * 0.5));
+      if (sh.time) {
+        ctx.font = '500 16px ' + fontSans;
+        ctx.fillText(sh.time, sx + sw / 2, y + rowH * 0.72);
+      }
+    }
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(xs[8], y, xs[9] - xs[8], rowH);
+    ctx.fillStyle = '#1f4e79';
+    ctx.font = 'bold 22px ' + fontSans;
+    ctx.textAlign = 'center';
+    ctx.fillText(String(r.weeklyCount), xs[8] + (xs[9] - xs[8]) / 2, y + rowH / 2);
+    y += rowH;
+  }
+
+  ctx.fillStyle = '#eef3f8';
+  ctx.fillRect(padX, y, tableW, footH);
+  ctx.fillStyle = '#1f4e79';
+  ctx.font = 'bold 22px ' + fontSans;
+  ctx.textAlign = 'center';
+  ctx.fillText('每日上班人數', padX + nameW / 2, y + footH / 2);
+  for (var ti = 0; ti < model.dailyTotals.length; ti++) {
+    ctx.fillText(String(model.dailyTotals[ti]) + ' 人', xs[ti + 1] + dayW / 2, y + footH / 2);
+  }
+  ctx.fillText(String(model.totalShifts), xs[8] + (xs[9] - xs[8]) / 2, y + footH / 2);
+
+  var totalH = (y + footH) - topY;
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 1.5;
+  for (var gx = 0; gx < xs.length; gx++) {
+    ctx.beginPath(); ctx.moveTo(xs[gx], topY); ctx.lineTo(xs[gx], topY + totalH); ctx.stroke();
+  }
+  for (var gy = topY + headH; gy <= topY + totalH; gy += rowH) {
+    if (gy < y) { ctx.beginPath(); ctx.moveTo(padX, gy); ctx.lineTo(padX + tableW, gy); ctx.stroke(); }
+  }
+  ctx.strokeStyle = '#9bb6ce';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(padX, y); ctx.lineTo(padX + tableW, y); ctx.stroke();
+  ctx.strokeRect(padX, topY, tableW, totalH);
+
+  var dataUrl = '';
+  try { dataUrl = canvas.toDataURL('image/jpeg', 0.92); } catch (e2) { dataUrl = ''; }
+  var m = /^data:image\/jpeg;base64,(.+)$/.exec(dataUrl || '');
+  if (!m) {
+    return {
+      width: 1, height: 1,
+      dataUrl: 'data:image/jpeg;base64,' + SCH173_FALLBACK_JPEG_B64,
+      jpegBytes: sch173B64ToBytes_(SCH173_FALLBACK_JPEG_B64)
+    };
+  }
+  return { width: W, height: H, dataUrl: dataUrl, jpegBytes: sch173B64ToBytes_(m[1]) };
+}
+
+function sch173BuildPdfBytes_(jpegPages){
+  var chunks = [];
+  var offsets = [0];
+  var byteLen = 0;
+  function push(bytes){ chunks.push(bytes); byteLen += bytes.length; }
+  function pushStr(s){ push(sch173StrToBytes_(s)); }
+  function addObj(id, bodyChunks){
+    offsets[id] = byteLen;
+    pushStr(id + ' 0 obj\n');
+    for (var i = 0; i < bodyChunks.length; i++) {
+      if (typeof bodyChunks[i] === 'string') pushStr(bodyChunks[i]);
+      else push(bodyChunks[i]);
+    }
+    pushStr('\nendobj\n');
+  }
+
+  push(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x34, 0x0a, 0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a]));
+
+  var n = jpegPages.length;
+  var kids = [];
+  for (var i = 0; i < n; i++) kids.push((3 + i * 3 + 2) + ' 0 R');
+
+  addObj(1, ['<< /Type /Catalog /Pages 2 0 R >>']);
+  addObj(2, ['<< /Type /Pages /Kids [ ' + kids.join(' ') + ' ] /Count ' + n + ' >>']);
+
+  for (var p = 0; p < n; p++) {
+    var pg = jpegPages[p];
+    var imgId = 3 + p * 3;
+    var cntId = imgId + 1;
+    var pgId = imgId + 2;
+    addObj(imgId, [
+      '<< /Type /XObject /Subtype /Image /Width ' + pg.width + ' /Height ' + pg.height +
+      ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + pg.jpegBytes.length + ' >>\nstream\n',
+      pg.jpegBytes,
+      '\nendstream'
+    ]);
+    var streamStr = 'q\n792 0 0 612 0 0 cm\n/Im0 Do\nQ\n';
+    addObj(cntId, ['<< /Length ' + streamStr.length + ' >>\nstream\n' + streamStr + 'endstream']);
+    addObj(pgId, [
+      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /XObject << /Im0 ' + imgId + ' 0 R >> >> /Contents ' + cntId + ' 0 R >>'
+    ]);
+  }
+
+  var xrefPos = byteLen;
+  var totalObjs = 3 + n * 3;
+  pushStr('xref\n0 ' + totalObjs + '\n');
+  pushStr('0000000000 65535 f \n');
+  for (var oid = 1; oid < totalObjs; oid++) {
+    var off = String(offsets[oid] || 0);
+    while (off.length < 10) off = '0' + off;
+    pushStr(off + ' 00000 n \n');
+  }
+  pushStr('trailer\n<< /Size ' + totalObjs + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF\n');
+  return sch173ConcatBytes_(chunks);
+}
+
+function sch173GenerateSchedulePdf_(){
+  var model = sch173BuildScheduleModel_();
+  var renderedPages = model.pages.map(function(pageRows, idx){
+    return sch173RenderPageCanvas_(model, pageRows, idx, model.pages.length);
+  });
+  var pdfBytes = sch173BuildPdfBytes_(renderedPages);
+  var blob = new Blob([pdfBytes], { type: 'application/pdf' });
+  var file = null;
+  try { file = new File([blob], model.fileName, { type: 'application/pdf' }); } catch (e) { file = blob; }
+  var title = '五味鼎 ' + model.storeName + ' ' + model.deptName + '排班表（' + model.weekStart + ' ～ ' + model.weekEnd + '）';
+  var text = title + '，詳見附件 PDF。';
+  return { model: model, pages: renderedPages, pdfBytes: pdfBytes, blob: blob, file: file, fileName: model.fileName, title: title, text: text };
+}
+
+function sch173ShareStatus_(msg, isErr){
+  var el = document.getElementById('wwd-sch-share-status'); if (!el) return;
+  el.textContent = msg || '';
+  el.className = 'wwd-sch-share-status' + (isErr ? ' is-err' : '');
+  el.hidden = !msg;
+}
+
+function sch173OpenSharePreview_(){
+  if (!sch173CanShare_()) {
+    var st = sch173DeptStatus_(SCH170.dept).status;
+    if (!SCH170.dirty && st === 'draft') {
+      sch170Msg_('目前僅為暫存草稿，請先按「確定存檔」確認為正式班表後再分享。', 'err');
+    } else {
+      sch170Msg_('請先「確定存檔」本週班表後再分享。', 'err');
+    }
+    return;
+  }
+  var bundle = sch173GenerateSchedulePdf_();
+  SCH170.sharePdf = bundle;
+  var sub = document.getElementById('wwd-sch-share-sub');
+  if (sub) sub.textContent = bundle.model.storeName + ' · ' + bundle.model.deptName + '排班 · ' + bundle.model.weekStart + ' ～ ' + bundle.model.weekEnd;
+  var pinfo = document.getElementById('wwd-sch-share-pageinfo');
+  if (pinfo) pinfo.textContent = '共 ' + bundle.pages.length + ' 頁';
+  var viewer = document.getElementById('wwd-sch-pdf-viewer');
+  if (viewer) {
+    viewer.innerHTML = bundle.pages.map(function(pg, idx){
+      return '<div class="wwd-sch-pdf-sheet"><img class="wwd-sch-pdf-page-img" alt="排班表第 ' + (idx + 1) + ' 頁" src="' + pg.dataUrl + '">'
+        + (bundle.pages.length > 1 ? '<div class="wwd-sch-pdf-pgcap">第 ' + (idx + 1) + ' / ' + bundle.pages.length + ' 頁</div>' : '')
+        + '</div>';
+    }).join('');
+  }
+  sch173ShareStatus_('');
+  var page = document.getElementById('wwd-sch-share-page');
+  if (page) page.hidden = false;
+}
+
+function sch173CloseSharePreview_(){
+  var page = document.getElementById('wwd-sch-share-page');
+  if (page) page.hidden = true;
+}
+
+function sch173DownloadPdf_(){
+  var b = SCH170.sharePdf; if (!b) return;
+  var url = (typeof URL !== 'undefined' && URL.createObjectURL) ? URL.createObjectURL(b.blob) : '';
+  var a = document.createElement('a');
+  a.href = url || '#';
+  a.download = b.fileName;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){
+    if (a.parentNode) a.parentNode.removeChild(a);
+    if (url && URL.revokeObjectURL) try { URL.revokeObjectURL(url); } catch (e) {}
+  }, 1500);
+}
+
+function sch173TriggerLink_(href){
+  var a = document.createElement('a');
+  a.href = href;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ if (a.parentNode) a.parentNode.removeChild(a); }, 500);
+}
+
+function sch173ShareVia_(channel){
+  var b = SCH170.sharePdf; if (!b) return;
+  var canFileShare = false;
+  try {
+    canFileShare = !!(navigator && typeof navigator.share === 'function' && typeof navigator.canShare === 'function' && navigator.canShare({ files: [b.file] }));
+  } catch (e) { canFileShare = false; }
+
+  if (canFileShare) {
+    sch173ShareStatus_('');
+    Promise.resolve(navigator.share({ files: [b.file], title: b.title, text: b.text })).then(function(){
+      sch173ShareStatus_('已開啟系統分享選單（PDF 檔案已附帶）。');
+    }).catch(function(err){
+      if (err && err.name === 'AbortError') return;
+      sch173ShareStatus_('系統分享未完成，已改為下載 PDF。', true);
+      sch173DownloadPdf_();
+    });
+    return;
+  }
+  sch173DownloadPdf_();
+  if (channel === 'sms') {
+    sch173TriggerLink_('sms:?&body=' + encodeURIComponent(b.text));
+    sch173ShareStatus_('已下載 PDF 檔案，請在簡訊中附上該 PDF 傳送。');
+  } else {
+    sch173TriggerLink_('mailto:?subject=' + encodeURIComponent(b.title) + '&body=' + encodeURIComponent(b.text));
+    sch173ShareStatus_('已下載 PDF 檔案，請在 Email 中附上該 PDF 寄出。');
+  }
+}
+
+function sch173PrintPdf_(){
+  var b = SCH170.sharePdf; if (!b) return;
+  var root = document.getElementById('wwd-sch-print-root'); if (!root) return;
+  root.innerHTML = b.pages.map(function(pg, idx){
+    return '<img src="' + pg.dataUrl + '" alt="排班表第 ' + (idx + 1) + ' 頁">';
+  }).join('');
+  document.body.classList.add('wwd-sch-printing');
+  var cleanup = function(){
+    document.body.classList.remove('wwd-sch-printing');
+    window.removeEventListener('afterprint', cleanup);
+  };
+  window.addEventListener('afterprint', cleanup);
+  setTimeout(cleanup, 4000);
+  if (typeof window.print === 'function') window.print();
+}
+
 function showScheduleV170_(){
   if (Array.isArray(wwdPermAllowed_) && wwdPermAllowed_.indexOf('shift_scheduling') < 0) { showHome(); return; }
+  sch170Bind_();
   setView_('schedule');
   SCH170.store = ''; SCH170.dept = SCH170.dept || 'front';
   sch170Load_(sch170Monday_());
@@ -27547,16 +28232,54 @@ function showScheduleV170_(){
 function sch170Bind_(){
   var scr = document.getElementById('wwd-schedule-screen'); if (!scr || scr.dataset.bound) return;
   scr.dataset.bound = '1';
-  var btn = document.getElementById('wwd-btn-schedule');
-  if (btn) btn.addEventListener('click', function(){ showScheduleV170_(); });
-  document.getElementById('wwd-sch-store').addEventListener('change', function(){ var v = this.value; if (!sch170ConfirmLeave_()) { this.value = SCH170.store; return; } SCH170.store = v; sch170Load_(SCH170.week); });
-  document.getElementById('wwd-sch-dept').addEventListener('change', function(){ SCH170.dept = this.value; document.getElementById('wwd-sch-rules-panel').hidden = true; sch170Render_(); });
-  document.getElementById('wwd-sch-prev').addEventListener('click', function(){ if (sch170ConfirmLeave_()) sch170Load_(sch170AddDays_(SCH170.week, -7)); });
-  document.getElementById('wwd-sch-next').addEventListener('click', function(){ if (sch170ConfirmLeave_()) sch170Load_(sch170AddDays_(SCH170.week, 7)); });
-  document.getElementById('wwd-sch-this').addEventListener('click', function(){ if (sch170ConfirmLeave_()) sch170Load_(sch170Monday_()); });
+  document.getElementById('wwd-sch-store').addEventListener('change', function(ev){
+    var nextStore = ev.target.value;
+    sch173ConfirmLeave_(function(){ SCH170.store = nextStore; sch170Load_(SCH170.week); }, function(){ ev.target.value = SCH170.store; });
+  });
+  document.getElementById('wwd-sch-dept').addEventListener('change', function(ev){
+    var nextDept = ev.target.value;
+    sch173ConfirmLeave_(function(){ SCH170.dept = nextDept; document.getElementById('wwd-sch-rules-panel').hidden = true; sch170Render_(); }, function(){ ev.target.value = SCH170.dept; });
+  });
+  document.getElementById('wwd-sch-prev').addEventListener('click', function(){
+    sch173ConfirmLeave_(function(){ sch170Load_(sch170AddDays_(SCH170.week, -7)); });
+  });
+  document.getElementById('wwd-sch-next').addEventListener('click', function(){
+    sch173ConfirmLeave_(function(){ sch170Load_(sch170AddDays_(SCH170.week, 7)); });
+  });
+  document.getElementById('wwd-sch-this').addEventListener('click', function(){
+    sch173ConfirmLeave_(function(){ sch170Load_(sch170Monday_()); });
+  });
+  document.getElementById('wwd-sch-save-draft').addEventListener('click', sch173SaveDraft_);
   document.getElementById('wwd-sch-save').addEventListener('click', sch170Save_);
   document.getElementById('wwd-sch-copy').addEventListener('click', sch170Copy_);
-  document.getElementById('wwd-sch-rules-btn').addEventListener('click', function(){ var p = document.getElementById('wwd-sch-rules-panel'); if (p.hidden) sch170RenderRules_(); else p.hidden = true; });
+  document.getElementById('wwd-sch-share-btn').addEventListener('click', sch173OpenSharePreview_);
+  document.getElementById('wwd-sch-rules-btn').addEventListener('click', function(){
+    var p = document.getElementById('wwd-sch-rules-panel');
+    if (p.hidden) sch170RenderRules_(); else p.hidden = true;
+  });
+
+  document.getElementById('wwd-sch-leave-draft').addEventListener('click', function(){
+    var cb = SCH170.pendingLeaveCb;
+    sch173CloseLeaveModal_(false);
+    sch173SaveWithMode_('draft', function(ok){ if (ok && cb && cb.proceed) cb.proceed(); });
+  });
+  document.getElementById('wwd-sch-leave-discard').addEventListener('click', function(){
+    var cb = SCH170.pendingLeaveCb;
+    sch173CloseLeaveModal_(false);
+    SCH170.dirty = false;
+    if (cb && cb.proceed) cb.proceed();
+  });
+  document.getElementById('wwd-sch-leave-cancel').addEventListener('click', function(){ sch173CloseLeaveModal_(true); });
+
+  document.getElementById('wwd-sch-share-close').addEventListener('click', sch173CloseSharePreview_);
+  document.getElementById('wwd-sch-share-dl').addEventListener('click', function(){
+    sch173DownloadPdf_();
+    sch173ShareStatus_('已下載 PDF 檔案。');
+  });
+  document.getElementById('wwd-sch-share-sms').addEventListener('click', function(){ sch173ShareVia_('sms'); });
+  document.getElementById('wwd-sch-share-print').addEventListener('click', sch173PrintPdf_);
+  document.getElementById('wwd-sch-share-email').addEventListener('click', function(){ sch173ShareVia_('email'); });
+
   scr.addEventListener('click', function(ev){
     var t = ev.target;
     if (t && t.id === 'wwd-sch-rules-save') { sch170SaveRules_(); return; }
@@ -27564,14 +28287,13 @@ function sch170Bind_(){
     var cell = t && t.closest ? t.closest('td.wwd-sch-cell') : null;
     if (!cell) return;
     var emp = cell.getAttribute('data-emp'), date = cell.getAttribute('data-date');
-    var pick = t.getAttribute && t.getAttribute('data-pick');
-    var next = pick || sch170Cycle_(sch170Get_(SCH170.dept, emp, date));
+    var next = sch170Cycle_(sch170Get_(SCH170.dept, emp, date));
     sch170Set_(SCH170.dept, emp, date, next);
     sch170Render_();
     if (SCH170.dirty) sch170Msg_('');
   });
   window.addEventListener('beforeunload', function(ev){ if (SCH170.dirty && !scr.hidden) { ev.preventDefault(); ev.returnValue = ''; } });
-  window.addEventListener('resize', function(){ sch171FixHeadOffsets_(document.getElementById('wwd-sch-table-wrap')); });   // v171
+  window.addEventListener('resize', function(){ sch171FixHeadOffsets_(document.getElementById('wwd-sch-table-wrap')); });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sch170Bind_); else sch170Bind_();
 /* ===== end v170 排班系統 ===== */
