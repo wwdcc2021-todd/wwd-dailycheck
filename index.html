@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v182">
+<meta name="wwd-standalone" content="v183">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v182"></script>
+<script src="config.js?v=v183"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2394,7 +2394,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v182 · 2026-12-21 00:23 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v183 · 2026-12-21 01:24 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2444,7 +2444,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v182 · 2026-12-21 00:23 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v183 · 2026-12-21 01:24 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -17322,7 +17322,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v182';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v183';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -19237,6 +19237,11 @@ function bindHomeNav(){
   if (dashBtn && !dashBtn.dataset.wwdBound) {
     dashBtn.dataset.wwdBound = '1';
     dashBtn.addEventListener('click', function(){ showDashboard(); });
+  }
+  var scheduleBtn = document.getElementById('wwd-btn-schedule');   // v183：補綁排班系統點擊事件（v173 重寫 sch170Bind_ 時遺漏）
+  if (scheduleBtn && !scheduleBtn.dataset.wwdBound) {
+    scheduleBtn.dataset.wwdBound = '1';
+    scheduleBtn.addEventListener('click', function(){ showScheduleV170_(); });
   }
   var closingBtn = document.getElementById('wwd-btn-closing');
   if (closingBtn && !closingBtn.dataset.wwdBound) {
@@ -28466,6 +28471,11 @@ function showScheduleV170_(){
 function sch170Bind_(){
   var scr = document.getElementById('wwd-schedule-screen'); if (!scr || scr.dataset.bound) return;
   scr.dataset.bound = '1';
+  var btn = document.getElementById('wwd-btn-schedule');
+  if (btn && !btn.dataset.wwdBound) {
+    btn.dataset.wwdBound = '1';
+    btn.addEventListener('click', function(){ showScheduleV170_(); });
+  }
   document.getElementById('wwd-sch-store').addEventListener('change', function(ev){
     var nextStore = ev.target.value;
     sch173ConfirmLeave_(function(){ SCH170.store = nextStore; sch170Load_(SCH170.week); }, function(){ ev.target.value = SCH170.store; });
