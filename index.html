@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v181">
+<meta name="wwd-standalone" content="v182">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v181"></script>
+<script src="config.js?v=v182"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2394,7 +2394,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v181 · 2026-12-21 00:06 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v182 · 2026-12-21 00:23 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2444,7 +2444,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v181 · 2026-12-21 00:06 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v182 · 2026-12-21 00:23 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -3176,13 +3176,10 @@ button.wwd-v160-item{cursor:pointer}
       <div class="wwd-nc-row"><span class="wwd-nc-label">Net Sales</span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-net-sales" aria-label="Net Sales" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-net-sales" hidden></span></span></div>
       <div class="wwd-nc-row"><span class="wwd-nc-label">Total Tax</span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-tax" aria-label="Total Tax" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-tax" hidden></span></span></div>
       <div class="wwd-nc-row"><span class="wwd-nc-label">Order Discount<span class="wwd-nc-label-hint" data-i18n-en="Includes Item Discount; older reports say Discount Total" data-i18n-es="Incluye Item Discount; los reportes anteriores dicen Discount Total">含 Item Discount；舊報表為 Discount Total</span></span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-discount" aria-label="Order Discount" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-discount" hidden></span></span></div>
-      <div class="wwd-nc-row"><span class="wwd-nc-label">Actual counted cash</span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-actual-cash" min="0" step="0.01" aria-label="Actual counted cash" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-actual-cash" hidden></span></span></div>
-      <div class="wwd-nc-row"><span class="wwd-nc-label">Credit Sales<span class="wwd-nc-label-hint" data-i18n-en="The payments section also shows CREDIT_CARD / Credit Card Payment" data-i18n-es="La sección de pagos también muestra CREDIT_CARD / Credit Card Payment">付款區另有 CREDIT_CARD／Credit Card Payment</span></span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-cc-batch" aria-label="Credit Sales" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-cc-batch" hidden></span></span></div>
-      <div class="wwd-nc-row"><span class="wwd-nc-label">Over/Short</span><span class="wwd-nc-computed is-pending" id="wwd-nc-over-short" data-i18n-en="TBD" data-i18n-es="Pendiente">待補</span></div>
       <div class="wwd-nc-row" id="wwd-nc-row-void-count" hidden data-nc-hidden-pair="1"><span class="wwd-nc-label"># of Voided Orders<span class="wwd-nc-label-hint" data-i18n-en="Older reports say # of Void" data-i18n-es="Los reportes anteriores dicen # of Void">舊報表為 # of Void</span></span><span class="wwd-nc-field"><span class="wwd-money"><input type="text" inputmode="numeric" id="wwd-nc-void-count" aria-label="# of Voided Orders" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-void-count" hidden></span></span></div>
       <div class="wwd-nc-row" id="wwd-nc-row-void-amount" hidden data-nc-hidden-pair="1"><span class="wwd-nc-label">Voided Order Amount<span class="wwd-nc-label-hint" data-i18n-en="The report may wrap Voided Order / Amount; older reports say Total Void" data-i18n-es="El reporte puede partir Voided Order / Amount en dos líneas; los anteriores dicen Total Void">報表可能折行 Voided Order／Amount；舊報表為 Total Void</span></span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-void-amount" aria-label="Voided Order Amount" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-void-amount" hidden></span></span></div>
-      <div class="wwd-nc-row" id="wwd-nc-row-void-item-count"><span class="wwd-nc-label">Number of Void<span class="wwd-nc-label-hint" data-i18n-en="Read from the POS PDF only (cannot be edited)" data-i18n-es="Solo se lee del PDF del POS (no se puede editar)">只讀 POS PDF，不能修改</span></span><span class="wwd-nc-field"><span class="wwd-money"><input type="text" inputmode="numeric" id="wwd-nc-void-item-count" class="wwd-nc-redbox" readonly aria-readonly="true" aria-label="Number of Void" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-void-item-count" hidden></span></span></div>
-      <div class="wwd-nc-row" id="wwd-nc-row-void-item-amount"><span class="wwd-nc-label">Total Void<span class="wwd-nc-label-hint" data-i18n-en="Read from the POS PDF only (cannot be edited)" data-i18n-es="Solo se lee del PDF del POS (no se puede editar)">只讀 POS PDF，不能修改</span></span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-void-item-amount" class="wwd-nc-redbox" readonly aria-readonly="true" aria-label="Total Void" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-void-item-amount" hidden></span></span></div>
+      <div class="wwd-nc-row" id="wwd-nc-row-void-item-count"><span class="wwd-nc-label">Number of Void<span class="wwd-nc-label-hint" data-i18n-en="Read from the POS PDF only (cannot be edited)" data-i18n-es="Solo se lee del PDF del POS (no se puede editar)">只讀 POS PDF，不能修改</span></span><span class="wwd-nc-field"><span class="wwd-money"><input type="text" inputmode="numeric" id="wwd-nc-void-item-count" readonly aria-readonly="true" aria-label="Number of Void" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-void-item-count" hidden></span></span></div>
+      <div class="wwd-nc-row" id="wwd-nc-row-void-item-amount"><span class="wwd-nc-label">Total Void<span class="wwd-nc-label-hint" data-i18n-en="Read from the POS PDF only (cannot be edited)" data-i18n-es="Solo se lee del PDF del POS (no se puede editar)">只讀 POS PDF，不能修改</span></span><span class="wwd-nc-field"><span class="wwd-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" id="wwd-nc-void-item-amount" readonly aria-readonly="true" aria-label="Total Void" value="0"></span><span class="wwd-nc-field-tag" data-for="wwd-nc-void-item-amount" hidden></span></span></div>
       <label for="wwd-nc-notes" class="wwd-nc-label" style="display:block;margin-top:8px" data-i18n-en="Anomaly notes" data-i18n-es="Notas de anomalías">異常備註</label>
       <textarea id="wwd-nc-notes" class="wwd-nc-notes" rows="3" placeholder="可填寫異常說明，必要時可填待補" data-i18n-en-placeholder="Describe any anomaly; you may enter TBD if needed" data-i18n-es-placeholder="Describa cualquier anomalía; puede poner pendiente si hace falta"></textarea>
     </section>
@@ -10030,10 +10027,8 @@ function collectNightlyClosingClientErrors_(){
   if (!nightlyStoreId_()) add('store', 'wwd-nc-gps-box', nightlyNeedStoreText_());
   var dateEl = document.getElementById('wwd-nc-date');
   if (!dateEl || !dateEl.value) add('date', 'wwd-nc-date', '請填寫日期');
-  if (!wwdNcEdited_.actualCash) add('actualCash', 'wwd-nc-actual-cash', '請填寫Actual counted cash（須為 0 或正數）');
-  var moneyIds = [
-    ['wwd-nc-actual-cash', 'actualCash', 'Actual counted cash']
-  ];
+  // v182：Actual counted cash 列已移除，不再要求填寫（送出時送「待補」）
+  var moneyIds = [];   // v182：Actual counted cash 列已移除
   var i;
   for (i = 0; i < moneyIds.length; i++){
     var el = document.getElementById(moneyIds[i][0]);
@@ -10244,6 +10239,7 @@ function applyNightlyClosingLockUi_(){
   var grayNow = nightlyGrayActive_(); // v59：分析成功前，結帳數字／共享小費表／上傳人簽名整段灰掉
   for (i = 0; i < els.length; i++) {
     if (!els[i]) continue;
+    if (els[i].id === 'wwd-nc-date' && !locked) { els[i].disabled = false; continue; }   // v182：分析前也可改日期，才能選午夜後還沒送出的昨天
     els[i].disabled = locked || grayNow;
   }
   var storeEl = document.getElementById('wwd-nc-store');
@@ -11244,6 +11240,9 @@ function nightlyTotalsGeoPayload_(base){
     if (sid) p.storeId = sid;
     var d = nightlyTestDate_();
     if (d) p.date = d;
+  } else {
+    var lateD = nightlyLatePastDateV182_();
+    if (lateD && nightlyLateSubmitAllowedV182_()) p.date = lateD;   // v182：補送過去日期（資料庫還沒有這天的報表）→ 伺服端找那一天的 PDF
   }
   return p;
 }
@@ -11263,11 +11262,71 @@ function nightlyViewOnlyText_(){
   if (v && t && v > t) return wwdT('只能確認當天報表，未來日期不能確認或送出', "Only today's report can be confirmed; future dates cannot be confirmed or submitted", 'Solo se puede confirmar el reporte de hoy; no se pueden confirmar ni enviar fechas futuras');
   return wwdT('只能確認當天報表，過去日期僅供檢視', "Only today's report can be confirmed; past dates are view-only", 'Solo se puede confirmar el reporte de hoy; las fechas pasadas son solo de consulta');
 }
+/* v182（Todd 2026-12-21 00:18 CST）：過去日期（例如午夜後的昨天）若這家店這一天在資料庫還沒有送出的 Totals Report → 可以補送；已送出或未來日期 → 照舊只供檢視。 */
+var wwdNcLateV182_ = { key: '', submitted: null, seq: 0, pending: false };
+function nightlyLatePastDateV182_(){
+  var d = document.getElementById('wwd-nc-date');
+  var v = d ? String(d.value || '').trim() : '';
+  var t = nightlyTodayYmd_();
+  return (v && t && /^\d{4}-\d{2}-\d{2}$/.test(v) && v < t) ? v : '';
+}
+function nightlyLateSubmitAllowedV182_(){
+  var v = nightlyLatePastDateV182_();
+  if (!v) return false;
+  var sid = (typeof nightlyStoreId_ === 'function') ? nightlyStoreId_() : '';
+  if (!sid) return false;
+  var k = sid + '|' + v;
+  if (wwdNcLateV182_.key !== k || wwdNcLateV182_.submitted === null) nightlyLateCheckV182_();
+  if (wwdNcLateV182_.key !== k) return false;
+  return wwdNcLateV182_.submitted === false;
+}
+function nightlyLateCheckV182_(){
+  var v = nightlyLatePastDateV182_();
+  var sid = (typeof nightlyStoreId_ === 'function') ? nightlyStoreId_() : '';
+  if (!v || !sid) return;
+  var k = sid + '|' + v;
+  if (wwdNcLateV182_.key === k && (wwdNcLateV182_.submitted !== null || wwdNcLateV182_.pending)) return;
+  wwdNcLateV182_.key = k; wwdNcLateV182_.submitted = null; wwdNcLateV182_.pending = true;
+  var seq = ++wwdNcLateV182_.seq;
+  function done(sub){
+    if (seq !== wwdNcLateV182_.seq) return;
+    wwdNcLateV182_.pending = false;
+    wwdNcLateV182_.submitted = sub;
+    nightlyViewOnlyApply_();
+    if (sub === false) nightlyLateRecheckReportV182_(k, v);
+  }
+  if (typeof hasAppsScript !== 'function' || !hasAppsScript()) { done(false); return; }
+  runServer_('checkNightlyDateSubmitted', [wwdToken, { testToken: (typeof dcTestToken_ === 'function' ? dcTestToken_() : ''), storeId: sid, date: v }], function(res){
+    done((res && res.ok) ? !!res.submitted : true);   // 查不到 → 當作已送出（不開放補送）
+  }, function(){ done(true); });
+}
+var wwdNcLateRecheckedV182_ = '';
+function nightlyLateRecheckReportV182_(k, v){
+  var g = wwdNcGps_;
+  if (!g || g.status !== 'matched' || g.analyzing) return;
+  if (wwdNcLateRecheckedV182_ === k) return;
+  wwdNcLateRecheckedV182_ = k;
+  if (g.date === v) return;
+  if (typeof hasAppsScript !== 'function' || !hasAppsScript()) return;
+  var gen = g.gen;
+  var payload = isDcTestMode_() ? nightlyTotalsGeoPayload_({ storeId: g.storeId, fresh: true }) : nightlyTotalsGeoPayload_({ lat: g.lat, lng: g.lng, accuracy: g.accuracy, fresh: true });
+  if (!payload.date && !isDcTestMode_()) return;
+  runServer_('checkTodayTotalsReport', [wwdToken, payload], function(res){
+    if (gen !== g.gen || !wwdNcIsOnPage_()) return;
+    if (nightlyLatePastDateV182_() !== v) return;
+    if (!res || res.ok === false || !res.gps || res.gps.status !== 'matched' || res.gps.storeId !== g.storeId) return;
+    g.date = res.date || v; g.fileName = res.fileName || '';
+    g.check = res.found ? 'found' : 'missing';
+    g.logStatus = res.logStatus || (res.found ? 'ready' : 'none'); g.noticeAt = res.noticeAt || '';
+    paintNightlyAnalyze_();
+  }, function(){});
+}
 function nightlyViewOnly_(){
   var d = document.getElementById('wwd-nc-date');
   var v = d ? String(d.value || '').trim() : '';
   var t = nightlyTodayYmd_();
-  return !!(v && t && v !== t);
+  if (!(v && t && v !== t)) return false;
+  return !nightlyLateSubmitAllowedV182_();   // v182
 }
 function nightlyViewOnlyApply_(){
   var vo = nightlyViewOnly_();
@@ -17263,7 +17322,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v181';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v182';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
