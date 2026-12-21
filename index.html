@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v178">
+<meta name="wwd-standalone" content="v179">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v178"></script>
+<script src="config.js?v=v179"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2391,7 +2391,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v178 · 2026-12-20 23:27 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v179 · 2026-12-20 23:38 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2441,7 +2441,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v178 · 2026-12-20 23:27 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v179 · 2026-12-20 23:38 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -3968,6 +3968,7 @@ var WWD_ZH_DICT = {"請先選擇門市":["Please select a store first","Seleccio
 "請先完成小費合計":["Please complete the tip total first","Complete primero el total de propinas"],
 "半天金額須為 0 或正數":["Half-day amount must be 0 or a positive number","El monto de medio día debe ser 0 o un número positivo"],
 "半天金額合計不可超過小費淨額":["Half-day amounts cannot exceed the net tips","La suma de medio día no puede superar las propinas netas"],
+"半天金額合計不可超過分潤總和":["Half-day amounts cannot exceed the Total Tip Split","La suma de medio día no puede superar el Total de reparto"],
 "分潤計算失敗":["Tip-share calculation failed","Error al calcular el reparto de propinas"],
 "請先選擇服務生":["Please select servers first","Seleccione primero los meseros"],
 "小費金額變動，請重新確認":["Tip amounts changed; please confirm again","Los montos de propina cambiaron; confirme de nuevo"],
@@ -4372,6 +4373,7 @@ var WWD_ZH_DICT = {"請先選擇門市":["Please select a store first","Seleccio
 "無法讀取檔案：":["Couldn't read the file:","No se pudo leer el archivo:"],
 "全天／半天金額與伺服端重算不符，請重新確認":["Full/half-day amounts don't match the server's recalculation; please confirm again","Los montos de día completo/medio día no coinciden con el recálculo del servidor; confirme de nuevo"],
 "分潤合計須等於小費淨額":["The tip-share total must equal the net tips","El total del reparto debe ser igual a las propinas netas"],
+"分潤合計須等於分潤總和":["The tip-share total must equal the Total Tip Split","El total del reparto debe ser igual al Total de reparto"],
 "請先選擇 PDF":["Please choose a PDF first","Elija primero un PDF"],
 "此檔案不是 PDF 或照片，請重新選擇":["This file isn't a PDF or photo; please choose again","Este archivo no es PDF ni foto; elija otro"],
 "請先上傳 POS 報表照片":["Please upload the POS report photo first","Suba primero la foto del reporte POS"],
@@ -8956,7 +8958,7 @@ function nightlyClosingEmailBody_(info){
     '折扣 ' + nightlyClosingEmailFmtMoney_(info.discount),
     '實際現金 ' + nightlyClosingEmailFmtMoney_(info.actualCash) + '｜Over/Short ' + nightlyClosingEmailFmtMoney_(info.overShort),
     '信用卡批次 ' + nightlyClosingEmailFmtMoney_(info.ccBatch),
-    '小費總額 ' + nightlyClosingEmailFmtMoney_(info.tipsTotal) + '（淨額 ' + nightlyClosingEmailFmtMoney_(info.tipsNet) + '）｜服務生 ' + servers + ' 人'
+    '小費總額 ' + nightlyClosingEmailFmtMoney_(info.tipsTotal) + '（分潤總和 ' + nightlyClosingEmailFmtMoney_(info.tipSplitTotal != null ? info.tipSplitTotal : info.tipsNet) + '）｜服務生 ' + servers + ' 人'   // v179
   ];
   var shareLines = nightlyClosingEmailServerLines_(info);
   var i;
@@ -9020,6 +9022,7 @@ function nightlyEmailCollectInfo_(){
     ccBatch: sem('wwd-nc-cc-batch'),
     tipsTotal: fig && fig.total != null ? fig.total : null,
     tipsNet: fig && fig.net != null ? fig.net : null,
+    tipSplitTotal: fig && fig.tipSplitTotal != null ? fig.tipSplitTotal : null,   // v179：日結 Email 顯示分潤總和
     serverCount: count,
     voidCount: sem('wwd-nc-void-count'),
     voidAmount: sem('wwd-nc-void-amount'),
@@ -9104,6 +9107,7 @@ function sendNightlyClosingEmail_(ev){
     ccBatch: info.ccBatch,
     tipsTotal: info.tipsTotal,
     tipsNet: info.tipsNet,
+    tipSplitTotal: info.tipSplitTotal,   // v179
     serverCount: info.serverCount,
     servers: info.servers || [],
     checker: info.checker
@@ -9492,7 +9496,7 @@ function computeNightlyServerShares_(net, rows){
     shares.push(item);
   }
   if (nightlyCents_(halfSum) > nightlyCents_(net)) {
-    return { ok: false, error: '半天金額合計不可超過小費淨額', shares: shares, perPerson: null, halfSum: halfSum };
+    return { ok: false, error: '半天金額合計不可超過分潤總和', shares: shares, perPerson: null, halfSum: halfSum };   // v179
   }
   var pool = nightlyMoney2_(net - halfSum);
   var nFull = fullIdx.length;
@@ -9605,18 +9609,8 @@ function setNightlyShareMsg_(text, isError){
 }
 
 function applyNightlyShareAmounts_(unlockChanged){
-  var fig = (function(){
-    var cashTips = nightlySemanticNumber_(nightlyNumericSpecById_('wwd-nc-cash-tips'));
-    var ccTips = nightlySemanticNumber_(nightlyNumericSpecById_('wwd-nc-cc-tips'));
-    var tipReady = (cashTips != null && ccTips != null);
-    var total = nightlyTipsTotalOf_(cashTips, ccTips, nightlyCashTips2Value_());   // v174
-    var support = tipReady ? nightlyMoney2_(total * 0.10) : null;
-    var otgShare = nightlyOnlineToGoTipsValue_();   // v176
-    var fee = (ccTips != null) ? nightlyCardFeeV176_(nightlyMoney2_(ccTips - otgShare), otgShare) : null;   // v176：Dine-in × 4% ＋ Online+ToGo × 4%
-    var onlineSupport = tipReady ? nightlyOnlineSupportOf_(nightlyOnlineTipsValue_()) : null;   // v174（僅供 Net 計算，v177 起不顯示）
-    var net = (tipReady && support != null && fee != null && onlineSupport != null) ? nightlyMoney2_(total - support - fee - onlineSupport) : null;
-    return net;
-  })();
+  // v179（Todd 2026-12-20 23:36 CST）：各服務生小費金額改以 Q. 分潤總和 分配（不再用舊 Net）
+  var fig = computeNightlyClosingFigures_().tipSplitTotal;
   var unlockedChanged = false;
   var i;
   if (fig == null) {
@@ -10102,7 +10096,7 @@ function collectNightlyClosingClientErrors_(){
   if (!wwdNcServers.length) add('servers', 'wwd-nc-pick-servers', '請先選擇服務生');
   if (!wwdNcUploaderSign_ || (!wwdNcUploaderSign_.hasStroke && !wwdNcUploaderSign_.url)) add('uploaderSign', 'wwd-nc-section-uploader-sign', '請完成上傳人確認簽名');
   var figV = computeNightlyClosingFigures_();
-  var shareErr = nightlyShareValidationError_(figV.net, true);
+  var shareErr = nightlyShareValidationError_(figV.tipSplitTotal, true);   // v179：送出驗證以 Q. 分潤總和 為準
   if (shareErr) add('tips', 'wwd-nc-section-tips', shareErr);
   var needLock = !wwdNcClosingLocked_;
   if (!needLock) {
@@ -10266,7 +10260,7 @@ function confirmNightlyClosingLock_(){
   if (wwdNcClosingLocked_) return;
   if (nightlyViewOnly_()) { nightlyViewOnlyApply_(); setNightlyShareMsg_(nightlyViewOnlyText_(), true); return; }   // v103
   var fig = computeNightlyClosingFigures_();
-  var err = nightlyShareValidationError_(fig.net, true);
+  var err = nightlyShareValidationError_(fig.tipSplitTotal, true);   // v179：確認鎖定驗證以 Q. 分潤總和 為準
   if (err) {
     setNightlyShareMsg_(err, true);
     return;
@@ -17267,7 +17261,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v178';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v179';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
