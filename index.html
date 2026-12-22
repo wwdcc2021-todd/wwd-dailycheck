@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v183">
+<meta name="wwd-standalone" content="v184">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v183"></script>
+<script src="config.js?v=v184"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -2394,7 +2394,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v183 · 2026-12-21 01:24 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v184 · 2026-12-22 10:09 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2444,7 +2444,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v183 · 2026-12-21 01:24 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v184 · 2026-12-22 10:09 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -8847,7 +8847,6 @@ var NIGHTLY_NUMERIC_FIELDS_ = [
   { key: 'tax', id: 'wwd-nc-tax', ocrKey: 'taxAmount', kind: 'money', allowNeg: true },
   { key: 'discount', id: 'wwd-nc-discount', ocrKey: 'discountAmount', kind: 'money', allowNeg: true },
   { key: 'drawerCash', id: 'wwd-nc-drawer-cash', ocrKey: 'expectedCash', kind: 'money', allowNeg: true },
-  { key: 'actualCash', id: 'wwd-nc-actual-cash', ocrKey: null, kind: 'money', required: true },
   { key: 'ccBatch', id: 'wwd-nc-cc-batch', ocrKey: 'ccBatchTotal', kind: 'money' },
   { key: 'cashTips', id: 'wwd-nc-cash-tips', ocrKey: 'cashTips', kind: 'money' },
   { key: 'cashTips2', id: 'wwd-nc-cash-tips2', ocrKey: null, kind: 'money', noUnread: true, blankDefault: true },   // 手動填；不讀 PDF、不自動帶；可空白（當 0）；v174 起計入小費合計
@@ -8953,7 +8952,6 @@ function nightlyClosingEmailBody_(info){
   var lines = [
     '五味鼎 ' + store + ' 日結單 ' + date,
     '折扣 ' + nightlyClosingEmailFmtMoney_(info.discount),
-    '實際現金 ' + nightlyClosingEmailFmtMoney_(info.actualCash) + '｜Over/Short ' + nightlyClosingEmailFmtMoney_(info.overShort),
     '信用卡批次 ' + nightlyClosingEmailFmtMoney_(info.ccBatch),
     '小費總額 ' + nightlyClosingEmailFmtMoney_(info.tipsTotal) + '（分潤總和 ' + nightlyClosingEmailFmtMoney_(info.tipSplitTotal != null ? info.tipSplitTotal : info.tipsNet) + '）｜服務生 ' + servers + ' 人'   // v179
   ];
@@ -9959,7 +9957,6 @@ function mapNightlyServerErrorItems_(text){
   var pairs = [
     ['請先選擇門市', 'store', 'wwd-nc-gps-box'],
     ['請填寫日期', 'date', 'wwd-nc-date'],
-    ['Actual counted cash', 'actualCash', 'wwd-nc-actual-cash'],
     ['Net Sales', 'netSales', 'wwd-nc-net-sales'],
     ['Total Tax', 'tax', 'wwd-nc-tax'],
     ['Order Discount', 'discount', 'wwd-nc-discount'],
@@ -17322,7 +17319,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v183';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v184';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
