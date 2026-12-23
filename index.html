@@ -10,7 +10,7 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v198">
+<meta name="wwd-standalone" content="v200">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
@@ -2560,7 +2560,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v198 · 2026-12-23 09:04 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v200 · 2026-12-23 09:58 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2610,7 +2610,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v198 · 2026-12-23 09:04 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v200 · 2026-12-23 09:58 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -14735,7 +14735,8 @@ function wwdV197HeaderLightDay_(sid, per, rng, today){
 }
 
 /** v197b：店家標題列的精簡燈號（依權限列出的檢查類型順序；非老闆沒有晚上結帳稽核）。同一類型一天多筆時取最後一筆。 */
-function wwdV197StoreHeaderLightsHtml_(sid, ymd){
+function wwdV197StoreHeaderLightsHtml_(sid, ymd, per, rng, today){
+  if ((per === 'week' || per === 'month') && rng) return wwdV199StoreHeaderAvgLightsHtml_(sid, per, rng, today || chicagoTodayYmd_());   // v199：週／月顯示期間平均色階
   var types = wwdV161SessionTypes_(), html = '';
   for (var i = 0; i < types.length; i++) {
     var t = types[i], name = wwdPick_(t.zh, t.en, t.es);
@@ -14753,6 +14754,53 @@ function wwdV197StoreHeaderLightsHtml_(sid, ymd){
       + wwdV197CircleHtml_(info, { size: 'sm' }) + '</span>';
   }
   return '<span class="wwd-v197-head-lights" data-v197-lights="' + escapeHtml(sid) + '" data-v197-lights-day="' + escapeHtml(ymd) + '">' + html + '</span>';
+}
+
+/** v199：週／月模式，店家標題列燈號＝該期間（只算到今天為止）每一種檢查所有紀錄的平均色階。 */
+function wwdV199StoreHeaderAvgLightsHtml_(sid, per, rng, today){
+  var types = wwdV161SessionTypes_(), html = '';
+  var days = (rng && rng.days) || [];
+  var perZh = (per === 'month') ? '本月' : '本週';
+  for (var i = 0; i < types.length; i++) {
+    var t = types[i], name = wwdPick_(t.zh, t.en, t.es);
+    var byT = wwdV161OvByDate_[t.id];
+    var info, lab;
+    if (byT === null || byT === undefined) {
+      info = wwdV197CircleState_(null, { notDone: true });
+      info.label = wwdT('待補', 'TBD', 'Pendiente');
+      lab = name + '：' + info.label;
+    } else {
+      var rows = [];
+      for (var d = 0; d < days.length; d++) {
+        if (days[d] > today) continue;
+        var dayRows = (byT[sid] && byT[sid][days[d]]) || [];
+        for (var r = 0; r < dayRows.length; r++) if (dayRows[r]) rows.push(dayRows[r]);
+      }
+      if (!rows.length) {
+        info = wwdV197CircleState_(null, { notDone: true });
+        lab = name + '：' + perZh + '尚未檢查';
+      } else {
+        var sum = 0, n = 0;
+        for (var k = 0; k < rows.length; k++) {
+          var ci = wwdV197CircleState_(rows[k], { checkKind: rows[k].checkKind || t.id });
+          if (ci && ci.state === 'graded' && typeof ci.score === 'number' && !isNaN(ci.score)) { sum += ci.score; n++; }
+        }
+        if (n > 0) {
+          var avg = Math.round((sum / n) * 10) / 10;
+          var g = wwdV197GradeForScore_(avg);
+          info = { state: 'graded', color: g.color, text: g.text, grade: g.grade, key: g.key, score: avg, hourglass: false, label: '' };
+          lab = name + '：' + perZh + '平均 ' + avg.toFixed(1) + '（' + g.grade + '，共 ' + n + ' 筆）';
+        } else {
+          info = { state: 'pending', color: '#9ca3af', text: '#ffffff', grade: '', score: null, hourglass: true, label: '' };
+          lab = name + '：已有 ' + rows.length + ' 筆待評分';
+        }
+      }
+    }
+    html += '<span class="wwd-v197-head-light" data-v197-light="' + escapeHtml(t.id) + '" title="' + escapeHtml(lab) + '" role="img" aria-label="' + escapeHtml(lab) + '">'
+      + wwdV197CircleHtml_(info, { size: 'sm' }) + '</span>';
+  }
+  var span = (rng && rng.start) ? (rng.start + '~' + rng.end) : '';
+  return '<span class="wwd-v197-head-lights" data-v197-lights="' + escapeHtml(sid) + '" data-v199-lights-period="' + escapeHtml(per) + '" data-v199-lights-range="' + escapeHtml(span) + '">' + html + '</span>';
 }
 
 function wwdV197SummaryBarHtml_(rows, prefix){
@@ -17881,7 +17929,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v198';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v200';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -27187,7 +27235,9 @@ function wwdV160ItemInfo_(row){
 function wwdV160RenderOverview_(){
   var ov = document.getElementById('wwd-v160-overview');
   if (!ov) return;
-  var keepFocus = document.activeElement && ov.contains(document.activeElement) ? document.activeElement.id : '';
+  var keepFocusEl_ = document.activeElement;
+  var keepFocusSkip200_ = !!(keepFocusEl_ && (keepFocusEl_.tagName === 'SELECT' || (keepFocusEl_.tagName === 'INPUT' && keepFocusEl_.type === 'date')));   // v200：下拉選單／日期欄不保留焦點（避免 iOS 重新跳出選擇器）
+  var keepFocus = keepFocusEl_ && !keepFocusSkip200_ && ov.contains(keepFocusEl_) ? keepFocusEl_.id : '';
   var html = wwdV160FiltersHtml_();
   var date = wwdV160Ov_.date || chicagoTodayYmd_();
   if (wwdV160OvState_ === 'loading') {
@@ -27251,7 +27301,7 @@ function wwdV160RenderOverview_(){
   }
   html += '<p class="wwd-v160-status wwd-v160-date-note" data-i18n-skip>' + escapeHtml(date) + '</p>';
   ov.innerHTML = html;
-  if (keepFocus) { var f = document.getElementById(keepFocus); if (f && f.focus) try { f.focus(); } catch (e4) {} }
+  if (keepFocus) { var f = document.getElementById(keepFocus); if (f && f.focus && f.tagName !== 'SELECT' && !(f.tagName === 'INPUT' && f.type === 'date')) try { f.focus(); } catch (e4) {} }   // v200
 }
 // 舊的 Audit Bot／人工稽核 分頁若被其他程式切換，底部 Tab 跟著同步（Overview 顯示中不動）
 if (typeof setRestaurantAuditV52Tab_ === 'function') {
@@ -27322,7 +27372,7 @@ function wwdV161WeekdayLabel_(ymd){
   return wwdPick_(zh, en, es);
 }
 function wwdV161WeekRange_(anchorYmd){
-  var base = /^d{4}-d{2}-d{2}$/.test(String(anchorYmd || '')) ? anchorYmd : chicagoTodayYmd_();
+  var base = /^\d{4}-\d{2}-\d{2}$/.test(String(anchorYmd || '')) ? anchorYmd : chicagoTodayYmd_();
   var mon = wwdV161ShiftYmd_(base, -wwdV161WeekdayMon0_(base));
   var days = [];
   for (var i = 0; i < 7; i++) days.push(wwdV161ShiftYmd_(mon, i));
@@ -27330,7 +27380,7 @@ function wwdV161WeekRange_(anchorYmd){
 }
 function wwdV161MonthRange_(ym){
   var s = String(ym || '');
-  if (!/^d{4}-d{2}$/.test(s)) s = chicagoTodayYmd_().slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(s)) s = chicagoTodayYmd_().slice(0, 7);
   var y = parseInt(s.slice(0, 4), 10), m = parseInt(s.slice(5, 7), 10);
   var nDays = new Date(Date.UTC(y, m, 0, 12, 0, 0)).getUTCDate();
   var days = [];
@@ -27338,7 +27388,7 @@ function wwdV161MonthRange_(ym){
   return { ym: s, start: days[0], end: days[days.length - 1], days: days, lead: wwdV161WeekdayMon0_(days[0]) };
 }
 function wwdV161ShiftYm_(ym, delta){
-  var s = /^d{4}-d{2}$/.test(String(ym || '')) ? ym : chicagoTodayYmd_().slice(0, 7);
+  var s = /^\d{4}-\d{2}$/.test(String(ym || '')) ? ym : chicagoTodayYmd_().slice(0, 7);
   var y = parseInt(s.slice(0, 4), 10), m = parseInt(s.slice(5, 7), 10) + (delta || 0);
   while (m <= 0) { m += 12; y -= 1; }
   while (m > 12) { m -= 12; y += 1; }
@@ -27559,7 +27609,9 @@ wwdV160FiltersHtml_ = function(){
 wwdV160RenderOverview_ = function(){
   var ov = document.getElementById('wwd-v160-overview');
   if (!ov) return;
-  var keepFocus = document.activeElement && ov.contains(document.activeElement) ? document.activeElement.id : '';
+  var keepFocusEl_ = document.activeElement;
+  var keepFocusSkip200_ = !!(keepFocusEl_ && (keepFocusEl_.tagName === 'SELECT' || (keepFocusEl_.tagName === 'INPUT' && keepFocusEl_.type === 'date')));   // v200：下拉選單／日期欄不保留焦點（避免 iOS 重新跳出選擇器）
+  var keepFocus = keepFocusEl_ && !keepFocusSkip200_ && ov.contains(keepFocusEl_) ? keepFocusEl_.id : '';
   var html = wwdV160FiltersHtml_();
   var per = wwdV160Ov_.period || 'day';
   var rng = wwdV161ActiveRange_();
@@ -27665,14 +27717,14 @@ wwdV160RenderOverview_ = function(){
       }
       html += '<section class="wwd-v160-card' + (open ? ' is-open' : '') + '" data-v160-store="' + escapeHtml(sid) + '">'
         + '<button type="button" class="wwd-v160-head" data-v160-store-head="' + escapeHtml(sid) + '" aria-expanded="' + (open ? 'true' : 'false') + '">'
-        + '<span class="wwd-v160-head-main"><span class="wwd-v197-head-line"><span class="wwd-v160-store" data-i18n-skip>' + escapeHtml(st.shortName || st.name || sid) + '</span>' + wwdV197StoreHeaderLightsHtml_(sid, wwdV197HeaderLightDay_(sid, per, rng, today)) + '</span><span class="wwd-v160-sum">' + sumHtml + '</span></span>'
+        + '<span class="wwd-v160-head-main"><span class="wwd-v197-head-line"><span class="wwd-v160-store" data-i18n-skip>' + escapeHtml(st.shortName || st.name || sid) + '</span>' + wwdV197StoreHeaderLightsHtml_(sid, wwdV197HeaderLightDay_(sid, per, rng, today), per, rng, today) + '</span><span class="wwd-v160-sum">' + sumHtml + '</span></span>'
         + '<span class="wwd-v160-chev" aria-hidden="true"></span></button>'
         + '<div class="wwd-v160-body"' + (open ? '' : ' hidden') + '>' + bodyHtml + '</div></section>';
     }
   }
   html += '<p class="wwd-v160-status wwd-v160-date-note" data-i18n-skip>' + escapeHtml(rng.start === rng.end ? rng.start : (rng.start + ' ~ ' + rng.end)) + '</p>';
   ov.innerHTML = html;
-  if (keepFocus) { var f = document.getElementById(keepFocus); if (f && f.focus) try { f.focus(); } catch (e4) {} }
+  if (keepFocus) { var f = document.getElementById(keepFocus); if (f && f.focus && f.tagName !== 'SELECT' && !(f.tagName === 'INPUT' && f.type === 'date')) try { f.focus(); } catch (e4) {} }   // v200
 };
 var wwdV161OrigBuildTabbar_ = wwdV160BuildTabbar_;
 wwdV160BuildTabbar_ = function(){
