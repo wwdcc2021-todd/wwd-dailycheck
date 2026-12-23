@@ -10,7 +10,7 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v200">
+<meta name="wwd-standalone" content="v201">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
@@ -2560,7 +2560,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v200 · 2026-12-23 09:58 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v201 · 2026-12-23 10:39 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2610,7 +2610,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v200 · 2026-12-23 09:58 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v201 · 2026-12-23 10:39 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -14584,6 +14584,9 @@ function wwdV197RowEffectiveScore_(row){
   }
   var sc = restaurantAuditRowScore_(row);
   if (typeof sc === 'number' && isFinite(sc)) return wwdV197NormScore_(sc);
+  var kind201 = String(row.checkKind || '').trim();
+  // v201（Todd 2026-12-23）：開店前檢查、小籠包廚房夜間衛生檢查的整體分只讀資料庫「整體」列；沒有就回 null（待補），不用照片平均。
+  if (kind201 === 'pre_open' || kind201 === 'xlb_night') return null;
   if (row.auditPhotoAvg != null && isFinite(Number(row.auditPhotoAvg))) return wwdV197NormScore_(row.auditPhotoAvg);
   if (row.score != null && row.score !== '' && isFinite(Number(row.score))) return wwdV197NormScore_(row.score);
   return null;
@@ -14619,6 +14622,11 @@ function wwdV197CircleState_(row, opts){
   if (numScore != null) {
     var g = wwdV197GradeForScore_(numScore);
     if (g) return { state: 'graded', color: g.color, text: g.text, grade: g.grade, key: g.key, score: g.score, hourglass: false, label: g.score + ' 分 ' + g.grade };
+  }
+  // v201：開店前檢查／小籠包廚房夜間衛生檢查沒有資料庫「整體」分數 → 待補（灰色漏斗），不改用照片結果判 OK／失敗。
+  var kind201c = String(kind || '').trim();
+  if ((kind201c === 'pre_open' || kind201c === 'xlb_night') && (st === 'done' || st === 'legacy_done' || st === 'failed' || row.auditOverall)) {
+    return { state: 'pending', color: '#9ca3af', text: '#ffffff', grade: '', score: null, hourglass: true, label: wwdT('待補', 'TBD', 'Pendiente') };
   }
   if (oc === 'ok') {
     return { state: 'graded', color: '#16a34a', text: '#ffffff', grade: 'A', key: 'a', score: null, hourglass: false, label: 'OK' };
@@ -17929,7 +17937,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v200';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v201';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
