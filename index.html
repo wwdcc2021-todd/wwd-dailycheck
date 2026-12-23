@@ -10,7 +10,7 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v192">
+<meta name="wwd-standalone" content="v193">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
@@ -2409,6 +2409,12 @@ button.wwd-v160-item{cursor:pointer}
 .v189-period{display:flex;gap:6px;margin:10px 0 4px}
 .v189-period-btn{flex:1;min-height:40px;font:inherit;font-size:16px;border:1px solid #1f4e79;border-radius:8px;background:#fff;color:#1f4e79}
 .v189-period-btn.is-on{background:#1f4e79;color:#fff}
+.v189-hist-when{margin:10px 0 0}
+.v189-hist-when .v193-when-item[hidden]{display:none!important}
+.v189-hist-when label{display:block;font-size:13px;margin:0 0 2px}
+.v189-hist-when select,.v189-hist-when input{display:block;width:100%;box-sizing:border-box;min-height:42px;font:inherit;font-size:16px;padding:4px 8px;border:1px solid #b8c7d6;border-radius:8px;background:#fff}
+.v193-hist-refresh{display:block;width:100%;box-sizing:border-box;min-height:44px;margin:10px 0 4px;font:inherit;font-size:16px;border:1px solid #1f4e79;border-radius:8px;background:#fff;color:#1f4e79;cursor:pointer}
+.v193-hist-refresh:disabled{opacity:.55;cursor:default}
 .v189-hist-table{width:100%;border-collapse:collapse;font-size:13px}
 .v189-hist-table th,.v189-hist-table td{border-bottom:1px solid #e3e9f0;padding:7px 4px;text-align:left;white-space:nowrap}
 .v189-hist-table tbody tr{cursor:pointer}
@@ -2424,7 +2430,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v192 · 2026-12-22 19:00 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v193 · 2026-12-22 19:20 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2474,7 +2480,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v192 · 2026-12-22 19:00 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v193 · 2026-12-22 19:20 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -3309,13 +3315,16 @@ button.wwd-v160-item{cursor:pointer}
         <h2>History 歷史結帳紀錄</h2>
         <div class="v189-hist-grid">
           <div><label for="wwd-v189-hist-store">店別</label><select id="wwd-v189-hist-store"></select></div>
-          <div><label for="wwd-v189-hist-date">日期</label><input id="wwd-v189-hist-date" type="date"></div>
+          <div><label for="wwd-v189-hist-period-sel">期間</label><select id="wwd-v189-hist-period-sel"><option value="day" selected>日</option><option value="week">週</option><option value="month">月</option></select></div>
         </div>
-        <div class="v189-period" id="wwd-v189-hist-period" role="group" aria-label="期間">
-          <button type="button" class="v189-period-btn is-on" data-period="day" aria-pressed="true">日</button>
-          <button type="button" class="v189-period-btn" data-period="week" aria-pressed="false">週</button>
-          <button type="button" class="v189-period-btn" data-period="month" aria-pressed="false">月</button>
+        <!-- v193：第二排依「期間」顯示 日期／週別／月份 -->
+        <div class="v189-hist-when" id="wwd-v193-hist-when" data-period="day">
+          <div class="v193-when-item" id="wwd-v193-hist-day-wrap"><label for="wwd-v189-hist-date">日期</label><input id="wwd-v189-hist-date" type="date"></div>
+          <div class="v193-when-item" id="wwd-v193-hist-week-wrap" hidden><label for="wwd-v189-hist-week">週別</label><select id="wwd-v189-hist-week"></select></div>
+          <div class="v193-when-item" id="wwd-v193-hist-month-wrap" hidden><label for="wwd-v189-hist-month">月份</label><select id="wwd-v189-hist-month"></select></div>
         </div>
+        <!-- v193：第三排 重新整理（重讀資料庫） -->
+        <button type="button" class="v193-hist-refresh" id="wwd-v189-hist-refresh">重新整理（重讀資料庫）</button>
         <p class="wwd-ci-note" id="wwd-v189-hist-range"></p>
         <p class="wwd-ci-status" id="wwd-v189-hist-status" role="status"></p>
       </section>
@@ -17492,7 +17501,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v192';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v193';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -29107,16 +29116,85 @@ function wwdV186SyncManualTab_(){
       }
       if (keep && Array.prototype.some.call(sel.options, function(o){ return o.value === keep; })) sel.value = keep;
       var d = $('wwd-v189-hist-date'); if (!d.value) d.value = res.today || todayISO();
+      if (!H.anchor) H.anchor = d.value;
+      v193FillWeeks_(); v193FillMonths_(); v193ShowWhen_();   // v193
       loadHistory_();
     }, function(err){ setStatus('wwd-v189-hist-status', '讀不到店別' + (err && err.message ? '：' + err.message : '')); });
   }
   function money(v){ v = String(v == null ? '' : v).trim(); if (!v || v === 'None') return '待補'; return /^-?\d+(\.\d+)?$/.test(v) ? '$' + Number(v).toFixed(2) : v; }
+  // ---------- v193：期間下拉 + 日期／週別／月份 ----------
+  function v193Pad_(n){ return (n < 10 ? '0' : '') + n; }
+  function v193Ymd_(d){ return d.getUTCFullYear() + '-' + v193Pad_(d.getUTCMonth() + 1) + '-' + v193Pad_(d.getUTCDate()); }
+  function v193Parse_(s){ var m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null; }
+  function v193Today_(){ return (H.opts && H.opts.today) || todayISO(); }
+  function v193Monday_(s){ var d = v193Parse_(s); if (!d) return ''; var dow = (d.getUTCDay() + 6) % 7; return v193Ymd_(new Date(d.getTime() - dow * 86400000)); }   // 與後端 v189PeriodRange_('week') 相同：週一～週日
+  function v193AddDays_(s, n){ var d = v193Parse_(s); return d ? v193Ymd_(new Date(d.getTime() + n * 86400000)) : ''; }
+  function v193MonthFirst_(s){ var m = String(s || '').match(/^(\d{4})-(\d{2})/); return m ? m[1] + '-' + m[2] + '-01' : ''; }
+  function v193FillWeeks_(){
+    var sel = $('wwd-v189-hist-week'); if (!sel) return;
+    var cur = v193Monday_(v193Today_()); if (!cur) return;
+    if (sel.dataset.base === cur && sel.options.length) return;
+    var keep = sel.value; sel.innerHTML = '';
+    for (var i = 0; i <= 52; i++) {   // 本週往回 52 週，新的在前
+      var mon = v193AddDays_(cur, -7 * i), o = document.createElement('option');
+      o.value = mon; o.textContent = mon + ' ～ ' + v193AddDays_(mon, 6); sel.appendChild(o);
+    }
+    sel.dataset.base = cur;
+    if (keep && v193HasOpt_(sel, keep)) sel.value = keep;
+  }
+  function v193FillMonths_(){
+    var sel = $('wwd-v189-hist-month'); if (!sel) return;
+    var t = v193Parse_(v193Today_()); if (!t) return;
+    var base = t.getUTCFullYear() + '-' + v193Pad_(t.getUTCMonth() + 1);
+    if (sel.dataset.base === base && sel.options.length) return;
+    var keep = sel.value; sel.innerHTML = '';
+    for (var i = 0; i <= 24; i++) {   // 本月往回 24 個月，新的在前
+      var d = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() - i, 1)), o = document.createElement('option');
+      o.value = v193Ymd_(d); o.textContent = d.getUTCFullYear() + ' 年 ' + (d.getUTCMonth() + 1) + ' 月'; sel.appendChild(o);
+    }
+    sel.dataset.base = base;
+    if (keep && v193HasOpt_(sel, keep)) sel.value = keep;
+  }
+  function v193HasOpt_(sel, v){ return Array.prototype.some.call(sel.options, function(o){ return o.value === v; }); }
+  function v193SetSel_(sel, v){ if (sel && v && v193HasOpt_(sel, v)) sel.value = v; else if (sel && sel.options.length) sel.value = sel.options[0].value; }
+  function v193ShowWhen_(){
+    var p = H.period;
+    var day = $('wwd-v193-hist-day-wrap'), wk = $('wwd-v193-hist-week-wrap'), mo = $('wwd-v193-hist-month-wrap');
+    if (day) day.hidden = p !== 'day';
+    if (wk) wk.hidden = p !== 'week';
+    if (mo) mo.hidden = p !== 'month';
+    var w = $('wwd-v193-hist-when'); if (w) w.setAttribute('data-period', p);
+  }
+  function activeDateForPeriod_(){   // v193：依期間取目前選擇的日期
+    var d = val('wwd-v189-hist-date');
+    if (H.period === 'week') return val('wwd-v189-hist-week') || v193Monday_(d || v193Today_());
+    if (H.period === 'month') return val('wwd-v189-hist-month') || v193MonthFirst_(d || v193Today_());
+    return d;
+  }
+  function v193ChangePeriod_(p){
+    if (['day', 'week', 'month'].indexOf(p) < 0) p = 'day';
+    v193FillWeeks_(); v193FillMonths_();
+    var dEl = $('wwd-v189-hist-date');
+    if (!dEl.value) dEl.value = v193Today_();
+    var anchor = H.anchor || dEl.value || v193Today_();
+    if (p === 'week') v193SetSel_($('wwd-v189-hist-week'), v193Monday_(anchor));
+    if (p === 'month') v193SetSel_($('wwd-v189-hist-month'), v193MonthFirst_(anchor));
+    if (p === 'day' && H.period !== 'day' && H.anchor && v193Parse_(H.anchor)) dEl.value = H.anchor;
+    H.period = p;
+    var ps = $('wwd-v189-hist-period-sel'); if (ps && ps.value !== p) ps.value = p;
+    v193ShowWhen_();
+    loadHistory_();
+  }
+  function v193RefreshBtn_(busy){ var b = $('wwd-v189-hist-refresh'); if (b) b.disabled = !!busy; }
   function loadHistory_(){
-    var p = { storeId: val('wwd-v189-hist-store') || 'all', period: H.period, date: val('wwd-v189-hist-date') };
-    if (!p.date) { setStatus('wwd-v189-hist-status', '請選擇日期'); return; }
+    var p = { storeId: val('wwd-v189-hist-store') || 'all', period: H.period, date: activeDateForPeriod_() };   // v193
+    if (!p.date) { setStatus('wwd-v189-hist-status', H.period === 'week' ? '請選擇週別' : (H.period === 'month' ? '請選擇月份' : '請選擇日期')); v193RefreshBtn_(false); return; }
+    var seq = H.seq = (H.seq || 0) + 1;
+    v193RefreshBtn_(true);
     setStatus('wwd-v189-hist-status', '讀取中…', true);
     $('wwd-v189-hist-detail').hidden = true;
     runServer_('listClosingHistoryV189', [wwdToken, p], function(res){
+      if (seq === H.seq) v193RefreshBtn_(false);
       if (!res || !res.ok) { setStatus('wwd-v189-hist-status', (res && (res.error || res.message)) || '讀不到結帳紀錄'); return; }
       H.rows = res.rows || []; H.canEdit = res.canEdit === true;
       $('wwd-v189-hist-range').textContent = '期間：' + res.from + (res.from !== res.to ? ' ～ ' + res.to : '') + '（' + H.rows.length + ' 筆）';
@@ -29133,7 +29211,7 @@ function wwdV186SyncManualTab_(){
       $('wwd-v189-hist-table').hidden = !H.rows.length;
       $('wwd-v189-hist-empty').hidden = !!H.rows.length;
       setStatus('wwd-v189-hist-status', '', true);
-    }, function(err){ setStatus('wwd-v189-hist-status', '讀不到結帳紀錄' + (err && err.message ? '：' + err.message : '')); });
+    }, function(err){ if (seq === H.seq) v193RefreshBtn_(false); setStatus('wwd-v189-hist-status', '讀不到結帳紀錄' + (err && err.message ? '：' + err.message : '')); });
   }
   var LABELS = [
     ['check_date', '日期'], ['store_name', '店名'], ['inspector', '檢查人（送出人）'], ['login_account', '登入帳號'], ['role', '角色'], ['submitted_at', '送出時間'],
@@ -29214,14 +29292,12 @@ function wwdV186SyncManualTab_(){
       var b = ev.target && ev.target.closest ? ev.target.closest('[data-v189-nc-tab]') : null;
       if (b) showTab(b.getAttribute('data-v189-nc-tab'));
     });
-    $('wwd-v189-hist-period').addEventListener('click', function(ev){
-      var b = ev.target && ev.target.closest ? ev.target.closest('[data-period]') : null; if (!b) return;
-      H.period = b.getAttribute('data-period');
-      Array.prototype.forEach.call(this.querySelectorAll('[data-period]'), function(x){ var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-      loadHistory_();
-    });
+    $('wwd-v189-hist-period-sel').addEventListener('change', function(){ v193ChangePeriod_(this.value); });   // v193
     $('wwd-v189-hist-store').addEventListener('change', loadHistory_);
-    $('wwd-v189-hist-date').addEventListener('change', loadHistory_);
+    $('wwd-v189-hist-date').addEventListener('change', function(){ if (this.value) H.anchor = this.value; loadHistory_(); });
+    $('wwd-v189-hist-week').addEventListener('change', function(){ if (this.value) H.anchor = this.value; loadHistory_(); });   // v193
+    $('wwd-v189-hist-month').addEventListener('change', function(){ if (this.value) H.anchor = this.value; loadHistory_(); });   // v193
+    $('wwd-v189-hist-refresh').addEventListener('click', function(){ if (this.disabled) return; loadHistory_(); });   // v193：重新整理（重讀資料庫）
     $('wwd-v189-detail-close').addEventListener('click', function(){ $('wwd-v189-hist-detail').hidden = true; $('wwd-v189-hist-list-card').hidden = false; H.editing = false; });
     $('wwd-v189-detail-edit').addEventListener('click', function(){ if (!H.detail || H.detail.canEdit !== true) return; H.editing = true; paintDetail_(); });
     $('wwd-v189-detail-save').addEventListener('click', function(){
