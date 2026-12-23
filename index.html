@@ -10,7 +10,7 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v197">
+<meta name="wwd-standalone" content="v198">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
@@ -2560,7 +2560,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v197 · 2026-12-23 01:20 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v198 · 2026-12-23 09:04 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2610,7 +2610,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v197 · 2026-12-23 01:20 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v198 · 2026-12-23 09:04 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -14258,7 +14258,7 @@ function bindRestaurantAuditFilters_(){
       openRestaurantAuditDetail_(wwdRestaurantAuditRows_[idx]);
     }
     list.addEventListener('click', function(e){
-      var delBtn = e.target && e.target.closest ? e.target.closest('.wwd-ra-del-btn') : null;   // v98
+      var delBtn = e.target && e.target.closest ? e.target.closest('.wwd-ra-del-btn, .wwd-v198-del-btn[data-ra-del-index]') : null;   // v98／v198
       if (delBtn && list.contains(delBtn)) {
         e.preventDefault();
         e.stopPropagation();
@@ -15094,36 +15094,10 @@ function raTypeLabelV98_(row){
 }
 var wwdRaDeletingV98_ = false;
 function deleteRestaurantAuditRowV98_(index, btn){
+  // v198：改走雙重確認視窗＋deleteCheckRecordV198（軟刪除）
   var row = wwdRestaurantAuditRows_[index];
-  if (!row || wwdRaDeletingV98_) return;
-  if (!wwdCanDeleteAuditV98_()) return;
-  var what = (String(row.date || '') + ' ' + String(row.checkTime || '')).trim() + ' ' + String(row.store || '') + ' ' + raTypeLabelV98_(row);
-  var ok = window.confirm(wwdT('確定要刪除這筆紀錄嗎？\n' + what + '\n刪除後清單不再顯示。', 'Delete this record?\n' + what + '\nIt will no longer appear in the list.', '¿Eliminar este registro?\n' + what + '\nYa no aparecerá en la lista.'));
-  if (!ok) return;
-  wwdRaDeletingV98_ = true;
-  if (btn) btn.disabled = true;
-  flashRestaurantAuditMsg_('');
-  runServer_('deleteAuditRecord', [wwdToken, raRawReportKeyV98_(row.reportKey), String(row.checkKind || '')], function(res){
-    wwdRaDeletingV98_ = false;
-    if (!res || res.ok === false) {
-      if (btn) btn.disabled = false;
-      var msg = (res && res.error) ? res.error : '刪除失敗';
-      if (res && res.code === 'FORBIDDEN') msg = wwdT('沒有權限刪除', 'No permission to delete', 'Sin permiso para eliminar');
-      else if (res && res.code === 'AUDIT_DELETE_NOT_AVAILABLE') msg = wwdT('刪除功能還沒啟用，這筆沒有被刪除', 'Delete is not enabled yet; nothing was deleted', 'La función de eliminar aún no está activa; no se eliminó nada');
-      flashRestaurantAuditMsg_(msg);
-      return;
-    }
-    stopRestaurantAuditPoll_(row.reportKey);
-    var at = wwdRestaurantAuditRows_.indexOf(row);
-    if (at >= 0) wwdRestaurantAuditRows_.splice(at, 1);
-    closeRestaurantAuditBot_(true);
-    rerenderRestaurantAuditVisible_();
-    flashRestaurantAuditMsg_('');
-  }, function(e){
-    wwdRaDeletingV98_ = false;
-    if (btn) btn.disabled = false;
-    flashRestaurantAuditMsg_((e && e.message) ? e.message : '刪除失敗');
-  });
+  if (!row || !wwdV198IsOwner_()) return;
+  wwdV198OpenModal_({ source: 'list', row: row, kind: String(row.checkKind || 'opening') });
 }
 
 function restaurantAuditRowHtml_(row, index){
@@ -15168,8 +15142,8 @@ function restaurantAuditRowHtml_(row, index){
     html += '<button type="button" class="wwd-ra-verdict-fail" data-ra-verdict="Fail" data-ra-index="' + index + '">Fail</button>';
     html += '</div>';
   }
-  if (wwdCanDeleteAuditV98_() && !wwdRestaurantAuditSample_) {   // v98：只有帳號代碼 999（老闆）看得到；伺服器端還會再檢查
-    html += '<div class="wwd-ra-del-wrap"><button type="button" class="wwd-ra-del-btn" data-ra-del-index="' + index + '" aria-label="' + escapeHtml(wwdT('刪除', 'Delete', 'Eliminar')) + '" title="' + escapeHtml(wwdT('刪除', 'Delete', 'Eliminar')) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg><span class="wwd-v101-sr">' + escapeHtml(wwdT('刪除', 'Delete', 'Eliminar')) + '</span></button></div>';   // v101：小垃圾桶圖示，文字留給輔助工具與舊測試
+  if (wwdV198IsOwner_() && !wwdRestaurantAuditSample_) {   // v98／v198：只有帳號代碼（role_weight）>= 999（老闆）看得到；伺服器端還會再檢查
+    html += '<div class="wwd-ra-del-wrap">' + wwdV198BtnHtml_('data-v198-del="list" data-ra-del-index="' + index + '"') + '</div>';   // v198：改成紅框「刪除」文字按鈕，按下開雙重確認視窗
   }
   html += '</div>';
   var auditState = String(row.auditState || '').trim() || (audited ? 'legacy_done' : 'none');
@@ -17907,7 +17881,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v197';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v198';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -30117,6 +30091,277 @@ function wwdV186SyncManualTab_(){
 // =================== end v194 ===================
 </script>
 
+
+<style id="wwd-v198-style">
+/* ===== v198：老闆專用「刪除」檢查紀錄按鈕＋雙重確認視窗 ===== */
+.wwd-v198-del-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:6px 16px;border:1.5px solid #c0392b;border-radius:9px;background:#fff;color:#c0392b;font:inherit;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.wwd-v198-del-btn:active{background:#fdecec}
+.wwd-v198-del-btn:disabled{opacity:.5;cursor:wait}
+.wwd-v198-del-btn.is-solid{background:#c0392b;color:#fff}
+#wwd-restaurant-audit-list .wwd-ra-del-wrap .wwd-v198-del-btn{width:auto;height:auto;min-height:28px;padding:3px 10px;border:1.5px solid #c0392b;border-radius:8px;background:#fff;color:#c0392b;font-size:12.5px}
+#wwd-restaurant-audit-list .wwd-ra-row:has(.wwd-v198-del-btn) .wwd-ra-row-top{padding-right:64px}
+#wwd-restaurant-audit-list .wwd-ra-row:has(.wwd-v198-del-btn) .wwd-ra-row-main{padding-bottom:38px}
+#wwd-restaurant-audit-list .wwd-ra-del-wrap:has(.wwd-v198-del-btn){top:auto;bottom:8px;right:10px}
+.wwd-v198-detail-actions{display:flex;justify-content:flex-end;margin:16px 0 4px;padding-top:12px;border-top:1px solid #e6ecf2}
+.wwd-v198-legacy-wrap{position:relative;margin:0 0 12px}
+.wwd-v198-legacy-wrap .wwd-audit-sub-card{margin:0}
+.wwd-v198-legacy-wrap .wwd-v198-del-btn{position:absolute;right:12px;bottom:12px;min-height:32px;padding:4px 12px;font-size:13px;z-index:2}
+.wwd-v198-legacy-wrap .wwd-audit-sub-anom{padding-right:84px}
+#wwd-v198-del-modal{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.55)}
+#wwd-v198-del-modal[hidden]{display:none!important}
+.wwd-v198-del-box{width:100%;max-width:360px;background:#fff;border-radius:14px;padding:18px 16px 14px;box-shadow:0 10px 30px #0004;color:#1f2937}
+.wwd-v198-del-box h3{margin:0 0 10px;font-size:18px;color:#c0392b}
+.wwd-v198-del-info{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#f4f7fa;font-size:14px;line-height:1.6}
+.wwd-v198-del-info b{color:#153e67}
+.wwd-v198-del-warn{margin:0 0 8px;font-size:13.5px;line-height:1.5;color:#374151}
+.wwd-v198-del-err{margin:0 0 8px;font-size:13.5px;line-height:1.5;color:#c0392b;font-weight:700}
+.wwd-v198-del-err[hidden]{display:none}
+.wwd-v198-del-actions{display:flex;gap:10px;margin-top:12px}
+.wwd-v198-del-actions button{flex:1;min-height:44px;border-radius:10px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+#wwd-v198-del-cancel{border:1px solid #cbd5e1;background:#fff;color:#334155}
+#wwd-v198-del-confirm{border:0;background:#c0392b;color:#fff}
+#wwd-v198-del-confirm:disabled{opacity:.55;cursor:wait}
+</style>
+<script id="wwd-v198-script">
+/* ===== v198（Todd 2026-12-23 01:52 CST）：只有老闆（帳號代碼＝伺服器依 dc_accounts.role_weight 算出，>= 999）看得到「刪除」；非老闆完全不產生這個元素。伺服器端再檢查一次。 ===== */
+var WWD_V198_OWNER_MIN_ = 999;
+function wwdV198IsOwner_(){
+  try {
+    if (typeof wwdAccount === 'undefined' || !wwdAccount) return false;
+    var v = wwdAccount.accountCode;
+    if (v === null || v === undefined || v === '') return false;
+    var n = Number(v);
+    return isFinite(n) && n >= WWD_V198_OWNER_MIN_;
+  } catch (e) { return false; }
+}
+var WWD_V198_KIND_LABEL_ = {
+  opening: ['早班開門檢查', 'Morning opening check', 'Revisión de apertura'],
+  morning: ['早班開門檢查', 'Morning opening check', 'Revisión de apertura'],
+  pre_open: ['開店前檢查', 'Pre-opening check', 'Revisión antes de abrir'],
+  xlb_night: ['小籠包廚房夜間衛生檢查', 'XLB kitchen night sanitation check', 'Revisión nocturna de higiene de XLB'],
+  inner_kitchen_night: ['內廚房衛生夜間檢查', 'Inner kitchen night sanitation check', 'Revisión nocturna de cocina interior'],
+  inner_kitchen_other: ['內廚房（其他）衛生檢查', 'Inner kitchen (other) sanitation check', 'Revisión de cocina interior (otras áreas)'],
+  xlb_dept_night: ['小籠包部夜間衛生檢查', 'XLB dept night sanitation check', 'Revisión nocturna del depto. XLB'],
+  closing_audit: ['晚上結帳稽核', 'Nightly closing audit', 'Auditoría de cierre nocturno'],
+  nightly_closing: ['晚上結帳稽核', 'Nightly closing audit', 'Auditoría de cierre nocturno']
+};
+function wwdV198KindLabel_(kind){
+  var t = WWD_V198_KIND_LABEL_[String(kind || '') || 'opening'];
+  return t ? wwdT(t[0], t[1], t[2]) : String(kind || '');
+}
+function wwdV198BtnHtml_(attrs, cls){
+  return '<button type="button" class="wwd-v198-del-btn' + (cls ? ' ' + cls : '') + '" ' + attrs + '>' + escapeHtml(wwdT('刪除', 'Delete', 'Eliminar')) + '</button>';
+}
+var wwdV198DetailRow_ = null;
+var wwdV198Pending_ = null;
+var wwdV198Busy_ = false;
+
+/* 檢查報告明細（從 Overview、Audit Bot 稽核、人工稽核點進來都會開這個畫面）：底部加「刪除」 */
+function wwdV198DecorateDetail_(){
+  var body = document.getElementById('wwd-restaurant-audit-detail-body');
+  if (!body) return;
+  var old = body.querySelector('.wwd-v198-detail-actions');
+  if (old) old.parentNode.removeChild(old);
+  var row = wwdV198DetailRow_;
+  if (!row || !wwdV198IsOwner_() || wwdRestaurantAuditSample_) return;
+  var wrap = document.createElement('div');
+  wrap.className = 'wwd-v198-detail-actions';
+  wrap.innerHTML = wwdV198BtnHtml_('data-v198-del="detail"');
+  body.appendChild(wrap);
+}
+(function(){
+  if (typeof openRestaurantAuditDetail_ !== 'function') return;
+  var orig = openRestaurantAuditDetail_;
+  openRestaurantAuditDetail_ = function(row){
+    wwdV198DetailRow_ = row || null;
+    var out = orig.apply(this, arguments);
+    try { wwdV198DecorateDetail_(); } catch (e) {}
+    return out;
+  };
+})();
+
+/* 舊「稽核結果」頁（早班開門檢查清單）：每張卡片右下加「刪除」 */
+function wwdV198DecorateLegacy_(){
+  var list = document.getElementById('wwd-audit-list');
+  if (!list) return;
+  var cards = list.querySelectorAll('button.wwd-audit-sub-card[data-audit-row]');
+  for (var i = 0; i < cards.length; i++) {
+    var card = cards[i];
+    var parent = card.parentNode;
+    if (parent && parent.classList && parent.classList.contains('wwd-v198-legacy-wrap')) continue;
+    if (!wwdV198IsOwner_() || wwdAuditListSample_) continue;
+    var sr = String(card.getAttribute('data-audit-row') || '');
+    var wrap = document.createElement('div');
+    wrap.className = 'wwd-v198-legacy-wrap';
+    parent.insertBefore(wrap, card);
+    wrap.appendChild(card);
+    var holder = document.createElement('span');
+    holder.innerHTML = wwdV198BtnHtml_('data-v198-del="legacy" data-v198-sheet-row="' + escapeHtml(sr) + '"');
+    if (holder.firstChild) wrap.appendChild(holder.firstChild);
+  }
+}
+(function(){
+  if (typeof renderAuditSubmissionList_ !== 'function') return;
+  var orig = renderAuditSubmissionList_;
+  renderAuditSubmissionList_ = function(){
+    var out = orig.apply(this, arguments);
+    try { wwdV198DecorateLegacy_(); } catch (e) {}
+    return out;
+  };
+})();
+
+/* 雙重確認視窗 */
+function wwdV198Modal_(){
+  var m = document.getElementById('wwd-v198-del-modal');
+  if (m) return m;
+  m = document.createElement('div');
+  m.id = 'wwd-v198-del-modal';
+  m.hidden = true;
+  m.setAttribute('role', 'dialog');
+  m.setAttribute('aria-modal', 'true');
+  m.innerHTML = '<div class="wwd-v198-del-box">'
+    + '<h3 id="wwd-v198-del-title"></h3>'
+    + '<div class="wwd-v198-del-info" id="wwd-v198-del-info"></div>'
+    + '<p class="wwd-v198-del-warn" id="wwd-v198-del-warn"></p>'
+    + '<p class="wwd-v198-del-err" id="wwd-v198-del-err" hidden></p>'
+    + '<div class="wwd-v198-del-actions">'
+    + '<button type="button" id="wwd-v198-del-cancel"></button>'
+    + '<button type="button" id="wwd-v198-del-confirm"></button>'
+    + '</div></div>';
+  document.body.appendChild(m);
+  m.addEventListener('click', function(e){
+    if (e.target === m) { wwdV198CloseModal_(); return; }
+    var t = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!t) return;
+    if (t.id === 'wwd-v198-del-cancel') { e.preventDefault(); wwdV198CloseModal_(); }
+    else if (t.id === 'wwd-v198-del-confirm') { e.preventDefault(); wwdV198Confirm_(); }
+  });
+  return m;
+}
+function wwdV198CloseModal_(){
+  if (wwdV198Busy_) return;
+  var m = document.getElementById('wwd-v198-del-modal');
+  if (m) m.hidden = true;
+  wwdV198Pending_ = null;
+}
+function wwdV198OpenModal_(target){
+  if (!target || !wwdV198IsOwner_()) return;
+  var row = target.row || {};
+  var m = wwdV198Modal_();
+  wwdV198Pending_ = target;
+  document.getElementById('wwd-v198-del-title').textContent = wwdT('確定要刪除這筆檢查紀錄嗎？', 'Delete this check record?', '¿Eliminar este registro de revisión?');
+  var line = function(zh, en, es, v){ return '<div><b>' + escapeHtml(wwdT(zh, en, es)) + '：</b><span data-i18n-skip>' + escapeHtml(String(v || '').trim() || '待補') + '</span></div>'; };
+  var when = (String(row.date || '').trim() + ' ' + String(row.checkTime || '').trim()).trim() || String(row.submitted || '').trim();
+  document.getElementById('wwd-v198-del-info').innerHTML =
+    line('分店', 'Store', 'Sucursal', row.store) +
+    line('檢查類型', 'Check type', 'Tipo de revisión', wwdV198KindLabel_(target.kind)) +
+    line('日期', 'Date', 'Fecha', when) +
+    line('檢查人', 'Inspector', 'Inspector', row.inspector);
+  document.getElementById('wwd-v198-del-warn').textContent = wwdT('刪除後這筆檢查紀錄不會再出現在清單上，Overview 的燈號與平均分也會重新計算。Google Drive 上的照片與檔案不會被刪除。', 'After deleting, this check record will no longer appear in the list, and Overview lights and averages will be recalculated. Photos and files on Google Drive will not be deleted.', 'Después de eliminar, este registro ya no aparecerá en la lista y se recalcularán las luces y promedios. Las fotos y archivos de Google Drive no se eliminarán.');
+  var err = document.getElementById('wwd-v198-del-err'); err.hidden = true; err.textContent = '';
+  document.getElementById('wwd-v198-del-cancel').textContent = wwdT('取消', 'Cancel', 'Cancelar');
+  var c = document.getElementById('wwd-v198-del-confirm'); c.textContent = wwdT('確定刪除', 'Delete', 'Eliminar'); c.disabled = false;
+  m.hidden = false;
+}
+function wwdV198ErrText_(res){
+  var code = res && res.code;
+  if (code === 'FORBIDDEN') return wwdT('僅老闆可刪除此檢查紀錄', 'Only the boss can delete this check record', 'Solo el jefe puede eliminar este registro');
+  if (code === 'DELETE_TYPE_NOT_SUPPORTED') return wwdT('這種檢查的刪除功能還沒在資料庫端啟用，這筆沒有被刪除', 'Delete is not enabled on the database side for this check type yet; nothing was deleted', 'La eliminación aún no está habilitada para este tipo; no se eliminó nada');
+  if (code === 'AUDIT_DELETE_NOT_AVAILABLE') return wwdT('刪除功能還沒啟用，這筆沒有被刪除', 'Delete is not enabled yet; nothing was deleted', 'La función de eliminar aún no está activa; no se eliminó nada');
+  return (res && res.error) ? String(res.error) : wwdT('刪除失敗', 'Delete failed', 'Error al eliminar');
+}
+function wwdV198SameRow_(a, b){
+  if (!a || !b) return false;
+  if (a === b) return true;
+  var ka = String(a.reportKey || ''), kb = String(b.reportKey || '');
+  if (!ka || ka !== kb) return false;
+  return String(a.checkKind || '') === String(b.checkKind || '') || !a.checkKind || !b.checkKind;
+}
+function wwdV198RemoveLocal_(target){
+  var row = target.row;
+  try {
+    if (target.source === 'legacy') {
+      var sr = String(row.sheetRow || '');
+      wwdAuditSubmissions_ = (wwdAuditSubmissions_ || []).filter(function(r){ return String(r.sheetRow || '') !== sr; });
+      renderAuditSubmissionList_(wwdAuditSubmissions_, wwdAuditListSample_);
+      return;
+    }
+  } catch (e0) {}
+  try {
+    wwdRestaurantAuditRows_ = (wwdRestaurantAuditRows_ || []).filter(function(r){ return !wwdV198SameRow_(r, row); });
+    try { stopRestaurantAuditPoll_(row.reportKey); } catch (e1) {}
+    try { closeRestaurantAuditDetail_(true); } catch (e2) {}
+    try { closeRestaurantAuditBot_(true); } catch (e3) {}
+    try { rerenderRestaurantAuditVisible_(); } catch (e4) {}
+  } catch (e5) {}
+  try { if (typeof wwdV160OvData_ !== 'undefined' && wwdV160OvData_) {
+    [wwdV160OvData_, (typeof wwdV161OvByDate_ !== 'undefined' ? wwdV161OvByDate_ : null)].forEach(function(root){
+      if (!root) return;
+      Object.keys(root).forEach(function(t){   // 結構：檢查類型 → 分店 → 陣列（週／月再多一層日期）
+        var byStore = root[t] || {};
+        Object.keys(byStore).forEach(function(sid){
+          var v = byStore[sid];
+          if (Array.isArray(v)) byStore[sid] = v.filter(function(r){ return !wwdV198SameRow_(r, row); });
+          else if (v && typeof v === 'object') Object.keys(v).forEach(function(d){ if (Array.isArray(v[d])) v[d] = v[d].filter(function(r){ return !wwdV198SameRow_(r, row); }); });
+        });
+      });
+    });
+    if (typeof wwdV160RenderOverview_ === 'function') wwdV160RenderOverview_();
+  } } catch (e6) {}
+  try { if (typeof wwdV160LoadOverview_ === 'function') wwdV160LoadOverview_(); } catch (e7) {}
+  try { if (typeof loadRestaurantAuditList_ === 'function') loadRestaurantAuditList_(); } catch (e8) {}
+}
+function wwdV198Confirm_(){
+  var target = wwdV198Pending_;
+  if (!target || wwdV198Busy_) return;
+  if (!wwdV198IsOwner_()) { wwdV198CloseModal_(); return; }
+  var row = target.row || {};
+  var payload = { kind: target.kind, reportKey: (typeof raRawReportKeyV98_ === 'function') ? raRawReportKeyV98_(row.reportKey) : String(row.reportKey || ''), rowNo: row.sheetRow };
+  if (row.submissionId) payload.submissionId = String(row.submissionId);
+  wwdV198Busy_ = true;
+  var c = document.getElementById('wwd-v198-del-confirm'); if (c) c.disabled = true;
+  var done = function(){ wwdV198Busy_ = false; if (c) c.disabled = false; };
+  runServer_('deleteCheckRecordV198', [wwdToken, payload], function(res){
+    done();
+    if (!res || res.ok === false) {
+      var err = document.getElementById('wwd-v198-del-err');
+      if (err) { err.textContent = wwdV198ErrText_(res); err.hidden = false; }
+      return;
+    }
+    wwdV198Busy_ = false;
+    var m = document.getElementById('wwd-v198-del-modal'); if (m) m.hidden = true;
+    wwdV198Pending_ = null;
+    wwdV198RemoveLocal_(target);
+    try { wwdToast_(wwdT('已刪除這筆檢查紀錄', 'Check record deleted', 'Registro eliminado')); } catch (e) {}
+  }, function(e){
+    done();
+    var err = document.getElementById('wwd-v198-del-err');
+    if (err) { err.textContent = (e && e.message) ? e.message : wwdT('刪除失敗', 'Delete failed', 'Error al eliminar'); err.hidden = false; }
+  });
+}
+function wwdV198LegacyRow_(sheetRow){
+  var sr = String(sheetRow || '');
+  for (var i = 0; i < (wwdAuditSubmissions_ || []).length; i++) if (String(wwdAuditSubmissions_[i].sheetRow || '') === sr) return wwdAuditSubmissions_[i];
+  return null;
+}
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('[data-v198-del]') : null;
+  if (!b) return;
+  e.preventDefault();
+  e.stopPropagation();
+  if (!wwdV198IsOwner_()) return;
+  var src = b.getAttribute('data-v198-del');
+  if (src === 'detail') {
+    var row = wwdV198DetailRow_;
+    if (row) wwdV198OpenModal_({ source: 'detail', row: row, kind: String(row.checkKind || 'opening') });
+  } else if (src === 'list') {
+    deleteRestaurantAuditRowV98_(parseInt(b.getAttribute('data-ra-del-index'), 10), b);
+  } else if (src === 'legacy') {
+    var lr = wwdV198LegacyRow_(b.getAttribute('data-v198-sheet-row'));
+    if (lr) wwdV198OpenModal_({ source: 'legacy', row: lr, kind: 'opening' });
+  }
+}, true);
+</script>
 </body>
 </html>
 
