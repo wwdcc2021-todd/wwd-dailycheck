@@ -10,14 +10,14 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v187">
+<meta name="wwd-standalone" content="v188">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
 
-<script src="config.js?v=v187"></script>
+<script src="config.js?v=v188"></script>
 <title>五味鼎 每日例行檢查</title>
 <style>
 *{box-sizing:border-box}
@@ -1876,7 +1876,7 @@ body.wwd-view-login>#wwd-app-version{display:none!important}
 :root{--wwd48-vh:100lvh}
 .wwd-gate-screen{bottom:0}
 html.wwd48-vh-on .wwd-gate-screen{bottom:auto;height:var(--wwd48-vh)}
-html.wwd48-vv-shift body{transform:translateY(var(--wwd48-vv-top, 0px))}
+/* v188: removed html.wwd48-vv-shift body transform:translateY (pushed .wwd-sticky-bar off-screen and broke fixed tabbar + touch hit-testing after rotation) */
 .wwd-gate-screen.wwd48-tabbed{padding-bottom:var(--wwd48-tabbar-h, 0px)!important}
 .wwd-gate-screen > .wwd-ios-tabbar,
 .wwd-gate-screen > .wwd-ci-tabbar,
@@ -2025,6 +2025,9 @@ textarea{overscroll-behavior:contain}
   padding-bottom:var(--wwd-sab)!important;
   min-height:0;
   height:auto;
+  max-height:calc(1px + var(--wwd-tab-h) + var(--wwd-sab))!important;
+  align-items:center;
+  grid-auto-rows:var(--wwd-tab-h);
   border-top:1px solid rgba(60,60,67,.29)!important;
   zoom:1!important;
   font-size:12px;
@@ -2398,7 +2401,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v187 · 2026-12-22 17:24 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v188 · 2026-12-22 17:44 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2448,7 +2451,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v187 · 2026-12-22 17:24 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v188 · 2026-12-22 17:44 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -3883,7 +3886,7 @@ function applySessionHomeItems_(res){
   try { if (typeof wwdV166SyncMode_ === 'function') wwdV166SyncMode_(); } catch (eV166) {}
   wwdV167HoursHidden_ = !!(res && res.checkinHalfMonthHoursHidden === true);   // v167
   wwdV186ReadOnly_ = !!(res && res.attendanceReadOnly === true);   // v186
-  wwdV186DeptOnly_ = (res && (res.attendanceDeptOnly === 'back' || res.attendanceDeptOnly === 'front')) ? res.attendanceDeptOnly : '';   // v186
+  wwdV186DeptOnly_ = (res && typeof res.attendanceDeptOnly === 'string') ? String(res.attendanceDeptOnly).trim() : '';   // v188：支援精細部門規格
   try { if (typeof wwdV186SyncManualTab_ === 'function') wwdV186SyncManualTab_(); } catch (eV186) {}
   try { if (typeof wwdV167SyncHoursTab_ === 'function') wwdV167SyncHoursTab_(); } catch (eV167) {}
   wwdPermHidden_ = (res && Array.isArray(res.permHidden)) ? res.permHidden.slice() : null;   // v161
@@ -17332,7 +17335,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v187';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v188';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -23729,10 +23732,10 @@ function wwd48Update_(){
     root.style.setProperty('--wwd48-vh', Math.round(h) + 'px');
     root.classList.add('wwd48-vh-on');
   }
-  // 鍵盤收起後畫面被往上推（visualViewport.offsetTop > 0）時，把整頁拉回來
-  var shift = !kbd && vvTop > 0.5;
-  root.classList.toggle('wwd48-vv-shift', shift);
-  if (shift) root.style.setProperty('--wwd48-vv-top', (-Math.round(vvTop)) + 'px');
+  // v188：不再對 body 套 transform:translateY（轉向後會把標題列推出螢幕、讓底部分頁列上移錯位且觸控失效）；改用原生 scrollTo(0,0) 歸零
+  root.classList.remove('wwd48-vv-shift');
+  root.style.removeProperty('--wwd48-vv-top');
+  if (!kbd && vvTop > 0.5) { try { window.scrollTo(0, 0); } catch (eV188) {} }
   // 分頁列高度 → 畫面底部留白
   var scr = wwd48VisibleScreen_();
   Array.prototype.forEach.call(document.querySelectorAll('.wwd-gate-screen'), function(s){
@@ -23769,7 +23772,7 @@ function wwd48Schedule_(){
 function wwd48Init_(){
   wwd48Update_();
   window.addEventListener('resize', wwd48Schedule_);
-  window.addEventListener('orientationchange', function(){ setTimeout(wwd48Schedule_, 250); });
+  window.addEventListener('orientationchange', function(){ wwd48FullH_ = 0; wwd48Width_ = 0; try { window.scrollTo(0, 0); } catch (e) {} setTimeout(wwd48Schedule_, 60); setTimeout(wwd48Schedule_, 250); setTimeout(wwd48Schedule_, 600); });
   window.addEventListener('pageshow', wwd48Schedule_);
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', wwd48Schedule_);
@@ -24408,7 +24411,7 @@ function wwdV121Render_(res){
     return;
   }
   if (res.attendanceOverviewOnly === true || res.attendanceOverviewOnly === false) wwdV166AttOverviewOnly_ = res.attendanceOverviewOnly;   // v166b：以伺服器查詢回應為準
-  if (res.attendanceDeptOnly === 'back' || res.attendanceDeptOnly === 'front' || res.attendanceDeptOnly === '') wwdV186DeptOnly_ = res.attendanceDeptOnly;   // v186
+  if (typeof res.attendanceDeptOnly === 'string') wwdV186DeptOnly_ = String(res.attendanceDeptOnly).trim();   // v188
   if (res.attendanceReadOnly === true || res.attendanceReadOnly === false) wwdV186ReadOnly_ = res.attendanceReadOnly;   // v186
   wwdV166SyncMode_();
   if (wwdV166OverviewOnly_()) {   // v166b：只畫全店總覽
@@ -24505,7 +24508,8 @@ function wwdV149Blocks_(rows, un){
   });
   function fin(b, label){ var s = wwdV149Stats_(b.rows, b.un); return { key: b.key, label: label, rows: b.rows, un: b.un, total: s.total, arrived: s.arrived, late: s.late, early: s.early, unpunched: s.unpunched }; }
   var deptOnly186 = (typeof wwdV186DeptOnly_ !== 'undefined') ? wwdV186DeptOnly_ : '';   // v186：部門限定帳號 → 不畫其他部門的空區塊（例如後廚帳號不出現「前台」）
-  var out = WWD_V149_DEPTS_.filter(function(k){ return !deptOnly186 || (deptOnly186 === 'front' ? k === '前台' : k !== '前台'); }).map(function(k){ return fin(map[k], wwdV126SecLabel_(k)); });
+  var allowed188 = (typeof wwdV188AllowedDepts_ === 'function') ? wwdV188AllowedDepts_(deptOnly186) : null;
+  var out = WWD_V149_DEPTS_.filter(function(k){ return !allowed188 || allowed188.indexOf(k) >= 0; }).map(function(k){ return fin(map[k], wwdV126SecLabel_(k)); });
   if (other.rows.length || other.un.length) out.push(fin(other, wwdV132T_('其他', 'Other', 'Otros')));
   if (none.rows.length || none.un.length) out.push(fin(none, wwdV126SecLabel_('')));
   return out;
@@ -24611,7 +24615,7 @@ function wwdV149LoadAll_(seq, date, stale){
     wwdCiSetStatus_('wwd-v121-status', '', true);
     var ov166_ = !!(a.attendanceOverviewOnly || b.attendanceOverviewOnly);   // v166b
     var ro186_ = !!((a && a.attendanceReadOnly) || (b && b.attendanceReadOnly));   // v186
-    var dept186_ = (a && (a.attendanceDeptOnly === 'back' || a.attendanceDeptOnly === 'front')) ? a.attendanceDeptOnly : ((b && (b.attendanceDeptOnly === 'back' || b.attendanceDeptOnly === 'front')) ? b.attendanceDeptOnly : '');   // v186
+    var dept186_ = (a && typeof a.attendanceDeptOnly === 'string' && a.attendanceDeptOnly.trim()) ? a.attendanceDeptOnly.trim() : ((b && typeof b.attendanceDeptOnly === 'string' && b.attendanceDeptOnly.trim()) ? b.attendanceDeptOnly.trim() : '');   // v188
     wwdV121Render_({ ok: true, storeId: 'all', date: a.date || b.date, rows: (a.rows || []).concat(b.rows || []), unpunched: (a.unpunched || []).concat(b.unpunched || []),
       updatedAt: a.updatedAt || b.updatedAt, stores: ['plano', 'lewisville'],
       attendanceOverviewOnly: ov166_, attendanceReadOnly: ro186_, attendanceDeptOnly: dept186_,
@@ -25723,12 +25727,15 @@ function wwdV187AfterRotate_(){
     var scr = document.getElementById('wwd-checkin-screen');
     var wrap = scr ? scr.querySelector(':scope > .wwd-check-wrap') : null;
     if (wrap && wrap.scrollLeft) wrap.scrollLeft = 0;
-    if (window.scrollX) window.scrollTo(0, window.scrollY || 0);
-    if (document.documentElement.scrollLeft) document.documentElement.scrollLeft = 0;
-    if (document.body && document.body.scrollLeft) document.body.scrollLeft = 0;
-    var vv = window.visualViewport;
-    if (!(vv && vv.offsetTop > 0.5)) document.documentElement.classList.remove('wwd48-vv-shift');
-    if (typeof wwd48Schedule_ === 'function') wwd48Schedule_();
+    window.scrollTo(0, 0);
+    document.documentElement.scrollLeft = 0;
+    document.documentElement.scrollTop = 0;
+    if (document.body) { document.body.scrollLeft = 0; document.body.scrollTop = 0; }
+    document.documentElement.classList.remove('wwd48-vv-shift');
+    document.documentElement.style.removeProperty('--wwd48-vv-top');
+    if (typeof wwd48FullH_ !== 'undefined') { wwd48FullH_ = 0; wwd48Width_ = 0; }
+    if (typeof wwd48Update_ === 'function') wwd48Update_();
+    if (typeof wwdV121LayoutTabs_ === 'function') wwdV121LayoutTabs_();
     if (scr) { scr.style.transform = 'translateZ(0)'; void scr.offsetHeight; scr.style.transform = ''; }   // 強制 WebKit 重新合成，避免轉向後點擊位置錯位
   } catch (e187) {}
 }
@@ -28673,7 +28680,26 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 var wwdV186ReadOnly_ = false;
 var wwdV186DeptOnly_ = '';
 function wwdV186ReadOnlyNow_(){ return wwdV186ReadOnly_ === true; }
-function wwdV187ManualBlockedNow_(){ return wwdV186ReadOnlyNow_() && !(wwdV186DeptOnly_ === 'back' || wwdV186DeptOnly_ === 'front'); }   // v187：綁定部門的例外帳號可用補刷卡（只限自己部門）
+function wwdV188AllowedDepts_(spec){
+  var raw = String(spec == null ? '' : spec).trim();
+  if (!raw) return null;
+  var hit = {}, parts = raw.split(/[,、，;/|+]+/);
+  for (var i = 0; i < parts.length; i++) {
+    var p = String(parts[i] || '').trim().toLowerCase().replace(/s+/g, ' ');
+    if (!p) continue;
+    if (['front', '前台', '前廳', 'foh', 'front of house'].indexOf(p) >= 0) hit['前台'] = 1;
+    else if (['back', 'boh', 'back of house'].indexOf(p) >= 0) { hit['小籠包'] = 1; hit['noodle'] = 1; hit['back kitchen'] = 1; }
+    else if (['小籠包', 'xlb', 'xiaolongbao'].indexOf(p) >= 0) hit['小籠包'] = 1;
+    else if (['noodle', 'noodles', '麵點', '面点', '麵食'].indexOf(p) >= 0) hit['noodle'] = 1;
+    else if (['back kitchen', 'backkitchen', '後廚', '后厨', 'kitchen'].indexOf(p) >= 0) hit['back kitchen'] = 1;
+  }
+  return WWD_V149_DEPTS_.filter(function(k){ return !!hit[k]; });
+}
+function wwdV187ManualBlockedNow_(){
+  if (!wwdV186ReadOnlyNow_()) return false;
+  var a = wwdV188AllowedDepts_(wwdV186DeptOnly_);
+  return !(a && a.length > 0);
+}
 function wwdV186SyncManualTab_(){
   var on = wwdV187ManualBlockedNow_();
   var b = document.getElementById('wwd-ci-tab-manual');
