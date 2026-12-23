@@ -10,7 +10,7 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v205">
+<meta name="wwd-standalone" content="v206">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
@@ -2560,7 +2560,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v205 · 2026-12-23 15:28 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v206 · 2026-12-23 16:53 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2610,7 +2610,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v205 · 2026-12-23 15:28 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v206 · 2026-12-23 16:53 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -15809,7 +15809,10 @@ function openRestaurantAuditBot_(key, results, checkType){
       html += '</div>';
     }
     body.innerHTML = html;
-    try { a105TagAuditPhotos_(body, pack, ctxRow, wwdPhotoContextCheckType_, isSample); } catch (eA105) {}   // v105
+    // v206：口述筆記要對到「畫面上實際排出來」的卡片順序（v197 排序後），不是原始 pack.photos 順序。
+    var tagPack206 = pack;
+    if (!(!pack.overall && !(pack.photos || []).length)) tagPack206 = { overall: pack.overall, photos: sortedPhotos197 };
+    try { a105TagAuditPhotos_(body, tagPack206, ctxRow, wwdPhotoContextCheckType_, isSample); } catch (eA105) {}   // v105 / v206
     bindPhotoClicks_(body);
     loadPhotoThumbnails_(body);
     prefetchReportPhotos_(body);
@@ -17238,14 +17241,45 @@ function a105ErrText_(e){
 function a105TagAuditPhotos_(body, pack, ctxRow, checkType, isSample){
   if (!body) return;
   var photos = (pack && pack.photos) || [];
-  var cards = body.querySelectorAll('.wwd-audit-card');
+  var cards = Array.prototype.slice.call(body.querySelectorAll('.wwd-audit-card'));
   var list = [];
-  for (var i = 0; i < cards.length && i < photos.length; i++) {
-    var row = photos[i] || {};
+  var pairs = [];
+  var i, j;
+  // v206：卡片數和列數一樣 → 第 i 張卡片就是第 i 列（沒有照片按鈕的卡片，例如備註／人數，也佔一個位置，不會往後錯位）。
+  // 數量不一樣時，改用照片網址（data-photo-id）去找對應的列，對不到就不綁（寧可不給筆記，也不要掛到別張照片）。
+  if (cards.length === photos.length) {
+    for (i = 0; i < cards.length; i++) pairs.push({ card: cards[i], row: photos[i] || {} });
+  } else {
+    var used = {};
+    for (i = 0; i < cards.length; i++) {
+      var b0 = cards[i].querySelectorAll('.wwd-photo-icon-btn');
+      var found = -1;
+      for (j = 0; j < photos.length && found < 0; j++) {
+        if (used[j]) continue;
+        var us = auditPhotoUrls_((photos[j] || {}).photoUrl);
+        for (var q = 0; q < b0.length && found < 0; q++) {
+          var bid = b0[q].getAttribute('data-photo-id') || '';
+          for (var u = 0; u < us.length; u++) {
+            if ((bid && extractDriveFileIdClient_(us[u]) === bid) || (!bid && b0[q].getAttribute('data-photo-src') === us[u])) { found = j; break; }
+          }
+        }
+      }
+      if (found >= 0) used[found] = 1;
+      pairs.push({ card: cards[i], row: found >= 0 ? (photos[found] || {}) : null });
+    }
+  }
+  for (i = 0; i < pairs.length; i++) {
+    var row = pairs[i].row;
+    var btns = pairs[i].card.querySelectorAll('.wwd-photo-icon-btn');
+    if (!row) { for (j = 0; j < btns.length; j++) btns[j].removeAttribute('data-a105-i'); continue; }
     var urls = auditPhotoUrls_(row.photoUrl);
-    var btns = cards[i].querySelectorAll('.wwd-photo-icon-btn');
-    for (var j = 0; j < btns.length; j++) {
-      list.push({ row: row, url: urls[j] || '', idx: j, count: btns.length });
+    for (j = 0; j < btns.length; j++) {
+      var idx = j, bid2 = btns[j].getAttribute('data-photo-id') || '';
+      // v206：同一張卡片有多顆照片按鈕時，用網址核對是第幾張
+      if (bid2 && urls.length > 1 && extractDriveFileIdClient_(urls[j] || '') !== bid2) {
+        for (var u2 = 0; u2 < urls.length; u2++) { if (extractDriveFileIdClient_(urls[u2]) === bid2) { idx = u2; break; } }
+      }
+      list.push({ row: row, url: urls[idx] || urls[j] || '', idx: idx, count: btns.length });
       btns[j].setAttribute('data-a105-i', String(list.length - 1));
     }
   }
@@ -17262,7 +17296,15 @@ function a105CtxFor_(btn){
   if (!store || store === 'TEST' || store === '待補') store = String(cr.store || '').trim();
   var code = String(row.itemCode || '').trim();
   var field = code || String(row.areaId || '').trim();
-  if (field && e.count > 1) field += ':' + (e.idx + 1);
+  // v206：優先用照片專屬欄位（例如 soda_ice_photo1、glass_door_photo2），沒有時才退回 itemCode（soda_ice）。
+  var pf206 = String(row.photoField || row.photo_field || '').trim();
+  if (!pf206) {
+    var lm206 = String(row.item || '').trim().match(/照片\s*(\d+)$/);
+    if (lm206 && code) pf206 = code + '_photo' + lm206[1];
+  }
+  var pfSpecific206 = /photo\d+$/i.test(pf206);
+  if (pf206) field = pf206;
+  if (field && e.count > 1 && !pfSpecific206) field += ':' + (e.idx + 1);
   return { store: store, check_type: ct, item_code: code, item: String(row.itemRaw || row.item || '').trim(),
     submission_id: String(row.submissionId || cr.submissionId || '').trim(), photo_field: field, photo_url: e.url,
     ai_score: (row.score === undefined ? null : row.score), ai_max_score: (row.maxScore === undefined ? null : row.maxScore),
@@ -18009,7 +18051,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v205';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v206';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
