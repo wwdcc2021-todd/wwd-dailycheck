@@ -10,7 +10,7 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v193">
+<meta name="wwd-standalone" content="v194">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
@@ -2430,7 +2430,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v193 · 2026-12-22 19:20 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v194 · 2026-12-22 19:56 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2480,7 +2480,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v193 · 2026-12-22 19:20 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v194 · 2026-12-22 19:56 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -17501,7 +17501,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v193';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v194';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -29327,6 +29327,362 @@ function wwdV186SyncManualTab_(){
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindHistory_); else bindHistory_();
 })();
 </script>
+
+<style>
+/* v194 遲到寬限 */
+.v194-grace-row{display:flex;align-items:center;gap:8px;margin:6px 0 2px;font-size:14px}
+.v194-grace-row label{flex:1;margin:0}
+.v194-grace-row input,.v194-emp-grace input[type=number],#wwd-v194-bulk-min{width:72px;min-height:40px;font-size:16px;text-align:center;border:1px solid #c7c7cc;border-radius:8px;padding:4px}
+.v194-grace-badge{display:inline-block;margin-top:2px;padding:1px 6px;border-radius:8px;font-size:11px;line-height:16px;background:#eef1f5;color:#444;white-space:nowrap}
+.v194-grace-badge.is-personal{background:#fff1d6;color:#8a4b00;font-weight:600}
+.v119-emp-table th.v194-sel-col,.v119-emp-table td.v194-sel-col{width:30px;padding-left:4px;padding-right:2px;text-align:center}
+.v194-sel-col input{width:20px;height:20px}
+.v194-bulk-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.v194-bulk-bar button,.v194-grace-edit{min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid #c7c7cc;background:#fff;font-size:14px}
+.v194-bulk-bar button.v194-primary{background:#0a66c2;color:#fff;border-color:#0a66c2}
+.v194-bulk-bar .v194-count{font-size:13px;color:#555}
+.v194-grace-edit{display:block;margin-top:4px;min-height:30px;font-size:12px;padding:2px 8px}
+.v194-emp-grace{clear:both;margin-top:8px;padding:8px;border:1px dashed #c7c7cc;border-radius:10px;text-align:left}
+.v194-emp-grace label{display:block;margin-bottom:4px}
+.v194-emp-grace input[type=number]{width:150px}
+.v194-emp-grace .v194-actions{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+#wwd-v194-bulk .v194-radio{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:15px;text-align:left;line-height:1.4}
+#wwd-v194-bulk .v194-radio input[type=radio]{width:22px;height:22px;flex:0 0 22px;margin:0}
+#wwd-v194-bulk .v194-radio span{flex:0 1 auto;white-space:nowrap}
+#wwd-v194-bulk .v194-radio input[type=number]{flex:0 0 72px}
+.v194-bulk-bar button{white-space:nowrap}
+</style>
+<script>
+// ===================== v194：遲到寬限（分鐘）依職稱／依員工 =====================
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function T(zh, en, es){ return (typeof wwdV132T_ === 'function') ? wwdV132T_(zh, en, es) : zh; }
+  var DEF = 5;
+  function graceInt_(v){ if (v === null || v === undefined) return null; var s = String(v).trim(); if (!/^\d{1,3}$/.test(s)) return null; var n = Number(s); return (n >= 0 && n <= 60) ? n : null; }
+  function titleGraceOf_(title){
+    var k = String(title || '').trim().toLowerCase(), m = wwdV194TitleGrace_;
+    if (m && Object.prototype.hasOwnProperty.call(m, k) && m[k] !== null) return m[k];
+    return DEF;
+  }
+  var wwdV194TitleGrace_ = null;      // 職稱(小寫) → 寬限
+  var wwdV194Owner_ = false;          // 伺服器依 role_weight >= 999 算出
+  var wwdV194Sel_ = {};               // rowNo → true
+  var wwdV194Shown_ = [];
+
+  // ---------- 1. 職位班表：每個職稱「遲到寬限（分鐘）」 ----------
+  var graceEdits_ = null, graceOrig_ = null;
+  function loadGrace_(titles){
+    var o = {};
+    (titles || []).forEach(function(t){ var g = graceInt_(t.lateGraceMin); o[t.title] = g === null ? DEF : g; });
+    return o;
+  }
+  function captureGrace_(){
+    if (!graceEdits_) return;
+    Array.prototype.forEach.call(document.querySelectorAll('#wwd-v147-shifts-list input[data-v194-grace]'), function(inp){
+      graceEdits_[inp.getAttribute('data-v194-grace')] = String(inp.value).trim();
+    });
+  }
+  function graceChanged_(){
+    captureGrace_();
+    var out = [], bad = null;
+    if (!graceEdits_ || !graceOrig_) return { list: out, bad: bad };
+    Object.keys(graceEdits_).forEach(function(t){
+      if (String(graceEdits_[t]) === String(graceOrig_[t])) return;
+      var g = graceInt_(graceEdits_[t]);
+      if (g === null) bad = t;
+      out.push({ title: t, lateGraceMin: g });
+    });
+    return { list: out, bad: bad };
+  }
+  var origRender = window.wwdV147RenderShifts_;
+  window.wwdV147RenderShifts_ = function(){
+    captureGrace_();
+    origRender.apply(this, arguments);
+    if (!graceEdits_) return;
+    Array.prototype.forEach.call(document.querySelectorAll('#wwd-v147-shifts-list .v147-title-card'), function(card){
+      var title = card.getAttribute('data-v147-title');
+      if (card.querySelector('.v194-grace-row')) return;
+      var v = Object.prototype.hasOwnProperty.call(graceEdits_, title) ? graceEdits_[title] : DEF;
+      var row = document.createElement('div');
+      row.className = 'v194-grace-row';
+      var id = 'wwd-v194-tg-' + Math.random().toString(36).slice(2, 8);
+      row.innerHTML = '<label for="' + id + '">' + escapeHtml(T('遲到寬限（分鐘）', 'Late grace (minutes)', 'Tolerancia de retraso (min)')) + '</label>' +
+        '<input type="number" inputmode="numeric" min="0" max="60" step="1" id="' + id + '" data-v194-grace="' + escapeHtml(title) + '" value="' + escapeHtml(String(v)) + '">';
+      var head = card.querySelector('.v147-title-head');
+      if (head && head.nextSibling) card.insertBefore(row, head.nextSibling); else card.appendChild(row);
+    });
+  };
+  var origOpen = window.wwdV147OpenShifts_;
+  window.wwdV147OpenShifts_ = function(){
+    graceEdits_ = null; graceOrig_ = null;
+    var rs = window.runServer_;
+    window.runServer_ = function(fn, args, ok, fail){
+      if (fn === 'getTitleShiftSchedules' && typeof ok === 'function') {
+        var ok2 = function(res){
+          try { if (res && res.ok) { graceOrig_ = loadGrace_(res.titles); graceEdits_ = loadGrace_(res.titles); } } catch (e) {}
+          var r = ok(res);
+          try { if (res && res.ok) window.wwdV147RenderShifts_(); } catch (e2) {}
+          return r;
+        };
+        return rs.call(this, fn, args, ok2, fail);
+      }
+      return rs.apply(this, arguments);
+    };
+    try { origOpen.apply(this, arguments); } finally { window.runServer_ = rs; }
+  };
+  var origDirty = window.wwdV147Dirty_;
+  window.wwdV147Dirty_ = function(){ return origDirty.apply(this, arguments) || graceChanged_().list.length > 0; };
+  window.wwdV147SaveShifts_ = function(){
+    if (wwdV147Saving_ || !wwdV147Titles_) return;
+    var changed = wwdV148Changed_(), gc = graceChanged_();
+    if (gc.bad !== null) { wwdV147Status_(T('「' + gc.bad + '」的遲到寬限必須是 0～60 的整數', 'Late grace for "' + gc.bad + '" must be a whole number 0–60', 'La tolerancia debe ser un entero 0–60'), false); return; }
+    if (!changed.length && !gc.list.length) { wwdV147Status_(T('沒有變更', 'No changes', 'Sin cambios'), true); return; }
+    var sv = $('wwd-v147-shifts-save'), cc = $('wwd-v147-shifts-cancel');
+    wwdV147Saving_ = true; if (sv) { sv.disabled = true; sv.textContent = T('儲存中…', 'Saving…', 'Guardando…'); } if (cc) cc.disabled = true;
+    wwdV147Status_(T('儲存中…', 'Saving…', 'Guardando…'), true);
+    var done = function(){ wwdV147Saving_ = false; if (sv) { sv.disabled = false; sv.textContent = T('儲存', 'Save', 'Guardar'); } if (cc) cc.disabled = false; };
+    runServer_('saveTitleShiftSchedules', [wwdToken, { items: changed, titleGraces: gc.list }], function(res){
+      done();
+      if (res && res.titles && res.titles.length) wwdV147Titles_ = res.titles;
+      else changed.forEach(function(c){ var t = wwdV147Titles_.filter(function(x){ return x.title === c.title; })[0]; if (t) { t.dayShifts = t.dayShifts || {}; t.dayShifts[c.dayGroup] = t.dayShifts[c.dayGroup] || {}; t.dayShifts[c.dayGroup][c.shiftType] = { shiftStart: c.shiftStart, shiftEnd: c.shiftEnd }; } });
+      wwdV147Orig_ = wwdV148LoadEdits_(wwdV147Titles_);
+      wwdV148Edits_ = wwdV148LoadEdits_(wwdV147Titles_);
+      if (res && res.ok) { graceOrig_ = loadGrace_(wwdV147Titles_); }
+      graceEdits_ = loadGrace_(wwdV147Titles_);
+      if (res && !res.ok && gc.list.length && res.code !== 'NOT_READY') { gc.list.forEach(function(x){ graceEdits_[x.title] = ''; }); }
+      window.wwdV147RenderShifts_();
+      if (!res || !res.ok) { wwdV147Status_(T('沒有儲存', 'Not saved', 'No guardado') + (res && (res.message || res.error) ? '：' + (res.message || res.error) : ''), false); return; }
+      wwdV147Status_(T('已儲存職位班表（週日～週四與週五～週六）', 'Role shifts saved (Sun–Thu and Fri–Sat)', 'Horarios guardados (Dom–Jue y Vie–Sáb)'), true);
+    }, function(err){ done(); wwdV147Status_(T('沒有儲存，請稍後再試', 'Not saved, please try again', 'No guardado, inténtelo de nuevo'), false); });
+  };
+  var note = $('wwd-v147-shifts-note');
+  if (note) {
+    note.textContent = '每個職稱可分別設定「週日～週四」與「週五～週六」的早班、晚班、全天班上班與下班時間，以及「遲到寬限（分鐘）」（0～60，預設 5）；切換上方按鈕可查看或修改另一組，按「儲存」會一起儲存兩組。出勤記錄會依員工當天的上班打卡時間，自動配對最接近的班別判斷遲到。遲到寬限：員工有個人設定就用個人的，否則用職稱的，都沒有就用 5 分鐘；寬限的那一分鐘整分鐘都不算遲到（例如上班 10:30、寬限 10 分鐘：10:40 這一分鐘內打卡不算遲到，10:41 起才算遲到）。';
+    note.removeAttribute('data-i18n-en');
+  }
+
+  // ---------- 2. 新增員工：選填遲到寬限 ----------
+  var addGrid = document.querySelector('#wwd-v131-add .v131-grid');
+  if (addGrid && !$('wwd-v194-add-grace')) {
+    var d = document.createElement('div');
+    d.innerHTML = '<label for="wwd-v194-add-grace">遲到寬限（分鐘，選填）</label><input id="wwd-v194-add-grace" type="number" inputmode="numeric" min="0" max="60" step="1" placeholder="空白＝依職稱" autocomplete="off">';
+    addGrid.appendChild(d);
+  }
+  var origAddSave = window.wwdV131Save_;
+  if (typeof origAddSave === 'function') {
+    window.wwdV131Save_ = function(){
+      var inp = $('wwd-v194-add-grace');
+      var raw = inp ? String(inp.value).trim() : '';
+      if (raw && graceInt_(raw) === null) { wwdV131Status_('遲到寬限必須是 0～60 的整數，或留空（依職稱）', false); return; }
+      var rs = window.runServer_;
+      window.runServer_ = function(fn, args, ok, fail){
+        if (fn === 'addEmployeeV131' && args && args[1]) {
+          args[1].lateGraceMin = raw === '' ? null : graceInt_(raw);
+          var ok2 = function(res){
+            if (res && res.ok && raw !== '' && res.lateGraceSaved === false) res.name = res.name + '（遲到寬限沒有存到，請老闆在名單中補上）';
+            if (res && res.ok && inp) inp.value = '';
+            return ok ? ok(res) : undefined;
+          };
+          return rs.call(this, fn, args, ok2, fail);
+        }
+        return rs.apply(this, arguments);
+      };
+      try { return origAddSave.apply(this, arguments); } finally { window.runServer_ = rs; }
+    };
+    var sb = $('wwd-v131-save');
+    if (sb) { sb.replaceWith(sb.cloneNode(true)); $('wwd-v131-save').addEventListener('click', window.wwdV131Save_); }
+  }
+
+  // ---------- 3. 員工名單：寬限徽章、Owner 單人／批次調整 ----------
+  function badge_(r){
+    var p = graceInt_(r.lateGraceMin);
+    if (p !== null) return '<span class="v194-grace-badge is-personal">寬限 ' + p + ' 分（個人）</span>';
+    return '<span class="v194-grace-badge">寬限 ' + titleGraceOf_(r.title) + ' 分（依職稱）</span>';
+  }
+  function ensureBar_(){
+    var table = $('wwd-v119-table');
+    if (!table || $('wwd-v194-bulk-bar')) return;
+    var bar = document.createElement('div');
+    bar.className = 'v194-bulk-bar'; bar.id = 'wwd-v194-bulk-bar'; bar.hidden = true;
+    bar.innerHTML = '<button type="button" id="wwd-v194-sel-all">全選目前篩選</button><button type="button" id="wwd-v194-sel-none">取消全選</button>' +
+      '<button type="button" class="v194-primary" id="wwd-v194-bulk-open">批次調整遲到寬限</button><span class="v194-count" id="wwd-v194-sel-count"></span>';
+    table.parentNode.insertBefore(bar, table);
+    var modal = document.createElement('div');
+    modal.className = 'v132-backdrop'; modal.id = 'wwd-v194-bulk'; modal.hidden = true;
+    modal.innerHTML = '<div class="v132-card" role="dialog" aria-modal="true" aria-labelledby="wwd-v194-bulk-title">' +
+      '<p class="wwd-ci-section" id="wwd-v194-bulk-title">批次調整遲到寬限</p><p class="wwd-ci-note" id="wwd-v194-bulk-n"></p>' +
+      '<label class="v194-radio"><input type="radio" name="wwd-v194-bulk-mode" value="set" checked><span>設定為</span> <input type="number" inputmode="numeric" min="0" max="60" step="1" id="wwd-v194-bulk-min" value="10"> <span>分鐘（個人）</span></label>' +
+      '<label class="v194-radio"><input type="radio" name="wwd-v194-bulk-mode" value="clear"><span>恢復依職稱（清除個人設定）</span></label>' +
+      '<p class="wwd-ci-status" id="wwd-v194-bulk-msg" role="status"></p>' +
+      '<div class="v131-actions v132-bar"><button type="button" class="wwd-ci-btn" id="wwd-v194-bulk-save">套用</button> <button type="button" class="v131-cancel" id="wwd-v194-bulk-cancel">取消</button></div></div>';
+    table.parentNode.insertBefore(modal, table);
+    $('wwd-v194-sel-all').addEventListener('click', function(){ wwdV194Shown_.forEach(function(r){ wwdV194Sel_[r.rowNo] = true; }); syncSel_(); });
+    $('wwd-v194-sel-none').addEventListener('click', function(){ wwdV194Sel_ = {}; syncSel_(); });
+    $('wwd-v194-bulk-open').addEventListener('click', function(){
+      var n = selected_().length;
+      if (!n) { wwdV119SetStatus_('請先勾選員工', false); return; }
+      $('wwd-v194-bulk-n').textContent = '已選 ' + n + ' 位員工';
+      wwdCiSetStatus_('wwd-v194-bulk-msg', '', true);
+      modal.hidden = false;
+    });
+    $('wwd-v194-bulk-cancel').addEventListener('click', function(){ modal.hidden = true; });
+    $('wwd-v194-bulk-save').addEventListener('click', function(){
+      var mode = (document.querySelector('input[name="wwd-v194-bulk-mode"]:checked') || {}).value || 'set';
+      var val = null;
+      if (mode === 'set') { val = graceInt_($('wwd-v194-bulk-min').value); if (val === null) { wwdCiSetStatus_('wwd-v194-bulk-msg', '請輸入 0～60 的整數', false); return; } }
+      var items = selected_().map(function(r){ return { rowNo: r.rowNo, employeeId: r.employeeId, lateGraceMin: val }; });
+      saveGrace_(items, function(ok, msg){ wwdCiSetStatus_('wwd-v194-bulk-msg', msg, ok); if (ok) { modal.hidden = true; wwdV194Sel_ = {}; wwdV119SetStatus_(msg, true); } });
+    });
+    var tb = $('wwd-v119-tbody');
+    tb.addEventListener('change', function(ev){
+      var c = ev.target;
+      if (c && c.classList && c.classList.contains('v194-sel')) { if (c.checked) wwdV194Sel_[c.getAttribute('data-v194-sel')] = true; else delete wwdV194Sel_[c.getAttribute('data-v194-sel')]; updateCount_(); }
+    });
+    tb.addEventListener('click', function(ev){
+      var b = ev.target && ev.target.closest ? ev.target.closest('button.v194-grace-edit') : null;
+      if (!b) return;
+      ev.stopPropagation();
+      openSingle_(Number(b.getAttribute('data-v194-row')), b.getAttribute('data-v194-emp'));
+    });
+  }
+  function selected_(){ return wwdV194Shown_.filter(function(r){ return !!wwdV194Sel_[r.rowNo]; }); }
+  function syncSel_(){
+    Array.prototype.forEach.call(document.querySelectorAll('#wwd-v119-tbody input.v194-sel'), function(c){ c.checked = !!wwdV194Sel_[c.getAttribute('data-v194-sel')]; });
+    updateCount_();
+  }
+  function updateCount_(){ var e = $('wwd-v194-sel-count'); if (e) e.textContent = '已選 ' + selected_().length + ' 位'; }
+  function rowOf_(rowNo, empId){ var r = null; (wwdV119Rows_ || []).forEach(function(x){ if (x.rowNo === rowNo && x.employeeId === empId) r = x; }); return r; }
+  function saveGrace_(items, cb){
+    runServer_('setEmployeeLateGraceV194', [wwdToken, { items: items }], function(res){
+      if (!res || !res.ok) { cb(false, '沒有儲存' + (res && (res.error || res.message) ? '：' + (res.error || res.message) : '')); return; }
+      cb(true, '已更新 ' + items.length + ' 位員工的遲到寬限');
+      wwdV119Load_();
+    }, function(err){ cb(false, '沒有儲存' + (err && err.message ? '：' + err.message : '')); });
+  }
+  function openSingle_(rowNo, empId){
+    if (!wwdV194Owner_) return;
+    var r = rowOf_(rowNo, empId); if (!r) return;
+    wwdV132OpenEdit_(rowNo, empId);
+    setTimeout(function(){ var box = $('wwd-v194-edit-grace'); if (box) { box.hidden = false; var inp = $('wwd-v194-edit-grace-min'); if (inp) inp.focus(); } }, 0);
+  }
+  // 編輯員工視窗：Owner 個人寬限
+  (function(){
+    var grid = document.querySelector('#wwd-v132-edit .v131-actions');
+    if (!grid || $('wwd-v194-edit-grace')) return;
+    var box = document.createElement('div');
+    box.className = 'v194-emp-grace'; box.id = 'wwd-v194-edit-grace'; box.hidden = true;
+    box.innerHTML = '<label for="wwd-v194-edit-grace-min">遲到寬限（分鐘，個人）</label> <input id="wwd-v194-edit-grace-min" type="number" inputmode="numeric" min="0" max="60" step="1" placeholder="空白＝依職稱">' +
+      '<p class="wwd-ci-note" id="wwd-v194-edit-grace-note"></p>' +
+      '<div class="v194-actions"><button type="button" class="v194-grace-edit" id="wwd-v194-edit-grace-save">儲存個人寬限</button><button type="button" class="v194-grace-edit" id="wwd-v194-edit-grace-clear">恢復依職稱（清除個人設定）</button></div>' +
+      '<p class="wwd-ci-status" id="wwd-v194-edit-grace-msg" role="status"></p>';
+    grid.parentNode.insertBefore(box, grid.nextSibling);   // 放在「儲存／離開」下方，不插進按鈕列
+    function cur(){ return (typeof wwdV132Edit_ !== 'undefined') ? wwdV132Edit_ : null; }
+    $('wwd-v194-edit-grace-save').addEventListener('click', function(){
+      var r = cur(); if (!r || !wwdV194Owner_) return;
+      var v = graceInt_($('wwd-v194-edit-grace-min').value);
+      if (v === null) { wwdCiSetStatus_('wwd-v194-edit-grace-msg', '請輸入 0～60 的整數，或按「恢復依職稱」', false); return; }
+      saveGrace_([{ rowNo: r.rowNo, employeeId: r.employeeId, lateGraceMin: v }], function(ok, msg){ wwdCiSetStatus_('wwd-v194-edit-grace-msg', msg, ok); });
+    });
+    $('wwd-v194-edit-grace-clear').addEventListener('click', function(){
+      var r = cur(); if (!r || !wwdV194Owner_) return;
+      saveGrace_([{ rowNo: r.rowNo, employeeId: r.employeeId, lateGraceMin: null }], function(ok, msg){ wwdCiSetStatus_('wwd-v194-edit-grace-msg', msg, ok); if (ok) $('wwd-v194-edit-grace-min').value = ''; });
+    });
+    var prevOpen = window.wwdV132OpenEdit_;
+    window.wwdV132OpenEdit_ = function(rowNo, empId){
+      prevOpen.apply(this, arguments);
+      var r = rowOf_(rowNo, empId);
+      box.hidden = !(wwdV194Owner_ && r);
+      if (r) {
+        var p = graceInt_(r.lateGraceMin);
+        $('wwd-v194-edit-grace-min').value = p === null ? '' : String(p);
+        $('wwd-v194-edit-grace-note').textContent = p === null ? ('目前：依職稱（' + titleGraceOf_(r.title) + ' 分鐘）') : ('目前：個人 ' + p + ' 分鐘');
+        wwdCiSetStatus_('wwd-v194-edit-grace-msg', '', true);
+      }
+    };
+  })();
+
+  // 監看名單回應（包在 wwdV119Load_ 裡，之後若有人再包 runServer_ 也攔得到）
+  (function(){
+    var origLoad = window.wwdV119Load_;
+    if (typeof origLoad !== 'function') return;
+    window.wwdV119Load_ = function(){
+    var rs = window.runServer_;
+    if (typeof rs !== 'function') return;
+    window.runServer_ = function(fn, args, ok, fail){
+      if (fn === 'listEmployeeRosterV119' && typeof ok === 'function') {
+        var ok2 = function(res){
+          try {
+            if (res && res.ok) {
+              wwdV194Owner_ = res.canEditLateGraceV194 === true;
+              if (Array.isArray(res.titleSectionMapping)) {
+                wwdV194TitleGrace_ = {};
+                res.titleSectionMapping.forEach(function(m){ var g = graceInt_(m.lateGraceMin); wwdV194TitleGrace_[String(m.title || '').trim().toLowerCase()] = g; });
+              }
+            }
+          } catch (e) {}
+          var out = ok(res);
+          try { setTimeout(decorate_, 0); } catch (e2) {}
+          return out;
+        };
+        return rs.call(this, fn, args, ok2, fail);
+      }
+      return rs.apply(this, arguments);
+    };
+    try { return origLoad.apply(this, arguments); } finally { window.runServer_ = rs; }
+    };
+  })();
+
+  function decorate_(){
+    ensureBar_();
+    var table = $('wwd-v119-table'), tb = $('wwd-v119-tbody');
+    if (!table || !tb) return;
+    var headRow = table.querySelector('thead tr');
+    var selTh = headRow.querySelector('th.v194-sel-col');
+    if (wwdV194Owner_ && !selTh) { selTh = document.createElement('th'); selTh.className = 'v194-sel-col'; selTh.setAttribute('aria-label', '選取'); headRow.insertBefore(selTh, headRow.firstChild); }
+    if (!wwdV194Owner_ && selTh) selTh.parentNode.removeChild(selTh);
+    var showInactive = $('wwd-v119-show-inactive').checked;
+    var rows = wwdV119Rows_ || [];
+    wwdV194Shown_ = rows.filter(function(r){ return showInactive || r.status === 'active'; }).filter(typeof wwdV141Match_ === 'function' ? wwdV141Match_ : function(){ return true; });
+    var keep = {}; wwdV194Shown_.forEach(function(r){ if (wwdV194Sel_[r.rowNo]) keep[r.rowNo] = true; }); wwdV194Sel_ = keep;
+    Array.prototype.forEach.call(tb.querySelectorAll('tr[data-v132-row]'), function(tr){
+      var r = rowOf_(Number(tr.getAttribute('data-v132-row')), tr.getAttribute('data-emp'));
+      if (!r) return;
+      var tds = tr.children;
+      var nameTd = tr.querySelector('td.v127-name') || tds[1];
+      if (nameTd && !nameTd.querySelector('.v194-grace-badge')) {
+        var wrap = document.createElement('div'); wrap.innerHTML = badge_(r); nameTd.appendChild(wrap.firstChild);
+        if (wwdV194Owner_) {
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'v194-grace-edit'; b.textContent = '調整寬限';
+          b.setAttribute('data-v194-row', r.rowNo); b.setAttribute('data-v194-emp', r.employeeId); nameTd.appendChild(b);
+        }
+      }
+      if (wwdV194Owner_ && !tr.querySelector('td.v194-sel-col')) {
+        var td = document.createElement('td'); td.className = 'v194-sel-col';
+        td.innerHTML = '<input type="checkbox" class="v194-sel" data-v194-sel="' + r.rowNo + '" aria-label="選取 ' + escapeHtml(r.employeeId) + '"' + (wwdV194Sel_[r.rowNo] ? ' checked' : '') + '>';
+        tr.insertBefore(td, tr.firstChild);
+      }
+    });
+    var bar = $('wwd-v194-bulk-bar'); if (bar) bar.hidden = !(wwdV194Owner_ && wwdV194Shown_.length);
+    updateCount_();
+  }
+  window.wwdV194Decorate_ = decorate_;
+  // 名單重畫（innerHTML）後補上徽章／勾選；decorate_ 本身的修改不會再次觸發（先 disconnect）
+  (function(){
+    var tb = $('wwd-v119-tbody');
+    if (!tb || typeof MutationObserver !== 'function') return;
+    var mo = new MutationObserver(function(){
+      mo.disconnect();
+      try { decorate_(); } catch (e) {}
+      mo.observe(tb, { childList: true });
+    });
+    mo.observe(tb, { childList: true });
+  })();
+  ['wwd-v119-show-inactive', 'wwd-v141-sec-filter', 'wwd-v141-title-filter'].forEach(function(id){ var e = $(id); if (e) e.addEventListener('change', function(){ setTimeout(decorate_, 0); }); });
+  var stb = $('wwd-v119-store'); if (stb) stb.addEventListener('change', function(){ wwdV194Sel_ = {}; });
+})();
+// =================== end v194 ===================
+</script>
+
 </body>
 </html>
 
