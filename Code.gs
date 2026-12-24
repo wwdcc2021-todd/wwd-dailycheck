@@ -146,9 +146,9 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v219';   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
+var APP_VERSION = 'v220';   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-24';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '14:25';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '15:07';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -692,6 +692,7 @@ function dcApiMethods_() {
     getAuditLastStampV202: getAuditLastStampV202,   // v202：最新稽核寫入時間戳（唯讀，餐館 Audit 自動更新燈號）
     requestReauditV207: requestReauditV207,   // v207：老闆長按「重新稽核」（只有 role_weight >= 999）
     getPosLiveSalesV214: getPosLiveSalesV214,   // v214：餐館營收資訊（唯讀）
+    getPosLiveSnapshotsV220: getPosLiveSnapshotsV220,   // v220：餐館營收資訊 Snapshot（唯讀，今日 pos_live_snapshots）
     getXlbDeptNightAuditList: getXlbDeptNightAuditList, sendXlbDeptNightAuditRequest: sendXlbDeptNightAuditRequest   // v170：排班系統：公開唯讀，open 店清單（Daily Check 與 Check-in 2 共用）
   };
 }
@@ -25487,3 +25488,69 @@ function posLiveSalesRangeV215_(session, opt) {
     available_dates: dates, storeLocked: !!bound, version: APP_VERSION };
 }
 // ===== end v215 =====
+
+// ===== v220（Todd 2026-12-24 15:04 CST 電話）：餐館營收資訊「Snapshot」分頁 — 今日每 5 分鐘快照 =====
+//   資料：Mac Postgres wuweidin.public.pos_live_snapshots（每 5 分鐘每店一筆），經 Mac 唯讀端點 POST /pos/live_snapshots（SELECT only）。
+//   權限：與 getPosLiveSalesV214 相同（登入 session、角色可登入、function_permissions 002-21、離店 GPS 鎖定）。
+//   只讀今天（CST）；缺值一律 null（前端顯示「待補」），不估算。
+var POS_SNAP_NUM_FIELDS_V220 = ['gross_sales', 'net_sales', 'num_orders', 'num_guests', 'delivery_amount', 'doordash_amount',
+  'ubereats_amount', 'grubhub_amount', 'dine_in_sales', 'pickup_sales', 'togo_sales'];
+
+function posSnapNormalizeRowV220_(r) {
+  r = r || {};
+  var out = { store_code: String(r.store_code || '').trim().toLowerCase() };
+  out.storeId = posLsStoreIdV214_(out.store_code);
+  out.store = posLsStoreNameV214_(out.store_code, r.store);
+  out.business_date = String(r.business_date || '').slice(0, 10);
+  out.captured_at_ct = String(r.captured_at_ct || '').replace('T', ' ').slice(0, 19);
+  out.status = (r.status === null || r.status === undefined) ? '' : String(r.status);
+  POS_SNAP_NUM_FIELDS_V220.forEach(function (k) { out[k] = posLsNumV214_(r[k]); });
+  return out;
+}
+
+/** 餐館營收資訊 Snapshot：讀今天（CST）各店每 5 分鐘快照。 */
+function getPosLiveSnapshotsV220(token) {
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    if (!roleMayLoginV54_(sessionRoleV54_(session))) return fail_('ROLE_LOGIN_DISABLED');
+    try { permEnsureV110_(token, session); } catch (eP) {}
+    if (!posLiveSalesAllowedV214_(session)) return fail_('FORBIDDEN', '無權使用餐館營收資訊');
+    var o211 = null;
+    try { o211 = v211OnsiteDenied_(session, POS_LIVE_SALES_PAGE_V214); } catch (eO) { o211 = null; }
+    if (o211) return o211;
+    var bd = chicagoTodayYmd_();
+    var r = loginMacCall_('/pos/live_snapshots', { business_date: bd });
+    if (!r || !r.ok || !r.body) {
+      var se = r && r.serverError ? String(r.serverError) : '';
+      if (se === 'BAD_DATE') return fail_('BAD_DATE', '日期格式不對');
+      return fail_('MAC_UNREACHABLE', '目前連不上營收快照資料庫，請稍後再試');
+    }
+    var rawRows = Array.isArray(r.body.rows) ? r.body.rows : [];
+    var bound = '';
+    try { bound = dcReqTest_() ? '' : v158BoundStoreId_(session); } catch (eB) { bound = ''; }
+    var rows = [], codes = [], seen = {};
+    POS_LS_DEFAULT_STORES_V214.forEach(function (c) { codes.push(c); seen[c] = 1; });
+    var norm = [];
+    rawRows.forEach(function (x) {
+      if (!x || typeof x !== 'object') return;
+      var row = posSnapNormalizeRowV220_(x);
+      if (!row.store_code || !row.captured_at_ct) return;
+      if (row.business_date && row.business_date !== bd) return;
+      if (bound && row.storeId !== bound) return;
+      norm.push(row);
+      if (!seen[row.store_code]) { seen[row.store_code] = 1; codes.push(row.store_code); }
+    });
+    norm.sort(function (a, b) {
+      if (a.store_code !== b.store_code) return a.store_code < b.store_code ? -1 : 1;
+      return a.captured_at_ct < b.captured_at_ct ? -1 : (a.captured_at_ct > b.captured_at_ct ? 1 : 0);
+    });
+    rows = norm;
+    if (bound) codes = codes.filter(function (c) { return posLsStoreIdV214_(c) === bound; });
+    var stores = codes.map(function (c) { return { store_code: c, storeId: posLsStoreIdV214_(c), store: posLsStoreNameV214_(c, '') }; });
+    return { ok: true, business_date: bd, today: bd, rows: rows, stores: stores, storeLocked: !!bound, version: APP_VERSION };
+  } catch (err) {
+    return fail_('SERVER_ERROR', '讀取營收快照失敗');
+  }
+}
+// ===== end v220 =====

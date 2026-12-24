@@ -10,7 +10,7 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v219">
+<meta name="wwd-standalone" content="v220">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
@@ -2563,7 +2563,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v219 · 2026-12-24 14:25 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v220 · 2026-12-24 15:07 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2613,7 +2613,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v219 · 2026-12-24 14:25 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v220 · 2026-12-24 15:07 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -18126,7 +18126,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v219';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v220';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -31996,6 +31996,7 @@ function wwdV211AttachGeo_(method, args){
   <div class="wwd-rev-wrap">
     <div class="wwd-rev-seg wwd-rev-tabs" id="wwd-rev-tabs" role="tablist" aria-label="餐館營收資訊分頁">
       <button type="button" role="tab" data-rev-tab="overview" aria-selected="true">Overview</button>
+      <button type="button" role="tab" data-rev-tab="snapshot" aria-selected="false">Snapshot</button>
       <button type="button" role="tab" data-rev-tab="analytics" aria-selected="false">分析</button>
     </div>
     <div id="wwd-rev-pane-overview" role="tabpanel">
@@ -32013,6 +32014,28 @@ function wwdV211AttachGeo_(method, args){
     <p class="wwd-rev-week-label" id="wwd-rev-week-label" hidden></p>
     <p class="wwd-rev-msg" id="wwd-rev-msg" role="status" hidden></p>
     <div id="wwd-rev-list" aria-live="polite"></div>
+    </div>
+    <div id="wwd-rev-pane-snapshot" role="tabpanel" hidden>
+      <div class="wwd-rev-controls wwd-snap-controls">
+        <span class="wwd-snap-today" id="wwd-snap-today">今日</span>
+        <span class="wwd-snap-latest" id="wwd-snap-latest"></span>
+        <button type="button" class="pbtn" id="wwd-snap-refresh">重新整理</button>
+      </div>
+      <p class="wwd-rev-msg" id="wwd-snap-msg" role="status" hidden></p>
+      <div id="wwd-snap-list" aria-live="polite"></div>
+      <section class="wwd-rev-card wwd-snap-note" id="wwd-snap-note">
+        <h2>欄位對照／待補</h2>
+        <ul>
+          <li>內用 ＝ dine_in_sales</li>
+          <li>Uber Eats ＝ ubereats_amount</li>
+          <li>DoorDash ＝ doordash_amount</li>
+          <li>累計營收 ＝ net_sales</li>
+          <li>外送：待補（delivery_amount 等於 ubereats_amount＋doordash_amount，無法對應獨立的「外送」；長條不計入）</li>
+          <li>堂吃用量：待補（快照表沒有這個欄位）</li>
+          <li>堂吃剩餘：待補（快照表沒有這個欄位）</li>
+        </ul>
+        <p>以上 3 項待補，等 Todd 確認對應欄位。</p>
+      </section>
     </div>
     <div id="wwd-rev-pane-analytics" role="tabpanel" hidden>
       <div class="wwd-an-toolbar">
@@ -32745,10 +32768,13 @@ function rev215PointTipHtml_(rows, date, fallbackLast){
 
 // ---------- 分頁 ----------
 function rev215SetTab_(tab){
-  REV215.tab = tab === 'analytics' ? 'analytics' : 'overview';
+  REV215.tab = (tab === 'analytics' || tab === 'snapshot') ? tab : 'overview';   // v220：加入 Snapshot
   var ov = document.getElementById('wwd-rev-pane-overview'), an = document.getElementById('wwd-rev-pane-analytics');
+  var sn = document.getElementById('wwd-rev-pane-snapshot');
   if (ov) ov.hidden = REV215.tab !== 'overview';
   if (an) an.hidden = REV215.tab !== 'analytics';
+  if (sn) sn.hidden = REV215.tab !== 'snapshot';
+  try { if (typeof rev220OnTab_ === 'function') rev220OnTab_(REV215.tab); } catch (e220) {}
   Array.prototype.forEach.call(document.querySelectorAll('#wwd-rev-tabs [data-rev-tab]'), function(b){
     b.setAttribute('aria-selected', b.getAttribute('data-rev-tab') === REV215.tab ? 'true' : 'false');
   });
@@ -33172,6 +33198,7 @@ showRevenueV214_ = function(){
 }
 #wwd-revenue-screen #wwd-rev-pane-overview,
 #wwd-revenue-screen #wwd-rev-pane-analytics{width:100%;max-width:none;margin:0;padding:0;box-sizing:border-box}
+#wwd-revenue-screen #wwd-rev-pane-snapshot{width:100%;max-width:none;margin:0;padding:0;box-sizing:border-box}
 /* 底部固定分頁列 */
 #wwd-revenue-screen > #wwd-rev-tabs.wwd-rev216-tabbar{
   position:fixed!important;
@@ -33179,7 +33206,7 @@ showRevenueV214_ = function(){
   width:100%;
   z-index:80;
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:0;
   margin:0;
   padding:4px var(--wwd-sar,0px) calc(4px + var(--wwd-sab,env(safe-area-inset-bottom,0px))) var(--wwd-sal,0px);
@@ -33249,6 +33276,7 @@ body:not(.wwd-view-revenue) #wwd-rev-tabs.wwd-rev216-tabbar{display:none!importa
 (function(){
   var ICON_OV = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>';
   var ICON_AN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6.5 20v-6"/><path d="M12 20V8.5"/><path d="M17.5 20v-9"/></svg>';
+  var ICON_SNAP = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
   function build_(){
     var scr = document.getElementById('wwd-revenue-screen');
     var tabs = document.getElementById('wwd-rev-tabs');
@@ -33258,7 +33286,8 @@ body:not(.wwd-view-revenue) #wwd-rev-tabs.wwd-rev216-tabbar{display:none!importa
     Array.prototype.forEach.call(tabs.querySelectorAll('[data-rev-tab]'), function(b){
       if (b.querySelector('svg')) return;
       var label = b.textContent.trim();
-      b.innerHTML = (b.getAttribute('data-rev-tab') === 'analytics' ? ICON_AN : ICON_OV) + '<span>' + label.replace(/[&<>]/g, '') + '</span>';
+      var tb220 = b.getAttribute('data-rev-tab');   // v220：Snapshot 圖示
+      b.innerHTML = (tb220 === 'analytics' ? ICON_AN : (tb220 === 'snapshot' ? ICON_SNAP : ICON_OV)) + '<span>' + label.replace(/[&<>]/g, '') + '</span>';
     });
   }
   function wrap_(){ var scr = document.getElementById('wwd-revenue-screen'); return scr ? scr.querySelector(':scope > .wwd-rev-wrap') : null; }
@@ -33404,6 +33433,280 @@ rev215LineSvg_ = function(rows, opts){
 </script>
 
 
+
+<style id="wwd-v220-style">
+/* ---- v220：餐館營收資訊 Snapshot 分頁（只加樣式，不改 v219 捲動規則） ---- */
+#wwd-revenue-screen .wwd-snap-controls{justify-content:flex-start}
+#wwd-revenue-screen .wwd-snap-today{font-size:15px;font-weight:700;color:#1C1C1E;font-variant-numeric:tabular-nums}
+#wwd-revenue-screen .wwd-snap-latest{font-size:12px;color:#8E8E93;font-variant-numeric:tabular-nums}
+#wwd-revenue-screen .wwd-snap-controls .pbtn{margin-left:auto;min-height:34px;border:0;border-radius:999px;background:rgba(0,122,255,.12);color:#007AFF;font-weight:600;box-shadow:none;padding:6px 14px}
+#wwd-revenue-screen .wwd-snap-card{padding:14px 14px 12px}
+#wwd-revenue-screen .wwd-snap-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#wwd-revenue-screen .wwd-snap-store{font-size:17px;font-weight:700;color:#000}
+#wwd-revenue-screen .wwd-snap-time{font-size:12px;color:#8E8E93;font-variant-numeric:tabular-nums}
+#wwd-revenue-screen .wwd-snap-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+#wwd-revenue-screen .wwd-snap-kpi{background:#F2F2F7;border-radius:10px;padding:7px 8px;min-width:0}
+#wwd-revenue-screen .wwd-snap-kpi .k{display:block;font-size:11px;color:#8E8E93}
+#wwd-revenue-screen .wwd-snap-kpi .v{display:block;font-size:16px;font-weight:700;color:#1C1C1E;font-variant-numeric:tabular-nums;white-space:nowrap}
+#wwd-revenue-screen .wwd-snap-kpi.is-main .v{color:#007AFF}
+#wwd-revenue-screen .wwd-snap-chart{width:100%;margin-top:10px}
+#wwd-revenue-screen .wwd-snap-chart svg{display:block;width:100%;height:auto}
+#wwd-revenue-screen .wwd-snap-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:11.5px;color:#3A3A3C}
+#wwd-revenue-screen .wwd-snap-legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#wwd-revenue-screen .wwd-snap-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;flex:0 0 auto}
+#wwd-revenue-screen .wwd-snap-legend i.ln{height:0;width:16px;border-top:2.5px solid #1C1C1E;border-radius:0}
+#wwd-revenue-screen .wwd-snap-legend i.ln.dash{border-top-style:dashed;border-top-color:#8E8E93}
+#wwd-revenue-screen .wwd-snap-legend .tb{color:#B26A00;font-weight:600}
+#wwd-revenue-screen .wwd-snap-first{margin:6px 0 0;font-size:11.5px;color:#8E8E93}
+#wwd-revenue-screen .wwd-snap-tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px;font-variant-numeric:tabular-nums}
+#wwd-revenue-screen .wwd-snap-tbl th,#wwd-revenue-screen .wwd-snap-tbl td{padding:5px 4px;text-align:right;border-bottom:.5px solid #E5E5EA;white-space:nowrap}
+#wwd-revenue-screen .wwd-snap-tbl th{color:#8E8E93;font-weight:600;background:#F9F9FB}
+#wwd-revenue-screen .wwd-snap-tbl th:first-child,#wwd-revenue-screen .wwd-snap-tbl td:first-child{text-align:left}
+#wwd-revenue-screen .wwd-snap-tbl td.blank{color:#C7C7CC}
+#wwd-revenue-screen .wwd-snap-note{padding:12px 14px}
+#wwd-revenue-screen .wwd-snap-note h2{margin:0 0 6px;font-size:13px;font-weight:600;color:#8E8E93}
+#wwd-revenue-screen .wwd-snap-note ul{margin:0;padding-left:18px;font-size:12.5px;color:#3A3A3C;line-height:1.6}
+#wwd-revenue-screen .wwd-snap-note p{margin:6px 0 0;font-size:12.5px;color:#B26A00}
+#wwd-revenue-screen .wwd-snap-none{margin:10px 0 0;font-size:13px;color:#8E8E93}
+/* ---- end v220 ---- */
+</style>
+<script id="wwd-v220-script">
+// ===================== v220（Todd 2026-12-24 15:04 CST 電話）：餐館營收資訊新增 Snapshot 分頁 =====================
+//   只看今天（CST）的 public.pos_live_snapshots（每 5 分鐘一筆），依小時彙總。
+//   長條（該小時增量）＝該小時最後一筆快照 − 前一個有快照小時的最後一筆，最小 0；第一個有快照的小時顯示當時累計值。
+//   內用＝dine_in_sales、Uber Eats＝ubereats_amount、DoorDash＝doordash_amount；外送、堂吃用量、堂吃剩餘＝待補（不畫、不估算）。
+//   累計營收折線＝net_sales（該小時最後一筆），右軸。沒有快照的小時留白，不畫成 $0。
+var REV220 = { data: null, seq: 0, inFlight: false, timer: null, snap: '', lastFetchAt: 0, bound: false };
+var REV220_POLL_MS = 60000;
+var REV220_START_HOUR = 11;
+var REV220_COLORS = { dine: '#007AFF', uber: '#16A34A', dd: '#EF4444', deliv: '#F59E0B', cum: '#1C1C1E' };
+
+function rev220Esc_(s){ return rev214Esc_(s); }
+function rev220Num_(v){ return rev214Num_(v); }
+function rev220Money_(v){ return rev214Money_(v); }
+function rev220HourLabel_(h){ var x = h % 12; if (x === 0) x = 12; return x + (h < 12 ? 'a' : 'p'); }
+function rev220Hm_(ts){ var m = String(ts || '').match(/[ T](\d{2}:\d{2})/); return m ? m[1] : ''; }
+
+/** 一店的快照列 → 每小時資料 */
+function rev220Hourly_(rows){
+  var byH = {};
+  (rows || []).forEach(function(r){
+    var m = String(r.captured_at_ct || '').match(/[ T](\d{2}):(\d{2})/);
+    if (!m) return;
+    var h = +m[1];
+    if (!byH[h] || String(r.captured_at_ct) >= String(byH[h].captured_at_ct)) byH[h] = r;   // 該小時最後一筆
+  });
+  var hs = Object.keys(byH).map(Number).sort(function(a, b){ return a - b; });
+  var firstH = hs.length ? hs[0] : null, lastH = hs.length ? hs[hs.length - 1] : null;
+  var endH = Math.max(REV220_START_HOUR, lastH === null ? REV220_START_HOUR : lastH);
+  var startH = Math.min(REV220_START_HOUR, firstH === null ? REV220_START_HOUR : firstH);
+  var hours = [], prev = null, prevDataH = null;
+  function delta_(cur, pv, key, isFirst){
+    var c = rev220Num_(cur[key]);
+    if (c === null) return null;
+    if (isFirst) return Math.max(0, c);
+    var p = pv ? rev220Num_(pv[key]) : null;
+    if (p === null) return null;
+    return Math.max(0, Math.round((c - p) * 100) / 100);
+  }
+  for (var h = startH; h <= endH; h++) {
+    var s = byH[h];
+    if (!s) { hours.push({ h: h, has: false }); continue; }
+    var isFirst = prev === null;
+    hours.push({ h: h, has: true, first: isFirst, at: s.captured_at_ct,
+      dine: delta_(s, prev, 'dine_in_sales', isFirst), uber: delta_(s, prev, 'ubereats_amount', isFirst),
+      dd: delta_(s, prev, 'doordash_amount', isFirst), cum: rev220Num_(s.net_sales), prevH: prevDataH });
+    prev = s; prevDataH = h;
+  }
+  var firstAt = '';
+  (rows || []).forEach(function(r){ var t = String(r.captured_at_ct || ''); if (t && (!firstAt || t < firstAt)) firstAt = t; });
+  return { hours: hours, firstH: firstH, lastH: lastH, firstAt: firstAt,
+    latest: lastH === null ? null : byH[lastH] };
+}
+function rev220NiceMax_(v){
+  if (!(v > 0)) return 100;
+  var p = Math.pow(10, Math.floor(Math.log10(v)));
+  var n = v / p;
+  var m = n <= 1 ? 1 : (n <= 2 ? 2 : (n <= 2.5 ? 2.5 : (n <= 5 ? 5 : 10)));
+  return m * p;
+}
+function rev220AxisTxt_(v){
+  if (v >= 1000) { var k = v / 1000; return (Math.round(k * 10) / 10) + 'k'; }
+  return String(Math.round(v));
+}
+function rev220ChartSvg_(H, W){
+  var hours = H.hours, n = hours.length;
+  var Lm = 40, Rm = 44, T = 10, B = 26, Ht = 230;
+  var pw = W - Lm - Rm, ph = Ht - T - B;
+  var leftMax = 0, rightMax = 0;
+  hours.forEach(function(x){
+    if (!x.has) return;
+    var s = (x.dine || 0) + (x.uber || 0) + (x.dd || 0);
+    if (s > leftMax) leftMax = s;
+    if (x.cum !== null && x.cum > rightMax) rightMax = x.cum;
+  });
+  leftMax = rev220NiceMax_(leftMax); rightMax = rev220NiceMax_(rightMax);
+  var slot = pw / n, bw = Math.min(26, slot * 0.6);
+  var yL = function(v){ return T + ph - (v / leftMax) * ph; };
+  var yR = function(v){ return T + ph - (v / rightMax) * ph; };
+  var g = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="每小時營收快照圖" data-snap-hours="' + n + '">';
+  for (var t = 0; t <= 4; t++) {
+    var yy = T + ph - ph * t / 4;
+    g += '<line x1="' + Lm + '" x2="' + (W - Rm) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="#E5E5EA" stroke-width="1"/>';
+    g += '<text x="' + (Lm - 5) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="#8E8E93">' + rev220AxisTxt_(leftMax * t / 4) + '</text>';
+    g += '<text x="' + (W - Rm + 5) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="start" font-size="9.5" fill="#1C1C1E">' + rev220AxisTxt_(rightMax * t / 4) + '</text>';
+  }
+  var pts = [];
+  hours.forEach(function(x, i){
+    var cx = Lm + slot * i + slot / 2;
+    g += '<text x="' + cx.toFixed(1) + '" y="' + (Ht - 8) + '" text-anchor="middle" font-size="10" fill="#8E8E93" data-snap-tick="' + x.h + '">' + rev220HourLabel_(x.h) + '</text>';
+    if (!x.has) return;
+    var segs = [['dine', x.dine], ['uber', x.uber], ['dd', x.dd], ['deliv', 0]];
+    var acc = 0;
+    segs.forEach(function(sg){
+      var v = sg[1];
+      if (v === null || !(v > 0)) { if (sg[0] === 'deliv') g += '<rect data-snap-seg="deliv" data-snap-hour="' + x.h + '" x="' + (cx - bw / 2).toFixed(1) + '" y="' + yL(acc).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="0" fill="' + REV220_COLORS.deliv + '"/>'; return; }
+      var y1 = yL(acc + v), y0 = yL(acc);
+      g += '<rect data-snap-seg="' + sg[0] + '" data-snap-hour="' + x.h + '" data-snap-val="' + v + '" x="' + (cx - bw / 2).toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0, y0 - y1).toFixed(1) + '" fill="' + REV220_COLORS[sg[0]] + '"/>';
+      acc += v;
+    });
+    if (x.cum !== null) pts.push({ x: cx, y: yR(x.cum), h: x.h, v: x.cum });
+  });
+  if (pts.length) {
+    g += '<polyline data-snap-line="cum" fill="none" stroke="' + REV220_COLORS.cum + '" stroke-width="2" stroke-linejoin="round" points="' + pts.map(function(p){ return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ') + '"/>';
+    pts.forEach(function(p){ g += '<circle data-snap-dot="cum" data-snap-hour="' + p.h + '" data-snap-val="' + p.v + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3" fill="#fff" stroke="' + REV220_COLORS.cum + '" stroke-width="2"/>'; });
+  }
+  g += '</svg>';
+  return g;
+}
+function rev220LegendHtml_(){
+  var C = REV220_COLORS;
+  return '<div class="wwd-snap-legend">' +
+    '<span><i style="background:' + C.dine + '"></i>內用</span>' +
+    '<span><i style="background:' + C.uber + '"></i>Uber Eats</span>' +
+    '<span><i style="background:' + C.dd + '"></i>DoorDash</span>' +
+    '<span><i style="background:' + C.deliv + '"></i><b class="tb">外送（待補）</b></span>' +
+    '<span><i class="ln"></i>累計營收</span>' +
+    '<span><i class="ln dash"></i><b class="tb">堂吃用量（待補）</b></span>' +
+    '<span><i class="ln dash"></i><b class="tb">堂吃剩餘（待補）</b></span>' +
+    '</div>';
+}
+function rev220CellTxt_(v){ return v === null || v === undefined ? '待補' : rev220Money_(v); }
+function rev220TableHtml_(H){
+  var h = '<table class="wwd-snap-tbl"><thead><tr><th>時段</th><th>內用</th><th>Uber Eats</th><th>DoorDash</th><th>累計營收</th></tr></thead><tbody>';
+  H.hours.forEach(function(x){
+    var lab = rev220HourLabel_(x.h).replace('a', ':00').replace('p', ':00');
+    lab = (x.h < 10 ? '0' : '') + x.h + ':00';
+    if (!x.has) { h += '<tr data-snap-row="' + x.h + '" data-snap-blank="1"><td>' + lab + '</td><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td><td class="blank">—</td></tr>'; return; }
+    h += '<tr data-snap-row="' + x.h + '"><td>' + lab + (x.first ? '*' : '') + '</td><td>' + rev220Esc_(rev220CellTxt_(x.dine)) + '</td><td>' + rev220Esc_(rev220CellTxt_(x.uber)) + '</td><td>' + rev220Esc_(rev220CellTxt_(x.dd)) + '</td><td>' + rev220Esc_(rev220CellTxt_(x.cum)) + '</td></tr>';
+  });
+  return h + '</tbody></table>';
+}
+function rev220CardHtml_(st, rows, W){
+  var H = rev220Hourly_(rows);
+  var h = '<section class="wwd-rev-card wwd-snap-card" data-snap-store="' + rev220Esc_(st.store_code) + '">';
+  h += '<div class="wwd-snap-head"><span class="wwd-snap-store">' + rev220Esc_(st.store || st.store_code) + '</span>';
+  if (H.latest) h += '<span class="wwd-snap-time">快照 ' + rev220Esc_(rev220Hm_(H.latest.captured_at_ct)) + ' CST</span>';
+  h += '</div>';
+  if (!H.latest) {
+    h += '<p class="wwd-snap-none">今日尚無快照資料（待補）</p></section>';
+    return h;
+  }
+  h += '<div class="wwd-snap-kpis"><div class="wwd-snap-kpi is-main"><span class="k">最新累計營收</span><span class="v">' + rev220Esc_(rev220Money_(H.latest.net_sales)) + '</span></div>' +
+    '<div class="wwd-snap-kpi"><span class="k">快照筆數</span><span class="v">' + rows.length + '</span></div></div>';
+  h += '<div class="wwd-snap-chart">' + rev220ChartSvg_(H, W) + '</div>' + rev220LegendHtml_();
+  var fm = rev220Hm_(H.firstAt);
+  if (fm && H.firstH !== null && H.firstH > REV220_START_HOUR) h += '<p class="wwd-snap-first">* 第一筆快照 ' + rev220Esc_(fm) + ' CST；之前的時段沒有快照（留白）。第一個有快照的時段顯示當時累計值，之後為每小時增量。</p>';
+  else h += '<p class="wwd-snap-first">* 第一個有快照的時段顯示當時累計值，之後為每小時增量。</p>';
+  h += rev220TableHtml_(H);
+  h += '</section>';
+  return h;
+}
+function rev220ChartWidth_(){
+  var el = document.getElementById('wwd-snap-list');
+  var w = el ? el.clientWidth : 0;
+  if (w > 40) return Math.max(300, Math.min(720, Math.round(w - 28)));
+  return 340;
+}
+function rev220Render_(){
+  var list = document.getElementById('wwd-snap-list');
+  if (!list) return;
+  var res = REV220.data;
+  var today = (res && res.business_date) || rev214TodayCst_();
+  var td = document.getElementById('wwd-snap-today');
+  if (td) td.textContent = '今日 ' + today;
+  var rows = res && Array.isArray(res.rows) ? res.rows : [];
+  var stores = res && Array.isArray(res.stores) && res.stores.length ? res.stores : [{ store_code: 'plano_1505', store: 'Plano 1505' }, { store_code: 'lewisville_2505', store: 'Lewisville 2505' }];
+  var lastAt = '';
+  rows.forEach(function(r){ if (String(r.captured_at_ct || '') > lastAt) lastAt = String(r.captured_at_ct); });
+  var lt = document.getElementById('wwd-snap-latest');
+  if (lt) lt.textContent = lastAt ? ('最新快照 ' + rev220Hm_(lastAt) + ' CST') : '今日尚無快照';
+  var W = rev220ChartWidth_();
+  list.innerHTML = stores.map(function(st){
+    return rev220CardHtml_(st, rows.filter(function(r){ return r.store_code === st.store_code; }), W);
+  }).join('');
+}
+function rev220Msg_(t){ var m = document.getElementById('wwd-snap-msg'); if (!m) return; m.textContent = t || ''; m.hidden = !t; }
+function rev220Load_(quiet){
+  if (quiet && REV220.inFlight) return;
+  var seq = ++REV220.seq;
+  REV220.inFlight = true;
+  if (!quiet) rev220Msg_('載入中…');
+  runServer_('getPosLiveSnapshotsV220', [wwdToken], function(res){
+    if (seq !== REV220.seq) return;
+    REV220.inFlight = false; REV220.lastFetchAt = Date.now();
+    if (!res || res.ok !== true) {
+      if (quiet) return;
+      rev220Msg_((res && (res.message || res.error)) || '讀取營收快照失敗');
+      return;
+    }
+    var snap = JSON.stringify([res.business_date, res.rows]);
+    if (quiet && snap === REV220.snap && REV220.data) return;
+    rev220Msg_('');
+    REV220.snap = snap; REV220.data = res;
+    rev220Render_();   // 不寫 scrollTop，捲動位置由瀏覽器自然保留
+  }, function(err){
+    if (seq !== REV220.seq) return;
+    REV220.inFlight = false; REV220.lastFetchAt = Date.now();
+    if (!quiet) rev220Msg_((err && err.message) || '讀取營收快照失敗');
+  });
+}
+function rev220Active_(){
+  return typeof rev214PageOpen_ === 'function' && rev214PageOpen_() && REV215.tab === 'snapshot' && rev214TabVisible_();
+}
+function rev220StopPoll_(){ if (REV220.timer) { clearInterval(REV220.timer); REV220.timer = null; } }
+function rev220SyncPoll_(){
+  if (rev220Active_()) {
+    if (!REV220.timer) REV220.timer = setInterval(function(){ if (!rev220Active_()) { rev220StopPoll_(); return; } rev220Load_(true); }, REV220_POLL_MS);
+  } else rev220StopPoll_();
+}
+function rev220OnTab_(tab){
+  if (tab === 'snapshot') {
+    rev220Bind_();
+    if (!REV220.data) rev220Render_();
+    rev220Load_(!!REV220.data);
+  }
+  rev220SyncPoll_();
+}
+function rev220Bind_(){
+  if (REV220.bound) return;
+  var b = document.getElementById('wwd-snap-refresh');
+  if (!b) return;
+  REV220.bound = true;
+  b.addEventListener('click', function(){ rev220Load_(false); });
+  document.addEventListener('visibilitychange', function(){
+    if (rev220Active_() && REV220.lastFetchAt && Date.now() - REV220.lastFetchAt >= REV220_POLL_MS) rev220Load_(true);
+    rev220SyncPoll_();
+  });
+  var rt = null;
+  window.addEventListener('resize', function(){
+    if (!REV220.data || REV215.tab !== 'snapshot') return;
+    clearTimeout(rt); rt = setTimeout(function(){ rev220Render_(); }, 150);
+  });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rev220Bind_); else rev220Bind_();
+// ===================== end v220 =====================
+</script>
 
 </body>
 </html>
