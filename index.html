@@ -10,7 +10,7 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v209">
+<meta name="wwd-standalone" content="v210">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
@@ -2330,6 +2330,9 @@ button.wwd-v160-item{cursor:pointer}
   flex:0 0 auto;margin:8px 12px 8px 0;min-height:36px;min-width:64px;padding:5px 10px;
   font-size:12.5px;font-weight:700;line-height:1.2;border-radius:9px;
 }
+/* v210：總覽列稽核結果徽章可點，游標提示＋稍微加大可點範圍（維持精簡） */
+.wwd-v161-done-row > .wwd-v161-audit-btn[data-v160-audit-badge]{cursor:pointer;position:relative;touch-action:manipulation}
+.wwd-v161-done-row > .wwd-v161-audit-btn[data-v160-audit-badge]::after{content:'';position:absolute;top:-4px;bottom:-4px;left:-4px;right:-4px}
 /* Weekly collapsible day rows */
 .wwd-v161-wday{border-bottom:.5px solid #e5e7eb}
 .wwd-v161-wday:last-child{border-bottom:0}
@@ -2560,7 +2563,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v209 · 2026-12-23 19:24 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v210 · 2026-12-23 19:58 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2610,7 +2613,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v209 · 2026-12-23 19:24 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v210 · 2026-12-23 19:58 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -14041,7 +14044,7 @@ var WWD_AUDIT_CHECK_TYPES_ = [
   { id: 'inner_kitchen_night', zh: '內廚房衛生夜間檢查', en: 'Inner kitchen night sanitation check', es: 'Revisión nocturna de higiene de la cocina interior' },
   { id: 'inner_kitchen_other', zh: '內廚房（其他）衛生檢查', en: 'Inner Kitchen (Other) Hygiene Check', es: 'Inspección de higiene de la cocina interior (otras áreas)' },   // v135
   { id: 'xlb_dept_night', zh: '小籠包部夜間衛生檢查', en: 'XLB Department Night Hygiene Check', es: 'Inspección nocturna de higiene del departamento de xiaolongbao' },   // v190
-  { id: 'closing_audit', zh: '晚上結帳稽核', en: 'Nightly closing audit', es: 'Auditoría de cierre nocturno' }   // v162
+  { id: 'closing_audit', zh: '晚上結帳稽核（Totals Report）', en: 'Nightly closing audit (Totals Report)', es: 'Auditoría de cierre nocturno (Totals Report)' }   // v162
 ];
 /** v53：supervisor 在稽核結果頁只顯示這四種（順序固定）。與 Code.gs 同名常數必須保持一致。其他角色看上面全表。 */
 var WWD_SUPERVISOR_AUDIT_CHECK_TYPE_IDS = ['morning', 'evening', 'xlb_night', 'inner_kitchen_night', 'inner_kitchen_other', 'xlb_dept_night', 'pre_open', 'pre_closing', 'closing_audit'];   // v135／v162／v190
@@ -14527,7 +14530,7 @@ function loadRestaurantAuditList_(){
         renderRestaurantAuditError_((res && res.error) ? res.error : '無法載入檢查紀錄');
         return;
       }
-      var rows = tagRestaurantAuditRows_(res.results || [], 'closing_audit', '晚上結帳稽核');
+      var rows = tagRestaurantAuditRows_(res.results || [], 'closing_audit', '晚上結帳稽核（Totals Report）');
       renderRestaurantAuditList_(rows, false);
     }, function(e){
       renderRestaurantAuditError_((e && e.message) ? e.message : '無法載入檢查紀錄');
@@ -14559,7 +14562,7 @@ var WWD_RA_ALL_JOBS_V98_ = [
   { method: 'getXlbDeptNightAuditList', kind: 'xlb_dept_night', label: '小籠包部夜間衛生檢查' },   // v190
   { method: 'getPreOpenAuditList', kind: 'pre_open', label: '開店前檢查' },
   { method: 'getPreCloseAuditList', kind: 'pre_closing', label: '關店前檢查' },   // v203
-  { method: 'getClosingAuditListV162', kind: 'closing_audit', label: '晚上結帳稽核' }   // v162
+  { method: 'getClosingAuditListV162', kind: 'closing_audit', label: '晚上結帳稽核（Totals Report）' }   // v162
 ];
 function raSortKeyV98_(row){
   var d = String((row && row.date) || '').trim();
@@ -15786,9 +15789,9 @@ function openRestaurantAuditBot_(key, results, checkType){
     return null;
   }
   function paint(pack, isSample){
-    if (String(checkType || '') === 'closing_audit' || (!checkType && closingAuditIsV162_(reportRow_()))) {   // v162：晚上結帳稽核依 6 大類顯示
+    if (String(checkType || '') === 'closing_audit' || (!checkType && closingAuditIsV162_(reportRow_())) || (!checkType && cachedKind210 === 'closing_audit')) {   // v162：晚上結帳稽核依 6 大類顯示；v210：總覽列
       var src162 = (pack && pack.closingCategories) ? pack : null;
-      if (!src162) { var rr = reportRow_(); if (rr && rr.closingCategories) src162 = { closingCategories: rr.closingCategories, state: rr.auditState, auditOutcome: rr.auditOutcome }; }
+      if (!src162) { var rr = reportRow_() || cachedRow210; if (rr && rr.closingCategories) src162 = { closingCategories: rr.closingCategories, state: rr.auditState, auditOutcome: rr.auditOutcome }; }   // v210
       body.innerHTML = (isSample ? '<p class="wwd-ra-detail-sample">此為範例資料，非正式稽核紀錄</p>' : '') + closingAuditDetailHtmlV162_(src162 || { closingCategories: [], state: 'none' });
       body.scrollTop = 0;
       modal.hidden = false;
@@ -15833,25 +15836,67 @@ function openRestaurantAuditBot_(key, results, checkType){
   }
   var cached = null;
   var i;
+  var cachedKind210 = '';   // v210
+  var cachedRow210 = null;   // v210
   for (i = 0; i < wwdRestaurantAuditRows_.length; i++) {
     if (wwdRestaurantAuditRows_[i] && wwdRestaurantAuditRows_[i].reportKey === key) {
-      if (wwdRestaurantAuditRows_[i].auditOverall || (wwdRestaurantAuditRows_[i].auditPhotos && wwdRestaurantAuditRows_[i].auditPhotos.length) || (wwdRestaurantAuditRows_[i].auditResults && wwdRestaurantAuditRows_[i].auditResults.length)) {
+      cachedKind210 = String(wwdRestaurantAuditRows_[i].checkKind || '');   // v210
+      cachedRow210 = wwdRestaurantAuditRows_[i];   // v210
+      var isClosing210 = String(checkType || cachedKind210 || '') === 'closing_audit';   // v210
+      if (wwdRestaurantAuditRows_[i].auditOverall || (wwdRestaurantAuditRows_[i].auditPhotos && wwdRestaurantAuditRows_[i].auditPhotos.length) || (wwdRestaurantAuditRows_[i].auditResults && wwdRestaurantAuditRows_[i].auditResults.length)
+          || (isClosing210 && wwdRestaurantAuditRows_[i].closingCategories && wwdRestaurantAuditRows_[i].closingCategories.length)) {   // v210
         cached = {
           overall: wwdRestaurantAuditRows_[i].auditOverall || null,
           photos: wwdRestaurantAuditRows_[i].auditPhotos || wwdRestaurantAuditRows_[i].auditResults || []
         };
+        if (isClosing210) {   // v210：晚上結帳稽核的 6 大類一起帶進快取
+          cached.closingCategories = wwdRestaurantAuditRows_[i].closingCategories || null;
+          cached.closingAuditItems = wwdRestaurantAuditRows_[i].closingAuditItems || null;
+          cached.auditOutcome = wwdRestaurantAuditRows_[i].auditOutcome || '';
+          cached.state = wwdRestaurantAuditRows_[i].auditState || '';
+        }
       }
       break;
     }
   }
-  if (cached && (String(checkType || '') === 'inner_kitchen_night' || String(checkType || '') === 'inner_kitchen_other' || String(checkType || '') === 'xlb_dept_night' || String(checkType || '') === 'pre_open' || String(checkType || '') === 'pre_closing') && !(cached.photos && cached.photos.length)) cached = null;   // v93：內廚房清單快取只有整體列，逐張結果要向伺服器取
-  if (cached && (cached.overall || (cached.photos && cached.photos.length))) {
+  // v210：總覽（Tab 1）的列不一定在 wwdRestaurantAuditRows_ 裡；checkType 空白時，改從總覽資料找這一筆的檢查類型（closing_audit 才不會被當成照片型檢查）。
+  if (!cachedKind210) {
+    try {
+      var byDate210 = (typeof wwdV161OvByDate_ !== 'undefined' && wwdV161OvByDate_) ? wwdV161OvByDate_ : {};
+      for (var tk210 in byDate210) {
+        var bs210 = byDate210[tk210] || {};
+        for (var sk210 in bs210) {
+          var ds210 = bs210[sk210] || {};
+          for (var dk210 in ds210) {
+            var rs210 = ds210[dk210] || [];
+            for (var ri210 = 0; ri210 < rs210.length; ri210++) {
+              if (rs210[ri210] && rs210[ri210].reportKey === key) { cachedKind210 = String(rs210[ri210].checkKind || tk210 || ''); if (!cachedRow210) cachedRow210 = rs210[ri210]; tk210 = sk210 = dk210 = null; break; }
+            }
+            if (dk210 === null) break;
+          }
+          if (sk210 === null) break;
+        }
+        if (tk210 === null) break;
+      }
+    } catch (e210) {}
+  }
+  // v210（19:51 CST 查明原因）：原本只列 5 種檢查類型，xlb_night 與之後新增的類型不在內 → 清單快取只有整體列時直接畫出 0 張照片。
+  //   改成：除了 closing_audit（用 closingCategories）以外，所有照片型檢查只要快取沒有逐張照片，就向伺服器 getAuditStatusForReport 取。
+  if (cached && String(checkType || cachedKind210 || '') !== 'closing_audit' && !(cached.photos && cached.photos.length)) cached = null;
+  // v210（Todd 2026-12-23 19:52 CST）：晚上結帳稽核的快取沒有 6 大類、或每一類都沒有項目 → 向伺服器 getAuditStatusForReport 取完整明細。
+  if (cached && String(checkType || cachedKind210 || '') === 'closing_audit') {
+    var cc210 = cached.closingCategories || [];
+    var ccHasItems210 = false;
+    for (var ci210 = 0; ci210 < cc210.length; ci210++) { if (cc210[ci210] && cc210[ci210].items && cc210[ci210].items.length) { ccHasItems210 = true; break; } }
+    if (!cc210.length || !ccHasItems210) cached = null;
+  }
+  if (cached && (cached.overall || (cached.photos && cached.photos.length) || (cached.closingCategories && cached.closingCategories.length))) {
     paint(cached, wwdRestaurantAuditSample_);
     return;
   }
   body.innerHTML = '<p class="wwd-ra-status">載入中…</p>';
   modal.hidden = false;
-  var kind = checkType || '';
+  var kind = checkType || cachedKind210 || '';   // v210：checkType 空白時用找到的檢查類型
   if (!kind) {
     for (var i3 = 0; i3 < wwdRestaurantAuditRows_.length; i3++) {
       if (wwdRestaurantAuditRows_[i3] && wwdRestaurantAuditRows_[i3].reportKey === key) {
@@ -18069,7 +18114,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v209';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v210';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -27700,9 +27745,10 @@ function wwdV161RenderDayItems_(sid, ymd, types){
         var bState = wwdV161BotBtnState_(row);
         var bLabel = restaurantAuditBtnLabelV97_(bState);
         var bCls = 'wwd-ra-audit-btn wwd-v161-audit-btn' + (bState === 'result_ok' ? ' is-ready' : '') + (bState === 'result_fail' ? ' is-not-audited' : '');
+        var bBadge210 = (bState === 'result_ok' || bState === 'result_fail') ? ' data-v160-audit-badge="1"' : '';   // v210：已有稽核結果（OK／失敗）的徽章
         var rKey = String(row.reportKey || '').trim();
         var cKind = String(row.checkKind || t.id || '').trim();
-        auditBtnHtml = '<button type="button" class="' + bCls + '" data-report-key="' + escapeHtml(rKey) + '" data-check-type="' + escapeHtml(cKind) + '" data-state="' + escapeHtml(bState) + '" data-v161-audit-row="' + escapeHtml(rowRef) + '" aria-label="' + escapeHtml(bLabel) + '"><span class="wwd-ra-audit-label">' + escapeHtml(bLabel) + '</span></button>';
+        auditBtnHtml = '<button type="button" class="' + bCls + '" data-report-key="' + escapeHtml(rKey) + '" data-check-type="' + escapeHtml(cKind) + '" data-state="' + escapeHtml(bState) + '" data-v161-audit-row="' + escapeHtml(rowRef) + '" aria-label="' + escapeHtml(bLabel) + '"' + bBadge210 + '><span class="wwd-ra-audit-label">' + escapeHtml(bLabel) + '</span></button>';
       }
       var ovItemCircle197 = wwdV197CircleState_(row, { checkKind: row.checkKind || t.id });
       items += '<div class="wwd-v160-item wwd-v161-done-row" data-v160-type="' + escapeHtml(t.id) + '" data-v160-state="done" data-v160-row="' + escapeHtml(rowRef) + '">'
@@ -27881,6 +27927,16 @@ wwdV160BuildTabbar_ = function(){
       var t = ev.target;
       if (!t || !t.closest) return;
       // 1) 稽核按鈕 → Audit Bot 結果頁（#wwd-restaurant-audit-bot → a105 口述標準）
+      // v210（Todd 2026-12-23 19:49 CST 電話）：總覽列上的稽核結果徽章（data-v160-audit-badge）→ 直接開「稽核結果」，不開「檢查報告」。
+      var badge210 = t.closest('[data-v160-audit-badge]');
+      if (badge210 && ov.contains(badge210)) {
+        ev.stopImmediatePropagation();
+        ev.preventDefault();
+        var bRow210 = wwdV161LookupRow_(badge210.getAttribute('data-v161-audit-row'));
+        if (bRow210) wwdV161EnsureRow_(bRow210);
+        openRestaurantAuditBot_(String((bRow210 && bRow210.reportKey) || badge210.getAttribute('data-report-key') || ''), null, String((bRow210 && bRow210.checkKind) || badge210.getAttribute('data-check-type') || ''));
+        return;
+      }
       var auditBtn = t.closest('.wwd-v161-audit-btn');
       if (auditBtn && ov.contains(auditBtn)) {
         ev.stopImmediatePropagation();
@@ -27988,7 +28044,7 @@ function closingAuditDetailHtmlV162_(res){
   var html = '<div class="wwd-v162-closing-detail">';
   var oc = String(res.auditOutcome || '');
   var closeCircle197 = wwdV197CircleState_({ checkKind: 'closing_audit', auditOutcome: oc, auditState: res.state || '' }, { checkKind: 'closing_audit' });
-  html += '<div class="wwd-ra-overall"><div class="wwd-ra-overall-head"><h3 class="wwd-v197-title-wrap">' + wwdV197CircleHtml_(closeCircle197, { size: 'md', showScore: true }) + '<span>' + escapeHtml(wwdT('晚上結帳稽核', 'Nightly closing audit', 'Auditoría de cierre nocturno')) + '</span></h3>';
+  html += '<div class="wwd-ra-overall"><div class="wwd-ra-overall-head"><h3 class="wwd-v197-title-wrap">' + wwdV197CircleHtml_(closeCircle197, { size: 'md', showScore: true }) + '<span>' + escapeHtml(wwdT('晚上結帳稽核（Totals Report）', 'Nightly closing audit (Totals Report)', 'Auditoría de cierre nocturno (Totals Report)')) + '</span></h3>';
   if (oc === 'ok') html += '<span class="wwd-audit-badge is-pass">10 分 A+</span>';
   else if (oc === 'fail') html += '<span class="wwd-audit-badge is-fail">5 分 F</span>';
   html += '</div>';
@@ -30340,8 +30396,8 @@ var WWD_V198_KIND_LABEL_ = {
   inner_kitchen_night: ['內廚房衛生夜間檢查', 'Inner kitchen night sanitation check', 'Revisión nocturna de cocina interior'],
   inner_kitchen_other: ['內廚房（其他）衛生檢查', 'Inner kitchen (other) sanitation check', 'Revisión de cocina interior (otras áreas)'],
   xlb_dept_night: ['小籠包部夜間衛生檢查', 'XLB dept night sanitation check', 'Revisión nocturna del depto. XLB'],
-  closing_audit: ['晚上結帳稽核', 'Nightly closing audit', 'Auditoría de cierre nocturno'],
-  nightly_closing: ['晚上結帳稽核', 'Nightly closing audit', 'Auditoría de cierre nocturno']
+  closing_audit: ['晚上結帳稽核（Totals Report）', 'Nightly closing audit (Totals Report)', 'Auditoría de cierre nocturno (Totals Report)'],
+  nightly_closing: ['晚上結帳稽核（Totals Report）', 'Nightly closing audit (Totals Report)', 'Auditoría de cierre nocturno (Totals Report)']
 };
 function wwdV198KindLabel_(kind){
   var t = WWD_V198_KIND_LABEL_[String(kind || '') || 'opening'];
@@ -30705,7 +30761,7 @@ function wwdV202SilentListReload_(){
     inner_kitchen_night: ['getInnerKitchenAuditList', '內廚房衛生夜間檢查'],
     inner_kitchen_other: ['getInnerKitchenOtherAuditList', '內廚房（其他）衛生檢查'],
     xlb_night: ['getXlbNightAuditList', '小籠包廚房夜間衛生檢查'],
-    closing_audit: ['getClosingAuditListV162', '晚上結帳稽核'],
+    closing_audit: ['getClosingAuditListV162', '晚上結帳稽核（Totals Report）'],
     morning: ['getOpeningCheckList', '前台早上例行檢查']
   };
   var m = map[collection] || map.morning;
