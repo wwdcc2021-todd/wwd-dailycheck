@@ -146,9 +146,9 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v112';
-var APP_BUILD_DATE = '2026-12-15';
-var APP_BUILD_TIME = '22:11';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_VERSION = 'v217';   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
+var APP_BUILD_DATE = '2026-12-24';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
+var APP_BUILD_TIME = '12:24';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -156,7 +156,7 @@ var ENABLE_TEST_PHOTO_PICKER = true;
  * 主畫面功能項目（穩定 id，順序與主畫面按鈕一致）。
  * morning = 前台早上例行檢查
  * pre_open = 開店前檢查（v99）
- * evening = 前台晚上例行檢查
+ * evening = 關店前檢查
  * restaurant_audit = 餐館 Audit
  * xlb_night = 小籠包廚房夜間衛生檢查
  * inner_kitchen_night = 內廚房衛生夜間衛生檢查
@@ -176,13 +176,16 @@ var HOME_MENU_ITEMS = [
   'restaurant_audit',
   'xlb_night',
   'inner_kitchen_night',
+  'xlb_dept_night',   // v190：小籠包部夜間衛生檢查（002-18）
   'check_records',
   'weekly_meeting',
   'closing',
   'server_tips',
   'audit_results',
   'checkin',
-  'dashboard'
+  'dashboard',
+  'shift_scheduling',   // v170：排班系統（002-17）
+  'pos_live_sales'   // v214：餐館營收資訊（002-21，預設 weight 999）
 ];
 
 /**
@@ -230,6 +233,7 @@ var FEATURE_ROLES_V54 = {
   restaurant_audit:    ['owner', 'manager', 'fo_manager', 'bo_manager'],
   xlb_night:           ['owner', 'manager', 'fo_manager', 'bo_manager', 'kitchen_supervisor'],
   inner_kitchen_night: ['owner', 'manager', 'fo_manager', 'bo_manager', 'kitchen_supervisor'],
+  xlb_dept_night:      ['owner', 'manager', 'fo_manager', 'bo_manager', 'kitchen_supervisor'],   // v190：只在權重表讀不到時的舊名單；正常情況只看 002-18
   check_records:       ['owner', 'manager', 'fo_manager', 'bo_manager'],
   weekly_meeting:      ['owner', 'manager', 'fo_manager', 'bo_manager', 'front_supervisor'], // v55：後廚 supervisor 移除（Todd 12/4 5:33 PM CST）
   closing:             ['owner', 'manager', 'fo_manager', 'front_supervisor'],
@@ -310,7 +314,7 @@ function isSupervisorRole_(role) {
  * 與 Login.html 的同名常數必須保持一致。其他角色不受此限制。
  * v54：supervisor 已沒有「稽核結果」功能（FEATURE_ROLES_V54.audit_results），此限制保留作第二道防線。
  * morning＝前台早上例行檢查（opening_checks）
- * evening＝前台晚上例行檢查（讀取既有 nightly_closing／cash_audit_results；主畫面「前台晚上例行檢查」清單仍待補）
+ * evening＝關店前檢查（讀取既有 nightly_closing／cash_audit_results；主畫面「關店前檢查」清單仍待補）
  * xlb_night＝小籠包廚房夜間衛生檢查
  * inner_kitchen_night＝內廚房衛生夜間檢查（尚無分頁，不建表）
  */
@@ -338,13 +342,16 @@ function homeMenuItemsForSessionBase_(session) {
 /** v54：主畫面項目＝FEATURE_ROLES_V54 明列名單（會議秘書也在表內，MEETING_VIEW_ROLES 由同一張表推導）。 */
 function homeMenuItemsForSession_(session) {
   if (permLoadedV110_(session)) return permHomeItemsV110_(session);   // v110：權重表讀得到 → 只看權重（取代 FEATURE_ROLES_V54）
-  return permFilterHomeItemsV110_(session, homeMenuItemsForSessionBase_(session));   // v110：讀不到 → 原本角色名單＋會議秘書
+  if (permIsSupervisorV156_(session)) return [];   // v156：權重表讀不到 → 主管一律不給任何頁
+  return permFilterHomeItemsV110_(session, homeMenuItemsForSessionBase_(session)).filter(function (id) { return !permHiddenV146_(session, id); });   // v110：讀不到 → 原本角色名單＋會議秘書；v146：is_visible = 0 仍不顯示
 }
 
 function canOpenHomeItem_(session, itemId) {
   var id = String(itemId || '').trim();
+  if (session && permHiddenV146_(session, id)) return false;   // v146：is_visible = 0 → 所有角色（含 owner）都不能開啟
   if (id === 'weekly_meeting' || id === 'meeting_records') return permMeetingAllowedV110_(session, id);   // v110：會議秘書只看權重（002-8 = 0），不看角色
   if (permLoadedV110_(session)) return !!session && permCodeAllowsV110_(session, id);   // v110：只看權重
+  if (permIsSupervisorV156_(session)) return false;   // v156：權重表讀不到 → 主管一律不能開
   var allowed = homeMenuItemsForSessionBase_(session);
   for (var i = 0; i < allowed.length; i++) {
     if (allowed[i] === id) return true;
@@ -355,6 +362,7 @@ function canOpenHomeItem_(session, itemId) {
 function denyUnlessHomeItem_(session, itemId) {
   if (!session) return fail_('NO_SESSION');
   if (!canOpenHomeItem_(session, itemId)) return fail_('FORBIDDEN', '無權使用此功能');
+  { var o211 = v211OnsiteDenied_(session, itemId); if (o211) return o211; }   // v211：requires_onsite 頁面，非 offsite_exempt 帳號須在綁定門市現場
   return null;
 }
 
@@ -368,16 +376,16 @@ function denyUnlessAnyHomeItem_(session, itemIds) {
 }
 
 /** v54：檢查頁照片／簽名上傳（早上檢查與小籠包夜間檢查共用）。 */
-var CHECK_UPLOAD_ITEMS_V54 = ['morning', 'xlb_night', 'inner_kitchen_night', 'pre_open'];   // v92：內廚房頁（權限角色與 xlb_night 相同）
+var CHECK_UPLOAD_ITEMS_V54 = ['morning', 'evening', 'xlb_night', 'inner_kitchen_night', 'pre_open', 'xlb_dept_night'];   // v190   // v92：內廚房頁（權限角色與 xlb_night 相同）
 
 function appVersionLabel_() {
-  return '版本 ' + APP_VERSION + ' · ' + APP_BUILD_DATE + ' ' + APP_BUILD_TIME;   // v111：加上建置時間
+  return '版本 ' + APP_VERSION + ' · ' + APP_BUILD_DATE + ' ' + APP_BUILD_TIME + ' CST';   // v117：加上 CST   // v111：加上建置時間
 }
 
 function injectAppVersion_(html) {
   html = String(html == null ? '' : html);
   var label = appVersionLabel_();
-  html = html.replace(/(id="wwd-app-version"[^>]*>)([\s\S]*?)(<\/p>)/, '$1' + label + '$3');
+  html = html.replace(/(id="wwd-app-version"[^>]*>)([^<]*)/, '$1' + label);   // v151：只換版本字，保留後面的「重整」按鈕
   html = html.replace(/(id="wwd-login-version"[^>]*>)([^<]*)/, '$1' + label);   // v111：登入畫面版本字也顯示完整標籤（含日期時間）
   html = html.replace(/__APP_VERSION_LABEL__/g, label);
   html = html.replace(/__APP_VERSION__/g, APP_VERSION);
@@ -387,10 +395,11 @@ function injectAppVersion_(html) {
 }
 
 /** 店址座標已寫死；來源見 README。shortName 為資料庫「店名」欄。 */
+// v155（store_codes Phase 1，Todd 2026-12-19）：STORES ＝ 目前「營業中」（status='open' 且 is_active）的店，由 Mac /checkin/stores 動態載入。
+// 下面只是 Mac 連不上時的備援清單（只有 Plano 1505、Lewisville 2505）。coming_soon／closed 的店不在 STORES 裡。
 var STORES = [
   { id: 'plano', shortName: 'Plano 1505', name: 'Plano 1505 N Central Expy', address: '1505 N Central Expy, Plano, TX 75075', lat: 33.0199478, lng: -96.7114261 },
-  { id: 'lewisville', shortName: 'Lewisville 2505', name: 'Lewisville 2505 S Stemmons Fwy', address: '2505 S Stemmons Fwy, Lewisville, TX 75067', lat: 33.002268, lng: -96.965554 },
-  { id: 'fortworth', shortName: 'Fort Worth 3840 NE Loop 820', name: 'Fort Worth 3840 NE Loop 820', address: '3840 NE Loop 820, Fort Worth, TX 76137', lat: 32.838622, lng: -97.292328 }
+  { id: 'lewisville', shortName: 'Lewisville 2505', name: 'Lewisville 2505 S Stemmons Fwy', address: '2505 S Stemmons Fwy, Lewisville, TX 75067', lat: 33.002268, lng: -96.965554 }
 ];
 
 /** 與試算表 opening_checks 第 1 列完全一致。 */
@@ -496,6 +505,14 @@ var PHOTO_ITEMS = {
   ik_wok: { max: 3 },
   ik_prep: { max: 2 },
   ik_dish: { max: 3 },
+  // v135：內廚房（其他）衛生檢查（inner_kitchen_other）的照片項目；鍵一律 iko_ 前綴。儲存位置尚未開通前（INNER_KITCHEN_OTHER_STORAGE_READY=false）上傳會被擋下。
+  iko_salad_bar: { max: 1 },
+  iko_prep: { max: 4 },
+  iko_walkin: { max: 2 },
+  iko_dishwash: { max: 3 },   // v136：洗碗區 3 張
+  iko_restroom: { max: 2 },
+  iko_seasoning: { max: 1 },
+  iko_dry: { max: 1 },
   // v99：開店前檢查（pre_open）的照片項目；鍵一律 po_ 前綴，和其他頁完全分開。
   po_glass: { max: 2 },
   po_counter: { max: 2 },
@@ -504,7 +521,14 @@ var PHOTO_ITEMS = {
   po_restroom_f: { max: 2 },
   po_dining: { max: 3 },
   po_bar: { max: 2 },
-  po_floor: { max: 3 }
+  po_floor: { max: 3 },
+  // v190：小籠包部夜間衛生檢查（xlb_dept_night）的照片項目；鍵一律 xdn_ 前綴。儲存位置尚未開通前（XLB_DEPT_NIGHT_STORAGE_READY=false）上傳會被擋下。
+  xdn_work_area: { max: 2 },
+  xdn_refrigerator: { max: 2 },
+  // v203：關店前檢查（pre_closing）的照片項目；鍵一律 pc_ 前綴，3 區共 18 張。
+  pc_waiter_station: { max: 8 },
+  pc_bar: { max: 4 },
+  pc_dining: { max: 6 }
 };
 
 /**
@@ -650,11 +674,25 @@ function dcApiMethods_() {
     getDashboardMeta: getDashboardMeta, getDailyComparison: getDailyComparison, getStoreTrend: getStoreTrend,
     getThreeStoreComparison: getThreeStoreComparison, getWeeklyReport: getWeeklyReport, getWeeklyReportDetail: getWeeklyReportDetail,
     getWeeklyReportWeeks: getWeeklyReportWeeks, getAuditResults: getAuditResults, getAuditStatusForReport: getAuditStatusForReport,
-    triggerAuditForReport: triggerAuditForReport, deleteAuditRecord: deleteAuditRecord, sendXlbAuditRequest: sendXlbAuditRequest, sendInnerKitchenAuditRequest: sendInnerKitchenAuditRequest, getInnerKitchenAuditList: getInnerKitchenAuditList, sendPreOpenAuditRequest: sendPreOpenAuditRequest, getPreOpenAuditList: getPreOpenAuditList, translatePreOpenNote: translatePreOpenNote, getXlbNightAuditList: getXlbNightAuditList, getNightlyClosingAuditList: getNightlyClosingAuditList, submitNightlyClosing: submitNightlyClosing, uploadNightlyClosingFile: uploadNightlyClosingFile,
+    triggerAuditForReport: triggerAuditForReport, deleteAuditRecord: deleteAuditRecord, sendXlbAuditRequest: sendXlbAuditRequest, sendInnerKitchenAuditRequest: sendInnerKitchenAuditRequest, getInnerKitchenAuditList: getInnerKitchenAuditList, sendInnerKitchenOtherAuditRequest: sendInnerKitchenOtherAuditRequest, getInnerKitchenOtherAuditList: getInnerKitchenOtherAuditList, sendPreOpenAuditRequest: sendPreOpenAuditRequest, getPreOpenAuditList: getPreOpenAuditList, sendPreCloseAuditRequest: sendPreCloseAuditRequest, getPreCloseAuditList: getPreCloseAuditList, translatePreOpenNote: translatePreOpenNote, getXlbNightAuditList: getXlbNightAuditList, getNightlyClosingAuditList: getNightlyClosingAuditList, getClosingAuditListV162: getClosingAuditListV162, submitNightlyClosing: submitNightlyClosing, uploadNightlyClosingFile: uploadNightlyClosingFile,
     readPosReport: readPosReport, sendClosingEmail: sendClosingEmail, listDrivePdfs: listDrivePdfs, extractDrivePdf: extractDrivePdf, checkTodayTotalsReport: checkTodayTotalsReport, waitTotalsReportReady: waitTotalsReportReady, analyzeTodayTotalsReport: analyzeTodayTotalsReport, checkNightlyDateSubmitted: checkNightlyDateSubmitted, unlockTestMode: unlockTestMode, validateTestToken: validateTestToken,
     getServerRoster: getServerRoster, getServerTipsSummary: getServerTipsSummary, submitManualPunch: submitManualPunch,
-    getHalfMonthHours: getHalfMonthHours, getAttendanceRoster: getAttendanceRoster, listLoginAccounts: listLoginAccounts, saveAttendanceEmployee: saveAttendanceEmployee, getEmployeeMasterPreview: getEmployeeMasterPreview, getEmployeeMasterList: getEmployeeMasterList, setEmployeeCheckinRequired: setEmployeeCheckinRequired, getXlbVoiceConfig: getXlbVoiceConfig, transcribeXlbNightAudio: transcribeXlbNightAudio, saveAuditStandardNote: saveAuditStandardNote, listAuditStandardNotes: listAuditStandardNotes, createMeetingHandoff: createMeetingHandoff, meetingApi: meetingApi,
-    createHandoff: createHandoff, redeemHandoff: redeemHandoff, ping: apiPing_
+    getHalfMonthHours: getHalfMonthHours, getAttendanceRoster: getAttendanceRoster, getEmployeePunchesV113: getEmployeePunchesV113, correctEmployeePunchV113: correctEmployeePunchV113, updateAttendanceRecordV154: updateAttendanceRecordV154, clearAttendancePunchV154: clearAttendancePunchV154, listLoginAccounts: listLoginAccounts, saveAttendanceEmployee: saveAttendanceEmployee, getEmployeeMasterPreview: getEmployeeMasterPreview,
+    getTitleShiftSchedules: getTitleShiftSchedules, saveTitleShiftSchedules: saveTitleShiftSchedules,
+    listEmployeeRosterV119: listEmployeeRosterV119, setEmployeeStatusV119: setEmployeeStatusV119, listAttendanceRecordsV121: listAttendanceRecordsV121, updateEmployeeProfileV122: updateEmployeeProfileV122, getAddEmployeeOptionsV131: getAddEmployeeOptionsV131, addEmployeeV131: addEmployeeV131,
+   // v131：獨立網域版 API 白名單   // v121：出勤記錄查詢（獨立網域版 API 白名單）   // v120：獨立網域版 API 白名單補上 v119 員工名單管理（v119 漏加，dailycheck 網站會回「伺服器沒有 … 方法」）   // v145：原本這段註解把同一行後面 8 個方法整串註解掉，移到獨立一行
+    getEmployeeMasterList: getEmployeeMasterList, setEmployeeCheckinRequired: setEmployeeCheckinRequired, getXlbVoiceConfig: getXlbVoiceConfig, transcribeXlbNightAudio: transcribeXlbNightAudio, saveAuditStandardNote: saveAuditStandardNote, listAuditStandardNotes: listAuditStandardNotes, createMeetingHandoff: createMeetingHandoff, meetingApi: meetingApi, meetingGetPdfPreview: meetingGetPdfPreview,   // v152
+    createHandoff: createHandoff, redeemHandoff: redeemHandoff, ping: apiPing_,
+    deleteMeetingRecordV165: deleteMeetingRecordV165,   // v165：會議紀錄刪除（只有 dc_accounts.role_weight 999）
+    deleteCheckRecordV198: deleteCheckRecordV198,   // v198：老闆專用檢查紀錄刪除（軟刪除；只有 role_weight >= 999）
+    getStoresConfigV155: getStoresConfigV155,   // v155
+    getScheduleWeekV170: getScheduleWeekV170, saveScheduleWeekV170: saveScheduleWeekV170, copyLastWeekScheduleV170: copyLastWeekScheduleV170, saveStaffingRulesV170: saveStaffingRulesV170,
+    updateEmployeeFullV189: updateEmployeeFullV189, getClosingHistoryOptionsV189: getClosingHistoryOptionsV189, listClosingHistoryV189: listClosingHistoryV189, getClosingHistoryDetailV189: getClosingHistoryDetailV189, updateClosingHistoryV189: updateClosingHistoryV189,
+    setEmployeeLateGraceV194: setEmployeeLateGraceV194,   // v194：Owner 設定員工個人遲到寬限（單人／批次）
+    getAuditLastStampV202: getAuditLastStampV202,   // v202：最新稽核寫入時間戳（唯讀，餐館 Audit 自動更新燈號）
+    requestReauditV207: requestReauditV207,   // v207：老闆長按「重新稽核」（只有 role_weight >= 999）
+    getPosLiveSalesV214: getPosLiveSalesV214,   // v214：餐館營收資訊（唯讀）
+    getXlbDeptNightAuditList: getXlbDeptNightAuditList, sendXlbDeptNightAuditRequest: sendXlbDeptNightAuditRequest   // v170：排班系統：公開唯讀，open 店清單（Daily Check 與 Check-in 2 共用）
   };
 }
 
@@ -714,8 +752,13 @@ function dcApiHandle_(body) {
   }
   // v70：頂層 testToken（不是 args 裡的）有效 → 這一次請求可選任一家店（只影響「依店別限制」的讀取與建立；權限與角色照舊）。無效／沒帶 → false。
   DC_REQ_TEST_ = false;
+  try { v155SyncStores_(); } catch (eS155) { Logger.log('v155 stores sync skipped: %s', errMsg_(eS155)); }   // v155：每次 API 請求先同步 open 店
   try { DC_REQ_TEST_ = !!(body.testToken != null && String(body.testToken) !== '' && verifyDcTestToken_(body.testToken)); } catch (eTt) { DC_REQ_TEST_ = false; }
+  DC_REQ_GEO_V211_ = null; DC_REQ_TT_V211_ = ''; DC_GS_GEO_V211_ = null; DC_GS_TT_V211_ = '';   // v211
+  try { if (body.geo && typeof body.geo === 'object' && !Array.isArray(body.geo)) DC_REQ_GEO_V211_ = body.geo; } catch (eG211) { DC_REQ_GEO_V211_ = null; }
+  try { if (body.testToken != null) DC_REQ_TT_V211_ = String(body.testToken); } catch (eT211) { DC_REQ_TT_V211_ = ''; }
   try {
+    args = v158ScopeApiArgs_(method, args);   // v158：綁定單一店的帳號 → 伺服器端限定自家店
     var result = methods[method].apply(null, args);
     // 與 google.script.run 一致：undefined → null；Date 等轉成 JSON 可傳的值
     return { rpc: 1, result: result === undefined ? null : JSON.parse(JSON.stringify(result)) };
@@ -723,6 +766,7 @@ function dcApiHandle_(body) {
     return apiError_('SERVER_ERROR', errMsg_(err) || String(err));
   } finally {
     DC_REQ_TEST_ = false;
+    DC_REQ_GEO_V211_ = null; DC_REQ_TT_V211_ = ''; DC_GS_GEO_V211_ = null; DC_GS_TT_V211_ = '';   // v211
   }
 }
 
@@ -779,11 +823,8 @@ function redeemHandoff(code) {
  * 回傳 title（職稱：老闆／經理／supervisor／員工）給畫面顯示；role 只供後端權限判斷。
  */
 function login(accountId, password, opts) {
-  // v111（Todd 12/15 電話）：只在登入時檢查版本。前端要帶 opts.clientVersion＝頁面自己的版本（v112 起為 'v112'）；
-  //   沒帶或不一樣 → 直接回 APP_OUTDATED，不驗密碼、不發工作階段。已登入的工作階段不檢查。
-  if (String((opts && opts.clientVersion) || '') !== APP_VERSION) {
-    return fail_('APP_OUTDATED', '目前不是最新版本，請把程式完全關掉，再重新打開。');
-  }
+  // v154（Todd 2026-12-19 電話）：拿掉 v111 的登入版本檢查。手機捷徑快取到舊版（或沒帶 clientVersion）也能照常登入；
+  //   前端 version.json 自動更新與底部「重整」仍會把捷徑帶到最新版。opts.clientVersion 不再影響登入。
   // v81：登入計時（預設關閉）。只在新的 Postgres 登入路徑（LOGIN_BACKEND=mac）量；叫貨系統路徑完全不變、不量。
   //   開法：前端帶 opts.timing===true（網址 ?timing=1）或 Script Property LOGIN_TIMING=on。
   var tStart = Date.now();
@@ -826,23 +867,37 @@ function loginCore_(accountId, password, tm) {
       display_name: String(account.display_name || account.account_id || accountId),
       role: role,
       title: titleForRoleV54_(role),
-      storeId: storeObj ? storeObj.id : ''
+      storeId: storeObj ? storeObj.id : '',
+      accountStoreId: String(storeField || '').trim().toLowerCase()   // v153：dc_accounts.store_id 原值（plano／lewisville／fortworth／multiple／空白）
     };
+    session.exceptionPages = permParseExceptionPagesV166_(account.exception_pages);   // v166：dc_accounts.exception_pages（正規化後的 page_code 清單）
     session.acctWeight = permAcctWeightV110_(account.role_weight);   // v110b：帳號等級＝dc_accounts.role_weight（登入時由 /auth/lookup 帶回）
+    session.department = (account.department === undefined || account.department === null) ? '' : String(account.department).trim().toLowerCase();   // v167c：dc_accounts.department
+    session.offsiteExempt = v211OffsiteExemptFromAccount_(account, role);   // v211
     permAttachAtLoginV110_(session);   // v110：登入時讀一次權重表，存進工作階段
     var token = makeSessionToken_();
     putSessionV109_(token, session);   // v109：TTL 由 putSessionV109_ 決定（一般 6 小時；有效測試權杖 180 秒）
     return {
       ok: true,
       token: token,
+      exception_pages: permExceptionPagesV166_(session),   // v166
+      attendanceOverviewOnly: attendanceOverviewOnlyOutV186_(session),   // v166b：例外開通的 002-15 → 只能看全店總覽；v186：綁定部門 → 可展開只看自己部門
+      attendanceDeptOnly: attendanceDeptOnlyV186_(session),   // v186
+      attendanceReadOnly: attendanceReadOnlyV186_(session),   // v186
+      checkinHalfMonthHoursHidden: checkinHalfMonthHoursHiddenV167_(session),   // v167：例外開通的 002-12 → 不顯示半月工時
       permAllowed: permAllowedListV110_(session),   // v110：頁內子功能（xlb_recent 等）用
+      permHidden: permHiddenListV161_(session),   // v161：is_visible = 0 清單
       account_id: session.account_id,
       display_name: session.display_name,
       role: session.role,
       title: session.title,
       accountCode: accountCodeV98_(session),   // v98；v110b：用工作階段裡的 DB 等級
       storeId: session.storeId || '',
-      homeItems: homeMenuItemsForSession_(session)
+      accountStoreId: session.accountStoreId || session.storeId || '',   // v153
+      homeItems: homeMenuItemsForSession_(session),
+      homeGroups: permHomeGroupsV208_(session),   // v208：資料庫驅動主畫面收合群組
+      onsite: v211OnsiteOut_(session),   // v211：offsite_exempt、requires_onsite、gps_settings
+      stores: v155PublicOpenStores_()   // v155：open 店清單
     };
   } catch (err) {
     return fail_('SERVER_ERROR');
@@ -855,6 +910,7 @@ function checkSession(token) {
   // v54：員工或認不得的角色（例如 v53 時發出、尚未過期的 user 工作階段）一律請重新登入。
   if (!roleMayLoginV54_(session.role)) return fail_('ROLE_LOGIN_DISABLED');
   permEnsureV110_(token, session);   // v110：舊工作階段或登入時讀不到權重表 → 補讀一次
+  try { v211RefreshOnsite_(token, session); } catch (e211) {}   // v211：重新讀 requires_onsite／gps_settings／offsite_exempt
   return {
     ok: true,
     account_id: session.account_id,
@@ -863,8 +919,18 @@ function checkSession(token) {
     title: titleForRoleV54_(session.role),
     accountCode: accountCodeV98_(session),   // v98；v110b：用工作階段裡的 DB 等級
     storeId: session.storeId || resolveSessionStoreId_(session) || '',
+    accountStoreId: session.accountStoreId || session.storeId || resolveSessionStoreId_(session) || '',   // v153
     homeItems: homeMenuItemsForSession_(session),
-    permAllowed: permAllowedListV110_(session)   // v110
+    homeGroups: permHomeGroupsV208_(session),   // v208：資料庫驅動主畫面收合群組
+    onsite: v211OnsiteOut_(session),   // v211：offsite_exempt、requires_onsite、gps_settings
+    exception_pages: permExceptionPagesV166_(session),   // v166
+    attendanceOverviewOnly: attendanceOverviewOnlyOutV186_(session),   // v166b；v186
+    attendanceDeptOnly: attendanceDeptOnlyV186_(session),   // v186
+    attendanceReadOnly: attendanceReadOnlyV186_(session),   // v186
+    checkinHalfMonthHoursHidden: checkinHalfMonthHoursHiddenV167_(session),   // v167
+    permAllowed: permAllowedListV110_(session),   // v110
+    permHidden: permHiddenListV161_(session),   // v161
+    stores: v155PublicOpenStores_()   // v155：open 店清單
   };
 }
 
@@ -903,6 +969,7 @@ function reverseGeocode(lat, lng) {
  * 所有早退與成功都會 Logger.log，方便在執行記錄中看到原因。
  */
 function uploadCheckPhoto(token, meta, dataUrl) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var reason = '';
   try {
     meta = parseMeta_(meta);
@@ -932,10 +999,25 @@ function uploadCheckPhoto(token, meta, dataUrl) {
       if (deniedIk) return deniedIk;
       if (!INNER_KITCHEN_STORAGE_READY) return logFail_('INNER_KITCHEN_NOT_READY', INNER_KITCHEN_NOT_READY_MSG, 'ik photo refused: storage not ready');
     }
+    if (item.indexOf('iko_') === 0) {   // v135：內廚房（其他）頁照片：權限沿用 inner_kitchen_night（002-5），且儲存位置已開通才上傳
+      var deniedIko = denyUnlessHomeItem_(session, INNER_KITCHEN_CHECK_TYPE);
+      if (deniedIko) return deniedIko;
+      if (!INNER_KITCHEN_OTHER_STORAGE_READY) return logFail_('INNER_KITCHEN_OTHER_NOT_READY', INNER_KITCHEN_OTHER_NOT_READY_MSG, 'iko photo refused: storage not ready');
+    }
+    if (item.indexOf('xdn_') === 0) {   // v190：小籠包部夜間衛生檢查照片：必須有 xlb_dept_night（002-18）權限，且儲存位置已開通
+      var deniedXdn = denyUnlessHomeItem_(session, XLB_DEPT_NIGHT_CHECK_TYPE);
+      if (deniedXdn) return deniedXdn;
+      if (!XLB_DEPT_NIGHT_STORAGE_READY) return logFail_('XLB_DEPT_NIGHT_NOT_READY', XLB_DEPT_NIGHT_NOT_READY_MSG, 'xdn photo refused: storage not ready');
+    }
     if (item.indexOf('po_') === 0) {   // v99：開店前檢查照片：必須有 pre_open 權限，且儲存位置已開通
       var deniedPo = denyUnlessHomeItem_(session, PRE_OPEN_CHECK_TYPE);
       if (deniedPo) return deniedPo;
       if (!PRE_OPEN_STORAGE_READY) return logFail_('PRE_OPEN_NOT_READY', PRE_OPEN_NOT_READY_MSG, 'po photo refused: storage not ready');
+    }
+    if (item.indexOf('pc_') === 0) {   // v203：關店前檢查照片：必須有 evening（002-3）權限，且儲存位置已開通
+      var deniedPc = denyUnlessHomeItem_(session, PRE_CLOSE_HOME_ITEM);
+      if (deniedPc) return deniedPc;
+      if (!PRE_CLOSE_STORAGE_READY) return logFail_('PRE_CLOSE_NOT_READY', PRE_CLOSE_NOT_READY_MSG, 'pc photo refused: storage not ready');
     }
     var n = Number(meta.n);
     if (!isFinite(n) || n < 1 || n > spec.max) {
@@ -1002,6 +1084,7 @@ function uploadCheckPhoto(token, meta, dataUrl) {
  * 檔名：<date>_<store>_簽名_<檢查人>.png。連結寫入工作階段，送出時寫入「簽名」欄。
  */
 function uploadSignature(token, meta, dataUrl) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     meta = parseMeta_(meta);
     Logger.log('uploadSignature start store=%s signer=%s dataUrl=%s',
@@ -1057,10 +1140,14 @@ function uploadSignature(token, meta, dataUrl) {
  * 送出成功後另存 PDF 到 reports/<店名>，檔名 <日期>_<店名>_開店檢查.pdf；同名舊檔不刪不覆寫。
  */
 function submitChecklist(token, payload) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   // v34d-local：小籠包廚房夜間衛生檢查也走同一個送出入口，以 checkType 分流（另寫 xlb_night_checks 分頁）。
   if (payload && String(payload.checkType || '').trim() === XLB_NIGHT_CHECK_TYPE) return submitXlbNightCheck_(token, payload);
   if (payload && String(payload.checkType || '').trim() === INNER_KITCHEN_CHECK_TYPE) return submitInnerKitchenCheck_(token, payload);   // v92
   if (payload && String(payload.checkType || '').trim() === PRE_OPEN_CHECK_TYPE) return submitPreOpenCheck_(token, payload);   // v99
+  if (payload && String(payload.checkType || '').trim() === PRE_CLOSE_CHECK_TYPE) return submitPreCloseCheck_(token, payload);   // v203
+  if (payload && String(payload.checkType || '').trim() === INNER_KITCHEN_OTHER_CHECK_TYPE) return submitInnerKitchenOtherCheck_(token, payload);   // v135
+  if (payload && String(payload.checkType || '').trim() === XLB_DEPT_NIGHT_CHECK_TYPE) return submitXlbDeptNightCheck_(token, payload);   // v190
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(30000)) return fail_('BUSY');
   var auditHook = null;
@@ -1281,9 +1368,10 @@ function xlbVoiceModel_() {
 
 /** 前端建夜間備註區時問一次：能不能用自動判斷語言的語音輸入（不回傳金鑰本身）。 */
 function getXlbVoiceConfig(token) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var session = loadSession_(token);
   if (!session) return fail_('NO_SESSION');
-  var denied = denyUnlessAnyHomeItem_(session, [XLB_NIGHT_CHECK_TYPE, PRE_OPEN_CHECK_TYPE]);   // v100：開店前檢查第 10 項也用麥克風
+  var denied = denyUnlessAnyHomeItem_(session, [XLB_NIGHT_CHECK_TYPE, PRE_OPEN_CHECK_TYPE, PRE_CLOSE_HOME_ITEM]);   // v100：開店前檢查第 10 項也用麥克風
   if (denied) return denied;
   return { ok: true, stt: !!xlbVoiceKey_(), maxSeconds: XLB_VOICE_MAX_SECONDS, mimes: XLB_VOICE_MIMES.slice() };
 }
@@ -1344,10 +1432,11 @@ function voiceNoteBilingual_(text, lang) {
  * 回 { ok, lang, text, en, bilingual, translated, failed } 或 fail_(STT_UNAVAILABLE | STT_FAILED | AUDIO_INVALID | …)。
  */
 function transcribeXlbNightAudio(token, audio) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
-    var denied = denyUnlessAnyHomeItem_(session, [XLB_NIGHT_CHECK_TYPE, INNER_KITCHEN_CHECK_TYPE, PRE_OPEN_CHECK_TYPE]);   // v92：內廚房頁共用備註麥克風／翻譯；v100：開店前檢查也共用
+    var denied = denyUnlessAnyHomeItem_(session, [XLB_NIGHT_CHECK_TYPE, INNER_KITCHEN_CHECK_TYPE, PRE_OPEN_CHECK_TYPE, PRE_CLOSE_HOME_ITEM, XLB_DEPT_NIGHT_CHECK_TYPE]);   // v92：內廚房頁共用備註麥克風／翻譯；v100：開店前檢查也共用
     if (denied) return denied;
     var key = xlbVoiceKey_();
     if (!key) return fail_('STT_UNAVAILABLE');
@@ -1372,10 +1461,11 @@ function transcribeXlbNightAudio(token, audio) {
 
 /** 預覽翻譯：主管在夜間頁按「翻譯」時呼叫。失敗不擋，回傳原文 + 英文翻譯待補。已是雙語則不再翻譯。 */
 function translateXlbNightNote(token, text) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
-    var denied = denyUnlessAnyHomeItem_(session, [XLB_NIGHT_CHECK_TYPE, INNER_KITCHEN_CHECK_TYPE, PRE_OPEN_CHECK_TYPE]);   // v92：內廚房頁共用備註麥克風／翻譯；v100：開店前檢查也共用
+    var denied = denyUnlessAnyHomeItem_(session, [XLB_NIGHT_CHECK_TYPE, INNER_KITCHEN_CHECK_TYPE, PRE_OPEN_CHECK_TYPE, PRE_CLOSE_HOME_ITEM, XLB_DEPT_NIGHT_CHECK_TYPE]);   // v92：內廚房頁共用備註麥克風／翻譯；v100：開店前檢查也共用
     if (denied) return denied;
     var note = bilingualNote_(text);
     return { ok: true, text: note.text, original: note.original, en: note.en, lang: note.lang, translated: note.translated, failed: note.failed };
@@ -1471,6 +1561,25 @@ function xlbMacCall_(path, body) {
   }
 }
 
+// ---------- v202（Todd 2026-12-23 11:03／11:05 CST）：餐館 Audit 自動更新燈號 ----------
+// 唯讀：讀 Mac server.py 記憶體中的最新稽核寫入時間戳（POST /audit/last_stamp，不查資料庫）。
+// 權限：與餐館 Audit 各清單相同，需 restaurant_audit；所有單店稽核清單端點也都要求 restaurant_audit。
+function getAuditLastStampV202(token) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
+  var session = loadSession_(token);
+  if (!session) return fail_('NO_SESSION');
+  var denied = denyUnlessHomeItem_(session, 'restaurant_audit');
+  if (denied) return denied;
+  try {
+    var r = xlbMacCall_('/audit/last_stamp', {});
+    if (r && r.ok && r.body && r.body.stamp) {
+      return { ok: true, stamp: String(r.body.stamp || ''), ts: String(r.body.ts || ''), seq: Number(r.body.seq || 0) };
+    }
+  } catch (e) {}
+  return { ok: false, error: 'STAMP_UNAVAILABLE' };
+}
+// ---------- end v202 ----------
+
 function xlbFail_(r, kind) {
   var code = kind === 'read' ? 'XLB_DB_READ_UNAVAILABLE' : 'XLB_DB_UNAVAILABLE';
   if (r && r.code === 'XLB_DB_NOT_CONFIGURED') code = 'XLB_DB_NOT_CONFIGURED';
@@ -1498,6 +1607,7 @@ function xlbPgTable_(rows) {
 
 function xlbPgAuditPack_(audits) {
   var headers = XLB_PG_AUDIT_COLS.map(function (c) { return c[1]; });
+  headers.push('photo_field');   // v206
   var values = [headers.slice()];
   for (var i = 0; i < (audits || []).length; i++) {
     var src = audits[i] || {};
@@ -1506,9 +1616,23 @@ function xlbPgAuditPack_(audits) {
       var x = src[XLB_PG_AUDIT_COLS[c][0]];
       v.push(x == null ? '' : String(x));
     }
+    v.push(xlbAuditPhotoFieldV206_(src));   // v206
     values.push(v);
   }
   return { headers: headers, values: values, displays: values };
+}
+
+/** v206：小籠包夜間稽核列的照片專屬欄位（photo_index 1–7 → noodle_area_photo1 … pass_window_photo2）。資料庫若已有 photo_field 就直接用。 */
+function xlbAuditPhotoFieldV206_(a) {
+  a = a || {};
+  var pf = String(a.photo_field == null ? '' : a.photo_field).trim();
+  if (pf) return pf;
+  var pi = parseInt(a.photo_index, 10);
+  if (!pi) return '';
+  for (var i = 0; i < XLB_PG_PHOTO_SLOTS.length; i++) {
+    if (XLB_PG_PHOTO_SLOTS[i][0] === pi) return XLB_PG_PHOTO_SLOTS[i][2];
+  }
+  return '';
 }
 
 function xlbPgList_(filter) {
@@ -1740,6 +1864,7 @@ function xlbAuditFindBySid_(sid) {
  * 這個呼叫會等 Audit Bot 回應（可能很久），但使用者不用等：前端不顯示、不阻擋。
  */
 function sendXlbAuditRequest(token, submissionId) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
@@ -1802,7 +1927,7 @@ function xlbAuditSweep_(excludeSid) {
 }
 // ===== end v84 helpers =====
 
-// ===== v86（Todd 12/9 10:10–10:12 PM CT 電話）：前台早上例行檢查 opening_checks、前台晚上例行檢查 nightly_closing＋server_tips 只用 Mac Air Postgres =====
+// ===== v86（Todd 12/9 10:10–10:12 PM CT 電話）：前台早上例行檢查 opening_checks、關店前檢查 nightly_closing＋server_tips 只用 Mac Air Postgres =====
 // v86 起（含）這三張表的送出、清單、餐館 Audit 讀取、稽核結果頁讀取、照片授權、對應開店檢查、日期已送出檢查、分潤統計，全部走 Mac 接收程式 /daily/*。
 // 試算表分頁保留，但不再讀寫（totals_report_log、audit_results、cash_audit_results 照舊在試算表）。退回＝把 v85 重新部署成新版本。
 // Mac 或資料庫連不上 → 送出顯示失敗、什麼都不存、不送通知；讀取顯示明確錯誤（DAILY_DB_*）。網址／token 和 v83 相同（xlbMacConfig_）。
@@ -1810,7 +1935,7 @@ function xlbAuditSweep_(excludeSid) {
 var DAILY_PG_KINDS = { opening: 'opening_checks', closing: 'nightly_closing', tips: 'server_tips' };
 var DAILY_PG_CACHE_ = {};
 /** nightly_closing 在 Postgres 的欄（試算表欄序＋v69 三欄），和 Mac 接收程式 DAILY_COLS['closing'] 相同。 */
-var DAILY_PG_CLOSING_HEADERS = ["submission_id","送出時間","店名","日期","檢查人","登入帳號","角色","Net Sales","Total Tax","Order Discount","Cash Net Income","實點現金","Credit Sales","現金溢短","異常備註","Cash Tips","Credit Tips","Tips","支援員工10%","信用卡手續費4%","小費淨額","服務生人數","每人金額","服務生姓名","# of Voided Orders","Voided Order Amount","POS照片","對應開店檢查","POS辨識狀態","服務生分潤明細","上傳人簽名","測試標記","# of Voided Items","Voided Item Amount","POS&Other","Online Order","Cash Tips 2"];
+var DAILY_PG_CLOSING_HEADERS = ["submission_id","送出時間","店名","日期","檢查人","登入帳號","角色","Net Sales","Total Tax","Order Discount","Cash Net Income","實點現金","Credit Sales","現金溢短","異常備註","Cash Tips","Credit Tips","Tips","支援員工10%","信用卡手續費4%","小費淨額","服務生人數","每人金額","服務生姓名","# of Voided Orders","Voided Order Amount","POS照片","對應開店檢查","POS辨識狀態","服務生分潤明細","上傳人簽名","測試標記","# of Voided Items","Voided Item Amount","POS&Other","Online Order","Cash Tips 2","online_togo_tips","cashier_cash_tips","dine_in_cc_tips","formula_1","formula_1_support","formula_2","waiter_togo_share","tip_split_total"];   // v184：最後 8 欄＝v174–v179 新分潤欄
 
 /** 呼叫 Mac /daily/*。回 {ok:true, body} 或 {ok:false, code}。永遠不丟例外；記錄不含 token、不含資料內容。 */
 function dailyMacCall_(path, body) {
@@ -2578,6 +2703,131 @@ function submitInnerKitchenCheck_(token, payload) {
 }
 // ===================== end v92 =====================
 
+// ===================== v135：內廚房（其他）衛生檢查 inner_kitchen_other（Todd 2026-12-17 10:32 PM CST 電話：照「內廚房衛生檢查」整頁複製，只換標題與區名；10:35 PM 洗碗區改 3 張） =====================
+// 同一個送出入口 submitChecklist，以 checkType = 'inner_kitchen_other' 分流。權限沿用 inner_kitchen_night（function_permissions 002-5）。
+// 預定儲存：Mac Postgres wuweidin_daily_check.public.inner_kitchen_other_checks（POST /kitchen-other/submit、讀取 POST /kitchen-other/list），每張照片一個固定欄位。
+// Mac 表 public.inner_kitchen_other_checks 和 Mac 端點 /kitchen-other/* 已於 2026-12-17 22:40 CST 建立（Todd 同意），INNER_KITCHEN_OTHER_STORAGE_READY = true：
+// 照片上傳與送出都回「尚未開通」，什麼都不存，也不會寫進 inner_kitchen_checks。開通後照片一樣先上傳到該店的照片資料夾，送出只帶 Drive 連結。
+// 稽核請求（Audit Bot）照 v93 內廚房：送出成功後前端背景呼叫 sendInnerKitchenOtherAuditRequest（見下方 v135 audit）。
+var INNER_KITCHEN_OTHER_CHECK_TYPE = 'inner_kitchen_other';
+var INNER_KITCHEN_OTHER_CHECK_NAME = '內廚房（其他）衛生檢查';
+var INNER_KITCHEN_OTHER_CHECK_NAME_EN = 'Inner Kitchen (Other) Hygiene Check';
+var INNER_KITCHEN_OTHER_STORAGE_READY = true;   // 緊急開關：改 false → 上傳與送出都回「尚未開通」，什麼都不存（Mac 表與端點 2026-12-17 22:40 CST 已建立）
+/* ===== SWAP POINT：Mac 端點路徑與資料表名稱只在這一區 ===== */
+var INNER_KITCHEN_OTHER_SUBMIT_PATH = '/kitchen-other/submit';
+var INNER_KITCHEN_OTHER_LIST_PATH = '/kitchen-other/list';
+var INNER_KITCHEN_OTHER_STORAGE = 'postgres:wuweidin_daily_check.inner_kitchen_other_checks';
+var INNER_KITCHEN_OTHER_NOT_READY_MSG = '內廚房（其他）衛生檢查的儲存位置尚未開通，這次沒有存任何資料 | Inner Kitchen (Other) Hygiene Check storage is not enabled yet; nothing was saved | El almacenamiento de la inspección de cocina interior (otras áreas) aún no está habilitado; no se guardó nada';
+/** 區順序＝畫面順序。id＝前端區鍵（payload.photos 的鍵）；cols＝預定 Mac 表的照片欄（依序對應每區的第 1、2…張）。7 區 14 張。 */
+var INNER_KITCHEN_OTHER_SECTIONS = [
+  { id: 'iko_salad_bar', label: '沙拉吧', labelEn: 'Salad bar', labelEs: 'Barra de ensaladas', need: 1, cols: ['salad_bar_photo1'] },
+  { id: 'iko_prep', label: '備菜區', labelEn: 'Prep Area', labelEs: 'Área de preparación', need: 4, cols: ['prep_area_photo1', 'prep_area_photo2', 'prep_area_photo3', 'prep_area_photo4'] },
+  { id: 'iko_walkin', label: 'Walk-in refrigerator（菜箱）', labelEn: 'Walk-in refrigerator', labelEs: 'Refrigerador walk-in', need: 2, cols: ['walkin_fridge_photo1', 'walkin_fridge_photo2'] },
+  { id: 'iko_dishwash', label: '洗碗區', labelEn: 'Dishwashing area', labelEs: 'Área de lavado de platos', need: 3, cols: ['dishwashing_photo1', 'dishwashing_photo2', 'dishwashing_photo3'] },
+  { id: 'iko_restroom', label: '廁所', labelEn: 'Restroom', labelEs: 'Baño', need: 2, cols: ['restroom_photo1', 'restroom_photo2'] },
+  { id: 'iko_seasoning', label: '調味室', labelEn: 'Seasoning room', labelEs: 'Cuarto de condimentos', need: 1, cols: ['seasoning_room_photo1'] },
+  { id: 'iko_dry', label: '乾貨區', labelEn: 'Dry storage area', labelEs: 'Área de productos secos', need: 1, cols: ['dry_storage_photo1'] }
+];
+/** 預定送給 /kitchen-other/submit 的 row 欄位（照 inner_kitchen_checks 的欄位，照片欄換成 14 個新欄）。 */
+var INNER_KITCHEN_OTHER_PG_COLS = ['submission_id', 'submitted_at', 'check_type', 'store_name', 'in_store_location', 'check_date', 'check_time', 'inspector',
+  'login_account', 'role', 'role_code'].concat(INNER_KITCHEN_OTHER_SECTIONS.reduce(function (a, s) { return a.concat(s.cols); }, []),
+  ['note', 'note_original', 'note_language', 'note_en', 'signature', 'gps_lat', 'gps_lng', 'distance_m', 'location_method', 'store_source', 'pdf', 'test_flag']);
+
+function missingInnerKitchenOtherPhotos_(payload) {
+  var out = [];
+  for (var i = 0; i < INNER_KITCHEN_OTHER_SECTIONS.length; i++) {
+    var def = INNER_KITCHEN_OTHER_SECTIONS[i];
+    var have = validRequiredPhotoCount_(photosOf_(payload, def.id));
+    if (have < def.need) out.push({ id: def.id, label: def.label, labelEn: def.labelEn, labelEs: def.labelEs, need: def.need, have: have });
+  }
+  return out;
+}
+
+/** 資料列（物件，鍵＝INNER_KITCHEN_OTHER_PG_COLS，全部字串）。照片欄只放通過驗證的 Drive 連結，依畫面順序；缺的欄位空字串。 */
+function buildInnerKitchenOtherRow_(session, store, payload, signatureUrl) {
+  var roleRaw = sessionRoleV54_(session);
+  var row = {
+    submission_id: Utilities.getUuid(),
+    submitted_at: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss'),
+    check_type: INNER_KITCHEN_OTHER_CHECK_TYPE,
+    store_name: textOrPending_(store.shortName || store.name),
+    in_store_location: textOrPending_(store.address),
+    check_date: textOrPending_(payload.date),
+    check_time: checkTimeOrPending_(payload),
+    inspector: textOrPending_(session.display_name),
+    login_account: textOrPending_(session.account_id),
+    role: roleLabel_(roleRaw),
+    role_code: roleRaw || PENDING,
+    note: '', note_original: '', note_language: '', note_en: '',
+    signature: textOrPending_(signatureUrl),
+    gps_lat: String(gpsOrPending_(payload.lat)), gps_lng: String(gpsOrPending_(payload.lng)), distance_m: String(gpsOrPending_(payload.distanceM)),
+    location_method: locateMethod_(payload), store_source: storeSourceOrPending_(payload), pdf: '', test_flag: ''
+  };
+  for (var i = 0; i < INNER_KITCHEN_OTHER_SECTIONS.length; i++) {
+    var sec = INNER_KITCHEN_OTHER_SECTIONS[i];
+    var urls = [];
+    var arr = photosOf_(payload, sec.id) || [];
+    for (var k = 0; k < arr.length; k++) {
+      var v = arr[k];
+      if (v && typeof v === 'object') v = v.url || '';
+      v = String(v == null ? '' : v).trim();
+      if (/^https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]{10,}\/view$/.test(v) && urls.indexOf(v) < 0) urls.push(v);
+    }
+    for (var c = 0; c < sec.cols.length; c++) row[sec.cols[c]] = urls[c] || '';
+  }
+  var ordered = {};
+  for (var p = 0; p < INNER_KITCHEN_OTHER_PG_COLS.length; p++) { var key = INNER_KITCHEN_OTHER_PG_COLS[p]; ordered[key] = row[key] == null ? '' : String(row[key]); }
+  return ordered;
+}
+
+/** 送出內廚房（其他）衛生檢查。驗證和 submitInnerKitchenCheck_ 相同；必拍 14 張。儲存未開通時，通過驗證也回「尚未開通」，什麼都不存。 */
+function submitInnerKitchenOtherCheck_(token, payload) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(30000)) return fail_('BUSY');
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    var denied = denyUnlessHomeItem_(session, INNER_KITCHEN_CHECK_TYPE);   // 權限沿用內廚房衛生檢查（002-5）
+    if (denied) return denied;
+    payload = applyServerCheckClock_(payload || {});
+    var store = findStore_(payload.storeId || payload.store);
+    if (!store) return fail_('STORE_REQUIRED');
+    var dateStr = String(payload.date || '').trim();
+    if (!dateStr) return fail_('DATE_REQUIRED');
+    var timeStr = checkTimeOrPending_(payload);
+    if (timeStr === PENDING) return fail_('TIME_REQUIRED');
+    var sig = String(session.signature_url || '').trim();
+    if (!sig) return fail_('SIGNATURE_REQUIRED');
+    var shortPhotos = missingInnerKitchenOtherPhotos_(payload);
+    if (shortPhotos.length) {
+      var shortRes = fail_('PHOTOS_SHORT', photosShortMessage_(shortPhotos));
+      shortRes.short = shortPhotos;
+      return shortRes;
+    }
+    if (!INNER_KITCHEN_OTHER_STORAGE_READY) return fail_('INNER_KITCHEN_OTHER_NOT_READY', INNER_KITCHEN_OTHER_NOT_READY_MSG);
+    var row = buildInnerKitchenOtherRow_(session, store, payload, sig);
+    var put = xlbMacCall_(INNER_KITCHEN_OTHER_SUBMIT_PATH, { row: row, app_version: APP_VERSION });
+    if (!put.ok) {
+      var pf = xlbFail_(put, 'write');
+      pf.error = '內廚房（其他）衛生檢查資料庫暫時連不上或拒絕寫入，這次沒有存任何資料，請稍後再試。 | The Inner Kitchen (Other) check database is unreachable or rejected the write; nothing was saved. Please try again later.';
+      return pf;
+    }
+    try {
+      delete session.signature_url;
+      delete session.signature_id;
+      putSessionV109_(token, session);
+    } catch (e3) {}
+    return { ok: true, checkType: INNER_KITCHEN_OTHER_CHECK_TYPE, submission_id: row.submission_id, row: parseInt(put.body.row_no, 10) || 0, storage: 'postgres',
+      appVersion: APP_VERSION, duplicate: put.body.duplicate, auditDeferred: true };   // v135：前端送出成功後背景呼叫 sendInnerKitchenOtherAuditRequest
+  } catch (err) {
+    Logger.log('submitInnerKitchenOtherCheck_ error: %s', errMsg_(err));
+    return fail_('SERVER_ERROR', errMsg_(err));
+  } finally {
+    try { lock.releaseLock(); } catch (e2) {}
+  }
+}
+// ===================== end v135 =====================
+
 // ===================== v93：內廚房稽核請求＋稽核結果顯示（Audit Bot 12/10 規格；Todd 12/10 電話） =====================
 // 稽核請求：送出成功後，前端立刻呼叫 sendInnerKitchenAuditRequest（和 XLB v84 同一個做法，使用者不用等 Audit Bot）：讀 Mac /kitchen/list 那一筆 →
 //   POST AUDIT_BOT_WEBHOOK_URL（Bearer AUDIT_BOT_WEBHOOK_KEY，和 XLB 相同）{type:'audit_request', check_type:'inner_kitchen_night', sheet:'inner_kitchen_checks',
@@ -2592,7 +2842,7 @@ var INNER_KITCHEN_AUDIT_RUNNING_WINDOW_MS = 30 * 60000;   // 剛送出 30 分鐘
 var INNER_KITCHEN_AUDIT_INCLUDE_TEST_ = false;            // 只給本機測試腳本改成 true（正式版永遠 false；前端無法傳入）
 var INNER_KITCHEN_AUDIT_HEADERS = ['稽核時間', '店', '原始列號或送出時間', '檢查人', '項目', '主管評分', '照片連結', '稽核結果', '理由', '照片中讀到的文字',
   '狀態', '預估完成時間', '項目滿分', '得分', '項目初篩(pass/fail)', '項目代碼', 'submission_id',
-  'audit_result_en', 'audit_result_es', 'reason_en', 'reason_es'];   // v104
+  'audit_result_en', 'audit_result_es', 'reason_en', 'reason_es', 'photo_field'];   // v104 / v206: +photo_field
 
 function innerKitchenMacList_(filter) {
   var r = xlbMacCall_(INNER_KITCHEN_LIST_PATH, filter || {});
@@ -2632,7 +2882,7 @@ function innerKitchenAuditPack_(rows) {
     var a = rows[i] || {};
     values.push([s(a.audited_at), s(a.store), s(a.source_row_or_submitted_at), s(a.inspector), innerKitchenAuditItemLabel_(a), s(a.manager_rating), s(a.photo_url),
       s(a.audit_result), s(a.reason), s(a.text_read_from_photo), s(a.status), s(a.estimated_completion_at), s(a.item_max_score), s(a.score), s(a.item_prescreen),
-      s(a.item_code), s(a.submission_id), s(a.audit_result_en), s(a.audit_result_es), s(a.reason_en), s(a.reason_es)]);   // v104
+      s(a.item_code), s(a.submission_id), s(a.audit_result_en), s(a.audit_result_es), s(a.reason_en), s(a.reason_es), s(a.photo_field)]);   // v104 / v206: +photo_field
   }
   return { headers: INNER_KITCHEN_AUDIT_HEADERS.slice(), values: values, displays: values };
 }
@@ -2717,6 +2967,7 @@ function innerKitchenAuditRecFromRow_(row) {
  * 會等 Audit Bot 回應（可能很久），但使用者不用等：前端不顯示、不阻擋。去重沿用 XLB 的 claim（CacheService）＋Mac 已有稽核列＋10 分鐘 reportKey 冷卻。
  */
 function sendInnerKitchenAuditRequest(token, submissionId) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
@@ -2763,6 +3014,7 @@ function ymdAddDays_(ymd, n) {
 }
 
 function getInnerKitchenAuditList(token, store, startDate, endDate) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var session = loadSession_(token);
   if (!session) return fail_('NO_SESSION');
   var denied = denyUnlessHomeItem_(session, 'restaurant_audit');
@@ -2870,6 +3122,302 @@ function collectInnerKitchenPhotoIds_(sheetRow) {
 }
 // ===================== end v93 =====================
 
+// ===================== v135：內廚房（其他）衛生檢查的稽核請求＋稽核結果顯示（照 v93 內廚房；Todd 2026-12-17 電話） =====================
+// 稽核請求：送出成功後，前端立刻呼叫 sendInnerKitchenOtherAuditRequest（和 XLB v84 同一個做法，使用者不用等 Audit Bot）：讀 Mac /kitchen/list 那一筆 →
+//   POST AUDIT_BOT_WEBHOOK_URL（Bearer AUDIT_BOT_WEBHOOK_KEY，和 XLB 相同）{type:'audit_request', check_type:'inner_kitchen_night', sheet:'inner_kitchen_checks',
+//   submission_id, row_no, store, checker, submitted_at, app_version}。送出本身不等這個呼叫；失敗只記 Logger，前端稍後重試（最多 3 次，另存 localStorage 下次開頁面補送）。
+// 稽核結果：POST {Mac}/kitchen/audit_list（標頭 X-Receiver-Token 只在這裡的伺服器端，瀏覽器看不到）。正式畫面一律 exclude_test:true。
+// 絕不呼叫 /kitchen/audit_write；不寫 manager_verdict／verdict_manager／verdict_at／review_status／reviewer／review_started_at（目前沒有主管判定入口）。
+var INNER_KITCHEN_OTHER_AUDIT_SRC_LIST_PATH_ = INNER_KITCHEN_OTHER_LIST_PATH;   // /kitchen-other/list
+var INNER_KITCHEN_OTHER_AUDIT_LIST_PATH = '/kitchen-other/audit_list';
+var INNER_KITCHEN_OTHER_SHEET_NAME = 'inner_kitchen_other_checks';
+var INNER_KITCHEN_OTHER_SID_RE_ = /^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|TEST-[A-Za-z0-9._-]{3,80})$/i;
+var INNER_KITCHEN_OTHER_AUDIT_RUNNING_WINDOW_MS = 30 * 60000;   // 剛送出 30 分鐘內還沒有稽核列 → 清單顯示「稽核中」
+var INNER_KITCHEN_OTHER_AUDIT_INCLUDE_TEST_ = false;            // 只給本機測試腳本改成 true（正式版永遠 false；前端無法傳入）
+var INNER_KITCHEN_OTHER_AUDIT_HEADERS = ['稽核時間', '店', '原始列號或送出時間', '檢查人', '項目', '主管評分', '照片連結', '稽核結果', '理由', '照片中讀到的文字',
+  '狀態', '預估完成時間', '項目滿分', '得分', '項目初篩(pass/fail)', '項目代碼', 'submission_id',
+  'audit_result_en', 'audit_result_es', 'reason_en', 'reason_es', 'photo_field'];   // v104 / v206: +photo_field
+
+function innerKitchenOtherMacList_(filter) {
+  if (!INNER_KITCHEN_OTHER_STORAGE_READY) return { ok: true, rows: [], notReady: true };   // v135：表還沒建立 → 空清單，不去呼叫 Mac
+  var r = xlbMacCall_(INNER_KITCHEN_OTHER_AUDIT_SRC_LIST_PATH_, filter || {});
+  if (!r.ok) return { ok: false, r: r };
+  return { ok: true, rows: r.body.rows || [] };
+}
+
+/** POST /kitchen/audit_list。includeTest 預設 false → 一律帶 exclude_test:true。回 {ok, rows, truncated} 或 {ok:false, r}。 */
+function innerKitchenOtherAuditFetch_(filter, includeTest) {
+  var f = {};
+  var src = filter || {};
+  for (var k in src) if (Object.prototype.hasOwnProperty.call(src, k)) f[k] = src[k];
+  if (!(includeTest || INNER_KITCHEN_OTHER_AUDIT_INCLUDE_TEST_)) f.exclude_test = true;
+  if (!INNER_KITCHEN_OTHER_STORAGE_READY) return { ok: true, rows: [], notReady: true };   // v135
+  var r = xlbMacCall_(INNER_KITCHEN_OTHER_AUDIT_LIST_PATH, f);
+  if (!r.ok) return { ok: false, r: r };
+  return { ok: true, rows: r.body.rows || [], truncated: !!r.body.truncated };
+}
+
+function innerKitchenOtherIsTestRow_(r) {
+  var f = String((r && r.test_flag) == null ? '' : r.test_flag).trim().toLowerCase();
+  return (!!f && f !== '0' && f !== 'false') || /^TEST-/i.test(String((r && r.submission_id) || ''));
+}
+
+/** 稽核列的「項目」顯示名：整體 → 整體；照片 → 「區名 照片N」。 */
+function innerKitchenOtherAuditItemLabel_(a) {
+  if (String(a.item || '').trim() === '整體' || Number(a.photo_index) === 0) return '整體';
+  var zone = String(a.zone || '').trim();
+  var m = String(a.photo_field || a.item || '').match(/photo(\d+)$/);
+  var n = m ? m[1] : String(a.photo_index == null ? '' : a.photo_index);
+  return (zone || String(a.item || '')) + (n ? ' 照片' + n : '');
+}
+
+function innerKitchenOtherAuditPack_(rows) {
+  var values = [INNER_KITCHEN_OTHER_AUDIT_HEADERS.slice()];
+  function s(x) { return x == null ? '' : String(x); }
+  for (var i = 0; i < (rows || []).length; i++) {
+    var a = rows[i] || {};
+    values.push([s(a.audited_at), s(a.store), s(a.source_row_or_submitted_at), s(a.inspector), innerKitchenOtherAuditItemLabel_(a), s(a.manager_rating), s(a.photo_url),
+      s(a.audit_result), s(a.reason), s(a.text_read_from_photo), s(a.status), s(a.estimated_completion_at), s(a.item_max_score), s(a.score), s(a.item_prescreen),
+      s(a.item_code), s(a.submission_id), s(a.audit_result_en), s(a.audit_result_es), s(a.reason_en), s(a.reason_es), s(a.photo_field)]);   // v104 / v206: +photo_field
+  }
+  return { headers: INNER_KITCHEN_OTHER_AUDIT_HEADERS.slice(), values: values, displays: values };
+}
+
+/** 同一筆送件若有多次稽核（audit_run_id 不同），只取最新一次（audit_id 最大）。 */
+function innerKitchenOtherLatestRun_(rows) {
+  var best = '', bestId = -1;
+  for (var i = 0; i < rows.length; i++) {
+    var run = String(rows[i].audit_run_id || '');
+    var id = parseInt(rows[i].audit_id, 10) || 0;
+    if (run && id >= bestId) { best = run; bestId = id; }
+  }
+  if (!best) return rows;
+  return rows.filter(function (a) { return !a.audit_run_id || String(a.audit_run_id) === best; });
+}
+
+/** 一筆送件的稽核列 → {state, overall, photos, photoCount, itemCount}（和 classifyAuditMappedRows_ 相同格式）。 */
+function innerKitchenOtherAuditClassify_(rows) {
+  var pack = innerKitchenOtherAuditPack_(innerKitchenOtherLatestRun_(rows || []));
+  var idx = auditResultsColIndex_(pack.headers);
+  var mapped = [];
+  for (var r = 1; r < pack.values.length; r++) {
+    if (auditRowEmpty_(pack.values[r])) continue;
+    mapped.push(mapAuditResultRow_(pack.values[r], pack.values[r], idx));
+  }
+  return classifyAuditMappedRows_(mapped);
+}
+
+/** 依報告編號（第N列／送出時間）找 Mac 那一筆。回列物件或 null；連不上 → 丟 XLB_DB_READ_UNAVAILABLE。 */
+function innerKitchenOtherFindByReport_(parsed) {
+  var tries = [];
+  if (parsed && parsed.row) tries.push({ row_no: parsed.row });
+  var pre = xlbSubmittedPrefix_(parsed && parsed.submitted);
+  if (pre) tries.push({ submitted_prefix: pre });
+  for (var i = 0; i < tries.length; i++) {
+    var q = tries[i];
+    q.limit = 5;
+    var got = innerKitchenOtherMacList_(q);
+    if (!got.ok) throw new Error('XLB_DB_READ_UNAVAILABLE');
+    for (var r = 0; r < got.rows.length; r++) {
+      var sub = String(got.rows[r].submitted_at || '');
+      if (q.row_no && parsed.submitted && !submittedTimeMatches_(sub, parsed.submitted)) continue;
+      return got.rows[r];
+    }
+  }
+  return null;
+}
+
+function innerKitchenOtherAuditStatusPg_(parsed) {
+  var found = innerKitchenOtherFindByReport_(parsed);
+  if (!found) return classifyAuditMappedRows_([]);
+  // v96：單筆輪詢／查看稽核用 POST /kitchen/audit_list {submission_id}，不帶 exclude_test（exclude_test 會藏掉 TEST-% 與 test_flag 的「未稽核：」列 → 一直轉圈）。
+  // 清單畫面（readInnerKitchenOtherAuditList_）仍帶 exclude_test:true，不變。
+  var got = innerKitchenOtherAuditFetch_({ submission_id: String(found.submission_id), limit: 500 }, true);
+  if (!got.ok) throw new Error('XLB_DB_READ_UNAVAILABLE');
+  return innerKitchenOtherAuditClassify_(got.rows);
+}
+
+/** 給 audit_request 用的紀錄（Mac /kitchen/list 的一列）。innerKitchenOther:true → buildAuditRequestPayload_ 走 Audit Bot 的內廚房規格。 */
+function innerKitchenOtherAuditRecFromRow_(row) {
+  var submittedAt = String(row.submitted_at || '').trim();
+  var rowNo = parseInt(row.row_no, 10) || 0;
+  return {
+    innerKitchenOther: true, innerKitchen: true,
+    checkType: INNER_KITCHEN_OTHER_CHECK_TYPE,
+    checkName: INNER_KITCHEN_OTHER_CHECK_NAME,
+    sheetName: INNER_KITCHEN_OTHER_SHEET_NAME,
+    sheetRow: rowNo,
+    store: String(row.store_name || ''),
+    date: String(row.check_date || ''),
+    checker: String(row.inspector || ''),
+    checkTime: String(row.check_time || ''),
+    submittedAt: submittedAt,
+    reportKey: makeAuditReportKey_(rowNo, submittedAt),
+    submissionId: String(row.submission_id || ''),
+    appVersion: String(row.app_version || '')
+  };
+}
+
+/**
+ * 前端在內廚房檢查送出成功後立刻呼叫（開頁面時也會補呼叫）。回 {ok:true, state:'sent_now'|'sent'|'inflight'|'audited'|'busy'} 或 {ok:false, code}。
+ * 會等 Audit Bot 回應（可能很久），但使用者不用等：前端不顯示、不阻擋。去重沿用 XLB 的 claim（CacheService）＋Mac 已有稽核列＋10 分鐘 reportKey 冷卻。
+ */
+function sendInnerKitchenOtherAuditRequest(token, submissionId) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    var denied = denyUnlessHomeItem_(session, INNER_KITCHEN_CHECK_TYPE);   // v135：權限沿用內廚房衛生檢查（002-5）
+    if (denied) return denied;
+    var sid = String(submissionId || '').trim();
+    if (!INNER_KITCHEN_OTHER_SID_RE_.test(sid)) return fail_('XLB_BAD_REQUEST');
+    var got = innerKitchenOtherMacList_({ submission_id: sid, limit: 1 });
+    if (!got.ok) return fail_('XLB_DB_READ_UNAVAILABLE');
+    if (!got.rows.length) return { ok: false, code: 'XLB_NOT_FOUND', error: 'not found' };
+    var aud = innerKitchenOtherAuditFetch_({ submission_id: sid, overall_only: true, limit: 5 }, true);
+    if (aud.ok && aud.rows.length) { xlbAuditClaimPut_(sid, { n: 1, at: new Date().getTime(), done: true, failed: false }); return { ok: true, state: 'audited' }; }
+    var cl = xlbAuditTryClaim_(sid);
+    if (!cl.claimed) return (cl.state === 'busy') ? { ok: false, code: 'XLB_BUSY', error: 'busy; will retry', state: 'busy' } : { ok: true, state: cl.state };
+    var res = xlbAuditSendClaimed_(sid, innerKitchenOtherAuditRecFromRow_(got.rows[0]), cl.n);
+    if (res.state === 'failed') return { ok: false, code: 'XLB_AUDIT_SEND_FAILED', error: 'audit request not delivered; will retry', state: 'failed' };
+    return { ok: true, state: res.state };
+  } catch (err) {
+    Logger.log('sendInnerKitchenOtherAuditRequest error: %s', errMsg_(err));
+    return fail_('SERVER_ERROR', errMsg_(err));
+  }
+}
+
+function innerKitchenOtherPhotoLinks_(row) {
+  var out = [];
+  for (var i = 0; i < INNER_KITCHEN_OTHER_SECTIONS.length; i++) {
+    var sec = INNER_KITCHEN_OTHER_SECTIONS[i];
+    for (var c = 0; c < sec.cols.length; c++) {
+      var u = String(row[sec.cols[c]] || '').trim();
+      var rec = { header: sec.cols[c], areaId: sec.id, areaLabel: sec.label, areaLabelEn: sec.labelEn, areaLabelEs: sec.labelEs, sectionNo: i + 1, photoNo: c + 1,
+        url: (u && u !== PENDING) ? u : '' };
+      if (!rec.url) rec.missing = '待補';
+      out.push(rec);
+    }
+  }
+  return out;
+}
+
+function ymdAddDays_(ymd, n) {
+  var p = String(ymd).split('-');
+  var d = new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10) + n));
+  function p2(x) { return (x < 10 ? '0' : '') + x; }
+  return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate());
+}
+
+function getInnerKitchenOtherAuditList(token, store, startDate, endDate) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
+  var session = loadSession_(token);
+  if (!session) return fail_('NO_SESSION');
+  var denied = denyUnlessHomeItem_(session, 'restaurant_audit');
+  if (denied) return denied;
+  denied = denyUnlessSupervisorAuditType_(session, INNER_KITCHEN_CHECK_TYPE);   // v135：沿用內廚房衛生檢查的可看類型
+  if (denied) return denied;
+  try {
+    return { ok: true, results: readInnerKitchenOtherAuditList_(store, startDate, endDate), tab: 'postgres', storage: 'postgres', missingAuditTab: false };
+  } catch (err) {
+    Logger.log('getInnerKitchenOtherAuditList error: %s', errMsg_(err));
+    if (/XLB_DB_/.test(errMsg_(err))) return fail_('XLB_DB_READ_UNAVAILABLE');
+    return fail_('SERVER_ERROR', errMsg_(err));
+  }
+}
+
+function readInnerKitchenOtherAuditList_(store, startDate, endDate) {
+  var start = parseSheetDateYmd_(startDate);
+  var end = parseSheetDateYmd_(endDate) || start;
+  if (!start) return [];
+  if (end < start) { var tmp = start; start = end; end = tmp; }
+  var got = innerKitchenOtherMacList_({ from: start, to: end, limit: 500 });
+  if (!got.ok) throw new Error('XLB_DB_READ_UNAVAILABLE');
+  var aud = innerKitchenOtherAuditFetch_({ from: start, to: ymdAddDays_(end, 3), limit: 5000 }, false);   // 稽核日期可能比檢查日晚（晚上 10 點補稽核）
+  if (!aud.ok) throw new Error('XLB_DB_READ_UNAVAILABLE');
+  var bySid = {};
+  for (var a = 0; a < aud.rows.length; a++) {
+    var asid = String(aud.rows[a].submission_id || '');
+    if (!bySid[asid]) bySid[asid] = [];
+    bySid[asid].push(aud.rows[a]);
+  }
+  var storeKey = resolveListStoreKey_(store);
+  var storeObj = null;
+  if (storeKey && storeKey !== 'all' && storeKey !== '全部門市') {
+    storeObj = findStore_(storeKey);
+    if (!storeObj) storeObj = { id: storeKey, shortName: storeKey, name: storeKey };
+  }
+  var out = [];
+  var now = new Date().getTime();
+  for (var i = 0; i < got.rows.length; i++) {
+    var r = got.rows[i];
+    if (innerKitchenOtherIsTestRow_(r)) continue;   // 正式畫面不顯示測試列
+    var ymd = parseSheetDateYmd_(r.check_date);
+    if (!ymd || ymd < start || ymd > end) continue;
+    var storeVal = String(r.store_name || '').trim();
+    if (storeObj && !auditStoreMatches_(storeObj, storeVal)) continue;
+    var rowNo = parseInt(r.row_no, 10) || 0;
+    var submitted = String(r.submitted_at || '').trim();
+    var nv = xlbNightNoteView_(r.note, r.note_original, r.note_en);
+    var rec = {
+      checkKind: INNER_KITCHEN_OTHER_CHECK_TYPE,
+      groupLabel: INNER_KITCHEN_OTHER_CHECK_NAME,
+      sheetRow: rowNo,
+      xlbSubmissionId: String(r.submission_id || ''),
+      appVersion: String(r.app_version || ''),
+      storage: 'postgres',
+      date: ymd,
+      store: storeVal,
+      inspector: String(r.inspector || '').trim(),
+      checkTime: formatCheckTimeCell_(r.check_time),
+      submitted: submitted,
+      reportKey: makeAuditReportKey_(rowNo, submitted),
+      anomalyCount: 0,
+      anomalies: '',
+      note: nv.text, noteOriginal: nv.original, noteEn: nv.en, noteBlank: nv.blank, noteLabel: nv.label,
+      prepRating: String(r.prep_area_rating || ''),
+      prepNote: String(r.prep_area_note || ''),
+      role: String(r.role || ''),
+      location: String(r.in_store_location || ''),
+      lat: String(r.gps_lat || ''), lng: String(r.gps_lng || ''), distanceM: String(r.distance_m || ''), locateMethod: String(r.location_method || ''),
+      storeSource: String(r.store_source || ''),
+      signatureUrl: /^https:\/\//.test(String(r.signature || '')) ? String(r.signature) : '',
+      photos: innerKitchenOtherPhotoLinks_(r),
+      testFlag: '', isTest: false
+    };
+    var c = innerKitchenOtherAuditClassify_(bySid[String(r.submission_id || '')] || []);
+    rec.auditState = c.state;
+    rec.audited = isTerminalAuditState_(c.state);
+    rec.auditOverall = c.overall || null;
+    rec.auditPhotoCount = c.itemCount || c.photoCount || 0;
+    rec.auditItemCount = rec.auditPhotoCount;
+    if (c.state === 'none') {   // 剛送出、Audit Bot 還沒寫任何列 → 顯示「稽核中」
+      var ageMs = now - auditTimeMs_(submitted);
+      if (submitted && ageMs >= 0 && ageMs < INNER_KITCHEN_OTHER_AUDIT_RUNNING_WINDOW_MS) { rec.auditState = 'running'; rec.auditOverall = null; rec.auditPhotoCount = 0; rec.auditItemCount = 0; }
+    }
+    applyBotVerdictV52_(rec, c);
+    applyAuditOutcomeV97_(rec, c);   // v97
+    out.push(rec);
+  }
+  out.sort(compareAuditListNewestFirst_);
+  return out;
+}
+
+/** 照片檢視權限：這一筆內廚房送件裡的照片（含簽名）。連不上 → 丟例外（getPhotoDataUrl 回「照片載入失敗」）。 */
+function collectInnerKitchenOtherPhotoIds_(sheetRow) {
+  var got = innerKitchenOtherMacList_({ row_no: sheetRow, limit: 1 });
+  if (!got.ok) throw new Error('XLB_DB_READ_UNAVAILABLE');
+  if (!got.rows.length) return null;
+  var row = got.rows[0];
+  var ids = {};
+  for (var k in row) {
+    if (!Object.prototype.hasOwnProperty.call(row, k)) continue;
+    if (/_photo\d+$/.test(k) || k === 'signature') addPhotoIdsFromRaw_(ids, row[k]);
+  }
+  return ids;
+}
+// ===================== end v135 audit =====================
+
 // ===================== v99：開店前檢查的稽核請求＋稽核結果顯示（照 v93 內廚房；Audit Bot 規格：每張照片一列＋整體一列；OK／通過／失敗） =====================
 // 稽核請求：送出成功後，前端立刻呼叫 sendPreOpenAuditRequest（和 XLB v84 同一個做法，使用者不用等 Audit Bot）：讀 Mac /preopen/list 那一筆 →
 //   POST AUDIT_BOT_WEBHOOK_URL（Bearer AUDIT_BOT_WEBHOOK_KEY，和 XLB 相同）{type:'audit_request', check_type:'pre_opening', sheet:'pre_opening_checks',
@@ -2884,7 +3432,7 @@ var PRE_OPEN_AUDIT_RUNNING_WINDOW_MS = 30 * 60000;   // 剛送出 30 分鐘內�
 var PRE_OPEN_AUDIT_INCLUDE_TEST_ = false;            // 只給本機測試腳本改成 true（正式版永遠 false；前端無法傳入）
 var PRE_OPEN_AUDIT_HEADERS = ['稽核時間', '店', '原始列號或送出時間', '檢查人', '項目', '主管評分', '照片連結', '稽核結果', '理由', '照片中讀到的文字',
   '狀態', '預估完成時間', '項目滿分', '得分', '項目初篩(pass/fail)', '項目代碼', 'submission_id',
-  'audit_result_en', 'audit_result_es', 'reason_en', 'reason_es'];   // v104
+  'audit_result_en', 'audit_result_es', 'reason_en', 'reason_es', '區域', 'photo_field'];   // v104 / v197: +區域(zone) / v206: +photo_field
 
 function preOpenMacList_(filter) {
   var r = xlbMacCall_(PRE_OPEN_LIST_PATH, filter || {});
@@ -2925,7 +3473,7 @@ function preOpenAuditPack_(rows) {
     var a = rows[i] || {};
     values.push([s(a.audited_at), s(a.store), s(a.source_row_or_submitted_at), s(a.inspector), preOpenAuditItemLabel_(a), s(a.manager_rating), s(a.photo_url),
       s(a.audit_result), s(a.reason), s(a.text_read_from_photo), s(a.status), s(a.estimated_completion_at), s(a.item_max_score), s(a.score), s(a.item_prescreen),
-      s(a.item_code), s(a.submission_id), s(a.audit_result_en), s(a.audit_result_es), s(a.reason_en), s(a.reason_es)]);   // v104
+      s(a.item_code), s(a.submission_id), s(a.audit_result_en), s(a.audit_result_es), s(a.reason_en), s(a.reason_es), s(a.zone), s(a.photo_field)]);   // v104 / v197: +zone / v206: +photo_field
   }
   return { headers: PRE_OPEN_AUDIT_HEADERS.slice(), values: values, displays: values };
 }
@@ -2939,10 +3487,52 @@ function preOpenLatestRun_(rows) {
     if (run && id >= bestId) { best = run; bestId = id; }
   }
   if (!best) return rows;
-  return rows.filter(function (a) { return !a.audit_run_id || String(a.audit_run_id) === best; });
+  var latest = rows.filter(function (a) { return !a.audit_run_id || String(a.audit_run_id) === best; });
+  // v201：Audit Bot 若用新的 audit_run_id 只補寫「整體」列，最新一次沒有任何照片列時，保留較早一次的照片列（明細用）；
+  // 「整體」列仍只取最新一次的（較早的整體列不帶入）。
+  var latestHasPhoto = latest.some(function (a) { return String(a.item || '').trim() !== '整體' && (parseInt(a.photo_index, 10) || 0) > 0; });
+  if (latestHasPhoto) return latest;
+  var earlier = rows.filter(function (a) { return a.audit_run_id && String(a.audit_run_id) !== best && String(a.item || '').trim() !== '整體'; });
+  return latest.concat(earlier);
 }
 
-/** 一筆送件的稽核列 → {state, overall, photos, photoCount, itemCount}（和 classifyAuditMappedRows_ 相同格式）。 */
+/** v197：依 zone 分組計算各區平均分與 18 張照片總平均。 */
+function preOpenZoneSummaryV197_(items) {
+  var order = [], byZone = {};
+  var photoSum = 0, photoN = 0;
+  for (var i = 0; i < (items || []).length; i++) {
+    var it = items[i] || {};
+    var code = String(it.itemCode || '').trim().toLowerCase();
+    if (code === 'overall' || String(it.item || '').trim() === '整體') continue;
+    var z = String(it.zone || '').trim();
+    if (!z) {
+      var lbl = String(it.item || '').trim();
+      var m = lbl.match(/^(.+?)\s*照片\d+$/);
+      z = m ? m[1].trim() : lbl;
+    }
+    if (!z) continue;
+    var sc = (it.score != null && isFinite(Number(it.score))) ? Number(it.score) : null;
+    if (sc !== null && sc > 10 && sc <= 100) sc = Math.round((sc / 10) * 10) / 10;   // v197c：0–100 舊分數換成 0–10
+    if (sc === null) continue;
+    if (!byZone[z]) { byZone[z] = { zone: z, sum: 0, count: 0, isHeadcount: code === 'headcount_compare' || z === '上班人數比對' }; order.push(z); }
+    byZone[z].sum += sc;
+    byZone[z].count++;
+    if (!byZone[z].isHeadcount) { photoSum += sc; photoN++; }
+  }
+  var zones = [];
+  for (var k = 0; k < order.length; k++) {
+    var g = byZone[order[k]];
+    var avg = Math.round((g.sum / g.count) * 10) / 10;
+    zones.push({ zone: g.zone, avg: avg, count: g.count, isHeadcount: !!g.isHeadcount });
+  }
+  return {
+    zones: zones,
+    photoAvg: photoN ? (Math.round((photoSum / photoN) * 10) / 10) : null,
+    photoScoredCount: photoN
+  };
+}
+
+/** 一筆送件的稽核列 → {state, overall, photos, photoCount, itemCount, zoneSummary, photoAvg}（和 classifyAuditMappedRows_ 相同格式）。 */
 function preOpenAuditClassify_(rows) {
   var pack = preOpenAuditPack_(preOpenLatestRun_(rows || []));
   var idx = auditResultsColIndex_(pack.headers);
@@ -2951,7 +3541,289 @@ function preOpenAuditClassify_(rows) {
     if (auditRowEmpty_(pack.values[r])) continue;
     mapped.push(mapAuditResultRow_(pack.values[r], pack.values[r], idx));
   }
-  return classifyAuditMappedRows_(mapped);
+  var res = classifyAuditMappedRows_(mapped);
+  var zs = preOpenZoneSummaryV197_(res.photos || []);
+  res.zoneSummary = zs.zones;
+  res.photoAvg = zs.photoAvg;
+  res.photoScoredCount = zs.photoScoredCount;
+  // v201（Todd 2026-12-23）：整體平均分只讀 Audit Bot 寫入的「整體」列，不再用照片平均補。
+  return res;
+}
+
+/** v197：判斷是否為前台計入開店前人數比對的職稱（waiter / waitress / 前台 supervisor）。 */
+function v197IsFohHeadcountRole_(title, section, dept) {
+  var t = String(title || '').trim().toLowerCase();
+  var sc = String(section || '').trim().toLowerCase();
+  var d = String(dept || '').trim().toLowerCase();
+  var all = (t + ' ' + sc + ' ' + d);
+  if (/(kitchen|boh|內廚|廚房|小籠包|xlb|chef|cook|prep|dish)/.test(all) && !/(前台|foh|front)/.test(t)) return false;
+  if (/(waiter|waitress|server|服務生|服務員)/.test(t)) return true;
+  if (/supervisor/.test(t) && (/(前台|foh|front|dining|floor)/.test(all) || !/(kitchen|boh|內廚|廚房)/.test(all))) return true;
+  if (/前台主管/.test(t)) return true;
+  return false;
+}
+
+function v197ParseShiftCount_(val) {
+  if (val == null || val === '') return null;
+  var str = String(val).trim();
+  if (!str || str === '待補') return null;
+  var n = parseInt(str, 10);
+  return (isFinite(n) && n >= 0) ? n : null;
+}
+
+function v197TimeToSec_(hms) {
+  var m = String(hms || '').trim().match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+  if (!m) return null;
+  return parseInt(m[1], 10) * 3600 + parseInt(m[2], 10) * 60 + (m[3] ? parseInt(m[3], 10) : 0);
+}
+
+/**
+ * v197：Daily Check 自行計算開店前「早晚班人數與打卡比對」＋遲到紀錄（0–10 分）。
+ * 扣分公式：相符 = 10 分；每差 1 人扣 2 分，最低 0 分：Math.max(0, 10 - totalDiff * 2)。
+ * Audit Bot 只負責 18 張照片評分，人數比對由 Daily Check 負責。
+ */
+function computePreOpenHeadcountAuditV197_(preOpenRow, employees, punches, shiftIdx, empGrace) {
+  preOpenRow = preOpenRow || {};
+  var storeName = String(preOpenRow.store_name || preOpenRow.store || '').trim();
+  var checkDate = parseSheetDateYmd_(preOpenRow.check_date || preOpenRow.date) || '';
+  var enteredMorning = v197ParseShiftCount_(preOpenRow.morning_shift_count != null ? preOpenRow.morning_shift_count : preOpenRow.morningShiftCount);
+  var enteredEvening = v197ParseShiftCount_(preOpenRow.evening_shift_count != null ? preOpenRow.evening_shift_count : preOpenRow.eveningShiftCount);
+  var storeObj = storeName ? (findStore_(resolveListStoreKey_(storeName)) || { id: storeName.toLowerCase(), shortName: storeName, name: storeName }) : null;
+
+  var fohById = {};
+  for (var i = 0; i < (employees || []).length; i++) {
+    var e = employees[i] || {};
+    var eid = String(e.employee_id || e.employeeId || '').trim();
+    if (!eid) continue;
+    var active = e.active;
+    if (active === false || String(active).toLowerCase() === 'false' || String(active) === '0') continue;
+    var eStore = String(e.store_name || e.store || e.store_id || '').trim();
+    if (storeObj && eStore && !auditStoreMatches_(storeObj, eStore)) continue;
+    if (!v197IsFohHeadcountRole_(e.title || e.role, e.section, e.department)) continue;
+    fohById[eid] = {
+      employeeId: eid,
+      name: String(e.name || e.display_name || e.nickname || eid).trim(),
+      title: String(e.title || e.role || '').trim()
+    };
+  }
+
+  var morningIds = {}, eveningIds = {}, firstInByEmp = {};
+  for (var p = 0; p < (punches || []).length; p++) {
+    var r = punches[p] || {};
+    var peid = String(r.employee_id || r.employeeId || '').trim();
+    if (!peid || !fohById[peid]) continue;
+    var pDate = parseSheetDateYmd_(r.punch_date || r.date || r.in_date || r.inDate || String(r.punch_time || r.timestamp || '').slice(0, 10));
+    if (checkDate && pDate && pDate !== checkDate) continue;
+    var pStore = String(r.store_name || r.store || r.store_id || '').trim();
+    if (storeObj && pStore && !auditStoreMatches_(storeObj, pStore)) continue;
+    var action = String(r.action || r.punch_type || r.type || 'in').trim().toLowerCase();
+    var tStr = String(r.in_time || r.inTime || r.punch_time || r.time || '').trim();
+    var sec = v197TimeToSec_(tStr);
+    if (action === 'out' || action === 'clock_out' || action === 'check-out' || action === 'checkout' || action === '下班' || /check[\s_-]*out/i.test(action)) {
+      if (sec != null && sec >= 17 * 3600) eveningIds[peid] = 1;
+      continue;
+    }
+    if (sec == null) continue;
+    if (sec < 15 * 3600) morningIds[peid] = 1;
+    else eveningIds[peid] = 1;
+    if (!firstInByEmp[peid] || sec < firstInByEmp[peid].sec) {
+      firstInByEmp[peid] = { sec: sec, time: tStr, shift: sec < 15 * 3600 ? 'morning' : 'evening' };
+    }
+  }
+
+  var actualMorning = Object.keys(morningIds).length;
+  var actualEvening = Object.keys(eveningIds).length;
+
+  var lateRecords = [];
+  var dg = (typeof v148DayGroup_ === 'function' && checkDate) ? v148DayGroup_(checkDate) : null;
+  var empIds = Object.keys(firstInByEmp);
+  for (var li = 0; li < empIds.length; li++) {
+    var id = empIds[li];
+    var emp = fohById[id];
+    var fi = firstInByEmp[id];
+    var startSec = fi.shift === 'morning' ? (10 * 3600) : (16 * 3600 + 30 * 60);
+    var startLabel = fi.shift === 'morning' ? '10:00' : '16:30';
+    var titleGrace = null;
+    if (shiftIdx && typeof v147TitleKey_ === 'function') {
+      var tk = v147TitleKey_(emp.title);
+      var list = dg ? ((shiftIdx[tk] || {})[dg] || null) : (shiftIdx[tk] || null);
+      if (list && list.length && typeof v147MatchShift_ === 'function') {
+        var matched = v147MatchShift_(list, fi.sec, null);
+        if (matched && matched.startSec != null) { startSec = matched.startSec; startLabel = matched.start || startLabel; }
+      }
+      if (typeof v194TitleGraceOf_ === 'function') titleGrace = v194TitleGraceOf_(shiftIdx, emp.title);
+    }
+    var eg = (empGrace && Object.prototype.hasOwnProperty.call(empGrace, id)) ? empGrace[id] : null;
+    var eff = (typeof v194EffectiveGrace_ === 'function') ? v194EffectiveGrace_(eg, titleGrace) : { min: 5, source: 'default' };
+    var isLate = (typeof v194IsLate_ === 'function') ? v194IsLate_(fi.sec, startSec, eff.min) : (Math.floor(fi.sec / 60) > Math.floor((startSec + eff.min * 60) / 60));
+    if (isLate) {
+      lateRecords.push({
+        employeeId: id,
+        name: emp.name,
+        title: emp.title,
+        shift: fi.shift,
+        inTime: fi.time,
+        shiftStart: startLabel,
+        graceMin: eff.min,
+        lateMin: Math.max(1, Math.round((fi.sec - startSec) / 60))
+      });
+    }
+  }
+
+  var diffMorning = (enteredMorning != null) ? (actualMorning - enteredMorning) : null;
+  var diffEvening = (enteredEvening != null) ? (actualEvening - enteredEvening) : null;
+  var totalDiff = (diffMorning != null ? Math.abs(diffMorning) : 0) + (diffEvening != null ? Math.abs(diffEvening) : 0);
+  var hasAnyEntered = (enteredMorning != null || enteredEvening != null);
+  var score = hasAnyEntered ? Math.max(0, 10 - totalDiff * 2) : null;
+  var auditResult = !hasAnyEntered ? '' : (totalDiff === 0 ? 'OK' : '失敗');
+
+  var parts = [];
+  parts.push('早班：填報 ' + (enteredMorning != null ? enteredMorning : '待補') + ' 人 ／ 實際打卡 ' + actualMorning + ' 人');
+  parts.push('晚班：填報 ' + (enteredEvening != null ? enteredEvening : '待補') + ' 人 ／ 實際打卡 ' + actualEvening + ' 人');
+  if (hasAnyEntered && totalDiff > 0) parts.push('人數差異 ' + totalDiff + ' 人（扣 ' + Math.min(10, totalDiff * 2) + ' 分）');
+  if (lateRecords.length) {
+    var lNames = [];
+    for (var j = 0; j < lateRecords.length; j++) {
+      lNames.push(lateRecords[j].name + '（' + lateRecords[j].inTime + '，遲到 ' + lateRecords[j].lateMin + ' 分）');
+    }
+    parts.push('遲到紀錄（' + lateRecords.length + ' 人）：' + lNames.join('、'));
+  } else {
+    parts.push('遲到紀錄：無');
+  }
+  var reason = parts.join('；');
+
+  var mappedRow = {
+    auditTime: chicagoNowParts_().datetime,
+    store: storeName,
+    sourceRef: String(preOpenRow.submitted_at || preOpenRow.submitted || ''),
+    inspector: String(preOpenRow.inspector || ''),
+    zone: '上班人數比對',
+    item: '早晚班人數與打卡比對',
+    itemRaw: 'headcount_compare',
+    itemCode: 'headcount_compare',
+    managerRating: '',
+    photoUrl: '',
+    auditResult: auditResult || '待補',
+    reason: reason,
+    photoText: '',
+    status: '已完成',
+    maxScore: 10,
+    maxScoreText: '10',
+    score: score,
+    scoreText: score != null ? String(score) : '待補',
+    submissionId: String(preOpenRow.submission_id || preOpenRow.xlbSubmissionId || ''),
+    headcountDetail: {
+      enteredMorning: enteredMorning,
+      enteredEvening: enteredEvening,
+      actualMorning: actualMorning,
+      actualEvening: actualEvening,
+      diffMorning: diffMorning,
+      diffEvening: diffEvening,
+      totalDiff: totalDiff,
+      lateCount: lateRecords.length,
+      lateRecords: lateRecords
+    }
+  };
+
+  return {
+    zone: '上班人數比對',
+    item: '早晚班人數與打卡比對',
+    itemCode: 'headcount_compare',
+    enteredMorning: enteredMorning,
+    enteredEvening: enteredEvening,
+    actualMorning: actualMorning,
+    actualEvening: actualEvening,
+    diffMorning: diffMorning,
+    diffEvening: diffEvening,
+    totalDiff: totalDiff,
+    lateCount: lateRecords.length,
+    lateRecords: lateRecords,
+    score: score,
+    maxScore: 10,
+    auditResult: auditResult,
+    reason: reason,
+    mappedRow: mappedRow
+  };
+}
+
+/** v197：將人數比對結果寫入 Mac pre_opening_audit_results（/preopen/audit_write）。若舊版 server.py 尚未開放 partial_extra 則安全略過不報錯。 */
+function writePreOpenHeadcountAuditV197_(preOpenRow, hc) {
+  if (!preOpenRow || !hc || !hc.mappedRow) return { ok: false, skipped: true };
+  var sid = String(preOpenRow.submission_id || '').trim();
+  if (!PRE_OPEN_SID_RE_.test(sid)) return { ok: false, skipped: true };
+  try {
+    var payload = {
+      submission_id: sid,
+      audit_run_id: 'dc-hc-v197-' + Utilities.getUuid().slice(0, 8),
+      app_version: APP_VERSION,
+      source: 'daily_check_headcount',
+      partial_extra: true,
+      rows: [{
+        photo_field: 'morning_shift_count',
+        item_code: 'staff_morning',
+        zone: '上班人數比對',
+        audit_result: hc.auditResult || 'OK',
+        score: hc.score,
+        item_max_score: 10,
+        reason: hc.reason,
+        status: '已完成',
+        audited_at: hc.mappedRow.auditTime
+      }]
+    };
+    var res = xlbMacCall_('/preopen/audit_write', payload);
+    return { ok: !!res.ok, status: res.status || 0, needsServerUpdate: !res.ok };
+  } catch (e) {
+    Logger.log('writePreOpenHeadcountAuditV197_ skipped: %s', errMsg_(e));
+    return { ok: false, needsServerUpdate: true, error: errMsg_(e) };
+  }
+}
+
+/** v197：從 Mac 讀取員工名單與當日打卡，計算開店前人數比對（只讀，失敗安全回 null）。 */
+function preOpenHeadcountFromMacV197_(preOpenRow) {
+  try {
+    if (!preOpenRow) return null;
+    var eg = checkinMacGrid_('/checkin/employees', { include_inactive: false, include_profile: true });
+    var pg = checkinMacGrid_('/checkin/punches', { last: 0 });
+    var emps = [], punches = [];
+    if (eg && eg.values && eg.values.length > 1) {
+      var eh = eg.values[0];
+      for (var i = 1; i < eg.values.length; i++) {
+        if (!eg.values[i]) continue;
+        var o = {};
+        for (var c = 0; c < eh.length; c++) o[String(eh[c] || '').trim()] = eg.values[i][c];
+        var fullName = [o['First Name'], o['Last Name']].filter(Boolean).join(' ').trim();
+        emps.push({
+          employee_id: o['Employee ID'] || o['員工編號'] || o.employee_id || eg.values[i][0],
+          name: o['姓名'] || o.name || fullName || eg.values[i][1],
+          store_name: o['Store'] || o['分店'] || o['店別'] || o.store_name || o.store || '',
+          title: o['Job Title'] || o['職稱'] || o.job_title || o.title || '',
+          section: o['Location'] || o['區別'] || o.location || o.section || '',
+          department: o['Department'] || o['部門'] || o.department || '',
+          active: true
+        });
+      }
+    }
+    if (pg && pg.values && pg.values.length > 1) {
+      var ph = pg.values[0];
+      for (var j = 1; j < pg.values.length; j++) {
+        if (!pg.values[j]) continue;
+        var po = {};
+        for (var pc = 0; pc < ph.length; pc++) po[String(ph[pc] || '').trim()] = pg.values[j][pc];
+        punches.push({
+          employee_id: po['Employee ID'] || po['員工編號'] || po.employee_id || '',
+          store_name: po['Store'] || po['分店'] || po['店別'] || po.store_name || po.store || '',
+          punch_date: po['Date'] || po['日期'] || po.punch_date || '',
+          punch_time: po['Time'] || po['時間'] || po.punch_time || '',
+          action: po['Check-in/Check-out type'] || po['動作'] || po['類型'] || po.punch_type || po.action || 'in'
+        });
+      }
+    }
+    var empGrace = (typeof V194_LAST_EMP_GRACE_ !== 'undefined') ? V194_LAST_EMP_GRACE_ : null;
+    return computePreOpenHeadcountAuditV197_(preOpenRow, emps, punches, null, empGrace);
+  } catch (e) {
+    Logger.log('preOpenHeadcountFromMacV197_ error: %s', errMsg_(e));
+    return null;
+  }
 }
 
 /** 依報告編號（第N列／送出時間）找 Mac 那一筆。回列物件或 null；連不上 → 丟 XLB_DB_READ_UNAVAILABLE。 */
@@ -2981,7 +3853,10 @@ function preOpenAuditStatusPg_(parsed) {
   // 清單畫面（readPreOpenAuditList_）仍帶 exclude_test:true，不變。
   var got = preOpenAuditFetch_({ submission_id: String(found.submission_id), limit: 500 }, true);
   if (!got.ok) throw new Error('XLB_DB_READ_UNAVAILABLE');
-  return preOpenAuditClassify_(got.rows);
+  var cls = preOpenAuditClassify_(got.rows);
+  // v209（Todd 2026-12-23 確認）：Daily Check 不再自行讀打卡重算早晚班人數比對；
+  //   只回傳資料庫 pre_opening_audit_results 的列（Audit Bot 每日 16:15 CST 寫入 morning_shift_count／evening_shift_count 與更新的「整體」列）。
+  return cls;
 }
 
 /** 給 audit_request 用的紀錄（Mac /preopen/list 的一列）。preOpen:true → buildAuditRequestPayload_ 走 Audit Bot 的開店前規格。 */
@@ -3010,6 +3885,7 @@ function preOpenAuditRecFromRow_(row) {
  * 會等 Audit Bot 回應（可能很久），但使用者不用等：前端不顯示、不阻擋。去重沿用 XLB 的 claim（CacheService）＋Mac 已有稽核列＋10 分鐘 reportKey 冷卻。
  */
 function sendPreOpenAuditRequest(token, submissionId) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
@@ -3056,6 +3932,7 @@ function ymdAddDays_(ymd, n) {
 }
 
 function getPreOpenAuditList(token, store, startDate, endDate) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var session = loadSession_(token);
   if (!session) return fail_('NO_SESSION');
   var denied = denyUnlessHomeItem_(session, 'restaurant_audit');
@@ -3134,6 +4011,8 @@ function readPreOpenAuditList_(store, startDate, endDate) {
     rec.auditState = c.state;
     rec.audited = isTerminalAuditState_(c.state);
     rec.auditOverall = c.overall || null;
+    rec.auditZoneSummary = c.zoneSummary || [];   // v197：各區平均分
+    rec.auditPhotoAvg = null;   // v201：不再提供照片平均當整體分（整體分只讀資料庫「整體」列）
     rec.auditPhotoCount = c.itemCount || c.photoCount || 0;
     rec.auditItemCount = rec.auditPhotoCount;
     if (c.state === 'none') {   // 剛送出、Audit Bot 還沒寫任何列 → 顯示「稽核中」
@@ -3248,10 +4127,11 @@ function preOpenNotesZh_(note) {
 
 /** v100：開店前檢查第 10 項的翻譯預覽。中文／西文 → 英文；英文 → 中文。回 { ok, original, lang, en, zh, failed }。 */
 function translatePreOpenNote(token, text) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
-    var denied = denyUnlessHomeItem_(session, PRE_OPEN_CHECK_TYPE);
+    var denied = denyUnlessAnyHomeItem_(session, [PRE_OPEN_CHECK_TYPE, PRE_CLOSE_HOME_ITEM]);
     if (denied) return denied;
     var note = bilingualNote_(text);
     var zh = preOpenNotesZh_(note);
@@ -3367,12 +4247,13 @@ function listXlbNightChecks(token, opts) {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
     var role = sessionRoleV54_(session);
-    if (permLoadedV110_(session) ? !permWeightAllowsV110_(session, 'xlb_recent') : !featureAllowedV54_('xlb_recent', role)) return fail_('FORBIDDEN', '無權使用此功能');   // v110
+    if (permLoadedV110_(session) ? !permWeightAllowsV110_(session, 'xlb_recent') : (permIsSupervisorV156_(session) || !featureAllowedV54_('xlb_recent', role))) return fail_('FORBIDDEN', '無權使用此功能');   // v110；v156：權重表讀不到 → 主管拒絕
     if (!permWeightAllowsV110_(session, 'xlb_recent')) return fail_('FORBIDDEN', '無權使用此功能');   // v110
     opts = opts || {};
     var limit = Math.max(1, Math.min(100, parseInt(opts.limit, 10) || 30));
-    var homeStore = role === 'owner' ? null : (findStore_(session.storeId || resolveSessionStoreId_(session) || '') || null);
+    var homeStore = v158Unrestricted_(session) ? null : (findStore_(v158BoundStoreId_(session)) || null);   // v158：依帳號綁定店
     var filterStore = findStore_(opts.storeId || '') || homeStore;
+    if (homeStore) filterStore = homeStore;
     // v83：只讀 Mac Postgres（最新在前）。
     var q = { limit: limit };
     if (filterStore) q.store_names = xlbStoreNames_(filterStore);
@@ -3505,6 +4386,7 @@ function attachAuditFlagsFromTab_(rows, tabName) {
 }
 
 function getXlbNightAuditList(token, store, startDate, endDate) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var session = loadSession_(token);
   if (!session) return fail_('NO_SESSION');
   var denied = denyUnlessHomeItem_(session, 'restaurant_audit');
@@ -3646,6 +4528,7 @@ function xlbNightPhotoLinksFromRow_(headers, displayRow) {
 }
 
 function getNightlyClosingAuditList(token, store, startDate, endDate) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var session = loadSession_(token);
   if (!session) return fail_('NO_SESSION');
   var denied = denyUnlessHomeItem_(session, 'restaurant_audit');
@@ -3824,6 +4707,7 @@ function checkRecordSortKey_(rec) {
  * 日期預設為 America/Chicago 今天往回 7 天（含今天）。最新在前，預設 50 筆、最多 200 筆。
  */
 function listCheckRecords(token, opts) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
@@ -3843,11 +4727,11 @@ function listCheckRecords(token, opts) {
     var requested = findStore_(opts.storeId || opts.store || '');
     var homeStore = findStore_(session.storeId || resolveSessionStoreId_(session) || '');
     var filterStore = null;
-    if (role === 'owner' || dcReqTest_()) {   // v70：有效 testToken → 可選店
+    if (v158Unrestricted_(session) || dcReqTest_()) {   // v158：依 dc_accounts.store_id 綁定判斷（不看角色）；v70：有效 testToken → 可選店
       filterStore = requested || null;
     } else {
-      if (!homeStore) return fail_('STORE_REQUIRED');
-      filterStore = homeStore;
+      filterStore = findStore_(v158BoundStoreId_(session)) || homeStore;
+      if (!filterStore) return fail_('STORE_REQUIRED');
     }
     var tabName = type === XLB_NIGHT_CHECK_TYPE ? XLB_NIGHT_TAB_NAME : DB_TAB_NAME;
     var tab;
@@ -3925,6 +4809,7 @@ function listCheckRecords(token, opts) {
  * 權限與 listCheckRecords 相同。
  */
 function getCollectionReport(token, opts) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
@@ -3946,7 +4831,7 @@ function getCollectionReport(token, opts) {
       filterStore = homeStore;
     }
     var sid = filterStore.id;
-    if (sid !== 'plano' && sid !== 'lewisville' && sid !== 'fortworth') return fail_('STORE_REQUIRED');
+    if (!v155IsKnownStoreId_(sid)) return fail_('STORE_REQUIRED');   // v155：open 店或舊資料店
     var dayRows = [];
     var nightRows = [];
     var nightError = '';   // v83
@@ -4531,7 +5416,10 @@ function verifyLoginMac_(accountId, password, tm) {
   if (!rr.ok) Logger.log('login result not recorded: %s', rr.error);   // 密碼正確但記錄失敗：仍讓他登入（只影響 last_login_at）
   return { ok: true, account: { account_id: String(a.account_id), display_name: String(a.display_name || ''), role: String(a.role || ''),
     must_change: a.must_change === true, store_id: String(a.store_id || ''),
-    role_weight: (a.role_weight === undefined ? null : a.role_weight) } };   // v110b：dc_accounts.role_weight
+    role_weight: (a.role_weight === undefined ? null : a.role_weight),   // v110b：dc_accounts.role_weight
+    exception_pages: (a.exception_pages === undefined || a.exception_pages === null) ? '' : String(a.exception_pages),
+    department: (a.department === undefined || a.department === null) ? '' : String(a.department),
+    offsite_exempt: (a.offsite_exempt === undefined ? undefined : a.offsite_exempt) } };   // v211：dc_accounts.offsite_exempt（舊版 Mac 沒回 → undefined）   // v166：dc_accounts.exception_pages；v167c：dc_accounts.department（Mac /auth/lookup 已回傳）
 }
 
 /**
@@ -4952,13 +5840,14 @@ function resolveListStoreKey_(store) {
 }
 
 function findStore_(idOrName) {
+  try { v155SyncStores_(); } catch (e155) {}   // v155
   var key = String(idOrName || '').trim();
   if (!key) return null;
   for (var i = 0; i < STORES.length; i++) {
     var s = STORES[i];
     if (s.id === key || s.name === key || s.shortName === key) return s;
   }
-  return null;
+  return v155FindInactiveStore_(key);   // v155：舊資料的店（coming_soon／closed）仍可查到名稱，但不在任何選單
 }
 
 function makeSessionToken_() {
@@ -5034,6 +5923,7 @@ var AUDIT_RESULTS_LIMIT_DEFAULT = 50;
  * 絕不寫入試算表、不建立分頁、不改標題列。
  */
 function getAuditResults(token, store, limit) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var session = loadSession_(token);
   if (!session) return fail_('NO_SESSION');
   var denied = denyUnlessHomeItem_(session, 'audit_results');
@@ -5237,6 +6127,7 @@ var OPENING_CHECK_REPORT_ITEMS = [
  * 絕不寫入、不呼叫 ensureOpeningChecksHeaders_、不改標題列。
  */
 function getOpeningCheckList(token, store, startDate, endDate) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var session = loadSession_(token);
   if (!session) return fail_('NO_SESSION');
   var denied = denyUnlessHomeItem_(session, 'restaurant_audit');
@@ -5669,7 +6560,9 @@ function auditResultsColIndex_(headers) {
     resultEn: auditHeaderIndex_(headers, 'audit_result_en'),   // v104
     resultEs: auditHeaderIndex_(headers, 'audit_result_es'),
     reasonEn: auditHeaderIndex_(headers, 'reason_en'),
-    reasonEs: auditHeaderIndex_(headers, 'reason_es')
+    reasonEs: auditHeaderIndex_(headers, 'reason_es'),
+    zone: auditHeaderIndex_(headers, '區域'),   // v197
+    photoField: auditHeaderIndex_(headers, 'photo_field')   // v206：照片專屬欄位（例如 soda_ice_photo1）
   };
 }
 
@@ -5729,6 +6622,8 @@ function mapAuditResultRow_(row, displayRow, idx) {
     scoreText: auditScoreField_(row, displayRow, idx.score).text,
     preScreen: (idx.preScreen >= 0) ? auditCellText_(row, idx.preScreen) : '',
     itemCode: (idx.itemCode >= 0) ? auditCellText_(row, idx.itemCode) : '',
+    photoField: (idx.photoField >= 0) ? auditCellText_(row, idx.photoField) : '',   // v206
+    zone: (idx.zone >= 0) ? auditCellText_(row, idx.zone) : '',   // v197
     submissionId: (idx.submissionId >= 0) ? auditCellText_(row, idx.submissionId) : '',
     isTest: auditReasonIsTest_(reason),
     flaggedPending: (function () {
@@ -5937,8 +6832,14 @@ function attachOpeningCheckAuditFlags_(rows) {
  * state: none | running | done | failed | legacy_done
  */
 function getAuditStatusForReport(token, reportKey, checkType) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var session = loadSession_(token);
   if (!session) return fail_('NO_SESSION');
+  { var o211s = v211OnsiteDenied_(session, 'restaurant_audit'); if (o211s) return o211s; }   // v211：餐館 Audit 明細／觸發
+  if (String(checkType || '').trim() === CLOSING_AUDIT_KIND_V162) {   // v163：002-16 權重 999
+    var deniedCa163 = denyUnlessClosingAuditV163_(token, session);
+    if (deniedCa163) return deniedCa163;
+  }
   var parsed = parseAuditReportKey_(reportKey);
   var statusTab = auditResultsTabForCheckType_(checkType);
   if (!parsed) {
@@ -5960,8 +6861,16 @@ function getAuditStatusForReport(token, reportKey, checkType) {
       try { classified = xlbAuditStatusPg_(parsed); } catch (eX) { return fail_('XLB_DB_READ_UNAVAILABLE'); }   // v83
     } else if (kind96 === INNER_KITCHEN_CHECK_TYPE) {
       try { classified = innerKitchenAuditStatusPg_(parsed); } catch (eK) { return fail_('XLB_DB_READ_UNAVAILABLE'); }   // v93
+    } else if (kind96 === INNER_KITCHEN_OTHER_CHECK_TYPE) {
+      try { classified = innerKitchenOtherAuditStatusPg_(parsed); } catch (eKO) { return fail_('XLB_DB_READ_UNAVAILABLE'); }   // v135
+    } else if (kind96 === XLB_DEPT_NIGHT_CHECK_TYPE) {
+      try { classified = xlbDeptNightAuditStatusPg_(parsed); } catch (eXD) { return fail_('XLB_DB_READ_UNAVAILABLE'); }   // v190
     } else if (kind96 === PRE_OPEN_CHECK_TYPE) {
       try { classified = preOpenAuditStatusPg_(parsed); } catch (eP) { return fail_('XLB_DB_READ_UNAVAILABLE'); }   // v99
+    } else if (kind96 === PRE_CLOSE_CHECK_TYPE) {
+      try { classified = preCloseAuditStatusPg_(parsed); } catch (ePC) { return fail_('XLB_DB_READ_UNAVAILABLE'); }   // v203
+    } else if (kind96 === CLOSING_AUDIT_KIND_V162) {
+      try { classified = closingAuditStatusV162_(parsed); } catch (eC162) { return fail_('DAILY_DB_READ_UNAVAILABLE'); }   // v162
     } else if (kind96 === '' || kind96 === 'opening' || kind96 === 'morning' || kind96 === 'evening') {
       classified = openingAuditStatusForPoll_(parsed);   // v96：先用 submission_id 直接讀 /audit/opening_list（含測試列），沒有才走原本合併表
     } else {
@@ -5981,7 +6890,9 @@ function getAuditStatusForReport(token, reportKey, checkType) {
       itemCount: classified.itemCount || classified.photoCount || 0,
       reportKey: parsed.reportKey,
       sheetRow: parsed.row,
-      submittedAt: parsed.submitted
+      submittedAt: parsed.submitted,
+      closingCategories: classified.closingCategories || undefined,   // v162：晚上結帳稽核 6 大類
+      closingAuditItems: classified.closingAuditItems || undefined
     };
   } catch (err) {
     Logger.log('getAuditStatusForReport error: %s', errMsg_(err));
@@ -6025,14 +6936,21 @@ function findAuditStatusInTab_(tabName, sheetRow, submittedAt) {
  * 同一 reportKey 10 分鐘內不重送（CacheService）。進行中亦不重送。不寫入任何分頁。
  */
 function triggerAuditForReport(token, reportKey, checkType) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var session = loadSession_(token);
   if (!session) return fail_('NO_SESSION');
+  { var o211s = v211OnsiteDenied_(session, 'restaurant_audit'); if (o211s) return o211s; }   // v211：餐館 Audit 明細／觸發
   var parsed = parseAuditReportKey_(reportKey);
   if (!parsed) return { ok: false, reason: '無效的報告編號' };
   var kind = String(checkType || '').trim();
+  if (kind === CLOSING_AUDIT_KIND_V162) {
+    var deniedCa163 = denyUnlessClosingAuditV163_(token, session);   // v163：002-16 權重 999
+    if (deniedCa163) return deniedCa163;
+    return triggerClosingAuditV162_(session, parsed);   // v162：晚上結帳稽核（手動觸發）
+  }
 
   try {
-    var current = kind === XLB_NIGHT_CHECK_TYPE ? xlbAuditStatusPg_(parsed) : (kind === INNER_KITCHEN_CHECK_TYPE ? innerKitchenAuditStatusPg_(parsed) : (kind === PRE_OPEN_CHECK_TYPE ? preOpenAuditStatusPg_(parsed) : ((kind === '' || kind === 'opening' || kind === 'morning' || kind === 'evening') ? openingAuditStatusForPoll_(parsed) : findAuditStatusForReport_(parsed.row, parsed.submitted))));   // v83／v93／v96／v99
+    var current = kind === XLB_NIGHT_CHECK_TYPE ? xlbAuditStatusPg_(parsed) : (kind === INNER_KITCHEN_CHECK_TYPE ? innerKitchenAuditStatusPg_(parsed) : (kind === INNER_KITCHEN_OTHER_CHECK_TYPE ? innerKitchenOtherAuditStatusPg_(parsed) : (kind === XLB_DEPT_NIGHT_CHECK_TYPE ? xlbDeptNightAuditStatusPg_(parsed) : (kind === PRE_OPEN_CHECK_TYPE ? preOpenAuditStatusPg_(parsed) : (kind === PRE_CLOSE_CHECK_TYPE ? preCloseAuditStatusPg_(parsed) : ((kind === '' || kind === 'opening' || kind === 'morning' || kind === 'evening') ? openingAuditStatusForPoll_(parsed) : findAuditStatusForReport_(parsed.row, parsed.submitted)))))));   // v83／v93／v96／v99／v203
     if (current && current.state !== 'none' && current.state !== 'running') {   // v97：已有稽核結果 → 不再重送 audit_request，直接回結果（頁面顯示 OK 或 失敗）
       var oc97 = auditOutcomeV97_(current);
       return { ok: true, triggered: false, state: current.state, auditOutcome: oc97.outcome, auditOutcomeReason: oc97.reason, auditOutcomeReasonEn: oc97.reasonEn, auditOutcomeReasonEs: oc97.reasonEs, overall: current.overall || null,   /* v104 */
@@ -6060,8 +6978,14 @@ function triggerAuditForReport(token, reportKey, checkType) {
     try { rec = lookupXlbNightForAudit_(parsed); } catch (eX) { return fail_('XLB_DB_READ_UNAVAILABLE'); }   // v83
   } else if (kind === INNER_KITCHEN_CHECK_TYPE) {
     try { var ikRow = innerKitchenFindByReport_(parsed); rec = ikRow ? innerKitchenAuditRecFromRow_(ikRow) : null; } catch (eI) { return fail_('XLB_DB_READ_UNAVAILABLE'); }   // v93
+  } else if (kind === INNER_KITCHEN_OTHER_CHECK_TYPE) {
+    try { var ikoRow = innerKitchenOtherFindByReport_(parsed); rec = ikoRow ? innerKitchenOtherAuditRecFromRow_(ikoRow) : null; } catch (eIO) { return fail_('XLB_DB_READ_UNAVAILABLE'); }   // v135
+  } else if (kind === XLB_DEPT_NIGHT_CHECK_TYPE) {
+    try { var xdnRow = xlbDeptNightFindByReport_(parsed); rec = xdnRow ? xlbDeptNightAuditRecFromRow_(xdnRow) : null; } catch (eXD2) { return fail_('XLB_DB_READ_UNAVAILABLE'); }   // v190
   } else if (kind === PRE_OPEN_CHECK_TYPE) {
     try { var poRow = preOpenFindByReport_(parsed); rec = poRow ? preOpenAuditRecFromRow_(poRow) : null; } catch (eO) { return fail_('XLB_DB_READ_UNAVAILABLE'); }   // v99
+  } else if (kind === PRE_CLOSE_CHECK_TYPE) {
+    try { var pcRow = preCloseFindByReport_(parsed); rec = pcRow ? preCloseAuditRecFromRow_(pcRow) : null; } catch (ePC2) { return fail_('XLB_DB_READ_UNAVAILABLE'); }   // v203
   } else {
     try { rec = lookupOpeningCheckForAudit_(parsed); } catch (eD) { return fail_('DAILY_DB_READ_UNAVAILABLE'); }   // v86
     if (rec) { var dmeta = dailyPgRowMeta_('opening', rec.sheetRow); rec.dailyStorage = true; rec.dailySubmissionId = dmeta.submissionId; rec.dailyAppVersion = dmeta.appVersion; }
@@ -6148,6 +7072,19 @@ function buildAuditRequestPayload_(rec, reportKey, hookKey) {
   if (rec.preOpen) {   // v99：開店前檢查（check_type pre_opening，Mac 表 pre_opening_checks；照內廚房規格）
     return { type: 'audit_request', check_type: PRE_OPEN_MAC_CHECK_TYPE, sheet: 'pre_opening_checks', submission_id: String(rec.submissionId || ''), row_no: rec.sheetRow,
       store: rec.store, checker: rec.checker, submitted_at: rec.submittedAt, app_version: String(rec.appVersion || ''), key: hookKey };
+  }
+  if (rec.preClose) {   // v203：關店前檢查（check_type pre_closing，Mac 表 pre_closing_checks；規格同開店前檢查）
+    return { type: 'audit_request', check_type: PRE_CLOSE_MAC_CHECK_TYPE, sheet: 'pre_closing_checks', submission_id: String(rec.submissionId || ''), row_no: rec.sheetRow,
+      store: rec.store, checker: rec.checker, submitted_at: rec.submittedAt, app_version: String(rec.appVersion || ''), key: hookKey };
+  }
+  if (rec.innerKitchenOther) {   // v135：內廚房（其他）衛生檢查，規格同內廚房
+    return { type: 'audit_request', check_type: 'inner_kitchen_other', sheet: 'inner_kitchen_other_checks', submission_id: String(rec.submissionId || ''), row_no: rec.sheetRow,
+      store: rec.store, checker: rec.checker, submitted_at: rec.submittedAt, app_version: String(rec.appVersion || ''), key: hookKey };
+  }
+  if (rec.xlbDeptNight) {   // v190：小籠包部夜間衛生檢查，規格同內廚房；Audit Bot 用 POST /xlb-dept/audit_write 寫結果
+    return { type: 'audit_request', check_type: 'xlb_dept_night', check_name: XLB_DEPT_NIGHT_CHECK_NAME, sheet: 'xlb_dept_night_checks', submission_id: String(rec.submissionId || ''), row_no: rec.sheetRow,
+      store: rec.store, checker: rec.checker, submitted_at: rec.submittedAt, app_version: String(rec.appVersion || ''), storage: 'postgres',
+      results_read: '/xlb-dept/list', results_write: '/xlb-dept/audit_write', key: hookKey };
   }
   if (rec.innerKitchen) {   // v93：Audit Bot 的內廚房規格（12/10）
     return { type: 'audit_request', check_type: 'inner_kitchen_night', sheet: 'inner_kitchen_checks', submission_id: String(rec.submissionId || ''), row_no: rec.sheetRow,
@@ -6640,6 +7577,7 @@ function groupWeeklyReportPack_(pack) {
 }
 
 function weeklyStorePlaceholders_() {
+  try { v155SyncStores_(); } catch (e155) {}   // v155
   var out = [];
   for (var i = 0; i < STORES.length; i++) {
     var s = STORES[i];
@@ -6947,6 +7885,7 @@ function resolveSessionStoreId_(session) {
  */
 function dashboardStoreScope_(session) {
   var role = sessionRoleV54_(session);
+  if (v158Unrestricted_(session)) return { all: true, role: role, storeId: '', store: '', assigned: true };   // v158：依 dc_accounts.store_id 綁定（multiple／空白＝全部店），不看角色名稱
   if (role === 'owner' || dcReqTest_()) return { all: true, role: role, storeId: '', store: '', assigned: true };   // v70：有效 testToken → 三間店都可選
   var id = resolveSessionStoreId_(session);
   var store = id ? findStore_(id) : null;
@@ -7123,6 +8062,7 @@ function collectCompletedAuditScores_(scope) {
 }
 
 function allowedDashboardStores_(scope) {
+  try { v155SyncStores_(); } catch (e155) {}   // v155
   if (!scope || scope.all) return STORES.slice();
   if (!scope.assigned) return [];
   var found = findStore_(scope.storeId);
@@ -7290,7 +8230,12 @@ function requireAuditResultsAccess_(token) {
   if (!session) return fail_('NO_SESSION');
   // owner／manager：home-item allowlist 含 audit_results 或 restaurant_audit。
   // supervisor／user：兩者皆無，會被拒絕。
-  if (canOpenHomeItem_(session, 'audit_results') || canOpenHomeItem_(session, 'restaurant_audit')) return session;
+  if (canOpenHomeItem_(session, 'audit_results')) return session;
+  if (canOpenHomeItem_(session, 'restaurant_audit')) {   // v211
+    var o211r = v211OnsiteDenied_(session, 'restaurant_audit');
+    if (o211r) return o211r;
+    return session;
+  }
   var denied = denyUnlessHomeItem_(session, 'audit_results');
   if (denied) return denied;
   return session;
@@ -7298,7 +8243,7 @@ function requireAuditResultsAccess_(token) {
 
 function isAllowedVerdictStore_(storeVal) {
   var obj = findStore_(storeVal);
-  return !!(obj && (obj.id === 'plano' || obj.id === 'lewisville' || obj.id === 'fortworth'));
+  return !!(obj && obj.id && v155IsKnownStoreId_(obj.id));   // v155
 }
 
 function verdictStoreFilter_(store) {
@@ -7556,6 +8501,7 @@ function readOpeningCheckDetailRow_(sheetRow) {
  * 成功：{ok:true, report:{...}}
  */
 function getOpeningCheckDetail(token, row) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var session = requireAuditResultsAccess_(token);
   if (!session || session.ok === false) return session;
   var lock = LockService.getScriptLock();
@@ -7599,6 +8545,7 @@ function ensureAuditVerdictHeaders_(sh) {
  * 再判定時覆寫同一列的三個新欄，不動 A–N 既有值與格式。
  */
 function setManagerVerdict(token, row, verdict) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var session = requireAuditResultsAccess_(token);
   if (!session || session.ok === false) return session;
   var want = normalizeManagerVerdict_(verdict);
@@ -7771,6 +8718,7 @@ function claimOpeningCheckReviewLocked_(session, report) {
  * 成功：{ok:true, released:true|false}
  */
 function releaseOpeningCheckReview(token, row) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var session = requireAuditResultsAccess_(token);
   if (!session || session.ok === false) return session;
   var sheetRow = parseInt(row, 10);
@@ -7903,6 +8851,7 @@ function collectXlbNightPhotoIds_(sheetRow) {
 }
 
 function getPhotoDataUrl(token, fileIdOrUrl, row, photoKey, size, checkType) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var session = requireAuditResultsAccess_(token);
   if (!session || session.ok === false) return session;
   var sheetRow = parseInt(row, 10);
@@ -7918,8 +8867,16 @@ function getPhotoDataUrl(token, fileIdOrUrl, row, photoKey, size, checkType) {
     } else if (String(checkType || '') === INNER_KITCHEN_CHECK_TYPE) {
       allowed = collectInnerKitchenPhotoIds_(sheetRow);   // v93
       if (!allowed) return fail_('BAD_REQUEST', '找不到這份檢查紀錄');
+    } else if (String(checkType || '') === INNER_KITCHEN_OTHER_CHECK_TYPE) {
+      allowed = collectInnerKitchenOtherPhotoIds_(sheetRow);   // v135
+    } else if (String(checkType || '') === XLB_DEPT_NIGHT_CHECK_TYPE) {
+      allowed = collectXlbDeptNightPhotoIds_(sheetRow);   // v190
+      if (!allowed) return fail_('BAD_REQUEST', '找不到這份檢查紀錄');
     } else if (String(checkType || '') === PRE_OPEN_CHECK_TYPE) {
       allowed = collectPreOpenPhotoIds_(sheetRow);   // v99
+      if (!allowed) return fail_('BAD_REQUEST', '找不到這份檢查紀錄');
+    } else if (String(checkType || '') === PRE_CLOSE_CHECK_TYPE) {
+      allowed = collectPreClosePhotoIds_(sheetRow);   // v203
       if (!allowed) return fail_('BAD_REQUEST', '找不到這份檢查紀錄');
     } else {
       var report = readOpeningCheckDetailRow_(sheetRow);
@@ -7964,7 +8921,7 @@ var SERVER_ROSTER_DAILY_TAB_NAME = 'server_roster_daily';
 var SERVER_ROSTER_MANUAL_SOURCE = 'manual v32a';
 var SERVER_ROSTER_DAILY_HEADERS = ['日期', '店別分組', 'POS帳號', '開單數', '跨店', '資料來源', '讀取時間', '備註'];
 var SERVER_TIPS_TAB_NAME = 'server_tips';
-var NIGHTLY_CLOSING_MAX_SERVERS = 10;
+var NIGHTLY_CLOSING_MAX_SERVERS = 14;
 /** server_tips 表頭。新分頁依此建立；既有分頁只把缺漏欄附加在列尾，不刪不搬。 */
 var SERVER_TIPS_HEADERS = [
   '日期', '店名', '服務生姓名', '全天/半天', '金額', 'submission_id', '送出時間', '上傳人'
@@ -7987,7 +8944,7 @@ var NIGHTLY_CLOSING_HEADERS = [
   '上傳人簽名',
   '# of Voided Items', 'Voided Item Amount',
   'POS&Other', 'Online Order',   // v69：Credit Tips 拆成兩格（只附加在列尾）
-  'Cash Tips 2'                  // v69：服務生直接收到、不在 POS／PDF 的現金小費（手動填，不計入小費合計）
+  'Cash Tips 2'                  // v69：服務生直接收到、不在 POS／PDF 的現金小費（手動填；v174 起計入小費合計）
 ];
 /** New header first, then older names still found on live / earlier sheets. */
 var NIGHTLY_CLOSING_HEADER_ALIASES = {
@@ -8013,9 +8970,17 @@ function nightlyMoney2_(n) {
   return Math.round(x * 100) / 100;
 }
 
-/** v69：小費合計的公式只在這一個地方（目前＝Cash Tips＋Credit Tips；Cash Tips 2 不計入，Todd 12/6 23:15）。 */
-function nightlyTipsTotal_(cashTips, ccTips) {
-  return (cashTips != null && ccTips != null) ? nightlyMoney2_(cashTips + ccTips) : null;
+/** v174（Todd 2026-12-20 21:17 CST）：小費合計＝Cash Tips＋Cash Tips 2＋Credit Tips。Cash Tips 或 Credit Tips 缺 → null；Cash Tips 2 空白 → 當 0。 */
+function nightlyTipsTotal_(cashTips, ccTips, cashTips2) {
+  return (cashTips != null && ccTips != null) ? nightlyMoney2_(cashTips + (cashTips2 == null ? 0 : cashTips2) + ccTips) : null;
+}
+
+/** v174：Online Order 扣 4% 後 × 50% 給 Busser／FoodRunner（$100 → $96.00 → $48.00）；Online 空白／舊報表 → 0。 */
+function nightlyOnlineSupport_(onlineTips) {
+  var o = (onlineTips == null) ? 0 : Number(onlineTips);
+  if (!isFinite(o)) o = 0;
+  var afterFee = nightlyMoney2_(o - nightlyMoney2_(o * 0.04));
+  return nightlyMoney2_(afterFee * 0.50);
 }
 
 /** v69：Credit Tips ＝ POS&Other ＋ Online Order（任一格有值就算；只有舊報表沒有這兩行時才回 null，Credit Tips 維持原本的值）。 */
@@ -8025,6 +8990,50 @@ function nightlyCreditTipsFromSplit_(pos, online) {
   return nightlyMoney2_((a || 0) + (b || 0));
 }
 
+/** v176：Credit card fee ＝ round2(round2(Dine-in Credit Tips × 4%) ＋ round2(Online + To Go Tips × 4%))；Dine-in 為 null（Credit Tips 未讀到）→ null。 */
+function nightlyCardFeeV176_(dineInCcTips, onlineToGoTips) {
+  if (dineInCcTips == null) return null;
+  var otg = (onlineToGoTips == null) ? 0 : Number(onlineToGoTips);
+  return nightlyMoney2_(nightlyMoney2_(Number(dineInCcTips) * 0.04) + nightlyMoney2_(otg * 0.04));
+}
+
+/** v176：計算式 1 ＝ Dine-in Credit Tips（扣 4% 後）＋ 收銀員手填 Cash Tips（空白 → 0）；Dine-in 扣 4% 後為 null → null。 */
+function nightlyFormula1Of_(dineInCcAfterFee, cashierCashTips) {
+  if (dineInCcAfterFee == null) return null;
+  var c = (cashierCashTips == null) ? 0 : Number(cashierCashTips);
+  return nightlyMoney2_(Number(dineInCcAfterFee) + c);
+}
+
+/** v176：計算式 2 ＝ 計算式 1 ＋ Online + To Go Tips（扣 4% 後）－ Support staff 小費（10%）；計算式 1 為 null → null。 */
+function nightlyFormula2Of_(formula1, onlineToGoAfterFee, formula1Support) {
+  if (formula1 == null) return null;
+  var o = (onlineToGoAfterFee == null) ? 0 : Number(onlineToGoAfterFee);
+  var s = (formula1Support == null) ? 0 : Number(formula1Support);
+  return nightlyMoney2_(Number(formula1) + o - s);
+}
+
+/** v177：分潤總和 ＝ round2(Dine-in Credit Tips（扣 4% 手續費後）＋ Waiter 分 To Go － Support staff 小費（10%）)；Dine-in 扣 4% 後為 null → null。 */
+/** v178（Todd 2026-12-20 23:26 CST）：S. 每人金額 ＝ round2(Q. 分潤總和 ÷ Server 人數)；分潤總和待補或人數 < 1 → null（畫面顯示待補，不除以 0）。 */
+function nightlyPerPersonV178_(tipSplitTotal, serverCount) {
+  var n = Number(serverCount);
+  if (tipSplitTotal == null || String(tipSplitTotal).trim() === '' || !isFinite(Number(tipSplitTotal))) return null;
+  if (!isFinite(n) || n < 1) return null;
+  return nightlyMoney2_(Number(tipSplitTotal) / n);
+}
+
+function nightlyTipSplitTotalV177_(dineInCcAfterFee, waiterToGoShare, formula1Support) {
+  if (dineInCcAfterFee == null || !isFinite(Number(dineInCcAfterFee))) return null;
+  var w = (waiterToGoShare == null || !isFinite(Number(waiterToGoShare))) ? 0 : Number(waiterToGoShare);
+  var s = (formula1Support == null || !isFinite(Number(formula1Support))) ? 0 : Number(formula1Support);
+  return nightlyMoney2_(Number(dineInCcAfterFee) + w - s);
+}
+
+/** v176：Waiter 分 To Go ＝ Online + To Go Tips（扣 4% 後）× 50%；空白 → 0。 */
+function nightlyWaiterToGoShareOf_(onlineToGoAfterFee) {
+  var o = (onlineToGoAfterFee == null || !isFinite(Number(onlineToGoAfterFee))) ? 0 : Number(onlineToGoAfterFee);
+  return nightlyMoney2_(o * 0.50);
+}
+
 function computeNightlyClosingFigures_(input) {
   input = input || {};
   var cashTips = nightlyOcrNumberOrNull_(input.cashTips);
@@ -8032,28 +9041,52 @@ function computeNightlyClosingFigures_(input) {
   var ccTipsPos = nightlyOcrNumberOrNull_(input.ccTipsPos);
   var ccTipsOnline = nightlyOcrNumberOrNull_(input.ccTipsOnline);
   var ccSplit = nightlyCreditTipsFromSplit_(ccTipsPos, ccTipsOnline);
-  if (ccSplit != null) ccTips = ccSplit;   // 伺服端自己重算，不採信前端送來的 ccTips
+  // v180（Todd 2026-12-20 23:48 CST）：Credit Tips ＝ 報表 Total Tips，不再用 POS&Other＋Online Order 覆寫
   var cashTips2 = nightlyOcrNumberOrNull_(input.cashTips2);
+  var onlineToGoTips = nightlyOcrNumberOrNull_(input.onlineToGoTips);   // v174：Online + To Go Tips（收銀手動填）
   var tipReady = (cashTips != null && ccTips != null);
-  var total = nightlyTipsTotal_(cashTips, ccTips);
+  var total = nightlyTipsTotal_(cashTips, ccTips, cashTips2);   // v174：含 Cash Tips 2
   var support = tipReady ? nightlyMoney2_(total * 0.10) : null;
-  var fee = (ccTips != null) ? nightlyMoney2_(ccTips * 0.04) : null; // 手續費只依信用卡小費，不以小費合計
-  var net = (tipReady && support != null && fee != null) ? nightlyMoney2_(total - support - fee) : null;
+  // v176：fee 於下方依 Dine-in Credit Tips × 4% ＋ Online + To Go Tips × 4% 計算
+  var onlineSupport = tipReady ? nightlyOnlineSupport_(ccTipsOnline) : null;   // v174
+  var dineInCcTips = (ccTips != null) ? nightlyMoney2_(ccTips - (onlineToGoTips == null ? 0 : onlineToGoTips)) : null;   // v174：Dine-in Credit Tips（只回傳，不寫入資料庫欄位）
+  var cashierCashTips = nightlyOcrNumberOrNull_(input.cashierCashTips);   // v175：收銀員手填現金小費（只回傳，不進小費合計、不寫入資料庫）
+  var dineInCcAfterFee = (dineInCcTips != null) ? nightlyMoney2_(dineInCcTips * 0.96) : null;   // v175：Dine-in Credit Tips × 0.96
+  var onlineToGoAfterFee = nightlyMoney2_((onlineToGoTips == null ? 0 : onlineToGoTips) * 0.96);   // v175：Online + To Go Tips × 0.96
+  var fee = nightlyCardFeeV176_(dineInCcTips, onlineToGoTips);   // v176：Credit card fee ＝ Dine-in Credit Tips × 4% ＋ Online + To Go Tips × 4%
+  var formula1 = nightlyFormula1Of_(dineInCcAfterFee, cashierCashTips);   // v176：計算式 1
+  var formula1Support = (formula1 != null) ? nightlyMoney2_(formula1 * 0.10) : null;   // v176：Support staff 小費（10%）＝ 計算式 1 × 10%
+  var formula2 = nightlyFormula2Of_(formula1, onlineToGoAfterFee, formula1Support);   // v176：計算式 2
+  var waiterToGoShare = nightlyWaiterToGoShareOf_(onlineToGoAfterFee);   // v176：Waiter 分 To Go
+  var tipSplitTotal = nightlyTipSplitTotalV177_(dineInCcAfterFee, waiterToGoShare, formula1Support);   // v177：分潤總和
+  var net = (tipReady && support != null && fee != null && onlineSupport != null) ? nightlyMoney2_(total - support - fee - onlineSupport) : null;
   var count = parseInt(input.serverCount, 10);
   if (!isFinite(count) || count < 1) count = 0;
-  var perPerson = (net != null && count >= 1) ? nightlyMoney2_(net / count) : null;
+  var perPerson = nightlyPerPersonV178_(tipSplitTotal, count);   // v178：S. 每人金額 ＝ Q. 分潤總和 ÷ Server 人數
   var expectedCash = nightlyOcrNumberOrNull_(input.drawerCash != null ? input.drawerCash : input.expectedCash);
-  var actualCash = nightlyMoney2_(input.actualCash);
-  var overShort = (expectedCash == null) ? null : nightlyMoney2_(actualCash - expectedCash);
+  var actualMissingV182 = (input.actualCash == null || input.actualCash === '' || input.actualCash === PENDING);   // v182
+  var actualCash = actualMissingV182 ? null : nightlyMoney2_(input.actualCash);
+  var overShort = (expectedCash == null || actualCash == null) ? null : nightlyMoney2_(actualCash - expectedCash);
   return {
     cashTips: cashTips,
     ccTips: ccTips,
     ccTipsPos: ccTipsPos,
     ccTipsOnline: ccTipsOnline,
     cashTips2: cashTips2,
+    onlineToGoTips: onlineToGoTips,
+    dineInCcTips: dineInCcTips,
+    cashierCashTips: cashierCashTips,
+    dineInCcAfterFee: dineInCcAfterFee,
+    onlineToGoAfterFee: onlineToGoAfterFee,
+    formula1: formula1,
+    formula1Support: formula1Support,
+    formula2: formula2,
+    waiterToGoShare: waiterToGoShare,
+    tipSplitTotal: tipSplitTotal,
     total: total,
     support: support,
     fee: fee,
+    onlineSupport: onlineSupport,
     net: net,
     serverCount: count,
     perPerson: perPerson,
@@ -8601,6 +9634,16 @@ function tipRowStoreMatches_(store, name) {
 function tipQueryStoreScope_(session, requestedStoreId) {
   session = session || {};
   var role = sessionRoleV54_(session);
+  if (v158Unrestricted_(session) && !dcReqTest_()) {   // v158：multiple／空白綁定＝可選任一 open 店
+    var wantU = findStore_(requestedStoreId);
+    if (!wantU) return { error: '請選擇門市' };
+    return { store: wantU, role: role };
+  }
+  if (v158BoundStoreId_(session) && !dcReqTest_()) {   // v158：綁定單一店 → 只能看自家店
+    var boundT = findStore_(v158BoundStoreId_(session));
+    if (!boundT) return { error: '尚未指定門市' };
+    return { store: boundT, role: role };
+  }
   if (role === 'owner') {
     var want = findStore_(requestedStoreId);
     if (!want) return { error: '請選擇門市' };
@@ -8808,6 +9851,7 @@ function readServerTipsRecords_(sh) {
  * manager／supervisor 只用工作階段門市；owner 可選店。
  */
 function getServerTipsSummary(token, payload) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var session = loadSession_(token);
   if (!session) return fail_('NO_SESSION');
   var denied = denyUnlessHomeItem_(session, 'server_tips');
@@ -8954,16 +9998,35 @@ function nightlyMsgOver_(v) {
   return (n > 0 ? '+' : '') + n.toFixed(2);
 }
 
+function nightlyMsgMissingV184_(v) {
+  return v == null || v === '' || v === PENDING;
+}
+
+/** v184：資料庫已寫入後，通知文字組不出來也不能讓送出回 SERVER_ERROR 或漏送 webhook。 */
+function nightlyClosingMessageSafeV184_(store, dateStr, figures, checker) {
+  try {
+    return buildNightlyClosingMessage_(store, dateStr, figures, checker);
+  } catch (e) {
+    Logger.log('buildNightlyClosingMessage_ failed: %s', errMsg_(e));
+    return 'Nightly Closing 已送出\n日期：' + String(dateStr || '');
+  }
+}
+
 function buildNightlyClosingMessage_(store, dateStr, figures, checker) {
   var storeLabel = dailyCheckStoreLabel_(store);
-  return [
+  figures = figures || {};
+  var lines = [
     'Nightly Closing 已送出',
     '店別：' + storeLabel,
     '日期：' + dateStr,
     '檢查人：' + (checker || ''),
-    '實點現金：' + figures.actualCash.toFixed(2) + '／Drawer Cash：' + nightlyMsgMoney_(figures.expectedCash) + '／溢短：' + nightlyMsgOver_(figures.overShort),
-    '小費合計：' + nightlyMsgMoney_(figures.total) + '／淨額：' + nightlyMsgMoney_(figures.net) + '／每人：' + nightlyMsgMoney_(figures.perPerson) + '（' + figures.serverCount + ' 人）'
-  ].join('\n');
+    '小費合計：' + nightlyMsgMoney_(figures.total) + '／分潤總和：' + nightlyMsgMoney_(figures.tipSplitTotal) + '／每人：' + nightlyMsgMoney_(figures.perPerson) + '（' + figures.serverCount + ' 人）'
+  ];
+  // v184：v182 起 Actual counted cash／Over Short 已從畫面移除，值可能是 null；兩者都沒有就不印這一行，絕不對 null 呼叫 toFixed
+  if (!(nightlyMsgMissingV184_(figures.actualCash) && nightlyMsgMissingV184_(figures.overShort))) {
+    lines.splice(4, 0, '實點現金：' + nightlyMsgMoney_(figures.actualCash) + '／溢短：' + nightlyMsgOver_(figures.overShort));
+  }
+  return lines.join('\n');
 }
 
 /**
@@ -8974,6 +10037,7 @@ function buildNightlyClosingMessage_(store, dateStr, figures, checker) {
  * 略過 POS帳號為 待補、online、kiosklite 的列。
  */
 function getServerRoster(token, store) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
@@ -9376,6 +10440,7 @@ function nightlyAppendTestModeStatus_(status) {
  * meta: { date, storeId, kind: 'pos'|'signature'|'uploader_signature', n, serverName, source, capturedAt }
  */
 function uploadNightlyClosingFile(token, meta, dataUrl) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var reason = '';
   try {
     var session = loadSession_(token);
@@ -9481,11 +10546,11 @@ function nightlyCents_(n) {
 }
 
 /**
- * 依小費淨額與各列「全天／半天」計算分潤。
+ * 依分潤總和（v179 起；舊版為小費淨額）與各列「全天／半天」計算分潤。
  * 自動半天為全天份額的一半；手改的半天金額固定，其餘依權重重算。
  * unit = (net - 手改半天合計) / (nFull + 0.5 * nAutoHalf)；全天 = unit，自動半天 = unit/2。
  * 餘數分加在最後一位全天（若無全天則最後一位自動半天）。
- * 全為手改半天且合計不等於淨額時回未分配錯誤。
+ * 全為手改半天且合計不等於分潤總和時回未分配錯誤。
  */
 function computeNightlyServerShares_(net, rows) {
   rows = rows || [];
@@ -9530,7 +10595,7 @@ function computeNightlyServerShares_(net, rows) {
     shares.push(item);
   }
   if (nightlyCents_(halfSum) > nightlyCents_(net)) {
-    return { ok: false, error: '半天金額合計不可超過小費淨額', shares: shares, perPerson: null, halfSum: halfSum };
+    return { ok: false, error: '半天金額合計不可超過分潤總和', shares: shares, perPerson: null, halfSum: halfSum };   // v179
   }
   var pool = nightlyMoney2_(net - halfSum);
   var nFull = fullIdx.length;
@@ -9613,7 +10678,7 @@ function validateNightlyClosingShares_(net, serversIn) {
     sum = nightlyMoney2_(sum + got.amount);
   }
   if (net != null && Math.abs(sum - nightlyMoney2_(net)) > 0.01) {
-    return { error: '分潤合計須等於小費淨額' };
+    return { error: '分潤合計須等於分潤總和' };   // v179
   }
   return { ok: true, shares: computed.shares, perPerson: computed.perPerson, detail: formatNightlyShareDetail_(computed.shares) };
 }
@@ -9678,10 +10743,13 @@ function nightlyClosingEmailBody_(info) {
   var lines = [
     '五味鼎 ' + store + ' 日結單 ' + date,
     '折扣 ' + nightlyClosingEmailFmtMoney_(info.discount),
-    'Drawer Cash ' + nightlyClosingEmailFmtMoney_(info.drawerCash) + '｜實際現金 ' + nightlyClosingEmailFmtMoney_(info.actualCash) + '｜Over/Short ' + nightlyClosingEmailFmtMoney_(info.overShort),
     '信用卡批次 ' + nightlyClosingEmailFmtMoney_(info.ccBatch),
-    '小費總額 ' + nightlyClosingEmailFmtMoney_(info.tipsTotal) + '（淨額 ' + nightlyClosingEmailFmtMoney_(info.tipsNet) + '）｜服務生 ' + servers + ' 人'
+    '小費總額 ' + nightlyClosingEmailFmtMoney_(info.tipsTotal) + '（分潤總和 ' + nightlyClosingEmailFmtMoney_(info.tipSplitTotal != null ? info.tipSplitTotal : info.tipsNet) + '）｜服務生 ' + servers + ' 人'   // v179
   ];
+  // v184：Actual counted cash／Over Short 已移除；兩者都沒有就不放這一行
+  if (!(nightlyMsgMissingV184_(info.actualCash) && nightlyMsgMissingV184_(info.overShort))) {
+    lines.splice(2, 0, '實際現金 ' + nightlyClosingEmailFmtMoney_(info.actualCash) + '｜Over/Short ' + nightlyClosingEmailFmtMoney_(info.overShort));
+  }
   var shareLines = nightlyClosingEmailServerLines_(info);
   var i;
   for (i = 0; i < shareLines.length; i++) lines.push(shareLines[i]);
@@ -9735,6 +10803,7 @@ function nightlyEmailErrorMessage_(err) {
  * Success: {ok:true, sentTo}
  */
 function sendClosingEmail(token, payload) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
@@ -9762,6 +10831,7 @@ function sendClosingEmail(token, payload) {
       ccBatch: payload.ccBatch,
       tipsTotal: payload.tipsTotal,
       tipsNet: payload.tipsNet,
+      tipSplitTotal: payload.tipSplitTotal,   // v179
       serverCount: payload.serverCount,
       voidCount: payload.voidCount,
       voidAmount: payload.voidAmount,
@@ -9875,6 +10945,7 @@ function nightlyCollectDrivePdfs_(iterator, limit) {
  * Success: {ok:true, files:[{id,name,modified}], query}
  */
 function listDrivePdfs(token, query) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
@@ -11259,6 +12330,7 @@ function extractDrivePdfFromFile_(fileId, opts) {
  * method is 'pdf-native', 'ocrspace-e2' or 'ocrspace-e3'.
  */
 function extractDrivePdf(token, fileId) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
@@ -11327,7 +12399,7 @@ var DC_TEST_UNLOCK_MAX_FAILS = 5;
 var DC_TEST_UNLOCK_WINDOW_S = 3600;
 var DC_TEST_PASSCODE_PROP = 'DC_TEST_PASSCODE';
 var DC_TEST_SECRET_PROP = 'DC_TEST_SECRET';
-var DC_TEST_STORE_IDS = { plano: 1, lewisville: 1, fortworth: 1 };   // v70：Fort Worth 也能在測試模式選（Todd 12/6 23:59）
+var DC_TEST_STORE_IDS = { plano: 1, lewisville: 1 };   // v70：Fort Worth 也能在測試模式選（Todd 12/6 23:59）；v155：改由 store_codes 的 open 店決定（見 isDcTestStoreId_）
 
 /** v70：這一次 dc API 請求有沒有帶「有效」的 testToken（頂層 body.testToken，由 dcApiHandle_ 驗證後設定；每次請求開始都先歸零）。沒帶或無效＝false，所有規則照舊。 */
 var DC_REQ_TEST_ = false;
@@ -11443,7 +12515,11 @@ function validateTestToken(token) {
 }
 
 function isDcTestStoreId_(id) {
-  return !!DC_TEST_STORE_IDS[String(id || '')];
+  var k = String(id || '');
+  if (!k) return false;
+  v155SyncStores_();   // v155
+  for (var i = 0; i < STORES.length; i++) if (STORES[i].id === k) return true;
+  return false;
 }
 
 /**
@@ -11507,7 +12583,12 @@ function totalsResolveDate_(geo) {
   if (!raw) return { ok: true, testModeDate: false, date: today };
   var tm = testModeCheck_(geo);
   if (tm && tm.ok === false) return tm;
-  if (tm !== true) return { ok: true, testModeDate: false, date: today };
+  if (tm !== true) {
+    // v182（Todd 2026-12-21 00:18 CST）：一般模式也可指定「過去日期」；呼叫端只在這家店這一天還沒送出時採用，否則改回今天。
+    var lateYmd = totalsStrictYmd_(raw);
+    if (lateYmd && lateYmd < today) return { ok: true, testModeDate: false, lateDate: true, date: lateYmd };
+    return { ok: true, testModeDate: false, date: today };
+  }
   var ymd = totalsStrictYmd_(raw);
   if (!ymd) return fail_('TEST_DATE_INVALID');
   // v69（Todd 12/6 23:13）：測試模式可選過去或未來的日期（不再擋未來）；已送出報表的日期由 nightlyDateSubmitted_ 擋。
@@ -11545,6 +12626,7 @@ function nightlyDateSubmitted_(storeOrId, ymd) {
 
 /** v69：測試模式換日期／換店時，前端問「這一天這家店送出過了嗎」。只讀。payload = {testToken, storeId, date}。 */
 function checkNightlyDateSubmitted(token, payload) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
@@ -11553,7 +12635,7 @@ function checkNightlyDateSubmitted(token, payload) {
     payload = payload || {};
     var lane = nightlyClosingTestLane_({ testToken: payload.testToken });
     if (lane && lane.ok === false) return lane;
-    if (!lane || !lane.testLane) return fail_('TEST_TOKEN_INVALID');
+    // v182：一般模式也可查（補送過去日期用），只讀
     var store = findStore_(payload.storeId || payload.store);
     if (!store || !isDcTestStoreId_(store.id)) return fail_('TEST_STORE_NOT_ALLOWED');
     var ymd = totalsStrictYmd_(payload.date);
@@ -11613,6 +12695,7 @@ function totalsHaversineM_(lat1, lng1, lat2, lng2) {
  * nearestId, nearestName, distanceM, accuracyM, allowedM}。只有 matched 才有 storeId。
  */
 function totalsGpsMatch_(geo) {
+  try { v155SyncStores_(); } catch (e155) {}   // v155
   geo = (geo && typeof geo === 'object') ? geo : {};
   var lat = Number(geo.lat != null ? geo.lat : geo.latitude);
   var lng = Number(geo.lng != null ? geo.lng : geo.longitude);
@@ -12110,6 +13193,7 @@ function totalsStatusOut_(ctx, st) {
  * found 只有在今天這店的狀態是 ready 才是 true（按鈕才會亮）。
  */
 function checkTodayTotalsReport(token, geo) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var ctx = totalsPageContext_(token, geo);
     if (ctx.err) return ctx.err;
@@ -12151,6 +13235,7 @@ function checkTodayTotalsReport(token, geo) {
  * 狀態比 known 更前進（none→received、→ready）就立刻回傳；逾時回 {ok:true, found:false, timedOut:true}，頁面再掛一次新的。
  */
 function waitTotalsReportReady(token, geo) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var ctx = totalsPageContext_(token, geo);
     if (ctx.err) return ctx.err;
@@ -12191,7 +13276,39 @@ function waitTotalsReportReady(token, geo) {
  * fallback) and the same result shape, plus fileId/fileName/storeId/date/gps. The store and the file are chosen here,
  * never by the client. Refuses if the report's own store/date contradicts the GPS store/today.
  */
+/** v162（DC-213，Todd 2026-12-20 電話同意）：先讀 Mac Postgres public.menusifu_totals_reports（/totals/report_get，唯讀）；
+ *  沒有這一列、Mac 連不上或主要欄位缺 → 回 null，呼叫端照舊走 Drive PDF 解析。對應欄位與 parseMenuSifuPosReport_ 相同。 */
+function totalsFieldsFromMenusifuRow_(row) {
+  var f = emptyPosOcrFields_();
+  function n_(v) { if (v == null || v === '') return null; var x = Number(v); return isNaN(x) ? null : x; }
+  f.netSales = n_(row.net_sales);
+  f.taxAmount = n_(row.total_tax);
+  f.discountAmount = n_(row.order_discount != null ? row.order_discount : row.discount_total);
+  f.expectedCash = n_(row.expected_cash_in_drawers);
+  f.ccTips = n_(row.tips_credit_card);
+  f.cashTips = n_(row.tips_cash);
+  f.ccTipsPos = n_(row.tips_pos_and_other);
+  f.ccTipsOnline = n_(row.tips_online_order);
+  // v180：Credit Tips ＝ 報表 Total Tips；資料庫列若有總額欄位就用，沒有就維持 tips_credit_card（呼叫端再試著從 Drive PDF 讀 Total Tips）
+  f.totalTips = n_(row.total_tips != null ? row.total_tips : (row.tips_total != null ? row.tips_total : row.tips_total_amount));
+  if (f.totalTips != null) f.ccTips = f.totalTips;
+  f.voidCount = n_(row.num_void);
+  f.voidAmount = n_(row.total_void);
+  f.voidItemCount = n_(row.num_void);
+  f.voidItemAmount = n_(row.total_void);
+  return f;
+}
+
+function totalsMenusifuDbRow_(storeId, ymd) {
+  try {
+    var r = dailyMacCall_('/totals/report_get', { store_id: storeId, business_date: ymd });
+    if (r && r.ok && r.body && r.body.found === true && r.body.row && typeof r.body.row === 'object') return r.body.row;
+  } catch (e) { Logger.log('totals db read error: %s', errMsg_(e)); }
+  return null;
+}
+
 function analyzeTodayTotalsReport(token, geo) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
@@ -12218,6 +13335,29 @@ function analyzeTodayTotalsReport(token, geo) {
     if (resolved.testMode && nightlyDateSubmitted_(gps.storeId, ymd)) {   // v69
       totalsLogGps_('analyzeTodayTotalsReport', session, gps, ymd, 'date-already-submitted');
       return bad_('DATE_ALREADY_SUBMITTED', '這家店這一天已送出報表，不能再分析');
+    }
+    var dbRowV162 = totalsMenusifuDbRow_(gps.storeId, ymd);   // v162：Postgres 優先
+    if (dbRowV162) {
+      var fdb = totalsFieldsFromMenusifuRow_(dbRowV162);
+        if (fdb.totalTips == null && dbRowV162.drive_file_id) {   // v180：資料庫沒有 Total Tips → 從同一份 Drive PDF 讀 Total Tips
+          try {
+            var pdfV180 = extractDrivePdfFromFile_(String(dbRowV162.drive_file_id));
+            if (pdfV180 && pdfV180.fields && pdfV180.fields.totalTips != null) { fdb.totalTips = pdfV180.fields.totalTips; fdb.ccTips = pdfV180.fields.totalTips; }
+          } catch (eV180) { Logger.log('v180 total tips pdf read: %s', errMsg_(eV180)); }
+        }
+      if (fdb.netSales != null && fdb.ccTips != null) {   // 主要欄位齊全才採用，否則退回 Drive PDF
+        var sdet = findStore_(gps.storeId);
+        totalsLogGps_('analyzeTodayTotalsReport', session, gps, ymd, 'source=postgres menusifu_totals_reports id=' + dbRowV162.id);
+        return {
+          ok: true, fields: fdb, status: '', text: '',
+          fileId: String(dbRowV162.drive_file_id || ''), fileName: String(dbRowV162.drive_file_name || ''),
+          storeId: gps.storeId, storeName: gps.storeName, date: ymd, gps: base.gps,
+          method: 'postgres', engine: '', requestedEngine: '', fallback: null, poor: false, poorReasons: [], nextEngine: '',
+          storeDetected: gps.storeId, storeDetectedName: (sdet && (sdet.shortName || sdet.name)) || gps.storeName, storeDetectNote: '',
+          reportDate: ymd, reportDateNote: '', source: 'postgres:menusifu_totals_reports', totalsReportId: dbRowV162.id
+        };
+      }
+      totalsLogGps_('analyzeTodayTotalsReport', session, gps, ymd, 'postgres-row-incomplete -> drive pdf');
     }
     var hit = totalsFindTodayReport_(gps.storeId, ymd);
     if (!hit.found) {
@@ -12277,6 +13417,7 @@ function analyzeTodayTotalsReport(token, geo) {
 }
 
 function submitNightlyClosing(token, payload) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(30000)) return fail_('BUSY');
   var hook = null;
@@ -12296,11 +13437,17 @@ function submitNightlyClosing(token, payload) {
     var dateStr = sanitizeDate_(payload.date);
     if (!dateStr) return fail_('DATE_REQUIRED');
     // v103（Todd 12/10 電話）：只能確認／送出「當天（America/Chicago）」的 Totals Report；過去或未來日期一律拒絕（測試模式也一樣）。
-    if (dateStr !== totalsTodayYmd_()) return fail_('DATE_NOT_TODAY');
+    // v182（Todd 2026-12-21 00:18 CST）：過去日期若這家店這一天在資料庫還沒有送出的報表 → 允許補送；已送出 → 拒絕；未來日期照舊拒絕。
+    var todayV182 = totalsTodayYmd_();
+    if (dateStr > todayV182) return fail_('DATE_NOT_TODAY');
+    // v184（Todd 2026-12-22 核准）：當天也一樣，這家店這一天已經有送出的報表就不能再送（避免重按造成重複列）；沒送出過的過去日期仍可補送。
+    if (dateStr <= todayV182 && nightlyDateSubmitted_(store, dateStr)) return fail_('DATE_ALREADY_SUBMITTED');
     // v69：測試模式不能對「這家店這一天已經送出過」的日期再送（伺服端擋，前端繞不過）
     if (testLaneGot && testLaneGot.testLane && nightlyDateSubmitted_(store, dateStr)) return fail_('DATE_ALREADY_SUBMITTED');
 
-    var actualGot = nightlyRequireMoney_(payload.actualCash, 'Actual counted cash');
+    // v182：Actual counted cash 列已從畫面移除 → 沒送或空白＝待補（null）；有送仍照舊驗證
+    var actualRawV182 = String(payload.actualCash == null ? '' : payload.actualCash).trim();
+    var actualGot = (actualRawV182 === '' || actualRawV182 === PENDING) ? { value: null } : nightlyRequireMoney_(payload.actualCash, 'Actual counted cash');
     if (actualGot.error) return fail_('BAD_REQUEST', actualGot.error);
     var parsed = { actualCash: actualGot.value };
     var countGot = nightlyRequireInt_(payload.serverCount, '服務生人數', 1, NIGHTLY_CLOSING_MAX_SERVERS);
@@ -12356,17 +13503,19 @@ function submitNightlyClosing(token, payload) {
       if (editable[ek].error) return fail_('BAD_REQUEST', editable[ek].error);
       parsed[ek] = editable[ek].value;
     }
-    // v69：POS&Other／Online Order 任一格有值 → Credit Tips 由伺服端相加（前端送的 ccTips 不採信）；都沒有（舊報表）→ 維持原本的 Credit Tips
-    var ccSplitSrv = nightlyCreditTipsFromSplit_(parsed.ccTipsPos, parsed.ccTipsOnline);
-    if (ccSplitSrv != null) {
-      parsed.ccTips = ccSplitSrv;
-      var ccOcrV = ocr.fields.ccTips;
-      editable.ccTips = { value: ccSplitSrv, source: (ccOcrV != null && nightlySameMoney_(ccSplitSrv, ccOcrV)) ? 'ocr' : (ccOcrV == null ? 'typed' : 'edited') };
-    }
-    // v69：Cash Tips 2 只能手動填（不讀 PDF、不從 OCR 帶）、可空白、不計入小費合計
+    // v180（Todd 2026-12-20 23:48 CST）：Credit Tips ＝ 報表 Total Tips（前端送來的 ccTips，或 OCR 的 Total Tips），不再由 POS&Other＋Online Order 相加覆寫
+    // v69：Cash Tips 2 只能手動填（不讀 PDF、不從 OCR 帶）、可空白；v174 起空白當 0 並計入小費合計
     var ct2Got = nightlyOptionalMoneyOrPending_(payload.cashTips2, 'Cash Tips 2');
     if (ct2Got.error) return fail_('BAD_REQUEST', ct2Got.error);
     parsed.cashTips2 = ct2Got.pending ? null : ct2Got.value;
+    // v174：Online + To Go Tips 收銀手動填、可空白（當 0）；只用來算 Dine-in Credit Tips，不寫入資料庫（欄位不變，Mac server.py 不用改）
+    var otgGot = nightlyOptionalMoneyOrPending_(payload.onlineToGoTips, 'Online + To Go Tips');
+    if (otgGot.error) return fail_('BAD_REQUEST', otgGot.error);
+    parsed.onlineToGoTips = otgGot.pending ? null : otgGot.value;
+    // v175：收銀員手填 Cash Tips（Dine-in Credit Tips 下方）、可空白；僅供記錄，不進小費合計、不寫入資料庫
+    var cctGot = nightlyOptionalMoneyOrPending_(payload.cashierCashTips, 'Cash Tips');
+    if (cctGot.error) return fail_('BAD_REQUEST', cctGot.error);
+    parsed.cashierCashTips = cctGot.pending ? null : cctGot.value;
 
     var figures = computeNightlyClosingFigures_(parsed);
     var ocrStatus = buildPosOcrSubmitStatus_(ocr, editable);
@@ -12378,9 +13527,9 @@ function submitNightlyClosing(token, payload) {
       notes = nightlyPrefixTestNote_(notes);
       ocrStatus = nightlyAppendTestModeStatus_(ocrStatus);
     }
-    var shareGot = validateNightlyClosingShares_(figures.net, serversIn);
+    var shareGot = validateNightlyClosingShares_(figures.tipSplitTotal, serversIn);   // v179（Todd 2026-12-20 23:36 CST）：伺服端分潤驗證以 Q. 分潤總和 為準（不再用舊 Net）
     if (shareGot.error) return fail_('BAD_REQUEST', shareGot.error);
-    figures.perPerson = shareGot.perPerson;
+    // v178：每人金額維持 computeNightlyClosingFigures_ 算出的 分潤總和 ÷ Server 人數，不再以分潤表的全天份額覆寫
     var shareDetail = shareGot.detail || formatNightlyShareDetail_(shareGot.shares);
     var openingLink = findOpeningCheckLinkForNightly_(store, dateStr);
     var roleRaw = sessionRoleV54_(session);
@@ -12398,7 +13547,7 @@ function submitNightlyClosing(token, payload) {
       'Total Tax': nightlySheetPendingOrNumber_(figures.taxAmount),
       'Order Discount': nightlySheetPendingOrNumber_(figures.discountAmount),
       'Cash Net Income': nightlySheetPendingOrNumber_(figures.expectedCash),
-      '實點現金': figures.actualCash,
+      '實點現金': nightlySheetPendingOrNumber_(figures.actualCash),
       'Credit Sales': nightlySheetPendingOrNumber_(figures.ccBatchTotal),
       '現金溢短': nightlySheetPendingOrNumber_(figures.overShort),
       '異常備註': notes,
@@ -12429,10 +13578,20 @@ function submitNightlyClosing(token, payload) {
     var sheetHeaders = DAILY_PG_CLOSING_HEADERS.slice();
     nightlyAssignDrawerCashValue_(valuesByName, sheetHeaders, figures.expectedCash);
     var row = nightlyClosingBuildRow_(sheetHeaders, valuesByName);
+    // v184：寫入 v174–v179 新分潤欄
+    var rowObjV184 = dailyRowObject_(sheetHeaders, row);
+    rowObjV184['online_togo_tips'] = dailyCellText_(nightlySheetPendingOrNumber_(figures.onlineToGoTips));
+    rowObjV184['cashier_cash_tips'] = dailyCellText_(nightlySheetPendingOrNumber_(figures.cashierCashTips));
+    rowObjV184['dine_in_cc_tips'] = dailyCellText_(nightlySheetPendingOrNumber_(figures.dineInCcTips));
+    rowObjV184['formula_1'] = dailyCellText_(nightlySheetPendingOrNumber_(figures.formula1));
+    rowObjV184['formula_1_support'] = dailyCellText_(nightlySheetPendingOrNumber_(figures.formula1Support));
+    rowObjV184['formula_2'] = dailyCellText_(nightlySheetPendingOrNumber_(figures.formula2));
+    rowObjV184['waiter_togo_share'] = dailyCellText_(nightlySheetPendingOrNumber_(figures.waiterToGoShare));
+    rowObjV184['tip_split_total'] = dailyCellText_(nightlySheetPendingOrNumber_(figures.tipSplitTotal));
     var tipObjs = buildServerTipsRecords_({ date: dateStr, storeName: store.shortName || store.name, shares: shareGot.shares,
       submissionId: submissionId, submittedAt: submittedAt, uploader: nightlyUploaderSignerName_(session) })
       .map(function (rec) { return dailyRowObject_(SERVER_TIPS_HEADERS, serverTipsBuildRow_(SERVER_TIPS_HEADERS, rec)); });
-    var put = dailyPgSubmit_('closing', dailyRowObject_(sheetHeaders, row), tipObjs);
+    var put = dailyPgSubmit_('closing', rowObjV184, tipObjs);
     if (!put.ok) return dailyFail_(put.r, 'write');
     var sheetRow = put.rowNo;
     var reportKey = 'nightly:' + (sheetRow || '') + ':' + submittedAt;
@@ -12447,7 +13606,7 @@ function submitNightlyClosing(token, payload) {
       sheetRow: sheetRow,
       role: roleRaw,
       dailyStorage: true, dailySubmissionId: submissionId, dailyAppVersion: APP_VERSION,   // v86
-      message: buildNightlyClosingMessage_(store, dateStr, figures, String(session.display_name || '').trim())
+      message: nightlyClosingMessageSafeV184_(store, dateStr, figures, String(session.display_name || '').trim())
     };
     var tipsResult = { ok: true, rows: put.tipsRows };   // v86：分潤列已和報表在同一個交易寫進 Postgres server_tips
     var result = {
@@ -12649,6 +13808,7 @@ function emptyPosOcrFields_() {
     ccTips: null,
     ccTipsPos: null,
     ccTipsOnline: null,
+    totalTips: null,   // v180：報表 Total Tips
     voidCount: null,
     voidAmount: null,
     voidItemCount: null,
@@ -12863,6 +14023,7 @@ function getOrRefreshPosOcr_(fileId) {
  * 不採信前端送來的四個唯讀欄位值。
  */
 function readPosReport(token, photo) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
@@ -14422,7 +15583,23 @@ function parseMenuSifuPosReport_(text) {
     }
   }
   nightlyApplyTipsSliceFallbacks_(fields, original);
+  // v180（Todd 2026-12-20 23:48 CST）：Credit Tips 直接讀報表的「Total Tips」那一行（不再是 POS&Other＋Online Order）。
+  // 讀不到 Total Tips 時維持原本解析到的 Credit Tips。
+  fields.totalTips = nightlyReportTotalTips_(map, original);
+  if (fields.totalTips != null) fields.ccTips = fields.totalTips;
   return fields;
+}
+
+/** v180：報表「Total Tips」總額（只認標籤剛好是 Total Tips 的那一行；Total Tips — Cash／Credit Card／POS&Other… 不算）。 */
+function nightlyReportTotalTips_(map, lines) {
+  var v = nightlyMapGet_(map, ['Total Tips']);
+  if (v == null) {
+    var tips = nightlyTipsSectionLines_(lines || []);
+    if (tips.length) v = nightlyValueNearLabel_(tips, /^\s*total\s*tips\s*$/i, /shared|tip\s*out/i, nightlyExtractMoneyToken_);
+  }
+  if (v == null || v === '') return null;
+  var n = (typeof v === 'number') ? v : Number(String(v).replace(/[$,\s]/g, ''));
+  return isFinite(n) ? n : null;
 }
 
 /** v69：前面的查法都沒找到時，才到「Total Tips」那一小段（nightlyTipsSectionLines_）找 Cash／POS&Other／Online Order；Cash Drawer 排除。
@@ -14718,18 +15895,27 @@ function attendanceRoster_(employees, punches) {
 }
 
 function attendanceStoresList_() {
+  try { v155SyncStores_(); } catch (e155) {}   // v155
   return STORES.map(function (s) { return { id: s.id, name: s.shortName || s.name }; });
 }
 
 /** 出勤系統開啟時一次讀：員工名單（補打卡下拉、新增員工的重複檢查）＋伺服器的今天（America/Chicago）。owner／manager／supervisor。 */
 function getAttendanceRoster(token) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
     var denied = denyUnlessHomeItem_(session, 'checkin');
     if (denied) return denied;
-    var roster = attendanceRoster_(attendanceEmployeesFromMaster_(), ckrReadPunches_(ckrOpen_()));   // v91：兩者都讀 Mac；任一讀不到 → 錯誤（不顯示少一半的名單）
-    return { ok: true, stores: attendanceStoresList_(), employees: roster, today: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd') };
+  { var ro187 = v187ManualDeny_(session, null); if (ro187) return ro187; }   // v186＋v187：例外開通且綁定部門 → 可用補刷卡名單（只回自己部門）
+    var master = attendanceEmployeesFromMaster_();
+    var roster = attendanceRoster_(master, ckrReadPunches_(ckrOpen_()));   // v91：兩者都讀 Mac；任一讀不到 → 錯誤（不顯示少一半的名單）
+    roster = v167FilterRosterByRank_(session, roster, master);   // v167：補刷卡名單只留位階 <= 登入者 role_weight 的員工
+    roster = v187FilterRosterDept_(session, roster, master);   // v187：部門限定帳號只回自己部門員工
+    roster = v189AnnotateRosterSection_(roster, master);   // v189：每位員工帶精細部門，前端再過濾一次
+    var dept189 = v189ManualDeptScope_(session);   // v189：'' 不限；否則允許部門（認不得 → '__none__'）
+    if (dept189) roster = roster.filter(function (r) { return dept189.split(',').indexOf(r.section) >= 0; });
+    return { ok: true, stores: attendanceStoresList_(), employees: roster, today: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'), attendanceDeptOnly: dept189 === '__none__' ? '' : dept189, attendanceDeptBlocked: dept189 === '__none__' };
   } catch (err) {
     Logger.log('getAttendanceRoster error: %s', errMsg_(err));
     return attMacFail_(err, '無法讀取員工名單');
@@ -14790,6 +15976,7 @@ function loginAccountRowsFromSheet_(ss) {
 
 /** 新增員工的「登入資料庫」下拉。唯讀。 */
 function listLoginAccounts(token) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
@@ -14810,10 +15997,15 @@ function listLoginAccounts(token) {
 // 網址／token：和本檔其他 Mac 功能相同（xlbMacConfig_：XLB_MAC_URL → MEETING_MAC_RECEIVER_URL；X-Receiver-Token = MEETING_MAC_RECEIVER_TOKEN）。不需要新的指令碼屬性。
 // Mac 回傳的 row_nos／rows 排成「和試算表一樣」的二維陣列（第 1 列表頭、第 N 列＝row_no N），既有的解析程式（empMasterParse_、ckrRowsToPunches_…）照用，結果和 v90 讀試算表相同。
 // Mac 連不上 → 丟 MAC_DB_READ_UNAVAILABLE（讀）／MAC_DB_UNAVAILABLE（寫，什麼都沒存）。絕不改讀試算表。
+var V128_LAST_MAPPING_ = null;   // v128：最近一次 /checkin/employees 回傳的 titleSectionMapping
+var V140_LAST_NICKOPTS_ = null;   // v140：最近一次 /checkin/employees（include_profile）回傳的各店暱稱選項
 function checkinMacGrid_(path, body) {
   var r = dailyMacCall_(path, body || {});
   if (!r.ok) throw new Error(r.code === 'DAILY_DB_NOT_CONFIGURED' ? 'MAC_DB_READ_UNAVAILABLE (not configured)' : 'MAC_DB_READ_UNAVAILABLE');
   var b = r.body || {};
+  if (path === '/checkin/employees') V128_LAST_MAPPING_ = Array.isArray(b.titleSectionMapping) ? b.titleSectionMapping : null;   // v128
+  if (path === '/checkin/employees') V194_LAST_EMP_GRACE_ = Array.isArray(b.lateGraceByEmployee) ? v194EmpGraceMap_(b.lateGraceByEmployee) : null;   // v194
+  if (path === '/checkin/employees') V140_LAST_NICKOPTS_ = (b.nicknameOptionsByStore && typeof b.nicknameOptionsByStore === 'object') ? b.nicknameOptionsByStore : null;   // v140
   if (!Array.isArray(b.headers) || !Array.isArray(b.rows) || !Array.isArray(b.row_nos) || b.rows.length !== b.row_nos.length) throw new Error('MAC_DB_READ_UNAVAILABLE (bad shape)');
   var headers = b.headers.map(function (h) { return String(h == null ? '' : h).trim(); });
   var values = [headers], lastRow = 1;
@@ -14961,12 +16153,13 @@ function empMasterBuildRow_(p, storeInfo, todayYmd) {
 }
 
 function empMasterReadAll_() {
-  var g = checkinMacGrid_('/checkin/employees', {});   // v91：Mac checkin_employees（不開試算表；連不上 → 丟 MAC_DB_READ_UNAVAILABLE）
+  var g = checkinMacGrid_('/checkin/employees', { include_inactive: true, include_profile: true });   // v126：多要 Section／Title   // v91：Mac checkin_employees（不開試算表；連不上 → 丟 MAC_DB_READ_UNAVAILABLE）；v119：含已停用（算下一個工號、半月工時保留歷史），最後多一欄 Status
   return { values: g.values, lastRow: g.lastRow };
 }
 
 /** 新增員工頁開啟時：唯讀。回傳可選的店與各店「下一個員工編號」（只是預覽，儲存時伺服器會重算）。 */
 function getEmployeeMasterPreview(token) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
@@ -14986,10 +16179,12 @@ function getEmployeeMasterPreview(token) {
 
 /** 新增員工（owner／manager／supervisor）：只在 Employee Master「Employees」最後新增一列（A–J）。不改、不刪既有列；不寫 Check-in Record。 */
 function saveAttendanceEmployee(token, payload) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var session = loadSession_(token);
   if (!session) return fail_('NO_SESSION');
   var denied = denyUnlessHomeItem_(session, 'checkin');
   if (denied) return denied;
+  { var ro186 = v186ReadOnlyDeny_(session); if (ro186) return ro186; }   // v186：例外開通 → 唯讀，不能補刷卡或修改
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(30000)) return fail_('BUSY');
   try {
@@ -15061,10 +16256,12 @@ function buildManualPunchValues_(p, session, today, nowStr, roster) {
 
 /** 補刷卡（owner／manager／supervisor）。v43：員工名單 = Employee Master，紀錄寫進 Check-in Record（只新增一列；表頭缺稽核欄就拒寫）。 */
 function submitManualPunch(token, payload) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var session = loadSession_(token);
   if (!session) return fail_('NO_SESSION');
   var denied = denyUnlessHomeItem_(session, 'checkin');
   if (denied) return denied;
+  { var ro187 = v187ManualDeny_(session, payload || {}); if (ro187) return ro187; }   // v187：部門限定帳號只能為自己部門員工補刷卡
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(30000)) return fail_('BUSY');
   try {
@@ -15073,7 +16270,10 @@ function submitManualPunch(token, payload) {
     var missingCols = CKR_MANUAL_AUDIT.filter(function (k) { return info.opt[k] == null; }).map(function (k) { return ckrHeaderNames_(CKR_OPTIONAL[k]).join(' / '); });
     if (missingCols.length) return fail_('BAD_REQUEST', '打卡紀錄（Mac checkin_punches）還沒有稽核欄位（' + missingCols.join('、') + '），補刷卡暫時不能寫入。需要 Todd 同意後新增欄位');
     var punches = ckrReadPunches_(info);
-    var roster = attendanceRoster_(attendanceEmployeesFromMaster_(), punches);
+    var master = attendanceEmployeesFromMaster_();
+    var roster = attendanceRoster_(master, punches);
+    var rankDenied = v167DenyHigherRank_(session, payload, master);   // v167：位階高於登入者的員工不能補刷卡
+    if (rankDenied) return rankDenied;
     var built = buildManualPunchValues_(payload, session, Utilities.formatDate(now, TZ, 'yyyy-MM-dd'), Utilities.formatDate(now, TZ, 'yyyy-MM-dd HH:mm:ss'), roster);
     if (built.error) return fail_('BAD_REQUEST', built.error);
     var v = built.values;
@@ -15093,6 +16293,7 @@ function submitManualPunch(token, payload) {
     info.headers.forEach(function (h, i) { if (h) rowObj[h] = row[i]; });
     var w = checkinMacWrite_('/checkin/dc_punch_add', { request_id: 'dc-punch-' + Utilities.getUuid(), row: rowObj });
     if (!w.ok) {
+      if (w.http === 409 && w.serverError === 'OPEN_SHIFT') return fail_('OPEN_SHIFT', '這位員工還有一段班還沒下班，請先補下班或修改那一段，沒有寫入');   // v118b（Todd 9:33）
       if (w.http === 400) return fail_('BAD_REQUEST', '補登資料格式不對，沒有寫入（' + (w.serverError || '') + '）');
       return fail_('MAC_DB_UNAVAILABLE');
     }
@@ -15131,9 +16332,31 @@ function punchDayIndex_(ymd) {
  *     上班與下班相隔超過 MAX_SHIFT_HOURS 小時，或下班比上班早，都不配對。
  *   - 連續兩筆上班：前一筆上班配不到；下班前沒有上班：這筆下班配不到。配不到的一律列「待補」，工時 0、不猜。
  *   - 班次算在「上班那天」所屬的期間（跨期的夜班算在上班那一期）。期間前一天、後一天的打卡也會讀進來配對，但只顯示屬於本期的班次。
- *   - 總工時＝本期配對成功的班次相加（下班−上班，小數 2 位）。出勤天數＝本期有上班打卡（含待補）的不同日期數。
+ *   - 總工時＝本期配對成功的班次相加（下班−上班，小數 2 位；v213 起每段班扣掉與 15:00–16:00 重疊的時間）。出勤天數＝本期有上班打卡（含待補）的不同日期數。
  *   - 名單＝員工分頁登錄在該店的人＋本期有打卡的人。沒打卡的人 0 小時、0 天。
  */
+// ===================== v213：總工時扣除下午 15:00–16:00 吃飯休息（Todd 2026-12-23 23:10 CST 電話）=====================
+// 每一段班 [上班, 下班]（絕對秒＝punchDayIndex_*86400＋當日秒）扣除與「該段班經過的每一天」15:00–16:00 重疊的秒數。
+// 跨午夜的班照絕對時間算；同一天多段班各自扣各自的重疊；缺下班／待補的班次不計工時（維持原本行為）。
+var V213_MEAL_START_SEC = 15 * 3600;
+var V213_MEAL_END_SEC = 16 * 3600;
+function v213MealOverlapSec_(inAbs, outAbs) {
+  inAbs = Number(inAbs); outAbs = Number(outAbs);
+  if (!isFinite(inAbs) || !isFinite(outAbs) || outAbs <= inAbs) return 0;
+  var d0 = Math.floor(inAbs / 86400), d1 = Math.floor((outAbs - 1) / 86400), sum = 0;
+  for (var d = d0; d <= d1; d++) {
+    var a = Math.max(inAbs, d * 86400 + V213_MEAL_START_SEC), b = Math.min(outAbs, d * 86400 + V213_MEAL_END_SEC);
+    if (b > a) sum += b - a;
+  }
+  return sum;
+}
+/** 淨工時（小時，四捨五入到小數 2 位，和原本相同的捨入方式）。 */
+function v213NetShiftHours_(inAbs, outAbs) {
+  var net = Math.max(0, (Number(outAbs) - Number(inAbs)) - v213MealOverlapSec_(inAbs, outAbs));
+  return Math.round(net / 36) / 100;
+}
+// =================== end v213 ===================
+
 function computeHalfMonthHours_(employees, punches, range, storeFilter) {
   var all = !storeFilter || storeFilter === 'all';
   var people = {}, order = [];
@@ -15189,7 +16412,7 @@ function computeHalfMonthHours_(employees, punches, range, storeFilter) {
         open = ev;
       } else if (open && ev.t >= open.t && ev.t - open.t <= MAX_SHIFT_HOURS * 3600) {
         shifts.push({ date: open.date, sortT: open.t, checkIn: hm(open.sec), checkOut: hm(ev.sec), inManual: open.manual, outManual: ev.manual,
-          hours: Math.round((ev.t - open.t) / 36) / 100, overnight: ev.date !== open.date, pending: false, note: '', hasIn: true });
+          hours: v213NetShiftHours_(open.t, ev.t), overnight: ev.date !== open.date, pending: false, note: '', hasIn: true });
         open = null;
       } else {
         if (open) { pending(open, '缺下班'); open = null; }
@@ -15215,11 +16438,13 @@ function computeHalfMonthHours_(employees, punches, range, storeFilter) {
 
 /** 半月工時（唯讀，owner／manager／supervisor）。q = { store: 'all'|'plano'|'lewisville'|'fortworth', year, month, half: 1|2 }。 */
 function getHalfMonthHours(token, q) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
     var denied = denyUnlessHomeItem_(session, 'checkin');
     if (denied) return denied;
+    if (checkinHalfMonthHoursHiddenV167_(session)) return fail_('FORBIDDEN', '此帳號不能查看半月工時');   // v167：例外開通的 002-12 不提供半月工時（不讀取、不計算）
     q = q || {};
     var storeFilter = String(q.store || 'all');
     if (storeFilter !== 'all' && !findStore_(storeFilter)) return fail_('STORE_REQUIRED');
@@ -15307,6 +16532,12 @@ function ckrReadPunches_(info) {
 }
 
 /** 純函式：Employee Master 二維陣列 → attendanceRoster_ 吃的「員工」物件（只含 Employee Master 的人；不過濾 Check-in Required）。 */
+/** v127：依表頭名稱取欄位（不受 empMasterParse_ 只索引前 10 欄的限制）。沒有該欄 → ''。 */
+function v126Col_(values, row, header) {
+  var at = ((values && values[0]) || []).map(function (h) { return String(h == null ? '' : h).trim(); }).indexOf(header);
+  return at < 0 ? '' : String(row[at] == null ? '' : row[at]).trim();
+}
+
 function empMasterToRosterRows_(values) {
   var parsed = empMasterParse_(values);
   if (!parsed.ok) return { ok: false, error: parsed.error, rows: [] };
@@ -15318,14 +16549,15 @@ function empMasterToRosterRows_(values) {
     if (!id) continue;
     var gender = empMasterGender_(g('Gender'));
     out.push({ '工號': id, '店別': g('Store'), '名': g('First Name'), '姓': g('Last Name'), '員工姓名': (g('First Name') + ' ' + g('Last Name')).trim(),
-      '性別': gender === 'Male' ? '男' : (gender === 'Female' ? '女' : ''), '語言': '', '動作': '', '測試': '', _required: g('Check-in Required').toUpperCase() === 'Y' ? 'Y' : 'N', _title: g('Job Title'), _row: r + 1 });
+      '性別': gender === 'Male' ? '男' : (gender === 'Female' ? '女' : ''), '語言': '', '動作': '', '測試': '', _required: g('Check-in Required').toUpperCase() === 'Y' ? 'Y' : 'N', _title: g('Job Title'), _row: r + 1,
+        _section: v126Col_(values, row, 'Section'), _ptitle: v126Col_(values, row, 'Title') });   // v127：ix 只收錄 EMP_MASTER_HEADERS（前 10 欄），Section／Title 要直接從表頭找
   }
   return { ok: true, rows: out };
 }
 
 function attendanceEmployeesFromMaster_() {
   var data = empMasterReadAll_();
-  var res = empMasterToRosterRows_(data.values);
+  var res = empMasterToRosterRows_(v119ActiveOnlyValues_(data.values));   // v119：在職名單不含已停用
   if (!res.ok) throw new Error('MAC_DB_READ_UNAVAILABLE (checkin_employees header: ' + res.error + ')');
   return res.rows;
 }
@@ -15351,6 +16583,7 @@ function setupCheckinRecordColumnsOnce() {
 
 /** 「要打卡」清單（唯讀）：Employee Master 的人＋Check-in Required。不回傳列號。 */
 function getEmployeeMasterList(token) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
@@ -15371,10 +16604,12 @@ function getEmployeeMasterList(token) {
  * 已經是 Y 的不寫；絕不寫 N；不動其他欄、不新增列、不刪除。
  */
 function setEmployeeCheckinRequired(token, payload) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
   var session = loadSession_(token);
   if (!session) return fail_('NO_SESSION');
   var denied = denyUnlessHomeItem_(session, 'checkin');
   if (denied) return denied;
+  { var ro186 = v186ReadOnlyDeny_(session); if (ro186) return ro186; }   // v186：例外開通 → 唯讀，不能補刷卡或修改
   var ids = (payload && Array.isArray(payload.ids)) ? payload.ids : [];
   var seen = {}, want = [];
   ids.forEach(function (x) { var s = punchSanitizeText_(x, 40); if (s && !seen[s]) { seen[s] = 1; want.push(s); } });
@@ -15492,7 +16727,7 @@ var MEETING_RECORDS_ALL_STORES = true;
 /** ★ 待 Todd：誰可以開始錄音。 */
 var MEETING_CREATE_ROLES = FEATURE_ROLES_V54.weekly_meeting.slice(); // v54：由功能表推導
 /** ★ 待 Todd：非 owner 是否只看／只建自己的店（owner 建的「全部店」會議非 owner 也看得到）。 */
-var MEETING_OWN_STORE_ONLY = true;
+var MEETING_OWN_STORE_ONLY = false;   // v143：Todd 12/18 決定——能進會議秘書的人都可以選三間店，後端不再限自家店（「全部店」會議仍只有 owner 能建／改）
 /** 錄音分段：前端每 30 秒送一段。 */
 var MEETING_CHUNK_MS = 30000;
 var MEETING_CHUNK_MAX_BYTES = 8 * 1024 * 1024;
@@ -15559,6 +16794,7 @@ function meetingOwnStoreOnly_(session) { return !isOwnerRole_(meetingRole_(sessi
 /** 這筆會議這個人看得到嗎？owner 全部；非 owner 只限自己的店（加上「全部店」會議），除非 MEETING_OWN_STORE_ONLY=false。 */
 function meetingCanSeeRow_(session, rec, req) {
   if (!meetingCanView_(session)) return false;
+  if (!meetingCanSeeDeptV167_(session, rec, req)) return false;   // v167c：部門限制（＋綁定單店時的店別限制）
   if (!meetingOwnStoreOnly_(session)) return true;
   // v70：有效 testToken 的請求 → 三間店的會議都看得到；自己用測試模式建的會議（meeting_test，建立者是自己），之後不帶權杖的分段／結束／處理也照常
   if (req && meetingReqIsTest_(req)) return true;
@@ -15603,6 +16839,7 @@ function meetingSegmentMinOf_(rec) {
 function meetingShouldPostSegment_(rec) { return meetingSegmentModeOn_() || meetingRecIsTest_(rec); }
 
 function meetingPermsForSession_(session, req) {
+  try { v155SyncStores_(); } catch (e155) {}   // v155
   var home = meetingHomeStore_(session);
   var t = meetingTimingForTest_(meetingReqIsTest_(req));
   return {
@@ -15620,7 +16857,8 @@ function meetingPermsForSession_(session, req) {
     maxSegments: t.maxSegments,
     saveAudio: !!MEETING_STORAGE.saveAudio,
     saveDoc: !!MEETING_STORAGE.saveDoc,
-    stores: STORES.map(function (s) { return { id: s.id, name: s.shortName || s.name }; })
+    stores: STORES.map(function (s) { return { id: s.id, name: s.shortName || s.name }; }),
+    department: meetingSessionDeptV167_(session), departmentLocked: meetingSessionDeptBoundV167_(session), departments: meetingDeptOptionsV167_()   // v167c
   };
 }
 
@@ -15685,6 +16923,8 @@ var MEETING_ACTIONS = {
   'meeting.segments': function (req, s) { return meetingSegments_(s, req); },
   'meeting.doc': function (req, s) { return meetingDoc_(s, req); },
   'meeting.audio': function (req, s) { return meetingAudio_(s, req); },
+  'meeting.pdfPreview': function (req, s) { return meetingPdfPreview_(s, req); },   // v152：PDF 預覽與分享視窗
+  'meeting.delete': function (req, s) { return deleteMeetingRecordV165(req.token, req.meetingId); },   // v165：只有權重 999
   // v75：Mac 寫完 transcript_full 後通知（不需要登入；金鑰在 meetingTranscriptNotify_ 裡檢查，不對就不處理）
   'meeting.transcriptNotify': function (req) { return meetingTranscriptNotify_(req); }
 };
@@ -15700,6 +16940,7 @@ function meetingRoute_(req) {
   var session = loadSession_(req.token);
   if (!session) return meetingFail_('NO_SESSION');
   if (!meetingCanView_(session)) return meetingFail_('FORBIDDEN');
+  v158ScopeMeetingReq_(req, session);   // v158
   if (MEETING_TEST_TOKEN_GUARDED[action] && req.testToken != null && String(req.testToken) !== '' && !meetingReqIsTest_(req)) return meetingFail_('TEST_TOKEN_INVALID');
   try {
     return MEETING_ACTIONS[action](req, session);
@@ -15756,7 +16997,7 @@ function meetingReadAll_(opt) {
   if (opt.to) body.to = String(opt.to);
   var r = meetingMacDbCall_('/meetings/list', body);
   if (!r.ok) throw meetingDbErr_(r);
-  return (r.body.rows || []).filter(function (x) { return x && String(x.meeting_id || x.id || '').trim(); }).map(meetingDbRecFrom_);
+  return (r.body.rows || []).filter(function (x) { return x && String(x.meeting_id || x.id || '').trim(); }).map(meetingDbRecFrom_).filter(function (x) { return !meetingDeletedV165_(x); });   // v165：已刪除的不列出
 }
 
 // =====================================================================================
@@ -15906,7 +17147,9 @@ function meetingFind_(meetingId) {
   var r = meetingMacDbCall_('/meetings/get', { meeting_id: id });
   if (!r.ok) throw meetingDbErr_(r);
   if (!r.body.found || !r.body.meeting) return null;
-  return meetingDbRecFrom_(r.body.meeting);
+  var rec165 = meetingDbRecFrom_(r.body.meeting);
+  if (meetingDeletedV165_(rec165)) return null;   // v165：已刪除的會議＝找不到（背景處理也不會再碰它）
+  return rec165;
 }
 
 /** 索引分頁「狀態」欄的人看得懂文字（中英）。沒有 Gemini 金鑰時音檔已存、逐字稿／摘要＝待補。 */
@@ -16027,11 +17270,14 @@ function meetingDbRecFrom_(obj) {
   });
   rec._orig = meetingRecToRow_(rec);
   rec._origMeta = rec.summary_meta;
+  rec.deleted_v165 = obj.deleted_v165 == null ? '' : String(obj.deleted_v165);   // v165：Postgres app_json.deleted_v165（Mac 原樣攤平回傳；不在 MEETING_HEADERS，meetingWrite_ 不會動它）
+  rec.department = obj.department == null ? '' : String(obj.department);   // v167c：Postgres app_json.department（同樣攤平回傳；meetingWrite_ 不會動它）
   return rec;
 }
 function meetingDbInsert_(rec) {
   var fields = {};
   MEETING_DB_FIELDS.forEach(function (h) { fields[h] = rec[h] == null ? '' : String(rec[h]); });
+  if (rec.department) fields.department = String(rec.department);   // v167c：寫進 app_json.department
   var r = meetingMacDbCall_('/meetings/upsert', { meeting_id: String(rec.meeting_id || '').trim(), mode: 'insert', fields: fields });
   if (!r.ok) throw meetingDbErr_(r);
   rec._orig = meetingRecToRow_(rec); rec._origMeta = rec.summary_meta || '';
@@ -16084,17 +17330,19 @@ function meetingErrParts_(raw) {
   return { stage: '', code: s };
 }
 
-function meetingPublic_(rec, full) {
+function meetingPublic_(rec, full, session, lite165) {   // v165：lite165＝只讀會議那一列，不再讀 /minutes/read、不列 Drive 暫存小檔
   var ep = meetingErrParts_(rec.process_error);
   var out = {
     meetingId: rec.meeting_id, status: rec.status, source: rec.source, name: rec.name, date: rec.date,
     startTime: rec.start_time, storeId: rec.store_id, store: rec.store, attendees: rec.attendees,
     creator: rec.creator_name, createdAt: rec.created_at,
+    department: meetingRecDeptV167_(rec),   // v167c：會議部門（front／back；'' ＝沒有部門）
     creatorAccount: rec.creator_account == null ? '' : String(rec.creator_account),   // v80：開會人＝建立者帳號（Postgres app_json.creator_account，Mac /meetings/list、/meetings/get 已攤平回傳）
     processState: rec.process_state, errorStage: ep.stage, errorCode: ep.code,
     audioMs: parseInt(rec.audio_ms, 10) || 0, chunkCount: parseInt(rec.chunk_count, 10) || 0,
     hasTranscript: !!rec.transcript, hasSummary: meetingHasSummary_(rec), hasAudioSaved: !!rec.audio_file_id,
     summaryUrl: rec.summary_url, transcriptUrl: rec.transcript_url, audioUrl: rec.audio_url, statusText: rec.status_text, savedBy: rec.confirmed_by, savedAt: rec.confirmed_at,
+    pdfUrl: meetingPdfFastUrlFor_(rec),   // v150：PDF 捷徑；v153：清單（full=false）不查 Drive；v165：「查看」單場會議也不再同步查 Drive（meeting.pdfPreview 開 PDF 時仍會查同資料夾的 PDF）
     transcriptSource: rec.transcript_source || '', webhookStatus: rec.webhook_status || '',
     summaryState: meetingSummaryMeta_(rec).state || '', summaryMissing: (meetingSummaryMeta_(rec).missing || []).slice(0, 20), summaryReason: meetingSummaryMeta_(rec).reason || '',
     parts: meetingSegmentsOf_(rec).map(function (g) { return { segment: g.segment, url: g.url, durationMs: g.durationMs, isFinal: !!g.isFinal, webhook: g.webhook || '' }; }),
@@ -16105,15 +17353,16 @@ function meetingPublic_(rec, full) {
     test: meetingRecIsTest_(rec)
   };
   if (full) {
-    out.summary = meetingJson_(rec.summary_json, null) || (meetingSummaryMeta_(rec).state === 'done' ? meetingSummaryFromDb_(rec) : null);   // v76：摘要從 Postgres 讀
+    out.summary = meetingJson_(rec.summary_json, null) || ((meetingSummaryMeta_(rec).state === 'done' || meetingHasSummary_(rec)) ? meetingSummaryFromDb_(rec) : null);   // v168：統一詳細頁一律載入結構化摘要（仍不列 Drive 暫存小檔、不讀分段逐字稿）
     out.transcript = rec.transcript;
-    out.segments = meetingSegmentCounts_(rec);
+    out.segments = lite165 ? {} : meetingSegmentCounts_(rec);   // v165 lite 不列 Drive 暫存小檔
     // v65：小檔不再逐個記到列上 → 未存成段的小檔數從暫存資料夾算
     var pend = 0; Object.keys(out.segments).forEach(function (k) { pend += parseInt(out.segments[k], 10) || 0; });
     if (pend > out.chunkCount) out.chunkCount = pend;
     var capMeta = meetingJson_(rec.caption_meta, {}) || {};
     if (capMeta.captionTxtUrl) out.captionTxtUrl = capMeta.captionTxtUrl;
   }
+  if (arguments.length >= 3) meetingRestrictOwnerMediaV165_(out, session);   // v165：在 full 欄位（transcript 等）填好之後才拿掉
   return out;
 }
 
@@ -16142,12 +17391,13 @@ function meetingList_(session, req) {
   if (!isFinite(limit) || limit <= 0) limit = MEETING_LIST_LIMIT_DEFAULT;
   if (limit > MEETING_LIST_LIMIT_MAX) limit = MEETING_LIST_LIMIT_MAX;
   var wantStore = String(req.storeId || '').trim();
+  if (wantStore === MEETING_STORE_ALL) wantStore = '';   // v168：主畫面選「全部店」等同不限店（與 meeting.records 一致）
   if (meetingOwnStoreOnly_(session) && !meetingReqIsTest_(req)) wantStore = '';
   var rows = meetingReadAll_({ from: from, to: to }).filter(function (r) {
     if (r.status === 'discarded') return false;
     if (!meetingCanSeeRow_(session, r, req)) return false;
     if (r.date && (r.date < from || r.date > to)) return false;
-    if (wantStore && r.store_id !== wantStore) return false;
+    if (wantStore && r.store_id !== wantStore && r.store_id !== MEETING_STORE_ALL) return false;   // v168：與 meeting.records 一致（選單一店時含該店與「全部店」，仍受 meetingCanSeeRow_ 店別與部門限制）
     return true;
   });
   rows.sort(function (a, b) {
@@ -16156,7 +17406,7 @@ function meetingList_(session, req) {
     return ka < kb ? 1 : (ka > kb ? -1 : 0);
   });
   if (rows.length > limit) rows = rows.slice(0, limit);
-  return { ok: true, from: from, to: to, rows: rows.map(function (r) { return meetingPublic_(r, false); }), perms: meetingPermsForSession_(session, req) };
+  return { ok: true, from: from, to: to, rows: rows.map(function (r) { return meetingPublic_(r, false, session); }), perms: meetingPermsForSession_(session, req) };
 }
 
 /**
@@ -16165,11 +17415,14 @@ function meetingList_(session, req) {
  * 沒有錄音／已捨棄的草稿：捨棄的不列；未錄音的草稿也不列（沒東西可看）。
  */
 function meetingRecords_(session, req) {
+  try { v155SyncStores_(); } catch (e155) {}   // v155
   req = req || {};
   if (!meetingCanRecords_(session)) return meetingFail_('FORBIDDEN');
   var isOwner = isOwnerRole_(meetingRole_(session));
   var home = meetingHomeStore_(session);
   var scopeStore = (!isOwner && !MEETING_RECORDS_ALL_STORES && !meetingReqIsTest_(req)) ? (home ? home.id : '__none__') : '';   // v70：有效 testToken → 三間店
+  var bound158 = meetingReqIsTest_(req) ? '' : v158BoundStoreId_(session);   // v158：綁定單一店的帳號只看自家店（含全部店會議）
+  if (bound158) { scopeStore = bound158; home = findStore_(bound158) || home; }
   var wantStore = String(req.storeId || '').trim();
   if (scopeStore) wantStore = scopeStore;
   var month = /^\d{4}-\d{2}$/.test(String(req.month || '').trim()) ? String(req.month).trim() : '';
@@ -16177,16 +17430,20 @@ function meetingRecords_(session, req) {
   if (from && to && from > to) { var t = from; from = to; to = t; }
   var limit = parseInt(req.limit, 10);
   if (!isFinite(limit) || limit <= 0 || limit > 300) limit = 300;
+  var deptLockedV167 = meetingSessionDeptV167_(session);   // v167c：綁定部門 → 只看自己部門（不管前端傳來的 department）
+  var wantDeptV167 = deptLockedV167 || meetingDeptNormV167_(req.department);
   var base = meetingReadAll_().filter(function (r) {
     if (r.status === 'discarded') return false;
     if (!r.audio_file_id && !r.transcript_url && !r.summary_url && r.process_state !== 'audio_saved' && r.status !== 'saved') return false;
     if (scopeStore && r.store_id !== scopeStore && r.store_id !== MEETING_STORE_ALL) return false;
+    if (!meetingCanSeeDeptV167_(session, r, req)) return false;   // v167c
     return true;
   });
   var months = {};
   base.forEach(function (r) { if (r.date) months[String(r.date).slice(0, 7)] = 1; });
   var rows = base.filter(function (r) {
     if (wantStore && r.store_id !== wantStore && r.store_id !== MEETING_STORE_ALL) return false;
+    if (wantDeptV167 && meetingRecDeptV167_(r) !== wantDeptV167) return false;   // v167c：部門篩選
     if (month && String(r.date).slice(0, 7) !== month) return false;
     if (from && r.date < from) return false;
     if (to && r.date > to) return false;
@@ -16199,19 +17456,22 @@ function meetingRecords_(session, req) {
   var total = rows.length;
   if (rows.length > limit) rows = rows.slice(0, limit);
   return {
-    ok: true, total: total, rows: rows.map(function (r) { return meetingPublic_(r, false); }),
+    ok: true, total: total, rows: rows.map(function (r) { return meetingPublic_(r, false, session); }),
     months: Object.keys(months).sort().reverse(),
     stores: STORES.map(function (s) { return { id: s.id, name: s.shortName || s.name }; }),
-    storeLocked: scopeStore ? (home ? home.id : '') : ''
+    storeLocked: scopeStore ? (home ? home.id : '') : '',
+    departments: meetingDeptOptionsV167_(), departmentLocked: deptLockedV167 && deptLockedV167 !== '__unknown__' ? deptLockedV167 : (deptLockedV167 ? '__unknown__' : ''), department: wantDeptV167 === '__unknown__' ? '' : wantDeptV167   // v167c
   };
 }
 
 function meetingGet_(session, req) {
   var got = meetingLoadFor_(session, req && req.meetingId, false, req);
   if (got.err) return got.err;
-  var out = meetingPublic_(got.rec, true);
+  var out = meetingPublic_(got.rec, true, session, !!(req && req.includeSegments === false));
   out.canEdit = meetingCanEditRow_(session, got.rec);
-  out.transcribed = meetingReadSegmentRows_(got.rec.meeting_id);
+  // v165（Todd 2026-12-20 電話）：includeSegments === false → 不讀 Mac 分段逐字稿（詳細頁「已轉文字」預設收合，展開時才讀 meeting.segments）；沒帶或 true → 照舊
+  var lite165 = !!(req && req.includeSegments === false);
+  out.transcribed = lite165 ? [] : meetingRestrictSegmentsV165_(meetingReadSegmentRows_(got.rec.meeting_id), session);   // v165
   return { ok: true, meeting: out, transcribed: out.transcribed };
 }
 
@@ -16273,7 +17533,8 @@ function meetingCreate_(session, req) {
     var timing = meetingTimingForTest_(isTest);
     rec.segment_min = String(timing.segmentMin);
     rec.meeting_test = isTest ? '1' : '';
-    var pub = meetingPublic_(rec, true);
+    rec.department = meetingCreateDeptV167_(session, req);   // v167c：綁定部門 → 自己的部門；不限部門 → 前端選的部門或空白
+    var pub = meetingPublic_(rec, true, session);
     rec.tmp_folder_id = tmpId;
     rec.summary_meta = '';
     meetingDbInsert_(rec);   // v77：新增到 Postgres wuweidin.meetings（store、store_id、start_time 從這裡就進資料庫）
@@ -17316,7 +18577,7 @@ function meetingWebhookRetry_(session, req) {
   // v73：不再送 Meeting Minutes（原 v72 第 15451、15453 行）。這個動作改成「再試一次產生會議紀錄」（Mac 逐字稿＋Gemini；強制＝不受自動重試次數／間隔限制，但正在做或已做好就不重做）。
   meetingSummaryMark_(rec.meeting_id);
   var r = meetingSummaryTry_(rec.meeting_id, { via: 'retry', force: true });
-  return { ok: true, summary: meetingSummaryPublic_(r), webhook: { status: '', runUuid: '', error: MEETING_MM_WEBHOOK_OFF }, meeting: meetingPublic_(meetingFind_(rec.meeting_id), true) };
+  return { ok: true, summary: meetingSummaryPublic_(r), webhook: { status: '', runUuid: '', error: MEETING_MM_WEBHOOK_OFF }, meeting: meetingPublic_(meetingFind_(rec.meeting_id), true, session) };
 }
 
 /** v65：檔名＝日期＋會議名稱＋會議編號＋段號（例如「2026-12-06 Weekly mtg-1a2b3c4d5e6f7a8b part 03.m4a」）。同名會議也不會撞名。 */
@@ -17334,8 +18595,9 @@ function meetingStatus_(session, req) {
   var ep = meetingErrParts_(r.process_error);
   var out = { ok: true, state: r.process_state, summaryState: meetingSummaryMeta_(r).state || '', errorStage: ep.stage, errorCode: ep.code, status: r.status,
     hasTranscript: !!r.transcript, hasSummary: meetingHasSummary_(r), audioUrl: r.audio_url, summaryUrl: r.summary_url, transcriptUrl: r.transcript_url, statusText: r.status_text,
-    transcribed: stRows };
-  if (r.status === 'saved') out.meeting = meetingPublic_(r, true);
+    transcribed: meetingRestrictSegmentsV165_(stRows, session) };   // v165
+  if (!meetingIsOwnerWeightV165_(session)) { out.audioUrl = ''; out.transcriptUrl = ''; }   // v165：音檔／逐字稿網址只給權重 999
+  if (r.status === 'saved') out.meeting = meetingPublic_(r, true, session);
   return out;
 }
 
@@ -17386,7 +18648,7 @@ function meetingProcess_(session, req) {
   if (got.err) return got.err;
   var rec = got.rec;
   if (!meetingCanEditRow_(session, rec)) return meetingFail_('FORBIDDEN');
-  if (rec.status === 'saved' || rec.process_state === 'done') return { ok: true, state: 'done', meeting: meetingPublic_(rec, true) };
+  if (rec.status === 'saved' || rec.process_state === 'done') return { ok: true, state: 'done', meeting: meetingPublic_(rec, true, session) };
   var hasAudio = !!rec.audio_file_id || meetingSegmentsOf_(rec).length > 0;
   if (!hasAudio) return meetingFail_('NOT_READY');
   meetingWithLock_(function () {
@@ -17402,7 +18664,7 @@ function meetingProcess_(session, req) {
   // v73：不再送 Meeting Minutes webhook（原 v72 第 15537 行）→ 記成等待會議紀錄並試一次
   meetingSummaryMark_(rec.meeting_id);
   meetingSummaryTry_(rec.meeting_id, { via: 'process' });
-  return { ok: true, state: 'done', meeting: meetingPublic_(meetingFind_(rec.meeting_id), true) };
+  return { ok: true, state: 'done', meeting: meetingPublic_(meetingFind_(rec.meeting_id), true, session) };
 }
 
 function meetingSetState_(meetingId, state, error, started) {
@@ -17463,19 +18725,99 @@ function meetingGeminiTranscribe_(key, rec, part, idx, total) {
   return { ok: true, text: String(r.text || '').trim() };
 }
 
+// ===== v169（Todd 2026-12-20 電話）：西語會議自動產出西班牙文摘要 =====
+//   西語會議＝會議語言是西班牙文（摘要 JSON 的 language 為 es／spanish，或會議列有 language／lang 欄且為 es），或逐字稿裡有西班牙文內容。
+//   西語會議：每個摘要項目另外寫 "es"（待辦寫 "what_es"），與 zh、en 同義；摘要存 summary.language='es'（或 mixed）。
+//   非西語會議（中文／英文）：維持 zh＋en，不寫 es，也不為 es 寫「待補」。
+var MEETING_PROMPT_SCHEMA_ES_V169 =
+  MEETING_PROMPT_SCHEMA.replace('(main language spoken)', '(main language spoken; "es" if mostly Spanish, "mixed" if Spanish plus Chinese or English)')
+    .replace('"key_points": [{"zh": string, "en": string}]', '"key_points": [{"zh": string, "en": string, "es": string}]')
+    .replace('"decisions": [{"zh": string, "en": string}]', '"decisions": [{"zh": string, "en": string, "es": string}]')
+    .replace('"what_zh": string, "what_en": string,', '"what_zh": string, "what_en": string, "what_es": string,')
+    .replace('"zh": string, "en": string}],', '"zh": string, "en": string, "es": string}],')
+    .replace('"open_questions": [{"zh": string, "en": string}]', '"open_questions": [{"zh": string, "en": string, "es": string}]');
+var MEETING_ES_MARK_RE_V169_ = /[ñ¿¡]/i;
+var MEETING_ES_WORDS_V169_ = (' el la los las del que y en por para con una uno es son está están estamos hay pero porque también muy más cuando donde cómo qué sí ya aquí ahora hoy mañana nosotros ustedes ellos gracias buenos días tardes noches reunión entonces hacer tenemos tiene vamos puede pueden todos todo esta este eso esto cada semana cocina empleados horario limpieza pedido pedidos ');
+/** v169：逐字稿是否含西班牙文（有 ñ／¿／¡，或西班牙文常用詞出現夠多次且比例夠高）。 */
+function meetingTranscriptHasSpanishV169_(text) {
+  var t = String(text || '').toLowerCase();
+  if (!t.trim()) return false;
+  var words = t.match(/[a-záéíóúüñ]+/g) || [];
+  if (!words.length) return false;
+  var hits = 0, marks = MEETING_ES_MARK_RE_V169_.test(t) ? 1 : 0;
+  for (var i = 0; i < words.length; i++) if (MEETING_ES_WORDS_V169_.indexOf(' ' + words[i] + ' ') >= 0) hits++;
+  if (marks && hits >= 2) return true;
+  return hits >= 5 && hits / words.length >= 0.04;
+}
+function meetingLangIsSpanishV169_(v) { return /^(es|spa|spanish|español|espanol)([-_]|$)/i.test(String(v == null ? '' : v).trim()); }
+/** v169：這場會議是不是西語會議（會議語言或逐字稿）。 */
+function meetingIsSpanishV169_(rec, transcript, modelLang) {
+  if (meetingLangIsSpanishV169_(modelLang)) return true;
+  if (rec && (meetingLangIsSpanishV169_(rec.language) || meetingLangIsSpanishV169_(rec.lang) || meetingLangIsSpanishV169_(rec.meeting_language))) return true;
+  return meetingTranscriptHasSpanishV169_(transcript);
+}
+/** v169：② 摘要 prompt。西語會議（或可能含西語）時要求同時寫 es／what_es；否則明確要求不要寫 es。 */
+function meetingBuildSummaryPrompt_(rec, transcript) {
+  var hintEs = meetingIsSpanishV169_(rec, '', '');
+  var maybeEs = hintEs || meetingTranscriptHasSpanishV169_(transcript);
+  var text = meetingPromptHeader_(rec) +
+    'Below is the transcript of the meeting. Write the minutes. Return ONLY one JSON object, no markdown, with exactly this shape: ' + (maybeEs ? MEETING_PROMPT_SCHEMA_ES_V169 : MEETING_PROMPT_SCHEMA) + '. ' +
+    'Every summary item must have BOTH Traditional Chinese (Taiwan usage) in "zh" and English in "en" with the same meaning (if the meeting was held in English, the English is the original and the Chinese is the translation). ' +
+    '"open_questions" lists only questions or issues that were raised but left unresolved (no answer or decision in the meeting), each with "zh" and "en"; store problems belong in "store_issues", not in "open_questions". ';
+  if (maybeEs) {
+    text += 'SPANISH: If the meeting was held in Spanish, or the transcript contains Spanish speech (even mixed with Chinese or English), set "language" to "es" (or "mixed" if Spanish is mixed with another language) and ALSO write, for EVERY item, the same meaning in Spanish: "es" in each key_points, decisions, store_issues and open_questions item, and "what_es" in each action_items item (if the meeting has a title with language variants, also add "title_es"). Spanish must be natural Spanish, with the same meaning as "zh" and "en". ' +
+      'If the meeting is NOT in Spanish and the transcript has NO Spanish speech, do NOT add any "es", "what_es" or "title_es" field and never write ' + JSON.stringify(PENDING) + ' for Spanish. ';
+    if (hintEs) text += 'This meeting is marked as a Spanish-language meeting. ';
+  } else {
+    text += 'Do NOT add any "es" or "what_es" field. ';
+  }
+  text += 'Do not invent facts. If something (owner of a task, due date, store) is not stated, write ' + JSON.stringify(PENDING) + '. Empty arrays are fine when nothing was said for a section.\n\nTRANSCRIPT:\n' + String(transcript || '');
+  return text;
+}
+function meetingSummaryHasSpanishTextV169_(o) {
+  o = o || {};
+  function ok(v) { v = String(v == null ? '' : v).trim(); return !!v && v !== PENDING; }
+  var lists = [['key_points', 'es'], ['decisions', 'es'], ['store_issues', 'es'], ['open_questions', 'es'], ['action_items', 'what_es']];
+  for (var i = 0; i < lists.length; i++) {
+    var arr = Array.isArray(o[lists[i][0]]) ? o[lists[i][0]] : [];
+    for (var j = 0; j < arr.length; j++) {
+      var it = arr[j];
+      if (it && typeof it === 'object' && (ok(it[lists[i][1]]) || ok(it.es) || ok(it.spanish) || (it.what && typeof it.what === 'object' && ok(it.what.es)))) return true;
+    }
+  }
+  return false;
+}
+/** v169：非西語會議拿掉 es／what_es（含模型誤寫的「待補」）；西語會議保留有效西文，並把缺漏的 zh／en 盡量用西文以外的內容補，不新增 es「待補」。 */
+function meetingApplySpanishV169_(summary, isSpanish) {
+  if (!summary) return summary;
+  ['key_points', 'decisions', 'store_issues', 'open_questions'].forEach(function (k) {
+    (summary[k] || []).forEach(function (p) { if (p && !isSpanish) { delete p.es; delete p.spanish; } });
+  });
+  (summary.action_items || []).forEach(function (a) { if (a && !isSpanish) { delete a.what_es; delete a.es; } });
+  if (!isSpanish) { delete summary.title_es; }
+  summary.spanish = !!isSpanish;
+  return summary;
+}
+// ===== end v169 西語摘要 prompt =====
 /** ② 摘要 prompt：依逐字稿，輸出固定 JSON（中文為主；英文會議照樣有 en）。 */
 function meetingGeminiSummarize_(key, rec, transcript) {
-  var text = meetingPromptHeader_(rec) +
-    'Below is the transcript of the meeting. Write the minutes. Return ONLY one JSON object, no markdown, with exactly this shape: ' + MEETING_PROMPT_SCHEMA + '. ' +
-    'Every summary item must have BOTH Traditional Chinese (Taiwan usage) in "zh" and English in "en" with the same meaning (if the meeting was held in English, the English is the original and the Chinese is the translation). ' +
-    '"open_questions" lists only questions or issues that were raised but left unresolved (no answer or decision in the meeting), each with "zh" and "en"; store problems belong in "store_issues", not in "open_questions". ' +
-    'Do not invent facts. If something (owner of a task, due date, store) is not stated, write ' + JSON.stringify(PENDING) + '. Empty arrays are fine when nothing was said for a section.\n\nTRANSCRIPT:\n' + String(transcript || '');
+  var text = meetingBuildSummaryPrompt_(rec, transcript);   // v169：西語會議時加上 es／what_es
   var r = meetingGeminiCall_(key, [{ text: text }], true);
   if (!r.ok) return r;
   var obj = meetingParseModelJson_(r.text);
   if (!obj) return { ok: false, code: 'GEMINI_BAD_JSON', detail: String(r.text || '').slice(0, 200) };
   var summary = meetingNormalizeSummary_(obj);
   summary.language = /^(zh|en|mixed)$/.test(String(obj.language || '')) ? obj.language : '';
+  // v169：西語會議保留 es／what_es；非西語會議一律拿掉 es（也不留「待補」）
+  //   模型若在西文欄位寫了真正的西班牙文（不是「待補」），也視為西語會議；模型標成 es 但沒寫出任何西文時，不算（避免多出空白西文）。
+  var modelEsTextV169 = meetingSummaryHasSpanishTextV169_(obj);
+  var isEsV169 = meetingIsSpanishV169_(rec, transcript, '') || modelEsTextV169;
+  if (isEsV169) {
+    var mlV169 = String(obj.language || '').toLowerCase();
+    summary.language = (mlV169 === 'mixed' || mlV169 === 'zh' || mlV169 === 'en') ? 'mixed' : 'es';
+    if (obj.title_es && String(obj.title_es).trim() && String(obj.title_es).trim() !== PENDING) summary.title_es = String(obj.title_es).trim();
+  }
+  meetingApplySpanishV169_(summary, isEsV169);
   if (!summary.key_points.length && !summary.decisions.length && !summary.action_items.length && !summary.store_issues.length && !summary.open_questions.length) summary.empty = true;
   return { ok: true, summary: summary };
 }
@@ -17522,8 +18864,11 @@ function meetingPair_(x) {
   if (x == null) return null;
   if (typeof x === 'string') { var s = x.trim(); return s ? (CJK_RE_.test(s) ? { zh: s, en: PENDING } : { zh: PENDING, en: s }) : null; }
   var zh = String(x.zh || x.zh_tw || x.chinese || '').trim(), en = String(x.en || x.english || '').trim();
-  if (!zh && !en) return null;
-  return { zh: zh || PENDING, en: en || PENDING };
+  var es = String(x.es || x.spanish || x.es_mx || '').trim();
+  if (!zh && !en && !es) return null;
+  var out = { zh: zh || PENDING, en: en || PENDING };
+  if (es && es !== PENDING) out.es = es;   // v168：保留西班牙文欄位（若有）
+  return out;
 }
 var CJK_RE_ = /[\u3400-\u9fff]/;
 
@@ -17535,10 +18880,13 @@ function meetingNormalizeSummary_(o) {
     if (!a) return null;
     if (typeof a === 'string') a = { what_zh: CJK_RE_.test(a) ? a : '', what_en: CJK_RE_.test(a) ? '' : a };
     var wz = String(a.what_zh || (a.what && a.what.zh) || '').trim(), we = String(a.what_en || (a.what && a.what.en) || '').trim();
-    if (!wz && !we && typeof a.what === 'string') { if (CJK_RE_.test(a.what)) wz = a.what; else we = a.what; }
-    if (!wz && !we) return null;
+    var wes = String(a.what_es || (a.what && a.what.es) || a.es || a.spanish || '').trim();
+    if (!wz && !we && !wes && typeof a.what === 'string') { if (CJK_RE_.test(a.what)) wz = a.what; else we = a.what; }
+    if (!wz && !we && !wes) return null;
     var due = String(a.due || '').trim();
-    return { who: String(a.who || '').trim() || PENDING, what_zh: wz || PENDING, what_en: we || PENDING, due: parseYmd_(due) || PENDING };
+    var item = { who: String(a.who || '').trim() || PENDING, what_zh: wz || PENDING, what_en: we || PENDING, due: parseYmd_(due) || PENDING };
+    if (wes && wes !== PENDING) item.what_es = wes;   // v168：保留西班牙文待辦欄位（若有）
+    return item;
   }).filter(function (x) { return !!x; }).slice(0, 60);
   var issues = (Array.isArray(o.store_issues) ? o.store_issues : []).map(function (x) {
     var p = meetingPair_(x);
@@ -17611,31 +18959,74 @@ function meetingMinutesZh_(zh, en) {
   if (en && en !== PENDING) return en + '（英文原文）';
   return PENDING;
 }
+/** v150：中英對照小工具。 */
+function meetingBiPending_(s) { s = String(s == null ? '' : s).trim(); return !s || s === PENDING; }
+function meetingBiStore_(rec) {
+  if (rec && rec.store_id === MEETING_STORE_ALL) return '全部店 All stores';
+  return String((rec && rec.store) || '').trim() || (PENDING + ' (TBD)');
+}
+function meetingMultiLangLinesV168_(zh, en, es) {   // v168：中英雙語／西文多語顯示（回傳陣列，不重複、不以待補覆蓋有效語言）
+  zh = String(zh || '').trim(); en = String(en || '').trim(); es = String(es || '').trim();
+  var zhOk = !meetingBiPending_(zh), enOk = !meetingBiPending_(en), esOk = !meetingBiPending_(es);
+  var out = [];
+  function add(v) { if (v && out.indexOf(v) < 0) out.push(v); }
+  if (esOk) {
+    if (zhOk) add(zh);
+    if (enOk) add(en);
+    add(es);
+  } else {
+    if (zhOk) add(zh);
+    if (enOk) add(en);
+  }
+  return out.length ? out : [PENDING + ' (TBD)'];
+}
+function meetingBiPair_(zh, en, es) {   // 中文一行、英文一行（若有西文一併顯示）
+  return meetingMultiLangLinesV168_(zh, en, es);
+}
 function meetingWriteSummaryBody_(body, rec, summary, confirmedBy, info, firstPara) {
+  // v150（Todd 2026-12-19 電話：兩份都存；會議紀錄中英文雙語）：每一段標題中英並列，每一項中文下面一行寫英文。
   summary = summary || {}; info = info || {};
-  var S = MEETING_MINUTES_SECTIONS;
-  var title = meetingDocTitle_(rec);
+  var title = meetingDocTitle_(rec) + ' / Meeting Minutes';
   if (firstPara) firstPara.setText(title).setHeading(DocumentApp.ParagraphHeading.TITLE);
   else body.appendParagraph(title).setHeading(DocumentApp.ParagraphHeading.TITLE);
-  body.appendParagraph('日期：' + meetingMinutesDate_(rec) + '　店別：' + meetingMinutesStore_(rec) + '　開始時間：' + meetingMinutesTime_(rec) + '（美國中部時間）　會議名稱：' + (String(rec.name || '').trim() || PENDING));
-  body.appendParagraph('與會者：' + (String(rec.attendees || '').trim() || (summary.attendees || []).join('、') || PENDING));
-  body.appendParagraph('逐字稿來源：Mac 完整逐字稿（資料庫 cohere_transcript_full，' + (info.chars ? info.chars + ' 字' : PENDING) + '）；摘要：Gemini；產生：' + (confirmedBy || 'Daily Check') + ' ' + chicagoNowParts_().datetime + '（美國中部時間）');
-  function bullets(heading, list) {
-    body.appendParagraph(heading).setHeading(DocumentApp.ParagraphHeading.HEADING1);
+  body.appendParagraph('日期 Date：' + meetingMinutesDate_(rec) + '　｜　店別 Store：' + meetingBiStore_(rec) + '　｜　開始時間 Time：' + meetingMinutesTime_(rec) + '（美國中部時間 CST）　｜　會議名稱 Meeting：' + (String(rec.name || '').trim() || (PENDING + ' (TBD)')));
+  body.appendParagraph('與會者 Attendees：' + (String(rec.attendees || '').trim() || (summary.attendees || []).join('、') || (PENDING + ' (TBD)')));
+  body.appendParagraph('逐字稿來源 Source：Mac 完整逐字稿 Full Mac transcript（' + (info.chars ? info.chars + ' 字 chars' : PENDING + ' (TBD)') + '）　｜　摘要 Summary：Gemini　｜　產生 Generated by：' + (confirmedBy || 'Daily Check') + ' ' + chicagoNowParts_().datetime + '（美國中部時間 CST）');
+  function heading(zh, en) { body.appendParagraph(zh + ' / ' + en).setHeading(DocumentApp.ParagraphHeading.HEADING1); }
+  function bullets(zh, en, list) {
+    heading(zh, en);
     var n = 0;
-    (list || []).forEach(function (p) { if (!p) return; body.appendParagraph('• ' + meetingMinutesZh_(p.zh, p.en)); n++; });
-    if (!n) body.appendParagraph('（無）');
+    (list || []).forEach(function (p) {
+      if (!p) return;
+      meetingBiPair_(p.zh, p.en, p.es || p.spanish).forEach(function (line, i) { body.appendParagraph((i === 0 ? '• ' : '   ') + line); });
+      n++;
+    });
+    if (!n) body.appendParagraph('（無） / None');
   }
-  bullets(S.keyPoints, summary.key_points);
-  bullets(S.decisions, summary.decisions);
-  body.appendParagraph(S.actions).setHeading(DocumentApp.ParagraphHeading.HEADING1);
+  bullets('重點摘要', 'Key Points', summary.key_points);
+  bullets('決議事項', 'Decisions', summary.decisions);
+  heading('待辦事項', 'Action Items');
   var acts = (summary.action_items || []).filter(function (a) { return !!a; });
   if (acts.length) {
-    var at = [['負責人', '事項', '期限']];
-    acts.forEach(function (a) { at.push([String(a.who || '').trim() || PENDING, meetingMinutesZh_(a.what_zh, a.what_en), String(a.due || '').trim() || PENDING]); });
-    body.appendTable(at);
-  } else body.appendParagraph('（無）');
-  bullets(S.openQuestions, summary.open_questions);
+    acts.forEach(function (a) {
+      var who = String(a.who || '').trim() || PENDING, due = String(a.due || '').trim() || PENDING;
+      var whoT = who === PENDING ? PENDING + ' (TBD)' : who, dueT = due === PENDING ? PENDING + ' (TBD)' : due;
+      var pair = meetingBiPair_(a.what_zh, a.what_en, a.what_es || (a.what && a.what.es) || a.es);
+      body.appendParagraph('• 負責人 Owner：' + whoT + '　｜　期限 Due：' + dueT + '　—　' + pair[0]);
+      for (var pi = 1; pi < pair.length; pi++) body.appendParagraph('   ' + pair[pi]);
+    });
+  } else body.appendParagraph('（無） / None');
+  var issues = (summary.store_issues || []).filter(function (a) { return !!a; });
+  if (issues.length) {
+    heading('店務議題', 'Store Issues');
+    issues.forEach(function (it) {
+      var pair = meetingBiPair_(it.zh, it.en, it.es || it.spanish);
+      var st = String(it.store || '').trim();
+      body.appendParagraph('• ' + (st ? st + ' — ' : '') + pair[0]);
+      for (var ii = 1; ii < pair.length; ii++) body.appendParagraph('   ' + (st ? st + ' — ' : '') + pair[ii]);
+    });
+  }
+  bullets('未決問題', 'Open Questions', summary.open_questions);
 }
 /** v73／v75 起的會議紀錄文件：檔名＝meetingDocTitle_（「2026-12-09 Plano 1505 會議紀錄 00:14」），放 meeting minutes/YYYY-MM。v77：Daily Check 是唯一建會議紀錄文件的一方。 */
 function meetingBuildSummaryDoc_(rec, summary, folder, confirmedBy, info) {
@@ -17656,6 +19047,74 @@ function meetingFillSummaryDoc_(docId, rec, summary, confirmedBy, info) {
   meetingWriteSummaryBody_(body, rec, summary, confirmedBy, info, ps && ps.length ? ps[0] : null);
   doc.saveAndClose();
 }
+// =====================================================================================
+// v150：會議紀錄 PDF。
+//   ・新會議：Google 文件建好／更新後，把同一份文件匯出成 PDF（檔名＝文件名＋.pdf），存進同一個資料夾；同名 PDF 已存在就不重建、不覆寫、不刪除。
+//   ・PDF 捷徑：找同一個資料夾裡「文件名＋.pdf」的 PDF（例如今天手動存的雙語 PDF），找到就用 Drive 連結；找不到就用 Google 文件的 PDF 匯出網址。
+//     只讀 Drive，不寫 Postgres、不改 Mac。結果放 CacheService 10 分鐘，避免會議紀錄清單每次都查 Drive。
+// =====================================================================================
+function meetingPdfViewUrl_(id) { return 'https://drive.google.com/file/d/' + id + '/view'; }
+function meetingPdfExportUrl_(docId) { return 'https://docs.google.com/document/d/' + docId + '/export?format=pdf'; }
+function meetingDocParentFolder_(docId) {
+  try { var it = DriveApp.getFileById(docId).getParents(); if (it.hasNext()) return it.next(); } catch (e) {}
+  return null;
+}
+function meetingFindPdfInFolder_(folder, pdfName) {
+  if (!folder) return '';
+  try {
+    var it = folder.getFilesByName(pdfName);
+    while (it.hasNext()) {
+      var f = it.next();
+      if (f.isTrashed && f.isTrashed()) continue;
+      if (String(f.getMimeType() || '') === 'application/pdf') return f.getId();
+    }
+  } catch (e) { Logger.log('meeting pdf lookup: %s', errMsg_(e)); }
+  return '';
+}
+/** v150：把會議紀錄 Google 文件另存 PDF 到同一個資料夾。失敗只記 log，不影響會議紀錄本身。 */
+function meetingSaveMinutesPdf_(docId, folder) {
+  try {
+    docId = String(docId || '').trim();
+    if (!docId) return null;
+    var docFile = DriveApp.getFileById(docId);
+    var parent = folder || meetingDocParentFolder_(docId);
+    if (!parent) return null;
+    var pdfName = String(docFile.getName() || '會議紀錄') + '.pdf';
+    var hit = meetingFindPdfInFolder_(parent, pdfName);
+    if (hit) return { id: hit, url: meetingPdfViewUrl_(hit), reused: true };
+    var blob = docFile.getAs('application/pdf').setName(pdfName);
+    var f = parent.createFile(blob);
+    try { CacheService.getScriptCache().remove('mtgpdf_' + docId); } catch (eC) {}
+    return { id: f.getId(), url: meetingPdfViewUrl_(f.getId()), reused: false };
+  } catch (e) {
+    Logger.log('meeting %s: minutes pdf not saved: %s', docId, errMsg_(e));
+    return null;
+  }
+}
+/** v150：這場會議的 PDF 捷徑網址；沒有會議紀錄文件 → ''。只讀。 */
+function meetingPdfUrlFor_(rec) {
+  try {
+    rec = rec || {};
+    var direct = String(rec.pdf_url || '').trim().split(/\s+/)[0] || '';
+    if (/^https:\/\//i.test(direct)) return direct;
+    var pid = String(rec.pdf_file_id || '').trim();
+    if (/^[A-Za-z0-9_-]{10,}$/.test(pid)) return meetingPdfViewUrl_(pid);
+    var meta = meetingSummaryMeta_(rec);
+    var docId = String(rec.doc_id || '').trim() || String(meta.docId || '').trim() || meetingDocIdFromUrl_(rec.summary_url) || '';
+    if (!/^[A-Za-z0-9_-]{10,}$/.test(docId)) return '';
+    var cache = null, key = 'mtgpdf_' + docId;
+    try { cache = CacheService.getScriptCache(); var c = cache.get(key); if (c) return c; } catch (eC) { cache = null; }
+    var url = meetingPdfExportUrl_(docId);
+    try {
+      var docFile = DriveApp.getFileById(docId);
+      var found = meetingFindPdfInFolder_(meetingDocParentFolder_(docId), String(docFile.getName() || '') + '.pdf');
+      if (found) url = meetingPdfViewUrl_(found);
+    } catch (eD) {}
+    try { if (cache) cache.put(key, url, 600); } catch (eP) {}
+    return url;
+  } catch (e) { return ''; }
+}
+
 function meetingDocEditUrl_(id) { return 'https://docs.google.com/document/d/' + id + '/edit'; }
 /** v77：檢查一個文件 id：存在、沒丟垃圾桶、是 Google 文件 → {id, url, name}；否則 null。只讀。 */
 function meetingDocProbe_(id) {
@@ -17687,12 +19146,17 @@ function meetingFindMinutesDoc_(rec, meta) {
 /** v77：建立或沿用會議紀錄文件。已有且是 app 自己記下的 → 更新內容；已有但不是 app 記下的 → 只連結、不改內容；沒有 → 新建。 */
 function meetingMinutesDocFor_(rec, summary, info, meta) {
   var hit = meetingFindMinutesDoc_(rec, meta);
+  var out;
   if (hit) {
     if (hit.own) meetingFillSummaryDoc_(hit.id, rec, summary, 'Daily Check', info);
-    return { id: hit.id, url: hit.url, source: hit.source, reused: true, filled: !!hit.own };
+    out = { id: hit.id, url: hit.url, source: hit.source, reused: true, filled: !!hit.own };
+  } else {
+    var nd = meetingBuildSummaryDoc_(rec, summary, meetingFinalFolder_(rec), 'Daily Check', info);
+    out = { id: nd.id, url: nd.url, source: 'created', reused: false, filled: true };
   }
-  var nd = meetingBuildSummaryDoc_(rec, summary, meetingFinalFolder_(rec), 'Daily Check', info);
-  return { id: nd.id, url: nd.url, source: 'created', reused: false, filled: true };
+  var pdf = meetingSaveMinutesPdf_(out.id, null);   // v150：同一個資料夾另存 PDF
+  if (pdf) { out.pdfId = pdf.id; out.pdfUrl = pdf.url; }
+  return out;
 }
 /** v77：/minutes/write 的內容：會議紀錄欄位＋店別、開始時間（Mac 修改後空白欄才補）。doc 有 → 一併寫 summary_url、doc_id。 */
 function meetingMinutesWriteBody_(rec, extra, doc) {
@@ -18237,27 +19701,50 @@ function meetingDocIdFromUrl_(u) {
   m = /^https:\/\/(?:docs|drive)\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([A-Za-z0-9_-]{10,})(?:[&#]|$)/.exec(first);
   return m ? m[1] : '';
 }
-/** v76：把 summary_json 排成和 meetingBuildSummaryDoc_ 一樣的四段純文字（不建文件）。 */
+/** v168：把 summary_json 排成中英雙語（有西文時一併顯示）的純文字會議紀錄（不建文件）。 */
 function meetingSummaryPlainText_(rec, summary) {
+  if (typeof summary === 'string') return summary;
   summary = summary || {};
-  var S = MEETING_MINUTES_SECTIONS, L = [];
-  L.push(meetingDocTitle_(rec));
-  L.push('日期：' + meetingMinutesDate_(rec) + '　店別：' + meetingMinutesStore_(rec) + '　開始時間：' + meetingMinutesTime_(rec) + '（美國中部時間）');
-  L.push('與會者：' + (String(rec.attendees || '').trim() || (summary.attendees || []).join('、') || PENDING));
-  L.push('逐字稿來源：Mac 完整逐字稿（資料庫）；摘要：Gemini');
-  function bullets(heading, list) {
-    L.push('', heading);
+  var L = [];
+  L.push(meetingDocTitle_(rec) + ' / Meeting Minutes');
+  L.push('日期 Date：' + meetingMinutesDate_(rec) + '　｜　店別 Store：' + meetingBiStore_(rec) + '　｜　開始時間 Time：' + meetingMinutesTime_(rec) + '（美國中部時間 CST）');
+  L.push('與會者 Attendees：' + (String(rec.attendees || '').trim() || (summary.attendees || []).join('、') || (PENDING + ' (TBD)')));
+  L.push('逐字稿來源 Source：Mac 完整逐字稿（資料庫）Full Mac transcript (DB)　｜　摘要 Summary：Gemini');
+  function bullets(zhHead, enHead, list) {
+    L.push('', zhHead + ' / ' + enHead);
     var n = 0;
-    (list || []).forEach(function (p) { if (!p) return; L.push('• ' + meetingMinutesZh_(p.zh, p.en)); n++; });
-    if (!n) L.push('（無）');
+    (list || []).forEach(function (p) {
+      if (!p) return;
+      var lines = typeof p === 'string' ? [p] : meetingMultiLangLinesV168_(p.zh, p.en, p.es || p.spanish);
+      lines.forEach(function (line, i) { L.push((i === 0 ? '• ' : '  ') + line); });
+      n++;
+    });
+    if (!n) L.push('（無） / None');
   }
-  bullets(S.keyPoints, summary.key_points);
-  bullets(S.decisions, summary.decisions);
-  L.push('', S.actions);
+  bullets('重點摘要', 'Key Points', summary.key_points);
+  bullets('決議事項', 'Decisions', summary.decisions);
+  L.push('', '待辦事項 / Action Items');
   var acts = (summary.action_items || []).filter(function (a) { return !!a; });
-  if (acts.length) acts.forEach(function (a) { L.push('• 負責人：' + (String(a.who || '').trim() || PENDING) + '；事項：' + meetingMinutesZh_(a.what_zh, a.what_en) + '；期限：' + (String(a.due || '').trim() || PENDING)); });
-  else L.push('（無）');
-  bullets(S.openQuestions, summary.open_questions);
+  if (acts.length) {
+    acts.forEach(function (a) {
+      var who = String(a.who || '').trim() || PENDING, due = String(a.due || '').trim() || PENDING;
+      var whoT = who === PENDING ? PENDING + ' (TBD)' : who, dueT = due === PENDING ? PENDING + ' (TBD)' : due;
+      var lines = meetingMultiLangLinesV168_(a.what_zh, a.what_en, a.what_es || (a.what && a.what.es) || a.es);
+      L.push('• 負責人 Owner：' + whoT + '　｜　期限 Due：' + dueT + '　—　' + lines[0]);
+      for (var i = 1; i < lines.length; i++) L.push('  ' + lines[i]);
+    });
+  } else L.push('（無） / None');
+  var issues = (summary.store_issues || []).filter(function (a) { return !!a; });
+  if (issues.length) {
+    L.push('', '店務議題 / Store Issues');
+    issues.forEach(function (it) {
+      var st = String(it.store || '').trim();
+      var lines = meetingMultiLangLinesV168_(it.zh, it.en, it.es || it.spanish);
+      L.push('• ' + (st ? st + ' — ' : '') + lines[0]);
+      for (var i = 1; i < lines.length; i++) L.push('  ' + (st ? st + ' — ' : '') + lines[i]);
+    });
+  }
+  bullets('未決問題', 'Open Questions', summary.open_questions);
   return L.join('\n');
 }
 function meetingDoc_(session, req) {
@@ -18267,6 +19754,15 @@ function meetingDoc_(session, req) {
   var rec = got.rec;
   var kind = String(req.kind || '').toLowerCase();
   if (kind !== 'transcript' && kind !== 'summary') return meetingFail_('BAD_REQUEST');
+  if (!meetingIsOwnerWeightV165_(session)) return meetingFail_('FORBIDDEN', '權限不足（僅限權重 999）');   // v168：開啟逐字稿與開啟會議紀錄文件皆僅限 dc_accounts.role_weight 999
+  if (kind === 'summary') {   // v165（Todd 2026-12-20 電話）：先用 Mac Postgres 的 summary_json；有內容就不碰 Google Drive／DocumentApp
+    var dbSum165 = null;
+    try { dbSum165 = meetingSummaryFromDb_(rec); } catch (e165) { dbSum165 = null; }
+    if (dbSum165 && typeof dbSum165 === 'object') {
+      var txt165 = String(meetingSummaryPlainText_(rec, dbSum165) || '');
+      if (txt165.trim()) return { ok: true, meetingId: rec.meeting_id, kind: kind, empty: false, title: meetingDocTitle_(rec), text: txt165, truncated: false, source: 'db' };
+    }
+  }
   var raw = String((kind === 'summary' ? rec.summary_url : rec.transcript_url) || '').trim().split(/\s+/)[0] || '';
   if (!raw && kind === 'summary' && meetingSummaryMeta_(rec).state === 'done') {   // v76：沒有 Google 文件 → 用 Postgres 的 summary_json 組同樣四段的文字
     var dbSum = meetingSummaryFromDb_(rec);
@@ -18333,6 +19829,7 @@ function meetingAudioTracks_(rec) {
 }
 function meetingAudio_(session, req) {
   req = req || {};
+  if (!meetingIsOwnerWeightV165_(session)) return meetingFail_('FORBIDDEN', '權限不足（僅限權重 999）');   // v165：音檔只給 dc_accounts.role_weight 999
   var got = meetingLoadFor_(session, req.meetingId, false);
   if (got.err) return got.err;
   var rec = got.rec;
@@ -18372,10 +19869,10 @@ function meetingSegments_(session, req) {
   var got = meetingLoadFor_(session, req && req.meetingId, false);
   if (got.err) return got.err;
   var rec = got.rec;
-  var rows = meetingReadSegmentRows_(rec.meeting_id);
+  var rows = meetingRestrictSegmentsV165_(meetingReadSegmentRows_(rec.meeting_id), session);   // v165：分段逐字稿只給權重 999
   // v73：結果頁每 30 秒輪詢這裡 → Mac 逐字稿到齊時在這裡產生會議紀錄（只處理 v73 結束的會議；正在做／已做好就不重做）
   if (meetingSummaryEnded_(rec)) { meetingSummaryTry_(rec.meeting_id, { via: 'segments', auto: true, rows: rows }); rec = meetingFind_(rec.meeting_id) || rec; }
-  return { ok: true, meetingId: rec.meeting_id, segments: rows, summaryUrl: String(rec.summary_url || '').trim().split(/\s+/)[0] || '', summaryState: meetingSummaryMeta_(rec).state || '' };
+  return { ok: true, meetingId: rec.meeting_id, segments: rows, summaryUrl: meetingIsOwnerWeightV165_(session) ? (String(rec.summary_url || '').trim().split(/\s+/)[0] || '') : '', summaryState: meetingSummaryMeta_(rec).state || '' };   // v168：非 999 不回 summaryUrl
 }
 
 function meetingDiscard_(session, req) {
@@ -18512,7 +20009,7 @@ function auditDeleteKindV98_(checkType) {
   var k = String(checkType == null ? '' : checkType).trim();
   if (k === '' || k === 'opening' || k === 'morning') return 'opening';
   if (k === 'evening' || k === 'nightly_closing' || k === 'closing') return 'closing';
-  if (k === 'xlb_night' || k === 'inner_kitchen_night' || k === PRE_OPEN_CHECK_TYPE) return k;
+  if (k === 'xlb_night' || k === 'inner_kitchen_night' || k === INNER_KITCHEN_OTHER_CHECK_TYPE || k === PRE_OPEN_CHECK_TYPE || k === PRE_CLOSE_CHECK_TYPE) return k;   // v137／v203
   return '';
 }
 function auditDeleteResolveSidV98_(kind, parsed) {
@@ -18525,9 +20022,17 @@ function auditDeleteResolveSidV98_(kind, parsed) {
     var ik = innerKitchenFindByReport_(parsed);
     return ik ? String(ik.submission_id || '').trim() : '';
   }
+  if (kind === INNER_KITCHEN_OTHER_CHECK_TYPE) {   // v137：讀 /kitchen-other/list
+    var iko = innerKitchenOtherFindByReport_(parsed);
+    return iko ? String(iko.submission_id || '').trim() : '';
+  }
   if (kind === PRE_OPEN_CHECK_TYPE) {   // v99
     var po = preOpenFindByReport_(parsed);
     return po ? String(po.submission_id || '').trim() : '';
+  }
+  if (kind === PRE_CLOSE_CHECK_TYPE) {   // v203
+    var pc = preCloseFindByReport_(parsed);
+    return pc ? String(pc.submission_id || '').trim() : '';
   }
   var sheet = dailyPgSheet_(kind);   // opening／closing：row_no 固定（不是依清單位置），送出時間要對得上才算同一筆
   var meta = sheet.dailyMeta[parseInt(parsed.row, 10)];
@@ -18548,6 +20053,10 @@ function deleteAuditRecord(token, reportKey, checkType) {
   var session = loadSession_(token);
   if (!session) return fail_('NO_SESSION');
   if (!mayDeleteAuditRecordV98_(session)) return fail_('FORBIDDEN', '沒有權限：只有帳號代碼 999（老闆）可以刪除稽核紀錄');
+  if (String(checkType || '').trim() === CLOSING_AUDIT_KIND_V162) {   // v163：晚上結帳稽核須有 002-16 權限
+    var deniedCa163 = denyUnlessClosingAuditV163_(token, session);
+    if (deniedCa163) return deniedCa163;
+  }
   var kind = auditDeleteKindV98_(checkType);
   if (!kind) return fail_('DELETE_BAD_TYPE', '無效的檢查類型');
   var parsed = parseAuditReportKey_(reportKey);
@@ -18555,7 +20064,7 @@ function deleteAuditRecord(token, reportKey, checkType) {
   var sid;
   try { sid = auditDeleteResolveSidV98_(kind, parsed); } catch (e) { return fail_('DAILY_DB_READ_UNAVAILABLE'); }
   if (!sid) return fail_('DELETE_NOT_FOUND', '找不到這筆紀錄（可能已經被刪除），沒有刪除任何資料');
-  var r = dailyMacCall_(AUDIT_DELETE_PATH_V98_, { check_type: (kind === PRE_OPEN_CHECK_TYPE ? PRE_OPEN_MAC_CHECK_TYPE : kind), submission_id: sid, deleted_by: String(session.account_id || ''), mode: 'soft', app_version: APP_VERSION });
+  var r = dailyMacCall_(AUDIT_DELETE_PATH_V98_, { check_type: (kind === PRE_OPEN_CHECK_TYPE ? PRE_OPEN_MAC_CHECK_TYPE : (kind === PRE_CLOSE_CHECK_TYPE ? PRE_CLOSE_MAC_CHECK_TYPE : kind)), submission_id: sid, deleted_by: String(session.account_id || ''), mode: 'soft', app_version: APP_VERSION });
   if (!r.ok) {
     if (r.http === 404 || r.http === 405) return fail_('AUDIT_DELETE_NOT_AVAILABLE', '刪除功能還沒啟用（Mac 端尚未新增刪除功能），這筆沒有被刪除');
     return fail_('DAILY_DB_UNAVAILABLE');
@@ -18574,10 +20083,20 @@ var STDNOTE_MAX_CHARS_V105 = 4000;
 /** 前端的檢查類型（data-photo-check-type）→ audit_standard_notes.check_type（Mac CHECK 約束的 4 個值）。 */
 var STDNOTE_TYPE_MAP_V105 = {
   pre_open: 'pre_opening', pre_opening: 'pre_opening',
+  pre_closing: 'pre_closing', preclose: 'pre_closing',
   morning: 'opening', opening: 'opening',
   xlb_night: 'xlb_night',
-  inner_kitchen_night: 'inner_kitchen', inner_kitchen: 'inner_kitchen'
+  inner_kitchen_night: 'inner_kitchen', inner_kitchen: 'inner_kitchen',
+  inner_kitchen_other: 'inner_kitchen_other', xlb_dept_night: 'xlb_dept_night'   // v210
 };
+
+/** v210（Todd 2026-12-23 19:45 CST 電話同意）：稽核標準筆記接受所有檢查類型。
+ *  去空白、轉小寫；先查舊別名對照表，否則符合 ^[a-z0-9_]{2,64}$ 就原樣接受（含之後新增的類型）；不合格回 ''。 */
+function stdnoteCheckType_(raw) {
+  var s = String(raw == null ? '' : raw).trim().toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(STDNOTE_TYPE_MAP_V105, s)) return STDNOTE_TYPE_MAP_V105[s];
+  return /^[a-z0-9_]{2,64}$/.test(s) ? s : '';
+}
 
 function stdnoteText_(v, max) {
   return String(v == null ? '' : v).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max);
@@ -18620,7 +20139,7 @@ function stdnoteBuildPayload_(n, session) {
   if (rawTr.length > STDNOTE_MAX_CHARS_V105) return { ok: false, code: 'STDNOTE_TOO_LONG' };
   var transcript = stdnoteText_(rawTr, STDNOTE_MAX_CHARS_V105);
   if (!transcript) return { ok: false, code: 'STDNOTE_TRANSCRIPT_REQUIRED' };
-  var ct = STDNOTE_TYPE_MAP_V105[String(n.check_type || '').trim().toLowerCase()] || '';
+  var ct = stdnoteCheckType_(n.check_type);   // v210
   if (!ct) return { ok: false, code: 'STDNOTE_BAD_CHECK_TYPE' };
   var storeObj = findStore_(String(n.store_id || '').trim().toLowerCase()) || findStore_(punchStoreId_(n.store_id)) || findStore_(punchStoreId_(n.store));
   if (!storeObj) return { ok: false, code: 'STDNOTE_STORE_REQUIRED' };
@@ -18687,7 +20206,7 @@ function listAuditStandardNotes(token, q) {
     if (!session) return fail_('NO_SESSION');
     if (sessionRoleV54_(session) !== 'owner') return fail_('STDNOTE_FORBIDDEN');
     if (!q || typeof q !== 'object') return fail_('STDNOTE_BAD_REQUEST');
-    var ct = STDNOTE_TYPE_MAP_V105[String(q.check_type || '').trim().toLowerCase()] || '';
+    var ct = stdnoteCheckType_(q.check_type);   // v210
     if (!ct) return fail_('STDNOTE_BAD_CHECK_TYPE');
     var body = { check_type: ct, limit: 500 };
     var storeObj = findStore_(String(q.store_id || '').trim().toLowerCase()) || findStore_(punchStoreId_(q.store_id)) || findStore_(punchStoreId_(q.store));
@@ -18715,7 +20234,7 @@ function listAuditStandardNotes(token, q) {
 // 權重表（Mac 已建立，12/15 7:12 PM CST）：public.function_permissions(function_name text PK, page_code text UNIQUE, description text, weight int 0..999)；page_code 是 NULL 的舊列不採用。
 //   page_code 是固定編號，永不重用、不重編；程式只比對 page_code，description 只是顯示文字，可任意修改。
 //   Daily Check 整個 app＝002；頁面：
-//   002-1 morning 前台早上例行檢查｜002-2 pre_open 開店前檢查｜002-3 evening 前台晚上例行檢查｜002-4 xlb_night 小籠包廚房夜間衛生檢查
+//   002-1 morning 前台早上例行檢查｜002-2 pre_open 開店前檢查｜002-3 evening 關店前檢查｜002-4 xlb_night 小籠包廚房夜間衛生檢查
 //   002-5 inner_kitchen_night 內廚房衛生檢查｜002-6 restaurant_audit 餐館 Audit｜002-7 check_records 集合紀錄｜002-8 weekly_meeting 會議秘書
 //   002-9 closing Totals Report｜002-10 server_tips 服務生小費查詢｜002-11 audit_results 稽核結果｜002-12 checkin 出勤系統｜002-13 dashboard 集合結果
 //   只有主畫面頁面有列；子頁沿用所屬頁面的 weight（Todd 12/15 簡化）。集合結果分頁（週報檢視、每日比較、單店趨勢、三店比較）沿用 002-13，不另設列。
@@ -18739,29 +20258,56 @@ var PERM_MEETING_DEFAULT_WEIGHT_V110 = 0;
 var PERM_PAGE_CODES_V110 = {
   app: '002',
   morning: '002-1', pre_open: '002-2', evening: '002-3', xlb_night: '002-4', inner_kitchen_night: '002-5',
+  inner_kitchen_other: '002-5',   // v135：內廚房（其他）衛生檢查沿用內廚房衛生檢查的權重（子頁沿用所屬頁面）
   restaurant_audit: '002-6', check_records: '002-7', weekly_meeting: '002-8', closing: '002-9', server_tips: '002-10',
   audit_results: '002-11', checkin: '002-12', dashboard: '002-13',
+  checkin_employee_list: '002-14',   // v119：出勤系統「員工名單管理」分頁（function_permissions 002-14，weight 800）
+  checkin_attendance_records: '002-15',   // v121：出勤系統「出勤記錄查詢」分頁（function_permissions 002-15，weight 800）
+  shift_scheduling: '002-17',   // v170：排班系統（function_permissions 002-17，supervisor_range 500-599）
+  closing_audit: '002-16',   // v163：餐館 Audit「晚上結帳稽核」類別（function_permissions 002-16，weight 999；Todd 2026-12-20 電話）
+  xlb_dept_night: '002-18',   // v190：小籠包部夜間衛生檢查（function_permissions 002-18，weight 400、supervisor_range 500-559；Todd 2026-12-22 電話）
+  restaurant_checks_group: '002-19',   // v208：主畫面收合群組「餐館測試項目」
+  closing_tips_group: '002-20',   // v208：主畫面收合群組「收銀與小費」
+  pos_live_sales: '002-21',   // v214：餐館營收資訊（function_permissions 002-21，預設 weight 999）
   dash_weekly: '002-13', dash_daily: '002-13', dash_store: '002-13', dash_compare: '002-13',   // 子分頁沿用 002-13（Todd 12/15：只有主畫面頁面有列）
   xlb_recent: '002-4', meeting_records: '002-8'   // 頁內子功能跟著所在頁面（推論：Todd 未另給編號）
 };
 var PERM_ALL_FUNCTIONS_V110 = ['morning', 'pre_open', 'evening', 'restaurant_audit', 'xlb_night', 'inner_kitchen_night', 'check_records',
   'weekly_meeting', 'closing', 'server_tips', 'audit_results', 'checkin', 'dashboard', 'xlb_recent', 'meeting_records',
-  'dash_weekly', 'dash_daily', 'dash_store', 'dash_compare'];
+  'dash_weekly', 'dash_daily', 'dash_store', 'dash_compare',
+  'checkin_employee_list',   // v119
+  'checkin_attendance_records',   // v121
+  'closing_audit',   // v163
+  'shift_scheduling',   // v170：排班系統（主畫面項目另外加）：只放進 permAllowed 清單給前端判斷，不是主畫面項目
+  'xlb_dept_night',   // v190
+  'pos_live_sales'];   // v214：餐館營收資訊
 
 function permReadTableV110_() {
   try {
     var r = loginMacCall_('/perm/functions', {});
     if (!r || !r.ok || !r.body || !Array.isArray(r.body.functions)) return null;
-    var w = {}, sawCode = false;
+    var w = {}, v = {}, sr = {}, pp = {}, meta = {}, sawCode = false;   // v156：sr＝supervisor_range；v208：pp＝parent_page_code，meta＝名稱與說明
     r.body.functions.forEach(function (f) {
       if (!f || f.page_code === null || f.page_code === undefined || String(f.page_code).trim() === '') return;   // page_code 是 NULL 的舊列不算；只認 page_code
       sawCode = true;
       var code = String(f.page_code).trim();
+      // v146：顯示開關 is_visible（0＝不顯示，1＝顯示）；舊版 Mac 沒回這個欄位 → 視為 1
+      v[code] = (f.is_visible === 0 || f.is_visible === '0' || f.is_visible === false) ? 0 : 1;
+      sr[code] = (f.supervisor_range === null || f.supervisor_range === undefined) ? '' : String(f.supervisor_range).trim();   // v156：缺少 → ''
+      pp[code] = (f.parent_page_code === null || f.parent_page_code === undefined) ? '' : String(f.parent_page_code).trim();   // v208：父層頁面編號
+      meta[code] = {
+        code: code,
+        fn: (f.function_name === null || f.function_name === undefined) ? '' : String(f.function_name).trim(),
+        desc: (f.description === null || f.description === undefined) ? '' : String(f.description).trim(),
+        parent: pp[code]
+      };   // v208
       if (f.weight === null || f.weight === undefined || f.weight === '') { w[code] = null; return; }
       var n = Number(f.weight);
       w[code] = isFinite(n) ? n : null;
     });
-    return sawCode ? { w: w } : null;
+    var out211 = sawCode ? { w: w, v: v, r: sr, p: pp, m: meta } : null;   // v156；v208
+    if (out211) { var on211 = v211ParseOnsite_(r.body); out211.o = on211.o; out211.op = on211.present; out211.gs = on211.gs; }   // v211：requires_onsite＋gps_settings（同一個回應）
+    return out211;
 
   } catch (e) { return null; }
 }
@@ -18775,14 +20321,14 @@ function permAcctWeightV110_(v) {
 function permAttachAtLoginV110_(session) {
   var t = permReadTableV110_();
   if (!t) { delete session.permV110; return; }
-  session.permV110 = { loaded: true, w: t.w };
+  session.permV110 = { loaded: true, w: t.w, v: t.v || {}, r: t.r || {}, p: t.p || {}, m: t.m || {}, o: t.o || {}, op: t.op === true, gs: t.gs || null };   // v146：v；v156：r；v208：p＝parent_page_code，m＝meta
 }
 
 function permEnsureV110_(token, session) {
-  if (!session || (session.permV110 && session.permV110.loaded)) return;
+  if (!session || (session.permV110 && session.permV110.loaded && session.permV110.v && session.permV110.r && session.permV110.p)) return;   // v146／v156／v208：缺欄位時補讀一次
   var t = permReadTableV110_();
   if (!t) return;
-  session.permV110 = { loaded: true, w: t.w };
+  session.permV110 = { loaded: true, w: t.w, v: t.v || {}, r: t.r || {}, p: t.p || {}, m: t.m || {}, o: t.o || {}, op: t.op === true, gs: t.gs || null };   // v146；v156：r；v208：p／m
   try {
     var cache = CacheService.getScriptCache();
     var key = sessionCacheKey_(token);
@@ -18811,9 +20357,546 @@ function permLegacyAllowsV110_(session, id) {
   return featureAllowedV54_(id, role);
 }
 
+/**
+ * v146（Todd 2026-12-18 電話）：function_permissions.is_visible 顯示開關。
+ * 0＝不顯示：主畫面不出現，後端也不能開啟，所有角色（含 owner 老闆）都一樣，直到在 Postgres 手動改回 1。
+ * 沒有 v（舊工作階段／舊 Mac 回應）→ 視為 1。整個 app 002 若為 0 → 全部 Daily Check 頁都不顯示。
+ */
+function permHiddenListV161_(session) {
+  var p = session && session.permV110;
+  if (!p || !p.loaded || !p.v || typeof p.v !== 'object') return [];
+  var out = [], ids = Object.keys(PERM_PAGE_CODES_V110);
+  for (var i = 0; i < ids.length; i++) {
+    if (permHiddenV146_(session, ids[i])) out.push(ids[i]);
+  }
+  return out;
+}
+
+function permHiddenV146_(session, id) {
+  var p = session && session.permV110;
+  if (p && p.loaded && (!p.v || typeof p.v !== 'object' || !p.r || typeof p.r !== 'object')) {   // v146：v145 以前發出、還沒過期的工作階段沒有 v → 這次請求補讀一次；v156：沒有 r（supervisor_range）也補讀一次
+    var t146 = permReadTableV110_();
+    if (t146) { p.w = t146.w; p.v = t146.v || {}; p.r = t146.r || {}; p.p = t146.p || {}; p.m = t146.m || {}; }
+  }
+  if (!p || !p.loaded || !p.v || typeof p.v !== 'object') return false;
+  var v = p.v;
+  if (Object.prototype.hasOwnProperty.call(v, '002') && Number(v['002']) === 0) return true;
+  var code = PERM_PAGE_CODES_V110[id];
+  if (code && Object.prototype.hasOwnProperty.call(v, code) && Number(v[code]) === 0) return true;
+  // v208：若所屬父群組 is_visible = 0，群組下所有子項一併隱藏（含 owner）
+  if (code) {
+    var pcode = (p.p && p.p[code]) ? String(p.p[code]).trim() : '';
+    if (!pcode) pcode = PERM_DEFAULT_PARENT_BY_CODE_V208[code] || '';
+    if (pcode && Object.prototype.hasOwnProperty.call(v, pcode) && Number(v[pcode]) === 0) return true;
+  }
+  return false;
+}
+
+// ===== v208（Todd 2026-12-23 電話）：主畫面收合群組（優先讀 function_permissions.parent_page_code；尚未遷移時使用安全預設）=====
+var PERM_DEFAULT_GROUPS_V208 = [
+  { code: '002-19', id: 'restaurant_checks_group', label: '餐館測試項目' },
+  { code: '002-20', id: 'closing_tips_group',      label: '收銀與小費' }
+];
+var PERM_DEFAULT_PARENT_BY_CODE_V208 = {
+  '002-1': '002-19', '002-2': '002-19', '002-3': '002-19',
+  '002-4': '002-19', '002-5': '002-19', '002-18': '002-19',
+  '002-9': '002-20', '002-10': '002-20'
+};
+
+function permGroupVisibleV208_(v, gcode) {
+  if (!v || typeof v !== 'object') return true;
+  if (Object.prototype.hasOwnProperty.call(v, '002') && Number(v['002']) === 0) return false;
+  if (gcode && Object.prototype.hasOwnProperty.call(v, gcode) && Number(v[gcode]) === 0) return false;
+  return true;
+}
+
+function permHomeGroupsV208_(session) {
+  var p = session && session.permV110;
+  var v = (p && p.loaded && p.v && typeof p.v === 'object') ? p.v : null;
+  var dbP = (p && p.loaded && p.p && typeof p.p === 'object') ? p.p : null;
+  var dbM = (p && p.loaded && p.m && typeof p.m === 'object') ? p.m : null;
+  var hasDbParents = false;
+  if (dbP) {
+    for (var k in dbP) {
+      if (Object.prototype.hasOwnProperty.call(dbP, k) && String(dbP[k] || '').trim()) { hasDbParents = true; break; }
+    }
+  }
+  var parentByCode = {};
+  if (hasDbParents) {
+    for (var c in dbP) {
+      if (Object.prototype.hasOwnProperty.call(dbP, c) && String(dbP[c] || '').trim()) {
+        parentByCode[c] = String(dbP[c]).trim();
+      }
+    }
+  } else {
+    for (var dc in PERM_DEFAULT_PARENT_BY_CODE_V208) {
+      parentByCode[dc] = PERM_DEFAULT_PARENT_BY_CODE_V208[dc];
+    }
+  }
+  var defByCode = {};
+  for (var di = 0; di < PERM_DEFAULT_GROUPS_V208.length; di++) {
+    defByCode[PERM_DEFAULT_GROUPS_V208[di].code] = PERM_DEFAULT_GROUPS_V208[di];
+  }
+  var seenGroup = {}, groupCodes = [];
+  for (var j = 0; j < PERM_DEFAULT_GROUPS_V208.length; j++) {
+    var dgCode = PERM_DEFAULT_GROUPS_V208[j].code;
+    var used = !hasDbParents;
+    if (hasDbParents) {
+      for (var ck in parentByCode) if (parentByCode[ck] === dgCode) { used = true; break; }
+      if (!used && dbM && dbM[dgCode]) used = true;
+    }
+    if (used && !seenGroup[dgCode]) { seenGroup[dgCode] = true; groupCodes.push(dgCode); }
+  }
+  if (hasDbParents) {
+    var extra = [];
+    for (var ck2 in parentByCode) {
+      var g2 = parentByCode[ck2];
+      if (g2 && !seenGroup[g2]) { seenGroup[g2] = true; extra.push(g2); }
+    }
+    extra.sort();
+    for (var ei = 0; ei < extra.length; ei++) groupCodes.push(extra[ei]);
+  }
+  var groups = [];
+  for (var gi = 0; gi < groupCodes.length; gi++) {
+    var gc = groupCodes[gi];
+    var dm = dbM && dbM[gc];
+    var df = defByCode[gc];
+    groups.push({
+      code: gc,
+      id: (dm && dm.fn) ? dm.fn : (df ? df.id : ('group_' + gc)),
+      label: (dm && dm.desc) ? dm.desc : (df ? df.label : gc),
+      visible: permGroupVisibleV208_(v, gc)
+    });
+  }
+  var parentByItem = {};
+  for (var itemId in PERM_PAGE_CODES_V110) {
+    if (!Object.prototype.hasOwnProperty.call(PERM_PAGE_CODES_V110, itemId)) continue;
+    var ic = PERM_PAGE_CODES_V110[itemId];
+    if (parentByCode[ic]) parentByItem[itemId] = parentByCode[ic];
+  }
+  return {
+    fromDb: hasDbParents,
+    groups: groups,
+    parentByCode: parentByCode,
+    parentByItem: parentByItem
+  };
+}
+
+// ===== v156：supervisor_range（Todd 2026-12-19，經 Food Cost Processor 轉達）=====
+//   1) is_visible = 0 → 所有人（含 owner、主管）都不能用（permHiddenV146_）。
+//   2) 主管＝role_weight < 700 且 role_weight 不是 100 的倍數（不寫死角色名；目前 kitchen_supervisor 550、front_supervisor 650）
+//      → 只看該頁 supervisor_range：空白或格式不符（須為「數字-數字」）→ 不能用；否則 lo <= role_weight <= hi 才能用。
+//   3) 經理與老闆（bo_manager 600、fo_manager 700、manager 800、owner 999）→ 不看 supervisor_range，照原本 role_weight >= weight；owner 一律允許；
+//      bo_manager 仍不能用奇數權重頁（v111）。
+//   權重表讀不到（Mac 連不上）→ 主管一律不能用任何頁（不退回 FEATURE_ROLES_V54 舊角色名單）；經理與老闆照舊。
+var PERM_SUPRANGE_RE_V156 = /^\s*(\d+)\s*-\s*(\d+)\s*$/;
+
+function permIsSupervisorV156_(session) {
+  if (!session || typeof session.acctWeight !== 'number') return false;
+  var w = session.acctWeight;
+  return w < 700 && (w % 100) !== 0;
+}
+
+function permSupervisorRangeAllowsV156_(session, id) {
+  var p = session && session.permV110;
+  var r = (p && p.r && typeof p.r === 'object') ? p.r : {};
+  var code = PERM_PAGE_CODES_V110[id];
+  var rng = (code && Object.prototype.hasOwnProperty.call(r, code) && r[code] !== null && r[code] !== undefined) ? String(r[code]) : '';
+  var m = PERM_SUPRANGE_RE_V156.exec(rng);
+  if (!m) return false;
+  var lo = Number(m[1]), hi = Number(m[2]), w = session.acctWeight;
+  return lo <= w && w <= hi;
+}
+// ===== end v156 helpers =====
+
+// ===== v166（Todd 2026-12-20 電話）：個別帳號例外權限 dc_accounts.exception_pages =====
+//   存在帳號表 public.dc_accounts.exception_pages（text，逗號分隔 page_code，例 '002-12,002-15'），登入時由 Mac /auth/lookup 帶回，
+//   正規化後存進 session.exceptionPages（陣列）。
+//   1) is_visible = 0 → 所有人（含 owner、例外帳號）都不能用（permHiddenV146_，最優先）。
+//   2) 該頁 page_code 在帳號的 exception_pages 裡 → 允許（不管 role_weight／supervisor_range）。
+//   3) 否則照原本規則（主管看 supervisor_range；經理與老闆 role_weight >= weight）。
+//   店別綁定（v158，dc_accounts.store_id）不受影響。不寫死帳號名稱或角色名。
+function permParseExceptionPagesV166_(v) {
+  var src = Array.isArray(v) ? v.join(',') : (v === null || v === undefined ? '' : String(v));
+  var out = [];
+  src.split(/[,;\s\uFF0C\uFF1B\u3001]+/).forEach(function (x) {
+    var c = String(x || '').trim();
+    if (c && out.indexOf(c) < 0) out.push(c);
+  });
+  return out;
+}
+function permExceptionPagesV166_(session) {
+  return permParseExceptionPagesV166_(session && session.exceptionPages);
+}
+function permExceptionAllowsV166_(session, id) {
+  var list = permExceptionPagesV166_(session);
+  if (!list.length) return false;
+  var code = PERM_PAGE_CODES_V110[id];
+  if (!code && (id === 'dash_weekly' || id === 'dash_daily' || id === 'dash_store' || id === 'dash_compare')) code = PERM_PAGE_CODES_V110.dashboard;
+  if (!code) return false;
+  code = String(code).trim().toLowerCase();
+  for (var i = 0; i < list.length; i++) if (String(list[i]).trim().toLowerCase() === code) return true;
+  return false;
+}
+// ===== end v166 =====
+
+// ===== v166b（Todd 2026-12-20 13:24 CST 電話）：exception_pages 例外開通的 002-15 出勤記錄查詢 → 只能看整個餐館總覽 =====
+//   「只因例外而允許」＝ permCodeAllowsV110_ 允許，且是因為 dc_accounts.exception_pages 有這一頁，而原本的 role_weight／supervisor_range 規則不允許。
+//   原本規則就允許的帳號（600／650／700／800／999 等）不受影響；is_visible = 0 時 permCodeAllowsV110_ 本來就不允許 → 不是例外。
+function permCodeIsExceptionOnlyV166_(session, id) {
+  if (!session) return false;
+  var pid = id;
+  if (!PERM_PAGE_CODES_V110[pid]) {
+    for (var k in PERM_PAGE_CODES_V110) if (String(PERM_PAGE_CODES_V110[k]).trim().toLowerCase() === String(id || '').trim().toLowerCase()) { pid = k; break; }
+  }
+  if (!permCodeAllowsV110_(session, pid)) return false;
+  if (!permExceptionAllowsV166_(session, pid)) return false;
+  var saved = session.exceptionPages, normal;
+  try { session.exceptionPages = []; normal = permCodeAllowsV110_(session, pid); }
+  finally { session.exceptionPages = saved; }
+  return !normal;
+}
+function attendanceOverviewOnlyV166_(session) {
+  if (!session) return false;
+  if (!(session.permV110 && session.permV110.loaded)) { var t = permReadTableV110_(); if (t) session.permV110 = { loaded: true, w: t.w, v: t.v || {}, r: t.r || {} }; }
+  return permCodeIsExceptionOnlyV166_(session, 'checkin_attendance_records');
+}
+/** 全店總覽統計（和前端 wwdV149Stats_ 相同：以員工去重；應到＝實到＋未打卡）。不含任何個人或部門資料。 */
+function v166AttOverview_(rows, un) {
+  var arr = {}, late = {}, early = {}, unp = {};
+  (rows || []).forEach(function (r) { var id = String(r.employeeId); arr[id] = 1; if (r.late) late[id] = 1; if (r.earlyLeave) early[id] = 1; });
+  (un || []).forEach(function (u) { var id = String(u.employeeId); if (!arr[id]) unp[id] = 1; });
+  var a = Object.keys(arr).length, n = Object.keys(unp).length;
+  return { total: a + n, arrived: a, late: Object.keys(late).length, early: Object.keys(early).length, unpunched: n };
+}
+// ===== end v166b =====
+
+// ===== v167（Todd 2026-12-20 13:37 CST 電話）：exception_pages 例外開通的 002-12 出勤系統 → 不顯示、不提供「半月工時」 =====
+//   只因 dc_accounts.exception_pages 才有 002-12 的帳號（permCodeIsExceptionOnlyV166_(session, 'checkin')）在出勤系統只能用「補刷卡」與「出勤記錄查詢」（002-15 仍照 v166b 只看全店總覽）。
+//   原本 role_weight／supervisor_range 就允許 002-12 的帳號（600／650／700／800／999 等）半月工時完全不變；不寫死帳號名稱或角色名。
+function checkinHalfMonthHoursHiddenV167_(session) {
+  if (!session) return false;
+  if (!(session.permV110 && session.permV110.loaded)) { var t = permReadTableV110_(); if (t) session.permV110 = { loaded: true, w: t.w, v: t.v || {}, r: t.r || {} }; }
+  return permCodeIsExceptionOnlyV166_(session, 'checkin');
+}
+// ===== end v167 =====
+
+// ===== v186/v187/v188（Todd 2026-12-22 17:37 CST 電話）：依 dc_accounts.department 精細過濾部門權限（不寫死帳號名稱或角色名）=====
+//   支援精細部門（逗號／頓號／斜線分隔），例如：
+//     '後廚,麵點' → ['noodle', 'back kitchen']
+//     '小籠包'    → ['小籠包']
+//   同時向下相容舊縮寫：
+//     'back'      → ['小籠包', 'noodle', 'back kitchen']
+//     'front'     → ['前台']
+//   認不得的部門值或員工部門不明 → 一律 fail-closed（不放行）。
+//   出勤記錄查詢長按修改（updateAttendanceRecordV154／clearAttendancePunchV154）、員工名單管理（saveAttendanceEmployee／setEmployeeCheckinRequired）維持 v186 唯讀。
+var V188_VALID_SECTIONS_ = ['前台', '小籠包', 'noodle', 'back kitchen'];
+var V188_TITLE_SECTION_MAP_ = {
+  'waiter': '前台', 'waitress': '前台', 'cashier': '前台', 'food runner': '前台', 'bus girl': '前台',
+  '前台 supervisor': '前台', '前台經理': '前台',
+  '小籠包': '小籠包', '小籠包主管': '小籠包',
+  'noodle': 'noodle', '麵點': 'noodle', '面点': 'noodle', '麵點主管': 'noodle',
+  'deep fry': 'back kitchen', 'cook': 'back kitchen', 'preparation': 'back kitchen', 'dishwash': 'back kitchen',
+  '後廚主管': 'back kitchen', '後廚經理': 'back kitchen', 'back kitchen': 'back kitchen', 'salad bar': 'back kitchen'
+};
+var V186_FRONT_TITLES_ = ['waiter', 'waitress', 'cashier', 'food runner', 'bus girl', '前台 supervisor', '前台經理'];
+var V186_BACK_TITLES_ = ['小籠包', '小籠包主管', 'noodle', '麵點主管', 'deep fry', 'cook', 'preparation', 'dishwash', '後廚主管', '後廚經理', 'back kitchen', 'salad bar'];
+function v186SectionKey_(sec) {
+  var raw = String(sec == null ? '' : sec).trim();
+  if (!raw) return '';
+  var s = raw.toLowerCase().replace(/s+/g, ' ');
+  if (['前台', '前廳', 'front', 'foh', 'front of house'].indexOf(s) >= 0) return '前台';
+  if (['小籠包', 'xlb', 'xiaolongbao'].indexOf(s) >= 0) return '小籠包';
+  if (['noodle', 'noodles', '麵點', '面点', '麵食'].indexOf(s) >= 0) return 'noodle';
+  if (['back kitchen', 'backkitchen', '後廚', '后厨', 'kitchen', 'boh', 'back of house'].indexOf(s) >= 0) return 'back kitchen';
+  return '?' + raw;
+}
+/** 解析 dc_accounts.department 字串 → { restricted, sections, unknown }。 */
+function v188ParseDeptSpec_(raw) {
+  var s = String(raw == null ? '' : raw).trim();
+  if (!s) return { restricted: false, sections: [], unknown: false };
+  var low = s.toLowerCase().replace(/s+/g, ' ');
+  if (low === '__unknown__') return { restricted: true, sections: [], unknown: true };
+  if (['all', 'both', 'admin', 'multiple'].indexOf(low) >= 0) return { restricted: false, sections: [], unknown: false };
+  var parts = s.split(/[,、，;/|+]+/);
+  var hit = {}, anyToken = false, unknown = false;
+  for (var i = 0; i < parts.length; i++) {
+    var p = String(parts[i] || '').trim().toLowerCase().replace(/s+/g, ' ');
+    if (!p) continue;
+    anyToken = true;
+    if (['all', 'both', 'admin', 'multiple'].indexOf(p) >= 0) continue;
+    if (['front', '前台', '前廳', 'foh', 'front of house'].indexOf(p) >= 0) {
+      hit['前台'] = 1;
+    } else if (['back', 'boh', 'back of house'].indexOf(p) >= 0) {
+      hit['小籠包'] = 1; hit['noodle'] = 1; hit['back kitchen'] = 1;
+    } else if (['小籠包', 'xlb', 'xiaolongbao'].indexOf(p) >= 0) {
+      hit['小籠包'] = 1;
+    } else if (['noodle', 'noodles', '麵點', '面点', '麵食'].indexOf(p) >= 0) {
+      hit['noodle'] = 1;
+    } else if (['back kitchen', 'backkitchen', '後廚', '后厨', 'kitchen'].indexOf(p) >= 0) {
+      hit['back kitchen'] = 1;
+    } else {
+      unknown = true;
+    }
+  }
+  if (!anyToken) return { restricted: false, sections: [], unknown: false };
+  if (unknown) return { restricted: true, sections: [], unknown: true };
+  var secs = V188_VALID_SECTIONS_.filter(function (k) { return !!hit[k]; });
+  return { restricted: secs.length > 0, sections: secs, unknown: false };
+}
+/** 登入者原始 dc_accounts.department（保留精細值，如 '後廚,麵點'、'小籠包'；老闆回 ''）。 */
+function v188SessionRawDept_(session) {
+  if (!session) return '';
+  if (typeof session.acctWeight === 'number' && session.acctWeight === 999) return '';
+  if (session.acctWeight == null && sessionRoleV54_(session) === 'owner') return '';
+  if (Object.prototype.hasOwnProperty.call(session, 'department') && session.department !== undefined && session.department !== null) {
+    return String(session.department).trim();
+  }
+  try {
+    var lk = meetingAcctDeptLookupV167_(session.account_id);
+    if (lk && lk.ok) return String(lk.raw != null ? lk.raw : (lk.dept || '')).trim();
+  } catch (e) {}
+  return '__unknown__';
+}
+/** 一列（員工）屬於哪個精細部門：'前台'／'小籠包'／'noodle'／'back kitchen'／''（不明 → fail-closed）。 */
+function v188RowSection_(r) {
+  if (!r) return '';
+  var k = v186SectionKey_(r.section);
+  if (V188_VALID_SECTIONS_.indexOf(k) >= 0) return k;
+  if (k) return '';
+  var tRaw = String(r.title || '').trim() || String(r.jobTitle || '').trim();
+  if (!tRaw) return '';
+  var tLow = tRaw.toLowerCase().replace(/s+/g, ' ');
+  try {
+    var map128 = v128TitleSectionMap_(V128_LAST_MAPPING_);
+    if (map128) {
+      if (Object.prototype.hasOwnProperty.call(map128, tRaw)) {
+        var mk = v186SectionKey_(map128[tRaw]);
+        if (V188_VALID_SECTIONS_.indexOf(mk) >= 0) return mk;
+      }
+      if (Object.prototype.hasOwnProperty.call(map128, tLow)) {
+        var mk2 = v186SectionKey_(map128[tLow]);
+        if (V188_VALID_SECTIONS_.indexOf(mk2) >= 0) return mk2;
+      }
+    }
+  } catch (eM) {}
+  if (Object.prototype.hasOwnProperty.call(V188_TITLE_SECTION_MAP_, tLow)) return V188_TITLE_SECTION_MAP_[tLow];
+  return '';
+}
+/** 向下相容：一列（員工）屬於大類 'front'／'back'／''。 */
+function v186RowDept_(r) {
+  var k = v188RowSection_(r);
+  if (k === '前台') return 'front';
+  if (k === '小籠包' || k === 'noodle' || k === 'back kitchen') return 'back';
+  return '';
+}
+function v186EnsurePerm_(session) {
+  if (session && !(session.permV110 && session.permV110.loaded)) { var t = permReadTableV110_(); if (t) session.permV110 = { loaded: true, w: t.w, v: t.v || {}, r: t.r || {} }; }
+}
+/** 例外開通出勤系統且帳號綁定有效部門 → 允許的精細部門陣列（例：['noodle','back kitchen'] 或 ['小籠包']）；否則 []。 */
+function v188AllowedSections_(session) {
+  if (!session) return [];
+  v186EnsurePerm_(session);
+  if (!permCodeIsExceptionOnlyV166_(session, 'checkin_attendance_records') && !permCodeIsExceptionOnlyV166_(session, 'checkin')) return [];
+  var parsed = v188ParseDeptSpec_(v188SessionRawDept_(session));
+  if (!parsed.restricted || parsed.unknown || !parsed.sections.length) return [];
+  return parsed.sections;
+}
+/** 例外開通出勤系統且綁定部門 → 回正規化部門規格字串（例：'noodle,back kitchen'／'小籠包'／'前台'）；否則 ''。 */
+function attendanceDeptOnlyV186_(session) {
+  var secs = v188AllowedSections_(session);
+  return secs.length ? secs.join(',') : '';
+}
+/** 登入／checkSession 回傳用：例外開通但沒有可用部門 → 仍是只看全店總覽。 */
+function attendanceOverviewOnlyOutV186_(session) {
+  return attendanceOverviewOnlyV166_(session) && !attendanceDeptOnlyV186_(session);
+}
+/** 只因 exception_pages 才有 002-12 或 002-15 → 出勤系統唯讀（補刷卡由 v187/v188 依部門開放）。 */
+function attendanceReadOnlyV186_(session) {
+  if (!session) return false;
+  v186EnsurePerm_(session);
+  return permCodeIsExceptionOnlyV166_(session, 'checkin') || permCodeIsExceptionOnlyV166_(session, 'checkin_attendance_records');
+}
+var V186_READONLY_MSG_ = '此帳號僅供唯讀查看出勤記錄，不能補刷卡或修改時間';
+function v186ReadOnlyDeny_(session) {
+  return attendanceReadOnlyV186_(session) ? fail_('FORBIDDEN', V186_READONLY_MSG_) : null;
+}
+/** 只保留屬於 deptSpec 允許精細部門的列（不明／無效 → fail-closed 回空陣列）。 */
+function v186FilterDept_(rows, deptSpec) {
+  var parsed = v188ParseDeptSpec_(deptSpec);
+  if (!parsed.restricted || parsed.unknown || !parsed.sections.length) return [];
+  var allowed = parsed.sections;
+  return (rows || []).filter(function (r) { return allowed.indexOf(v188RowSection_(r)) >= 0; });
+}
+// ===== end v186 =====
+
+var V187_DEPT_MSG_ = '此帳號只能為自己部門員工補刷卡';
+/** 員工（店＋工號）屬於哪個精細部門：'前台'／'小籠包'／'noodle'／'back kitchen'／''（不明 → 不開放，fail-closed）。 */
+function v188EmployeeSection_(master, storeId, empId) {
+  empId = String(empId || '').trim();
+  if (!empId) return '';
+  var map128 = v128TitleSectionMap_(V128_LAST_MAPPING_);
+  var found = null, any = null;
+  (master || []).forEach(function (e) {
+    var id = punchSanitizeText_(e['工號'], 40);
+    if (id !== empId) return;
+    var sid = punchStoreId_(e['店別']);
+    var row = { section: String(e._section || '').trim(), title: String(e._ptitle || '').trim() || String(e._title || '').trim() };
+    if (storeId && sid === storeId && !found) found = row;
+    if (!any) any = row;
+  });
+  var r = found || any;
+  if (!r) return '';
+  r.section = v128ResolveSection_(r.section, r.title, map128);   // v128：部門空白 → 依職稱對照補部門
+  return v188RowSection_(r);
+}
+/** 向下相容別名。 */
+function v187EmployeeDept_(master, storeId, empId) {
+  return v188EmployeeSection_(master, storeId, empId);
+}
+/** 補刷卡名單：部門限定帳號只留自己允許精細部門的員工。 */
+function v187FilterRosterDept_(session, roster, master) {
+  var allowed = v188AllowedSections_(session);
+  if (!allowed.length) return roster;
+  var cache = {};
+  return (roster || []).filter(function (r) {
+    var k = r.store + '|' + r.employeeId;
+    if (!(k in cache)) cache[k] = v188EmployeeSection_(master, r.store, r.employeeId);
+    return allowed.indexOf(cache[k]) >= 0;
+  });
+}
+/**
+ * 補刷卡端點的權限：
+ *   非例外帳號 → null（照舊）。
+ *   例外帳號＋綁定有效部門 → p 為 null（名單）時允許；有 p 時目標員工必須屬於允許的精細部門，否則 FORBIDDEN。
+ *   例外帳號＋沒有部門或部門認不得 → 維持 v186 唯讀 FORBIDDEN。
+ */
+function v187ManualDeny_(session, p, master) {
+  if (!session || !attendanceReadOnlyV186_(session)) return null;
+  var allowed = v188AllowedSections_(session);
+  if (!allowed.length) return fail_('FORBIDDEN', V186_READONLY_MSG_);
+  if (p === null || p === undefined) return null;
+  p = p || {};
+  var empId = punchSanitizeText_(p.employeeId, 40);
+  if (!empId) return fail_('BAD_REQUEST', '請選擇員工');
+  var st = null;
+  try { st = findStore_(p.storeId || p.store); } catch (e) { st = null; }
+  var m = master;
+  if (!m) { try { m = attendanceEmployeesFromMaster_(); } catch (e2) { return fail_('FORBIDDEN', V187_DEPT_MSG_); } }
+  var empSec = v188EmployeeSection_(m, st ? st.id : '', empId);
+  if (!empSec || allowed.indexOf(empSec) < 0) return fail_('FORBIDDEN', V187_DEPT_MSG_);
+  return null;
+}
+// ===== end v187/v188 =====
+
+// ===== v167b（Todd 2026-12-20 電話）：補刷卡只能對「位階低於或等於登入者」的員工 =====
+//   員工的位階：checkin_employees 沒有 role_weight 欄，也沒有員工↔dc_accounts 的對應；唯一的職位資料是 checkin_employees.title（員工名單管理的「職稱」）。
+//   所以用 title 對應到位階：
+//     老闆／owner → owner(999)；經理／manager → manager(800)；前台經理／fo_manager → fo_manager(700)；
+//     後廚經理／bo_manager → bo_manager(600)；前台 supervisor／front_supervisor → front_supervisor(580)；
+//     後廚主管／小籠包主管／麵點主管／kitchen_supervisor／supervisor／主管 → kitchen_supervisor(550)；
+//     其他職稱（waiter、waitress、cook、noodle、food runner、bus girl、dishwash…）、空白、認不得的職稱 → 一般員工(100)。
+//   位階數字不寫死：每個角色的 role_weight 取自 Mac dc_accounts（/auth/list）目前該角色帳號的 role_weight；讀不到時才用 dc_accounts 建帳預設
+//   （與 Mac V125_ROLE_WEIGHT 相同：owner 999、manager 800、fo_manager 700、front_supervisor 580、bo_manager 600、kitchen_supervisor 550、user 100）。
+//   登入者位階＝工作階段裡的 dc_accounts.role_weight（session.acctWeight）；登入者沒有 role_weight → 不套用這個限制（維持原本行為）。
+//   店別綁定（v158）不變。不寫死帳號名稱。
+var V167_ROLE_WEIGHT_DEFAULT_ = { owner: 999, manager: 800, fo_manager: 700, front_supervisor: 580, bo_manager: 600, kitchen_supervisor: 550, user: 100 };
+var v167RoleWeightsCache_ = null;
+function v167RoleWeights_() {
+  if (v167RoleWeightsCache_) return v167RoleWeightsCache_;
+  var out = {};
+  Object.keys(V167_ROLE_WEIGHT_DEFAULT_).forEach(function (k) { out[k] = V167_ROLE_WEIGHT_DEFAULT_[k]; });
+  try {
+    var cache = CacheService.getScriptCache();
+    var hit = cache.get('v167_role_weights');
+    if (hit) { v167RoleWeightsCache_ = JSON.parse(hit); return v167RoleWeightsCache_; }
+    var r = loginMacCall_('/auth/list', {}, null);
+    if (r && r.ok && r.body && Array.isArray(r.body.accounts)) {
+      var seen = {};
+      r.body.accounts.forEach(function (a) {
+        if (!a || a.disabled === true || a.active === false) return;
+        var role = canonicalRoleV54_(a.role);
+        var w = permAcctWeightV110_(a.role_weight);
+        if (w === null) return;
+        if (!seen[role] || w > seen[role]) seen[role] = w;   // 同角色有不同 role_weight → 取最高（較嚴格）
+      });
+      Object.keys(seen).forEach(function (k) { out[k] = seen[k]; });
+      try { cache.put('v167_role_weights', JSON.stringify(out), 300); } catch (eP) {}
+    }
+  } catch (e) {}
+  v167RoleWeightsCache_ = out;
+  return out;
+}
+/** 員工職稱 → 角色代碼。 */
+function v167EmployeeRoleFromTitle_(title) {
+  var s = String(title == null ? '' : title).trim().toLowerCase().replace(/[\s_\-]+/g, ' ');
+  if (!s) return 'user';
+  if (s === 'owner' || s === '老闆' || s === '老板') return 'owner';
+  if (s === 'manager' || s === '經理' || s === '店長') return 'manager';
+  if (s === 'fo manager' || s === 'front manager' || s === '前台經理') return 'fo_manager';
+  if (s === 'bo manager' || s === 'kitchen manager' || s === '後廚經理' || s === '廚房經理') return 'bo_manager';
+  if (s === 'front supervisor' || s === '前台 supervisor' || s === '前台主管' || s === 'front desk supervisor') return 'front_supervisor';
+  if (s === 'kitchen supervisor' || s === '後廚 supervisor' || s === '廚房 supervisor' || s === '後廚主管' || s === '廚房主管' ||
+      s === '小籠包主管' || s === '麵點主管' || s === 'supervisor' || s === '主管') return 'kitchen_supervisor';
+  return 'user';
+}
+function v167EmployeeWeight_(title) {
+  var role = v167EmployeeRoleFromTitle_(title);
+  var w = v167RoleWeights_()[role];
+  return (typeof w === 'number') ? w : V167_ROLE_WEIGHT_DEFAULT_[role];
+}
+/** master 列 → { 'store|employeeId': title } 與 { employeeId: title }（只有打卡紀錄、不在名單的員工用 employeeId 找）。 */
+function v167TitleIndex_(master) {
+  var byKey = {}, byId = {};
+  (master || []).forEach(function (e) {
+    var id = punchSanitizeText_(e['工號'], 40), sid = punchStoreId_(e['店別']);
+    if (!id) return;
+    var t = String(e._ptitle == null ? '' : e._ptitle).trim();
+    if (sid) byKey[sid + '|' + id] = t;
+    if (!(id in byId) || (!byId[id] && t)) byId[id] = t;
+  });
+  return { byKey: byKey, byId: byId };
+}
+function v167SessionWeight_(session) {
+  if (!session) return null;
+  var w = permAcctWeightV110_(session.acctWeight);
+  if (w === null && sessionRoleV54_(session) === 'owner') return v167RoleWeights_().owner;   // 舊工作階段沒有 role_weight 的老闆
+  return w;
+}
+function v167FilterRosterByRank_(session, roster, master) {
+  var me = v167SessionWeight_(session);
+  if (me === null) return roster;
+  var idx = v167TitleIndex_(master);
+  return (roster || []).filter(function (r) {
+    var k = r.store + '|' + r.employeeId;
+    var t = (k in idx.byKey) ? idx.byKey[k] : (idx.byId[r.employeeId] || '');
+    return v167EmployeeWeight_(t) <= me;
+  });
+}
+/** 目標員工位階高於登入者 → FORBIDDEN；否則 null。p = { storeId|store, employeeId }。 */
+function v167DenyHigherRank_(session, p, master) {
+  var me = v167SessionWeight_(session);
+  if (me === null) return null;
+  p = p || {};
+  var empId = punchSanitizeText_(p.employeeId, 40);
+  if (!empId) return null;
+  var st = null;
+  try { st = findStore_(p.storeId || p.store); } catch (e) { st = null; }
+  var idx = v167TitleIndex_(master);
+  var k = st ? (st.id + '|' + empId) : '';
+  var t = (k && k in idx.byKey) ? idx.byKey[k] : (idx.byId[empId] || '');
+  if (v167EmployeeWeight_(t) > me) return fail_('FORBIDDEN', '不能為位階高於自己的員工補刷卡或修改打卡');
+  return null;
+}
+// ===== end v167b =====
+
+
 /** 權重表讀得到時的判斷。 */
 function permCodeAllowsV110_(session, id) {
   if (!session) return false;
+  if (permHiddenV146_(session, id)) return false;   // v146：is_visible = 0 → 含 owner 都不允許（在 owner 一律允許之前檢查）
+  if (permExceptionAllowsV166_(session, id)) return true;   // v166：dc_accounts.exception_pages 有這一頁 → 允許
+  if (permIsSupervisorV156_(session)) return permSupervisorRangeAllowsV156_(session, id);   // v156：主管只看 supervisor_range
   if (sessionRoleV54_(session) === 'owner') return true;   // v110b：老闆一律允許
   var level = permRoleLevelV110_(session);
   if (level < 0) return false;
@@ -18831,7 +20914,7 @@ function permCodeAllowsV110_(session, id) {
   // v111（Todd 12/15 7:49 PM 電話）：後廚經理、後廚 supervisor 一律不能看奇數權重頁面
   if (allowed) {
     var roleV111 = sessionRoleV54_(session);
-    if (roleV111 === 'bo_manager' || roleV111 === 'kitchen_supervisor') {
+    if (roleV111 === 'bo_manager') {   // v156：主管已在上面只看 supervisor_range，這裡只剩 bo_manager
       var pageW_V111;   // 只看這一頁自己的有效權重（表上的值；不在表上或未填 → 和上面比對用的預設值相同）；不看 002 上層權重
       if (!code || !Object.prototype.hasOwnProperty.call(w, code) || w[code] === null) {
         pageW_V111 = permIsMeetingV110_(id) ? PERM_MEETING_DEFAULT_WEIGHT_V110 : PERM_MISSING_FUNCTION_WEIGHT_V110;
@@ -18848,15 +20931,18 @@ function permCodeAllowsV110_(session, id) {
 
 function permWeightAllowsV110_(session, id) {
   if (!session) return false;
-  if (!permLoadedV110_(session)) return permLegacyAllowsV110_(session, id);
+  if (permHiddenV146_(session, id)) return false;   // v146
+  if (!permLoadedV110_(session)) return permIsSupervisorV156_(session) ? false : permLegacyAllowsV110_(session, id);   // v156
   return permCodeAllowsV110_(session, id);
 }
 
 /** 會議秘書：不看角色名單，只看權重；表讀不到 → 所有已登入者可用。 */
 function permMeetingAllowedV110_(session, id) {
   if (!session) return false;
+  if (permHiddenV146_(session, id || 'weekly_meeting')) return false;   // v146：002-8 is_visible = 0 → 含 owner 都不能用會議秘書
+  if (permExceptionAllowsV166_(session, id || 'weekly_meeting')) return roleMayLoginV54_(sessionRoleV54_(session));   // v166
   if (!roleMayLoginV54_(sessionRoleV54_(session))) return false;
-  if (!permLoadedV110_(session)) return true;
+  if (!permLoadedV110_(session)) return !permIsSupervisorV156_(session);   // v156：權重表讀不到 → 主管不能用會議秘書
   return permCodeAllowsV110_(session, id || 'weekly_meeting');
 }
 
@@ -18885,7 +20971,7 @@ function permHomeItemsV110_(session) {
 
 /** 給前端的可用功能清單（含頁內子功能與集合結果分頁）；表讀不到 → null（前端沿用角色）。 */
 function permAllowedListV110_(session) {
-  if (!permLoadedV110_(session)) return null;
+  if (!permLoadedV110_(session)) return permIsSupervisorV156_(session) ? [] : null;   // v156：主管 → 空清單（前端不會退回舊角色名單）
   return PERM_ALL_FUNCTIONS_V110.filter(function (id) {
     if (permIsMeetingV110_(id)) return permMeetingAllowedV110_(session, id);
     return permCodeAllowsV110_(session, id);
@@ -18896,4 +20982,4508 @@ function permDenyDashViewV110_(gate, viewId) {
   if (gate && !gate.forbidden && permLoadedV110_(gate) && !permCodeAllowsV110_(gate, viewId)) return fail_('FORBIDDEN', '無權使用此功能');
   return null;
 }
+// ===== v163（Todd 2026-12-20 電話）：「晚上結帳稽核」類別只給權重 999 =====
+//   只用 function_permissions 002-16（closing_audit）的 weight／is_visible／supervisor_range 對 dc_accounts.role_weight（permCodeAllowsV110_／permHiddenV146_），不寫死角色名。
+//   權重表讀不到或帳號沒有 role_weight → 一律拒絕（不退回舊角色名單）。
+function closingAuditAllowedV163_(session) {
+  if (!session) return false;
+  if (!permLoadedV110_(session)) return false;
+  return permCodeAllowsV110_(session, 'closing_audit');
+}
+function denyUnlessClosingAuditV163_(token, session) {
+  if (!session) return fail_('NO_SESSION');
+  try { permEnsureV110_(token, session); } catch (e163) {}
+  if (!closingAuditAllowedV163_(session)) return fail_('FORBIDDEN', '無權使用此功能');
+  return null;
+}
 // ===== end v110 =====
+
+
+// ===================== v113：出勤系統「補打卡」頁 → 員工搜尋＋該員工打卡紀錄＋主管修改某一天（Todd 2026-12-16 電話）=====================
+/** 純函式：Mac /checkin/dc_punch_records 的列 → 畫面用的紀錄（只留該店；已被取代的原始列不列；correction 列標 edited）。新的在上面。 */
+function v113PunchRecords_(rows, storeId) {
+  var out = [];
+  (rows || []).forEach(function (r) {
+    if (r.replaced_by_row != null && String(r.replaced_by_row) !== '') return;
+    if (punchStoreId_(r.store) !== storeId) return;
+    var date = nightlyNormalizeYmd_(r.punch_date);
+    if (!date) return;
+    var t = String(r.punch_type || '').toLowerCase();
+    var type = /out|下班/.test(t) ? '下班' : (/in|上班/.test(t) ? '上班' : '');
+    if (!type) return;
+    var src = String(r.source || '').trim();
+    out.push({ rowNo: Number(r.row_no), date: date, time: String(r.punch_time || '').slice(0, 5), type: type, store: String(r.store || '').trim(),
+      source: src, note: String(r.note || '').trim(), recordedBy: String(r.recorded_by || '').trim(), recordedAt: String(r.recorded_at || '').trim(),
+      edited: src === 'correction', editedBy: src === 'correction' ? String(r.recorded_by || '').trim() : '', test: src === 'TEST',
+      shiftId: (r.shift_id == null || r.shift_id === '') ? null : Number(r.shift_id),   // v118：同一段班＝同一個 shiftId（資料庫一段班一列）
+      shiftDate: nightlyNormalizeYmd_(r.shift_date) || '' });   // v118b：這一段班列在哪一天（＝上班日期；跨日班的下班也列在上班那天）
+  });
+  out.sort(function (a, b) { return (b.date + ' ' + b.time).localeCompare(a.date + ' ' + a.time) || (b.rowNo - a.rowNo); });
+  return out;
+}
+
+function v113ReadRecords_(employeeId) {
+  var r = checkinMacWrite_('/checkin/dc_punch_records', { employee_id: employeeId });
+  if (!r.ok) return null;
+  return (r.body && r.body.rows) || [];
+}
+
+/** 某員工的打卡紀錄（唯讀）。p = { storeId, employeeId }。權限同出勤系統（owner／manager／supervisor）。 */
+function getEmployeePunchesV113(token, p) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
+  try { var s186 = loadSession_(token); if (s186) { var ro187 = v187ManualDeny_(s186, p || {}); if (ro187) return ro187; } } catch (e186) {}   // v186＋v187：部門限定帳號只能看自己部門員工的打卡
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    var denied = denyUnlessHomeItem_(session, 'checkin');
+    if (denied) return denied;
+    p = p || {};
+    var store = findStore_(p.storeId);
+    if (!store) return fail_('STORE_REQUIRED');
+    var empId = punchSanitizeText_(p.employeeId, 40);
+    if (!empId) return fail_('BAD_REQUEST', '請選擇員工');
+    var rankDenied = v167DenyHigherRank_(session, { storeId: store.id, employeeId: empId }, attendanceEmployeesFromMaster_());   // v167
+    if (rankDenied) return rankDenied;
+    var rows = v113ReadRecords_(empId);
+    if (rows === null) return fail_('MAC_DB_READ_UNAVAILABLE');
+    return { ok: true, storeId: store.id, employeeId: empId, records: v113PunchRecords_(rows, store.id), history: v115PunchHistory_(rows, store.id), halfStart: v115HalfStart_(Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd')), today: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd') };
+  } catch (err) {
+    Logger.log('getEmployeePunchesV113 error: %s', errMsg_(err));
+    return attMacFail_(err, '無法讀取打卡紀錄');
+  }
+}
+
+/**
+ * 主管修改某一天的上班／下班時間。p = { storeId, employeeId, date, checkIn, checkOut, reason,
+ *   origInRow, origOutRow }（時間 HH:MM，空白＝不動；origXxxRow＝畫面看到的原始列 row_no，原本沒有＝null）。
+ * 只把「有改」的時間送去 Mac /checkin/dc_punch_correct（同一交易：新增 correction 列＋原列標記 replaced_*）。權限同補刷卡。
+ */
+function correctEmployeePunchV113(token, p) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    var denied = denyUnlessHomeItem_(session, 'checkin');
+    if (denied) return denied;
+    { var ro187 = v187ManualDeny_(session, p || {}); if (ro187) return ro187; }   // v187：部門限定帳號可在補刷卡為自己部門員工補 check-in
+    p = p || {};
+    var store = findStore_(p.storeId);
+    if (!store) return fail_('STORE_REQUIRED');
+    var empId = punchSanitizeText_(p.employeeId, 40);
+    if (!empId) return fail_('BAD_REQUEST', '請選擇員工');
+    var date = sanitizeDate_(p.date);
+    if (!date) return fail_('BAD_REQUEST', '日期不對');
+    var now = new Date();
+    var today = Utilities.formatDate(now, TZ, 'yyyy-MM-dd');
+    var back = punchDayDiff_(date, today);
+    if (back < 0) return fail_('BAD_REQUEST', '不能修改未來的日期');
+    if (back > MANUAL_PUNCH_MAX_DAYS_BACK) return fail_('BAD_REQUEST', '只能修改 ' + MANUAL_PUNCH_MAX_DAYS_BACK + ' 天內的打卡');
+    if (date < v115HalfStart_(today)) return fail_('BAD_REQUEST', '只能修改目前這半個月的打卡，之前的只能查看');
+    var reason = punchSanitizeText_(p.reason, 120);
+    if (!reason) return fail_('BAD_REQUEST', '請填寫補刷卡原因');
+    var master = attendanceEmployeesFromMaster_();
+    var rankDenied = v167DenyHigherRank_(session, { storeId: store.id, employeeId: empId }, master);   // v167：位階高於登入者的員工不能修改打卡
+    if (rankDenied) return rankDenied;
+    var roster = attendanceRoster_(master, []);
+    var emp = null;
+    roster.forEach(function (r) { if (r.store === store.id && r.employeeId === empId) emp = r; });
+    var rows = v113ReadRecords_(empId);
+    if (rows === null) return fail_('MAC_DB_READ_UNAVAILABLE');
+    var cur = v113PunchRecords_(rows, store.id).filter(function (r) { return (r.shiftDate || r.date) === date; });   // v118b：跨日班的下班也算在上班那天
+    var storeLabel = (emp && emp.storeLabel) || '';
+    if (!storeLabel) cur.forEach(function (r) { if (!storeLabel) storeLabel = r.store; });
+    if (!storeLabel) storeLabel = store.shortName || store.name;
+    var name = emp ? emp.name : '';
+    if (!name) rows.forEach(function (r) { if (!name && punchStoreId_(r.store) === store.id) name = String(r.employee_name || '').trim(); });
+    if (!emp && !name) return fail_('BAD_REQUEST', '這位員工不在這家店的員工名單裡');
+    var v117bad = v117ValidateCorrection_(rows, store.id, date, p);
+    if (v117bad) return v117bad;
+    var changes = [];
+    var specs = [{ key: 'checkIn', row: 'origInRow', type: '上班', dbType: 'Check-in' }, { key: 'checkOut', row: 'origOutRow', type: '下班', dbType: 'Check-out' }];
+    for (var i = 0; i < specs.length; i++) {
+      var sp = specs[i];
+      var want = String(p[sp.key] == null ? '' : p[sp.key]).trim();
+      if (!want) continue;
+      var t = punchNormalizeTime_(want);
+      if (!t) return fail_('BAD_REQUEST', '時間格式不對（例如 09:30）');
+      if (back === 0 && t > Utilities.formatDate(now, TZ, 'HH:mm:ss')) return fail_('BAD_REQUEST', '不能填未來的時間');
+      var same = cur.filter(function (r) { return r.type === sp.type; });
+      var origRow = (p[sp.row] == null || p[sp.row] === '') ? null : Number(p[sp.row]);
+      if (origRow !== null) {
+        var found = null;
+        same.forEach(function (r) { if (r.rowNo === origRow) found = r; });
+        if (!found) return fail_('CONFLICT', '這一天的打卡剛剛被別人改過，請重新開啟再修改');
+        if (found.time === t.slice(0, 5)) continue;   // 沒改
+      } else if (same.length && p.shiftScope !== true) {
+        return fail_('CONFLICT', '這一天的打卡剛剛被別人改過，請重新開啟再修改');
+      }
+      var chg = { punch_type: sp.dbType, punch_time: t, original_row_no: origRow };
+      if (origRow === null && same.length && p.shiftScope === true) chg.allow_additional = true;   // v116：某一段班缺少的上班／下班
+      if (origRow === null) {   // v118：補缺少的那一邊 → 告訴資料庫是哪一段班（同一段班另一邊的 row_no）
+        var pairRaw = sp.key === 'checkIn' ? p.origOutRow : p.origInRow;
+        if (pairRaw != null && pairRaw !== '' && isFinite(Number(pairRaw))) chg.pair_row_no = Number(pairRaw);
+      }
+      changes.push(chg);
+    }
+    if (!changes.length) return { ok: true, unchanged: true, records: v113PunchRecords_(rows, store.id), history: v115PunchHistory_(rows, store.id) };
+    var who = punchSanitizeText_((session && (session.display_name || session.account_id)) || '', 40);
+    var acct = punchSanitizeText_((session && session.account_id) || '', 40);
+    var by = who + (acct && acct !== who ? '（' + acct + '）' : '');
+    var w = checkinMacWrite_('/checkin/dc_punch_correct', { request_id: 'dc-corr-' + Utilities.getUuid(), punch_date: date, store: storeLabel,
+      employee_id: empId, employee_name: name, recorded_by: by, recorded_at: Utilities.formatDate(now, TZ, 'yyyy-MM-dd HH:mm:ss'), note: reason, changes: changes });
+    if (!w.ok) {
+      if (w.http === 409 && w.serverError === 'PUNCH_ORDER') return v117Err_('PUNCH_ORDER', '下班時間必須晚於上班時間，沒有儲存。請修改後再儲存。');   // v118：資料庫端的同一條檢查
+      if (w.http === 409 && w.serverError === 'PUNCH_OVERLAP') return v117Err_('PUNCH_OVERLAP', '修改後的時間和另一段班重疊，沒有儲存。請修改後再儲存。');
+      if (w.http === 409) return fail_('CONFLICT', '這一天的打卡剛剛被別人改過，請重新開啟再修改');
+      if (w.http === 400) return fail_('BAD_REQUEST', '修改資料格式不對，沒有寫入（' + (w.serverError || '') + '）');
+      return fail_('MAC_DB_UNAVAILABLE');
+    }
+    var after = v113ReadRecords_(empId);
+    return { ok: true, results: (w.body && w.body.results) || [], by: by, records: after === null ? null : v113PunchRecords_(after, store.id), history: after === null ? null : v115PunchHistory_(after, store.id) };
+  } catch (err) {
+    Logger.log('correctEmployeePunchV113 error: %s', errMsg_(err));
+    return attMacFail_(err, '修改失敗，請稍後再試');
+  }
+}
+// ===================== end v113 =====================
+
+// ===================== v115：補刷卡頁表格（含被取代的原始列，給「修改者」小視窗比對改前／改後）＋半個月限制 =====================
+/** 目前半個月的第一天：1～15 日 → 當月 01；16 日～月底 → 當月 16。today = yyyy-MM-dd（America/Chicago）。 */
+function v115HalfStart_(today) {
+  var d = Number(String(today).slice(8, 10));
+  return String(today).slice(0, 8) + (d <= 15 ? '01' : '16');
+}
+
+/** 純函式：Mac /checkin/dc_punch_records 的列 → 該店全部列（含已被取代的原始列與 replaced_* 標記）。 */
+function v115PunchHistory_(rows, storeId) {
+  var out = [];
+  (rows || []).forEach(function (r) {
+    if (punchStoreId_(r.store) !== storeId) return;
+    var date = nightlyNormalizeYmd_(r.punch_date);
+    if (!date) return;
+    var t = String(r.punch_type || '').toLowerCase();
+    var type = /out|下班/.test(t) ? '下班' : (/in|上班/.test(t) ? '上班' : '');
+    if (!type) return;
+    var rb = (r.replaced_by_row == null || String(r.replaced_by_row) === '') ? null : Number(r.replaced_by_row);
+    out.push({ rowNo: Number(r.row_no), date: date, time: String(r.punch_time || '').slice(0, 5), type: type, store: String(r.store || '').trim(),
+      source: String(r.source || '').trim(), note: String(r.note || '').trim(), recordedBy: String(r.recorded_by || '').trim(), recordedAt: String(r.recorded_at || '').trim(),
+      replacedBy: String(r.replaced_by || '').trim(), replacedAt: String(r.replaced_at || '').trim(), replacedByRow: rb,
+      shiftId: (r.shift_id == null || r.shift_id === '') ? null : Number(r.shift_id),   // v118
+      shiftDate: nightlyNormalizeYmd_(r.shift_date) || '' });   // v118b
+  });
+  out.sort(function (a, b) { return a.rowNo - b.rowNo; });
+  return out;
+}
+// ===================== end v115 =====================
+
+// ===================== v117：修改打卡前檢查（Todd 2026-12-17：不正確的修改不能儲存）=====================
+// 規則：同一段班下班必須晚於上班（不算跨日）；修改後的時段不能和同一天其他段班重疊（端點相接不算重疊）。
+function v117Mins_(t) { var m = String(t || '').match(/^(\d{1,2}):(\d{2})/); return m ? Number(m[1]) * 60 + Number(m[2]) : null; }
+
+/** 和頁面一樣：該店該天目前有效的列，依時間把上班配下班。 */
+function v117DayShifts_(rows, storeId, date) {
+  var act = v115PunchHistory_(rows, storeId).filter(function (r) { return (r.shiftDate || r.date) === date && (r.replacedByRow == null || String(r.replacedByRow) === ''); });   // v118b：跨日班的下班算在上班那天
+  if (act.length && act.every(function (r) { return r.shiftId != null; })) {
+    return v118GroupShifts_(act).map(function (p) {
+      return { in: p.in, out: p.out, a: p.in ? v118Abs_(p.in, date) : null, b: p.out ? v118Abs_(p.out, date) : null };
+    });
+  }
+  var ev = act.map(function (r) { return { k: r.type === '下班' ? 'out' : 'in', r: r }; });
+  ev.sort(function (a, b) { return a.r.time.localeCompare(b.r.time) || (a.r.rowNo - b.r.rowNo) || (a.k === 'in' ? -1 : 1); });
+  var pairs = [], open = null;
+  ev.forEach(function (x) {
+    if (x.k === 'in') { if (open) pairs.push(open); open = { in: x.r, out: null }; }
+    else { if (open) { open.out = x.r; pairs.push(open); open = null; } else pairs.push({ in: null, out: x.r }); }
+  });
+  if (open) pairs.push(open);
+  return pairs;
+}
+
+/** v118：照資料庫的 shiftId 分段（同一段班的上班、下班）；依該段最早的時間排序。 */
+function v118GroupShifts_(rows) {
+  var by = {}, list = [];
+  rows.forEach(function (r) {
+    var k = String(r.shiftId);
+    if (!by[k]) { by[k] = { in: null, out: null }; list.push(by[k]); }
+    if (r.type === '下班') { if (!by[k].out) by[k].out = r; } else if (!by[k].in) by[k].in = r;
+  });
+  var key = function (p) { var r = p.in || p.out; return r.date + ' ' + r.time; };
+  list.sort(function (a, b) { return key(a).localeCompare(key(b)); });
+  return list;
+}
+
+/** v118b：從 base 那天 00:00 起算的分鐘（跨日就 +1440／天）。 */
+function v118Abs_(r, base) {
+  var m = v117Mins_(r.time);
+  if (m === null) return null;
+  return m + 1440 * punchDayDiff_(base, r.date);
+}
+
+function v117Err_(code, zh, extra) {
+  var f = fail_(code, zh);
+  if (extra) for (var k in extra) f[k] = extra[k];
+  return f;
+}
+
+/** 回傳錯誤物件＝不能儲存；null＝可以。p 同 correctEmployeePunchV113。 */
+function v117ValidateCorrection_(rows, storeId, date, p) {
+  var ciRaw = String(p.checkIn == null ? '' : p.checkIn).trim();
+  var coRaw = String(p.checkOut == null ? '' : p.checkOut).trim();
+  var ci = ciRaw ? punchNormalizeTime_(ciRaw) : '';
+  var co = coRaw ? punchNormalizeTime_(coRaw) : '';
+  if ((ciRaw && !ci) || (coRaw && !co)) return null;   // 格式錯誤交給原本的檢查
+  var inRow = (p.origInRow == null || p.origInRow === '') ? null : Number(p.origInRow);
+  var outRow = (p.origOutRow == null || p.origOutRow === '') ? null : Number(p.origOutRow);
+  var shifts = v117DayShifts_(rows, storeId, date);
+  var idx = -1;
+  for (var i = 0; i < shifts.length; i++) {
+    var s = shifts[i];
+    if ((inRow !== null && s.in && s.in.rowNo === inRow) || (outRow !== null && s.out && s.out.rowNo === outRow)) { idx = i; break; }
+  }
+  var tgt = idx >= 0 ? shifts[idx] : { in: null, out: null };
+  if (idx < 0 && (inRow !== null || outRow !== null)) return null;   // 原始列已不在 → 原本的 CONFLICT 檢查處理
+  var newIn = ci ? ci.slice(0, 5) : (tgt.in ? tgt.in.time : '');
+  var newOut = co ? co.slice(0, 5) : (tgt.out ? tgt.out.time : '');
+  if (!ci && !co) return null;
+  var a = newIn ? v117Mins_(newIn) : null, b = newOut ? v117Mins_(newOut) : null;
+  // v118b：跨日班（原本的下班在上班隔天）→ 下班算在隔天；補缺少的下班若不晚於上班 → 視為隔天（一段班最長 16 小時）
+  var inDate = tgt.in ? tgt.in.date : date;
+  var overnight = !!(tgt.in && tgt.out && tgt.out.date > tgt.in.date);
+  if (a !== null) a += 1440 * punchDayDiff_(date, inDate);
+  if (b !== null) {
+    if (tgt.out) { if (!co) b += 1440 * punchDayDiff_(date, tgt.out.date);
+    else if (overnight && a !== null && b <= v117Mins_(tgt.in.time)) b += 1440;   // 跨日班：新下班時間不晚於上班 → 仍算隔天；晚於上班 → 算上班當天
+    else if (!overnight && tgt.in && b <= a && 1440 - (a - b) <= 16 * 60) b += 1440; }   // 原本同一天：新下班不晚於上班、且隔天在 16 小時內 → 變成跨日班
+    else if (a !== null && b <= a && 1440 - (a - b) <= 16 * 60) b += 1440;
+  }
+  if (a !== null && b !== null && (b <= a || b - a > 16 * 60)) {
+    return v117Err_('PUNCH_ORDER', '下班時間（' + newOut + '）必須晚於上班時間（' + newIn + '），沒有儲存。請修改後再儲存。', { inTime: newIn, outTime: newOut });
+  }
+  for (var j = 0; j < shifts.length; j++) {
+    if (j === idx) continue;
+    var o = shifts[j];
+    var oi = o.in ? (o.a != null ? o.a : v117Mins_(o.in.time)) : null, oo = o.out ? (o.b != null ? o.b : v117Mins_(o.out.time)) : null;   // v118b：跨日用絕對分鐘
+    var hit = false;
+    if (oi !== null && oo !== null && oo > oi) {
+      if (a !== null && b !== null) hit = a < oo && oi < b;
+      else if (a !== null) hit = oi < a && a < oo;
+      else if (b !== null) hit = oi < b && b < oo;
+    } else {
+      // 其他段缺上班或缺下班：只比對那一個時間點是否落在修改後的時段內
+      var pts = [];
+      if (oi !== null) pts.push(oi);
+      if (oo !== null) pts.push(oo);
+      for (var q = 0; q < pts.length; q++) {
+        var x = pts[q];
+        if (a !== null && b !== null) { if (a < x && x < b) hit = true; }
+        else if (a !== null && x === a) hit = true;
+        else if (b !== null && x === b) hit = true;
+      }
+    }
+    if (hit) {
+      var oin = o.in ? o.in.time : '—', oout = o.out ? o.out.time : '—';
+      return v117Err_('PUNCH_OVERLAP', '修改後的時間和同一天另一段班（上班 ' + oin + '，下班 ' + oout + '）重疊，沒有儲存。請修改後再儲存。', { otherIn: oin, otherOut: oout });
+    }
+  }
+  return null;
+}
+// ===================== end v117 =====================
+
+// ===================== v119：出勤系統「員工名單管理」（Todd 2026-12-17 3:32 PM CST 電話）=====================
+// 軟刪除：Mac checkin_employees.status active／inactive（＋deleted_at、deleted_by、pg_updated_at、updated_by）。絕不刪列；打卡／班別歷史不動。
+// 權限：只用 function_permissions 002-14 的 weight 和帳號 dc_accounts.role_weight 比對（permCodeAllowsV110_，含 owner 一律允許、v111 後廚奇數規則）。
+//   不寫死角色名單。權重表讀不到或帳號沒有 role_weight → 不開放（不退回舊角色名單）。Mac 端再用 account_id 查一次同樣的權重。
+function v119EmpListAllowed_(session) {
+  if (!session) return false;
+  if (!(session.permV110 && session.permV110.loaded)) { var t119 = permReadTableV110_(); if (t119) session.permV110 = { loaded: true, w: t119.w, v: t119.v || {}, r: t119.r || {} }; }   // v146；v156
+  if (!permLoadedV110_(session)) return false;
+  return permCodeAllowsV110_(session, 'checkin_employee_list');
+}
+
+/** 員工名單 values（第 1 列表頭）去掉 Status＝inactive 或 relocate（v138 已調店）等非 active 的列；沒有 Status 欄（Mac 尚未更新）→ 原樣。列位置保留（空白列），row_no 不變。 */
+function v119ActiveOnlyValues_(values) {
+  if (!values || !values.length) return values;
+  var hdr = (values[0] || []).map(function (h) { return String(h == null ? '' : h).trim(); });
+  var si = hdr.indexOf('Status');
+  if (si < 0) return values;
+  return values.map(function (row, i) {
+    if (i === 0 || !row) return row;
+    var st138 = String(row[si] == null ? '' : row[si]).trim().toLowerCase();
+    return (st138 !== '' && st138 !== 'active') ? [] : row;   // v138：空白視為 active（同 Mac COALESCE）
+  });
+}
+
+function v119MacCall_(path, body, session) {
+  var payload = body || {};
+  payload.app_version = APP_VERSION;
+  payload.account_id = String((session && session.account_id) || '');
+  return dailyMacCall_(path, payload);
+}
+
+function v119StoreLabel_(storeId) {
+  var st = findStore_(storeId);
+  return st ? String(st.shortName || st.name || '') : '';
+}
+
+/** 員工名單管理：某店全部員工（含已停用）。p = { storeId }。 */
+function listEmployeeRosterV119(token, p) {
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    if (!v119EmpListAllowed_(session)) return fail_('FORBIDDEN', '無權使用此功能');
+    p = p || {};
+    var label = v119StoreLabel_(String(p.storeId || ''));
+    if (!label) return fail_('STORE_REQUIRED');
+    var r = v119MacCall_('/checkin/dc_employee_roster', { store: label }, session);
+    if (!r.ok) {
+      if (r.http === 403) return fail_('FORBIDDEN', '無權使用此功能');
+      if (r.serverError === 'STATUS_COLUMNS_MISSING') return fail_('NOT_READY', '資料庫還沒加上員工狀態欄位，請先完成 v119 資料庫更新');
+      return fail_('MAC_DB_READ_UNAVAILABLE', 'MAC_DB_READ_UNAVAILABLE');
+    }
+    var rows = ((r.body && r.body.rows) || []).map(function (e) {
+      return { rowNo: Number(e.row_no), employeeId: String(e.employee_id || '').trim(), firstName: String(e.first_name || '').trim(),
+        lastName: String(e.last_name || '').trim(), jobTitle: String(e.job_title || '').trim(), checkinRequired: String(e.checkin_required || '').trim().toUpperCase(),
+        store: String(e.store || '').trim(), status: (function () { var s138 = String(e.status || 'active').trim().toLowerCase(); return (s138 === 'inactive' || s138 === 'relocate') ? s138 : 'active'; })(),   // v138：保留 relocate
+        deletedAt: String(e.deleted_at || ''), deletedBy: String(e.deleted_by || ''),
+        section: String(e.section || '').trim(), title: String(e.title || '').trim(), nickname: String(e.nickname || '').trim(),   // v122：section／title；v139：nickname
+        lateGraceMin: v194GraceMin_(e.late_grace_min !== undefined ? e.late_grace_min : e.lateGraceMin) };   // v194：個人寬限（null＝依職稱）
+    });
+    (function () {   // v189：併入性別、生日、到職日、需要打卡、語言，供「編輯員工」全欄位顯示
+      var det189 = v189EmployeeDetailsMap_(), langKnown189 = false;
+      rows.forEach(function (x) {
+        var d = det189[x.rowNo + '|' + x.employeeId];
+        if (!d) { x.gender = ''; x.dob = ''; x.dobIso = ''; x.dobMd = ''; x.startDate = ''; x.lang = ''; return; }
+        var dp = v189DobParse_(d.dob);
+        x.gender = d.gender; x.dob = d.dob; x.dobIso = dp.iso; x.dobMd = dp.md;
+        x.startDate = /^\d{4}-\d{2}-\d{2}$/.test(d.startDate) ? d.startDate : ''; x.startDateRaw = d.startDate;
+        x.checkinRequired = d.checkinRequired || x.checkinRequired; x.lang = d.lang; if (d.langKnown) langKnown189 = true;
+      });
+      rows.langKnown = langKnown189;
+    })();
+    var tsm = (r.body && Array.isArray(r.body.titleSectionMapping)) ? r.body.titleSectionMapping.map(function (m) {   // v125
+      return { title: String(m.title || '').trim(), titleZh: String(m.title_zh || '').trim(), titleEn: String(m.title_en || '').trim(),
+        section: m.section == null ? null : String(m.section).trim(), sectionZh: m.section_zh == null ? null : String(m.section_zh).trim(),
+        sectionEn: m.section_en == null ? null : String(m.section_en).trim(), sortOrder: Number(m.sort_order) || 0,
+        lateGraceMin: (function () { var g = v194GraceMin_(m.late_grace_min !== undefined ? m.late_grace_min : m.lateGraceMin); return g === null ? V194_DEFAULT_GRACE_MIN_ : g; })() };   // v194
+    }).filter(function (m) { return !!m.title; }) : null;
+    var nbo140 = (r.body && r.body.nicknameOptionsByStore && typeof r.body.nicknameOptionsByStore === 'object') ? r.body.nicknameOptionsByStore : null;   // v140
+    var no142 = (r.body && Array.isArray(r.body.nicknameOptions)) ? r.body.nicknameOptions : null;   // v142
+    return { ok: true, canEditLateGraceV194: v194IsOwner_(session), lateGraceReadyV194: !!r.body && Array.isArray(r.body.rows) && r.body.rows.some(function (e) { return e && ('late_grace_min' in e); }), storeId: String(p.storeId), storeLabel: label, rows: rows, langKnown: rows.langKnown === true, stores: v155AddStores_().map(function (s) { return { storeId: s.storeId, label: s.label }; }), titleSectionMapping: tsm, nicknameOptions: no142, nicknameOptionsByStore: nbo140 };   // v125；v140；v142
+  } catch (err) {
+    Logger.log('listEmployeeRosterV119 error: %s', errMsg_(err));
+    return attMacFail_(err, '無法讀取員工名單');
+  }
+}
+
+/** 停用（軟刪除）或復職還原。p = { storeId, rowNo, employeeId, action: 'deactivate'|'restore' }。 */
+function setEmployeeStatusV119(token, p) {
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    if (!v119EmpListAllowed_(session)) return fail_('FORBIDDEN', '無權使用此功能');
+    p = p || {};
+    var action = String(p.action || '');
+    if (action !== 'deactivate' && action !== 'restore' && action !== 'relocate') return fail_('BAD_REQUEST', '動作不對');   // v138：+relocate（已調店）
+    var rowNo = Number(p.rowNo);
+    if (!(rowNo >= 2) || Math.floor(rowNo) !== rowNo) return fail_('BAD_REQUEST', '員工列號不對');
+    var empId = punchSanitizeText_(p.employeeId, 40);
+    if (!empId) return fail_('BAD_REQUEST', '缺少工號');
+    var who = punchSanitizeText_((session.display_name || session.account_id) || '', 40) + (session.account_id && session.display_name !== session.account_id ? ' (' + punchSanitizeText_(session.account_id, 40) + ')' : '');
+    var lock = LockService.getScriptLock();
+    if (!lock.tryLock(30000)) return fail_('BUSY');
+    try {
+      var w = v119MacCall_('/checkin/dc_employee_status', { row_no: rowNo, employee_id: empId, action: action, updated_by: who }, session);
+      if (!w.ok) {
+        if (w.http === 403) return fail_('FORBIDDEN', '無權使用此功能');
+        if (w.serverError === 'STATUS_COLUMNS_MISSING') return fail_('NOT_READY', '資料庫還沒加上員工狀態欄位，沒有變更');
+        if (w.http === 404) return fail_('BAD_REQUEST', '找不到這位員工，沒有變更。請重新整理名單');
+        if (w.http === 409) return fail_('BAD_REQUEST', '這位員工的資料剛剛有變動，沒有變更。請重新整理名單');
+        if (w.http === 400) return fail_('BAD_REQUEST', '資料格式不對，沒有變更');
+        return fail_('MAC_DB_UNAVAILABLE', 'MAC_DB_UNAVAILABLE');
+      }
+      var b = w.body || {};
+      return { ok: true, rowNo: rowNo, employeeId: empId, status: b.status, unchanged: b.unchanged === true };
+    } finally { lock.releaseLock(); }
+  } catch (err) {
+    Logger.log('setEmployeeStatusV119 error: %s', errMsg_(err));
+    return attMacFail_(err, '無法更新員工狀態');
+  }
+}
+// =================== end v119 ===================
+
+// ===================== v147：職位班表（Todd 2026-12-18 9:59–10:02 PM CST 電話）=====================
+// 班表依職稱：Mac wuweidin_daily_check.public.title_shift_schedules（title × morning 早班／evening 晚班／full_day 全天班，shift_start／shift_end '' 或 'HH:MM'）。
+// 員工名單管理（002-14）可讀寫；出勤記錄查詢（002-15）只讀。
+// 遲到：職稱有設定任一班（shift_start 不空白）→ 依當天第一段上班打卡時間，配對上班時間最接近的班；門檻＝該班上班時間＋5 分鐘（保留 5 分鐘寬限，剛好等於不算）。
+//       職稱沒有設定任何班 → 沿用原本規則：晚於 10:05:00 才算遲到，不判斷早退。
+// 同一個上班時間有兩個以上的班：遲到結果相同；有下班打卡 → 取下班時間最接近最後下班打卡的班；尚未下班 → 顯示全天班（若有），不判斷早退。
+// 早退：配對到的班有下班時間，且當天最後一段已下班打卡、下班早於該班下班時間 → earlyLeave = true（下班時間 ≤ 上班時間 → 跨日班）。
+var V147_LATE_GRACE_SEC_ = 5 * 60;
+var V147_SHIFT_TYPES_ = ['morning', 'evening', 'full_day'];
+
+function v147ShiftText_(v) {
+  var s = String(v == null ? '' : v).trim();
+  if (!s) return '';
+  var m = s.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+  if (!m) return '';
+  var h = Number(m[1]), mi = Number(m[2]);
+  if (!(h >= 0 && h <= 23 && mi >= 0 && mi <= 59)) return '';
+  return (h < 10 ? '0' : '') + h + ':' + (mi < 10 ? '0' : '') + mi;
+}
+function v147ShiftSec_(hm) {
+  var s = v147ShiftText_(hm);
+  return s ? Number(s.slice(0, 2)) * 3600 + Number(s.slice(3, 5)) * 60 : null;
+}
+function v147TitleKey_(s) { return String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' '); }
+function v147Hms_(sec) {
+  sec = ((Math.round(sec) % 86400) + 86400) % 86400;
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60);
+  return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+}
+/** 兩個時刻在一天內的最短差距（秒），跨午夜也算近（例如 23:50 與 00:10 差 20 分鐘）。 */
+function v147CircDiff_(a, b) {
+  var d = Math.abs(a - b) % 86400;
+  return Math.min(d, 86400 - d);
+}
+
+/** 純函式：Mac /checkin/title_shifts 的 titles → { 職稱鍵: [ {type, start, end, startSec, endSec} ] }（只收 shift_start 不空白的班）。 */
+function v147TitleShiftIndex_(titles) {
+  var idx = {};
+  (titles || []).forEach(function (t) {
+    if (!t) return;
+    var list = [], sh = t.shifts || {};
+    V147_SHIFT_TYPES_.forEach(function (ty) {
+      var s = sh[ty] || {};
+      var st = v147ShiftText_(s.shift_start);
+      if (!st) return;
+      list.push({ type: ty, start: st, end: v147ShiftText_(s.shift_end), startSec: v147ShiftSec_(st), endSec: v147ShiftSec_(s.shift_end) });
+    });
+    [t.title, t.title_zh, t.title_en].forEach(function (k) {
+      var key = v147TitleKey_(k);
+      if (key && !idx[key]) idx[key] = list;
+    });
+  });
+  return idx;
+}
+
+/** 上班打卡相對班表上班時間的有號差（秒），落在 (-12h, 12h]。 */
+function v147SignedDiff_(inSec, startSec) {
+  var d = ((inSec - startSec) % 86400 + 86400) % 86400;
+  return d > 43200 ? d - 86400 : d;
+}
+/**
+ * 純函式：配對班別。inSec＝當天第一段上班打卡（當日秒數）；lastOut＝最後一段下班 { t: 絕對秒, sec } 或 null。
+ * 回傳 { type, start, end, startSec, endSec } 或 null（沒設定）。
+ */
+function v147MatchShift_(list, inSec, lastOut) {
+  if (!list || !list.length || inSec == null) return null;
+  var best = Infinity;
+  list.forEach(function (s) { best = Math.min(best, v147CircDiff_(s.startSec, inSec)); });
+  var cands = list.filter(function (s) { return v147CircDiff_(s.startSec, inSec) === best; });
+  if (cands.length === 1) return cands[0];
+  if (!lastOut) {
+    for (var i = 0; i < cands.length; i++) if (cands[i].type === 'full_day') return cands[i];
+    return cands[0];
+  }
+  var pick = null, pd = Infinity;
+  cands.forEach(function (s) {
+    if (s.endSec == null) return;
+    var d = v147CircDiff_(s.endSec, lastOut.sec);
+    if (d < pd) { pd = d; pick = s; }
+  });
+  if (pick) return pick;
+  for (var j = 0; j < cands.length; j++) if (cands[j].type === 'full_day') return cands[j];
+  return cands[0];
+}
+
+/** 純函式：依職位班表重算遲到／早退，並加上 matchedShiftType／matchedShiftStart／matchedShiftEnd。 */
+function v147ApplyTitleShifts_(res, idx) {
+  if (!res || !res.rows) return res;
+  var byEmp = {};
+  res.rows.forEach(function (r) { (byEmp[r.employeeId] = byEmp[r.employeeId] || []).push(r); });
+  Object.keys(byEmp).forEach(function (id) {
+    var rows = byEmp[id].slice().sort(function (a, b) { return a.segNo - b.segNo; });
+    var title = '';
+    rows.forEach(function (r) { if (!title && r.title) title = r.title; });
+    var list = idx ? idx[v147TitleKey_(title)] : null;
+    var first = null;
+    rows.forEach(function (r) { if (!first && r.inTime && !r.missingIn && r.inSec != null) first = r; });
+    var last = rows[rows.length - 1];
+    var lastOut = (last && last.outTime && last.outSec != null) ? { sec: last.outSec, t: last.outAbs } : null;   // v147：用含秒數的值
+    var m = (list && list.length && first) ? v147MatchShift_(list, first.inSec, lastOut) : null;
+    rows.forEach(function (r) {
+      r.matchedShiftType = m ? m.type : '';
+      r.matchedShiftStart = m ? m.start : '';
+      r.matchedShiftEnd = m ? m.end : '';
+      r.earlyLeave = false; r.earlyLeaveMinutes = null;
+      if (!m) {
+        r.late = !!(r === first && first && first.inSec > V121_LATE_AFTER_SEC);   // 原本規則（含秒數）
+        r.lateAfter = '10:05';
+        return;
+      }
+      var lateAfter = m.startSec + V147_LATE_GRACE_SEC_;
+      r.lateAfter = v147Hms_(lateAfter);
+      r.late = !!(r === first && v147SignedDiff_(first.inSec, m.startSec) > V147_LATE_GRACE_SEC_);
+    });
+    if (m && m.endSec != null && lastOut && last === rows[rows.length - 1] && last.outTime) {
+      var baseDate = last.inDate || last.outDate;
+      var endAbs = v121Abs_(baseDate, m.endSec);
+      if (m.endSec <= m.startSec) endAbs += 86400;   // 跨日班
+      if (lastOut.t < endAbs) { last.earlyLeave = true; last.earlyLeaveMinutes = Math.round((endAbs - lastOut.t) / 60); }
+    }
+  });
+  var lateIds = {};
+  res.rows.forEach(function (r) { if (r.late) lateIds[r.employeeId] = 1; });
+  res.lateCount = Object.keys(lateIds).length;
+  return res;
+}
+
+function v147ReadTitleShifts_(session) {
+  try {
+    var r = v119MacCall_('/checkin/title_shifts', {}, session);
+    if (r && r.ok && r.body && Array.isArray(r.body.titles)) return r.body.titles;
+  } catch (e) { Logger.log('v147 title shifts read failed: %s', errMsg_(e)); }
+  return null;
+}
+
+function v147TitleShiftsOut_(titles) {
+  return (titles || []).map(function (t) {
+    var sh = {}, src = t.shifts || {};
+    V147_SHIFT_TYPES_.forEach(function (ty) {
+      var s = src[ty] || {};
+      sh[ty] = { shiftStart: v147ShiftText_(s.shift_start), shiftEnd: v147ShiftText_(s.shift_end) };
+    });
+    return { title: String(t.title || '').trim(), titleZh: String(t.title_zh || '').trim(), titleEn: String(t.title_en || '').trim(),
+      section: String(t.section || '').trim(), sectionZh: String(t.section_zh || '').trim(), sectionEn: String(t.section_en || '').trim(),
+      sortOrder: Number(t.sort_order) || 0, shifts: sh };
+  });
+}
+
+/** 職位班表：讀取。002-14 或 002-15 可用。 */
+function getTitleShiftSchedulesV147_(token, p) {
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    if (!v119EmpListAllowed_(session) && !v121AttLogAllowed_(session)) return fail_('FORBIDDEN', '無權使用此功能');
+    var t = v147ReadTitleShifts_(session);
+    if (!t) return fail_('MAC_DB_READ_UNAVAILABLE', '無法讀取職位班表');
+    return { ok: true, titles: v147TitleShiftsOut_(t) };
+  } catch (err) {
+    Logger.log('getTitleShiftSchedules error: %s', errMsg_(err));
+    return attMacFail_(err, '無法讀取職位班表');
+  }
+}
+
+/** 職位班表：儲存。只有 002-14。p = { items: [{ title, shiftType, shiftStart, shiftEnd }] } */
+function saveTitleShiftSchedulesV147_(token, p) {
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    if (!v119EmpListAllowed_(session)) return fail_('FORBIDDEN', '無權使用此功能');
+    p = p || {};
+    var items = Array.isArray(p.items) ? p.items : null;
+    if (!items || !items.length || items.length > 200) return fail_('BAD_REQUEST', '沒有要儲存的班表');
+    var out = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i] || {};
+      var title = String(it.title == null ? '' : it.title).trim();
+      var ty = String(it.shiftType || it.shift_type || '').trim();
+      if (!title || title.length > 64) return fail_('BAD_REQUEST', '職稱不對，沒有儲存');
+      if (V147_SHIFT_TYPES_.indexOf(ty) < 0) return fail_('BAD_REQUEST', '班別不對，沒有儲存');
+      var o = { title: title, shift_type: ty };
+      var pairs = [['shiftStart', 'shift_start'], ['shiftEnd', 'shift_end']];
+      for (var k = 0; k < pairs.length; k++) {
+        var camel = pairs[k][0], snake = pairs[k][1];
+        var raw = Object.prototype.hasOwnProperty.call(it, camel) ? it[camel] : it[snake];
+        raw = raw == null ? '' : String(raw).trim();
+        var v = v147ShiftText_(raw);
+        if (raw && !v) return fail_('BAD_REQUEST', '上班／下班時間格式不對，沒有儲存');
+        o[snake] = v;
+      }
+      out.push(o);
+    }
+    var lock = LockService.getScriptLock();
+    if (!lock.tryLock(30000)) return fail_('BUSY');
+    try {
+      var w = v119MacCall_('/checkin/title_shifts_save', { items: out }, session);
+      if (!w.ok) {
+        if (w.http === 403) return fail_('FORBIDDEN', '無權使用此功能');
+        if (w.http === 400) return fail_('BAD_REQUEST', w.serverError === 'UNKNOWN_TITLE' ? '職稱不在職稱對照表上，沒有儲存' : '資料格式不對，沒有儲存');
+        return fail_('MAC_DB_UNAVAILABLE', 'MAC_DB_UNAVAILABLE');
+      }
+      return { ok: true, saved: Number((w.body || {}).saved) || 0, titles: v147TitleShiftsOut_((w.body || {}).titles) };
+    } finally { lock.releaseLock(); }
+  } catch (err) {
+    Logger.log('saveTitleShiftSchedules error: %s', errMsg_(err));
+    return attMacFail_(err, '無法儲存職位班表');
+  }
+}
+// =================== end v147 職位班表 ===================
+
+// ===================== v148：職位班表分 週日～週四／週五～週六（Todd 2026-12-18 10:4x–11:00 PM CST 電話）=====================
+// Mac public.title_shift_schedules 主鍵改為 (title, day_group, shift_type)。/checkin/title_shifts 回傳 day_shifts { sun_thu, fri_sat }，shifts 仍＝sun_thu（v147 相容）。
+var V148_DAY_GROUPS_ = ['sun_thu', 'fri_sat'];
+
+/** 純函式：'YYYY-MM-DD' → 'fri_sat'（週五、週六）或 'sun_thu'（週日～週四）。 */
+function v148DayGroup_(ymd) {
+  var m = String(ymd == null ? '' : ymd).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return 'sun_thu';
+  var dow = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getDay();
+  return (dow === 5 || dow === 6) ? 'fri_sat' : 'sun_thu';
+}
+
+function v148ShiftList_(sh) {
+  var list = [];
+  sh = sh || {};
+  V147_SHIFT_TYPES_.forEach(function (ty) {
+    var s = sh[ty] || {};
+    var st = v147ShiftText_(s.shift_start != null && s.shift_start !== '' ? s.shift_start : (s.start != null ? s.start : s.shiftStart));
+    if (!st) return;
+    var en = (s.shift_end != null && s.shift_end !== '') ? s.shift_end : (s.end != null ? s.end : s.shiftEnd);
+    list.push({ type: ty, start: st, end: v147ShiftText_(en), startSec: v147ShiftSec_(st), endSec: v147ShiftSec_(en) });
+  });
+  return list;
+}
+
+/** 純函式：Mac titles → { 職稱鍵: { sun_thu: [班…], fri_sat: [班…] } }。沒有 day_shifts（舊 Mac）→ 兩組都用 shifts。 */
+function v148TitleShiftIndex_(titles) {
+  var idx = {};
+  (titles || []).forEach(function (t) {
+    if (!t) return;
+    var g = {};
+    V148_DAY_GROUPS_.forEach(function (dg) {
+      var src = (t.day_shifts && typeof t.day_shifts === 'object') ? t.day_shifts[dg] : (t.dayShifts && typeof t.dayShifts === 'object' ? t.dayShifts[dg] : t.shifts);
+      g[dg] = v148ShiftList_(src);
+    });
+    [t.title, t.title_zh, t.title_en, t.titleZh, t.titleEn].forEach(function (k) {
+      var key = v147TitleKey_(k);
+      if (key && !idx[key]) idx[key] = g;
+    });
+  });
+  return idx;
+}
+
+/** 純函式：依當天日期選 day_group 後，沿用 v147 的配對與遲到／早退規則。date＝查詢日期 'YYYY-MM-DD'。 */
+function v148ApplyTitleShifts_(res, idx, date) {
+  if (!res || !res.rows) return res;
+  var byEmp = {};
+  res.rows.forEach(function (r) { (byEmp[r.employeeId] = byEmp[r.employeeId] || []).push(r); });
+  Object.keys(byEmp).forEach(function (id) {
+    var rows = byEmp[id].slice().sort(function (a, b) { return a.segNo - b.segNo; });
+    var title = '';
+    rows.forEach(function (r) { if (!title && r.title) title = r.title; });
+    var wd = date || '';
+    rows.forEach(function (r) { if (!wd && (r.inDate || r.outDate)) wd = r.inDate || r.outDate; });
+    var dg = v148DayGroup_(wd);
+    var g = idx ? idx[v147TitleKey_(title)] : null;
+    var list = g ? g[dg] : null;
+    var first = null;
+    rows.forEach(function (r) { if (!first && r.inTime && !r.missingIn && r.inSec != null) first = r; });
+    var last = rows[rows.length - 1];
+    var lastOut = (last && last.outTime && last.outSec != null) ? { sec: last.outSec, t: last.outAbs } : null;
+    var m = (list && list.length && first) ? v147MatchShift_(list, first.inSec, lastOut) : null;
+    rows.forEach(function (r) {
+      r.dayGroup = dg;
+      r.matchedShiftType = m ? m.type : '';
+      r.matchedShiftStart = m ? m.start : '';
+      r.matchedShiftEnd = m ? m.end : '';
+      r.earlyLeave = false; r.earlyLeaveMinutes = null;
+      if (!m) {
+        r.late = !!(r === first && first && first.inSec > V121_LATE_AFTER_SEC);
+        r.lateAfter = '10:05';
+        return;
+      }
+      r.lateAfter = v147Hms_(m.startSec + V147_LATE_GRACE_SEC_);
+      r.late = !!(r === first && v147SignedDiff_(first.inSec, m.startSec) > V147_LATE_GRACE_SEC_);
+    });
+    if (m && m.endSec != null && lastOut && last.outTime) {
+      var baseDate = last.inDate || last.outDate;
+      var endAbs = v121Abs_(baseDate, m.endSec);
+      if (m.endSec <= m.startSec) endAbs += 86400;
+      if (lastOut.t < endAbs - V147_LATE_GRACE_SEC_) { last.earlyLeave = true;   // v148：早退也保留 5 分鐘寬限（剛好早 5 分鐘不算早退）
+        last.earlyLeaveMinutes = Math.round((endAbs - lastOut.t) / 60); }
+    }
+  });
+  var lateIds = {};
+  res.rows.forEach(function (r) { if (r.late) lateIds[r.employeeId] = 1; });
+  res.lateCount = Object.keys(lateIds).length;
+  return res;
+}
+
+function v148ShiftsOut_(src) {
+  var sh = {};
+  src = src || {};
+  V147_SHIFT_TYPES_.forEach(function (ty) {
+    var s = src[ty] || {};
+    sh[ty] = { shiftStart: v147ShiftText_(s.shift_start != null ? s.shift_start : s.shiftStart), shiftEnd: v147ShiftText_(s.shift_end != null ? s.shift_end : s.shiftEnd) };
+  });
+  return sh;
+}
+
+/** v148：輸出給前端，shifts＝sun_thu（相容），dayShifts＝{ sun_thu, fri_sat }。 */
+function v148TitleShiftsOut_(titles) {
+  return (titles || []).map(function (t) {
+    var ds = (t.day_shifts && typeof t.day_shifts === 'object') ? t.day_shifts : null;
+    var sun = v148ShiftsOut_(ds ? ds.sun_thu : t.shifts);
+    var fri = v148ShiftsOut_(ds ? ds.fri_sat : t.shifts);
+    return { title: String(t.title || '').trim(), titleZh: String(t.title_zh || '').trim(), titleEn: String(t.title_en || '').trim(),
+      section: String(t.section || '').trim(), sectionZh: String(t.section_zh || '').trim(), sectionEn: String(t.section_en || '').trim(),
+      sortOrder: Number(t.sort_order) || 0, shifts: sun, dayShifts: { sun_thu: sun, fri_sat: fri } };
+  });
+}
+
+/** 職位班表：讀取（v148，含 dayShifts）。002-14 或 002-15 可用。 */
+function getTitleShiftSchedules(token, p) {
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    if (!v119EmpListAllowed_(session) && !v121AttLogAllowed_(session)) return fail_('FORBIDDEN', '無權使用此功能');
+    var t = v147ReadTitleShifts_(session);
+    if (!t) return fail_('MAC_DB_READ_UNAVAILABLE', '無法讀取職位班表');
+    return { ok: true, titles: v148TitleShiftsOut_(t), dayGroups: V148_DAY_GROUPS_.slice() };
+  } catch (err) {
+    Logger.log('getTitleShiftSchedules error: %s', errMsg_(err));
+    return attMacFail_(err, '無法讀取職位班表');
+  }
+}
+
+/** 職位班表：儲存（v148）。p = { items: [{ title, dayGroup, shiftType, shiftStart, shiftEnd }] }；dayGroup 沒帶 → sun_thu。只有 002-14。 */
+function saveTitleShiftSchedules(token, p) {
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    if (!v119EmpListAllowed_(session)) return fail_('FORBIDDEN', '無權使用此功能');
+    p = p || {};
+    var items = Array.isArray(p.items) ? p.items : null;
+    if (!items || !items.length || items.length > 200) return fail_('BAD_REQUEST', '沒有要儲存的班表');
+    var out = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i] || {};
+      var title = String(it.title == null ? '' : it.title).trim();
+      var ty = String(it.shiftType || it.shift_type || '').trim();
+      var dgRaw = it.dayGroup != null ? it.dayGroup : it.day_group;
+      var dg = String(dgRaw == null ? '' : dgRaw).trim() || 'sun_thu';
+      if (!title || title.length > 64) return fail_('BAD_REQUEST', '職稱不對，沒有儲存');
+      if (V147_SHIFT_TYPES_.indexOf(ty) < 0) return fail_('BAD_REQUEST', '班別不對，沒有儲存');
+      if (V148_DAY_GROUPS_.indexOf(dg) < 0) return fail_('BAD_REQUEST', '日期區間不對，沒有儲存');
+      var o = { title: title, day_group: dg, shift_type: ty };
+      var pairs = [['shiftStart', 'shift_start'], ['shiftEnd', 'shift_end']];
+      for (var k = 0; k < pairs.length; k++) {
+        var camel = pairs[k][0], snake = pairs[k][1];
+        var raw = Object.prototype.hasOwnProperty.call(it, camel) ? it[camel] : it[snake];
+        raw = raw == null ? '' : String(raw).trim();
+        var v = v147ShiftText_(raw);
+        if (raw && !v) return fail_('BAD_REQUEST', '上班／下班時間格式不對，沒有儲存');
+        o[snake] = v;
+      }
+      out.push(o);
+    }
+    var lock = LockService.getScriptLock();
+    if (!lock.tryLock(30000)) return fail_('BUSY');
+    try {
+      var w = v119MacCall_('/checkin/title_shifts_save', { items: out, updated_by: String(session.accountId || session.account_id || session.id || '') }, session);
+      if (!w.ok) {
+        if (w.http === 403) return fail_('FORBIDDEN', '無權使用此功能');
+        if (w.http === 400) return fail_('BAD_REQUEST', w.serverError === 'UNKNOWN_TITLE' ? '職稱不在職稱對照表上，沒有儲存' : '資料格式不對，沒有儲存');
+        return fail_('MAC_DB_UNAVAILABLE', 'MAC_DB_UNAVAILABLE');
+      }
+      return { ok: true, saved: Number((w.body || {}).saved) || 0, titles: v148TitleShiftsOut_((w.body || {}).titles) };
+    } finally { lock.releaseLock(); }
+  } catch (err) {
+    Logger.log('saveTitleShiftSchedules error: %s', errMsg_(err));
+    return attMacFail_(err, '無法儲存職位班表');
+  }
+}
+// =================== end v148 職位班表 ===================
+
+// ===================== v121：出勤系統「出勤記錄查詢」（Todd 2026-12-17 6:16 PM CST 電話）=====================
+// 唯讀。資料來源：既有的 Mac /checkin/punches（v118 起讀相容檢視 checkin_punches_v，已被主管修改取代的原始列不列出）＋員工名單。不需要改 Mac server.py。
+// 權限：只用 function_permissions 002-15 的 weight 和帳號 dc_accounts.role_weight 比對（和 v119 員工名單管理同一套），不寫死角色名單。
+//   權重表讀不到或帳號沒有 role_weight → 不開放。
+var V121_LATE_AFTER_SEC = 10 * 3600 + 5 * 60;   // 上班打卡晚於 10:05:00（CST）＝遲到；10:05:00 整不算
+var V121_MAX_SHIFT_SEC = 16 * 3600;             // 和半月工時相同：上下班相隔超過 16 小時不配對
+
+function v121AttLogAllowed_(session) {
+  if (!session) return false;
+  if (!(session.permV110 && session.permV110.loaded)) { var t = permReadTableV110_(); if (t) session.permV110 = { loaded: true, w: t.w, v: t.v || {}, r: t.r || {} }; }   // v146；v156
+  if (!permLoadedV110_(session)) return false;
+  return permCodeAllowsV110_(session, 'checkin_attendance_records');
+}
+
+function v121Sec_(t) {
+  var m = String(t || '').trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+  return m ? Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3] || 0) : null;
+}
+function v121Abs_(date, sec) { return punchDayIndex_(date) * 86400 + sec; }
+function v121Hm_(t) { var s = String(t || '').trim(); return s.length >= 5 ? s.slice(0, 5) : s; }
+
+/**
+ * 純函式：punches = ckrReadPunches_ 的結果（含 _src 來源）；emps = attendanceEmployeesFromMaster_ 的結果（在職）。
+ * 回傳該店該日每一段班一列。一段班列在上班那天；跨日班的下班日期較晚 → outNextDay = true。
+ * 上班晚於 10:05:00 → late = true。來源 TEST 的打卡不列。
+ */
+function v121BuildDay_(punches, emps, storeId, date) {
+  var names = {}, ids = [], prof = {};   // v126：prof = 部門／職稱
+  (emps || []).forEach(function (e) {
+    var sid = punchStoreId_(e['店別']);
+    if (sid !== storeId) return;
+    var id = punchSanitizeText_(e['工號'], 40);
+    if (id && !names[id]) names[id] = String(e['員工姓名'] || '').trim();
+    if (id && !prof[id]) prof[id] = { section: String(e._section || '').trim(), title: String(e._ptitle || '').trim() };
+  });
+  var byEmp = {}, order = [];
+  (punches || []).forEach(function (p, idx) {
+    if (punchStoreId_(p['店別']) !== storeId) return;
+    if (String(p._src || '').trim() === 'TEST') return;
+    var id = punchSanitizeText_(p['工號'], 40);
+    var d = nightlyNormalizeYmd_(p['日期']);
+    var sec = v121Sec_(p['時間']);
+    var type = String(p['類型'] || '').trim();
+    if (!id || !d || sec == null || (type !== '上班' && type !== '下班')) return;
+    if (!byEmp[id]) { byEmp[id] = []; order.push(id); }
+    if (!names[id] && p['員工姓名']) names[id] = String(p['員工姓名']).trim();
+    byEmp[id].push({ d: d, sec: sec, t: v121Abs_(d, sec), type: type, time: String(p['時間'] || '').trim(), idx: idx,
+      manual: String(p['結果'] || '').trim() === '補登',
+      src154: String(p._src || '').trim(), by154: String(p._by || '').trim(), at154: String(p._at || '').trim(), no154: p._no == null ? null : Number(p._no) });   // v154
+  });
+  var rows = [];
+  order.forEach(function (id) {
+    var ev = byEmp[id].sort(function (a, b) { return a.t - b.t || a.idx - b.idx; });
+    var shifts = [], open = null;
+    ev.forEach(function (x) {
+      if (x.type === '上班') {
+        if (open) shifts.push({ in: open, out: null });
+        open = x;
+      } else if (open && x.t >= open.t && x.t - open.t <= V121_MAX_SHIFT_SEC) {
+        shifts.push({ in: open, out: x }); open = null;
+      } else {
+        if (open) { shifts.push({ in: open, out: null }); open = null; }
+        shifts.push({ in: null, out: x });
+      }
+    });
+    if (open) shifts.push({ in: open, out: null });
+    var mine = shifts.filter(function (s) { return (s.in ? s.in.d : s.out.d) === date; });
+    mine.forEach(function (s, i) {
+      var hours = null;
+      if (s.in && s.out) hours = v213NetShiftHours_(s.in.t, s.out.t);   // 和半月工時相同：四捨五入到小數 2 位；v213：扣掉 15:00–16:00 吃飯休息
+      rows.push({
+        employeeId: id, name: names[id] || '待補',
+        inTime: s.in ? v121Hm_(s.in.time) : '', inDate: s.in ? s.in.d : '',
+        outTime: s.out ? v121Hm_(s.out.time) : '', outDate: s.out ? s.out.d : '',
+        outNextDay: !!(s.in && s.out && s.out.d > s.in.d),
+        hours: hours,
+        late: !!(s.in && i === 0 && s.in.sec > V121_LATE_AFTER_SEC),   // 只看當天第一段班的上班
+        missingIn: !s.in,
+        inManual: !!(s.in && s.in.manual), outManual: !!(s.out && s.out.manual),
+        segNo: i + 1, segCount: mine.length,
+        sortT: s.in ? s.in.t : s.out.t, inSec: s.in ? s.in.sec : null, outSec: s.out ? s.out.sec : null, outAbs: s.out ? s.out.t : null,   // v147：含秒數，供職位班表判斷遲到／早退
+        section: prof[id] ? prof[id].section : '', title: prof[id] ? prof[id].title : '',   // v126
+        inRow: s.in && s.in.no154 != null ? s.in.no154 : null, outRow: s.out && s.out.no154 != null ? s.out.no154 : null,   // v154：打卡編號（長按修改用）
+        editedBy: v154EditedBy_(s), editedAt: v154EditedAt_(s)   // v154：主管修改過 → 修改者
+      });
+    });
+  });
+  // v122：依上班打卡時間由早到晚（先到先列）；同時間依工號；缺上班的列排在最後
+  rows.sort(function (a, b) {
+    if (a.missingIn !== b.missingIn) return a.missingIn ? 1 : -1;
+    return a.sortT - b.sortT || a.employeeId.localeCompare(b.employeeId);
+  });
+  var lateIds = {}, empIds = {};
+  rows.forEach(function (r) { empIds[r.employeeId] = 1; if (r.late) lateIds[r.employeeId] = 1; });
+  return { rows: rows, shiftCount: rows.length, employeeCount: Object.keys(empIds).length, lateCount: Object.keys(lateIds).length };
+}
+
+/** 出勤記錄查詢：p = { storeId: 'plano'|'lewisville', date: 'yyyy-MM-dd'（空白＝今天 CST） }。唯讀。 */
+function listAttendanceRecordsV121(token, p) {
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    if (!v121AttLogAllowed_(session)) return fail_('FORBIDDEN', '無權使用此功能');
+    p = p || {};
+    var store = findStore_(String(p.storeId || ''));
+    if (!store) return fail_('STORE_REQUIRED');
+    var today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+    var date = String(p.date || '').trim() ? nightlyNormalizeYmd_(p.date) : today;
+    if (!date) return fail_('BAD_REQUEST', '日期格式不對');
+    var info = ckrOpen_();
+    var punches = [];
+    if (info.lastRow >= 2) {
+      var srcCol = info.opt.source;
+      var byCol154 = info.opt.recordedBy, atCol154 = info.opt.recordedAt;   // v154
+      var vals = info.values;
+      punches = ckrRowsToPunches_(vals.slice(1, info.lastRow), info);
+      // ckrRowsToPunches_ 不回傳來源；補上來源以排除 TEST（逐列對回原始列）
+      var k = 0;
+      for (var r = 1; r < info.lastRow; r++) {
+        var row = vals[r] || [];
+        var d0 = String(row[info.idx.date] == null ? '' : row[info.idx.date]).trim(), id0 = String(row[info.idx.id] == null ? '' : row[info.idx.id]).trim();
+        if (!d0 && !id0) continue;
+        if (punches[k]) punches[k]._src = srcCol == null ? '' : String(row[srcCol] == null ? '' : row[srcCol]).trim();
+        if (punches[k]) {   // v154：登記人／登記時間（主管修改 correction 列＝修改者）＋打卡編號 row_no
+          punches[k]._by = byCol154 == null ? '' : String(row[byCol154] == null ? '' : row[byCol154]).trim();
+          punches[k]._at = atCol154 == null ? '' : String(row[atCol154] == null ? '' : row[atCol154]).trim();
+          punches[k]._no = r + 1;
+        }
+        k++;
+      }
+    }
+    var emps = attendanceEmployeesFromMaster_();
+    var res = v121BuildDay_(punches, emps, store.id, date);
+    var unpunched = v122Unpunched_(emps, store.id, res.rows);   // v122
+    var map128 = v128TitleSectionMap_(V128_LAST_MAPPING_);   // v128：部門空白 → 依職稱對照補部門
+    v128ApplySections_(res.rows, map128);
+    v128ApplySections_(unpunched, map128);
+    v129AttachStore_(res.rows, emps, punches, store);   // v129：每列帶店別
+    v129AttachStore_(unpunched, emps, punches, store);
+    try { v154AttachClears_(res.rows, unpunched, store.id, date, emps); } catch (e154) { Logger.log('v154 clears skipped: %s', errMsg_(e154)); }   // v154 #5：讀不到就照舊，不影響查詢
+    var ts147 = v147ReadTitleShifts_(session);   // v147：職位班表（讀不到 → null → 沿用 10:05:00）
+    v148ApplyTitleShifts_(res, ts147 ? v148TitleShiftIndex_(ts147) : null, date);   // v148：依當天是週日～週四或週五～週六選班表
+    var deptOnly186 = attendanceDeptOnlyV186_(session);   // v186：例外開通＋綁定部門 → 只回自己部門
+    if (deptOnly186) {
+      var rows186 = v186FilterDept_(res.rows, deptOnly186), un186 = v186FilterDept_(unpunched, deptOnly186);
+      var late186 = {}, emp186 = {};
+      rows186.forEach(function (r) { emp186[r.employeeId] = 1; if (r.late) late186[r.employeeId] = 1; });
+      return { ok: true, storeId: store.id, date: date, today: today, attendanceOverviewOnly: false, attendanceDeptOnly: deptOnly186,
+        attendanceReadOnly: attendanceReadOnlyV186_(session), titleShiftsLoaded: !!ts147,
+        rows: rows186, shiftCount: rows186.length, employeeCount: Object.keys(emp186).length, lateCount: Object.keys(late186).length, lateAfter: '10:05',
+        unpunched: un186, unpunchedCount: un186.length, updatedAt: Utilities.formatDate(new Date(), TZ, 'HH:mm:ss') };
+    }
+    if (attendanceOverviewOnlyV166_(session)) {   // v166b：例外開通 → 只回全店總覽數字，不回個人列、未打卡名單（含部門）
+      return { ok: true, storeId: store.id, date: date, today: today, attendanceOverviewOnly: true, overviewOnly: true,
+        overview: v166AttOverview_(res.rows, unpunched), rows: [], unpunched: [], lateAfter: '10:05',
+        updatedAt: Utilities.formatDate(new Date(), TZ, 'HH:mm:ss') };
+    }
+    return { ok: true, storeId: store.id, date: date, today: today, attendanceOverviewOnly: false, attendanceDeptOnly: '', attendanceReadOnly: attendanceReadOnlyV186_(session), titleShiftsLoaded: !!ts147, rows: res.rows, shiftCount: res.shiftCount, employeeCount: res.employeeCount, lateCount: res.lateCount, lateAfter: '10:05',
+      unpunched: unpunched, unpunchedCount: unpunched.length, updatedAt: Utilities.formatDate(new Date(), TZ, 'HH:mm:ss') };   // v122
+  } catch (err) {
+    Logger.log('listAttendanceRecordsV121 error: %s', errMsg_(err));
+    return attMacFail_(err, '無法讀取打卡資料');
+  }
+}
+// =================== end v121 ===================
+
+// ===================== v122：出勤記錄查詢 — 尚未打卡名單（Todd 2026-12-17 6:31 PM CST 電話）=====================
+/** 純函式：該店在職員工（emps 已排除 status = inactive）中，當天沒有任何打卡列的人；依工號由小到大。 */
+function v122Unpunched_(emps, storeId, rows) {
+  var punched = {};
+  (rows || []).forEach(function (r) { punched[r.employeeId] = 1; });
+  var seen = {}, out = [];
+  (emps || []).forEach(function (e) {
+    if (punchStoreId_(e['店別']) !== storeId) return;
+    var id = punchSanitizeText_(e['工號'], 40);
+    if (!id || seen[id] || punched[id]) return;
+    seen[id] = 1;
+    out.push({ employeeId: id, name: String(e['員工姓名'] || '').trim() || '待補', jobTitle: String(e._title || '').trim() || '待補',
+      section: String(e._section || '').trim(), title: String(e._ptitle || '').trim() });   // v126
+  });
+  out.sort(function (a, b) {
+    var ma = a.employeeId.match(/^(.*)-(\d+)$/), mb = b.employeeId.match(/^(.*)-(\d+)$/);
+    if (ma && mb && ma[1] === mb[1] && Number(ma[2]) !== Number(mb[2])) return Number(ma[2]) - Number(mb[2]);
+    return a.employeeId.localeCompare(b.employeeId);
+  });
+  return out;
+}
+// =================== end v122 ===================
+
+// ===================== v122：員工名單管理 — 修改 section（部門／區域）與 title（職稱）（Todd 2026-12-17 6:36 PM CST 電話）=====================
+// 權限和員工名單管理相同：只用 function_permissions 002-14（checkin_employee_list）的 weight 比對，不寫死角色。Mac 端再用 account_id 查一次。
+var V122_PROFILE_MAX = 64;
+function v122ProfileText_(v) {
+  if (v == null) return '';
+  return String(v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+/** p = { storeId, rowNo, employeeId, section, title }。空白 → 存 NULL。 */
+function updateEmployeeProfileV122(token, p) {
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    if (!v119EmpListAllowed_(session)) return fail_('FORBIDDEN', '無權使用此功能');
+    p = p || {};
+    var rowNo = Number(p.rowNo);
+    if (!(rowNo >= 2) || Math.floor(rowNo) !== rowNo) return fail_('BAD_REQUEST', '員工列號不對');
+    var empId = punchSanitizeText_(p.employeeId, 40);
+    if (!empId) return fail_('BAD_REQUEST', '缺少工號');
+    var section = v122ProfileText_(p.section), title = v122ProfileText_(p.title);
+    var hasNick139 = Object.prototype.hasOwnProperty.call(p, 'nickname');   // v139
+    var nickname = v122ProfileText_(p.nickname);
+    if (section.length > V122_PROFILE_MAX || title.length > V122_PROFILE_MAX || nickname.length > V122_PROFILE_MAX) return fail_('BAD_REQUEST', '部門／區域、職稱與暱稱最多 ' + V122_PROFILE_MAX + ' 個字');
+    var who = punchSanitizeText_((session.display_name || session.account_id) || '', 40) + (session.account_id && session.display_name !== session.account_id ? ' (' + punchSanitizeText_(session.account_id, 40) + ')' : '');
+    var lock = LockService.getScriptLock();
+    if (!lock.tryLock(30000)) return fail_('BUSY');
+    try {
+      var w = v119MacCall_('/checkin/dc_employee_profile', (function () { var b139 = { row_no: rowNo, employee_id: empId, section: section, title: title, updated_by: who }; if (hasNick139) b139.nickname = nickname; return b139; })(), session);   // v139
+      if (!w.ok) {
+        if (w.http === 403) return fail_('FORBIDDEN', '無權使用此功能');
+        if (w.serverError === 'PROFILE_COLUMNS_MISSING') return fail_('NOT_READY', '資料庫還沒加上 section／title 欄位，沒有變更');
+        if (w.http === 404) return fail_('BAD_REQUEST', '找不到這位員工，沒有變更。請重新整理名單');
+        if (w.http === 409) return fail_('BAD_REQUEST', '這位員工的資料剛剛有變動，沒有變更。請重新整理名單');
+        if (w.http === 400) return fail_('BAD_REQUEST', '資料格式不對，沒有變更');
+        return fail_('MAC_DB_UNAVAILABLE', 'MAC_DB_UNAVAILABLE');
+      }
+      var e = (w.body && w.body.employee) || {};
+      return { ok: true, rowNo: rowNo, employeeId: empId, section: String(e.section || '').trim(), title: String(e.title || '').trim(), nickname: String(e.nickname || '').trim() };   // v139
+    } finally { lock.releaseLock(); }
+  } catch (err) {
+    Logger.log('updateEmployeeProfileV122 error: %s', errMsg_(err));
+    return attMacFail_(err, '無法儲存');
+  }
+}
+// =================== end v122 profile ===================
+
+// ===================== v128：部門空白時依 title_section_mapping 用職稱補部門 =====================
+var V128_MAP_FALLBACK_ = { 'waiter': '前台', 'waitress': '前台', 'bus girl': '前台', 'food runner': '前台', '前台經理': '前台',
+  '小籠包': '小籠包', 'noodle': 'noodle', 'deep fry': 'back kitchen', 'cook': 'back kitchen', 'preparation': 'back kitchen',
+  'dishwash': 'back kitchen', '後廚經理': 'back kitchen', 'back kitchen': 'back kitchen', 'salad bar': 'back kitchen' };
+function v128TitleSectionMap_(mapping) {
+  var m = {}, any = false;
+  (mapping || []).forEach(function (x) {
+    var t = String((x && x.title) || '').trim();
+    if (!t) return;
+    m[t] = x.section == null ? '' : String(x.section).trim();
+    any = true;
+  });
+  return any ? m : V128_MAP_FALLBACK_;
+}
+/** 部門有值 → 原值；空白且職稱在對照表 → 對照的部門（可能為 '' ，如「經理」）；否則 ''。 */
+function v128ResolveSection_(section, title, map) {
+  var sec = String(section || '').trim();
+  if (sec) return sec;
+  var t = String(title || '').trim();
+  return (t && Object.prototype.hasOwnProperty.call(map, t)) ? String(map[t] || '') : '';
+}
+function v128ApplySections_(rows, map) {
+  (rows || []).forEach(function (r) { r.section = v128ResolveSection_(r.section, r.title, map); });
+  return rows;
+}
+// =================== end v128 ===================
+
+// ===================== v129：出勤記錄每一列帶店別（Todd 2026-12-17 8:15 PM CST）=====================
+function v129StoreLabel_(v) {
+  var s = String(v || '').trim().toLowerCase();
+  if (!s) return '';
+  if (s.indexOf('plano') >= 0 || s.indexOf('1505') >= 0) return 'Plano 1505';
+  if (s.indexOf('lewisville') >= 0 || s.indexOf('2505') >= 0) return 'Lewisville 2505';
+  if (s.indexOf('fort worth') >= 0 || s.indexOf('fortworth') >= 0) return 'Fort Worth';
+  return String(v).trim();
+}
+/** 店別：員工名單的 Store → 該員工打卡紀錄的 Store → 查詢的店別。 */
+function v129AttachStore_(rows, emps, punches, store) {
+  var byEmp = {}, byPunch = {};
+  (emps || []).forEach(function (e) { var id = punchSanitizeText_(e['工號'], 40); if (id && !byEmp[id] && e['店別']) byEmp[id] = e['店別']; });
+  (punches || []).forEach(function (p) { var id = punchSanitizeText_(p['工號'], 40); if (id && !byPunch[id] && p['店別']) byPunch[id] = p['店別']; });
+  var fallback = (store && (store.label || store.name || store.id)) || '';
+  (rows || []).forEach(function (r) {
+    r.store = v129StoreLabel_(byEmp[r.employeeId] || byPunch[r.employeeId] || fallback);
+    r.storeId = punchStoreId_(r.store) || (store && store.id) || '';
+  });
+  return rows;
+}
+// =================== end v129 ===================
+
+// ===================== v131：「新增員工」搬進「員工名單管理」（Todd 2026-12-17 8:49 PM CST 電話）=====================
+// 權限和員工名單管理相同：function_permissions 002-14（checkin_employee_list）。
+var V131_ADD_STORES = [
+  { storeId: 'plano', label: 'Plano 1505', prefix: '03' },
+  { storeId: 'lewisville', label: 'Lewisville 2505', prefix: '02' },
+  { storeId: 'fortworth', label: 'Fort Worth 3840 NE Loop 820', prefix: '04' }   // v131：Fort Worth 前綴 04（Todd 2026-12-17 8:56 PM CST）
+];
+function v131AddAllowed_(session) {
+  return v119EmpListAllowed_(session);   // 和員工名單管理相同：002-14 checkin_employee_list
+}
+function v131NextIds_(values) {
+  var parsed = empMasterParse_(values);
+  if (!parsed.ok) return null;
+  // 各前綴（含已停用）的最大號與補零寬度
+  var maxBy = {}, widthBy = {};
+  parsed.rows.forEach(function (r) {
+    var m = String(r.id || '').match(/^(.+)-(\d+)$/);
+    if (!m) return;
+    maxBy[m[1]] = Math.max(maxBy[m[1]] || 0, Number(m[2]));
+    widthBy[m[1]] = Math.max(widthBy[m[1]] || 0, m[2].length);
+  });
+  return v155AddStores_().map(function (s) {   // v155：open 店
+    var p = s.prefix, w = Math.max(4, widthBy[p] || 0);
+    return { storeId: s.storeId, label: s.label, prefix: p, next: p + '-' + empMasterPad_((maxBy[p] || 0) + 1, w), available: !!p };
+  });
+}
+/** 開啟新增員工面板：各店下一個工號（預覽）＋ title_section_mapping ＋ 今天（CST）。 */
+function getAddEmployeeOptionsV131(token) {
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    if (!v131AddAllowed_(session)) return fail_('FORBIDDEN', '無權使用此功能');
+    var data = empMasterReadAll_();
+    var stores = v131NextIds_(data.values);
+    if (!stores) return fail_('SERVER_ERROR', '員工名單表頭不對');
+    var tsm = Array.isArray(V128_LAST_MAPPING_) ? V128_LAST_MAPPING_.map(function (m) {
+      return { title: String(m.title || '').trim(), titleZh: String(m.title_zh || '').trim(), titleEn: String(m.title_en || '').trim(),
+        section: m.section == null ? null : String(m.section).trim(), sectionZh: m.section_zh == null ? null : String(m.section_zh).trim(),
+        sectionEn: m.section_en == null ? null : String(m.section_en).trim(), sortOrder: Number(m.sort_order) || 0,
+        lateGraceMin: (function () { var g = v194GraceMin_(m.late_grace_min !== undefined ? m.late_grace_min : m.lateGraceMin); return g === null ? V194_DEFAULT_GRACE_MIN_ : g; })() };   // v194
+    }).filter(function (m) { return !!m.title; }) : null;
+    return { ok: true, stores: stores, titleSectionMapping: tsm, today: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'), nicknameOptionsByStore: V140_LAST_NICKOPTS_ };   // v140
+  } catch (err) {
+    Logger.log('getAddEmployeeOptionsV131 error: %s', errMsg_(err));
+    return attMacFail_(err, '讀不到員工名單，請稍後再試');
+  }
+}
+function v131Dob_(v, todayYear) {
+  var s = String(v == null ? '' : v).trim();
+  if (!s) return { value: EMP_MASTER_UNKNOWN };
+  var m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return { error: '生日格式不對' };
+  var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  if (y < 1900 || y > todayYear || mo < 1 || mo > 12 || d < 1 || d > empMasterDaysIn_(mo, y)) return { error: '生日不對' };
+  return { value: m[2] + '/' + m[3] + '/' + m[1] };   // 和既有格式一致：MM/DD/YYYY
+}
+/** 新增員工（v131）：工號由 Mac 在寫入時自動配（auto_employee_id），section／title 一起寫入。 */
+function addEmployeeV131(token, payload) {
+  var session = loadSession_(token);
+  if (!session) return fail_('NO_SESSION');
+  if (!v131AddAllowed_(session)) return fail_('FORBIDDEN', '無權使用此功能');
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(30000)) return fail_('BUSY');
+  try {
+    payload = payload || {};
+    var st = null;
+    v155AddStores_().forEach(function (s) { if (s.storeId === String(payload.storeId || '') || s.label === String(payload.storeId || '')) st = s; });
+    if (!st) return fail_('BAD_REQUEST', '請選擇店別');
+    var first = punchSanitizeText_(payload.firstName, 40), last = punchSanitizeText_(payload.lastName, 60);
+    if (!first || !last) return fail_('BAD_REQUEST', '請輸入名和姓');
+    var today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+    var dob = v131Dob_(payload.dob, Number(today.slice(0, 4)));
+    if (dob.error) return fail_('BAD_REQUEST', dob.error);
+    var start = String(payload.startDate == null ? '' : payload.startDate).trim() || today;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(start)) return fail_('BAD_REQUEST', '到職日格式不對');
+    var gender = empMasterGender_(payload.gender);
+    var required = String(payload.checkinRequired == null || payload.checkinRequired === '' ? 'Y' : payload.checkinRequired).trim().toUpperCase();
+    if (required !== 'Y' && required !== 'N') return fail_('BAD_REQUEST', '需要打卡只能選「是」或「否」');
+    var lang = String(payload.lang == null ? '' : payload.lang).trim().toLowerCase();
+    if (lang && ['zh', 'en', 'es'].indexOf(lang) < 0) return fail_('BAD_REQUEST', '語言只能選中文、English 或 Español');
+    var section = v122ProfileText_(payload.section), title = v122ProfileText_(payload.title);
+    var nickname = v122ProfileText_(payload.nickname);   // v139
+    if (section.length > V122_PROFILE_MAX || title.length > V122_PROFILE_MAX || nickname.length > V122_PROFILE_MAX) return fail_('BAD_REQUEST', '部門／職稱／暱稱太長');
+    var row = { 'Employee ID': '', 'First Name': first, 'Last Name': last, 'Gender': gender, 'Date of Birth': dob.value,
+      'Start Date': start, 'Store': st.label, 'Location': '', 'Check-in Required': required, 'Job Title': 'employee',
+      section: section, title: title, lang: lang, nickname: nickname };   // v139
+    var w = checkinMacWrite_('/checkin/dc_employee_add', { request_id: 'dc-emp-' + Utilities.getUuid(), row: row, v131: true, auto_employee_id: true });
+    if (!w.ok) {
+      if (w.http === 409 && w.serverError === 'STORE_PREFIX_UNKNOWN') return fail_('BAD_REQUEST', '這家店還沒有員工編號規則，暫時不能新增（待確認）');
+      if (w.http === 409) return fail_('BAD_REQUEST', '員工編號剛剛被用掉了，沒有新增，請再按一次');
+      if (w.http === 400) return fail_('BAD_REQUEST', '員工資料格式不對，沒有新增（' + (w.serverError || '') + '）');
+      return fail_('MAC_DB_UNAVAILABLE');
+    }
+    return { ok: true, employeeId: String(w.body.employee_id || ''), row: parseInt(w.body.row_no, 10), store: st.label,
+      name: first + ' ' + last, profileSaved: w.body.profile_saved !== false };
+  } catch (err) {
+    Logger.log('addEmployeeV131 error: %s', errMsg_(err));
+    return attMacFail_(err, '員工資料寫入失敗，請稍後再試');
+  } finally {
+    try { lock.releaseLock(); } catch (e2) {}
+  }
+}
+// =================== end v131 ===================
+// =====================================================================================
+// v152：會議紀錄 PDF 預覽與分享視窗（Todd 2026-12-19 12:16 CST 電話同意）。
+//   meetingGetPdfPreview(token, meetingId)／meeting.pdfPreview { meetingId }：
+//   找到這場會議已存的 PDF（與 meetingPdfUrlFor_ 同一套邏輯），沒有存檔 PDF 的舊會議就把 Google 文件即時匯出成 PDF。
+//   回傳 pdfBase64 給前端用 PDF.js 逐頁畫成 canvas（iPhone 沒登入 Google 也能捲動看全部頁面）。
+//   權限與其他會議紀錄端點相同：meetingRoute_ 先檢查登入與 permMeetingAllowedV110_(session, 'weekly_meeting')，
+//   這裡再檢查 meetingCanRecords_（permMeetingAllowedV110_(session, 'meeting_records')）與 meetingLoadFor_（店別範圍）。不看角色名稱。
+//   唯讀：不建檔、不覆寫、不分享、不改資料庫。
+// =====================================================================================
+var MEETING_PDF_PREVIEW_MAX_BYTES_V152 = 12 * 1024 * 1024;   // 超過 12 megabyte 就不內嵌 pdfBase64
+
+function meetingDriveIdFromUrlV152_(u) {
+  u = String(u || '').trim().split(/\s+/)[0] || '';
+  var m = /\/file\/d\/([A-Za-z0-9_-]{10,})(?:[\/?#]|$)/.exec(u) || /[?&]id=([A-Za-z0-9_-]{10,})(?:[&#]|$)/.exec(u);
+  return m ? m[1] : '';
+}
+
+/** 這場會議的 PDF 來源（只讀）：{ blob, fileId, docId, fileName }。先找已存的 PDF，沒有才即時匯出 Google 文件。 */
+function meetingPdfSourceV152_(rec) {
+  rec = rec || {};
+  var out = { blob: null, fileId: '', docId: '', fileName: '' };
+  var tryPdf_ = function (id) {
+    if (!id || out.blob) return;
+    try {
+      var f = DriveApp.getFileById(id);
+      if (f.isTrashed && f.isTrashed()) return;
+      if (String(f.getMimeType() || '') !== 'application/pdf') return;
+      out.blob = f.getBlob(); out.fileId = id; out.fileName = String(f.getName() || '');
+    } catch (e) { Logger.log('meeting pdf preview lookup %s: %s', id, errMsg_(e)); }
+  };
+  tryPdf_(meetingDriveIdFromUrlV152_(rec.pdf_url));
+  var pid = String(rec.pdf_file_id || '').trim();
+  if (/^[A-Za-z0-9_-]{10,}$/.test(pid)) tryPdf_(pid);
+  var meta = meetingSummaryMeta_(rec);
+  var docId = String(rec.doc_id || '').trim() || String(meta.docId || '').trim() || meetingDocIdFromUrl_(rec.summary_url) || meetingDocIdFromUrl_(String(rec.pdf_url || '')) || '';
+  if (!/^[A-Za-z0-9_-]{10,}$/.test(docId)) docId = '';
+  out.docId = docId;
+  var docFile = null;
+  if (docId) { try { docFile = DriveApp.getFileById(docId); } catch (eD) { docFile = null; } }
+  if (docFile && !out.blob) {
+    try {
+      var found = meetingFindPdfInFolder_(meetingDocParentFolder_(docId), String(docFile.getName() || '') + '.pdf');
+      if (found) tryPdf_(found);
+    } catch (eF) {}
+  }
+  if (!out.blob && docFile) {
+    try {
+      out.blob = docFile.getAs('application/pdf');
+      out.fileName = String(docFile.getName() || '會議紀錄') + '.pdf';
+    } catch (eX) { Logger.log('meeting pdf preview export %s: %s', docId, errMsg_(eX)); out.blob = null; }
+  }
+  if (out.blob && !out.fileName) { try { out.fileName = String(out.blob.getName() || ''); } catch (eN) {} }
+  if (!out.fileName || !/\.pdf$/i.test(out.fileName)) out.fileName = '會議紀錄' + (rec.date ? '_' + rec.date : '') + '.pdf';
+  return out;
+}
+
+function meetingPdfPreview_(session, req) {
+  req = req || {};
+  if (!meetingCanRecords_(session)) return meetingFail_('FORBIDDEN');
+  var got = meetingLoadFor_(session, req.meetingId, false, req);
+  if (got.err) return got.err;
+  var rec = got.rec;
+  var src = meetingPdfSourceV152_(rec);
+  if (!src.blob) return meetingFail_('PDF_PENDING');
+  var bytes;
+  try { bytes = src.blob.getBytes(); } catch (eB) { return meetingFail_('PDF_UNREADABLE'); }
+  var size = bytes ? bytes.length : 0;
+  if (!size) return meetingFail_('PDF_UNREADABLE');
+  var tooLarge = size > MEETING_PDF_PREVIEW_MAX_BYTES_V152;
+  var pdfUrl = meetingPdfUrlFor_(rec) || (src.fileId ? meetingPdfViewUrl_(src.fileId) : (src.docId ? meetingPdfExportUrl_(src.docId) : ''));
+  var previewUrl = src.fileId ? ('https://drive.google.com/file/d/' + src.fileId + '/preview')
+    : (src.docId ? ('https://docs.google.com/document/d/' + src.docId + '/preview') : '');
+  var b64 = '';
+  if (!tooLarge) {
+    try { b64 = Utilities.base64Encode(bytes); } catch (eE) { b64 = ''; }
+  }
+  return {
+    ok: true, meetingId: rec.meeting_id, fileName: src.fileName,
+    pdfUrl: pdfUrl, previewUrl: previewUrl, pdfBase64: b64, sizeBytes: size, tooLargeForInline: tooLarge,
+    savedPdf: !!src.fileId,
+    title: String(rec.name || ''), store: String(rec.store || ''), storeId: String(rec.store_id || ''),
+    date: String(rec.date || ''), startTime: String(rec.start_time || '')
+  };
+}
+
+/** v152：獨立網域版 dcApiMethods_ 直接呼叫用。 */
+function meetingGetPdfPreview(token, meetingId) {
+  var session = loadSession_(token);
+  if (!session) return meetingFail_('NO_SESSION');
+  if (!meetingCanView_(session)) return meetingFail_('FORBIDDEN');
+  try {
+    return meetingPdfPreview_(session, { meetingId: meetingId });
+  } catch (err) {
+    Logger.log('meetingGetPdfPreview error: %s', errMsg_(err));
+    return meetingFail_('SERVER_ERROR', errMsg_(err));
+  }
+}
+// =================== end v152 ===================
+
+// ===================== v153：會議紀錄清單不查 Google Drive（Todd 2026-12-19 12:33 CST 電話同意）=====================
+// meetingPublic_(rec, false)（meetingRecords_ / meetingList_ 清單）改用 meetingPdfFastUrlFor_：只看資料列本身的欄位，0 次 DriveApp。
+// 同資料夾已存的 PDF 仍由單場會議的 meeting.pdfPreview / meetingGetPdfPreview 用 meetingPdfUrlFor_ 查。
+function meetingPdfFastUrlFor_(rec) {
+  try {
+    rec = rec || {};
+    var direct = String(rec.pdf_url || '').trim().split(/\s+/)[0] || '';
+    if (/^https:\/\//i.test(direct)) return direct;
+    var pid = String(rec.pdf_file_id || '').trim();
+    if (/^[A-Za-z0-9_-]{10,}$/.test(pid)) return meetingPdfViewUrl_(pid);
+    var meta = meetingSummaryMeta_(rec);
+    var docId = String(rec.doc_id || '').trim() || String(meta.docId || '').trim() || meetingDocIdFromUrl_(rec.summary_url) || '';
+    if (/^[A-Za-z0-9_-]{10,}$/.test(docId)) return meetingPdfExportUrl_(docId);
+    return '';
+  } catch (e) { return ''; }
+}
+// =================== end v153 ===================
+
+// ===================== v154：出勤記錄查詢 — 長按修改上班／下班時間＋紅色「由 ○○ 修改」註記（Todd 2026-12-19 電話）=====================
+// 資料：沿用 Mac 既有 /checkin/punches（讀 checkin_punches_v，含 來源／登記人／登記時間）與 /checkin/dc_punch_correct
+//   （同一交易：原值搬到 checkin_shift_history，現值 source='correction'、recorded_by＝修改者）。不需要改 Mac server.py 或資料庫。
+// 權限：和「出勤記錄查詢」相同，只用 v121AttLogAllowed_（function_permissions 002-15 的 weight 對 dc_accounts.role_weight），不寫死角色。
+function v154EditedBy_(s) {
+  var who = [];
+  [s && s.in, s && s.out].forEach(function (x) {
+    if (x && x.src154 === 'correction' && x.by154 && who.indexOf(x.by154) < 0) who.push(x.by154);
+  });
+  return who.join('、');
+}
+function v154EditedAt_(s) {
+  var at = '';
+  [s && s.in, s && s.out].forEach(function (x) {
+    if (x && x.src154 === 'correction' && x.at154 && String(x.at154) > at) at = String(x.at154);
+  });
+  return at;
+}
+
+/**
+ * 出勤記錄查詢長按修改一段班的上班／下班時間。
+ * p = { storeId, employeeId, date（出勤記錄查詢當天＝上班日期）, checkIn, checkOut（HH:MM；空白＝不動這一邊）,
+ *       origInRow, origOutRow（畫面看到的打卡編號；原本沒有＝null）, reason（選填） }
+ * 規則沿用補刷卡的主管修改（correctEmployeePunchV113）：不能改未來、45 天內、目前這半個月；下班必須晚於上班、不可和其他段班重疊。
+ */
+function updateAttendanceRecordV154(token, p) {
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    if (!v121AttLogAllowed_(session)) return fail_('FORBIDDEN', '無權使用此功能');
+    { var ro186 = v186ReadOnlyDeny_(session); if (ro186) return ro186; }   // v186：例外開通 → 唯讀
+    if (attendanceOverviewOnlyV166_(session)) return fail_('FORBIDDEN', '此帳號只能查看整個餐館的出勤總覽');   // v166b
+    p = p || {};
+    var store = findStore_(String(p.storeId || ''));
+    if (!store) return fail_('STORE_REQUIRED');
+    var empId = punchSanitizeText_(p.employeeId, 40);
+    if (!empId) return fail_('BAD_REQUEST', '缺少工號');
+    var date = sanitizeDate_(p.date);
+    if (!date) return fail_('BAD_REQUEST', '日期不對');
+    var now = new Date();
+    var today = Utilities.formatDate(now, TZ, 'yyyy-MM-dd');
+    var back = punchDayDiff_(date, today);
+    if (back < 0) return fail_('BAD_REQUEST', '不能修改未來的日期');
+    if (back > MANUAL_PUNCH_MAX_DAYS_BACK) return fail_('BAD_REQUEST', '只能修改 ' + MANUAL_PUNCH_MAX_DAYS_BACK + ' 天內的打卡');
+    if (date < v115HalfStart_(today)) return fail_('BAD_REQUEST', '只能修改目前這半個月的打卡，之前的只能查看');
+    var wantIn = String(p.checkIn == null ? '' : p.checkIn).trim(), wantOut = String(p.checkOut == null ? '' : p.checkOut).trim();
+    if (!wantIn && !wantOut) return fail_('BAD_REQUEST', '請填寫上班或下班時間');
+    var rows = v113ReadRecords_(empId);
+    if (rows === null) return fail_('MAC_DB_READ_UNAVAILABLE');
+    var cur = v113PunchRecords_(rows, store.id).filter(function (r) { return (r.shiftDate || r.date) === date; });
+    var storeLabel = '';
+    cur.forEach(function (r) { if (!storeLabel) storeLabel = r.store; });
+    var name = '';
+    var roster = attendanceRoster_(attendanceEmployeesFromMaster_(), []);
+    roster.forEach(function (r) { if (r.store === store.id && r.employeeId === empId) { name = r.name; if (!storeLabel) storeLabel = r.storeLabel || ''; } });
+    rows.forEach(function (r) { if (!name && punchStoreId_(r.store) === store.id && punchSanitizeText_(r.employee_id, 40) === empId) name = String(r.employee_name || '').trim(); });
+    if (!storeLabel) storeLabel = store.shortName || store.name;
+    var hasOrigRow = (p.origInRow != null && p.origInRow !== '') || (p.origOutRow != null && p.origOutRow !== '');
+    if (!cur.length) {
+      if (hasOrigRow) return fail_('CONFLICT', '這一天的打卡剛剛被別人改過，請重新開啟再修改');
+      if (!name) return fail_('BAD_REQUEST', '這位員工不在這家店的員工名單裡');
+    }
+    var reason = punchSanitizeText_(p.reason, 120) || (!cur.length ? '出勤記錄查詢補打卡' : '出勤記錄查詢修改');
+    var pp = { checkIn: wantIn, checkOut: wantOut, origInRow: p.origInRow, origOutRow: p.origOutRow, shiftScope: true };
+    var v117bad = v117ValidateCorrection_(rows, store.id, date, pp);
+    if (v117bad) return v117bad;
+    var changes = [];
+    var specs = [{ key: 'checkIn', row: 'origInRow', type: '上班', dbType: 'Check-in' }, { key: 'checkOut', row: 'origOutRow', type: '下班', dbType: 'Check-out' }];
+    for (var i = 0; i < specs.length; i++) {
+      var sp = specs[i];
+      var want = sp.key === 'checkIn' ? wantIn : wantOut;
+      if (!want) continue;
+      var t = punchNormalizeTime_(want);
+      if (!t) return fail_('BAD_REQUEST', '時間格式不對（例如 09:30）');
+      if (back === 0 && t > Utilities.formatDate(now, TZ, 'HH:mm:ss')) return fail_('BAD_REQUEST', '不能填未來的時間');
+      var same = cur.filter(function (r) { return r.type === sp.type; });
+      var origRow = (p[sp.row] == null || p[sp.row] === '') ? null : Number(p[sp.row]);
+      if (origRow !== null) {
+        var found = null;
+        same.forEach(function (r) { if (r.rowNo === origRow) found = r; });
+        if (!found) return fail_('CONFLICT', '這一天的打卡剛剛被別人改過，請重新開啟再修改');
+        if (found.time === t.slice(0, 5)) continue;
+      }
+      var chg = { punch_type: sp.dbType, punch_time: t, original_row_no: origRow };
+      if (origRow === null && same.length) chg.allow_additional = true;
+      if (origRow === null) {
+        var pairRaw = sp.key === 'checkIn' ? p.origOutRow : p.origInRow;
+        if (pairRaw != null && pairRaw !== '' && isFinite(Number(pairRaw))) chg.pair_row_no = Number(pairRaw);
+      }
+      changes.push(chg);
+    }
+    var who = punchSanitizeText_((session && (session.display_name || session.account_id)) || '', 40);
+    var acct = punchSanitizeText_((session && session.account_id) || '', 40);
+    var by = who + (acct && acct !== who ? '（' + acct + '）' : '');
+    if (!changes.length) return { ok: true, unchanged: true, by: by };
+    var w = checkinMacWrite_('/checkin/dc_punch_correct', { request_id: 'dc-att-' + Utilities.getUuid(), punch_date: date, store: storeLabel,
+      employee_id: empId, employee_name: name, recorded_by: by, recorded_at: Utilities.formatDate(now, TZ, 'yyyy-MM-dd HH:mm:ss'), note: reason, changes: changes });
+    if (!w.ok) {
+      if (w.http === 409 && w.serverError === 'PUNCH_ORDER') return v117Err_('PUNCH_ORDER', '下班時間必須晚於上班時間，沒有儲存。請修改後再儲存。');
+      if (w.http === 409 && w.serverError === 'PUNCH_OVERLAP') return v117Err_('PUNCH_OVERLAP', '修改後的時間和另一段班重疊，沒有儲存。請修改後再儲存。');
+      if (w.http === 409) return fail_('CONFLICT', '這一天的打卡剛剛被別人改過，請重新開啟再修改');
+      if (w.http === 400) return fail_('BAD_REQUEST', '修改資料格式不對，沒有寫入（' + (w.serverError || '') + '）');
+      if (w.http === 403) return fail_('FORBIDDEN', '無權使用此功能');
+      return fail_('MAC_DB_UNAVAILABLE', 'MAC_DB_UNAVAILABLE');
+    }
+    return { ok: true, results: (w.body && w.body.results) || [], by: by, editedAt: Utilities.formatDate(now, TZ, 'yyyy-MM-dd HH:mm:ss') };
+  } catch (err) {
+    Logger.log('updateAttendanceRecordV154 error: %s', errMsg_(err));
+    return attMacFail_(err, '修改失敗，請稍後再試');
+  }
+}
+// =================== end v154 ===================
+
+// ===================== v154 #5：出勤記錄查詢長按視窗「清除上班」／「清除下班」（Todd 2026-12-19 電話）=====================
+// 需要 Mac 端新增：checkin_shifts 軟刪除欄（例如 in_deleted_at／in_deleted_by、out_deleted_at／out_deleted_by）、
+//   checkin_punches_v 排除軟刪除的打卡（Check-in 2 getTodayStatus 與出勤查詢都讀 /checkin/punches）、寫入端點 /checkin/dc_punch_clear，
+//   以及讀回「誰清除」的資料。Mac 尚未更新前，這裡一律回 NOT_READY，不會寫入任何資料。
+/** p = { storeId, employeeId, date, side: 'in'|'out', rowNo }。權限同出勤記錄查詢（v121AttLogAllowed_，002-15）。 */
+function clearAttendancePunchV154(token, p) {
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    if (!v121AttLogAllowed_(session)) return fail_('FORBIDDEN', '無權使用此功能');
+    { var ro186 = v186ReadOnlyDeny_(session); if (ro186) return ro186; }   // v186：例外開通 → 唯讀
+    if (attendanceOverviewOnlyV166_(session)) return fail_('FORBIDDEN', '此帳號只能查看整個餐館的出勤總覽');   // v166b
+    p = p || {};
+    var store = findStore_(String(p.storeId || ''));
+    if (!store) return fail_('STORE_REQUIRED');
+    var empId = punchSanitizeText_(p.employeeId, 40);
+    if (!empId) return fail_('BAD_REQUEST', '缺少工號');
+    if (p.side !== 'in' && p.side !== 'out') return fail_('BAD_REQUEST', '清除的項目不對');
+    var rowNo = Number(p.rowNo);
+    if (!(rowNo >= 2) || Math.floor(rowNo) !== rowNo) return fail_('BAD_REQUEST', '打卡編號不對');
+    var date = sanitizeDate_(p.date);
+    if (!date) return fail_('BAD_REQUEST', '日期不對');
+    var today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+    var back = punchDayDiff_(date, today);
+    if (back < 0) return fail_('BAD_REQUEST', '不能修改未來的日期');
+    if (back > MANUAL_PUNCH_MAX_DAYS_BACK) return fail_('BAD_REQUEST', '只能修改 ' + MANUAL_PUNCH_MAX_DAYS_BACK + ' 天內的打卡');
+    if (date < v115HalfStart_(today)) return fail_('BAD_REQUEST', '只能修改目前這半個月的打卡，之前的只能查看');
+    // 確認這個打卡編號是這位員工這一天、這一邊的有效打卡
+    var rows = v113ReadRecords_(empId);
+    if (rows === null) return fail_('MAC_DB_READ_UNAVAILABLE');
+    var want = p.side === 'in' ? '上班' : '下班';
+    var found = null;
+    v113PunchRecords_(rows, store.id).forEach(function (r) { if (r.rowNo === rowNo && r.type === want && (r.shiftDate || r.date) === date) found = r; });
+    if (!found) return fail_('CONFLICT', '這一天的打卡剛剛被別人改過，請重新開啟再修改');
+    var who = punchSanitizeText_((session && (session.display_name || session.account_id)) || '', 40);
+    var acct = punchSanitizeText_((session && session.account_id) || '', 40);
+    var by = who + (acct && acct !== who ? '（' + acct + '）' : '');
+    var lock = LockService.getScriptLock();
+    if (!lock.tryLock(30000)) return fail_('BUSY');
+    try {
+      var w = checkinMacWrite_('/checkin/dc_punch_clear', { employee_id: empId, punch_date: date, punch_type: p.side === 'in' ? 'Check-in' : 'Check-out',
+        original_row_no: rowNo, recorded_by: by, recorded_at: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss'), note: '出勤記錄查詢清除' + want });
+      if (!w.ok) {
+        if (w.http === 409) return fail_('CONFLICT', '這一天的打卡剛剛被別人改過，請重新開啟再修改');
+        if (w.http === 400) return fail_('BAD_REQUEST', '清除資料格式不對，沒有變更');
+        if (w.http === 503) return fail_('NOT_READY', '清除打卡功能還沒開放（資料庫尚未更新），沒有變更');
+        return fail_('MAC_DB_UNAVAILABLE', 'MAC_DB_UNAVAILABLE');
+      }
+      return { ok: true, side: p.side, clearedRowNo: rowNo, by: by };
+    } finally { lock.releaseLock(); }
+  } catch (err) {
+    Logger.log('clearAttendancePunchV154 error: %s', errMsg_(err));
+    return attMacFail_(err, '清除失敗，請稍後再試');
+  }
+}
+
+/**
+ * v154 #5：把 Mac /checkin/dc_punch_clears 的清除紀錄掛到出勤列（clearedNotes）或尚未打卡列。
+ * 只列「那一邊目前仍是空的」清除：清除後又補回（或重新打卡）的那一邊不再顯示。
+ * 清除的那一段班若還有另一邊 → 掛在同一員工、帶有另一邊打卡編號的那一列；兩邊都沒了 → 掛在尚未打卡列，沒有尚未打卡列就掛在該員工第一列。
+ */
+function v154AttachClears_(rows, unpunched, storeId, date, emps) {
+  var c = dailyMacCall_('/checkin/dc_punch_clears', { date: date });
+  if (!c.ok || !c.body || !Array.isArray(c.body.rows)) return;
+  var names = {};
+  (emps || []).forEach(function (e) { var id = punchSanitizeText_(e['工號'], 40); if (id && !names[id]) names[id] = String(e['員工姓名'] || '').trim(); });
+  c.body.rows.forEach(function (x) {
+    if (String(x.lane || 'real') === 'test') return;
+    if (punchStoreId_(x.store) !== storeId) return;
+    var isIn = x.punch_type === 'Check-in';
+    if (isIn ? x.in_row_no != null : x.out_row_no != null) return;   // 那一邊已經又有打卡
+    var id = punchSanitizeText_(x.employee_id, 40);
+    var note = { side: isIn ? 'in' : 'out', by: String(x.cleared_by || '').trim(), at: String(x.cleared_at || '').trim(), time: String(x.punch_time || '').slice(0, 5) };
+    var other = isIn ? x.out_row_no : x.in_row_no;
+    var target = null, first = null;
+    (rows || []).forEach(function (r) {
+      if (r.employeeId !== id) return;
+      if (!first) first = r;
+      if (other != null && (r.inRow === Number(other) || r.outRow === Number(other))) target = r;
+    });
+    if (!target && other == null) {
+      (unpunched || []).forEach(function (u) { if (!target && u.employeeId === id) target = u; });
+    }
+    if (!target) target = first;
+    if (!target && other != null) {   // 另一邊在，但列不到（不應發生）→ 不新增列
+      return;
+    }
+    if (!target) {   // 兩邊都清除、而且不在尚未打卡名單（例如已停用）→ 補一列尚未打卡
+      target = { employeeId: id, name: names[id] || String(x.employee_name || '').trim() || '待補', jobTitle: '', section: '', title: '', store: v129StoreLabel_(x.store), storeId: storeId, v154ClearOnly: true };
+      unpunched.push(target);
+    }
+    target.clearedNotes = target.clearedNotes || [];
+    target.clearedNotes.push(note);
+  });
+}
+// =================== end v154 #5 ===================
+
+
+// ===================== v155：店別改讀資料庫 store_codes（Phase 1，Todd 2026-12-19「完全隱藏」）=====================
+// Mac 唯讀 POST /checkin/stores：預設只回 status='open' 且 is_active=true；include_all:true 回全部（含 status）。只回 qr_token_sha256，不含原始 qr_token。
+// CacheService 快取 300 秒。Mac 連不上 → 用內建備援（Plano 1505、Lewisville 2505）。
+// STORES 內容就地換成 open 店（同一個陣列，所有用 STORES 的地方自動跟著動）。coming_soon／closed 只放進 V155_ALL_STORES_ 供舊資料查名稱。
+var V155_STORES_CACHE_OPEN_ = 'wwd_v155_stores_open';
+var V155_STORES_CACHE_ALL_ = 'wwd_v155_stores_all';
+var V155_STORES_TTL_ = 300;
+var V155_BUILTIN_LOOKUP_ = [   // 只供舊資料查名稱／座標，不是選單
+  { id: 'fortworth', shortName: 'Fort Worth 3840 NE Loop 820', name: 'Fort Worth 3840 NE Loop 820', address: '3840 NE Loop 820, Fort Worth, TX 76137', lat: 32.838622, lng: -97.292328 }
+];
+var V155_FALLBACK_OPEN_ = STORES.slice();
+var V155_ALL_STORES_ = null;
+var V155_SYNCED_ = false;
+var V155_SOURCE_ = 'builtin';
+
+function v155RowToStore_(r) {
+  if (!r || typeof r !== 'object') return null;
+  var id = String(r.store_id || '').trim().toLowerCase();
+  if (!id || !/^[a-z0-9_\-]{1,40}$/.test(id)) return null;
+  var lat = Number(r.lat), lng = Number(r.lng);
+  return {
+    id: id,
+    shortName: String(r.short_name || r.full_name || id),
+    name: String(r.full_name || r.short_name || id),
+    address: String(r.address || ''),
+    lat: isFinite(lat) && r.lat !== null ? lat : null,
+    lng: isFinite(lng) && r.lng !== null ? lng : null,
+    storeCode: String(r.store_code || ''),
+    qrStoreId: String(r.qr_store_id || ''),
+    zip: String(r.zip || ''),
+    gpsRadiusM: Number(r.gps_radius_m) || 150,
+    status: String(r.status || ''),
+    isActive: r.is_active === true,
+    employeePrefix: String(r.employee_prefix || ''),
+    bindRequired: r.bind_required === true,
+    sortOrder: Number(r.sort_order) || 100,
+    qrTokenSha256: /^[0-9a-f]{64}$/.test(String(r.qr_token_sha256 || '')) ? String(r.qr_token_sha256) : ''
+  };
+}
+
+/** 讀 Mac /checkin/stores（快取 300 秒）。回 {rows:[...], source:'mac'|'cache'} 或 null（讀不到）。 */
+function v155FetchStores_(includeAll) {
+  var key = includeAll ? V155_STORES_CACHE_ALL_ : V155_STORES_CACHE_OPEN_;
+  var cache = null;
+  try { cache = CacheService.getScriptCache(); } catch (e0) { cache = null; }
+  if (cache) {
+    try { var hit = cache.get(key); if (hit) { var arr = JSON.parse(hit); if (Array.isArray(arr)) return { rows: arr, source: 'cache' }; } } catch (e1) {}
+  }
+  var res = null;
+  try { res = xlbMacCall_('/checkin/stores', includeAll ? { include_all: true } : {}); } catch (e2) { res = null; }
+  if (!res || !res.ok || !res.body || !Array.isArray(res.body.stores)) return null;
+  var rows = res.body.stores.map(function (r) {
+    var c = {};
+    for (var k in r) if (Object.prototype.hasOwnProperty.call(r, k) && k !== 'qr_token') c[k] = r[k];   // 保險：原始 qr_token 一律丟掉
+    return c;
+  });
+  if (cache) { try { cache.put(key, JSON.stringify(rows), V155_STORES_TTL_); } catch (e3) {} }
+  return { rows: rows, source: 'mac' };
+}
+
+/** 把 STORES 就地換成目前 open 店。同一次執行只做一次。 */
+function v155SyncStores_() {
+  if (V155_SYNCED_) return;
+  V155_SYNCED_ = true;
+  var open = v155FetchStores_(false);
+  if (open) {
+    var list = [];
+    open.rows.forEach(function (r) {
+      if (String(r.status || '') !== 'open' || r.is_active !== true) return;   // 雙重保險
+      var st = v155RowToStore_(r);
+      if (st) list.push(st);
+    });
+    if (list.length) {
+      STORES.length = 0;
+      list.forEach(function (st) { STORES.push(st); });
+      V155_SOURCE_ = open.source;
+    }
+  }
+  var all = v155FetchStores_(true);
+  if (all) {
+    V155_ALL_STORES_ = [];
+    all.rows.forEach(function (r) { var st = v155RowToStore_(r); if (st) V155_ALL_STORES_.push(st); });
+  }
+}
+
+function v155FindInactiveStore_(key) {
+  try { v155SyncStores_(); } catch (e) {}
+  var pools = [V155_ALL_STORES_ || [], V155_BUILTIN_LOOKUP_];
+  for (var p = 0; p < pools.length; p++) {
+    for (var i = 0; i < pools[p].length; i++) {
+      var s = pools[p][i];
+      if (s.id === key || s.name === key || s.shortName === key) return s;
+    }
+  }
+  return null;
+}
+
+function v155IsKnownStoreId_(sid) {
+  sid = String(sid || '');
+  v155SyncStores_();
+  for (var i = 0; i < STORES.length; i++) if (STORES[i].id === sid) return true;
+  return !!v155FindInactiveStore_(sid);
+}
+
+/** 新增員工的店別：open 店（前綴用 store_codes.employee_prefix，沒有就沿用 V131 內建）。 */
+function v155AddStores_() {
+  v155SyncStores_();
+  return STORES.map(function (s) {
+    var p = s.employeePrefix || '';
+    if (!p) V131_ADD_STORES.forEach(function (b) { if (b.storeId === s.id) p = b.prefix; });
+    return { storeId: s.id, label: s.shortName || s.name, prefix: p };
+  });
+}
+
+function v155PublicOpenStores_() {
+  try { v155SyncStores_(); } catch (e) {}
+  return STORES.map(function (s) {
+    return { id: s.id, shortName: s.shortName || s.name, name: s.name || s.shortName, address: s.address || '',
+      lat: s.lat == null ? null : s.lat, lng: s.lng == null ? null : s.lng, storeCode: s.storeCode || '', qrStoreId: s.qrStoreId || '',
+      employeePrefix: s.employeePrefix || '', sortOrder: s.sortOrder || 100, status: 'open' };
+  });
+}
+
+/** 公開唯讀：目前 open 店清單。Check-in 2 用 qr 格式（qr_store_id、座標、bind_required、qr_token_sha256）。不含原始 qr_token。 */
+function getStoresConfigV155() {
+  try {
+    v155SyncStores_();
+    var open = v155FetchStores_(false);
+    var qr = [];
+    if (open) {
+      open.rows.forEach(function (r) {
+        if (String(r.status || '') !== 'open' || r.is_active !== true) return;
+        var qid = String(r.qr_store_id || '').trim().toLowerCase();
+        if (!qid) return;
+        qr.push({ id: qid, storeId: String(r.store_id || ''), storeCode: String(r.store_code || ''),
+          label: String(r.short_name || r.full_name || qid), fullName: String(r.full_name || r.short_name || qid),
+          lat: r.lat == null ? null : Number(r.lat), lng: r.lng == null ? null : Number(r.lng),
+          gpsRadiusM: Number(r.gps_radius_m) || 150, bindRequired: r.bind_required === true,
+          sortOrder: Number(r.sort_order) || 100,
+          qrTokenSha256: /^[0-9a-f]{64}$/.test(String(r.qr_token_sha256 || '')) ? String(r.qr_token_sha256) : '' });
+      });
+    }
+    return { ok: true, version: APP_VERSION, source: V155_SOURCE_, stores: v155PublicOpenStores_(), qrStores: qr };
+  } catch (err) {
+    return { ok: true, version: APP_VERSION, source: 'builtin', stores: v155PublicOpenStores_(), qrStores: [] };
+  }
+}
+// =================== end v155 ===================
+// v156：17:00 CST：supervisor_range 權限規則（主管只看 supervisor_range；is_visible = 0 最優先；權重表讀不到時主管一律拒絕）。
+// v157：19:00 CST：修正 v155 店別同步程式把出勤紀錄「各店分開」(stores) 與會議紀錄「請選擇店別」(v153choose) 選項誤刪，導致出勤紀錄卡在「讀取中…」。
+// v158：19:27 CST：全站店別選單依 dc_accounts.store_id 綁定統一過濾（multiple／空白＝全部 open 店，綁定單店＝只看該店）；出勤記錄查詢拿掉「各店分開」改預設「全部」；登入畫面底部店別下拉整個移除。
+/** v158：帳號綁定的店 id（dc_accounts.store_id 原值）。'' ＝不限店（multiple／all／空白）。綁定 coming_soon 店時回傳該值（不在 open 清單 → 看不到任何 open 店）。 */
+function v158BoundStoreId_(session) {
+  session = session || {};
+  var raw = String(session.accountStoreId || '').trim().toLowerCase();
+  if (!raw) {
+    var sid = String(session.storeId || '').trim().toLowerCase();
+    raw = sid;
+  }
+  if (!raw || raw === 'multiple' || raw === 'all') return '';
+  var st = null;
+  try { st = findStore_(raw); } catch (e) { st = null; }
+  return st ? st.id : raw;
+}
+function v158Unrestricted_(session) { return !v158BoundStoreId_(session); }
+function v158IsAllWord_(v) {
+  var l = String(v == null ? '' : v).trim().toLowerCase();
+  return !l || l === 'all' || l === 'stores' || l === 'multiple' || l === 'v153choose';
+}
+/** 把請求裡的店別值換成綁定店：同店 → 保留原寫法（可能是名稱）；其他店／全部 → 綁定店 id。 */
+function v158ScopedValue_(v, bound) {
+  if (!v158IsAllWord_(v)) {
+    var st = null;
+    try { st = findStore_(String(v).trim()); } catch (e) { st = null; }
+    if (st && st.id === bound) return v;
+  }
+  return bound;
+}
+var V158_STORE_KEYS_ = ['storeId', 'store', 'store_id'];
+function v158ScopeObj_(o, bound) {
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return;
+  V158_STORE_KEYS_.forEach(function (k) {
+    if (Object.prototype.hasOwnProperty.call(o, k) && o[k] != null && typeof o[k] !== 'object') o[k] = v158ScopedValue_(o[k], bound);
+  });
+}
+var V158_POS_STORE_ = {   // 店別是位置參數的方法 → 參數索引
+  getAuditResults: 1, getClosingAuditListV162: 1, getInnerKitchenAuditList: 1, getInnerKitchenOtherAuditList: 1, getNightlyClosingAuditList: 1,
+  getClosingAuditListV162: 1, getOpeningCheckList: 1, getPreOpenAuditList: 1, getPreCloseAuditList: 1, getServerRoster: 1, getStoreTrend: 1, getWeeklyReportDetail: 2, getXlbNightAuditList: 1   // v204：getPreCloseAuditList 加入綁店帳號店別限制（如前台 supervisor 只能看自己店的關店前檢查）
+};
+var V158_OBJ_STORE_METHODS_ = {   // 店別在物件參數裡、而且物件一定要帶店別的方法
+  getScheduleWeekV170: 1, saveScheduleWeekV170: 1, copyLastWeekScheduleV170: 1, saveStaffingRulesV170: 1,   // v170
+  listAttendanceRecordsV121: 1, listEmployeeRosterV119: 1, getEmployeePunchesV113: 1, correctEmployeePunchV113: 1,
+  updateAttendanceRecordV154: 1, clearAttendancePunchV154: 1, listXlbNightChecks: 1, getServerTipsSummary: 1, listCheckRecords: 1,
+  addEmployeeV131: 1, submitChecklist: 1, submitNightlyClosing: 1
+};
+var V158_NO_TOKEN_ = { login: 1, redeemHandoff: 1, reverseGeocode: 1, getStoresConfigV155: 1, apiPing_: 1, unlockTestMode: 1, ping: 1 };
+function v158ScopeApiArgs_(method, args) {
+  try {
+    if (!args || !args.length || V158_NO_TOKEN_[method] || typeof args[0] !== 'string') return args;
+    if (dcReqTest_()) return args;   // v70：有效測試權杖 → 可選任一家店
+    var session = loadSession_(args[0]);
+    if (!session) return args;
+    var bound = v158BoundStoreId_(session);
+    if (!bound) return args;
+    args = args.slice();
+    if (method === 'meetingApi') {
+      if (args[2] && typeof args[2] === 'object') { args[2] = JSON.parse(JSON.stringify(args[2])); v158ScopeMeetingReq_(args[2], session); }
+      return args;
+    }
+    if (Object.prototype.hasOwnProperty.call(V158_POS_STORE_, method)) {
+      var i = V158_POS_STORE_[method];
+      if (args[i] && typeof args[i] === 'object') { args[i] = JSON.parse(JSON.stringify(args[i])); v158ScopeObj_(args[i], bound); if (args[i].storeId == null && args[i].store == null) args[i].storeId = bound; }
+      else args[i] = v158ScopedValue_(args[i], bound);
+    }
+    for (var j = 1; j < args.length; j++) {
+      if (args[j] && typeof args[j] === 'object' && !Array.isArray(args[j])) {
+        args[j] = JSON.parse(JSON.stringify(args[j]));
+        v158ScopeObj_(args[j], bound);
+        if (V158_OBJ_STORE_METHODS_[method] && j === 1 && args[j].storeId == null && args[j].store == null && args[j].store_id == null) args[j].storeId = bound;
+      }
+    }
+    if (V158_OBJ_STORE_METHODS_[method] && (args.length < 2 || args[1] == null)) { args[1] = { storeId: bound, store: bound }; }
+  } catch (e) { Logger.log('v158 scope skipped: %s', errMsg_(e)); }
+  return args;
+}
+function v158ScopeMeetingReq_(req, session) {
+  try {
+    if (!req || !session) return;
+    if (typeof meetingReqIsTest_ === 'function' && meetingReqIsTest_(req)) return;
+    var bound = v158BoundStoreId_(session);
+    if (!bound) return;
+    var action = String(req.action || '');
+    ['storeId', 'store_id'].forEach(function (k) {
+      if (Object.prototype.hasOwnProperty.call(req, k)) req[k] = v158ScopedValue_(req[k], bound);
+    });
+    if (action === 'meeting.records' || action === 'meeting.list') {
+      if (v158IsAllWord_(req.storeId)) req.storeId = bound;
+    }
+    if (action === 'meeting.create') req.storeId = bound;
+  } catch (e) { Logger.log('v158 meeting scope skipped: %s', errMsg_(e)); }
+}
+// v159：20:44 CST：出勤記錄查詢把修改／清除資訊（由 ○○ 修改、由 ○○ 清除上班／下班（原 HH:MM））從紀錄下方紅字移到員工名字後面的小「Note」盒，點開才顯示；沒有修改的列不加 Note。只改前端，後端與資料庫不變。
+
+// ===================== v162（Todd 2026-12-20 電話）：餐館 Audit 新增第 5 種「晚上結帳稽核」（closing_audit）=====================
+//   清單：Mac Postgres nightly_closing（POST /daily/list kind=closing）為來源列；Audit Bot 結果讀既有唯讀端點 POST /audit/cash_list
+//         （public.closing_cash_audit_results），以 submission_id 對應，沒有才用 source_row_no＝第N列。
+//   手動觸發：和既有 4 種一樣，主管／經理在餐館 Audit 清單按「稽核」→ triggerAuditForReport(token, reportKey, 'closing_audit')
+//         → 送 Audit Bot webhook：{type:'audit_request', check_type:'nightly_closing', sheet:'nightly_closing', store, store_id,
+//            store_name, business_date, submission_id, row, totals_report_id（有才帶）, reportKey, key}。不自動送出。
+//   權限：restaurant_audit（function_permissions 002-6 ＋ dc_accounts.role_weight，沿用 denyUnlessHomeItem_）；店別沿用 v158 綁定。
+var CLOSING_AUDIT_KIND_V162 = 'closing_audit';
+var CLOSING_AUDIT_NAME_V162 = '晚上結帳稽核（Totals Report）';   // v210（Todd 2026-12-23 19:55 CST）
+var CLOSING_AUDIT_CATEGORIES_V162 = [
+  { id: 'cash', zh: '現金與溢短', en: 'Cash & over/short', es: 'Efectivo y sobrante/faltante' },
+  { id: 'revenue', zh: '營收與付款明細', en: 'Revenue & payment breakdown', es: 'Ingresos y desglose de pagos' },
+  { id: 'discount_void', zh: '折扣與作廢', en: 'Discounts & voids', es: 'Descuentos y anulaciones' },
+  { id: 'tips', zh: '小費與分潤（含打卡工時核對）', en: 'Tips & distribution (incl. clock-in hours check)', es: 'Propinas y reparto (incluye verificación de horas)' },
+  { id: 'terminal', zh: '終端機與送出完整性', en: 'Terminals & submission completeness', es: 'Terminales e integridad del envío' },
+  { id: 'alert', zh: '當日即時異常預警（對比近 7–14 天均值）', en: 'Same-day anomaly alerts (vs. 7–14 day average)', es: 'Alertas de anomalías del día (vs. promedio de 7–14 días)' },
+  { id: 'other', zh: '其他項目', en: 'Other items', es: 'Otros elementos' }
+];
+
+/** compared_item → 6 大類（由上而下第一個符合者）。沒對到 → other。 */
+function closingAuditCategoryV162_(item, categoryHint) {
+  var hint = String(categoryHint == null ? '' : categoryHint).trim().toLowerCase();
+  if (hint) {
+    for (var h = 0; h < CLOSING_AUDIT_CATEGORIES_V162.length; h++) {
+      var c = CLOSING_AUDIT_CATEGORIES_V162[h];
+      if (hint === c.id || hint === c.zh || String(categoryHint).trim().indexOf(c.zh.slice(0, 4)) === 0) return c.id;
+    }
+  }
+  var s = String(item == null ? '' : item).trim().toLowerCase();
+  if (!s) return 'other';
+  if (/預警|均值|平均|異常偵測|趨勢|alert|anomal|average|baseline/.test(s)) return 'alert';
+  if (/終端|terminal|簽名|signature|重複|duplicate|完整性|completeness|pos\s*照片|pos_photo|上傳人/.test(s)) return 'terminal';
+  if (/小費|分潤|打卡|工時|出勤|tip|share|clock|punch/.test(s)) return 'tips';
+  if (/折扣|作廢|discount|void/.test(s)) return 'discount_void';
+  if (/付款方式|付款明細|支付方式|payment\s*type|刷卡|信用卡批次|credit\s*sales/.test(s)) return 'revenue';
+  if (/現金|抽屜|溢短|cash|drawer|over.?short/.test(s)) return 'cash';
+  if (/淨銷售|銷售|稅|刷卡|信用卡|付款|支付|外送|營收|訂單|客數|net\s*sales|gross|tax|credit|payment|delivery|revenue|uber|doordash|grubhub/.test(s)) return 'revenue';
+  return 'other';
+}
+
+function closingAuditIsTestRowV162_(r) {
+  var f = String((r && r.test_flag) == null ? '' : r.test_flag).trim().toLowerCase();
+  return (!!f && f !== '0' && f !== 'false') || /^TEST/i.test(String((r && r.submission_id) || ''));
+}
+
+/** nightly_closing 原始列（含 submission_id、totals_report_id）。連不上 → 丟 DAILY_DB_READ_UNAVAILABLE。 */
+function closingAuditSourceRowsV162_() {
+  var r = dailyMacCall_('/daily/list', { kind: 'closing', format: 'objects', limit: 20000, order: 'asc' });
+  if (!r.ok) throw new Error(r.code === 'DAILY_DB_NOT_CONFIGURED' ? 'DAILY_DB_NOT_CONFIGURED' : 'DAILY_DB_READ_UNAVAILABLE');
+  var b = r.body || {};
+  if (b.truncated === true) throw new Error('DAILY_DB_READ_UNAVAILABLE');
+  var rows = b.rows || [];
+  var out = [];
+  for (var i = 0; i < rows.length; i++) {
+    var o = rows[i];
+    if (Array.isArray(o)) {   // 伺服器若回陣列格式：[row, app_version, ...headers 順序]
+      var hs = b.headers || [];
+      var obj = { row_no: o[0], app_version: o[1] };
+      for (var c = 0; c < hs.length; c++) obj[String(hs[c])] = o[2 + c];
+      o = obj;
+    }
+    if (o && typeof o === 'object') out.push(o);
+  }
+  return out;
+}
+
+function closingAuditFieldV162_(o, names) {
+  for (var i = 0; i < names.length; i++) {
+    if (o && o[names[i]] != null && String(o[names[i]]).trim() !== '') return String(o[names[i]]).trim();
+  }
+  return '';
+}
+
+/** /audit/cash_list 全部列 → 依 submission_id 分組（排除 TEST-auditbot-* 測試列）。 */
+function closingAuditResultsBySidV162_() {
+  var mac = auditPgList_('cash');
+  var bySid = {}, byRow = {};
+  for (var i = 0; i < mac.rows.length; i++) {
+    var o = mac.rows[i] || {};
+    var sid = String(o.submission_id == null ? '' : o.submission_id).trim();
+    if (sid.indexOf(AUDIT_TEST_SID_PREFIX) === 0) continue;
+    if (sid) { if (!bySid[sid]) bySid[sid] = []; bySid[sid].push(o); }
+    var rn = parseInt(o.source_row_no, 10) || auditSourceRowNo_(o.source_row_or_submitted_at);
+    if (rn) { if (!byRow[rn]) byRow[rn] = []; byRow[rn].push(o); }
+  }
+  return { bySid: bySid, byRow: byRow };
+}
+
+function closingAuditRowsForV162_(src, pack) {
+  var sid = String(src.submission_id || '').trim();
+  var rows = (sid && pack.bySid[sid]) ? pack.bySid[sid] : null;
+  if (!rows) {
+    var rn = parseInt(src.row_no, 10) || 0;
+    var cand = rn ? (pack.byRow[rn] || []) : [];
+    rows = [];
+    for (var i = 0; i < cand.length; i++) {   // 列號備援：只收 submission_id 不同但同一列號的舊資料時，仍要求不是別筆送件
+      var cs = String(cand[i].submission_id || '').trim();
+      if (!sid || !cs || cs === sid) rows.push(cand[i]);
+    }
+  }
+  // 同一筆若有多次稽核（audit_run_id），只留最新一次
+  var latestRun = '', latestAt = '';
+  for (var j = 0; j < rows.length; j++) {
+    var run = String(rows[j].audit_run_id || '');
+    var at = String(rows[j].audited_at || rows[j].created_at || '');
+    if (run && (at > latestAt || !latestRun)) { latestRun = run; latestAt = at; }
+  }
+  if (!latestRun) return rows.slice();
+  var out = [];
+  for (var k = 0; k < rows.length; k++) { var rk = String(rows[k].audit_run_id || ''); if (!rk || rk === latestRun) out.push(rows[k]); }
+  return out;
+}
+
+function closingAuditItemV162_(o) {
+  var item = String(o.compared_item == null ? '' : o.compared_item).trim();
+  var hint = o.category != null ? o.category : (o.audit_category != null ? o.audit_category : '');
+  return {
+    item: item,
+    category: closingAuditCategoryV162_(item, hint),
+    cashierEntered: String(o.cashier_entered_value == null ? '' : o.cashier_entered_value).trim(),
+    photoRead: String(o.photo_read_value == null ? '' : o.photo_read_value).trim(),
+    posValue: String(o.pos_watch_menusifu_value == null ? '' : o.pos_watch_menusifu_value).trim(),
+    difference: String(o.difference == null ? '' : o.difference).trim(),
+    auditResult: String(o.audit_result == null ? '' : o.audit_result).trim(),
+    auditResultEn: auditI18nText_(o.audit_result_en), auditResultEs: auditI18nText_(o.audit_result_es),
+    reason: String(o.reason == null ? '' : o.reason).trim(),
+    reasonEn: auditI18nText_(o.reason_en), reasonEs: auditI18nText_(o.reason_es),
+    status: String(o.status == null ? '' : o.status).trim(),
+    auditTime: String(o.audited_at == null ? '' : o.audited_at).replace('T', ' ').slice(0, 19),
+    photoUrl: String(o.photo_url == null ? '' : o.photo_url).trim(),
+    store: String(o.store == null ? '' : o.store).trim(),
+    inspector: String(o.cashier == null ? '' : o.cashier).trim(),
+    auditId: o.audit_id
+  };
+}
+
+function closingAuditItemOutcomeV162_(it) {
+  if (it.status === '進行中') return '';
+  if (it.status === '失敗') return 'fail';
+  var r = String(it.auditResult || '').trim().toLowerCase();
+  if (!r) return '';
+  return AUDIT_OK_RESULTS_V97_.indexOf(r) >= 0 ? 'ok' : 'fail';
+}
+
+/** 一筆晚上結帳 → 稽核狀態＋6 大類分組。 */
+function closingAuditClassifyV162_(auditRows) {
+  var items = [], running = false;
+  for (var i = 0; i < (auditRows || []).length; i++) {
+    var it = closingAuditItemV162_(auditRows[i]);
+    if (it.status === '進行中') running = true;
+    items.push(it);
+  }
+  var cats = [], anyFail = false, failCount = 0, okCount = 0, firstReason = '', firstReasonEn = '', firstReasonEs = '';
+  for (var c = 0; c < CLOSING_AUDIT_CATEGORIES_V162.length; c++) {
+    var def = CLOSING_AUDIT_CATEGORIES_V162[c];
+    var g = { id: def.id, zh: def.zh, en: def.en, es: def.es, items: [], okCount: 0, failCount: 0, pendingCount: 0, outcome: 'none' };
+    for (var k = 0; k < items.length; k++) {
+      if (items[k].category !== def.id) continue;
+      g.items.push(items[k]);
+      var oc = closingAuditItemOutcomeV162_(items[k]);
+      if (oc === 'ok') { g.okCount++; okCount++; }
+      else if (oc === 'fail') {
+        g.failCount++; failCount++; anyFail = true;
+        if (!firstReason) { firstReason = items[k].reason; firstReasonEn = items[k].reasonEn; firstReasonEs = items[k].reasonEs; }
+      } else g.pendingCount++;
+    }
+    if (g.items.length) g.outcome = g.failCount ? 'fail' : (g.okCount ? 'ok' : 'pending');
+    cats.push(g);
+  }
+  var state = 'none';
+  if (items.length) state = (running && !okCount && !failCount) ? 'running' : 'legacy_done';
+  return {
+    state: state, items: items, categories: cats,
+    outcome: items.length && (okCount || failCount) ? (anyFail ? 'fail' : 'ok') : '',
+    reason: anyFail ? firstReason : '', reasonEn: anyFail ? firstReasonEn : '', reasonEs: anyFail ? firstReasonEs : '',
+    failCount: failCount, okCount: okCount
+  };
+}
+
+function closingAuditApplyV162_(rec, cls) {
+  rec.auditState = cls.state;
+  rec.audited = isTerminalAuditState_(cls.state);
+  // v197：晚上結帳稽核二分法 — 全符合 10 分 A+（綠圈），有不符 5 分 F（紅圈），未完成 null
+  if (cls.outcome === 'ok') {
+    rec.closingBinaryScore = 10;
+    rec.closingBinaryGrade = 'A+';
+    rec.auditOverall = { score: 10, scoreText: '10', maxScore: 10, maxScoreText: '10', auditResult: 'OK' };
+  } else if (cls.outcome === 'fail') {
+    rec.closingBinaryScore = 5;
+    rec.closingBinaryGrade = 'F';
+    rec.auditOverall = { score: 5, scoreText: '5', maxScore: 10, maxScoreText: '10', auditResult: '失敗' };
+  } else {
+    rec.closingBinaryScore = null;
+    rec.closingBinaryGrade = '';
+    rec.auditOverall = null;
+  }
+  rec.auditPhotoCount = cls.items.length;
+  rec.auditItemCount = cls.items.length;
+  rec.auditOutcome = cls.outcome;
+  rec.auditOutcomeReason = cls.reason;
+  rec.auditOutcomeReasonEn = cls.reasonEn;
+  rec.auditOutcomeReasonEs = cls.reasonEs;
+  rec.botVerdict = cls.outcome === 'ok' ? 'pass' : (cls.outcome === 'fail' ? 'fail' : 'none');
+  rec.botFailCount = cls.failCount;
+  rec.botPassCount = cls.okCount;
+  rec.botItemCount = cls.failCount + cls.okCount;
+  rec.closingCategories = cls.categories;
+  rec.closingAuditItems = cls.items;
+}
+
+function closingAuditSourceDeletedV162_(o) {
+  return !!(o && o.deleted_at != null && String(o.deleted_at).trim() !== '');
+}
+
+function readClosingAuditListV162_(store, startDate, endDate) {
+  var start = parseSheetDateYmd_(startDate);
+  var end = parseSheetDateYmd_(endDate) || start;
+  if (!start) return [];
+  if (end < start) { var tmp = start; start = end; end = tmp; }
+  var src = closingAuditSourceRowsV162_();
+  var pack = closingAuditResultsBySidV162_();
+  var storeKey = resolveListStoreKey_(store);
+  var storeObj = null;
+  if (storeKey && storeKey !== 'all' && storeKey !== '全部門市') {
+    storeObj = findStore_(storeKey);
+    if (!storeObj) storeObj = { id: storeKey, shortName: storeKey, name: storeKey };
+  }
+  var out = [];
+  for (var i = 0; i < src.length; i++) {
+    var s = src[i];
+    if (closingAuditIsTestRowV162_(s) || closingAuditSourceDeletedV162_(s)) continue;
+    var ymd = parseSheetDateYmd_(closingAuditFieldV162_(s, ['check_date', '日期', 'date_key']));
+    if (!ymd || ymd < start || ymd > end) continue;
+    var storeVal = closingAuditFieldV162_(s, ['store_name', '店名']);
+    if (storeObj && !auditStoreMatches_(storeObj, storeVal)) continue;
+    var rowNo = parseInt(s.row_no, 10) || parseInt(s.sheet_row, 10) || 0;
+    var submitted = closingAuditFieldV162_(s, ['submitted_at', '送出時間']);
+    var over = closingAuditFieldV162_(s, ['cash_over_short', '現金溢短']);
+    var tm = submitted.match(/(\d{1,2}:\d{2})(?::\d{2})?/);
+    var trid = s.totals_report_id;
+    var rec = {
+      checkKind: CLOSING_AUDIT_KIND_V162,
+      groupLabel: CLOSING_AUDIT_NAME_V162,
+      sheetRow: rowNo,
+      submissionId: String(s.submission_id || ''),
+      totalsReportId: (trid == null || trid === '') ? null : (parseInt(trid, 10) || null),
+      appVersion: String(s.app_version || ''),
+      storage: 'postgres',
+      date: ymd,
+      store: storeVal,
+      inspector: closingAuditFieldV162_(s, ['inspector', '檢查人']),
+      checkTime: tm ? tm[1] : '',
+      submitted: submitted,
+      reportKey: makeAuditReportKey_(rowNo, submitted),
+      anomalyCount: over && over !== '0' && over !== '0.00' && over !== '待補' ? 1 : 0,
+      anomalies: over ? ('現金溢短：' + over) : '',
+      triggerAudit: true
+    };
+    closingAuditApplyV162_(rec, closingAuditClassifyV162_(closingAuditRowsForV162_(s, pack)));
+    out.push(rec);
+  }
+  out.sort(compareAuditListNewestFirst_);
+  return out;
+}
+
+function getClosingAuditListV162(token, store, startDate, endDate) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
+  var session = loadSession_(token);
+  if (!session) return fail_('NO_SESSION');
+  var denied = denyUnlessHomeItem_(session, 'restaurant_audit');
+  if (denied) return denied;
+  denied = denyUnlessClosingAuditV163_(token, session);   // v163：002-16 權重 999
+  if (denied) return denied;
+  denied = denyUnlessSupervisorAuditType_(session, 'evening');   // 和「關店前檢查」（同一來源 nightly_closing）相同的可看類型規則
+  if (denied) return denied;
+  try {
+    return { ok: true, results: readClosingAuditListV162_(store, startDate, endDate), tab: 'postgres', storage: 'postgres', missingAuditTab: false,
+      categories: CLOSING_AUDIT_CATEGORIES_V162 };
+  } catch (err) {
+    Logger.log('getClosingAuditListV162 error: %s', errMsg_(err));
+    if (/DAILY_DB_/.test(errMsg_(err))) return fail_('DAILY_DB_READ_UNAVAILABLE');
+    return fail_('SERVER_ERROR', errMsg_(err));
+  }
+}
+
+function closingAuditFindSourceV162_(parsed) {
+  var src = closingAuditSourceRowsV162_();
+  var fallback = null;
+  for (var i = 0; i < src.length; i++) {
+    var s = src[i];
+    if (closingAuditIsTestRowV162_(s) || closingAuditSourceDeletedV162_(s)) continue;
+    var rowNo = parseInt(s.row_no, 10) || parseInt(s.sheet_row, 10) || 0;
+    var submitted = closingAuditFieldV162_(s, ['submitted_at', '送出時間']);
+    if (parsed.row && rowNo === parsed.row) {
+      if (!parsed.submitted || submittedTimeMatches_(submitted, parsed.submitted) || submitted === parsed.submitted) return s;
+      if (!fallback) fallback = s;
+    }
+  }
+  if (fallback && !parsed.submitted) return fallback;
+  if (parsed.submitted) {
+    for (var j = 0; j < src.length; j++) {
+      var t = src[j];
+      if (closingAuditIsTestRowV162_(t) || closingAuditSourceDeletedV162_(t)) continue;
+      if (submittedTimeMatches_(closingAuditFieldV162_(t, ['submitted_at', '送出時間']), parsed.submitted)) return t;
+    }
+  }
+  return fallback;
+}
+
+function closingAuditStoreIdV162_(storeName) {
+  var st = null;
+  try { st = findStore_(storeName); } catch (e) { st = null; }
+  if (st && st.id) return st.id;
+  var s = String(storeName || '').toLowerCase();
+  if (/plano|1505/.test(s)) return 'plano';
+  if (/lewisville|2505/.test(s)) return 'lewisville';
+  if (/fort\s*worth|3840/.test(s)) return 'fortworth';
+  return s;
+}
+
+function buildClosingAuditPayloadV162_(src, reportKey, hookKey) {
+  var storeName = closingAuditFieldV162_(src, ['store_name', '店名']);
+  var sid = closingAuditStoreIdV162_(storeName);
+  var rowNo = parseInt(src.row_no, 10) || parseInt(src.sheet_row, 10) || 0;
+  var body = {
+    type: 'audit_request',
+    check_type: 'nightly_closing',
+    check_name: CLOSING_AUDIT_NAME_V162,
+    sheet: 'nightly_closing',
+    store: sid,
+    store_id: sid,
+    store_name: storeName,
+    business_date: parseSheetDateYmd_(closingAuditFieldV162_(src, ['check_date', '日期', 'date_key'])) || '',
+    submission_id: String(src.submission_id || ''),
+    row: rowNo,
+    row_no: rowNo,
+    submitted_at: closingAuditFieldV162_(src, ['submitted_at', '送出時間']),
+    cashier: closingAuditFieldV162_(src, ['inspector', '檢查人']),
+    app_version: String(src.app_version || ''),
+    storage: 'postgres',
+    results_table: 'closing_cash_audit_results',
+    results_read: '/audit/cash_list',
+    manual: true,
+    reportKey: reportKey,
+    key: hookKey
+  };
+  if (src.totals_report_id != null && String(src.totals_report_id).trim() !== '') body.totals_report_id = parseInt(src.totals_report_id, 10) || src.totals_report_id;
+  return body;
+}
+
+/** 手動觸發「晚上結帳稽核」。已有結果 → 直接回結果；10 分鐘內同一筆不重送。 */
+function triggerClosingAuditV162_(session, parsed) {
+  var denied = denyUnlessHomeItem_(session, 'restaurant_audit');
+  if (denied) return denied;
+  denied = denyUnlessSupervisorAuditType_(session, 'evening');
+  if (denied) return denied;
+  var src;
+  try { src = closingAuditFindSourceV162_(parsed); } catch (e) { return fail_('DAILY_DB_READ_UNAVAILABLE'); }
+  if (!src) return { ok: false, reason: '找不到對應的晚上結帳紀錄' };
+  var bound = '';
+  try { bound = dcReqTest_() ? '' : v158BoundStoreId_(session); } catch (eB) { bound = ''; }
+  if (bound && closingAuditStoreIdV162_(closingAuditFieldV162_(src, ['store_name', '店名'])) !== bound) return fail_('FORBIDDEN', '只能稽核自己綁定的店');
+  var cls = null;
+  try { cls = closingAuditClassifyV162_(closingAuditRowsForV162_(src, closingAuditResultsBySidV162_())); } catch (eR) { cls = null; }
+  if (cls && cls.state !== 'none') {
+    return { ok: true, triggered: false, running: cls.state === 'running', state: cls.state, auditOutcome: cls.outcome,
+      auditOutcomeReason: cls.reason, auditOutcomeReasonEn: cls.reasonEn, auditOutcomeReasonEs: cls.reasonEs,
+      overall: null, photos: [], photoCount: cls.items.length, itemCount: cls.items.length,
+      closingCategories: cls.categories, closingAuditItems: cls.items, reportKey: parsed.reportKey };
+  }
+  try {
+    var url = getProp_(AUDIT_BOT_WEBHOOK_URL_PROP);
+    if (!url) return { ok: false, reason: 'webhook 未設定' };
+    var hookKey = getProp_(AUDIT_BOT_WEBHOOK_KEY_PROP);
+    var reportKey = parsed.reportKey;
+    var cache = null;
+    try { cache = CacheService.getScriptCache(); } catch (e0) { cache = null; }
+    var ck = auditTriggerCacheKey_(reportKey, CLOSING_AUDIT_KIND_V162);
+    if (cache) { try { if (cache.get(ck)) return { ok: true, triggered: false, cooldown: true, reportKey: reportKey }; } catch (e1) {} }
+    var body = buildClosingAuditPayloadV162_(src, reportKey, hookKey);
+    var resp = UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json',
+      headers: { 'Authorization': 'Bearer ' + hookKey, 'Accept': 'application/json' }, payload: JSON.stringify(body), muteHttpExceptions: true });
+    var code = resp.getResponseCode();
+    if (code < 200 || code >= 300) return { ok: false, reason: 'webhook 回應 ' + code, reportKey: reportKey };
+    if (cache) { try { cache.put(ck, '1', AUDIT_TRIGGER_COOLDOWN_SECONDS); } catch (e2) {} }
+    return { ok: true, triggered: true, reportKey: reportKey, row: body.row };
+  } catch (err) {
+    Logger.log('triggerClosingAuditV162_ error: %s', errMsg_(err));
+    return { ok: false, reason: errMsg_(err) };
+  }
+}
+
+function closingAuditStatusV162_(parsed) {
+  var src = closingAuditFindSourceV162_(parsed);
+  var cls = closingAuditClassifyV162_(src ? closingAuditRowsForV162_(src, closingAuditResultsBySidV162_()) : []);
+  return { state: cls.state, overall: null, photos: [], photoCount: cls.items.length, itemCount: cls.items.length,
+    auditOutcome: cls.outcome, auditOutcomeReason: cls.reason, auditOutcomeReasonEn: cls.reasonEn, auditOutcomeReasonEs: cls.reasonEs,
+    closingCategories: cls.categories, closingAuditItems: cls.items };
+}
+// ===================== end v162 晚上結帳稽核 =====================
+
+// ===================== v165（Todd 2026-12-20 12:06 CST 電話）：會議秘書 — 刪除按鈕、音檔／逐字稿只給權重 999 =====================
+// 權重：只用伺服器端工作階段裡的 dc_accounts.role_weight（session.acctWeight，登入時 /auth/lookup 帶回）。不信任前端傳來的權重，不看角色名稱。
+// 刪除：不刪 Postgres 列、不動 meeting_segments、不刪 Google Drive 音檔或 Google 文件；只在 meetings.app_json 寫 deleted_v165='1'（經既有 /meetings/upsert mode:'update'）。
+//   Mac 讀 /meetings/get、/meetings/list 時會把 app_json 的鍵攤平回傳，所以不用改 Mac server.py。Mac 之後改 status（完成）也不會讓它重新出現。
+function meetingIsOwnerWeightV165_(session) {
+  return !!session && typeof session.acctWeight === 'number' && session.acctWeight === 999;
+}
+function meetingDeletedV165_(rec) {
+  var v = rec && rec.deleted_v165;
+  return v === true || v === 1 || /^(1|true|yes)$/i.test(String(v == null ? '' : v).trim());
+}
+/** 非 999：拿掉音檔／逐字稿網址與逐字稿內容（hasAudioSaved、parts 數量、狀態照舊，錄音與處理流程不受影響）。 */
+function meetingRestrictOwnerMediaV165_(out, session) {
+  if (!out || meetingIsOwnerWeightV165_(session)) return out;
+  out.audioUrl = '';
+  out.transcriptUrl = '';
+  out.summaryUrl = '';   // v168：非 999 不回外部會議紀錄文件網址（結構化 out.summary 與 pdfUrl 照常保留）
+  if (Object.prototype.hasOwnProperty.call(out, 'transcript')) out.transcript = '';
+  if (Object.prototype.hasOwnProperty.call(out, 'captionTxtUrl')) out.captionTxtUrl = '';
+  if (Array.isArray(out.parts)) out.parts = out.parts.map(function (g) { var c = {}; Object.keys(g || {}).forEach(function (k) { if (k !== 'url') c[k] = g[k]; }); return c; });
+  return out;
+}
+/** 非 999：分段逐字稿只留段號與狀態，不回文字、摘要、文件網址。 */
+function meetingRestrictSegmentsV165_(rows, session) {
+  if (!Array.isArray(rows) || meetingIsOwnerWeightV165_(session)) return rows;
+  return rows.map(function (g) {
+    var c = {};
+    Object.keys(g || {}).forEach(function (k) { if (k !== 'text' && k !== 'summary' && k !== 'docUrl' && k !== 'doc_url' && k !== 'audioUrl' && k !== 'audio_url') c[k] = g[k]; });
+    return c;
+  });
+}
+/**
+ * 刪除一筆會議紀錄（只有權重 999）。token 由伺服器驗證；meetingId 以外的前端欄位不採用。
+ * 成功 {ok:true, deleted:true, meetingId, already?, driveUntouched:true}
+ */
+function deleteMeetingRecordV165(token, meetingId) {
+  var session = loadSession_(token);
+  if (!session) return meetingFail_('NO_SESSION');
+  if (!meetingIsOwnerWeightV165_(session)) return meetingFail_('FORBIDDEN', '權限不足（僅限權重 999）');
+  var id = String(meetingId || '').trim();
+  if (!id) return meetingFail_('BAD_REQUEST', '缺少會議編號');
+  try {
+    return meetingWithLock_(function () {
+      // v169（Todd 2026-12-20 電話：刪除會議紀錄很慢）：正常情況只打 1 次 Mac /meetings/upsert（原本 get → upsert → get 共 3 次）。
+      //   Mac mode:'update' 用 UPDATE … WHERE id = … RETURNING m.id：這筆不存在 → HTTP 404 {ok:false, error:'NOT_FOUND'}（不會新增任何列）；
+      //   寫入成功 → HTTP 200 {ok:true, updated:true, fields:[…]}，deleted_* 以 app_json || 合併寫入（不動其他欄位、不動 Drive）。
+      //   meetingMacDbCall_ 只在 2xx 且 body.ok 時回 {ok:true, body}，所以 upsert 成功本身就是「這筆存在且已寫入」的確認，不必再 get 重查。
+      var fields = { deleted_v165: '1', deleted_by_v165: String(session.account_id || ''), deleted_at_v165: chicagoNowParts_().datetime, deleted_app_v165: APP_VERSION };
+      var w = meetingMacDbCall_('/meetings/upsert', { meeting_id: id, mode: 'update', fields: fields });
+      if (!w.ok) {
+        var werr = String(w.error || '');
+        if (/^HTTP_404(:|$)/.test(werr) && /NOT_FOUND/.test(werr)) return meetingFail_('NOT_FOUND', '找不到這筆會議紀錄，沒有刪除任何資料');
+        if (/^HTTP_400(:|$)/.test(werr) && /BAD_MEETING_ID/.test(werr)) return meetingFail_('NOT_FOUND', '找不到這筆會議紀錄，沒有刪除任何資料');
+        throw meetingDbErr_(w);
+      }
+      var wb = w.body || {};
+      if (wb.found === false) return meetingFail_('NOT_FOUND', '找不到這筆會議紀錄，沒有刪除任何資料');
+      if (wb.updated === false) {   // v169：只有 Mac 明確回「沒有更新」才退回舊的重查確認（正常不會發生）
+        var chk = meetingMacDbCall_('/meetings/get', { meeting_id: id });
+        if (!chk.ok) throw meetingDbErr_(chk);
+        if (!chk.body.found || !chk.body.meeting) return meetingFail_('NOT_FOUND', '找不到這筆會議紀錄，沒有刪除任何資料');
+        if (!meetingDeletedV165_(meetingDbRecFrom_(chk.body.meeting))) return meetingFail_('DELETE_NOT_CONFIRMED', '刪除沒有完成，請重新整理後再確認');
+      }
+      Logger.log('meeting %s deleted from list by weight 999 (v169, 1 Mac call; Drive files untouched)', id);
+      return { ok: true, deleted: true, meetingId: id, driveUntouched: true };
+    }, MEETING_LOCK_RESULT_WAIT_MS);
+  } catch (err) {
+    if (meetingIsBusy_(err)) return meetingFail_('BUSY');
+    if (err && err.meetingDb) return meetingFail_('SERVER_ERROR', 'DB_UNAVAILABLE');
+    Logger.log('deleteMeetingRecordV165 error: %s', errMsg_(err));
+    return meetingFail_('SERVER_ERROR', errMsg_(err));
+  }
+}
+// ===================== end v165 =====================
+
+// ===== v167c（Todd 2026-12-20 13:47 CST 電話）：會議秘書／會議紀錄加上部門限制 =====
+//   依據 dc_accounts.department（登入時 Mac /auth/lookup 帶回，存進 session.department），不寫死帳號名稱或角色名。
+//   部門值：front＝前台、back＝後台／後廚；''（空白）／all／both／admin／multiple＝不限部門。
+//   dc_accounts.role_weight 999（老闆）一律不限部門。
+//   有綁定部門的帳號（例如前台主管、後廚主管；前台經理 Sandy department=front、後廚經理 Orlando department=back 也一樣）：
+//     只能看到「自己部門」的會議；若帳號同時綁定單一店（v158），也只能看到「自己店」的會議（含店別為「全部店」但部門相同的會議）。
+//   會議的部門：建立時寫進 Postgres meetings.app_json.department（Mac 讀 /meetings/get、/meetings/list 時會把 app_json 攤平回傳，不用改 Mac）。
+//   舊會議沒有 app_json.department → 用建立者（creator_account）目前在 dc_accounts 的部門（經 /auth/lookup，快取 5 分鐘）；
+//     建立者不限部門、建立者不明或查不到 → 視為「沒有部門」，有綁定部門的帳號看不到（fail-closed）。
+var MEETING_DEPT_UNRESTRICTED_V167_ = { '': 1, all: 1, both: 1, admin: 1, multiple: 1 };
+var MEETING_DEPT_LABELS_V167_ = { front: '前台', back: '後廚' };
+var meetingDeptMemoV167_ = {};
+function meetingDeptNormV167_(v) {
+  var d = String(v == null ? '' : v).trim().toLowerCase();
+  if (MEETING_DEPT_UNRESTRICTED_V167_[d]) return '';
+  if (d === 'front' || d === 'back') return d;
+  if (typeof v188ParseDeptSpec_ === 'function') {
+    var p = v188ParseDeptSpec_(d);
+    if (p && p.restricted && !p.unknown && p.sections.length) {
+      var hasFront = p.sections.indexOf('前台') >= 0;
+      var hasBack = p.sections.some(function (k) { return k !== '前台'; });
+      if (hasFront && !hasBack) return 'front';
+      if (hasBack && !hasFront) return 'back';
+    }
+  }
+  return d;
+}
+/** 查某個帳號目前的 dc_accounts.department。回 { ok:true, dept } 或 { ok:false }（查不到）。 */
+function meetingAcctDeptLookupV167_(accountId) {
+  var id = String(accountId || '').trim();
+  if (!id) return { ok: false };
+  if (Object.prototype.hasOwnProperty.call(meetingDeptMemoV167_, id)) return meetingDeptMemoV167_[id];
+  var key = 'v167_acct_dept_' + id, cache = null;
+  try { cache = CacheService.getScriptCache(); var hit = cache.get(key); if (hit) { var o = JSON.parse(hit); meetingDeptMemoV167_[id] = o; return o; } } catch (eC) {}
+  var out = { ok: false };
+  try {
+    var r = loginMacCall_('/auth/lookup', { account_id: id }, null);
+    if (r && r.ok && r.body && r.body.found && r.body.account) {
+      var a = r.body.account;
+      var w = permAcctWeightV110_(a.role_weight);
+      out = { ok: true, dept: (w === 999 ? '' : meetingDeptNormV167_(a.department)), raw: String(a.department == null ? '' : a.department) };
+      try { if (cache) cache.put(key, JSON.stringify(out), 300); } catch (eP) {}
+    } else if (r && r.ok && r.body && r.body.found === false) {
+      out = { ok: true, dept: '', missing: true };   // 帳號已不存在 → 部門不明
+    }
+  } catch (e) { out = { ok: false }; }
+  if (out.ok) meetingDeptMemoV167_[id] = out;
+  return out;
+}
+/** 登入者綁定的部門：'' ＝不限部門。session 沒有 department（部署前建立的舊工作階段）→ 用帳號 id 查 dc_accounts。 */
+function meetingSessionDeptV167_(session) {
+  if (!session) return '';
+  if (typeof session.acctWeight === 'number' && session.acctWeight === 999) return '';
+  if (session.acctWeight == null && sessionRoleV54_(session) === 'owner') return '';
+  if (Object.prototype.hasOwnProperty.call(session, 'department') && session.department !== undefined && session.department !== null) return meetingDeptNormV167_(session.department);
+  var lk = meetingAcctDeptLookupV167_(session.account_id);
+  if (lk.ok) return lk.dept;
+  return '__unknown__';   // 查不到登入者部門 → 什麼會議都看不到（fail-closed）
+}
+function meetingSessionDeptBoundV167_(session) { return !!meetingSessionDeptV167_(session); }
+/** 這筆會議的部門：'' ＝沒有部門（不限部門的人開的或不明）。 */
+function meetingRecDeptV167_(rec) {
+  if (!rec) return '';
+  var tagged = rec.department;
+  if (tagged !== undefined && tagged !== null && String(tagged).trim() !== '') return meetingDeptNormV167_(tagged);
+  var creator = String(rec.creator_account || '').trim();
+  if (!creator) return '';
+  var lk = meetingAcctDeptLookupV167_(creator);
+  return lk.ok ? lk.dept : '';
+}
+function meetingStoreKeyV167_(v) {
+  var raw = String(v == null ? '' : v).trim();
+  if (!raw) return '';
+  var st = null;
+  try { st = findStore_(raw); } catch (e) { st = null; }
+  return st ? st.id : raw.toLowerCase();
+}
+/** 部門＋店別：不限部門 → true；綁定部門 → 會議部門相同，且（帳號綁定單店時）會議是自己店或「全部店」。 */
+function meetingCanSeeDeptV167_(session, rec, req) {
+  var mine = meetingSessionDeptV167_(session);
+  if (!mine) return true;
+  if (mine === '__unknown__') return false;
+  if (meetingRecDeptV167_(rec) !== mine) return false;
+  var bound = '';
+  try { bound = (req && meetingReqIsTest_(req)) ? '' : v158BoundStoreId_(session); } catch (e) { bound = ''; }
+  if (bound) {
+    var sid = String((rec && rec.store_id) || '').trim();
+    if (sid !== MEETING_STORE_ALL && meetingStoreKeyV167_(sid) !== meetingStoreKeyV167_(bound)) return false;
+  }
+  return true;
+}
+/** 建立會議時要存的部門。 */
+function meetingCreateDeptV167_(session, req) {
+  var mine = meetingSessionDeptV167_(session);
+  if (mine === '__unknown__') return '';
+  if (mine) return mine;
+  var want = meetingDeptNormV167_(req && (req.department != null ? req.department : req.dept));
+  return want;
+}
+function meetingDeptOptionsV167_() {
+  return [{ id: 'front', name: '前台' }, { id: 'back', name: '後廚' }];
+}
+// ===== end v167c =====
+
+// ===== v170（Todd 2026-12-20 電話）：排班系統第一版（002-17）=====
+//   權限：function_permissions 002-17（supervisor_range 500-599 → 後廚主管 550、前台主管 580；經理／老闆照 weight），
+//         用 permCodeAllowsV110_ ＋ permHiddenV146_，不寫死角色名或帳號。
+//   店別：dc_accounts.store_id 綁定單店（!= multiple）→ 只能看／改自己店（v158BoundStoreId_）。
+//   部門：dc_accounts.department 為 front／back → 只能看／改自己部門（meetingSessionDeptV167_，999 不限）。
+//   建議人數：只有 dc_accounts.role_weight >= 800 可以調整。
+//   資料：Mac Postgres wuweidin.staffing_rules／shift_schedules（經 Mac /schedule/*）。
+var SCHEDULE_PAGE_V170 = 'shift_scheduling';
+var SCHEDULE_RULES_MIN_WEIGHT_V170 = 999;   // v173：僅 Owner（role_weight >= 999）可調整建議人數
+var SCHEDULE_DEPTS_V170 = ['front', 'back'];
+
+function scheduleAllowedV170_(session) {
+  if (!session) return false;
+  if (!permLoadedV110_(session)) return false;   // 權重表讀不到 → 不開（不退回角色名單）
+  if (permHiddenV146_(session, SCHEDULE_PAGE_V170)) return false;
+  return permCodeAllowsV110_(session, SCHEDULE_PAGE_V170);
+}
+
+function scheduleGateV170_(token) {
+  var session = loadSession_(token);
+  if (!session) return { err: fail_('NO_SESSION') };
+  if (!roleMayLoginV54_(sessionRoleV54_(session))) return { err: fail_('ROLE_LOGIN_DISABLED') };
+  try { permEnsureV110_(token, session); } catch (e) {}
+  if (!scheduleAllowedV170_(session)) return { err: fail_('FORBIDDEN', '無權使用排班系統') };
+  return { session: session };
+}
+
+function scheduleDeptLockV170_(session) {
+  var d = '';
+  try { d = meetingSessionDeptV167_(session); } catch (e) { d = '__unknown__'; }
+  return d || '';
+}
+
+function scheduleCanEditRulesV170_(session) {
+  return !!(session && typeof session.acctWeight === 'number' && session.acctWeight >= SCHEDULE_RULES_MIN_WEIGHT_V170);
+}
+
+/** 決定這次請求的店別與部門（套用鎖定）。回 { err } 或 { storeId, department, storeLocked, deptLocked }。 */
+function scheduleScopeV170_(session, p, needDept) {
+  p = p || {};
+  var bound = '';
+  try { bound = dcReqTest_() ? '' : v158BoundStoreId_(session); } catch (e) { bound = ''; }
+  var storeId = '';
+  if (bound) {
+    storeId = bound;
+  } else {
+    var raw = String(p.storeId || p.store_id || p.store || '').trim();
+    var st = null;
+    if (raw) { try { st = findStore_(raw); } catch (e2) { st = null; } }
+    if (raw && !st) return { err: fail_('BAD_STORE', '店別不對') };
+    storeId = st ? st.id : '';
+    if (!storeId) {
+      var open = v155PublicOpenStores_();
+      storeId = open.length ? open[0].id : '';
+    }
+  }
+  var openIds = v155PublicOpenStores_().map(function (s) { return s.id; });
+  if (!storeId || openIds.indexOf(storeId) < 0) return { err: fail_('STORE_NOT_OPEN', '這家店尚未營業') };
+  var lock = scheduleDeptLockV170_(session);
+  if (lock === '__unknown__') return { err: fail_('FORBIDDEN', '無法確認帳號部門') };
+  if (lock && SCHEDULE_DEPTS_V170.indexOf(lock) < 0) return { err: fail_('FORBIDDEN', '帳號部門不支援排班') };
+  var want = String(p.department || '').trim().toLowerCase();
+  var dept;
+  if (lock) dept = lock;
+  else dept = (SCHEDULE_DEPTS_V170.indexOf(want) >= 0) ? want : (needDept ? '' : 'front');
+  if (needDept && !dept) return { err: fail_('BAD_DEPARTMENT', '請選擇前台或後廚') };
+  if (!lock && want && SCHEDULE_DEPTS_V170.indexOf(want) < 0) return { err: fail_('BAD_DEPARTMENT', '部門不對') };
+  return { storeId: storeId, department: dept, storeLocked: !!bound, deptLocked: lock || '' };
+}
+
+function scheduleMacV170_(path, body) {
+  var r = loginMacCall_(path, body);
+  if (!r || !r.ok) {
+    var se = r && r.serverError ? String(r.serverError) : '';
+    if (se === 'STORE_NOT_OPEN') return fail_('STORE_NOT_OPEN', '這家店尚未營業');
+    if (se) return fail_(se, '排班資料處理失敗（' + se + '）');
+    return fail_('MAC_UNREACHABLE', '目前連不上排班資料庫，請稍後再試');
+  }
+  return r.body;
+}
+
+function scheduleMetaV170_(session, scope, out) {
+  out.department = scope.department;
+  out.storeLocked = scope.storeLocked;
+  out.departmentLocked = scope.deptLocked;
+  out.canEditRules = scheduleCanEditRulesV170_(session);
+  out.roleWeight = (session && typeof session.acctWeight === 'number') ? session.acctWeight : 0;
+  out.departments = [{ id: 'front', name: '前台' }, { id: 'back', name: '後廚' }];
+  return out;
+}
+
+function getScheduleWeekV170(token, p) {
+  try {
+    var g = scheduleGateV170_(token);
+    if (g.err) return g.err;
+    var sc = scheduleScopeV170_(g.session, p, false);
+    if (sc.err) return sc.err;
+    var body = scheduleMacV170_('/schedule/week', { store_id: sc.storeId, week_start: String((p && (p.weekStart || p.week_start)) || ''), department: sc.department });
+    if (!body || body.ok !== true) return body;
+    return scheduleMetaV170_(g.session, sc, body);
+  } catch (err) {
+    return fail_('SERVER_ERROR', errMsg_(err));
+  }
+}
+
+function saveScheduleWeekV170(token, p) {
+  try {
+    var g = scheduleGateV170_(token);
+    if (g.err) return g.err;
+    p = p || {};
+    var sc = scheduleScopeV170_(g.session, p, true);
+    if (sc.err) return sc.err;
+    if (!Array.isArray(p.rows)) return fail_('BAD_ROWS', '班表格式不對');
+    var saveMode = String(p.saveMode || p.save_mode || 'final').trim().toLowerCase();
+    if (saveMode !== 'draft' && saveMode !== 'final') saveMode = 'final';
+    var body = scheduleMacV170_('/schedule/save', { store_id: sc.storeId, week_start: String(p.weekStart || p.week_start || ''), department: sc.department,
+      rows: p.rows, save_mode: saveMode, updated_by: String(g.session.account_id || '') });
+    if (!body || body.ok !== true) return body;
+    return scheduleMetaV170_(g.session, sc, body);
+  } catch (err) {
+    return fail_('SERVER_ERROR', errMsg_(err));
+  }
+}
+
+function copyLastWeekScheduleV170(token, p) {
+  try {
+    var g = scheduleGateV170_(token);
+    if (g.err) return g.err;
+    p = p || {};
+    var sc = scheduleScopeV170_(g.session, p, true);
+    if (sc.err) return sc.err;
+    var body = scheduleMacV170_('/schedule/copy-last-week', { store_id: sc.storeId, target_week_start: String(p.weekStart || p.targetWeekStart || p.week_start || ''),
+      department: sc.department, updated_by: String(g.session.account_id || '') });
+    if (!body || body.ok !== true) return body;
+    return scheduleMetaV170_(g.session, sc, body);
+  } catch (err) {
+    return fail_('SERVER_ERROR', errMsg_(err));
+  }
+}
+
+function saveStaffingRulesV170(token, p) {
+  try {
+    var g = scheduleGateV170_(token);
+    if (g.err) return g.err;
+    if (!scheduleCanEditRulesV170_(g.session)) return fail_('FORBIDDEN', '只有 Owner 可以調整建議人數');
+    p = p || {};
+    var sc = scheduleScopeV170_(g.session, p, true);
+    if (sc.err) return sc.err;
+    if (!Array.isArray(p.rules) || !p.rules.length) return fail_('BAD_RULES', '建議人數格式不對');
+    var req = { store_id: sc.storeId, department: sc.department, rules: p.rules, updated_by: String(g.session.account_id || ''), role_weight: (g.session && typeof g.session.acctWeight === 'number') ? g.session.acctWeight : 0 };
+    if (p.ruleVersion) req.rule_version = String(p.ruleVersion);
+    var body = scheduleMacV170_('/schedule/rules/save', req);
+    if (!body || body.ok !== true) return body;
+    return scheduleMetaV170_(g.session, sc, body);
+  } catch (err) {
+    return fail_('SERVER_ERROR', errMsg_(err));
+  }
+}
+
+// 任務指定的名稱（結尾底線，不能從網頁直接呼叫；dcApiMethods_ 用上面不帶底線的公開函式）
+function getScheduleWeekV170_(token, p) { return getScheduleWeekV170(token, p); }
+function saveScheduleWeekV170_(token, p) { return saveScheduleWeekV170(token, p); }
+function copyLastWeekScheduleV170_(token, p) { return copyLastWeekScheduleV170(token, p); }
+function saveStaffingRulesV170_(token, p) { return saveStaffingRulesV170(token, p); }
+// ===== end v170 排班系統 =====
+
+// ===================== v189（Todd 2026-12-22 18:0x–18:11 CST 電話）：員工全欄位編輯、Totals Report History、補刷卡名單部門過濾加強 =====================
+// 不寫死帳號名稱或角色名：權限只用 function_permissions（permCodeAllowsV110_）、dc_accounts.role_weight（session.acctWeight）、dc_accounts.store_id。
+
+/** v189：把 /checkin/employees 的完整資料（性別、生日、到職日、需要打卡）併進員工名單管理的列，讓「編輯員工」能像「新增員工」一樣列出全部欄位。 */
+function v189EmployeeDetailsMap_() {
+  var map = {};
+  try {
+    var data = empMasterReadAll_();
+    var values = data.values || [];
+    var head = (values[0] || []).map(function (h) { return String(h == null ? '' : h).trim(); });
+    var ix = {};
+    head.forEach(function (h, i) { if (!(h in ix)) ix[h] = i; });
+    for (var r = 1; r < values.length; r++) {
+      var row = values[r];
+      if (!row) continue;
+      var g = function (h) { return (h in ix) ? String(row[ix[h]] == null ? '' : row[ix[h]]).trim() : ''; };
+      var id = g('Employee ID');
+      if (!id) continue;
+      map[r + 1 + '|' + id] = { gender: g('Gender'), dob: g('Date of Birth'), startDate: g('Start Date'),
+        checkinRequired: g('Check-in Required').toUpperCase(), lang: g('Language') || g('Lang') || '', langKnown: ('Language' in ix) || ('Lang' in ix), location: g('Location'), firstName: g('First Name'), lastName: g('Last Name'), store: g('Store'), section: g('Section'), title: g('Title'), nickname: g('Nickname') };
+    }
+  } catch (e) { map = {}; }
+  return map;
+}
+/** 生日：資料庫 'MM/DD/YYYY'／'MM/DD（年份待補）'／'待補' → { iso:'YYYY-MM-DD'|'', md:'MM/DD'|'', raw } */
+function v189DobParse_(raw) {
+  var s = String(raw == null ? '' : raw).trim();
+  var m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (m) return { iso: m[3] + '-' + empMasterPad_(Number(m[1]), 2) + '-' + empMasterPad_(Number(m[2]), 2), md: '', raw: s };
+  var m2 = s.match(/^(\d{1,2})\/(\d{1,2})/);
+  if (m2) return { iso: '', md: empMasterPad_(Number(m2[1]), 2) + '/' + empMasterPad_(Number(m2[2]), 2), raw: s };
+  var m3 = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (m3) return { iso: s, md: '', raw: s };
+  return { iso: '', md: '', raw: s };
+}
+
+/**
+ * v189：編輯員工（全部欄位，只有工號不能改）。
+ * p = { storeId, rowNo, employeeId, store?, firstName, lastName, nickname, gender, dob, startDate, section, title, lang, checkinRequired }
+ * 工號：前端送來的 employeeId 只用來核對（和資料庫該列不符 → 拒絕）；newEmployeeId／empId 等任何想改工號的欄位一律拒絕。
+ */
+function updateEmployeeFullV189(token, p) {
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    if (!v119EmpListAllowed_(session)) return fail_('FORBIDDEN', '無權使用此功能');
+    { var ro = v186ReadOnlyDeny_(session); if (ro) return ro; }
+    p = p || {};
+    var rowNo = Number(p.rowNo);
+    if (!(rowNo >= 2) || Math.floor(rowNo) !== rowNo) return fail_('BAD_REQUEST', '員工列號不對');
+    var empId = punchSanitizeText_(p.employeeId, 40);
+    if (!empId) return fail_('BAD_REQUEST', '缺少工號');
+    var idKeys = ['newEmployeeId', 'newEmpId', 'empId', 'employee_id', 'changedEmployeeId'];
+    for (var k = 0; k < idKeys.length; k++) {
+      if (Object.prototype.hasOwnProperty.call(p, idKeys[k]) && String(p[idKeys[k]] == null ? '' : p[idKeys[k]]).trim() !== empId) return fail_('BAD_REQUEST', '工號不能修改，沒有儲存');
+    }
+    var first = punchSanitizeText_(p.firstName, 40), last = punchSanitizeText_(p.lastName, 60);
+    if (!first || !last) return fail_('BAD_REQUEST', '請輸入名和姓');
+    var today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+    var dobIn = String(p.dob == null ? '' : p.dob).trim(), dobVal;
+    if (/^\d{2}\/\d{2}$/.test(dobIn)) dobVal = dobIn + '（年份待補）';   // 原本只有月日：沒改就保留原樣
+    else { var dd = v131Dob_(dobIn, Number(today.slice(0, 4))); if (dd.error) return fail_('BAD_REQUEST', dd.error); dobVal = dd.value; }
+    var start = String(p.startDate == null ? '' : p.startDate).trim();
+    if (start && !/^\d{4}-\d{2}-\d{2}$/.test(start) && start !== EMP_MASTER_UNKNOWN) return fail_('BAD_REQUEST', '到職日格式不對');
+    var gender = empMasterGender_(p.gender);
+    var required = String(p.checkinRequired == null ? '' : p.checkinRequired).trim().toUpperCase();
+    if (required && required !== 'Y' && required !== 'N') return fail_('BAD_REQUEST', '需要打卡只能選「是」或「否」');
+    var lang = String(p.lang == null ? '' : p.lang).trim().toLowerCase();
+    if (lang && ['zh', 'en', 'es'].indexOf(lang) < 0) return fail_('BAD_REQUEST', '語言只能選中文、English 或 Español');
+    var section = v122ProfileText_(p.section), title = v122ProfileText_(p.title), nickname = v122ProfileText_(p.nickname);
+    if (section.length > V122_PROFILE_MAX || title.length > V122_PROFILE_MAX || nickname.length > V122_PROFILE_MAX) return fail_('BAD_REQUEST', '部門／職稱／暱稱太長');
+    var storeLabel = '';
+    if (p.store) { var st = null; try { st = findStore_(String(p.store)); } catch (eS) { st = null; } if (!st) return fail_('BAD_REQUEST', '店別不對'); storeLabel = String(st.shortName || st.name || ''); }
+    // 核對：這一列目前的工號必須等於送來的工號（工號不可改）
+    var det = v189EmployeeDetailsMap_();
+    if (!det[rowNo + '|' + empId]) return fail_('BAD_REQUEST', '這位員工的資料剛剛有變動，沒有儲存。請重新整理名單');
+    var cur = det[rowNo + '|' + empId];
+    var who = punchSanitizeText_((session.display_name || session.account_id) || '', 40) + (session.account_id && session.display_name !== session.account_id ? ' (' + punchSanitizeText_(session.account_id, 40) + ')' : '');
+    var fields = { first_name: first, last_name: last, gender: gender, date_of_birth: dobVal, start_date: start || EMP_MASTER_UNKNOWN,
+      section: section, title: title, nickname: nickname };
+    if (required) fields.checkin_required = required;
+    if (storeLabel) fields.store = storeLabel;
+    if (Object.prototype.hasOwnProperty.call(p, 'lang')) fields.lang = lang;
+    var lock = LockService.getScriptLock();
+    if (!lock.tryLock(30000)) return fail_('BUSY');
+    try {
+      var w = v119MacCall_(V189_EMP_UPDATE_PATH_, { row_no: rowNo, employee_id: empId, fields: fields, updated_by: who, immutable: ['employee_id'] }, session);
+      if (w.ok) {
+        var e = (w.body && w.body.employee) || {};
+        return { ok: true, rowNo: rowNo, employeeId: empId, employee: e };
+      }
+      if (w.http === 404 && (!w.serverError || w.serverError === 'NOT_FOUND')) {
+        // Mac 接收程式還沒有全欄位更新端點 → 只有「部門／職稱／暱稱」可以用既有 /checkin/dc_employee_profile 存；其他欄位有改就不存，明確回報。
+        var changedOther = [];
+        if (first !== cur.firstName) changedOther.push('名');
+        if (last !== cur.lastName) changedOther.push('姓');
+        if (gender !== empMasterGender_(cur.gender)) changedOther.push('性別');
+        if (dobVal !== (cur.dob || EMP_MASTER_UNKNOWN) && !(dobVal === EMP_MASTER_UNKNOWN && !cur.dob)) changedOther.push('生日');
+        if ((start || EMP_MASTER_UNKNOWN) !== (cur.startDate || EMP_MASTER_UNKNOWN)) changedOther.push('到職日');
+        if (required && required !== cur.checkinRequired) changedOther.push('需要打卡');
+        if (storeLabel && storeLabel !== cur.store) changedOther.push('店別');
+        if (Object.prototype.hasOwnProperty.call(p, 'lang') && (!cur.langKnown ? !!lang && lang !== String(p.origLang || '').toLowerCase() : lang !== String(cur.lang || '').toLowerCase())) changedOther.push('語言');
+        if (changedOther.length) return fail_('NOT_READY', 'Mac 資料庫接收程式還沒有「修改員工全部欄位」的功能，' + changedOther.join('、') + ' 沒有儲存（部門／職稱／暱稱也沒有變更）');
+        var wp = v119MacCall_('/checkin/dc_employee_profile', { row_no: rowNo, employee_id: empId, section: section, title: title, nickname: nickname, updated_by: who }, session);
+        if (!wp.ok) {
+          if (wp.http === 403) return fail_('FORBIDDEN', '無權使用此功能');
+          if (wp.http === 404) return fail_('BAD_REQUEST', '找不到這位員工，沒有變更。請重新整理名單');
+          if (wp.http === 409) return fail_('BAD_REQUEST', '這位員工的資料剛剛有變動，沒有變更。請重新整理名單');
+          return fail_('MAC_DB_UNAVAILABLE', 'MAC_DB_UNAVAILABLE');
+        }
+        return { ok: true, rowNo: rowNo, employeeId: empId, partial: true };
+      }
+      if (w.http === 403) return fail_('FORBIDDEN', '無權使用此功能');
+      if (w.http === 404) return fail_('BAD_REQUEST', '找不到這位員工，沒有儲存。請重新整理名單');
+      if (w.http === 409) return fail_('BAD_REQUEST', '這位員工的資料剛剛有變動，沒有儲存。請重新整理名單');
+      if (w.http === 400) return fail_('BAD_REQUEST', '資料格式不對，沒有儲存');
+      return fail_('MAC_DB_UNAVAILABLE', 'MAC_DB_UNAVAILABLE');
+    } finally { lock.releaseLock(); }
+  } catch (err) {
+    Logger.log('updateEmployeeFullV189 error: %s', errMsg_(err));
+    return attMacFail_(err, '無法儲存');
+  }
+}
+var V189_EMP_UPDATE_PATH_ = '/checkin/dc_employee_update';   // 需要 Mac server.py 新增（目前線上 404）
+var V189_CLOSING_UPDATE_PATH_ = '/daily/closing_update';     // 需要 Mac server.py 新增（目前線上 404）
+
+// ---------- v189：Totals Report → History ----------
+function v189OwnerWeight_(session) { return !!session && typeof session.acctWeight === 'number' && session.acctWeight >= 999; }
+function v189Ymd_(d) { return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2); }
+/** 期間：day＝當天；week＝含該日的週（週一～週日）；month＝含該日的月份。 */
+function v189PeriodRange_(period, date) {
+  var m = String(date || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  var d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  if (period === 'week') {
+    var dow = (d.getUTCDay() + 6) % 7;
+    var s = new Date(d.getTime() - dow * 86400000), e = new Date(s.getTime() + 6 * 86400000);
+    return { from: v189Ymd_(s), to: v189Ymd_(e) };
+  }
+  if (period === 'month') {
+    var s2 = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)), e2 = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0));
+    return { from: v189Ymd_(s2), to: v189Ymd_(e2) };
+  }
+  return { from: v189Ymd_(d), to: v189Ymd_(d) };
+}
+function v189HistoryStores_(session) {
+  var open = v155AddStores_().map(function (s) { return { id: s.storeId, label: s.label }; });
+  var bound = v158BoundStoreId_(session);
+  if (bound) open = open.filter(function (s) { return s.id === bound; });
+  return { stores: open, locked: !!bound, bound: bound };
+}
+function v189ClosingRows_(body) {
+  var r = dailyMacCall_('/daily/list', body);
+  if (!r.ok) throw new Error(r.code === 'DAILY_DB_NOT_CONFIGURED' ? 'DAILY_DB_NOT_CONFIGURED' : 'DAILY_DB_READ_UNAVAILABLE');
+  var b = r.body || {};
+  return (b.rows || []).map(function (o) {
+    if (Array.isArray(o)) { var hs = b.columns || []; var obj = { row_no: o[0], app_version: o[1] }; for (var c = 0; c < hs.length; c++) obj[String(hs[c])] = o[2 + c]; return obj; }
+    return o;
+  });
+}
+function v189Val_(v) { var s = (v == null) ? '' : String(v); return s === 'None' ? '' : s; }
+function v189RowStoreId_(row) { var st = null; try { st = findStore_(String(row.store_name || '')); } catch (e) { st = null; } return st ? st.id : ''; }
+function v189RowDate_(row) { var d = String(row.date_key || row.check_date || '').slice(0, 10); var m = d.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/); return m ? m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2) : d; }
+
+/** History 開啟時：可選店別（open 店；綁店帳號只回自己的店）＋是否可編輯（role_weight ≥ 999）。 */
+function getClosingHistoryOptionsV189(token) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    var denied = denyUnlessHomeItem_(session, 'closing');
+    if (denied) return denied;
+    var s = v189HistoryStores_(session);
+    return { ok: true, stores: s.stores, storeLocked: s.locked, boundStoreId: s.bound, canEdit: v189OwnerWeight_(session), today: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd') };
+  } catch (err) { return attMacFail_(err, '無法讀取'); }
+}
+
+/** History 清單。p = { storeId: 'plano'|'all', period: 'day'|'week'|'month', date: 'YYYY-MM-DD' } */
+function listClosingHistoryV189(token, p) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    var denied = denyUnlessHomeItem_(session, 'closing');
+    if (denied) return denied;
+    p = p || {};
+    var period = String(p.period || 'day');
+    if (['day', 'week', 'month'].indexOf(period) < 0) return fail_('BAD_REQUEST', '期間只能選日、週或月');
+    var date = sanitizeDate_(p.date);
+    if (!date) return fail_('BAD_REQUEST', '請選擇日期');
+    var range = v189PeriodRange_(period, date);
+    var sc = v189HistoryStores_(session);
+    var want = String(p.storeId || '').trim().toLowerCase();
+    var storeId = '';
+    if (sc.locked) storeId = sc.bound;   // 綁店帳號：一律只看自己的店
+    else if (want && want !== 'all') { var st = findStore_(want); if (!st) return fail_('BAD_REQUEST', '店別不對'); storeId = st.id; }
+    var rows = v189ClosingRows_({ kind: 'closing', format: 'objects', limit: 20000, order: 'asc', from: range.from, to: range.to });
+    var out = [];
+    rows.forEach(function (row) {
+      var d = v189RowDate_(row);
+      if (!d || d < range.from || d > range.to) return;
+      var sid = v189RowStoreId_(row);
+      if (storeId && sid !== storeId) return;
+      if (sc.locked && sid !== sc.bound) return;
+      out.push({ submissionId: v189Val_(row.submission_id), rowNo: Number(row.row_no) || 0, date: d, storeId: sid, store: v189Val_(row.store_name),
+        submitter: v189Val_(row.inspector) || v189Val_(row.login_account), loginAccount: v189Val_(row.login_account), submittedAt: v189Val_(row.submitted_at),
+        netSales: v189Val_(row.net_sales), creditSales: v189Val_(row.credit_sales), creditTips: v189Val_(row.credit_tips), cashTips: v189Val_(row.cash_tips),
+        tipSplitTotal: v189Val_(row.tip_split_total), tips: v189Val_(row.tips), testFlag: v189Val_(row.test_flag) });
+    });
+    out.sort(function (a, b) { return a.date === b.date ? (a.store < b.store ? -1 : a.store > b.store ? 1 : b.rowNo - a.rowNo) : (a.date < b.date ? 1 : -1); });
+    return { ok: true, period: period, from: range.from, to: range.to, storeId: storeId || 'all', storeLocked: sc.locked, canEdit: v189OwnerWeight_(session), rows: out, count: out.length };
+  } catch (err) { Logger.log('listClosingHistoryV189 error: %s', errMsg_(err)); return fail_('DAILY_DB_READ_UNAVAILABLE', '讀不到結帳紀錄'); }
+}
+
+function v189FindClosing_(sid) {
+  var rows = v189ClosingRows_({ kind: 'closing', format: 'objects', limit: 2, submission_id: sid });
+  for (var i = 0; i < rows.length; i++) if (String(rows[i].submission_id || '') === sid) return rows[i];
+  return null;
+}
+var V189_CLOSING_META_ = ['row_no', 'submission_id', 'submitted_at', 'pg_written_at', 'source', 'app_version', 'totals_report_id', 'sheet_row', 'date_key'];
+/** History 明細：該筆 nightly_closing 的全部資料庫欄位＋server_tips 分潤列。非 owner 唯讀。 */
+function getClosingHistoryDetailV189(token, p) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    var denied = denyUnlessHomeItem_(session, 'closing');
+    if (denied) return denied;
+    var sid = String((p && p.submissionId) || '').trim();
+    if (!sid) return fail_('BAD_REQUEST', '缺少紀錄編號');
+    var row = v189FindClosing_(sid);
+    if (!row) return fail_('BAD_REQUEST', '找不到這筆結帳紀錄');
+    var bound = v158BoundStoreId_(session);
+    if (bound && v189RowStoreId_(row) !== bound) return fail_('FORBIDDEN', '無權查看其他店的紀錄');
+    var tips = [];
+    try {
+      var tr = dailyMacCall_('/daily/list', { kind: 'tips', format: 'objects', limit: 2000, submission_id: sid });
+      if (tr.ok) tips = ((tr.body && tr.body.rows) || []).filter(function (t) { return String(t.submission_id || '') === sid; }).map(function (t) {
+        return { serverName: v189Val_(t.server_name), shift: v189Val_(t.full_or_half_day), amount: v189Val_(t.amount), tipDate: v189Val_(t.tip_date), uploadedBy: v189Val_(t.uploaded_by) };
+      });
+    } catch (eT) { tips = []; }
+    var fields = {};
+    Object.keys(row).forEach(function (k) { fields[k] = v189Val_(row[k]); });
+    return { ok: true, submissionId: sid, storeId: v189RowStoreId_(row), date: v189RowDate_(row), fields: fields,
+      serverTips: tips, canEdit: v189OwnerWeight_(session), readOnly: !v189OwnerWeight_(session) };
+  } catch (err) { Logger.log('getClosingHistoryDetailV189 error: %s', errMsg_(err)); return fail_('DAILY_DB_READ_UNAVAILABLE', '讀不到結帳紀錄'); }
+}
+
+/** History 修改（只有 role_weight ≥ 999）。p = { submissionId, fields: { 欄名: 值 } }。不可改 submission_id／店名／日期以外的系統欄。 */
+function updateClosingHistoryV189(token, p) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    var denied = denyUnlessHomeItem_(session, 'closing');
+    if (denied) return denied;
+    if (!v189OwnerWeight_(session)) return fail_('FORBIDDEN', '只有老闆（權重 999）可以修改歷史結帳紀錄');
+    p = p || {};
+    var sid = String(p.submissionId || '').trim();
+    if (!sid) return fail_('BAD_REQUEST', '缺少紀錄編號');
+    var f = (p.fields && typeof p.fields === 'object') ? p.fields : {};
+    var row = v189FindClosing_(sid);
+    if (!row) return fail_('BAD_REQUEST', '找不到這筆結帳紀錄');
+    var allowed = {};
+    Object.keys(row).forEach(function (k) { if (V189_CLOSING_META_.indexOf(k) < 0) allowed[k] = 1; });
+    var upd = {}, n = 0;
+    var keys = Object.keys(f);
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (k === 'submission_id') { if (String(f[k]) !== sid) return fail_('BAD_REQUEST', '紀錄編號不能修改'); continue; }
+      if (!allowed[k]) return fail_('BAD_REQUEST', '不能修改欄位：' + k);
+      var v = String(f[k] == null ? '' : f[k]).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').slice(0, 2000);
+      if (v !== v189Val_(row[k])) { upd[k] = v; n++; }
+    }
+    if (!n) return { ok: true, unchanged: true, submissionId: sid };
+    var who = punchSanitizeText_((session.display_name || session.account_id) || '', 40);
+    var w = dailyMacCall_(V189_CLOSING_UPDATE_PATH_, { kind: 'closing', submission_id: sid, fields: upd, updated_by: who, app_version: APP_VERSION });
+    if (!w.ok) {
+      if (w.http === 404 && (!w.serverError || w.serverError === 'NOT_FOUND')) return fail_('NOT_READY', 'Mac 資料庫接收程式還沒有「修改既有結帳紀錄」的功能，沒有儲存');
+      if (w.http === 400) return fail_('BAD_REQUEST', '資料格式不對，沒有儲存');
+      return fail_('DAILY_DB_UNAVAILABLE', 'DAILY_DB_UNAVAILABLE');
+    }
+    return { ok: true, submissionId: sid, updated: Object.keys(upd) };
+  } catch (err) { Logger.log('updateClosingHistoryV189 error: %s', errMsg_(err)); return fail_('DAILY_DB_UNAVAILABLE', '無法儲存'); }
+}
+// =================== end v189 ===================
+
+// ===== v189：補刷卡名單部門過濾加強（Todd 2026-12-22 18:11 CST 電話）=====
+// 帳號 dc_accounts.department 有綁定部門（不限例外開通）→ 補刷卡名單只回允許部門；部門認不得 → 不回任何員工（fail-closed）。老闆（role_weight 999）不限。
+function v189ManualDeptScope_(session) {
+  if (!session) return '__none__';
+  v186EnsurePerm_(session);
+  if (!attendanceReadOnlyV186_(session)) return '';   // 只限例外開通（exception_pages）且綁定部門的帳號
+  var raw = v188SessionRawDept_(session);
+  var parsed = v188ParseDeptSpec_(raw);
+  if (parsed.unknown) return '__none__';
+  if (!parsed.restricted || !parsed.sections.length) return '';
+  return parsed.sections.join(',');
+}
+function v189AnnotateRosterSection_(roster, master) {
+  (roster || []).forEach(function (r) { r.section = v188EmployeeSection_(master, r.store, r.employeeId); });
+  return roster;
+}
+// ===== end v189 roster =====
+
+// ===================== v190：小籠包部夜間衛生檢查 xlb_dept_night（Todd 2026-12-22 18:13–18:14 CST 電話：保留原本「小籠包廚房夜間衛生檢查」，另外複製一頁） =====================
+// 同一個送出入口 submitChecklist，以 checkType = 'xlb_dept_night' 分流。2 區各 2 張必拍：一、小籠包工作區；二、小籠包 Refrigerator（共 4 張）。備註（含語音）和小籠包頁一樣存雙語。
+// 權限：只用 function_permissions 002-18（weight 400、supervisor_range 500-559）＋ dc_accounts.role_weight ＋ exception_pages（denyUnlessHomeItem_ → permCodeAllowsV110_），不寫死帳號或角色名。
+// 預定儲存：Mac Postgres wuweidin_daily_check.public.xlb_dept_night_checks（POST /xlb-dept/submit、讀取 POST /xlb-dept/list）；稽核結果 xlb_dept_night_audit_results（/xlb-dept/audit_write、/xlb-dept/audit_list）。
+// Mac 尚未更新前 XLB_DEPT_NIGHT_STORAGE_READY = false。
+var XLB_DEPT_NIGHT_CHECK_TYPE = 'xlb_dept_night';
+var XLB_DEPT_NIGHT_CHECK_NAME = '小籠包部夜間衛生檢查';
+var XLB_DEPT_NIGHT_CHECK_NAME_EN = 'XLB Department Night Hygiene Check';
+var XLB_DEPT_NIGHT_STORAGE_READY = true;   // v190：Mac 表 xlb_dept_night_checks 與 /xlb-dept/* 尚未建立（等 Todd 同意 Mac 更新）→ false：上傳與送出都回「尚未開通」，什麼都不存。Mac 更新完成後改 true 再部署。   // 緊急開關：改 false → 上傳與送出都回「尚未開通」，什麼都不存
+/* ===== SWAP POINT：Mac 端點路徑與欄位名稱只在這一區（Audit Bot 的表 public.xlb_dept_night_checks）。 ===== */
+var XLB_DEPT_NIGHT_SUBMIT_PATH = '/xlb-dept/submit';
+var XLB_DEPT_NIGHT_STORAGE = 'postgres:wuweidin_daily_check.xlb_dept_night_checks';
+var XLB_DEPT_NIGHT_NOT_READY_MSG = '小籠包部夜間衛生檢查的儲存位置尚未開通，這次沒有存任何資料 | XLB Department Night Hygiene Check storage is not enabled yet; nothing was saved | El almacenamiento de la inspección nocturna del departamento de xiaolongbao aún no está habilitado; no se guardó nada';
+/** 區順序＝畫面順序（Todd 12/10）。id＝前端區鍵（payload.photos 的鍵）；cols＝Mac 表的照片欄（依序對應每區的第 1、2…張）。 */
+var XLB_DEPT_NIGHT_SECTIONS = [
+  { id: 'xdn_work_area', label: '小籠包工作區', labelEn: 'XLB work area', labelEs: 'Área de trabajo de xiaolongbao', need: 2, cols: ['xlb_work_area_photo1', 'xlb_work_area_photo2'] },
+  { id: 'xdn_refrigerator', label: '小籠包 Refrigerator', labelEn: 'XLB Refrigerator', labelEs: 'Refrigerador de xiaolongbao', need: 2, cols: ['xlb_refrigerator_photo1', 'xlb_refrigerator_photo2'] }
+];
+/** 送出給 /xlb-dept/submit 的 row 欄位（順序同 Mac 表 xlb_dept_night_checks）。 */
+var XLB_DEPT_NIGHT_PG_COLS = ['submission_id', 'submitted_at', 'check_type', 'store_name', 'in_store_location', 'check_date', 'check_time', 'inspector',
+  'login_account', 'role', 'role_code', 'xlb_work_area_photo1', 'xlb_work_area_photo2', 'xlb_refrigerator_photo1', 'xlb_refrigerator_photo2',
+  'note', 'note_original', 'note_language', 'note_en', 'signature', 'gps_lat', 'gps_lng', 'distance_m', 'location_method', 'store_source', 'pdf', 'test_flag'];
+
+function missingXlbDeptNightPhotos_(payload) {
+  var out = [];
+  for (var i = 0; i < XLB_DEPT_NIGHT_SECTIONS.length; i++) {
+    var def = XLB_DEPT_NIGHT_SECTIONS[i];
+    var have = validRequiredPhotoCount_(photosOf_(payload, def.id));
+    if (have < def.need) out.push({ id: def.id, label: def.label, labelEn: def.labelEn, labelEs: def.labelEs, need: def.need, have: have });
+  }
+  return out;
+}
+
+/* ===== v95（Todd 2026-12-10 3:42 PM CST 電話）：備菜區的評分與備註、Drama 台區備註、整份檢查最下面的總備註，全部從這一頁拿掉。=====
+   Mac 表 xlb_dept_night_checks 的欄位 prep_area_rating／prep_area_note／note／note_original／note_language／note_en 都保留不動（不改資料庫結構），
+   新資料這幾欄寫空字串。伺服器不再要求評分，也不再讀 payload.items.ik_prep／payload.notes.ik_prep。
+   雙語儲存：這一頁「還留著的」自由文字欄位，送出時由伺服器翻成英文（原文保留、英文一起存）；沿用小籠包頁既有的 bilingualNote_（LanguageApp，中文／西文→英文；英文只存英文）。
+   目前這一頁沒有任何自由文字欄位（檢查人姓名不翻譯），所以 XLB_DEPT_NIGHT_FREE_TEXT_FIELDS 只留一個 payload.note 項目：v95 前端不送它（空字串），
+   它的存在是為了之後這一頁再加文字欄位、或舊版快取頁面還送 note 時，仍然走同一套雙語儲存。 */
+/** payload 鍵 → Mac 欄位。cols.en 有值＝英文另存一欄；沒有 en 欄的文字欄位（例如若要加每區備註）就把「原文\nEN: 英文」合併存進 cols.text（不需要新欄位）。 */
+var XLB_DEPT_NIGHT_FREE_TEXT_FIELDS = [
+  { key: 'note', cols: { text: 'note', original: 'note_original', lang: 'note_language', en: 'note_en' } }
+];
+/** 回 { cols: {Mac 欄名: 值}, recs: {payload 鍵: bilingualNote_ 結果} }。沒有文字時全部空字串。 */
+function xlbDeptNightBilingualFields_(payload) {
+  var out = { cols: {}, recs: {} };
+  for (var i = 0; i < XLB_DEPT_NIGHT_FREE_TEXT_FIELDS.length; i++) {
+    var f = XLB_DEPT_NIGHT_FREE_TEXT_FIELDS[i];
+    var rec = bilingualNote_(payload ? payload[f.key] : '');
+    out.recs[f.key] = rec;
+    if (f.cols.text) out.cols[f.cols.text] = rec.text || '';
+    if (f.cols.original) out.cols[f.cols.original] = rec.original || '';
+    if (f.cols.lang) out.cols[f.cols.lang] = rec.lang || '';
+    if (f.cols.en) out.cols[f.cols.en] = rec.en || '';
+  }
+  return out;
+}
+
+/** 資料列（物件，鍵＝XLB_DEPT_NIGHT_PG_COLS，全部字串）。照片欄只放通過驗證的 Drive 連結，依畫面順序；缺的欄位空字串（不填 待補）。 */
+function buildXlbDeptNightRow_(session, store, payload, signatureUrl, texts) {
+  var roleRaw = sessionRoleV54_(session);
+  var row = {
+    submission_id: Utilities.getUuid(),
+    submitted_at: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss'),
+    check_type: XLB_DEPT_NIGHT_CHECK_TYPE,
+    store_name: textOrPending_(store.shortName || store.name),
+    in_store_location: textOrPending_(store.address),
+    check_date: textOrPending_(payload.date),
+    check_time: checkTimeOrPending_(payload),
+    inspector: textOrPending_(session.display_name),
+    login_account: textOrPending_(session.account_id),
+    role: roleLabel_(roleRaw),
+    role_code: roleRaw || PENDING,
+    signature: textOrPending_(signatureUrl),
+    gps_lat: String(gpsOrPending_(payload.lat)), gps_lng: String(gpsOrPending_(payload.lng)), distance_m: String(gpsOrPending_(payload.distanceM)),
+    location_method: locateMethod_(payload), store_source: storeSourceOrPending_(payload), pdf: '', test_flag: ''
+  };
+  for (var i = 0; i < XLB_DEPT_NIGHT_SECTIONS.length; i++) {
+    var sec = XLB_DEPT_NIGHT_SECTIONS[i];
+    var urls = [];
+    var arr = photosOf_(payload, sec.id) || [];
+    for (var k = 0; k < arr.length; k++) {
+      var v = arr[k];
+      if (v && typeof v === 'object') v = v.url || '';
+      v = String(v == null ? '' : v).trim();
+      if (/^https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]{10,}\/view$/.test(v) && urls.indexOf(v) < 0) urls.push(v);
+    }
+    for (var c = 0; c < sec.cols.length; c++) row[sec.cols[c]] = urls[c] || '';
+  }
+  if (texts && texts.cols) { for (var tk in texts.cols) { if (Object.prototype.hasOwnProperty.call(texts.cols, tk)) row[tk] = texts.cols[tk]; } }   // v95：雙語文字欄（note／note_original／note_language／note_en）
+  var ordered = {};   // 欄位順序＝Mac 表（XLB_DEPT_NIGHT_PG_COLS），全部字串，缺的空字串
+  for (var p = 0; p < XLB_DEPT_NIGHT_PG_COLS.length; p++) { var key = XLB_DEPT_NIGHT_PG_COLS[p]; ordered[key] = row[key] == null ? '' : String(row[key]); }
+  return ordered;
+}
+
+/**
+ * 送出內廚房衛生檢查。驗證和 submitXlbNightCheck_ 相同（工作階段、權限、店別、日期、時間、簽名、必拍照片，伺服器強制），
+ * 差別：必拍 12 張（出菜口 2、Deep Fried 區 2、wok 區 3、備菜區 2、Drama 台區 3）（v95：不再有備菜區評分與任何備註欄）；寫 Mac XLB_DEPT_NIGHT_SUBMIT_PATH（不是 /xlb/submit）；不送主管通知、不送 Audit Bot。
+ */
+function submitXlbDeptNightCheck_(token, payload) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(30000)) return fail_('BUSY');
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    var denied = denyUnlessHomeItem_(session, XLB_DEPT_NIGHT_CHECK_TYPE);
+    if (denied) return denied;
+    payload = applyServerCheckClock_(payload || {});
+    var store = findStore_(payload.storeId || payload.store);
+    if (!store) return fail_('STORE_REQUIRED');
+    var dateStr = String(payload.date || '').trim();
+    if (!dateStr) return fail_('DATE_REQUIRED');
+    var timeStr = checkTimeOrPending_(payload);
+    if (timeStr === PENDING) return fail_('TIME_REQUIRED');
+    var sig = String(session.signature_url || '').trim();
+    if (!sig) return fail_('SIGNATURE_REQUIRED');
+    var shortPhotos = missingXlbDeptNightPhotos_(payload);
+    if (shortPhotos.length) {
+      var shortRes = fail_('PHOTOS_SHORT', photosShortMessage_(shortPhotos));
+      shortRes.short = shortPhotos;
+      return shortRes;
+    }
+    if (!XLB_DEPT_NIGHT_STORAGE_READY) return fail_('XLB_DEPT_NIGHT_NOT_READY', XLB_DEPT_NIGHT_NOT_READY_MSG);   // v190：4 張照片齊了才看儲存位置是否開通
+    var texts = xlbDeptNightBilingualFields_(payload);   // v95：沒有評分驗證；文字欄位（若有）翻成英文，原文保留
+    var note = texts.recs.note;
+    var row = buildXlbDeptNightRow_(session, store, payload, sig, texts);
+    var put = xlbMacCall_(XLB_DEPT_NIGHT_SUBMIT_PATH, { row: row, app_version: APP_VERSION });
+    if (!put.ok) {   // 失敗就是失敗：顯示錯誤，什麼都不存，不退回試算表
+      var pf = xlbFail_(put, 'write');
+      pf.error = '小籠包部夜間衛生檢查資料庫暫時連不上或拒絕寫入，這次沒有存任何資料，請稍後再試。 | The Xiaolongbao department night check database is unreachable or rejected the write; nothing was saved. Please try again later. | La base de datos de la inspección nocturna del departamento de Xiaolongbao no responde o rechazó el registro; no se guardó nada. Intente más tarde.' + (put.serverError ? ' [' + put.serverError + ']' : '');
+      return pf;
+    }
+    try {
+      delete session.signature_url;
+      delete session.signature_id;
+      putSessionV109_(token, session);   // v109：TTL 由 putSessionV109_ 決定（一般 6 小時；有效測試權杖 180 秒）
+    } catch (e3) {}
+    return { ok: true, checkType: XLB_DEPT_NIGHT_CHECK_TYPE, submission_id: row.submission_id, row: parseInt(put.body.row_no, 10) || 0, storage: 'postgres',
+      appVersion: APP_VERSION, note: note.text, duplicate: put.body.duplicate, auditDeferred: true };   // v93：audit_request 由前端立刻補一個 sendXlbDeptNightAuditRequest（不擋送出）
+  } catch (err) {
+    Logger.log('submitXlbDeptNightCheck_ error: %s', errMsg_(err));
+    return fail_('SERVER_ERROR', errMsg_(err));
+  } finally {
+    try { lock.releaseLock(); } catch (e2) {}
+  }
+}
+// ===================== end v190 submit =====================
+
+// ===================== v135：內廚房（其他）衛生檢查的稽核請求＋稽核結果顯示（照 v93 內廚房；Todd 2026-12-17 電話） =====================
+// 稽核請求：送出成功後，前端立刻呼叫 sendXlbDeptNightAuditRequest（和 XLB v84 同一個做法，使用者不用等 Audit Bot）：讀 Mac /xlb-dept/list 那一筆 →
+//   POST AUDIT_BOT_WEBHOOK_URL（Bearer AUDIT_BOT_WEBHOOK_KEY，和 XLB 相同）{type:'audit_request', check_type:'xlb_dept_night', sheet:'xlb_dept_night_checks',
+//   submission_id, row_no, store, checker, submitted_at, app_version}。送出本身不等這個呼叫；失敗只記 Logger，前端稍後重試（最多 3 次，另存 localStorage 下次開頁面補送）。
+// 稽核結果：POST {Mac}/xlb-dept/audit_list（標頭 X-Receiver-Token 只在這裡的伺服器端，瀏覽器看不到）。正式畫面一律 exclude_test:true。
+// 絕不呼叫 /xlb-dept/audit_write；不寫 manager_verdict／verdict_manager／verdict_at／review_status／reviewer／review_started_at（目前沒有主管判定入口）。
+var XLB_DEPT_NIGHT_LIST_PATH = '/xlb-dept/list';
+var XLB_DEPT_NIGHT_AUDIT_SRC_LIST_PATH_ = XLB_DEPT_NIGHT_LIST_PATH;   // /xlb-dept/list
+var XLB_DEPT_NIGHT_AUDIT_LIST_PATH = '/xlb-dept/audit_list';
+var XLB_DEPT_NIGHT_SHEET_NAME = 'xlb_dept_night_checks';
+var XLB_DEPT_NIGHT_SID_RE_ = /^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|TEST-[A-Za-z0-9._-]{3,80})$/i;
+var XLB_DEPT_NIGHT_AUDIT_RUNNING_WINDOW_MS = 30 * 60000;   // 剛送出 30 分鐘內還沒有稽核列 → 清單顯示「稽核中」
+var XLB_DEPT_NIGHT_AUDIT_INCLUDE_TEST_ = false;            // 只給本機測試腳本改成 true（正式版永遠 false；前端無法傳入）
+var XLB_DEPT_NIGHT_AUDIT_HEADERS = ['稽核時間', '店', '原始列號或送出時間', '檢查人', '項目', '主管評分', '照片連結', '稽核結果', '理由', '照片中讀到的文字',
+  '狀態', '預估完成時間', '項目滿分', '得分', '項目初篩(pass/fail)', '項目代碼', 'submission_id',
+  'audit_result_en', 'audit_result_es', 'reason_en', 'reason_es', 'photo_field'];   // v104 / v206: +photo_field
+
+function xlbDeptNightMacList_(filter) {
+  if (!XLB_DEPT_NIGHT_STORAGE_READY) return { ok: true, rows: [], notReady: true };   // v135：表還沒建立 → 空清單，不去呼叫 Mac
+  var r = xlbMacCall_(XLB_DEPT_NIGHT_AUDIT_SRC_LIST_PATH_, filter || {});
+  if (!r.ok) return { ok: false, r: r };
+  return { ok: true, rows: r.body.rows || [] };
+}
+
+/** POST /xlb-dept/audit_list。includeTest 預設 false → 一律帶 exclude_test:true。回 {ok, rows, truncated} 或 {ok:false, r}。 */
+function xlbDeptNightAuditFetch_(filter, includeTest) {
+  var f = {};
+  var src = filter || {};
+  for (var k in src) if (Object.prototype.hasOwnProperty.call(src, k)) f[k] = src[k];
+  if (!(includeTest || XLB_DEPT_NIGHT_AUDIT_INCLUDE_TEST_)) f.exclude_test = true;
+  if (!XLB_DEPT_NIGHT_STORAGE_READY) return { ok: true, rows: [], notReady: true };   // v135
+  var r = xlbMacCall_(XLB_DEPT_NIGHT_AUDIT_LIST_PATH, f);
+  if (!r.ok) return { ok: false, r: r };
+  return { ok: true, rows: r.body.rows || [], truncated: !!r.body.truncated };
+}
+
+function xlbDeptNightIsTestRow_(r) {
+  var f = String((r && r.test_flag) == null ? '' : r.test_flag).trim().toLowerCase();
+  return (!!f && f !== '0' && f !== 'false') || /^TEST-/i.test(String((r && r.submission_id) || ''));
+}
+
+/** 稽核列的「項目」顯示名：整體 → 整體；照片 → 「區名 照片N」。 */
+function xlbDeptNightAuditItemLabel_(a) {
+  if (String(a.item || '').trim() === '整體' || Number(a.photo_index) === 0) return '整體';
+  var zone = String(a.zone || '').trim();
+  var m = String(a.photo_field || a.item || '').match(/photo(\d+)$/);
+  var n = m ? m[1] : String(a.photo_index == null ? '' : a.photo_index);
+  return (zone || String(a.item || '')) + (n ? ' 照片' + n : '');
+}
+
+function xlbDeptNightAuditPack_(rows) {
+  var values = [XLB_DEPT_NIGHT_AUDIT_HEADERS.slice()];
+  function s(x) { return x == null ? '' : String(x); }
+  for (var i = 0; i < (rows || []).length; i++) {
+    var a = rows[i] || {};
+    values.push([s(a.audited_at), s(a.store), s(a.source_row_or_submitted_at), s(a.inspector), xlbDeptNightAuditItemLabel_(a), s(a.manager_rating), s(a.photo_url),
+      s(a.audit_result), s(a.reason), s(a.text_read_from_photo), s(a.status), s(a.estimated_completion_at), s(a.item_max_score), s(a.score), s(a.item_prescreen),
+      s(a.item_code), s(a.submission_id), s(a.audit_result_en), s(a.audit_result_es), s(a.reason_en), s(a.reason_es), s(a.photo_field)]);   // v104 / v206: +photo_field
+  }
+  return { headers: XLB_DEPT_NIGHT_AUDIT_HEADERS.slice(), values: values, displays: values };
+}
+
+/** 同一筆送件若有多次稽核（audit_run_id 不同），只取最新一次（audit_id 最大）。 */
+function xlbDeptNightLatestRun_(rows) {
+  var best = '', bestId = -1;
+  for (var i = 0; i < rows.length; i++) {
+    var run = String(rows[i].audit_run_id || '');
+    var id = parseInt(rows[i].audit_id, 10) || 0;
+    if (run && id >= bestId) { best = run; bestId = id; }
+  }
+  if (!best) return rows;
+  return rows.filter(function (a) { return !a.audit_run_id || String(a.audit_run_id) === best; });
+}
+
+/** 一筆送件的稽核列 → {state, overall, photos, photoCount, itemCount}（和 classifyAuditMappedRows_ 相同格式）。 */
+function xlbDeptNightAuditClassify_(rows) {
+  var pack = xlbDeptNightAuditPack_(xlbDeptNightLatestRun_(rows || []));
+  var idx = auditResultsColIndex_(pack.headers);
+  var mapped = [];
+  for (var r = 1; r < pack.values.length; r++) {
+    if (auditRowEmpty_(pack.values[r])) continue;
+    mapped.push(mapAuditResultRow_(pack.values[r], pack.values[r], idx));
+  }
+  return classifyAuditMappedRows_(mapped);
+}
+
+/** 依報告編號（第N列／送出時間）找 Mac 那一筆。回列物件或 null；連不上 → 丟 XLB_DB_READ_UNAVAILABLE。 */
+function xlbDeptNightFindByReport_(parsed) {
+  var tries = [];
+  if (parsed && parsed.row) tries.push({ row_no: parsed.row });
+  var pre = xlbSubmittedPrefix_(parsed && parsed.submitted);
+  if (pre) tries.push({ submitted_prefix: pre });
+  for (var i = 0; i < tries.length; i++) {
+    var q = tries[i];
+    q.limit = 5;
+    var got = xlbDeptNightMacList_(q);
+    if (!got.ok) throw new Error('XLB_DB_READ_UNAVAILABLE');
+    for (var r = 0; r < got.rows.length; r++) {
+      var sub = String(got.rows[r].submitted_at || '');
+      if (q.row_no && parsed.submitted && !submittedTimeMatches_(sub, parsed.submitted)) continue;
+      return got.rows[r];
+    }
+  }
+  return null;
+}
+
+function xlbDeptNightAuditStatusPg_(parsed) {
+  var found = xlbDeptNightFindByReport_(parsed);
+  if (!found) return classifyAuditMappedRows_([]);
+  // v96：單筆輪詢／查看稽核用 POST /xlb-dept/audit_list {submission_id}，不帶 exclude_test（exclude_test 會藏掉 TEST-% 與 test_flag 的「未稽核：」列 → 一直轉圈）。
+  // 清單畫面（readXlbDeptNightAuditList_）仍帶 exclude_test:true，不變。
+  var got = xlbDeptNightAuditFetch_({ submission_id: String(found.submission_id), limit: 500 }, true);
+  if (!got.ok) throw new Error('XLB_DB_READ_UNAVAILABLE');
+  return xlbDeptNightAuditClassify_(got.rows);
+}
+
+/** 給 audit_request 用的紀錄（Mac /xlb-dept/list 的一列）。xlbDeptNight:true → buildAuditRequestPayload_ 走 Audit Bot 的內廚房規格。 */
+function xlbDeptNightAuditRecFromRow_(row) {
+  var submittedAt = String(row.submitted_at || '').trim();
+  var rowNo = parseInt(row.row_no, 10) || 0;
+  return {
+    xlbDeptNight: true,
+    checkType: XLB_DEPT_NIGHT_CHECK_TYPE,
+    checkName: XLB_DEPT_NIGHT_CHECK_NAME,
+    sheetName: XLB_DEPT_NIGHT_SHEET_NAME,
+    sheetRow: rowNo,
+    store: String(row.store_name || ''),
+    date: String(row.check_date || ''),
+    checker: String(row.inspector || ''),
+    checkTime: String(row.check_time || ''),
+    submittedAt: submittedAt,
+    reportKey: makeAuditReportKey_(rowNo, submittedAt),
+    submissionId: String(row.submission_id || ''),
+    appVersion: String(row.app_version || '')
+  };
+}
+
+/**
+ * 前端在內廚房檢查送出成功後立刻呼叫（開頁面時也會補呼叫）。回 {ok:true, state:'sent_now'|'sent'|'inflight'|'audited'|'busy'} 或 {ok:false, code}。
+ * 會等 Audit Bot 回應（可能很久），但使用者不用等：前端不顯示、不阻擋。去重沿用 XLB 的 claim（CacheService）＋Mac 已有稽核列＋10 分鐘 reportKey 冷卻。
+ */
+function sendXlbDeptNightAuditRequest(token, submissionId) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    var denied = denyUnlessHomeItem_(session, XLB_DEPT_NIGHT_CHECK_TYPE);   // v135：權限沿用內廚房衛生檢查（002-5）
+    if (denied) return denied;
+    var sid = String(submissionId || '').trim();
+    if (!XLB_DEPT_NIGHT_SID_RE_.test(sid)) return fail_('XLB_BAD_REQUEST');
+    var got = xlbDeptNightMacList_({ submission_id: sid, limit: 1 });
+    if (!got.ok) return fail_('XLB_DB_READ_UNAVAILABLE');
+    if (!got.rows.length) return { ok: false, code: 'XLB_NOT_FOUND', error: 'not found' };
+    var aud = xlbDeptNightAuditFetch_({ submission_id: sid, overall_only: true, limit: 5 }, true);
+    if (aud.ok && aud.rows.length) { xlbAuditClaimPut_(sid, { n: 1, at: new Date().getTime(), done: true, failed: false }); return { ok: true, state: 'audited' }; }
+    var cl = xlbAuditTryClaim_(sid);
+    if (!cl.claimed) return (cl.state === 'busy') ? { ok: false, code: 'XLB_BUSY', error: 'busy; will retry', state: 'busy' } : { ok: true, state: cl.state };
+    var res = xlbAuditSendClaimed_(sid, xlbDeptNightAuditRecFromRow_(got.rows[0]), cl.n);
+    if (res.state === 'failed') return { ok: false, code: 'XLB_AUDIT_SEND_FAILED', error: 'audit request not delivered; will retry', state: 'failed' };
+    return { ok: true, state: res.state };
+  } catch (err) {
+    Logger.log('sendXlbDeptNightAuditRequest error: %s', errMsg_(err));
+    return fail_('SERVER_ERROR', errMsg_(err));
+  }
+}
+
+function xlbDeptNightPhotoLinks_(row) {
+  var out = [];
+  for (var i = 0; i < XLB_DEPT_NIGHT_SECTIONS.length; i++) {
+    var sec = XLB_DEPT_NIGHT_SECTIONS[i];
+    for (var c = 0; c < sec.cols.length; c++) {
+      var u = String(row[sec.cols[c]] || '').trim();
+      var rec = { header: sec.cols[c], areaId: sec.id, areaLabel: sec.label, areaLabelEn: sec.labelEn, areaLabelEs: sec.labelEs, sectionNo: i + 1, photoNo: c + 1,
+        url: (u && u !== PENDING) ? u : '' };
+      if (!rec.url) rec.missing = '待補';
+      out.push(rec);
+    }
+  }
+  return out;
+}
+function getXlbDeptNightAuditList(token, store, startDate, endDate) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
+  var session = loadSession_(token);
+  if (!session) return fail_('NO_SESSION');
+  var denied = denyUnlessHomeItem_(session, 'restaurant_audit');
+  if (denied) return denied;
+  denied = denyUnlessSupervisorAuditType_(session, XLB_DEPT_NIGHT_CHECK_TYPE);   // v135：沿用內廚房衛生檢查的可看類型
+  if (denied) return denied;
+  try {
+    return { ok: true, results: readXlbDeptNightAuditList_(store, startDate, endDate), tab: 'postgres', storage: 'postgres', missingAuditTab: false };
+  } catch (err) {
+    Logger.log('getXlbDeptNightAuditList error: %s', errMsg_(err));
+    if (/XLB_DB_/.test(errMsg_(err))) return fail_('XLB_DB_READ_UNAVAILABLE');
+    return fail_('SERVER_ERROR', errMsg_(err));
+  }
+}
+
+function readXlbDeptNightAuditList_(store, startDate, endDate) {
+  var start = parseSheetDateYmd_(startDate);
+  var end = parseSheetDateYmd_(endDate) || start;
+  if (!start) return [];
+  if (end < start) { var tmp = start; start = end; end = tmp; }
+  var got = xlbDeptNightMacList_({ from: start, to: end, limit: 500 });
+  if (!got.ok) throw new Error('XLB_DB_READ_UNAVAILABLE');
+  var aud = xlbDeptNightAuditFetch_({ from: start, to: ymdAddDays_(end, 3), limit: 5000 }, false);   // 稽核日期可能比檢查日晚（晚上 10 點補稽核）
+  if (!aud.ok) throw new Error('XLB_DB_READ_UNAVAILABLE');
+  var bySid = {};
+  for (var a = 0; a < aud.rows.length; a++) {
+    var asid = String(aud.rows[a].submission_id || '');
+    if (!bySid[asid]) bySid[asid] = [];
+    bySid[asid].push(aud.rows[a]);
+  }
+  var storeKey = resolveListStoreKey_(store);
+  var storeObj = null;
+  if (storeKey && storeKey !== 'all' && storeKey !== '全部門市') {
+    storeObj = findStore_(storeKey);
+    if (!storeObj) storeObj = { id: storeKey, shortName: storeKey, name: storeKey };
+  }
+  var out = [];
+  var now = new Date().getTime();
+  for (var i = 0; i < got.rows.length; i++) {
+    var r = got.rows[i];
+    if (xlbDeptNightIsTestRow_(r)) continue;   // 正式畫面不顯示測試列
+    var ymd = parseSheetDateYmd_(r.check_date);
+    if (!ymd || ymd < start || ymd > end) continue;
+    var storeVal = String(r.store_name || '').trim();
+    if (storeObj && !auditStoreMatches_(storeObj, storeVal)) continue;
+    var rowNo = parseInt(r.row_no, 10) || 0;
+    var submitted = String(r.submitted_at || '').trim();
+    var nv = xlbNightNoteView_(r.note, r.note_original, r.note_en);
+    var rec = {
+      checkKind: XLB_DEPT_NIGHT_CHECK_TYPE,
+      groupLabel: XLB_DEPT_NIGHT_CHECK_NAME,
+      sheetRow: rowNo,
+      xlbSubmissionId: String(r.submission_id || ''),
+      appVersion: String(r.app_version || ''),
+      storage: 'postgres',
+      date: ymd,
+      store: storeVal,
+      inspector: String(r.inspector || '').trim(),
+      checkTime: formatCheckTimeCell_(r.check_time),
+      submitted: submitted,
+      reportKey: makeAuditReportKey_(rowNo, submitted),
+      anomalyCount: 0,
+      anomalies: '',
+      note: nv.text, noteOriginal: nv.original, noteEn: nv.en, noteBlank: nv.blank, noteLabel: nv.label,
+      prepRating: String(r.prep_area_rating || ''),
+      prepNote: String(r.prep_area_note || ''),
+      role: String(r.role || ''),
+      location: String(r.in_store_location || ''),
+      lat: String(r.gps_lat || ''), lng: String(r.gps_lng || ''), distanceM: String(r.distance_m || ''), locateMethod: String(r.location_method || ''),
+      storeSource: String(r.store_source || ''),
+      signatureUrl: /^https:\/\//.test(String(r.signature || '')) ? String(r.signature) : '',
+      photos: xlbDeptNightPhotoLinks_(r),
+      testFlag: '', isTest: false
+    };
+    var c = xlbDeptNightAuditClassify_(bySid[String(r.submission_id || '')] || []);
+    rec.auditState = c.state;
+    rec.audited = isTerminalAuditState_(c.state);
+    rec.auditOverall = c.overall || null;
+    rec.auditPhotoCount = c.itemCount || c.photoCount || 0;
+    rec.auditItemCount = rec.auditPhotoCount;
+    if (c.state === 'none') {   // 剛送出、Audit Bot 還沒寫任何列 → 顯示「稽核中」
+      var ageMs = now - auditTimeMs_(submitted);
+      if (submitted && ageMs >= 0 && ageMs < XLB_DEPT_NIGHT_AUDIT_RUNNING_WINDOW_MS) { rec.auditState = 'running'; rec.auditOverall = null; rec.auditPhotoCount = 0; rec.auditItemCount = 0; }
+    }
+    applyBotVerdictV52_(rec, c);
+    applyAuditOutcomeV97_(rec, c);   // v97
+    out.push(rec);
+  }
+  out.sort(compareAuditListNewestFirst_);
+  return out;
+}
+
+/** 照片檢視權限：這一筆內廚房送件裡的照片（含簽名）。連不上 → 丟例外（getPhotoDataUrl 回「照片載入失敗」）。 */
+function collectXlbDeptNightPhotoIds_(sheetRow) {
+  var got = xlbDeptNightMacList_({ row_no: sheetRow, limit: 1 });
+  if (!got.ok) throw new Error('XLB_DB_READ_UNAVAILABLE');
+  if (!got.rows.length) return null;
+  var row = got.rows[0];
+  var ids = {};
+  for (var k in row) {
+    if (!Object.prototype.hasOwnProperty.call(row, k)) continue;
+    if (/_photo\d+$/.test(k) || k === 'signature') addPhotoIdsFromRaw_(ids, row[k]);
+  }
+  return ids;
+}
+// ===================== end v190 audit =====================
+
+
+// ===================== v194：遲到寬限（分鐘）依職稱／依員工（Todd 2026-12-22 19:42 CST 電話定案）=====================
+// 資料庫（Mac wuweidin_daily_check）：public.title_section_mapping.late_grace_min INTEGER NOT NULL DEFAULT 5（每個職稱一個）
+//                                  public.checkin_employees.late_grace_min INTEGER NULL（NULL＝依職稱；0..60＝個人設定）
+// 優先順序：員工個人 late_grace_min → 職稱 late_grace_min → 預設 5。
+// 分鐘界線：寬限那一分鐘整分鐘都不算遲到。上班 10:30、寬限 10 → 10:40:00～10:40:59 不算，10:41:00 起算遲到。
+//          即 signedDiff >= (graceMin + 1) * 60 才算遲到（用 v147SignedDiff_ 處理跨午夜）。
+// 早退（下班）仍沿用原本 5 分鐘寬限，不受此設定影響。
+// Mac 還沒加上欄位時：讀不到 late_grace_min → 全部用預設 5（只套用分鐘界線）；寫入 → 回 NOT_READY。
+var V194_DEFAULT_GRACE_MIN_ = 5;
+var V194_MAX_GRACE_MIN_ = 60;
+var V194_OWNER_WEIGHT_ = 999;   // Owner＝dc_accounts.role_weight >= 999（不看帳號或角色名稱）
+var V194_EMP_GRACE_PATH_ = '/checkin/dc_employee_late_grace';   // 需要 Mac server.py v194
+var V194_LAST_EMP_GRACE_ = null;   // 最近一次 /checkin/employees（include_profile）回傳的 lateGraceByEmployee
+
+/** 純函式：寬限值 → 0..60 整數；空白／null／不合法 → null。 */
+function v194GraceMin_(v) {
+  if (v === null || v === undefined) return null;
+  if (typeof v === 'boolean') return null;
+  var s = String(v).trim();
+  if (!s || !/^\d{1,3}$/.test(s)) return null;
+  var n = Number(s);
+  return (n >= 0 && n <= V194_MAX_GRACE_MIN_) ? n : null;
+}
+
+/** 純函式：有效寬限＝個人 → 職稱 → 5。回 { min, source: 'employee'|'title'|'default' }。 */
+function v194EffectiveGrace_(empGrace, titleGrace) {
+  var e = v194GraceMin_(empGrace);
+  if (e !== null) return { min: e, source: 'employee' };
+  var t = v194GraceMin_(titleGrace);
+  if (t !== null) return { min: t, source: 'title' };
+  return { min: V194_DEFAULT_GRACE_MIN_, source: 'default' };
+}
+
+/** 純函式：上班打卡是否遲到（分鐘界線）。 */
+function v194IsLate_(inSec, startSec, graceMin) {
+  var g = v194GraceMin_(graceMin);
+  if (g === null) g = V194_DEFAULT_GRACE_MIN_;
+  return v147SignedDiff_(inSec, startSec) >= (g + 1) * 60;
+}
+
+/** Owner：只用工作階段裡的 dc_accounts.role_weight。 */
+function v194IsOwner_(session) {
+  return !!session && typeof session.acctWeight === 'number' && session.acctWeight >= V194_OWNER_WEIGHT_;
+}
+
+/** 純函式：titles 加上 graceByKey（職稱鍵 → 職稱寬限 或 null）。 */
+function v194AttachTitleGrace_(idx, titles) {
+  idx = idx || {};
+  idx.__grace194 = {};
+  (titles || []).forEach(function (t) {
+    if (!t) return;
+    var g = v194GraceMin_(t.late_grace_min != null ? t.late_grace_min : t.lateGraceMin);
+    [t.title, t.title_zh, t.title_en, t.titleZh, t.titleEn].forEach(function (k) {
+      var key = v147TitleKey_(k);
+      if (key && !(key in idx.__grace194)) idx.__grace194[key] = g;
+    });
+  });
+  return idx;
+}
+function v194TitleGraceOf_(idx, title) {
+  var m = idx && idx.__grace194;
+  if (!m) return null;
+  var k = v147TitleKey_(title);
+  return (k in m) ? m[k] : null;
+}
+
+/** 純函式：員工名單 → { 工號: 個人寬限或 null }。來源：/checkin/employees 的 lateGraceByEmployee 或 roster 列。 */
+function v194EmpGraceMap_(list) {
+  var m = {};
+  (list || []).forEach(function (e) {
+    if (!e) return;
+    var id = punchSanitizeText_(e.employee_id != null ? e.employee_id : e.employeeId, 40);
+    if (!id) return;
+    var g = e.late_grace_min !== undefined ? e.late_grace_min : e.lateGraceMin;
+    m[id] = v194GraceMin_(g);
+  });
+  return m;
+}
+
+/**
+ * 純函式：v147／v148 共用的遲到重算。dayGroup 為 null → v147（只用 shifts）；否則依 day_group 選班。
+ * empGrace：{ 工號: 個人寬限或 null } 或 null。
+ */
+function v194ApplyLate_(res, idx, dayGroup, empGrace) {
+  if (!res || !res.rows) return res;
+  var byEmp = {};
+  res.rows.forEach(function (r) { (byEmp[r.employeeId] = byEmp[r.employeeId] || []).push(r); });
+  Object.keys(byEmp).forEach(function (id) {
+    var rows = byEmp[id].slice().sort(function (a, b) { return a.segNo - b.segNo; });
+    var title = '';
+    rows.forEach(function (r) { if (!title && r.title) title = r.title; });
+    var wd = '';
+    rows.forEach(function (r) { if (!wd && (r.inDate || r.outDate)) wd = r.inDate || r.outDate; });
+    var dg = dayGroup === null ? null : v148DayGroup_(dayGroup || wd);
+    var list = null;
+    if (idx) {
+      if (dg === null) list = idx[v147TitleKey_(title)];
+      else { var gg = idx[v147TitleKey_(title)]; list = gg ? gg[dg] : null; }
+    }
+    var first = null;
+    rows.forEach(function (r) { if (!first && r.inTime && !r.missingIn && r.inSec != null) first = r; });
+    var last = rows[rows.length - 1];
+    var lastOut = (last && last.outTime && last.outSec != null) ? { sec: last.outSec, t: last.outAbs } : null;
+    var m = (list && list.length && first) ? v147MatchShift_(list, first.inSec, lastOut) : null;
+    var eg = (empGrace && Object.prototype.hasOwnProperty.call(empGrace, id)) ? empGrace[id] : null;
+    var eff = v194EffectiveGrace_(eg, v194TitleGraceOf_(idx, title));
+    rows.forEach(function (r) {
+      if (dg !== null) r.dayGroup = dg;
+      r.matchedShiftType = m ? m.type : '';
+      r.matchedShiftStart = m ? m.start : '';
+      r.matchedShiftEnd = m ? m.end : '';
+      r.earlyLeave = false; r.earlyLeaveMinutes = null;
+      r.lateGraceMin = eff.min; r.lateGraceSource = eff.source;   // v194
+      if (!m) {
+        // 職稱沒有設定任何班 → 原本以 10:00 為上班時間；同樣套用有效寬限與分鐘界線
+        r.late = !!(r === first && first && v194IsLate_(first.inSec, 10 * 3600, eff.min));
+        r.lateAfter = v147Hms_(10 * 3600 + eff.min * 60);
+        return;
+      }
+      r.lateAfter = v147Hms_(m.startSec + eff.min * 60);
+      r.late = !!(r === first && v194IsLate_(first.inSec, m.startSec, eff.min));
+    });
+    if (m && m.endSec != null && lastOut && last.outTime) {
+      var baseDate = last.inDate || last.outDate;
+      var endAbs = v121Abs_(baseDate, m.endSec);
+      if (m.endSec <= m.startSec) endAbs += 86400;
+      if (dayGroup === null) {
+        if (lastOut.t < endAbs) { last.earlyLeave = true; last.earlyLeaveMinutes = Math.round((endAbs - lastOut.t) / 60); }
+      } else if (lastOut.t < endAbs - V147_LATE_GRACE_SEC_) {   // v148：早退保留 5 分鐘寬限
+        last.earlyLeave = true; last.earlyLeaveMinutes = Math.round((endAbs - lastOut.t) / 60);
+      }
+    }
+  });
+  var lateIds = {};
+  res.rows.forEach(function (r) { if (r.late) lateIds[r.employeeId] = 1; });
+  res.lateCount = Object.keys(lateIds).length;
+  return res;
+}
+
+// ---- 覆寫 v147／v148 的索引與遲到計算 ----
+var v194OrigTitleShiftIndex147_ = v147TitleShiftIndex_;
+v147TitleShiftIndex_ = function (titles) { return v194AttachTitleGrace_(v194OrigTitleShiftIndex147_(titles), titles); };
+var v194OrigTitleShiftIndex148_ = v148TitleShiftIndex_;
+v148TitleShiftIndex_ = function (titles) { return v194AttachTitleGrace_(v194OrigTitleShiftIndex148_(titles), titles); };
+v147ApplyTitleShifts_ = function (res, idx, empGrace) { return v194ApplyLate_(res, idx, null, empGrace || null); };
+v148ApplyTitleShifts_ = function (res, idx, date, empGrace) { return v194ApplyLate_(res, idx, date || '', empGrace === undefined ? V194_LAST_EMP_GRACE_ : empGrace); };
+
+// ---- 職位班表輸出加上 lateGraceMin ----
+var v194OrigShiftsOut148_ = v148TitleShiftsOut_;
+v148TitleShiftsOut_ = function (titles) {
+  var out = v194OrigShiftsOut148_(titles);
+  var byTitle = {};
+  (titles || []).forEach(function (t) { if (t) byTitle[String(t.title || '').trim()] = v194GraceMin_(t.late_grace_min != null ? t.late_grace_min : t.lateGraceMin); });
+  out.forEach(function (o) { var g = byTitle[o.title]; o.lateGraceMin = (g === undefined || g === null) ? V194_DEFAULT_GRACE_MIN_ : g; o.lateGraceKnown = !(g === undefined || g === null); });
+  return out;
+};
+var v194OrigShiftsOut147_ = v147TitleShiftsOut_;
+v147TitleShiftsOut_ = function (titles) {
+  var out = v194OrigShiftsOut147_(titles);
+  var byTitle = {};
+  (titles || []).forEach(function (t) { if (t) byTitle[String(t.title || '').trim()] = v194GraceMin_(t.late_grace_min != null ? t.late_grace_min : t.lateGraceMin); });
+  out.forEach(function (o) { var g = byTitle[o.title]; o.lateGraceMin = (g === undefined || g === null) ? V194_DEFAULT_GRACE_MIN_ : g; o.lateGraceKnown = !(g === undefined || g === null); });
+  return out;
+};
+
+/** 驗證前端送來的職稱寬限。回 { ok, list } 或 { ok:false, msg }。 */
+function v194ParseTitleGraces_(arr) {
+  if (arr == null) return { ok: true, list: [] };
+  if (!Array.isArray(arr) || arr.length > 200) return { ok: false, msg: '遲到寬限資料格式不對，沒有儲存' };
+  var out = [];
+  for (var i = 0; i < arr.length; i++) {
+    var it = arr[i] || {};
+    var title = String(it.title == null ? '' : it.title).trim();
+    if (!title || title.length > 64) return { ok: false, msg: '職稱不對，沒有儲存' };
+    var raw = it.lateGraceMin !== undefined ? it.lateGraceMin : it.late_grace_min;
+    var g = v194GraceMin_(raw);
+    if (g === null) return { ok: false, msg: '「' + title + '」的遲到寬限必須是 0～60 的整數，沒有儲存' };
+    out.push({ title: title, late_grace_min: g });
+  }
+  return { ok: true, list: out };
+}
+
+/** 職位班表：儲存（v194）。p.items 可空白（只改寬限）；p.titleGraces = [{ title, lateGraceMin }]。 */
+saveTitleShiftSchedules = function (token, p) {
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    if (!v119EmpListAllowed_(session)) return fail_('FORBIDDEN', '無權使用此功能');
+    p = p || {};
+    var items = Array.isArray(p.items) ? p.items : [];
+    var tg = v194ParseTitleGraces_(p.titleGraces);
+    if (!tg.ok) return fail_('BAD_REQUEST', tg.msg);
+    if (items.length > 200) return fail_('BAD_REQUEST', '沒有要儲存的班表');
+    if (!items.length && !tg.list.length) return fail_('BAD_REQUEST', '沒有要儲存的班表');
+    var out = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i] || {};
+      var title = String(it.title == null ? '' : it.title).trim();
+      var ty = String(it.shiftType || it.shift_type || '').trim();
+      var dgRaw = it.dayGroup != null ? it.dayGroup : it.day_group;
+      var dg = String(dgRaw == null ? '' : dgRaw).trim() || 'sun_thu';
+      if (!title || title.length > 64) return fail_('BAD_REQUEST', '職稱不對，沒有儲存');
+      if (V147_SHIFT_TYPES_.indexOf(ty) < 0) return fail_('BAD_REQUEST', '班別不對，沒有儲存');
+      if (V148_DAY_GROUPS_.indexOf(dg) < 0) return fail_('BAD_REQUEST', '日期區間不對，沒有儲存');
+      var o = { title: title, day_group: dg, shift_type: ty };
+      var pairs = [['shiftStart', 'shift_start'], ['shiftEnd', 'shift_end']];
+      for (var k = 0; k < pairs.length; k++) {
+        var camel = pairs[k][0], snake = pairs[k][1];
+        var raw = Object.prototype.hasOwnProperty.call(it, camel) ? it[camel] : it[snake];
+        raw = raw == null ? '' : String(raw).trim();
+        var v = v147ShiftText_(raw);
+        if (raw && !v) return fail_('BAD_REQUEST', '上班／下班時間格式不對，沒有儲存');
+        o[snake] = v;
+      }
+      out.push(o);
+    }
+    var lock = LockService.getScriptLock();
+    if (!lock.tryLock(30000)) return fail_('BUSY');
+    try {
+      var body = { items: out, updated_by: String(session.accountId || session.account_id || session.id || '') };
+      if (tg.list.length) body.title_graces = tg.list;
+      var w = v119MacCall_('/checkin/title_shifts_save', body, session);
+      if (!w.ok) {
+        if (w.http === 403) return fail_('FORBIDDEN', '無權使用此功能');
+        if (w.http === 400) return fail_('BAD_REQUEST', w.serverError === 'UNKNOWN_TITLE' ? '職稱不在職稱對照表上，沒有儲存' : (w.serverError === 'BAD_LATE_GRACE' ? '遲到寬限必須是 0～60 的整數，沒有儲存' : '資料格式不對，沒有儲存'));
+        return fail_('MAC_DB_UNAVAILABLE', 'MAC_DB_UNAVAILABLE');
+      }
+      var titles = v148TitleShiftsOut_((w.body || {}).titles);
+      var graceSaved = !tg.list.length || (w.body || {}).late_grace_saved === true;
+      if (!graceSaved) return { ok: false, code: 'NOT_READY', error: 'NOT_READY', message: '班表已儲存，但 Mac 資料庫還沒有「遲到寬限」欄位，職稱寬限沒有儲存', titles: titles };
+      return { ok: true, saved: Number((w.body || {}).saved) || 0, graceSaved: tg.list.length, titles: titles };
+    } finally { lock.releaseLock(); }
+  } catch (err) {
+    Logger.log('saveTitleShiftSchedules v194 error: %s', errMsg_(err));
+    return attMacFail_(err, '無法儲存職位班表');
+  }
+};
+
+/** 驗證員工個人寬限輸入：空白／null → null（依職稱）；否則 0～60 整數。回 { ok, value }。 */
+function v194ParseEmpGrace_(raw) {
+  if (raw === null || raw === undefined) return { ok: true, value: null };
+  if (typeof raw === 'string' && (!raw.trim() || raw.trim() === 'null')) return { ok: true, value: null };
+  var g = v194GraceMin_(raw);
+  return g === null ? { ok: false } : { ok: true, value: g };
+}
+
+/**
+ * v194：設定員工個人遲到寬限（單人或多人）。只有 Owner（role_weight >= 999）。
+ * p = { items: [{ rowNo, employeeId, lateGraceMin: 0..60 | null }] }；null＝恢復依職稱。
+ */
+function setEmployeeLateGraceV194(token, p) {
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    if (!v119EmpListAllowed_(session)) return fail_('FORBIDDEN', '無權使用此功能');
+    if (!v194IsOwner_(session)) return fail_('FORBIDDEN', '只有老闆可以調整員工的遲到寬限');
+    { var ro = v186ReadOnlyDeny_(session); if (ro) return ro; }
+    p = p || {};
+    var items = Array.isArray(p.items) ? p.items : null;
+    if (!items || !items.length || items.length > 500) return fail_('BAD_REQUEST', '沒有選擇員工');
+    var out = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i] || {};
+      var rowNo = Number(it.rowNo != null ? it.rowNo : it.row_no);
+      var empId = punchSanitizeText_(it.employeeId != null ? it.employeeId : it.employee_id, 40);
+      if (!(rowNo >= 2) || Math.floor(rowNo) !== rowNo || !empId) return fail_('BAD_REQUEST', '員工資料不對，沒有儲存');
+      var g = v194ParseEmpGrace_(it.lateGraceMin !== undefined ? it.lateGraceMin : it.late_grace_min);
+      if (!g.ok) return fail_('BAD_REQUEST', '遲到寬限必須是 0～60 的整數，或留空（依職稱），沒有儲存');
+      out.push({ row_no: rowNo, employee_id: empId, late_grace_min: g.value });
+    }
+    var who = punchSanitizeText_((session.display_name || session.account_id) || '', 40);
+    var lock = LockService.getScriptLock();
+    if (!lock.tryLock(30000)) return fail_('BUSY');
+    try {
+      var w = v119MacCall_(V194_EMP_GRACE_PATH_, { items: out, updated_by: who }, session);
+      if (w.ok) return { ok: true, updated: Number((w.body || {}).updated) || 0, items: (w.body || {}).items || [] };
+      if (w.http === 404 && (!w.serverError || w.serverError === 'NOT_FOUND')) return fail_('NOT_READY', 'Mac 資料庫接收程式還沒有「員工遲到寬限」功能，沒有儲存');
+      if (w.http === 403) return fail_('FORBIDDEN', '只有老闆可以調整員工的遲到寬限');
+      if (w.http === 400 || w.http === 409) return fail_('BAD_REQUEST', '員工資料剛剛有變動或格式不對，沒有儲存（' + (w.serverError || '') + '）');
+      if (w.http === 503) return fail_('NOT_READY', 'Mac 資料庫還沒加上「遲到寬限」欄位，沒有儲存');
+      return fail_('MAC_DB_UNAVAILABLE', 'MAC_DB_UNAVAILABLE');
+    } finally { lock.releaseLock(); }
+  } catch (err) {
+    Logger.log('setEmployeeLateGraceV194 error: %s', errMsg_(err));
+    return attMacFail_(err, '無法儲存遲到寬限');
+  }
+}
+
+/** v194：新增員工時可選填個人寬限；新增成功後寫入。空白＝依職稱。 */
+var v194OrigAddEmployeeV131_ = addEmployeeV131;
+addEmployeeV131 = function (token, payload) {
+  payload = payload || {};
+  var has = Object.prototype.hasOwnProperty.call(payload, 'lateGraceMin');
+  var g = has ? v194ParseEmpGrace_(payload.lateGraceMin) : { ok: true, value: null };
+  if (!g.ok) return fail_('BAD_REQUEST', '遲到寬限必須是 0～60 的整數，或留空（依職稱）');
+  var res = v194OrigAddEmployeeV131_(token, payload);
+  if (!res || !res.ok || g.value === null) return res;
+  res.lateGraceSaved = false;
+  try {
+    var session = loadSession_(token);
+    var w = v119MacCall_(V194_EMP_GRACE_PATH_, { items: [{ row_no: Number(res.row), employee_id: String(res.employeeId || ''), late_grace_min: g.value }], updated_by: punchSanitizeText_((session && (session.display_name || session.account_id)) || '', 40), on_create: true }, session);
+    res.lateGraceSaved = !!(w && w.ok);
+  } catch (e) { res.lateGraceSaved = false; }
+  return res;
+};
+// =================== end v194 遲到寬限 ===================
+
+// ===================== v198（Todd 2026-12-23 01:52 CST：「Add a delete button for boss only to delete an check record」）=====================
+// 統一刪除入口 deleteCheckRecordV198(token, payload)。只有伺服器端工作階段裡的 dc_accounts.role_weight（session.acctWeight）>= 999 才能刪；不看角色名稱、不看前端傳來的權重。
+// 軟刪除：沿用 Mac 既有 POST /audit/record_delete（v98），只在該筆檢查紀錄填 deleted_at／deleted_by；不刪列、不動稽核結果表、不動 Google Drive 照片／檔案。
+// 支援類型：opening（舊「稽核結果」頁的早班開門檢查）／pre_open／xlb_night／inner_kitchen_night／inner_kitchen_other／xlb_dept_night／closing_audit（來源 nightly_closing）。
+//   Mac 目前的 RECDEL_TABLE 沒有 xlb_dept_night → Mac 回 400 BAD_CHECK_TYPE，這裡轉成 DELETE_TYPE_NOT_SUPPORTED（什麼都沒刪）；Mac 補上後不用再改這裡。
+var DELETE_OWNER_MIN_WEIGHT_V198 = 999;
+var DELETE_MAC_TYPE_V198 = {
+  opening: 'opening', morning: 'opening',
+  pre_open: 'pre_opening', pre_opening: 'pre_opening',
+  pre_closing: 'pre_closing', preclose: 'pre_closing',
+  xlb_night: 'xlb_night',
+  inner_kitchen_night: 'inner_kitchen_night',
+  inner_kitchen_other: 'inner_kitchen_other',
+  xlb_dept_night: 'xlb_dept_night',
+  closing_audit: 'closing', nightly_closing: 'closing', closing: 'closing', evening: 'closing'
+};
+function deleteIsOwnerV198_(session) {
+  return !!session && typeof session.acctWeight === 'number' && session.acctWeight >= DELETE_OWNER_MIN_WEIGHT_V198;
+}
+function deleteKindV198_(kind) {
+  var k = String(kind == null ? '' : kind).trim();
+  if (!k) return '';
+  return Object.prototype.hasOwnProperty.call(DELETE_MAC_TYPE_V198, k) ? k : '';
+}
+/** 由 reportKey（row:N|ts:…）找出該筆的 submission_id；找不到回 ''。 */
+function deleteResolveSidV198_(kind, parsed) {
+  var mac = DELETE_MAC_TYPE_V198[kind];
+  if (mac === 'xlb_dept_night') {
+    var xd = xlbDeptNightFindByReport_(parsed);
+    return xd ? String(xd.submission_id || '').trim() : '';
+  }
+  if (mac === 'pre_closing') {
+    var pc198 = preCloseFindByReport_(parsed);
+    return pc198 ? String(pc198.submission_id || '').trim() : '';
+  }
+  if (mac === 'closing') {
+    var src = closingAuditSourceRowsV162_();   // /daily/list closing 已濾掉 deleted_at 有值的列
+    for (var i = 0; i < src.length; i++) {
+      var s = src[i] || {};
+      var rowNo = parseInt(s.row_no, 10) || parseInt(s.sheet_row, 10) || 0;
+      if (!parsed.row || rowNo !== parseInt(parsed.row, 10)) continue;
+      var sub = closingAuditFieldV162_(s, ['submitted_at', '送出時間']);
+      if (parsed.submitted && sub && !submittedTimeMatches_(sub, parsed.submitted)) continue;
+      return String(s.submission_id || '').trim();
+    }
+    return '';
+  }
+  var v98kind = (mac === 'opening') ? 'opening' : kind;
+  return auditDeleteResolveSidV98_(v98kind, parsed);
+}
+/**
+ * payload: {kind, reportKey, submissionId?}；也接受 JSON 字串。
+ * 成功 {ok:true, deleted:true, alreadyDeleted?, mode:'soft', kind, macType, reportKey, submissionId, driveUntouched:true}
+ * 失敗 code：NO_SESSION／FORBIDDEN／DELETE_BAD_TYPE／DELETE_BAD_KEY／DELETE_NOT_FOUND／DELETE_ID_MISMATCH／DELETE_TYPE_NOT_SUPPORTED／AUDIT_DELETE_NOT_AVAILABLE／DAILY_DB_UNAVAILABLE
+ */
+function deleteCheckRecordV198(token, payload) {
+  var session = loadSession_(token);
+  if (!session) return fail_('NO_SESSION');
+  if (!deleteIsOwnerV198_(session)) return fail_('FORBIDDEN', '僅老闆可刪除此檢查紀錄');
+  var p = payload;
+  if (typeof p === 'string') { try { p = JSON.parse(p); } catch (e) { p = null; } }
+  if (!p || typeof p !== 'object') p = {};
+  var kind = deleteKindV198_(p.kind != null ? p.kind : p.checkType);
+  if (!kind) return fail_('DELETE_BAD_TYPE', '無效的檢查類型');
+  if (kind === 'xlb_dept_night' || DELETE_MAC_TYPE_V198[kind] === 'xlb_dept_night') kind = 'xlb_dept_night';
+  var rawKey = String(p.reportKey == null ? '' : p.reportKey).trim().replace(/^[a-z_]+\|/, '');
+  if (!rawKey && p.rowNo != null && String(p.rowNo).trim() !== '') rawKey = 'row:' + String(p.rowNo).trim();
+  var mn = rawKey.match(/^nightly:(\d+):(.*)$/);   // 舊 nightly 報告編號格式
+  if (mn) rawKey = makeAuditReportKey_(mn[1], mn[2]);
+  var mr = rawKey.match(/^row:(\d+)$/);   // 只有列號、沒有 |ts: 的報告編號
+  if (mr) rawKey = makeAuditReportKey_(mr[1], '');
+  var parsed = rawKey ? parseAuditReportKey_(rawKey) : null;
+  var wantSid = String(p.submissionId == null ? (p.id == null ? '' : p.id) : p.submissionId).trim();
+  if (!parsed && !wantSid) return fail_('DELETE_BAD_KEY', '缺少紀錄編號，沒有刪除任何資料');
+  if (parsed && !(parseInt(parsed.row, 10) > 0)) parsed = null;
+  if (!parsed && !wantSid) return fail_('DELETE_BAD_KEY', '無效的報告編號，沒有刪除任何資料');
+  var sid = '';
+  if (parsed) {
+    try { sid = deleteResolveSidV198_(kind, parsed); } catch (e) { return fail_('DAILY_DB_READ_UNAVAILABLE'); }
+    if (!sid) return fail_('DELETE_NOT_FOUND', '找不到這筆紀錄（可能已經被刪除），沒有刪除任何資料');
+    if (wantSid && wantSid !== sid) return fail_('DELETE_ID_MISMATCH', '紀錄編號不一致，沒有刪除任何資料');
+  } else {
+    sid = wantSid;   // 只有 submission_id：Mac 以 submission_id 精確比對，找不到回 NOT_FOUND
+  }
+  if (!/^(?:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|TEST-[A-Za-z0-9._-]{3,80})$/.test(sid)) {
+    return fail_('DELETE_BAD_KEY', '紀錄編號格式不正確，沒有刪除任何資料');
+  }
+  var macType = DELETE_MAC_TYPE_V198[kind];
+  var r = dailyMacCall_(AUDIT_DELETE_PATH_V98_, { check_type: macType, submission_id: sid, deleted_by: String(session.account_id || ''), mode: 'soft', app_version: APP_VERSION });
+  if (!r.ok) {
+    var se = String(r.serverError || (r.body && r.body.error) || '');
+    if (r.http === 404 && se === 'NOT_FOUND') return fail_('DELETE_NOT_FOUND', '找不到這筆紀錄（可能已經被刪除），沒有刪除任何資料');
+    if (r.http === 400 && se === 'BAD_CHECK_TYPE') return fail_('DELETE_TYPE_NOT_SUPPORTED', '這種檢查的刪除功能還沒在資料庫端啟用，這筆沒有被刪除');
+    if (r.http === 404 || r.http === 405) return fail_('AUDIT_DELETE_NOT_AVAILABLE', '刪除功能還沒啟用（資料庫端尚未新增刪除功能），這筆沒有被刪除');
+    return fail_('DAILY_DB_UNAVAILABLE');
+  }
+  dailyPgInvalidate_();
+  auditMergedInvalidate_();
+  try { MAC_TAB_CACHE_ = {}; } catch (e2) {}
+  return { ok: true, deleted: true, alreadyDeleted: !!(r.body && r.body.already_deleted), mode: 'soft', kind: kind, macType: macType,
+    reportKey: parsed ? parsed.reportKey : '', submissionId: sid, driveUntouched: true };
+}
+// ===================== end v198 =====================
+
+
+// ===================== v203：關店前檢查 pre_closing（Todd 2026-12-23 12:13 CST 電話同意）=====================
+// 比照開店前檢查 pre_open，精簡為 3 區共 18 張照片（Waiter Station 8 + Bar 4 + Dining Room 6），不做早晚班人數比對。
+// 權限動態讀 function_permissions 002-3（evening，weight 500，supervisor_range 580-599）；不寫死帳號。
+// Mac Postgres：public.pre_closing_checks（/preclose/submit、/preclose/list）與 public.pre_closing_audit_results（/preclose/audit_list）。
+// 整體分數只讀資料庫「整體」列（v201）；支援 Owner 軟刪除（v198）；搭配 v202 每 10 秒自動刷新燈號。
+var PRE_CLOSE_CHECK_TYPE = 'pre_closing';
+var PRE_CLOSE_HOME_ITEM = 'evening';
+var PRE_CLOSE_MAC_CHECK_TYPE = 'pre_closing';
+var PRE_CLOSE_CHECK_NAME = '關店前檢查';
+var PRE_CLOSE_SHEET_NAME = 'pre_closing_checks';
+var PRE_CLOSE_STORAGE_READY = true;
+var PRE_CLOSE_NOT_READY_MSG = '關店前檢查尚未開通';
+var PRE_CLOSE_SUBMIT_PATH = '/preclose/submit';
+var PRE_CLOSE_LIST_PATH = '/preclose/list';
+var PRE_CLOSE_AUDIT_LIST_PATH = '/preclose/audit_list';
+var PRE_CLOSE_AUDIT_RUNNING_WINDOW_MS = 10 * 60 * 1000;
+var PRE_CLOSE_SID_RE_ = /^[A-Za-z0-9._-]{4,80}$/;
+
+var PRE_CLOSE_SECTIONS = [
+  { id: 'pc_waiter_station', label: '服務生工作站', labelEn: 'Waiter Station', labelEs: 'Estación de meseros',
+    cols: ['waiter_station_photo1', 'waiter_station_photo2', 'waiter_station_photo3', 'waiter_station_photo4',
+           'waiter_station_photo5', 'waiter_station_photo6', 'waiter_station_photo7', 'waiter_station_photo8'], req: 8 },
+  { id: 'pc_bar', label: '酒吧區', labelEn: 'Bar', labelEs: 'Bar',
+    cols: ['bar_area_photo1', 'bar_area_photo2', 'bar_area_photo3', 'bar_area_photo4'], req: 4 },
+  { id: 'pc_dining', label: '用餐區', labelEn: 'Dining Room', labelEs: 'Comedor',
+    cols: ['dining_area_photo1', 'dining_area_photo2', 'dining_area_photo3', 'dining_area_photo4',
+           'dining_area_photo5', 'dining_area_photo6'], req: 6 }
+];
+
+function preCloseMacList_(filter) {
+  var r = xlbMacCall_(PRE_CLOSE_LIST_PATH, filter || {});
+  if (!r.ok || !r.body || r.body.ok !== true) return { ok: false, rows: [], r: r };
+  return { ok: true, rows: Array.isArray(r.body.rows) ? r.body.rows : [] };
+}
+
+function preCloseAuditFetch_(filter, includeTest) {
+  var body = {};
+  if (filter) for (var k in filter) if (Object.prototype.hasOwnProperty.call(filter, k) && filter[k] !== undefined) body[k] = filter[k];
+  if (!includeTest) body.exclude_test = true;
+  var r = xlbMacCall_(PRE_CLOSE_AUDIT_LIST_PATH, body);
+  if (!r.ok || !r.body || r.body.ok !== true) return { ok: false, rows: [], r: r };
+  return { ok: true, rows: Array.isArray(r.body.rows) ? r.body.rows : [], truncated: !!r.body.truncated };
+}
+
+function preCloseFindByReport_(parsed) {
+  // v204：與 preOpenFindByReport_ 相同：先用列號，沒有列號（或列號找不到）再用送出時間前綴；
+  // v203 在沒有列號時直接回 null → 只有送出時間的報告編號會找不到紀錄。
+  var tries = [];
+  if (parsed && parsed.row) tries.push({ row_no: parsed.row });
+  var pre = xlbSubmittedPrefix_(parsed && parsed.submitted);
+  if (pre) tries.push({ submitted_prefix: pre });
+  for (var i = 0; i < tries.length; i++) {
+    var q = tries[i];
+    q.limit = 5;
+    var got = preCloseMacList_(q);
+    if (!got.ok) throw new Error('XLB_DB_READ_UNAVAILABLE');
+    for (var r = 0; r < got.rows.length; r++) {
+      var sub = String(got.rows[r].submitted_at || '');
+      if (q.row_no && parsed.submitted && !submittedTimeMatches_(sub, parsed.submitted)) continue;
+      return got.rows[r];
+    }
+  }
+  return null;
+}
+
+function preCloseAuditClassify_(rows) {
+  // 直接沿用 preOpenAuditClassify_ 的分類規則（v201：整體分只讀資料庫「整體」列；無整體列則 overall=null）
+  var c = preOpenAuditClassify_(rows);
+  return c;
+}
+
+function preCloseAuditStatusPg_(parsed) {
+  var row = preCloseFindByReport_(parsed);
+  if (!row) return { state: 'none', overall: null, photos: [], itemCount: 0, photoCount: 0 };
+  var sid = String(row.submission_id || '').trim();
+  if (!sid) return { state: 'none', overall: null, photos: [], itemCount: 0, photoCount: 0 };
+  var aud = preCloseAuditFetch_({ submission_id: sid, limit: 200 }, true);
+  if (!aud.ok) throw new Error('XLB_DB_READ_UNAVAILABLE');
+  var c = preCloseAuditClassify_(aud.rows);
+  if (c.state === 'none') {
+    var submitted = String(row.submitted_at || '').trim();
+    var ageMs = new Date().getTime() - auditTimeMs_(submitted);
+    if (submitted && ageMs >= 0 && ageMs < PRE_CLOSE_AUDIT_RUNNING_WINDOW_MS) {
+      c.state = 'running';
+    }
+  }
+  return c;
+}
+
+function preCloseAuditRecFromRow_(row) {
+  var submittedAt = String(row.submitted_at || '').trim();
+  var rowNo = parseInt(row.row_no, 10) || 0;
+  return {
+    preClose: true,
+    checkType: PRE_CLOSE_CHECK_TYPE,
+    checkName: PRE_CLOSE_CHECK_NAME,
+    sheetName: PRE_CLOSE_SHEET_NAME,
+    sheetRow: rowNo,
+    store: String(row.store_name || ''),
+    date: String(row.check_date || ''),
+    checker: String(row.inspector || ''),
+    checkTime: String(row.check_time || ''),
+    submittedAt: submittedAt,
+    reportKey: makeAuditReportKey_(rowNo, submittedAt),
+    submissionId: String(row.submission_id || ''),
+    appVersion: String(row.app_version || '')
+  };
+}
+
+function sendPreCloseAuditRequest(token, submissionId) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    var denied = denyUnlessHomeItem_(session, PRE_CLOSE_HOME_ITEM);
+    if (denied) return denied;
+    var sid = String(submissionId || '').trim();
+    if (!PRE_CLOSE_SID_RE_.test(sid)) return fail_('XLB_BAD_REQUEST');
+    var got = preCloseMacList_({ submission_id: sid, limit: 1 });
+    if (!got.ok) return fail_('XLB_DB_READ_UNAVAILABLE');
+    if (!got.rows.length) return { ok: false, code: 'XLB_NOT_FOUND', error: 'not found' };
+    var aud = preCloseAuditFetch_({ submission_id: sid, overall_only: true, limit: 5 }, true);
+    if (aud.ok && aud.rows.length) { xlbAuditClaimPut_(sid, { n: 1, at: new Date().getTime(), done: true, failed: false }); return { ok: true, state: 'audited' }; }
+    var cl = xlbAuditTryClaim_(sid);
+    if (!cl.claimed) return (cl.state === 'busy') ? { ok: false, code: 'XLB_BUSY', error: 'busy; will retry', state: 'busy' } : { ok: true, state: cl.state };
+    var res = xlbAuditSendClaimed_(sid, preCloseAuditRecFromRow_(got.rows[0]), cl.n);
+    if (res.state === 'failed') return { ok: false, code: 'XLB_AUDIT_SEND_FAILED', error: 'audit request not delivered; will retry', state: 'failed' };
+    return { ok: true, state: res.state };
+  } catch (err) {
+    Logger.log('sendPreCloseAuditRequest error: %s', errMsg_(err));
+    return fail_('SERVER_ERROR', errMsg_(err));
+  }
+}
+
+function preClosePhotoLinks_(row) {
+  var out = [];
+  for (var i = 0; i < PRE_CLOSE_SECTIONS.length; i++) {
+    var sec = PRE_CLOSE_SECTIONS[i];
+    for (var c = 0; c < sec.cols.length; c++) {
+      var u = String(row[sec.cols[c]] || '').trim();
+      var rec = { header: sec.cols[c], areaId: sec.id, areaLabel: sec.label, areaLabelEn: sec.labelEn, areaLabelEs: sec.labelEs, sectionNo: i + 1, photoNo: c + 1,
+        url: (u && u !== PENDING) ? u : '' };
+      if (!rec.url) rec.missing = '待補';
+      out.push(rec);
+    }
+  }
+  return out;
+}
+
+function getPreCloseAuditList(token, storeKey, startDate, endDate) {
+  v211CaptureArgs_(arguments);   // v211：google.script.run 尾端 geo 參數
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    var denied = denyUnlessHomeItem_(session, 'restaurant_audit');
+    if (denied) return denied;
+    denied = denyUnlessSupervisorAuditType_(session, PRE_CLOSE_HOME_ITEM);
+    if (denied) return denied;
+    if (!PRE_CLOSE_STORAGE_READY) return { ok: true, results: [], empty: true };
+    var list = readPreCloseAuditList_(storeKey, startDate, endDate);
+    return { ok: true, results: list, empty: list.length === 0, checkType: PRE_CLOSE_CHECK_TYPE };
+  } catch (err) {
+    if (String(err && err.message || err) === 'XLB_DB_READ_UNAVAILABLE') return fail_('XLB_DB_READ_UNAVAILABLE');
+    Logger.log('getPreCloseAuditList error: %s', errMsg_(err));
+    return fail_('SERVER_ERROR', errMsg_(err));
+  }
+}
+
+function readPreCloseAuditList_(storeKey, startDate, endDate) {
+  // v204：改成與 readPreOpenAuditList_ 相同的流程與欄位名稱。
+  // v203 呼叫了不存在的 xlbStoreNamesForKey_ → ReferenceError → 「部分檢查類型載入失敗」；店別改在這裡用 resolveListStoreKey_ ＋ auditStoreMatches_ 過濾（同開店前檢查）。
+  var start = parseSheetDateYmd_(startDate);
+  var end = parseSheetDateYmd_(endDate) || start;
+  if (!start) return [];
+  if (end < start) { var tmp = start; start = end; end = tmp; }
+  var got = preCloseMacList_({ from: start, to: end, limit: 500 });
+  if (!got.ok) throw new Error('XLB_DB_READ_UNAVAILABLE');
+  var aud = preCloseAuditFetch_({ from: start, to: ymdAddDays_(end, 3), limit: 5000 }, false);   // 稽核日期可能比檢查日晚
+  if (!aud.ok) throw new Error('XLB_DB_READ_UNAVAILABLE');   // v204：稽核讀不到就回錯誤，不再靜默顯示成未稽核
+  var bySid = {};
+  for (var a = 0; a < aud.rows.length; a++) {
+    var asid = String(aud.rows[a].submission_id || '').trim();
+    if (!bySid[asid]) bySid[asid] = [];
+    bySid[asid].push(aud.rows[a]);
+  }
+  var sk = resolveListStoreKey_(storeKey);
+  var storeObj = null;
+  if (sk && sk !== 'all' && sk !== '全部門市') {
+    storeObj = findStore_(sk);
+    if (!storeObj) storeObj = { id: sk, shortName: sk, name: sk };
+  }
+  var out = [];
+  var now = new Date().getTime();
+  for (var i = 0; i < got.rows.length; i++) {
+    var r = got.rows[i] || {};
+    if (preOpenIsTestRow_(r)) continue;   // 正式畫面不顯示測試列
+    var ymd = parseSheetDateYmd_(r.check_date);
+    if (!ymd || ymd < start || ymd > end) continue;
+    var storeVal = String(r.store_name || '').trim();
+    if (storeObj && !auditStoreMatches_(storeObj, storeVal)) continue;
+    var submitted = String(r.submitted_at || '').trim();
+    var rowNo = parseInt(r.row_no, 10) || 0;
+    var sid = String(r.submission_id || '');
+    var nv = xlbNightNoteView_(preOpenNoteText_(r), r.notes_original, r.notes_en);
+    var rec = {
+      checkKind: PRE_CLOSE_CHECK_TYPE,
+      groupLabel: PRE_CLOSE_CHECK_NAME,
+      sheetRow: rowNo,
+      rowNo: rowNo,
+      xlbSubmissionId: sid,
+      submissionId: sid,
+      appVersion: String(r.app_version || ''),
+      storage: 'postgres',
+      date: ymd,
+      store: storeVal,
+      inspector: String(r.inspector || '').trim(),   // v204：前端清單／明細讀 row.inspector（v203 只給 checker → 檢查人顯示 —）
+      checker: String(r.inspector || '').trim(),
+      checkTime: formatCheckTimeCell_(r.check_time),
+      submitted: submitted,
+      reportKey: makeAuditReportKey_(rowNo, submitted),
+      anomalyCount: 0,
+      anomalies: '',
+      note: nv.text, noteOriginal: nv.original, noteEn: nv.en, noteBlank: nv.blank, noteLabel: nv.label,
+      noteLang: String(r.notes_language || ''),
+      role: String(r.role || ''),
+      location: String(r.in_store_location || ''),
+      lat: String(r.gps_lat || ''), lng: String(r.gps_lng || ''), distanceM: String(r.distance_m || ''), locateMethod: String(r.location_method || ''),
+      storeSource: String(r.store_source || ''),
+      signatureUrl: /^https:\/\//.test(String(r.signature || '')) ? String(r.signature) : '',
+      photos: preClosePhotoLinks_(r),
+      testFlag: '', isTest: false
+    };
+    var c = preCloseAuditClassify_(bySid[sid] || []);
+    rec.auditState = c.state;
+    rec.audited = isTerminalAuditState_(c.state);
+    rec.auditOverall = c.overall || null;
+    rec.auditZoneSummary = c.zoneSummary || [];
+    rec.auditPhotoAvg = null;   // v201：整體分只讀資料庫「整體」列
+    rec.auditPhotoCount = c.itemCount || c.photoCount || 0;
+    rec.auditItemCount = rec.auditPhotoCount;
+    if (c.state === 'none') {   // 剛送出、Audit Bot 還沒寫任何列 → 顯示「稽核中」
+      var ageMs = now - auditTimeMs_(submitted);
+      if (submitted && ageMs >= 0 && ageMs < PRE_CLOSE_AUDIT_RUNNING_WINDOW_MS) { rec.auditState = 'running'; rec.auditOverall = null; rec.auditPhotoCount = 0; rec.auditItemCount = 0; }
+    }
+    applyBotVerdictV52_(rec, c);
+    applyAuditOutcomeV97_(rec, c);
+    out.push(rec);
+  }
+  out.sort(compareAuditListNewestFirst_);
+  return out;
+}
+
+function collectPreClosePhotoIds_(sheetRow) {
+  var got = preCloseMacList_({ row_no: sheetRow, limit: 1 });
+  if (!got.ok) throw new Error('XLB_DB_READ_UNAVAILABLE');
+  if (!got.rows.length) return null;
+  var row = got.rows[0];
+  var ids = {};
+  for (var k in row) {
+    if (!Object.prototype.hasOwnProperty.call(row, k)) continue;
+    if (/_photo\d+$/.test(k) || k === 'signature') addPhotoIdsFromRaw_(ids, row[k]);
+  }
+  return ids;
+}
+
+function buildPreCloseRow_(session, store, payload, signatureUrl, note) {
+  var roleRaw = sessionRoleV54_(session);
+  var row = {
+    submission_id: Utilities.getUuid(),
+    submitted_at: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss'),
+    check_type: PRE_CLOSE_MAC_CHECK_TYPE,
+    store_name: store ? store.name : '',
+    in_store_location: String(payload.inStoreLocation || '').trim(),
+    check_date: String(payload.date || '').trim(),
+    check_time: String(payload.checkTime || '').trim(),
+    inspector: String(session.name || '').trim(),
+    login_account: String(session.account_id || '').trim(),
+    role: roleRaw.role,
+    role_code: roleRaw.role_code
+  };
+  var photos = (payload && payload.photos && typeof payload.photos === 'object') ? payload.photos : {};
+  for (var i = 0; i < PRE_CLOSE_SECTIONS.length; i++) {
+    var sec = PRE_CLOSE_SECTIONS[i];
+    var list = Array.isArray(photos[sec.id]) ? photos[sec.id] : [];
+    for (var j = 0; j < sec.cols.length; j++) {
+      var u = String(list[j] || '').trim();
+      row[sec.cols[j]] = /^https:\/\/drive\.google\.com\//.test(u) ? u : '';
+    }
+  }
+  row.notes_zh = preOpenNotesZh_(note);
+  row.notes_original = note.original;
+  row.notes_language = note.lang;
+  row.notes_en = note.en;
+  row.signature = signatureUrl || '';
+  row.gps_lat = payload.gps && payload.gps.lat != null ? String(payload.gps.lat) : '';
+  row.gps_lng = payload.gps && payload.gps.lng != null ? String(payload.gps.lng) : '';
+  row.distance_m = payload.gps && payload.gps.distanceM != null ? String(payload.gps.distanceM) : '';
+  row.location_method = String(payload.locationMethod || '');
+  row.store_source = String(payload.storeSource || '');
+  row.pdf = '';
+  row.test_flag = payload.testFlag ? String(payload.testFlag) : '';
+  return row;
+}
+
+function missingPreClosePhotos_(payload) {
+  var photos = (payload && payload.photos && typeof payload.photos === 'object') ? payload.photos : {};
+  var out = [];
+  for (var i = 0; i < PRE_CLOSE_SECTIONS.length; i++) {
+    var sec = PRE_CLOSE_SECTIONS[i];
+    var list = Array.isArray(photos[sec.id]) ? photos[sec.id] : [];
+    var have = 0;
+    for (var j = 0; j < list.length; j++) if (/^https:\/\/drive\.google\.com\//.test(String(list[j] || '').trim())) have++;
+    if (have < sec.req) out.push({ id: sec.id, label: sec.label, labelEn: sec.labelEn, labelEs: sec.labelEs, need: sec.req, have: have });
+  }
+  return out;
+}
+
+function submitPreCloseCheck_(token, payload) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(30000)) return fail_('BUSY');
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    var denied = denyUnlessHomeItem_(session, PRE_CLOSE_HOME_ITEM);
+    if (denied) return denied;
+    if (!PRE_CLOSE_STORAGE_READY) return fail_('PRE_CLOSE_NOT_READY', PRE_CLOSE_NOT_READY_MSG);
+    payload = applyServerCheckClock_(payload || {});
+    var store = findStore_(payload.storeId || payload.store);
+    if (!store) return fail_('STORE_REQUIRED');
+    var dateStr = String(payload.date || '').trim();
+    if (!dateStr) return fail_('DATE_REQUIRED');
+    var timeStr = checkTimeOrPending_(payload);
+    if (timeStr === PENDING) return fail_('TIME_REQUIRED');
+    var sig = String(session.signature_url || '').trim();
+    if (!sig) return fail_('SIGNATURE_REQUIRED');
+    var shortPhotos = missingPreClosePhotos_(payload);
+    if (shortPhotos.length) {
+      var shortRes = fail_('PHOTOS_SHORT', photosShortMessage_(shortPhotos));
+      shortRes.short = shortPhotos;
+      return shortRes;
+    }
+    var note = bilingualNote_(payload.note);
+    var row = buildPreCloseRow_(session, store, payload, sig, note);
+    var put = xlbMacCall_(PRE_CLOSE_SUBMIT_PATH, { row: row, app_version: APP_VERSION });
+    if (!put.ok) {
+      var pf = xlbFail_(put, 'write');
+      pf.error = '關店前檢查資料庫暫時連不上或拒絕寫入，這次沒有存任何資料，請稍後再試。 | The Pre-Closing Check database is unreachable or rejected the write; nothing was saved. Please try again later. | La base de datos de la revisión antes de cerrar no responde o rechazó el registro; no se guardó nada. Intente más tarde.' + (put.serverError ? ' [' + put.serverError + ']' : '');
+      return pf;
+    }
+    try {
+      delete session.signature_url;
+      delete session.signature_id;
+      putSessionV109_(token, session);
+    } catch (e3) {}
+    return {
+      ok: true,
+      checkType: PRE_CLOSE_CHECK_TYPE,
+      submission_id: row.submission_id,
+      row: parseInt(put.body.row_no, 10) || 0,
+      sheetRow: parseInt(put.body.row_no, 10) || 0,
+      rowNo: parseInt(put.body.row_no, 10) || 0,
+      storage: 'postgres',
+      appVersion: APP_VERSION,
+      note: note.text,
+      duplicate: !!put.body.duplicate,
+      auditDeferred: true
+    };
+  } catch (err) {
+    Logger.log('submitPreCloseCheck_ error: %s', errMsg_(err));
+    return fail_('SERVER_ERROR', errMsg_(err));
+  } finally {
+    try { lock.releaseLock(); } catch (e) {}
+  }
+}
+// ===================== end v203 pre_closing =====================
+
+// ===================== v207（Todd 2026-12-23 17:14 CST 電話；之後確認只有老闆可用）：長按「重新稽核」=====================
+//   前端：餐館 Audit →「Audit Bot 稽核」分頁長按一筆 → 小選單「重新稽核」／「離開」→ requestReauditV207(token, payload)。
+//   權限：只有伺服器端工作階段的 dc_accounts.role_weight（session.acctWeight）>= 999（和 v198 刪除同一個判斷 deleteIsOwnerV198_）；不看角色名稱、帳號名稱。
+//   流程：找到該筆檢查紀錄 → 請 Mac 把該筆「整體」列標成「重新稽核中」（清掉總分）→ 送 Audit Bot webhook
+//         {type:'audit_request', reaudit:true, …既有 audit_request 欄位}（不走 10 分鐘冷卻、不因已有結果而略過）。
+//   Mac：目前 server.py 沒有任何端點能把整體列改成「重新稽核中」（*_audit_write 只新增不更新；開店前／關店前／內廚房／內廚房（其他）／小籠包部夜間
+//         的 audit_result 有 CHECK 限制，不能寫「重新稽核中」）。所以先呼叫 POST /audit/reaudit_mark；Mac 尚未提供時 →
+//         回傳 marked:false、markStatus:'MAC_ENDPOINT_MISSING'，webhook 照送（由 Audit Bot 收到 reaudit:true 後處理標記）。
+var REAUDIT_MARK_PATH_V207 = '/audit/reaudit_mark';
+var REAUDIT_LABEL_V207 = '重新稽核中';
+
+function reauditKindV207_(v) {
+  var k = String(v == null ? '' : v).trim();
+  if (k === 'pre_opening') k = 'pre_open';
+  if (k === 'preclose') k = 'pre_closing';
+  if (k === 'nightly_closing' || k === 'closing') k = 'closing_audit';
+  if (k === 'morning' || k === 'evening') k = 'opening';
+  var ok = ['opening', 'pre_open', 'pre_closing', 'xlb_night', 'inner_kitchen_night', 'inner_kitchen_other', 'xlb_dept_night', 'closing_audit'];
+  return ok.indexOf(k) >= 0 ? k : '';
+}
+
+/** 送 Audit Bot webhook（不加冷卻、不檢查已稽核）。 */
+function reauditSendWebhookV207_(body) {
+  var url = getProp_(AUDIT_BOT_WEBHOOK_URL_PROP);
+  if (!url) return { ok: false, reason: 'webhook 未設定' };
+  var hookKey = getProp_(AUDIT_BOT_WEBHOOK_KEY_PROP);
+  body.key = hookKey;
+  try {
+    var resp = UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json',
+      headers: { 'Authorization': 'Bearer ' + hookKey, 'Accept': 'application/json' },
+      payload: JSON.stringify(body), muteHttpExceptions: true });
+    var code = resp.getResponseCode();
+    if (code < 200 || code >= 300) return { ok: false, reason: 'webhook 回應 ' + code };
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, reason: errMsg_(err) };
+  }
+}
+
+function requestReauditV207(token, payload) {
+  var session = loadSession_(token);
+  if (!session) return fail_('NO_SESSION');
+  if (!deleteIsOwnerV198_(session)) return fail_('FORBIDDEN', '只有老闆可以重新稽核');
+  var p = payload;
+  if (typeof p === 'string') { try { p = JSON.parse(p); } catch (e) { p = null; } }
+  if (!p || typeof p !== 'object') p = {};
+  var kind = reauditKindV207_(p.checkType != null ? p.checkType : (p.check_type != null ? p.check_type : p.kind));
+  if (!kind) return fail_('REAUDIT_BAD_TYPE', '無效的檢查類型');
+  var rawKey = String(p.reportKey == null ? '' : p.reportKey).trim().replace(/^[a-z_]+\|/, '');
+  var mn = rawKey.match(/^nightly:(\d+):(.*)$/);
+  if (mn) rawKey = makeAuditReportKey_(mn[1], mn[2]);
+  if (!rawKey && p.row != null && String(p.row).trim() !== '') rawKey = makeAuditReportKey_(p.row, p.submitted_at || '');
+  var parsed = parseAuditReportKey_(rawKey);
+  if (!parsed) return fail_('REAUDIT_BAD_KEY', '無效的報告編號');
+
+  var body = null, sid = '', rowNo = 0, store = '', submittedAt = '';
+  var hookKey = '';
+  try { hookKey = getProp_(AUDIT_BOT_WEBHOOK_KEY_PROP); } catch (eK) { hookKey = ''; }
+  try {
+    if (kind === 'closing_audit') {
+      var src = closingAuditFindSourceV162_(parsed);
+      if (!src) return fail_('REAUDIT_NOT_FOUND', '找不到對應的檢查紀錄');
+      body = buildClosingAuditPayloadV162_(src, parsed.reportKey, hookKey);
+      sid = String(src.submission_id || ''); rowNo = parseInt(body.row, 10) || 0;
+      store = String(body.store_name || ''); submittedAt = String(body.submitted_at || '');
+    } else {
+      var rec = null;
+      if (kind === 'xlb_night') rec = lookupXlbNightForAudit_(parsed);
+      else if (kind === 'inner_kitchen_night') { var ik = innerKitchenFindByReport_(parsed); rec = ik ? innerKitchenAuditRecFromRow_(ik) : null; }
+      else if (kind === 'inner_kitchen_other') { var iko = innerKitchenOtherFindByReport_(parsed); rec = iko ? innerKitchenOtherAuditRecFromRow_(iko) : null; }
+      else if (kind === 'xlb_dept_night') { var xd = xlbDeptNightFindByReport_(parsed); rec = xd ? xlbDeptNightAuditRecFromRow_(xd) : null; }
+      else if (kind === 'pre_open') { var po = preOpenFindByReport_(parsed); rec = po ? preOpenAuditRecFromRow_(po) : null; }
+      else if (kind === 'pre_closing') { var pc = preCloseFindByReport_(parsed); rec = pc ? preCloseAuditRecFromRow_(pc) : null; }
+      else {
+        rec = lookupOpeningCheckForAudit_(parsed);
+        if (rec) { var dm = dailyPgRowMeta_('opening', rec.sheetRow); rec.dailyStorage = true; rec.dailySubmissionId = dm.submissionId; rec.dailyAppVersion = dm.appVersion; }
+      }
+      if (!rec) return fail_('REAUDIT_NOT_FOUND', '找不到對應的檢查紀錄');
+      var rk = rec.reportKey || makeAuditReportKey_(rec.sheetRow, rec.submittedAt);
+      body = buildAuditRequestPayload_(rec, rk, hookKey);
+      sid = String(rec.submissionId || rec.dailySubmissionId || body.submission_id || '');
+      rowNo = parseInt(rec.sheetRow, 10) || 0;
+      store = String(rec.store || ''); submittedAt = String(rec.submittedAt || '');
+    }
+  } catch (eF) {
+    Logger.log('requestReauditV207 lookup: %s', errMsg_(eF));
+    return fail_('DAILY_DB_READ_UNAVAILABLE');
+  }
+  var wantSid = String(p.submissionId != null ? p.submissionId : (p.submission_id != null ? p.submission_id : '')).trim();
+  if (wantSid && sid && wantSid !== sid) return fail_('REAUDIT_ID_MISMATCH', '檢查紀錄編號不一致');
+
+  var marked = false, markStatus = '';
+  try {
+    var mr = xlbMacCall_(REAUDIT_MARK_PATH_V207, { check_type: kind === 'closing_audit' ? 'nightly_closing' : (kind === 'pre_open' ? 'pre_opening' : kind),
+      submission_id: sid, row_no: rowNo, label: REAUDIT_LABEL_V207 });
+    if (mr && mr.ok) { marked = true; markStatus = 'MARKED'; }
+    else markStatus = (mr && (mr.http === 404 || mr.serverError === 'NOT_FOUND' || mr.serverError === 'UNKNOWN_PATH')) ? 'MAC_ENDPOINT_MISSING' : ('MARK_FAILED' + (mr && mr.serverError ? ':' + mr.serverError : ''));
+  } catch (eM) { markStatus = 'MARK_FAILED'; }
+
+  body.type = 'audit_request';
+  body.reaudit = true;
+  if (!body.submission_id && sid) body.submission_id = sid;
+  if (body.row == null && rowNo) body.row = rowNo;
+  if (body.row_no == null && rowNo) body.row_no = rowNo;
+  if (!body.check_type) body.check_type = (kind === 'opening') ? 'opening' : kind;
+  if (!body.store && store) body.store = store;
+  if (!body.submitted_at && submittedAt) body.submitted_at = submittedAt;
+  body.requested_by = 'daily_check_v207';
+  var sent = reauditSendWebhookV207_(body);
+  if (!sent.ok) return { ok: false, code: 'REAUDIT_WEBHOOK_FAILED', error: sent.reason || 'webhook 失敗', marked: marked, markStatus: markStatus };
+  return { ok: true, reaudit: true, triggered: true, marked: marked, markStatus: markStatus, checkType: kind,
+    submissionId: sid, row: rowNo, store: store, submittedAt: submittedAt };
+}
+// ===================== end v207 =====================
+
+
+// ===================== v211（Todd 2026-12-23 21:14 CST 電話確認「好吧，先加吧」）：離店 GPS 鎖定（兩個布林值設計）=====================
+//   dc_accounts.offsite_exempt = true → 這個帳號不受離店限制（owner／manager／fo_manager／bo_manager）。
+//   function_permissions.requires_onsite = true → 這個頁面（目前只有 002-6 餐館 Audit）須在綁定門市現場才能用。
+//   dc_gps_settings → radius_m 200、accuracy_margin_max_m 150、max_accuracy_m 500（與 Totals Report 同一套算法）。
+//   舊版 Mac 尚未回傳這些欄位 → 安全預設：exempt 依角色（owner／manager／fo_manager／bo_manager＝true），requires_onsite 只有 002-6＝true，200／150／500。
+//   座標：獨立網域版 fetch 頂層 geo:{lat,lng,accuracy}；google.script.run 在參數尾端多帶 {__wwdGeo211:1, lat, lng, accuracy, testToken}。
+//   有效 testToken（頂層或尾端參數）→ 測試模式，略過 GPS。
+var DC_REQ_GEO_V211_ = null;
+var DC_REQ_TT_V211_ = '';
+var DC_GS_GEO_V211_ = null;
+var DC_GS_TT_V211_ = '';
+var V211_GPS_DEFAULT_ = { radius_m: 200, accuracy_margin_max_m: 150, max_accuracy_m: 500 };
+var V211_EXEMPT_ROLES_FALLBACK_ = ['owner', 'manager', 'fo_manager', 'bo_manager'];
+
+function v211Truthy_(v) { return v === true || v === 'true' || v === 't' || v === 1 || v === '1'; }
+function v211OffsiteExemptFromAccount_(account, role) {
+  account = account || {};
+  if (account.offsite_exempt !== undefined && account.offsite_exempt !== null && account.offsite_exempt !== '') return v211Truthy_(account.offsite_exempt);
+  return V211_EXEMPT_ROLES_FALLBACK_.indexOf(canonicalRoleV54_(role || account.role)) >= 0;
+}
+function v211OffsiteExempt_(session) {
+  if (!session) return false;
+  if (session.offsiteExempt === true || session.offsiteExempt === false) return session.offsiteExempt;
+  return V211_EXEMPT_ROLES_FALLBACK_.indexOf(sessionRoleV54_(session)) >= 0;   // v211 以前發出的工作階段
+}
+function v211Num_(v, dflt) {
+  if (v === null || v === undefined || v === '') return dflt;
+  var n = Number(v);
+  return (isFinite(n) && n >= 0) ? n : dflt;
+}
+/** /perm/functions 回應 → {o:{page_code:bool}, present:bool, gs:{...}|null} */
+function v211ParseOnsite_(body) {
+  body = body || {};
+  var o = {}, present = false;
+  (Array.isArray(body.functions) ? body.functions : []).forEach(function (f) {
+    if (!f || f.page_code === null || f.page_code === undefined) return;
+    if (f.requires_onsite !== undefined && f.requires_onsite !== null) { present = true; o[String(f.page_code).trim()] = v211Truthy_(f.requires_onsite); }
+  });
+  var gs = null, g = body.gps_settings;
+  if (g && typeof g === 'object' && !Array.isArray(g)) {
+    gs = { radius_m: v211Num_(g.radius_m, V211_GPS_DEFAULT_.radius_m), accuracy_margin_max_m: v211Num_(g.accuracy_margin_max_m, V211_GPS_DEFAULT_.accuracy_margin_max_m), max_accuracy_m: v211Num_(g.max_accuracy_m, V211_GPS_DEFAULT_.max_accuracy_m) };
+  }
+  return { o: o, present: present, gs: gs };
+}
+function v211GpsSettings_(session) {
+  var p = session && session.permV110;
+  var g = (p && p.gs && typeof p.gs === 'object') ? p.gs : V211_GPS_DEFAULT_;
+  return { radius_m: v211Num_(g.radius_m, 200), accuracy_margin_max_m: v211Num_(g.accuracy_margin_max_m, 150), max_accuracy_m: v211Num_(g.max_accuracy_m, 500) };
+}
+/** 頁面（home item id 或 page_code）是否 requires_onsite。 */
+function permRequiresOnsiteV211_(session, id) {
+  var key = String(id || '').trim();
+  if (!key) return false;
+  var code = PERM_PAGE_CODES_V110[key] || key;
+  var p = session && session.permV110;
+  if (p && p.loaded && p.op === true) return !!(p.o && p.o[code] === true);
+  return code === '002-6';   // 舊版 Mac 沒有 requires_onsite 欄 → 只有餐館 Audit 預設須在現場
+}
+function v211CaptureArgs_(args) {
+  DC_GS_GEO_V211_ = null; DC_GS_TT_V211_ = '';
+  try {
+    var list = Array.prototype.slice.call(args || []);
+    for (var i = list.length - 1; i >= 0; i--) {
+      var a = list[i];
+      if (a && typeof a === 'object' && a.__wwdGeo211) { DC_GS_GEO_V211_ = a; if (a.testToken != null) DC_GS_TT_V211_ = String(a.testToken); return; }
+    }
+  } catch (e) {}
+}
+function v211ReqGeo_() {
+  if (DC_REQ_GEO_V211_) return { geo: DC_REQ_GEO_V211_, testToken: DC_REQ_TT_V211_ };
+  if (DC_GS_GEO_V211_) return { geo: DC_GS_GEO_V211_, testToken: DC_GS_TT_V211_ || DC_REQ_TT_V211_ };
+  return { geo: null, testToken: DC_REQ_TT_V211_ };
+}
+function v211TestBypass_(tt) {
+  if (dcReqTest_()) return true;
+  if (!tt) return false;
+  try { return verifyDcTestToken_(tt) === true; } catch (e) { return false; }
+}
+function v211Deny_(gs, reason) {
+  return { ok: false, error: 'ONSITE_REQUIRED', code: 'ONSITE_REQUIRED', message: '僅限在綁定門市現場（' + gs.radius_m + ' 公尺內）使用此功能。', reason: reason || '' };
+}
+/**
+ * 離店鎖定。回傳 null＝放行；否則 ONSITE_REQUIRED。
+ * 綁定門市＝v158BoundStoreId_（dc_accounts.store_id）。綁定單店 → 須在該店 allowed 範圍內；不限店（multiple／空白）→ 在任一營業中門市現場即可。
+ */
+function v211OnsiteDenied_(session, id) {
+  try {
+    if (!session) return null;
+    if (!permRequiresOnsiteV211_(session, id)) return null;
+    if (v211OffsiteExempt_(session)) return null;
+    var g = v211ReqGeo_();
+    if (v211TestBypass_(g.testToken)) return null;
+    var gs = v211GpsSettings_(session);
+    var geo = g.geo;
+    if (!geo) return v211Deny_(gs, 'no_geo');
+    if (geo.lat == null && geo.latitude == null) return v211Deny_(gs, 'no_geo');
+    if (geo.lng == null && geo.longitude == null) return v211Deny_(gs, 'no_geo');
+    var lat = Number(geo.lat != null ? geo.lat : geo.latitude);
+    var lng = Number(geo.lng != null ? geo.lng : geo.longitude);
+    if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return v211Deny_(gs, 'bad_coords');
+    var acc = Number(geo.accuracy);
+    var accuracyM = (geo.accuracy != null && geo.accuracy !== '' && isFinite(acc) && acc >= 0) ? Math.round(acc) : null;
+    if (accuracyM != null && accuracyM > gs.max_accuracy_m) return v211Deny_(gs, 'low_accuracy');
+    var allowed = gs.radius_m + Math.min(accuracyM == null ? 0 : accuracyM, gs.accuracy_margin_max_m);
+    try { v155SyncStores_(); } catch (e155) {}
+    var bound = v158BoundStoreId_(session);
+    if (bound) {
+      var st = null;
+      for (var i = 0; i < STORES.length; i++) if (STORES[i].id === bound) st = STORES[i];
+      if (!st) return v211Deny_(gs, 'bound_store_unavailable');
+      return totalsHaversineM_(lat, lng, st.lat, st.lng) <= allowed ? null : v211Deny_(gs, 'outside_or_wrong_store');
+    }
+    for (var j = 0; j < STORES.length; j++) {
+      if (totalsHaversineM_(lat, lng, STORES[j].lat, STORES[j].lng) <= allowed) return null;
+    }
+    return v211Deny_(gs, 'outside');
+  } catch (err) {
+    Logger.log('v211 onsite check error: %s', errMsg_(err));
+    return null;
+  }
+}
+/** checkSession：重讀 requires_onsite／gps_settings（/perm/functions）與 offsite_exempt（/auth/lookup），DB 改了不必重新登入。讀不到就沿用原本的值。 */
+function v211RefreshOnsite_(token, session) {
+  if (!session) return;
+  var changed = false;
+  if (session.permV110 && session.permV110.loaded) {
+    var t = permReadTableV110_();
+    if (t) { session.permV110.o = t.o || {}; session.permV110.op = t.op === true; session.permV110.gs = t.gs || null; changed = true; }
+  }
+  try {
+    var lk = loginMacCall_('/auth/lookup', { account_id: String(session.account_id || '') });
+    var a = (lk && lk.ok && lk.body && lk.body.found) ? lk.body.account : null;
+    if (a && a.offsite_exempt !== undefined && a.offsite_exempt !== null) { session.offsiteExempt = v211Truthy_(a.offsite_exempt); changed = true; }
+  } catch (eL) {}
+  if (!changed || !token) return;
+  try {
+    var cache = CacheService.getScriptCache();
+    var key = sessionCacheKey_(token);
+    var raw = cache.get(key);
+    if (raw) {
+      var st = JSON.parse(raw);
+      if (st && typeof st === 'object') {
+        if (st.permV110 && session.permV110) { st.permV110.o = session.permV110.o; st.permV110.op = session.permV110.op; st.permV110.gs = session.permV110.gs; }
+        if (session.offsiteExempt === true || session.offsiteExempt === false) st.offsiteExempt = session.offsiteExempt;
+        cache.put(key, JSON.stringify(st), sessionTtlV109_(st));
+      }
+    }
+  } catch (eC) {}
+}
+/** 回給前端（login／checkSession）。 */
+function v211OnsiteOut_(session) {
+  var p = session && session.permV110;
+  var req = {}, byCode = {};
+  var codes = {};
+  Object.keys(PERM_PAGE_CODES_V110).forEach(function (k) { codes[PERM_PAGE_CODES_V110[k]] = 1; });
+  if (p && p.o) Object.keys(p.o).forEach(function (c) { codes[c] = 1; });
+  Object.keys(codes).forEach(function (c) { byCode[c] = permRequiresOnsiteV211_(session, c); });
+  Object.keys(PERM_PAGE_CODES_V110).forEach(function (k) { req[k] = byCode[PERM_PAGE_CODES_V110[k]] === true; });
+  return { offsite_exempt: v211OffsiteExempt_(session), requires_onsite: req, requires_onsite_by_code: byCode, gps_settings: v211GpsSettings_(session) };
+}
+// =================== end v211 ===================
+
+// ===== v214（Todd 2026-12-24 01:15 CST 電話）：新頁面「餐館營收資訊」 =====
+//   權限：只看 function_permissions 002-21（pos_live_sales），用 permCodeAllowsV110_ ＋ permHiddenV146_，不寫死角色名或帳號。
+//   資料：Mac Postgres wuweidin.public.pos_live_sales（每店每天一列），經 Mac 唯讀端點 POST /pos/live_sales（SELECT only）。
+//   店別：dc_accounts.store_id 綁定單店（!= multiple）→ 只回自己店（v158BoundStoreId_）。
+var POS_LIVE_SALES_PAGE_V214 = 'pos_live_sales';
+var POS_LS_STORE_CODE_TO_ID_V214 = { plano_1505: 'plano', lewisville_2505: 'lewisville', fort_worth: 'fortworth', fortworth: 'fortworth' };
+var POS_LS_STORE_NAMES_V214 = { plano_1505: 'Plano 1505', lewisville_2505: 'Lewisville 2505' };
+var POS_LS_DEFAULT_STORES_V214 = ['plano_1505', 'lewisville_2505'];
+var POS_LS_NUM_FIELDS_V214 = ['gross_sales', 'net_sales', 'num_orders', 'num_guests', 'card_amount', 'cash_amount', 'delivery_amount',
+  'doordash_amount', 'ubereats_amount', 'grubhub_amount', 'tips', 'dine_in_orders', 'dine_in_sales', 'pickup_orders', 'pickup_sales',
+  'togo_orders', 'togo_sales', 'order_discount', 'item_discount', 'total_refunds', 'voided_orders_count', 'voided_orders_amount',
+  'voided_items_count', 'voided_items_amount', 'open_food_count', 'open_food_amount', 'price_override_count'];
+var POS_LS_TEXT_FIELDS_V214 = ['merchant_id', 'updated_at_ct', 'last_attempt_ct', 'status', 'last_run_status', 'last_run_detail', 'as_of_text', 'note', 'source'];
+
+function posLiveSalesAllowedV214_(session) {
+  if (!session) return false;
+  if (!permLoadedV110_(session)) return false;   // 權重表讀不到 → 不開（不退回角色名單）
+  if (permHiddenV146_(session, POS_LIVE_SALES_PAGE_V214)) return false;
+  return permCodeAllowsV110_(session, POS_LIVE_SALES_PAGE_V214);
+}
+
+function posLsNumV214_(v) {
+  if (v === null || v === undefined || v === '') return null;
+  var n = Number(v);
+  return isFinite(n) ? n : null;
+}
+
+function posLsJsonV214_(v, fallback) {
+  if (v === null || v === undefined || v === '') return fallback;
+  if (typeof v === 'string') { try { return JSON.parse(v); } catch (e) { return fallback; } }
+  return v;
+}
+
+function posLsStoreIdV214_(code) {
+  code = String(code || '').trim().toLowerCase();
+  if (POS_LS_STORE_CODE_TO_ID_V214[code]) return POS_LS_STORE_CODE_TO_ID_V214[code];
+  var st = null;
+  try { st = findStore_(code); } catch (e) { st = null; }
+  return st ? st.id : code;
+}
+
+function posLsStoreNameV214_(code, store) {
+  var nm = String(store || '').trim();
+  if (nm) return nm;
+  if (POS_LS_STORE_NAMES_V214[code]) return POS_LS_STORE_NAMES_V214[code];
+  var st = null;
+  try { st = findStore_(posLsStoreIdV214_(code)); } catch (e) { st = null; }
+  return st && st.shortName ? st.shortName : String(code || '');
+}
+
+/** 一列 pos_live_sales → 前端用的標準格式；缺值一律 null（前端顯示「待補」），不估算。 */
+function posLsNormalizeRowV214_(r) {
+  r = r || {};
+  var out = { store_code: String(r.store_code || '').trim().toLowerCase(), hasData: true };
+  out.storeId = posLsStoreIdV214_(out.store_code);
+  out.store = posLsStoreNameV214_(out.store_code, r.store);
+  out.business_date = String(r.business_date || '').slice(0, 10);
+  POS_LS_TEXT_FIELDS_V214.forEach(function (k) { out[k] = (r[k] === null || r[k] === undefined) ? '' : String(r[k]); });
+  POS_LS_NUM_FIELDS_V214.forEach(function (k) { out[k] = posLsNumV214_(r[k]); });
+  out.avg_ticket = (out.net_sales !== null && out.num_orders !== null && out.num_orders > 0) ? Math.round(out.net_sales / out.num_orders * 100) / 100 : null;
+  var an = posLsJsonV214_(r.anomalies, []);
+  out.anomalies = Array.isArray(an) ? an : (an && typeof an === 'object' ? [an] : []);
+  var ot = posLsJsonV214_(r.order_types_json, null);
+  out.order_types_json = (ot && typeof ot === 'object') ? ot : null;
+  out.anomalyAlert = out.anomalies.length > 0 || (out.total_refunds !== null && Math.abs(out.total_refunds) > 0) ||
+    (out.voided_orders_count !== null && out.voided_orders_count > 0) || (out.voided_items_count !== null && out.voided_items_count > 0);
+  return out;
+}
+
+function posLsEmptyRowV214_(code, bd) {
+  var out = { store_code: code, storeId: posLsStoreIdV214_(code), store: posLsStoreNameV214_(code, ''), business_date: bd, hasData: false,
+    avg_ticket: null, anomalies: [], order_types_json: null, anomalyAlert: false };
+  POS_LS_TEXT_FIELDS_V214.forEach(function (k) { out[k] = ''; });
+  POS_LS_NUM_FIELDS_V214.forEach(function (k) { out[k] = null; });
+  return out;
+}
+
+function posLsValidDateV214_(d) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+  var y = Number(d.slice(0, 4)), m = Number(d.slice(5, 7)), dd = Number(d.slice(8, 10));
+  var t = new Date(Date.UTC(y, m - 1, dd));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === dd;
+}
+
+/** 餐館營收資訊：讀某一天（預設今天 CST）各店營收。dateStr 可省略。 */
+function getPosLiveSalesV214(token, dateStr, rangeOpt) {   // v215：rangeOpt 可選 {start_date, end_date}
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    if (!roleMayLoginV54_(sessionRoleV54_(session))) return fail_('ROLE_LOGIN_DISABLED');
+    try { permEnsureV110_(token, session); } catch (eP) {}
+    if (!posLiveSalesAllowedV214_(session)) return fail_('FORBIDDEN', '無權使用餐館營收資訊');
+    var o211 = null;
+    try { o211 = v211OnsiteDenied_(session, POS_LIVE_SALES_PAGE_V214); } catch (eO) { o211 = null; }
+    if (o211) return o211;
+    if (rangeOpt !== null && rangeOpt !== undefined && rangeOpt !== '' && typeof rangeOpt === 'object') {   // v215
+      return posLiveSalesRangeV215_(session, rangeOpt);
+    }
+    var bd = String(dateStr === null || dateStr === undefined ? '' : dateStr).trim();
+    if (!bd) bd = chicagoTodayYmd_();
+    if (!posLsValidDateV214_(bd)) return fail_('BAD_DATE', '日期格式不對');
+    var r = loginMacCall_('/pos/live_sales', { business_date: bd });
+    if (!r || !r.ok || !r.body) {
+      var se = r && r.serverError ? String(r.serverError) : '';
+      if (se === 'BAD_DATE') return fail_('BAD_DATE', '日期格式不對');
+      return fail_('MAC_UNREACHABLE', '目前連不上營收資料庫，請稍後再試');
+    }
+    var body = r.body;
+    var rawRows = Array.isArray(body.rows) ? body.rows : [];
+    var byCode = {}, codes = POS_LS_DEFAULT_STORES_V214.slice();
+    rawRows.forEach(function (x) {
+      if (!x || typeof x !== 'object') return;
+      var c = String(x.store_code || '').trim().toLowerCase();
+      if (!c) return;
+      byCode[c] = x;
+      if (codes.indexOf(c) < 0) codes.push(c);   // 未來新店：資料庫有就一併顯示
+    });
+    var bound = '';
+    try { bound = dcReqTest_() ? '' : v158BoundStoreId_(session); } catch (eB) { bound = ''; }
+    var rows = [];
+    codes.forEach(function (c) {
+      var row = byCode[c] ? posLsNormalizeRowV214_(byCode[c]) : posLsEmptyRowV214_(c, bd);
+      if (bound && row.storeId !== bound) return;
+      rows.push(row);
+    });
+    var dates = (Array.isArray(body.available_dates) ? body.available_dates : []).map(function (d) { return String(d || '').slice(0, 10); })
+      .filter(function (d) { return posLsValidDateV214_(d); });
+    return { ok: true, business_date: bd, today: chicagoTodayYmd_(), rows: rows, available_dates: dates, storeLocked: !!bound, version: APP_VERSION };
+  } catch (err) {
+    return fail_('SERVER_ERROR', '讀取營收資料失敗');
+  }
+}
+// ===== end v214 =====
+
+// ===== v215（Todd 2026-12-24 電話）：餐館營收資訊「分析」分頁 — 多日歷史區間讀取 =====
+//   沿用 getPosLiveSalesV214 的登入與 002-21 權限檢查（在呼叫本函式之前已完成），只讀 Mac POST /pos/live_sales 區間模式。
+//   區間最多 90 天（含頭尾），與 Mac 端一致。缺值一律 null，不估算。
+var POS_LS_RANGE_MAX_DAYS_V215 = 90;
+function posLsDayNumV215_(d) {
+  return Math.round(Date.UTC(Number(d.slice(0, 4)), Number(d.slice(5, 7)) - 1, Number(d.slice(8, 10))) / 86400000);
+}
+function posLiveSalesRangeV215_(session, opt) {
+  var sd = String(opt.start_date === null || opt.start_date === undefined ? '' : opt.start_date).trim();
+  var ed = String(opt.end_date === null || opt.end_date === undefined ? '' : opt.end_date).trim();
+  if (!posLsValidDateV214_(sd) || !posLsValidDateV214_(ed)) return fail_('BAD_DATE', '日期格式不對');
+  if (sd > ed) return fail_('BAD_RANGE', '開始日期不能晚於結束日期');
+  if (posLsDayNumV215_(ed) - posLsDayNumV215_(sd) + 1 > POS_LS_RANGE_MAX_DAYS_V215) return fail_('RANGE_TOO_LONG', '一次最多查 90 天');
+  var r = loginMacCall_('/pos/live_sales', { start_date: sd, end_date: ed });
+  if (!r || !r.ok || !r.body) {
+    var se = r && r.serverError ? String(r.serverError) : '';
+    if (se === 'BAD_DATE') return fail_('BAD_DATE', '日期格式不對');
+    if (se === 'BAD_RANGE') return fail_('BAD_RANGE', '開始日期不能晚於結束日期');
+    if (se === 'RANGE_TOO_LONG') return fail_('RANGE_TOO_LONG', '一次最多查 90 天');
+    return fail_('MAC_UNREACHABLE', '目前連不上營收資料庫，請稍後再試');
+  }
+  var body = r.body;
+  var rawRows = Array.isArray(body.rows) ? body.rows : [];
+  var bound = '';
+  try { bound = dcReqTest_() ? '' : v158BoundStoreId_(session); } catch (eB) { bound = ''; }
+  var rows = [], stores = [], seen = {};
+  rawRows.forEach(function (x) {
+    if (!x || typeof x !== 'object') return;
+    var row = posLsNormalizeRowV214_(x);
+    if (!row.store_code) return;
+    if (bound && row.storeId !== bound) return;
+    rows.push(row);
+    if (!seen[row.store_code]) { seen[row.store_code] = 1; stores.push({ store_code: row.store_code, store: row.store, storeId: row.storeId }); }
+  });
+  rows.sort(function (a, b) {
+    if (a.business_date !== b.business_date) return a.business_date < b.business_date ? -1 : 1;
+    return a.store_code < b.store_code ? -1 : (a.store_code > b.store_code ? 1 : 0);
+  });
+  var dates = (Array.isArray(body.available_dates) ? body.available_dates : []).map(function (d) { return String(d || '').slice(0, 10); })
+    .filter(function (d) { return posLsValidDateV214_(d); });
+  return { ok: true, range: true, start_date: sd, end_date: ed, today: chicagoTodayYmd_(), rows: rows, stores: stores,
+    available_dates: dates, storeLocked: !!bound, version: APP_VERSION };
+}
+// ===== end v215 =====
