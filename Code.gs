@@ -146,9 +146,9 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v220';   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
+var APP_VERSION = 'v221';   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-24';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '15:07';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '16:46';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -25505,6 +25505,7 @@ function posSnapNormalizeRowV220_(r) {
   out.captured_at_ct = String(r.captured_at_ct || '').replace('T', ' ').slice(0, 19);
   out.status = (r.status === null || r.status === undefined) ? '' : String(r.status);
   POS_SNAP_NUM_FIELDS_V220.forEach(function (k) { out[k] = posLsNumV214_(r[k]); });
+  out.other_sales = posSnapOtherSalesV221_(r.order_types_json);   // v221：其他 ＝ BOT_PICKUP＋PICKUP＋GIFT_CARD
   return out;
 }
 
@@ -25554,3 +25555,24 @@ function getPosLiveSnapshotsV220(token) {
   }
 }
 // ===== end v220 =====
+
+// ===== v221（Todd 2026-12-24 16:44 CST 電話）：Snapshot 補上 Online Order、TOGO、Grubhub、其他 =====
+//   pickup_sales（ONLINE_PICKUP）、togo_sales（TOGO）、grubhub_amount 已由 posSnapNormalizeRowV220_ 原樣帶出（NULL 維持 null）。
+//   other_sales ＝ order_types_json.order_types 內 BOT_PICKUP＋PICKUP＋GIFT_CARD 的 net_sales（沒有就用 amount）；缺的項目當 0。
+var POS_SNAP_OTHER_TYPES_V221 = ['BOT_PICKUP', 'PICKUP', 'GIFT_CARD'];
+function posSnapOtherSalesV221_(j) {
+  var o = posLsJsonV214_(j, null);
+  if (!o || typeof o !== 'object') return 0;
+  var ot = o.order_types;
+  if (!ot || typeof ot !== 'object') return 0;
+  var sum = 0;
+  POS_SNAP_OTHER_TYPES_V221.forEach(function (k) {
+    var e = ot[k];
+    if (e === null || e === undefined) return;
+    var v = (typeof e === 'object') ? (e.net_sales !== undefined && e.net_sales !== null ? e.net_sales : e.amount) : e;
+    var n = posLsNumV214_(v);
+    if (n !== null) sum += n;
+  });
+  return Math.round(sum * 100) / 100;
+}
+// ===== end v221 =====
