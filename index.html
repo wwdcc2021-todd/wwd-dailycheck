@@ -10,7 +10,7 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v207">
+<meta name="wwd-standalone" content="v208">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
@@ -2560,7 +2560,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v207 · 2026-12-23 17:19 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v208 · 2026-12-23 17:54 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2610,7 +2610,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v207 · 2026-12-23 17:19 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v208 · 2026-12-23 17:54 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -4125,6 +4125,7 @@ function applySessionHomeItems_(res){
   try { if (typeof wwdV186SyncManualTab_ === 'function') wwdV186SyncManualTab_(); } catch (eV186) {}
   try { if (typeof wwdV167SyncHoursTab_ === 'function') wwdV167SyncHoursTab_(); } catch (eV167) {}
   wwdPermHidden_ = (res && Array.isArray(res.permHidden)) ? res.permHidden.slice() : null;   // v161
+  try { if (typeof wwdV208SetHomeGroups_ === 'function') wwdV208SetHomeGroups_(res); } catch (eV208G) {}   // v208
   try { if (typeof wwdMtResumeOnce_ === 'function') wwdMtResumeOnce_(); } catch (eR) {}   // v70：打開 app 時補完上次沒做完的會議
 }
 
@@ -4154,6 +4155,7 @@ function applyHomeMenuVisibility_(){
     var id = btns[b].getAttribute('data-home-item') || '';
     btns[b].hidden = !ok[id];
   }
+  try { if (typeof wwdV208SyncHomeGroups_ === 'function') wwdV208SyncHomeGroups_(); } catch (eV208S) {}   // v208
 }
 var wwdGeo = { status: 'pending' };
 var wwdStoreLocked = false;
@@ -5021,6 +5023,7 @@ function setLang(l){
   if (typeof wwdLocalizeDom_ === 'function') wwdLocalizeDom_(document.body);
   if (typeof dcTestPaintVersionUi_ === 'function') dcTestPaintVersionUi_(typeof isDcTestMode_ === 'function' && isDcTestMode_());   // v70：測試模式的版本字尾、小標籤跟著語言
   if (typeof wwdV115Relang_ === 'function') wwdV115Relang_();   // v115：補刷卡頁表格跟著語言重畫
+  try { if (typeof wwdV208RelabelHomeGroups_ === 'function') wwdV208RelabelHomeGroups_(); } catch (eV208L) {}   // v208：收合群組標題／預覽／筆數隨語言更新
 }
 
 /** v34b-local：把檢查項目／照片欄的三語標籤也放進字典（伺服器回傳的報表項目名稱用得到）。 */
@@ -18054,7 +18057,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v207';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v208';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -31378,6 +31381,306 @@ function wwdV207Request_(row){
   try { bind(); } catch (e) {}
 })();
 // ===================== end v207 =====================
+</script>
+<style id="wwd-v208-style">
+/* ---- v208：主畫面收合群組（iOS 分組卡片風格）---- */
+#wwd-home-screen .wwd-home-group{position:relative;margin:-1px 0 0;background:#fff}
+#wwd-home-screen .wwd-home-group[hidden]{display:none!important}
+#wwd-home-screen .wwd-home-group-hdr{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:60px;margin:0;padding:10px 16px 10px 62px;border:0;border-radius:0;background:linear-gradient(#e0e0e5,#e0e0e5) no-repeat right top/calc(100% - 62px) 1px,#fff;color:#111827;font:inherit;text-align:left;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#wwd-home-screen .wwd-home-group-hdr:hover,#wwd-home-screen .wwd-home-group-hdr:active{background:linear-gradient(#e0e0e5,#e0e0e5) no-repeat right top/calc(100% - 62px) 1px,#e9e9ee}
+#wwd-home-screen .wwd-home-group-hdr::before{content:"";position:absolute;left:16px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:7px;background:#1f4e79 no-repeat center/30px 30px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%231f4e79%22%2F%3E%3Cg%20transform%3D%22translate%283%203%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%207h6l2%202h8a1.5%201.5%200%200%201%201.5%201.5v7A1.5%201.5%200%200%201%2020%2019H4a1.5%201.5%200%200%201-1.5-1.5v-9A1.5%201.5%200%200%201%204%207z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+#wwd-home-screen .wwd-home-group[data-group-code="002-19"] .wwd-home-group-hdr::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%23007a6e%22%2F%3E%3Cg%20transform%3D%22translate%283%203%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%2214%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M8.5%209.5l1.5%201.5%203-3M8.5%2014.5h7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+#wwd-home-screen .wwd-home-group[data-group-code="002-20"] .wwd-home-group-hdr::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%232e7d32%22%2F%3E%3Cg%20transform%3D%22translate%283%203%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223.5%22%20y%3D%226%22%20width%3D%2217%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+#wwd-home-screen .wwd-hg-text{display:flex;flex-direction:column;min-width:0;flex:1}
+#wwd-home-screen .wwd-hg-title{font-size:17px;font-weight:700;line-height:1.25;color:#111827}
+#wwd-home-screen .wwd-hg-preview{margin-top:2px;font-size:12.5px;font-weight:500;line-height:1.3;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wwd-home-screen .wwd-hg-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+#wwd-home-screen .wwd-hg-badge{display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border-radius:999px;background:#eef2f7;color:#1f4e79;font-size:12px;font-weight:700;line-height:1.3}
+#wwd-home-screen .wwd-hg-chev{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;color:#6b7280;font-size:15px;line-height:1;transition:transform .18s ease}
+#wwd-home-screen .wwd-home-group.is-open .wwd-hg-chev{transform:rotate(180deg);color:#1f4e79}
+#wwd-home-screen .wwd-home-group.is-open .wwd-home-group-hdr{background:linear-gradient(#e0e0e5,#e0e0e5) no-repeat right top/calc(100% - 62px) 1px,#fbfcfe}
+#wwd-home-screen .wwd-home-group-body{position:relative;background:#f5f7fa;border-top:1px solid #e5e7eb;box-shadow:inset 3px 0 0 #1f4e79}
+#wwd-home-screen .wwd-home-group-body[hidden]{display:none!important}
+#wwd-home-screen .wwd-home-group-body .wwd-home-btn{min-height:48px;margin:0;padding:9px 38px 9px 74px;font-size:15.5px;font-weight:600;background:linear-gradient(#e5e7eb,#e5e7eb) no-repeat right top/calc(100% - 74px) 1px,#f5f7fa}
+#wwd-home-screen .wwd-home-group-body .wwd-home-btn:first-child{background:#f5f7fa}
+#wwd-home-screen .wwd-home-group-body .wwd-home-btn:hover,#wwd-home-screen .wwd-home-group-body .wwd-home-btn:active{background:linear-gradient(#e5e7eb,#e5e7eb) no-repeat right top/calc(100% - 74px) 1px,#e9edf3}
+#wwd-home-screen .wwd-home-group-body .wwd-home-btn::before{left:30px;width:28px;height:28px;margin-top:-14px;background-size:28px 28px}
+/* ---- end v208 css ---- */
+</style>
+<script id="wwd-v208-script">
+// ===================== v208（Todd 2026-12-23 電話）：資料庫驅動主畫面收合群組（002-19 餐館測試項目、002-20 收銀與小費）=====================
+var WWD_V208_ITEM_TO_CODE_ = {
+  morning: '002-1', pre_open: '002-2', evening: '002-3', xlb_night: '002-4',
+  inner_kitchen_night: '002-5', inner_kitchen_other: '002-5',
+  restaurant_audit: '002-6', check_records: '002-7', weekly_meeting: '002-8',
+  closing: '002-9', server_tips: '002-10', audit_results: '002-11',
+  checkin: '002-12', dashboard: '002-13', shift_scheduling: '002-17',
+  xlb_dept_night: '002-18',
+  restaurant_checks_group: '002-19', closing_tips_group: '002-20'
+};
+var WWD_V208_DEFAULT_GROUPS_ = [
+  { code: '002-19', id: 'restaurant_checks_group', zh: '餐館測試項目', en: 'Restaurant Checks', es: 'Inspecciones del restaurante' },
+  { code: '002-20', id: 'closing_tips_group',      zh: '收銀與小費',   en: 'Cashier & Tips',    es: 'Caja y propinas' }
+];
+var WWD_V208_DEFAULT_PARENT_BY_CODE_ = {
+  '002-1': '002-19', '002-2': '002-19', '002-3': '002-19',
+  '002-4': '002-19', '002-5': '002-19', '002-18': '002-19',
+  '002-9': '002-20', '002-10': '002-20'
+};
+var wwdV208HomeGroupsRaw_ = null;
+var wwdV208OpenState_ = {};
+var wwdV208OrigOrder_ = null;
+
+function wwdV208ResetOpenState_() { wwdV208OpenState_ = {}; }
+
+function wwdV208SetHomeGroups_(res) {
+  wwdV208ResetOpenState_();
+  if (res && res.homeGroups && typeof res.homeGroups === 'object') {
+    wwdV208HomeGroupsRaw_ = res.homeGroups;
+  } else if (res && Array.isArray(res.functionPermissions)) {
+    wwdV208HomeGroupsRaw_ = { functions: res.functionPermissions };
+  } else if (res && Array.isArray(res.permFunctions)) {
+    wwdV208HomeGroupsRaw_ = { functions: res.permFunctions };
+  } else {
+    wwdV208HomeGroupsRaw_ = null;
+  }
+}
+
+function wwdV208ResolveHierarchy_(raw, permHidden) {
+  var hiddenSet = {};
+  if (Array.isArray(permHidden)) {
+    for (var hi = 0; hi < permHidden.length; hi++) hiddenSet[String(permHidden[hi] || '').trim()] = true;
+  }
+  var defByCode = {};
+  for (var di = 0; di < WWD_V208_DEFAULT_GROUPS_.length; di++) defByCode[WWD_V208_DEFAULT_GROUPS_[di].code] = WWD_V208_DEFAULT_GROUPS_[di];
+  var parentByCode = {}, parentByItem = {}, groups = [], fromDb = false;
+  var rows = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.functions) ? raw.functions : null);
+  if (rows) {
+    var byCode = {}, hasParents = false;
+    for (var ri = 0; ri < rows.length; ri++) {
+      var r = rows[ri];
+      if (!r || !r.page_code) continue;
+      var pc = String(r.page_code).trim();
+      byCode[pc] = r;
+      var par = (r.parent_page_code === null || r.parent_page_code === undefined) ? '' : String(r.parent_page_code).trim();
+      if (par) { hasParents = true; parentByCode[pc] = par; }
+    }
+    fromDb = hasParents;
+    if (!hasParents) {
+      for (var dk in WWD_V208_DEFAULT_PARENT_BY_CODE_) parentByCode[dk] = WWD_V208_DEFAULT_PARENT_BY_CODE_[dk];
+    }
+    var seen = {}, order = [];
+    for (var g0 = 0; g0 < WWD_V208_DEFAULT_GROUPS_.length; g0++) {
+      var c0 = WWD_V208_DEFAULT_GROUPS_[g0].code;
+      var used = !hasParents;
+      if (hasParents) {
+        for (var pk in parentByCode) if (parentByCode[pk] === c0) { used = true; break; }
+        if (!used && byCode[c0]) used = true;
+      }
+      if (used && !seen[c0]) { seen[c0] = true; order.push(c0); }
+    }
+    for (var pk2 in parentByCode) {
+      var gc2 = parentByCode[pk2];
+      if (gc2 && !seen[gc2]) { seen[gc2] = true; order.push(gc2); }
+    }
+    for (var oi = 0; oi < order.length; oi++) {
+      var gc = order[oi], row = byCode[gc], df = defByCode[gc];
+      var gid = (row && row.function_name) ? String(row.function_name).trim() : (df ? df.id : ('group_' + gc));
+      var vis = true;
+      if (row && (row.is_visible === 0 || row.is_visible === '0' || row.is_visible === false)) vis = false;
+      if (hiddenSet[gid] || hiddenSet[gc] || hiddenSet['app'] || hiddenSet['002']) vis = false;
+      groups.push({ code: gc, id: gid, label: (row && row.description) ? String(row.description).trim() : (df ? df.zh : gc), visible: vis });
+    }
+  } else if (raw && typeof raw === 'object' && (raw.parentByCode || raw.parentByItem || Array.isArray(raw.groups))) {
+    fromDb = !!raw.fromDb;
+    if (raw.parentByCode && typeof raw.parentByCode === 'object') {
+      for (var c1 in raw.parentByCode) if (raw.parentByCode[c1]) parentByCode[c1] = String(raw.parentByCode[c1]).trim();
+    }
+    if (raw.parentByItem && typeof raw.parentByItem === 'object') {
+      for (var it1 in raw.parentByItem) if (raw.parentByItem[it1]) parentByItem[it1] = String(raw.parentByItem[it1]).trim();
+    }
+    var srcGroups = Array.isArray(raw.groups) ? raw.groups : [];
+    for (var gi = 0; gi < srcGroups.length; gi++) {
+      var sg = srcGroups[gi];
+      if (!sg || !sg.code) continue;
+      var gcode = String(sg.code).trim(), dfg = defByCode[gcode];
+      var gid2 = sg.id || (dfg ? dfg.id : ('group_' + gcode));
+      var vis2 = sg.visible !== false;
+      if (hiddenSet[gid2] || hiddenSet[gcode] || hiddenSet['app'] || hiddenSet['002']) vis2 = false;
+      groups.push({ code: gcode, id: gid2, label: sg.label || (dfg ? dfg.zh : gcode), visible: vis2 });
+    }
+  } else {
+    for (var dk2 in WWD_V208_DEFAULT_PARENT_BY_CODE_) parentByCode[dk2] = WWD_V208_DEFAULT_PARENT_BY_CODE_[dk2];
+    for (var di2 = 0; di2 < WWD_V208_DEFAULT_GROUPS_.length; di2++) {
+      var dg = WWD_V208_DEFAULT_GROUPS_[di2];
+      var vis3 = !(hiddenSet[dg.id] || hiddenSet[dg.code] || hiddenSet['app'] || hiddenSet['002']);
+      groups.push({ code: dg.code, id: dg.id, label: dg.zh, visible: vis3 });
+    }
+  }
+  for (var itemKey in WWD_V208_ITEM_TO_CODE_) {
+    if (!Object.prototype.hasOwnProperty.call(WWD_V208_ITEM_TO_CODE_, itemKey)) continue;
+    if (!parentByItem[itemKey]) {
+      var codeForItem = WWD_V208_ITEM_TO_CODE_[itemKey];
+      if (parentByCode[codeForItem]) parentByItem[itemKey] = parentByCode[codeForItem];
+    }
+  }
+  return { fromDb: fromDb, groups: groups, parentByCode: parentByCode, parentByItem: parentByItem };
+}
+
+function wwdV208GroupTitle_(g) {
+  var def = null;
+  for (var i = 0; i < WWD_V208_DEFAULT_GROUPS_.length; i++) {
+    if (WWD_V208_DEFAULT_GROUPS_[i].code === g.code) { def = WWD_V208_DEFAULT_GROUPS_[i]; break; }
+  }
+  var zh = (g && g.label) ? String(g.label) : (def ? def.zh : g.code);
+  var en = def ? def.en : zh;
+  var es = def ? def.es : en;
+  if (typeof wwdPick_ === 'function') return wwdPick_(zh, en, es);
+  return zh;
+}
+
+function wwdV208BadgeText_(count) {
+  var n = Number(count) || 0;
+  var zh = n + ' 項';
+  var en = n + (n === 1 ? ' item' : ' items');
+  var es = n + (n === 1 ? ' elemento' : ' elementos');
+  if (typeof wwdPick_ === 'function') return wwdPick_(zh, en, es);
+  return zh;
+}
+
+function wwdV208BtnLabel_(btn) {
+  if (!btn) return '';
+  var lang = (typeof wwdLang !== 'undefined') ? wwdLang : 'zh';
+  if (lang === 'en' && btn.getAttribute('data-i18n-en')) return btn.getAttribute('data-i18n-en').trim();
+  if (lang === 'es' && btn.getAttribute('data-i18n-es')) return btn.getAttribute('data-i18n-es').trim();
+  if (lang === 'zh' && btn.getAttribute('data-i18n-zh')) return btn.getAttribute('data-i18n-zh').trim();
+  return String(btn.textContent || '').trim();
+}
+
+function wwdV208CaptureOrigOrder_(container) {
+  if (wwdV208OrigOrder_) return wwdV208OrigOrder_;
+  var btns = container.querySelectorAll('.wwd-home-btn[data-home-item]');
+  wwdV208OrigOrder_ = [];
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].__v208OrigIdx = i;
+    wwdV208OrigOrder_.push(btns[i]);
+  }
+  return wwdV208OrigOrder_;
+}
+
+function wwdV208ButtonParentCode_(btn, hier) {
+  if (!btn || !hier || !hier.parentByItem) return '';
+  var v135 = btn.getAttribute('data-v135-page') || '';
+  if (v135 && hier.parentByItem[v135]) return hier.parentByItem[v135];
+  var item = btn.getAttribute('data-home-item') || '';
+  if (item && hier.parentByItem[item]) return hier.parentByItem[item];
+  return '';
+}
+
+function wwdV208ApplyGroupOpenDom_(groupEl, isOpen) {
+  var open = !!isOpen;
+  groupEl.classList.toggle('is-open', open);
+  var hdr = groupEl.querySelector('.wwd-home-group-hdr');
+  var body = groupEl.querySelector('.wwd-home-group-body');
+  if (hdr) hdr.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (body) body.hidden = !open;
+}
+
+function wwdV208EnsureGroupEl_(g) {
+  var id = 'wwd-home-group-' + g.code;
+  var el = document.getElementById(id);
+  if (!el) {
+    el = document.createElement('div');
+    el.id = id;
+    el.className = 'wwd-home-group';
+    var bodyId = 'wwd-home-group-body-' + g.code;
+    el.innerHTML =
+      '<button type="button" class="wwd-home-group-hdr" aria-expanded="false" aria-controls="' + bodyId + '">' +
+        '<span class="wwd-hg-text">' +
+          '<span class="wwd-hg-title"></span>' +
+          '<span class="wwd-hg-preview"></span>' +
+        '</span>' +
+        '<span class="wwd-hg-right">' +
+          '<span class="wwd-hg-badge"></span>' +
+          '<span class="wwd-hg-chev" aria-hidden="true">▾</span>' +
+        '</span>' +
+      '</button>' +
+      '<div class="wwd-home-group-body" id="' + bodyId + '" hidden></div>';
+    var hdr = el.querySelector('.wwd-home-group-hdr');
+    hdr.addEventListener('click', function () {
+      var code = el.getAttribute('data-group-code') || '';
+      var next = !wwdV208OpenState_[code];
+      wwdV208OpenState_[code] = next;
+      wwdV208ApplyGroupOpenDom_(el, next);
+    });
+  }
+  el.setAttribute('data-group-code', g.code);
+  el.setAttribute('data-group-id', g.id || '');
+  return el;
+}
+
+function wwdV208SyncHomeGroups_() {
+  var container = document.querySelector('#wwd-home-screen .wwd-home-actions');
+  if (!container) return;
+  var origBtns = wwdV208CaptureOrigOrder_(container);
+  var meetingStatus = document.getElementById('wwd-weekly-meeting-status');
+  var hier = wwdV208ResolveHierarchy_(wwdV208HomeGroupsRaw_, typeof wwdPermHidden_ !== 'undefined' ? wwdPermHidden_ : null);
+  var groupMetaByCode = {};
+  for (var gi = 0; gi < hier.groups.length; gi++) groupMetaByCode[hier.groups[gi].code] = hier.groups[gi];
+  var childrenByGroup = {}, entries = [], groupInserted = {};
+  for (var i = 0; i < origBtns.length; i++) {
+    var btn = origBtns[i];
+    var pcode = wwdV208ButtonParentCode_(btn, hier);
+    if (pcode && groupMetaByCode[pcode]) {
+      if (!childrenByGroup[pcode]) childrenByGroup[pcode] = [];
+      childrenByGroup[pcode].push(btn);
+      if (!groupInserted[pcode]) {
+        groupInserted[pcode] = true;
+        entries.push({ kind: 'group', code: pcode });
+      }
+    } else {
+      entries.push({ kind: 'btn', el: btn });
+    }
+  }
+  var existingGroups = container.querySelectorAll('.wwd-home-group');
+  for (var eg = 0; eg < existingGroups.length; eg++) {
+    var ec = existingGroups[eg].getAttribute('data-group-code') || '';
+    if (!groupInserted[ec]) existingGroups[eg].remove();
+  }
+  var sep = ((typeof wwdLang !== 'undefined') && wwdLang !== 'zh') ? ', ' : '、';
+  for (var ei = 0; ei < entries.length; ei++) {
+    var ent = entries[ei];
+    if (ent.kind === 'btn') {
+      container.appendChild(ent.el);
+      if (ent.el.id === 'wwd-btn-weekly-meeting' && meetingStatus) container.appendChild(meetingStatus);
+    } else {
+      var gm = groupMetaByCode[ent.code];
+      var gEl = wwdV208EnsureGroupEl_(gm);
+      var body = gEl.querySelector('.wwd-home-group-body');
+      var kids = childrenByGroup[ent.code] || [];
+      var visibleLabels = [];
+      for (var ki = 0; ki < kids.length; ki++) {
+        if (gm.visible === false) kids[ki].hidden = true;
+        body.appendChild(kids[ki]);
+        if (!kids[ki].hidden) visibleLabels.push(wwdV208BtnLabel_(kids[ki]));
+      }
+      var showGroup = (gm.visible !== false) && visibleLabels.length > 0;
+      gEl.hidden = !showGroup;
+      if (!showGroup) wwdV208OpenState_[gm.code] = false;
+      var titleEl = gEl.querySelector('.wwd-hg-title');
+      var prevEl = gEl.querySelector('.wwd-hg-preview');
+      var badgeEl = gEl.querySelector('.wwd-hg-badge');
+      if (titleEl) titleEl.textContent = wwdV208GroupTitle_(gm);
+      if (prevEl) prevEl.textContent = visibleLabels.join(sep);
+      if (badgeEl) badgeEl.textContent = wwdV208BadgeText_(visibleLabels.length);
+      wwdV208ApplyGroupOpenDom_(gEl, !!wwdV208OpenState_[gm.code]);
+      container.appendChild(gEl);
+    }
+  }
+}
+
+function wwdV208RelabelHomeGroups_() { wwdV208SyncHomeGroups_(); }
+// ===================== end v208 =====================
 </script>
 </body>
 </html>
