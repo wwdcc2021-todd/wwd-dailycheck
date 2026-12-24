@@ -10,7 +10,7 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v210">
+<meta name="wwd-standalone" content="v211">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
@@ -2563,7 +2563,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v210 · 2026-12-23 19:58 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v211 · 2026-12-23 21:14 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2613,7 +2613,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v210 · 2026-12-23 19:58 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v211 · 2026-12-23 21:14 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -4117,6 +4117,7 @@ function isSupervisorRole_(){
 }
 
 function applySessionHomeItems_(res){
+  try { wwdV211Onsite_ = (res && res.onsite && typeof res.onsite === 'object') ? res.onsite : null; } catch (e211g) { wwdV211Onsite_ = null; }   // v211
   if (res && res.homeItems && res.homeItems.length) wwdHomeItems_ = res.homeItems.slice();
   else wwdHomeItems_ = null;
   wwdPermAllowed_ = (res && Array.isArray(res.permAllowed)) ? res.permAllowed.slice() : null;   // v110
@@ -4159,6 +4160,7 @@ function applyHomeMenuVisibility_(){
     btns[b].hidden = !ok[id];
   }
   try { if (typeof wwdV208SyncHomeGroups_ === 'function') wwdV208SyncHomeGroups_(); } catch (eV208S) {}   // v208
+  try { wwdV211SyncHomeButtons_(); } catch (e211b) {}   // v211：requires_onsite 頁面，離店時隱藏按鈕
 }
 var wwdGeo = { status: 'pending' };
 var wwdStoreLocked = false;
@@ -5081,6 +5083,7 @@ function placeLangToggle_(view){
 }
 
 function setView_(name){
+  if (wwdV211ViewBlocked_(name)) { if (name !== 'home') { wwdV211Notice_(wwdV211ViewItem_(name)); try { showHome(); } catch (e211v) {} } return; }   // v211：離店時不能進入 requires_onsite 頁面
   if (name !== 'nightly-closing' && !wwdNcLeavePass_ && typeof wwdNcIsOnPage_ === 'function' && wwdNcIsOnPage_() && typeof wwdNcHasProgress_ === 'function' && wwdNcHasProgress_()) {
     wwdNcOpenLeaveModal_(function(action){
       if (action === 'stay') return;
@@ -5462,6 +5465,7 @@ function applyGeoResult(lat, lng, accuracy){
   paintGps();
   try { sessionStorage.setItem('wwd-daily-check-geo', JSON.stringify(wwdGeo)); } catch (e) {}
   requestReverseGeocode(lat, lng);
+  try { wwdV211SyncHomeButtons_(); } catch (e211g) {}   // v211
 }
 
 function applyGeoFailure(status){
@@ -5469,6 +5473,7 @@ function applyGeoFailure(status){
   setSelectedStore(selectedStoreId() || '', false);
   paintGps();
   try { sessionStorage.setItem('wwd-daily-check-geo', JSON.stringify(wwdGeo)); } catch (e) {}
+  try { wwdV211SyncHomeButtons_(); } catch (e211g) {}   // v211
 }
 
 function requestReverseGeocode(lat, lng){
@@ -5497,6 +5502,7 @@ function startGeolocation(){
     if (err && err.code === 1) applyGeoFailure('denied');
     else applyGeoFailure('unavailable');
   }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
+  try { wwdV211SyncHomeButtons_(); } catch (e211g) {}   // v211
 }
 
 var wwdNowOverride_ = null;
@@ -18004,6 +18010,7 @@ function wwdApiCall_(method, args, onOk, onErr){
   try {
     var reqObj = { api: 'dc', v: 1, method: method, args: args || [] };
     if (typeof isDcTestMode_ === 'function' && isDcTestMode_() && method !== 'unlockTestMode' && method !== 'validateTestToken') reqObj.testToken = dcTestToken_();   // v70：測試模式的請求帶權杖（頂層）→ 伺服器才放行「選任一家店」
+    try { var g211 = wwdV211GeoPayload_(); if (g211) reqObj.geo = g211; } catch (e211a) {}   // v211：獨立網域版每個請求頂層帶 geo
     body = JSON.stringify(reqObj);
   } catch (e0) { onErr(e0); return; }
   var done = false;
@@ -18033,6 +18040,7 @@ function wwdApiCall_(method, args, onOk, onErr){
 }
 
 function runServer_(method, args, onOk, onErr){
+  args = wwdV211AttachGeo_(method, args);   // v211：google.script.run 路徑尾端帶 geo
   if (!hasAppsScript()) {
     onErr({ message: wwdT('請由已部署的網頁應用程式操作。','Please use the deployed web app.', 'Use la aplicación web publicada.') });
     return;
@@ -18114,7 +18122,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v210';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v211';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -31749,6 +31757,138 @@ function wwdV208SyncHomeGroups_() {
 
 function wwdV208RelabelHomeGroups_() { wwdV208SyncHomeGroups_(); }
 // ===================== end v208 =====================
+
+/* ===================== v211（Todd 2026-12-23 21:14 CST 電話確認）：離店 GPS 鎖定（兩個布林值設計）=====================
+   伺服器 login／checkSession 回傳 onsite = { offsite_exempt, requires_onsite:{home item: bool}, gps_settings:{radius_m, accuracy_margin_max_m, max_accuracy_m} }。
+   沒有 onsite（舊伺服器）→ 安全預設：exempt 依角色 owner／manager／fo_manager／bo_manager，requires_onsite 只有 restaurant_audit，200／150／500。 */
+var wwdV211Onsite_ = null;
+var WWD_V211_VIEW_ITEMS_ = { 'restaurant-audit': 'restaurant_audit' };
+function wwdV211Settings_(){
+  var d = { radius_m: 200, accuracy_margin_max_m: 150, max_accuracy_m: 500 };
+  var g = wwdV211Onsite_ && wwdV211Onsite_.gps_settings;
+  if (!g || typeof g !== 'object') return d;
+  function num(v, f){ if (v === null || v === undefined || v === '') return f; var n = Number(v); return (isFinite(n) && n >= 0) ? n : f; }
+  return { radius_m: num(g.radius_m, d.radius_m), accuracy_margin_max_m: num(g.accuracy_margin_max_m, d.accuracy_margin_max_m), max_accuracy_m: num(g.max_accuracy_m, d.max_accuracy_m) };
+}
+function wwdV211Exempt_(){
+  try {
+    if (typeof wwdAccount === 'undefined' || !wwdAccount) return true;
+    var o = wwdV211Onsite_;
+    if (o && (o.offsite_exempt === true || o.offsite_exempt === false)) return o.offsite_exempt;
+    var r = wwdSessionRole_();
+    return r === 'owner' || r === 'manager' || r === 'fo_manager' || r === 'bo_manager';
+  } catch (e) { return true; }
+}
+function pageRequiresOnsite(fnId){
+  var id = String(fnId || '').trim();
+  if (!id) return false;
+  var o = wwdV211Onsite_;
+  if (o && o.requires_onsite && typeof o.requires_onsite === 'object') {
+    if (Object.prototype.hasOwnProperty.call(o.requires_onsite, id)) return o.requires_onsite[id] === true;
+    if (o.requires_onsite_by_code && Object.prototype.hasOwnProperty.call(o.requires_onsite_by_code, id)) return o.requires_onsite_by_code[id] === true;
+    return false;
+  }
+  return id === 'restaurant_audit' || id === '002-6';
+}
+function wwdV211BoundStore_(){
+  var raw = '';
+  try { raw = String((wwdAccount && (wwdAccount.accountStoreId || wwdAccount.storeId || wwdAccount.store_id)) || '').trim().toLowerCase(); } catch (e) { raw = ''; }
+  if (!raw || raw === 'multiple' || raw === 'all') return '';
+  try { var st = storeById(raw); if (st) return st.id; } catch (e2) {}
+  return raw;
+}
+function onsiteOkForBoundStore(){
+  var gs = wwdV211Settings_();
+  var g = wwdGeo || {};
+  if (g.status !== 'ok' || !isFinite(g.lat) || !isFinite(g.lng)) return false;
+  var acc = (g.accuracy != null && g.accuracy !== '' && isFinite(Number(g.accuracy)) && Number(g.accuracy) >= 0) ? Math.round(Number(g.accuracy)) : null;
+  if (acc != null && acc > gs.max_accuracy_m) return false;
+  var allowed = gs.radius_m + Math.min(acc == null ? 0 : acc, gs.accuracy_margin_max_m);
+  var bound = wwdV211BoundStore_();
+  if (bound) {
+    var st = storeById(bound);
+    if (!st || !isFinite(st.lat) || !isFinite(st.lng)) return false;
+    return haversineM(g.lat, g.lng, st.lat, st.lng) <= allowed;
+  }
+  for (var i = 0; i < STORES.length; i++) {
+    if (STORES[i] && isFinite(STORES[i].lat) && haversineM(g.lat, g.lng, STORES[i].lat, STORES[i].lng) <= allowed) return true;
+  }
+  return false;
+}
+/** 這個頁面現在是否要因離店而鎖住。 */
+function wwdV211ItemBlocked_(fnId){
+  try {
+    if (typeof wwdAccount === 'undefined' || !wwdAccount) return false;
+    if (!pageRequiresOnsite(fnId)) return false;
+    if (wwdV211Exempt_()) return false;
+    if (typeof isDcTestMode_ === 'function' && isDcTestMode_()) return false;
+    return !onsiteOkForBoundStore();
+  } catch (e) { return false; }
+}
+function wwdV211ViewItem_(name){ return WWD_V211_VIEW_ITEMS_[String(name || '')] || ''; }
+function wwdV211ViewBlocked_(name){ var it = wwdV211ViewItem_(name); return !!it && wwdV211ItemBlocked_(it); }
+function wwdV211Msg_(){
+  var r = wwdV211Settings_().radius_m;
+  return wwdT('僅限在綁定門市現場（' + r + ' 公尺內）使用此功能。', 'This feature is only available on site at your assigned store (within ' + r + ' m).', 'Esta función solo está disponible en su sucursal asignada (a menos de ' + r + ' m).');
+}
+function wwdV211Notice_(){ try { alert(wwdV211Msg_()); } catch (e) {} }
+function wwdV211SyncHomeButtons_(){
+  var btns = document.querySelectorAll('#wwd-home-screen [data-home-item]');
+  for (var b = 0; b < btns.length; b++) {
+    var btn = btns[b], id = btn.getAttribute('data-home-item') || '';
+    if (wwdV211ItemBlocked_(id)) { btn.hidden = true; btn.setAttribute('data-v211-onsite-hidden', '1'); }
+    else if (btn.getAttribute('data-v211-onsite-hidden') === '1') {
+      btn.removeAttribute('data-v211-onsite-hidden');
+      if (typeof canOpenHomeItem_ === 'function' && canOpenHomeItem_(id)) btn.hidden = false;
+    }
+  }
+  // 已在 requires_onsite 頁面而定位變成離店 → 退回主畫面並提示
+  var views = Object.keys(WWD_V211_VIEW_ITEMS_);
+  for (var v = 0; v < views.length; v++) {
+    if (document.body.classList.contains('wwd-view-' + views[v]) && wwdV211ItemBlocked_(WWD_V211_VIEW_ITEMS_[views[v]])) {
+      try { showHome(); } catch (e) {}
+      wwdV211Notice_();
+      break;
+    }
+  }
+}
+function wwdV211GeoPayload_(){
+  var g = wwdGeo || {};
+  if (g.status === 'ok' && isFinite(g.lat) && isFinite(g.lng)) return { lat: g.lat, lng: g.lng, accuracy: (g.accuracy == null ? null : g.accuracy) };
+  return null;
+}
+function wwdV211AttachGeo_(method, args){
+  try {
+    if (method === 'meetingApi' || wwdStandalone_()) return args;   // meetingApi 內部會看參數個數，不動它
+    var p = wwdV211GeoPayload_() || {};
+    var o = { __wwdGeo211: 1, lat: p.lat == null ? null : p.lat, lng: p.lng == null ? null : p.lng, accuracy: p.accuracy == null ? null : p.accuracy };
+    if (typeof isDcTestMode_ === 'function' && isDcTestMode_()) o.testToken = dcTestToken_();
+    var a = (args || []).slice();
+    if (a.length && a[a.length - 1] && typeof a[a.length - 1] === 'object' && a[a.length - 1].__wwdGeo211) a.pop();
+    a.push(o);
+    return a;
+  } catch (e) { return args; }
+}
+(function(){
+  if (typeof runServer_ !== 'function') return;
+  var orig = runServer_;
+  runServer_ = function(method, args, onOk, onErr){
+    var wrapped = onOk;
+    if (typeof onOk === 'function') {
+      wrapped = function(res){
+        if (res && res.ok === false && (res.error === 'ONSITE_REQUIRED' || res.code === 'ONSITE_REQUIRED')) {
+          try { res.error = res.message || wwdV211Msg_(); res.message = res.error; } catch (e) {}
+          try { wwdV211SyncHomeButtons_(); } catch (e2) {}
+        }
+        return onOk(res);
+      };
+    }
+    return orig(method, args, wrapped, onErr);
+  };
+})();
+/* =================== end v211 =================== */
 </script>
 </body>
 </html>
+
+
