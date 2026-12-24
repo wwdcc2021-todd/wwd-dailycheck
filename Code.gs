@@ -146,9 +146,9 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v221';   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
+var APP_VERSION = 'v222';   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-24';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '16:46';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '17:08';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -693,6 +693,7 @@ function dcApiMethods_() {
     requestReauditV207: requestReauditV207,   // v207：老闆長按「重新稽核」（只有 role_weight >= 999）
     getPosLiveSalesV214: getPosLiveSalesV214,   // v214：餐館營收資訊（唯讀）
     getPosLiveSnapshotsV220: getPosLiveSnapshotsV220,   // v220：餐館營收資訊 Snapshot（唯讀，今日 pos_live_snapshots）
+    getScheduleActualAttendanceV222: getScheduleActualAttendanceV222,   // v222：排班系統實際出勤（唯讀，讀既有打卡紀錄）
     getXlbDeptNightAuditList: getXlbDeptNightAuditList, sendXlbDeptNightAuditRequest: sendXlbDeptNightAuditRequest   // v170：排班系統：公開唯讀，open 店清單（Daily Check 與 Check-in 2 共用）
   };
 }
@@ -22703,6 +22704,7 @@ var V158_POS_STORE_ = {   // 店別是位置參數的方法 → 參數索引
 };
 var V158_OBJ_STORE_METHODS_ = {   // 店別在物件參數裡、而且物件一定要帶店別的方法
   getScheduleWeekV170: 1, saveScheduleWeekV170: 1, copyLastWeekScheduleV170: 1, saveStaffingRulesV170: 1,   // v170
+  getScheduleActualAttendanceV222: 1,   // v222
   listAttendanceRecordsV121: 1, listEmployeeRosterV119: 1, getEmployeePunchesV113: 1, correctEmployeePunchV113: 1,
   updateAttendanceRecordV154: 1, clearAttendancePunchV154: 1, listXlbNightChecks: 1, getServerTipsSummary: 1, listCheckRecords: 1,
   addEmployeeV131: 1, submitChecklist: 1, submitNightlyClosing: 1
@@ -23447,6 +23449,7 @@ function saveScheduleWeekV170(token, p) {
     p = p || {};
     var sc = scheduleScopeV170_(g.session, p, true);
     if (sc.err) return sc.err;
+    if (scheduleWeekReadOnlyV222_(p.weekStart || p.week_start || p.targetWeekStart || '')) return fail_('WEEK_READ_ONLY', '本週及過去週僅供唯讀檢視，無法修改排班');   // v222
     if (!Array.isArray(p.rows)) return fail_('BAD_ROWS', '班表格式不對');
     var saveMode = String(p.saveMode || p.save_mode || 'final').trim().toLowerCase();
     if (saveMode !== 'draft' && saveMode !== 'final') saveMode = 'final';
@@ -23466,6 +23469,7 @@ function copyLastWeekScheduleV170(token, p) {
     p = p || {};
     var sc = scheduleScopeV170_(g.session, p, true);
     if (sc.err) return sc.err;
+    if (scheduleWeekReadOnlyV222_(p.weekStart || p.week_start || p.targetWeekStart || '')) return fail_('WEEK_READ_ONLY', '本週及過去週僅供唯讀檢視，無法修改排班');   // v222
     var body = scheduleMacV170_('/schedule/copy-last-week', { store_id: sc.storeId, target_week_start: String(p.weekStart || p.targetWeekStart || p.week_start || ''),
       department: sc.department, updated_by: String(g.session.account_id || '') });
     if (!body || body.ok !== true) return body;
@@ -25576,3 +25580,93 @@ function posSnapOtherSalesV221_(j) {
   return Math.round(sum * 100) / 100;
 }
 // ===== end v221 =====
+
+// ===================== v222（Todd 2026-12-24 16:45–16:50 CST 電話）：排班系統本週及過去週唯讀＋實際出勤（Record，唯讀）=====================
+// 不改 Mac server.py、不新增資料表：實際出勤直接讀既有 Mac /checkin/punches（ckrOpen_）＋ /schedule/week 的員工名單（前台／後廚分類與排班表格完全相同）。
+function sch222YmdUtc_(ymd) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ''));
+  return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null;
+}
+function sch222UtcYmd_(d) {
+  var p = function (n) { return (n < 10 ? '0' : '') + n; };
+  return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate());
+}
+function sch222AddDays_(ymd, n) { var d = sch222YmdUtc_(ymd); if (!d) return ''; d.setUTCDate(d.getUTCDate() + n); return sch222UtcYmd_(d); }
+function sch222MondayOf_(ymd) { var d = sch222YmdUtc_(ymd); if (!d) return ''; d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return sch222UtcYmd_(d); }
+/** 本週週一（America/Chicago）。 */
+function scheduleCurrentMondayCTV222_() { return sch222MondayOf_(Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd')); }
+/** weekStart（空白＝Mac 預設本週）所在週的週一 <= 本週週一 → 唯讀。 */
+function scheduleWeekReadOnlyV222_(weekStart) {
+  var cur = scheduleCurrentMondayCTV222_();
+  var raw = String(weekStart || '').trim();
+  if (!raw) return true;
+  var ymd = nightlyNormalizeYmd_(raw);
+  if (!ymd) return true;
+  return sch222MondayOf_(ymd) <= cur;
+}
+
+/** 排班系統實際出勤：p = { storeId, weekStart }。唯讀。權限同排班系統（002-17，scheduleGateV170_）。 */
+function getScheduleActualAttendanceV222(token, p) {
+  try {
+    var g = scheduleGateV170_(token);
+    if (g.err) return g.err;
+    p = p || {};
+    var sc = scheduleScopeV170_(g.session, p, false);
+    if (sc.err) return sc.err;
+    var today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+    var raw = String(p.weekStart || p.week_start || '').trim();
+    var weekStart = raw ? sch222MondayOf_(nightlyNormalizeYmd_(raw)) : sch222MondayOf_(today);
+    if (!weekStart) return fail_('BAD_REQUEST', '週起始日格式不對');
+    var out = { ok: true, weekStart: weekStart, weekEnd: sch222AddDays_(weekStart, 6), storeId: sc.storeId, today: today, byDate: {} };
+    if (weekStart > today) { out.future = true; return out; }   // 未來週：不掃打卡
+    // 員工名單與前台／後廚分類：與排班表格同一來源（/schedule/week）
+    var wk = scheduleMacV170_('/schedule/week', { store_id: sc.storeId, week_start: weekStart, department: sc.department });
+    if (!wk || wk.ok !== true) return wk || fail_('MAC_UNREACHABLE', '目前連不上排班資料庫，請稍後再試');
+    var deptOf = {}, gridIds = { front: {}, back: {} };
+    (wk.employees || []).forEach(function (e) {
+      var id = String(e.employee_id == null ? '' : e.employee_id).trim();
+      var dep = String(e.department || '').trim();
+      if (!id || (dep !== 'front' && dep !== 'back')) return;
+      deptOf[id] = dep; gridIds[dep][id] = 1;
+    });
+    // 打卡紀錄（只讀一次）
+    var info = ckrOpen_();
+    var punches = [];
+    if (info.lastRow >= 2) {
+      var srcCol = info.opt.source;
+      var vals = info.values;
+      punches = ckrRowsToPunches_(vals.slice(1, info.lastRow), info);
+      var k = 0;
+      for (var r = 1; r < info.lastRow; r++) {
+        var row = vals[r] || [];
+        var d0 = String(row[info.idx.date] == null ? '' : row[info.idx.date]).trim(), id0 = String(row[info.idx.id] == null ? '' : row[info.idx.id]).trim();
+        if (!d0 && !id0) continue;
+        if (punches[k]) punches[k]._src = srcCol == null ? '' : String(row[srcCol] == null ? '' : row[srcCol]).trim();
+        k++;
+      }
+    }
+    var emps = [];
+    try { emps = attendanceEmployeesFromMaster_(); } catch (eE) { emps = []; }
+    for (var i = 0; i < 7; i++) {
+      var date = sch222AddDays_(weekStart, i);
+      if (date > today) continue;   // 本週尚未到的日期：不列（前端顯示 —）
+      var res = v121BuildDay_(punches, emps, sc.storeId, date);
+      var seen = {}, ids = [], front = 0, back = 0, other = [];
+      (res.rows || []).forEach(function (row2) {
+        if (row2.missingIn || !row2.inTime) return;   // 只算有「上班」打卡
+        var id = String(row2.employeeId || '').trim();
+        if (!id || seen[id]) return;
+        seen[id] = 1;
+        var dep = deptOf[id];
+        if (dep === 'front') { front++; ids.push(id); }
+        else if (dep === 'back') { back++; ids.push(id); }
+        else other.push(id);   // 不在排班表格名單內（例如已離職或不排班）→ 不列入前／後／總
+      });
+      out.byDate[date] = { empIds: ids, frontCount: front, backCount: back, totalCount: front + back, notOnGrid: other };
+    }
+    return out;
+  } catch (err) {
+    return attMacFail_(err, errMsg_(err));
+  }
+}
+// ===================== end v222 =====================
