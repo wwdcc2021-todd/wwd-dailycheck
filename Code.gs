@@ -146,9 +146,9 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v217';   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
+var APP_VERSION = 'v219';   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-24';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '12:24';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '14:25';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 

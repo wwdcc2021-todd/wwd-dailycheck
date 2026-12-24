@@ -2548,7 +2548,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v217 · 2026-12-24 12:24 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v219 · 2026-12-24 14:25 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2598,7 +2598,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v217 · 2026-12-24 12:24 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v219 · 2026-12-24 14:25 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -18111,7 +18111,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v217';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v219';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -24549,11 +24549,11 @@ function wwd48Update_(){
     scr.style.setProperty('--wwd48-tabbar-h', Math.round(bh) + 'px');
   }
   // 高度卡住（比完整高度小、沒有鍵盤）：切換一次顯示觸發 WebKit 重新量測
-  if (!kbd && wwd48FullH_ - ih > 8 && Date.now() - wwd48Healed_ > 1500) {
+  if (!kbd && !(scr && scr.id === 'wwd-revenue-screen') && wwd48FullH_ - ih > 8 && Date.now() - wwd48Healed_ > 1500) {
     wwd48Healed_ = Date.now();
     var target = scr || document.body;
     var st = [];
-    var boxes = scr ? scr.querySelectorAll('.wwd-check-wrap') : [];
+    var boxes = scr ? scr.querySelectorAll('.wwd-check-wrap, .wwd-rev-wrap') : [];
     Array.prototype.forEach.call(boxes, function(b){ st.push(b.scrollTop); });
     var prev = target.style.display;
     target.style.display = 'none';
@@ -32288,7 +32288,7 @@ function showRevenueV214_(){
 <style id="wwd-v215-style">
 /* ---- v215 餐館營收資訊：iPhone（iOS）風格雙分頁 ---- */
 #wwd-revenue-screen{background:#F2F2F7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang TC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;color:#1C1C1E}
-#wwd-revenue-screen .wwd-sticky-bar{background:rgba(242,242,247,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid rgba(60,60,67,.18)}
+#wwd-revenue-screen .wwd-sticky-bar{background:#f2f2f7;border-bottom:.5px solid rgba(60,60,67,.18)}
 #wwd-revenue-screen .wwd-check-header{background:transparent;border:0;box-shadow:none}
 #wwd-revenue-screen .wwd-rev-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #wwd-revenue-screen .wwd-check-kicker{color:#8E8E93;font-size:12px;font-weight:600;letter-spacing:.02em;margin:0}
@@ -33153,8 +33153,6 @@ showRevenueV214_ = function(){
   padding-bottom:calc(88px + var(--wwd-sab,env(safe-area-inset-bottom,0px)));
   overflow-x:hidden;
   overflow-y:auto;
-  -webkit-overflow-scrolling:touch;
-  overscroll-behavior:contain;
   touch-action:pan-y;
 }
 #wwd-revenue-screen #wwd-rev-pane-overview,
@@ -33173,9 +33171,7 @@ showRevenueV214_ = function(){
   border:0;
   border-radius:0;
   border-top:.5px solid rgba(60,60,67,.29);
-  background:rgba(249,249,251,.86);
-  -webkit-backdrop-filter:saturate(180%) blur(20px)!important;
-  backdrop-filter:saturate(180%) blur(20px)!important;
+  background:#f9f9fb;
   box-sizing:border-box;
 }
 #wwd-revenue-screen[hidden] > #wwd-rev-tabs.wwd-rev216-tabbar,
@@ -33390,105 +33386,6 @@ rev215LineSvg_ = function(rows, opts){
   return s;
 };
 // ===================== end v216 chart =====================
-</script>
-<style id="wwd-v217-style">
-/* ===================== v217（Todd 2026-12-24 12:22 CST 電話）：餐館營收資訊捲到頂／底不要 iPhone 式回彈 =====================
-   - 捲動區 .wwd-rev-wrap、頁面 #wwd-revenue-screen、body 一律 overscroll-behavior:none（不把回彈傳出去）；
-   - 拿掉 v216 加在 .wwd-rev-wrap 的 -webkit-overflow-scrolling:touch（舊式慣性捲動）；
-   - 邊界回彈另由下面的 touch 邊界防護擋下（iOS Safari 舊版不支援 overscroll-behavior）。 */
-body.wwd-view-revenue,
-body.wwd-view-revenue #wwd-revenue-screen,
-body.wwd-view-revenue #wwd-revenue-screen.wwd-sticky-page > .wwd-rev-wrap,
-#wwd-revenue-screen .wwd-rev-wrap{
-  overscroll-behavior:none!important;
-  overscroll-behavior-y:none!important;
-}
-#wwd-revenue-screen.wwd-sticky-page > .wwd-rev-wrap,
-#wwd-revenue-screen .wwd-rev-wrap{
-  -webkit-overflow-scrolling:auto!important;
-}
-/* ---- end v217 ---- */
-</style>
-<script id="wwd-v217-script">
-// ===================== v217（Todd 2026-12-24 12:22 CST 電話）：餐館營收資訊拿掉 iPhone 式回彈 =====================
-// 1) touch 邊界防護：只在「內容不能捲」「已在最頂還往下拉」「已在最底還往上推」時才 preventDefault；
-//    中間正常上下捲、左右手勢、點按按鈕／下拉選單／輸入框都不受影響。
-// 2) 60 秒背景自動更新重繪時保留 .wwd-rev-wrap 的 scrollTop，不會跳回上面。
-(function(){
-  function wrap_(){ var scr = document.getElementById('wwd-revenue-screen'); return scr ? scr.querySelector(':scope > .wwd-rev-wrap') : null; }
-
-  // ---------- 1) touch 邊界防護 ----------
-  var startY = 0, startX = 0, tracking = false;
-  function onStart_(e){
-    if (!e.touches || e.touches.length !== 1) { tracking = false; return; }
-    startY = e.touches[0].clientY; startX = e.touches[0].clientX; tracking = true;
-  }
-  function onMove_(e){
-    if (!tracking || !e.touches || e.touches.length !== 1) return;
-    var el = wrap_(); if (!el) return;
-    var dy = e.touches[0].clientY - startY;
-    var dx = e.touches[0].clientX - startX;
-    if (Math.abs(dx) > Math.abs(dy)) return;          // 左右手勢（輸入框／下拉選單內）不攔
-    if (Math.abs(dy) < 1) return;                       // 幾乎沒動（點按）不攔
-    var noOverflow = el.scrollHeight <= el.clientHeight;
-    var atTop = el.scrollTop <= 0 && dy > 0;
-    var atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1 && dy < 0;
-    if ((noOverflow || atTop || atBottom) && e.cancelable) e.preventDefault();
-  }
-  function onEnd_(){ tracking = false; }
-  function bindGuard_(){
-    var el = wrap_();
-    if (!el || el.__v217Guard) return;
-    el.__v217Guard = true;
-    el.addEventListener('touchstart', onStart_, { passive: true });
-    el.addEventListener('touchmove', onMove_, { passive: false });
-    el.addEventListener('touchend', onEnd_, { passive: true });
-    el.addEventListener('touchcancel', onEnd_, { passive: true });
-  }
-
-  // ---------- 2) 背景更新保留捲動位置 ----------
-  var keep = null, keepUntil = 0;
-  function remember_(){ var w = wrap_(); if (!w) return; keep = w.scrollTop; keepUntil = Date.now() + 5000; }
-  function restore_(){
-    var w = wrap_();
-    if (!w || keep === null || Date.now() > keepUntil) return;
-    var max = Math.max(0, w.scrollHeight - w.clientHeight);
-    var want = Math.min(keep, max);
-    if (Math.abs(w.scrollTop - want) > 0.5) w.scrollTop = want;
-  }
-  function clearKeep_(){ keep = null; keepUntil = 0; }
-  if (typeof rev214Load_ === 'function' && !rev214Load_._v217) {
-    var origLoad = rev214Load_;
-    rev214Load_ = function(date, quiet){ if (quiet) remember_(); return origLoad.apply(this, arguments); };
-    rev214Load_._v217 = true;
-  }
-  ['rev214Render_', 'rev215RenderMtd_', 'rev215RenderAnalytics_'].forEach(function(name){
-    try {
-      var f = (0, eval)(name);
-      if (typeof f !== 'function' || f._v217) return;
-      var wrapped = function(){ var r = f.apply(this, arguments); try { restore_(); } catch (e) {} return r; };
-      wrapped._v217 = true;
-      if (name === 'rev214Render_') rev214Render_ = wrapped;
-      else if (name === 'rev215RenderMtd_') rev215RenderMtd_ = wrapped;
-      else rev215RenderAnalytics_ = wrapped;
-    } catch (e) {}
-  });
-  // 使用者自己切換分頁／重新進入頁面時，v216 會把捲動區捲回最上面 → 取消保留
-  ['rev215SetTab_', 'showRevenueV214_'].forEach(function(name){
-    try {
-      var f = (0, eval)(name);
-      if (typeof f !== 'function' || f._v217) return;
-      var wrapped = function(){ clearKeep_(); return f.apply(this, arguments); };
-      wrapped._v217 = true;
-      if (name === 'rev215SetTab_') rev215SetTab_ = wrapped; else showRevenueV214_ = wrapped;
-    } catch (e) {}
-  });
-
-  function init_(){ bindGuard_(); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init_); else init_();
-  window.addEventListener('load', init_);
-})();
-// ===================== end v217 =====================
 </script>
 
 
