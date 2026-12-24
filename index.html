@@ -10,7 +10,7 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v215">
+<meta name="wwd-standalone" content="v216">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
@@ -2563,7 +2563,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v215 · 2026-12-24 11:05 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v216 · 2026-12-24 11:38 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2613,7 +2613,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v215 · 2026-12-24 11:05 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v216 · 2026-12-24 11:38 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -18126,7 +18126,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v215';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v216';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -32993,7 +32993,7 @@ function rev215RenderAnalytics_(){
     '<div><span class="k">合計</span><span class="v">' + rev215Esc_(rev214Money_(total)) + '</span></div>' +
     '<div><span class="k">日均</span><span class="v">' + rev215Esc_(rev214Money_(total / rows.length)) + '</span></div>' +
     '<div><span class="k">平均客單</span><span class="v">' + rev215Esc_(orders ? rev214Money_(total / orders) : '待補') + '</span></div></div>' +
-    rev215LineSvg_(rows, { start: rg.start, end: rg.end, selected: sel, interactive: true, id: 'an' }) +
+    rev215LineSvg_(rows, { start: rg.start, end: rg.end, selected: sel, highlight: (REV215.anRange !== 'd14' && REV215.anRange !== 'd30' && REV214.date) ? REV214.date : '', interactive: true, id: 'an' }) +
     '<div class="wwd-an-tip" id="wwd-an-tip">' + (sel ? rev215PointTipHtml_(rows, sel) : '<span class="muted">點選圖上的點看當日明細</span>・最高 ' + rev215Esc_(rev215Short_(bestDay.business_date) + ' ' + rev214Money_(bestDay.net_sales)) + '</span>') + '</div></section>';
   var wa = rev215WeekdayAvg_(rows);
   h += '<section class="wwd-an-card" data-an-card="weekday"><h2>星期幾平均營收</h2><div class="wwd-an-badges">' +
@@ -33146,6 +33146,268 @@ showRevenueV214_ = function(){
 })();
 // ===================== end v215 =====================
 </script>
+<style id="wwd-v216-style">
+/* ===================== v216（Todd 2026-12-24 11:34／11:35 CST 電話）：餐館營收資訊 =====================
+   1) Overview｜分析 兩個分頁按鈕從頁面上方移到固定底部 iPhone 分頁列（只在餐館營收資訊頁顯示）。
+   2) iPhone 不能上下捲：v41 起 sticky 頁面本身 overflow:hidden，只有 > .wwd-check-wrap 會捲；
+      餐館營收資訊的內容在 .wwd-rev-wrap，沒有捲動設定 → 內容超出畫面就被裁掉、手指滑不動。
+      修正：.wwd-rev-wrap 變成唯一的上下捲動區（flex:1、min-height:0、overflow-y:auto）。
+   3) 分析頁比 Overview 窄：.wwd-rev-wrap 在直向 flex 容器裡用 margin:0 auto，左右 auto 邊界會讓它依內容寬度縮排置中；
+      分析頁內容的最小寬度略小於畫面 → 左右各縮 3.6px。修正：寬度固定 100%，左右邊界 0。
+   4) 店卡 KPI 金額從數字中間斷行：.wwd-rev-kpi .v 有 overflow-wrap:anywhere。修正：不換行，手機 < 480px 改 2×2。 */
+#wwd-revenue-screen.wwd-sticky-page > .wwd-rev-wrap{
+  flex:1 1 auto;
+  min-height:0;
+  width:100%;
+  max-width:none!important;
+  margin:0!important;
+  box-sizing:border-box;
+  padding-top:12px;
+  padding-left:max(calc(14px + var(--wwd-sal,0px)),calc((100% - 760px)/2));
+  padding-right:max(calc(14px + var(--wwd-sar,0px)),calc((100% - 760px)/2));
+  padding-bottom:calc(88px + var(--wwd-sab,env(safe-area-inset-bottom,0px)));
+  overflow-x:hidden;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  touch-action:pan-y;
+}
+#wwd-revenue-screen #wwd-rev-pane-overview,
+#wwd-revenue-screen #wwd-rev-pane-analytics{width:100%;max-width:none;margin:0;padding:0;box-sizing:border-box}
+/* 底部固定分頁列 */
+#wwd-revenue-screen > #wwd-rev-tabs.wwd-rev216-tabbar{
+  position:fixed!important;
+  left:0;right:0;bottom:0;
+  width:100%;
+  z-index:80;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0;
+  margin:0;
+  padding:4px var(--wwd-sar,0px) calc(4px + var(--wwd-sab,env(safe-area-inset-bottom,0px))) var(--wwd-sal,0px);
+  border:0;
+  border-radius:0;
+  border-top:.5px solid rgba(60,60,67,.29);
+  background:rgba(249,249,251,.86);
+  -webkit-backdrop-filter:saturate(180%) blur(20px)!important;
+  backdrop-filter:saturate(180%) blur(20px)!important;
+  box-sizing:border-box;
+}
+#wwd-revenue-screen[hidden] > #wwd-rev-tabs.wwd-rev216-tabbar,
+body:not(.wwd-view-revenue) #wwd-rev-tabs.wwd-rev216-tabbar{display:none!important}
+#wwd-revenue-screen > #wwd-rev-tabs.wwd-rev216-tabbar > button{
+  flex:none;
+  min-width:0;
+  min-height:50px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  margin:0;
+  padding:5px 4px 3px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  color:#8E8E93;
+  font:inherit;
+  font-size:10.5px;
+  line-height:1.15;
+  font-weight:500;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+#wwd-revenue-screen > #wwd-rev-tabs.wwd-rev216-tabbar > button[aria-selected="true"]{background:transparent;box-shadow:none;color:#007AFF;font-weight:600}
+#wwd-revenue-screen > #wwd-rev-tabs.wwd-rev216-tabbar > button svg{width:25px;height:25px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#wwd-revenue-screen > #wwd-rev-tabs.wwd-rev216-tabbar > button[aria-selected="true"] svg{stroke-width:2.2}
+#wwd-revenue-screen > #wwd-rev-tabs.wwd-rev216-tabbar > button:focus-visible{outline:2px solid #007AFF;outline-offset:-3px}
+#wwd-revenue-screen > #wwd-rev-tabs.wwd-rev216-tabbar > button span{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:900px){
+  #wwd-revenue-screen > #wwd-rev-tabs.wwd-rev216-tabbar > button{flex-direction:row;gap:8px;font-size:13px;min-height:48px}
+  #wwd-revenue-screen > #wwd-rev-tabs.wwd-rev216-tabbar > button svg{width:22px;height:22px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  #wwd-revenue-screen > #wwd-rev-tabs.wwd-rev216-tabbar > button{flex-direction:row;gap:6px;min-height:38px;padding:3px 4px;font-size:12px}
+  #wwd-revenue-screen > #wwd-rev-tabs.wwd-rev216-tabbar > button svg{width:20px;height:20px}
+}
+/* KPI 金額不從數字中間斷行 */
+#wwd-revenue-screen .wwd-rev-kpi .v,
+#wwd-revenue-screen .wwd-rev-cell .v,
+#wwd-revenue-screen .wwd-an-summary .v,
+#wwd-revenue-screen .wwd-an-acell .v{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+#wwd-revenue-screen .wwd-rev-kpi{container-type:inline-size}
+#wwd-revenue-screen .wwd-rev-kpi .v{font-size:clamp(12px,11.5cqi,16px)}
+#wwd-revenue-screen .wwd-rev-kpi.is-main .v{font-size:clamp(12px,12.5cqi,17px)}
+@media (max-width:479px){
+  #wwd-revenue-screen .wwd-rev-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* ---- end v216 ---- */
+</style>
+<script id="wwd-v216-script">
+// ===================== v216（Todd 2026-12-24 11:34 CST 電話）：Overview｜分析 移到固定底部 iPhone 分頁列 =====================
+//   沿用原本的 #wwd-rev-tabs 與 data-rev-tab（點擊行為不變），只把它移到 #wwd-revenue-screen 最後、加上圖示。
+//   分頁列放在頁面本身裡面，離開頁面時頁面 hidden → 分頁列一起隱藏；CSS 另加 body:not(.wwd-view-revenue) 保險。
+//   切換分頁時把捲動區 .wwd-rev-wrap 捲回最上面（v215 只呼叫 window.scrollTo，對內層捲動區無效）。
+(function(){
+  var ICON_OV = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>';
+  var ICON_AN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6.5 20v-6"/><path d="M12 20V8.5"/><path d="M17.5 20v-9"/></svg>';
+  function build_(){
+    var scr = document.getElementById('wwd-revenue-screen');
+    var tabs = document.getElementById('wwd-rev-tabs');
+    if (!scr || !tabs) return;
+    if (tabs.parentElement !== scr) scr.appendChild(tabs);
+    tabs.classList.add('wwd-rev216-tabbar');
+    Array.prototype.forEach.call(tabs.querySelectorAll('[data-rev-tab]'), function(b){
+      if (b.querySelector('svg')) return;
+      var label = b.textContent.trim();
+      b.innerHTML = (b.getAttribute('data-rev-tab') === 'analytics' ? ICON_AN : ICON_OV) + '<span>' + label.replace(/[&<>]/g, '') + '</span>';
+    });
+  }
+  function wrap_(){ var scr = document.getElementById('wwd-revenue-screen'); return scr ? scr.querySelector(':scope > .wwd-rev-wrap') : null; }
+  function placeVersion_(){
+    var scr = document.getElementById('wwd-revenue-screen');
+    var ver = document.getElementById('wwd-app-version');
+    var w = wrap_();
+    if (!scr || !ver || !w || scr.hidden || ver.parentElement !== scr) return;
+    var xrow = document.getElementById('wwd-test-exit-row');
+    w.appendChild(ver);
+    if (xrow && xrow.parentElement === scr) ver.insertAdjacentElement('afterend', xrow);
+  }
+  build_();
+  if (typeof rev215SetTab_ === 'function' && !rev215SetTab_._v216) {
+    var origTab = rev215SetTab_;
+    rev215SetTab_ = function(){
+      var r = origTab.apply(this, arguments);
+      build_();
+      var w = wrap_(); if (w) w.scrollTop = 0;
+      try { placeVersion_(); } catch (e) {}
+      return r;
+    };
+    rev215SetTab_._v216 = true;
+  }
+  if (typeof wwd47PlaceVersion_ === 'function' && !wwd47PlaceVersion_._v216) {
+    var origPlace = wwd47PlaceVersion_;
+    wwd47PlaceVersion_ = function(){ var r = origPlace.apply(this, arguments); try { placeVersion_(); } catch (e) {} return r; };
+    wwd47PlaceVersion_._v216 = true;
+  }
+  if (typeof showRevenueV214_ === 'function' && !showRevenueV214_._v216) {
+    var origShow = showRevenueV214_;
+    showRevenueV214_ = function(){
+      var r = origShow.apply(this, arguments);
+      build_();
+      var w = wrap_(); if (w) w.scrollTop = 0;
+      try { placeVersion_(); } catch (e) {}
+      return r;
+    };
+    showRevenueV214_._v216 = true;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ build_(); placeVersion_(); });
+  else { build_(); placeVersion_(); }
+})();
+// ===================== end v216 =====================
+</script>
+<script id="wwd-v216-chart-script">
+// ===================== v216（Todd 2026-12-24 11:38 CST 電話）：每日營收趨勢圖 X 軸固定整個月份 =====================
+//   Overview 展開店卡的月份趨勢圖、分析頁「本月」的每日營收圖：X 軸一律排出所選月份 1 日～最後一天（例如 12/01～12/31 共 31 格），
+//   不再停在所選日期；所選日期之後有資料的日子照樣畫出來，所選日期仍以橘點標示；沒有資料的日子（含未來日期）留空，不畫到 $0。
+//   中間缺資料的日子會把線段斷開，不跨過去連線。分析頁「近 14 天／近 30 天」維持原本的區間。
+function rev216FullMonthRange_(month){
+  var m = month || (REV214.date || REV214.today || rev214TodayCst_()).slice(0, 7);
+  return { start: m + '-01', end: rev215MonthEnd_(m) };
+}
+rev215MtdRange_ = function(){ return rev216FullMonthRange_(REV215.month); };
+var rev215AnRangeV215_ = rev215AnRange_;
+rev215AnRange_ = function(){
+  if (REV215.anRange === 'd14' || REV215.anRange === 'd30') return rev215AnRangeV215_();
+  var fm = rev216FullMonthRange_(REV215.month);
+  return { start: fm.start, end: fm.end, label: (+fm.start.slice(5, 7)) + ' 月' };
+};
+rev215LineSvg_ = function(rows, opts){
+  opts = opts || {};
+  var W = 360, H = opts.compact ? 170 : 210, L = 46, R = 10, T = 12, B = 26;
+  var days = [];
+  for (var d = opts.start; d <= opts.end; d = rev215AddDays_(d, 1)) { days.push(d); if (days.length > 92) break; }
+  var byDate = {};
+  (rows || []).forEach(function(r){ byDate[r.business_date] = r; });
+  var maxV = 0;
+  days.forEach(function(dd){ var r = byDate[dd]; var n = r ? rev215Num_(r.net_sales) : null; if (n !== null && n > maxV) maxV = n; });
+  var yMax = rev215NiceMax_(maxV * 1.05);
+  var iw = W - L - R, ih = H - T - B;
+  var n = days.length;
+  var step = n > 1 ? iw / (n - 1) : 0;
+  function X(i){ return n > 1 ? L + i * step : L + iw / 2; }
+  function Y(v){ return T + ih - (v / yMax) * ih; }
+  var gid = 'g215' + (opts.id || 'x');
+  var s = '<svg class="wwd-an-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="每日營收折線圖" data-rev215-chart="' + rev215Esc_(opts.id || '') + '" data-rev216-slots="' + n + '" data-rev216-start="' + rev215Esc_(opts.start || '') + '" data-rev216-end="' + rev215Esc_(opts.end || '') + '">';
+  s += '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#007AFF" stop-opacity=".28"/><stop offset="1" stop-color="#007AFF" stop-opacity=".02"/></linearGradient></defs>';
+  days.forEach(function(dd, i){
+    s += '<rect class="rev216-slot" data-slot-date="' + dd + '" x="' + X(i).toFixed(1) + '" y="' + T + '" width="0" height="' + ih + '" fill="none"/>';
+    if (!rev215IsWeekend_(dd)) return;
+    var x0 = X(i) - (n > 1 ? step / 2 : iw / 2), x1 = X(i) + (n > 1 ? step / 2 : iw / 2);
+    x0 = Math.max(L, x0); x1 = Math.min(W - R, x1);
+    s += '<rect class="wknd" x="' + x0.toFixed(1) + '" y="' + T + '" width="' + (x1 - x0).toFixed(1) + '" height="' + ih + '" fill="#F2F2F7"/>';
+  });
+  for (var g = 0; g <= 4; g++) {
+    var v = yMax * g / 4, y = Y(v);
+    s += '<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (W - R) + '" y2="' + y.toFixed(1) + '" stroke="#E5E5EA" stroke-width=".6"/>';
+    s += '<text x="' + (L - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#8E8E93" style="font-variant-numeric:tabular-nums">' + (v >= 1000 ? '$' + (Math.round(v / 100) / 10) + 'k' : '$' + Math.round(v)) + '</text>';
+  }
+  var pts = [];
+  days.forEach(function(dd, i){
+    var r = byDate[dd]; var val = r ? rev215Num_(r.net_sales) : null;
+    if (val === null) return;
+    pts.push({ x: X(i), y: Y(val), i: i, d: dd, r: r, v: val });
+  });
+  // v216：只連接日期相鄰的點；缺資料的日子把線斷開
+  var segs = [], cur = [];
+  pts.forEach(function(p){
+    if (cur.length && p.i !== cur[cur.length - 1].i + 1) { segs.push(cur); cur = []; }
+    cur.push(p);
+  });
+  if (cur.length) segs.push(cur);
+  var base = (T + ih).toFixed(1);
+  segs.forEach(function(sg){
+    if (sg.length < 2) return;
+    var line = rev215SmoothPath_(sg);
+    s += '<path class="area" d="' + line + ' L' + sg[sg.length - 1].x.toFixed(1) + ',' + base + ' L' + sg[0].x.toFixed(1) + ',' + base + ' Z" fill="url(#' + gid + ')"/>';
+    s += '<path class="line" d="' + line + '" fill="none" stroke="#007AFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
+  });
+  pts.forEach(function(p){
+    var isHi = opts.highlight && p.d === opts.highlight;
+    var isSel = opts.selected && p.d === opts.selected;
+    var wk = rev215IsWeekend_(p.d);
+    s += '<circle class="pt' + (isHi ? ' is-hi' : '') + (isSel ? ' is-sel' : '') + '" data-date="' + p.d + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (isHi || isSel ? 5 : (wk ? 3.4 : 2.6)) + '" fill="' + (isHi ? '#FF9500' : (wk ? '#007AFF' : '#fff')) + '" stroke="' + (isHi ? '#fff' : '#007AFF') + '" stroke-width="' + (isHi ? 2 : 1.8) + '"/>';
+    if (isSel && opts.interactive) s += '<line x1="' + p.x.toFixed(1) + '" y1="' + T + '" x2="' + p.x.toFixed(1) + '" y2="' + (T + ih) + '" stroke="#007AFF" stroke-opacity=".35" stroke-dasharray="3 3"/>';
+  });
+  // v216 X 軸：整個月份，標 1、5、10、15、20、25 與最後一天（最後一天太近時省略 25）
+  var fullMonth = n >= 28 && n <= 31 && String(opts.start || '').slice(8, 10) === '01' && opts.end === rev215MonthEnd_(String(opts.start).slice(0, 7));
+  days.forEach(function(dd, i){
+    var dom = +dd.slice(8, 10);
+    var show;
+    if (fullMonth) show = (dom === 1 || dom % 5 === 0 || i === n - 1) && !(i !== n - 1 && dom !== 1 && (n - 1 - i) < 3);
+    else {
+      var every = n > 20 ? 5 : (n > 10 ? 3 : 1);
+      show = !(i % every !== 0 && i !== n - 1) && !(i !== n - 1 && (n - 1 - i) < every * 0.6);
+    }
+    if (!show) return;
+    var lbl = fullMonth ? String(dom) : rev215Short_(dd);
+    s += '<text class="rev216-xtick" data-dom="' + dom + '" x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="#8E8E93">' + lbl + '</text>';
+  });
+  if (opts.interactive) {
+    days.forEach(function(dd, i){
+      var w = n > 1 ? step : iw;
+      s += '<rect class="hit" data-date="' + dd + '" x="' + (X(i) - w / 2).toFixed(1) + '" y="' + T + '" width="' + w.toFixed(1) + '" height="' + ih + '" fill="transparent"/>';
+    });
+  }
+  s += '</svg>';
+  return s;
+};
+// ===================== end v216 chart =====================
+</script>
+
+
 </body>
 </html>
 
