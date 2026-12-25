@@ -10,7 +10,7 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v230">
+<meta name="wwd-standalone" content="v231">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
@@ -2585,7 +2585,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v230 · 2026-12-25 10:36 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v231 · 2026-12-25 11:34 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2635,7 +2635,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v230 · 2026-12-25 10:36 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v231 · 2026-12-25 11:34 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -18148,7 +18148,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v230';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v231';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -28356,6 +28356,7 @@ button.wwd-mt-stt-toggle-v165{display:inline-flex;align-items:center;margin:0 0 
     <div class="wwd-sch-controls">
       <label>門市 <select id="wwd-sch-store"></select></label>
       <label>部門 <select id="wwd-sch-dept"><option value="front">前台排班</option><option value="back">後廚排班</option></select></label>
+      <button type="button" class="pbtn wwd-sch-pdf-btn-v231" id="wwd-sch-pdf-btn-v231" aria-label="傳送該部門班表 PDF" title="預覽並透過簡訊或 Email 傳送該部門班表 PDF">📄 傳送 PDF</button>
       <div class="wwd-sch-weeknav">
         <button type="button" class="pbtn wwd-sch-arrow" id="wwd-sch-prev" aria-label="上一週" title="上一週">◀</button>
         <span id="wwd-sch-range" class="wwd-sch-range"></span>
@@ -28373,6 +28374,7 @@ button.wwd-mt-stt-toggle-v165{display:inline-flex;align-items:center;margin:0 0 
     <div id="wwd-sch-rules-panel" class="wwd-sch-rules" hidden></div>
     <div id="wwd-sch-strip" class="wwd-sch-strip" hidden></div>
     <div id="wwd-sch-base-warn" class="wwd-sch-base-warn" role="alert" hidden></div>
+    <div id="wwd-sch-lp-hint-v231" class="wwd-sch-lp-hint-v231">💡 長按排班表可進入固定橫向全螢幕檢視</div>
     <div id="wwd-sch-table-wrap" class="wwd-sch-table-wrap"></div>
   </div>
 </div>
@@ -28400,6 +28402,7 @@ button.wwd-mt-stt-toggle-v165{display:inline-flex;align-items:center;margin:0 0 
     </div>
     <div class="wwd-sch-share-toptools">
       <span id="wwd-sch-share-pageinfo" class="wwd-sch-share-pageinfo"></span>
+      <button type="button" class="pbtn" id="wwd-sch-share-print" hidden>列印</button>
       <button type="button" class="pbtn wwd-sch-primary" id="wwd-sch-share-dl">下載 PDF</button>
     </div>
   </div>
@@ -28408,18 +28411,18 @@ button.wwd-mt-stt-toggle-v165{display:inline-flex;align-items:center;margin:0 0 
   </div>
   <div class="wwd-sch-share-footer">
     <div id="wwd-sch-share-status" class="wwd-sch-share-status" role="status" hidden></div>
-    <div class="wwd-sch-share-bar">
+    <div class="wwd-sch-share-bar wwd-sch-share-bar-v231">
       <button type="button" class="wwd-sch-out-btn is-sms" id="wwd-sch-share-sms">
         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         <span>簡訊</span>
       </button>
-      <button type="button" class="wwd-sch-out-btn is-print" id="wwd-sch-share-print">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-        <span>列印</span>
-      </button>
       <button type="button" class="wwd-sch-out-btn is-email" id="wwd-sch-share-email">
         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         <span>Email</span>
+      </button>
+      <button type="button" class="wwd-sch-out-btn is-leave" id="wwd-sch-share-leave-v231">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <span>離開</span>
       </button>
     </div>
     <p class="wwd-sch-share-hint">iPhone／手機可直接將 PDF 傳送至簡訊或 Email；電腦版會先下載 PDF 並開啟簡訊或郵件供附檔。</p>
@@ -29236,6 +29239,16 @@ function sch173BuildScheduleModel_(){
     }
   }
   var fileName = 'WuWeiDin_Schedule_' + sch173SafeToken_(storeName) + '_' + sch173SafeToken_(dep) + '_' + (d.week_start || SCH170.week || 'week') + '.pdf';
+  var attData = (typeof sch222AttData_ === 'function') ? sch222AttData_() : null;
+  var todayCst = (typeof sch222TodayCT_ === 'function') ? sch222TodayCT_() : '';
+  var actualRow = null;
+  if (attData && attData.byDate && !attData.error) {
+    actualRow = days.map(function(day){
+      if (todayCst && day.date > todayCst) return '—';
+      var x = attData.byDate[day.date];
+      return x ? (Number(x.frontCount || 0) + '/' + Number(x.backCount || 0) + '/' + Number(x.totalCount || 0)) : '0/0/0';
+    });
+  }
   return {
     storeName: storeName,
     dept: dep,
@@ -29246,6 +29259,7 @@ function sch173BuildScheduleModel_(){
     days: days.map(function(day){ return { date: day.date, md: sch170Md_(day.date), wd: day.weekday_zh || '' }; }),
     rows: rows,
     dailyTotals: dailyTotals,
+    actualRow: actualRow,
     totalShifts: totalShifts,
     pages: pages,
     fileName: fileName
@@ -29286,8 +29300,8 @@ function sch173RenderPageCanvas_(model, pageRows, pageIdx, totalPages){
 
   var padX = 40, topY = 144, tableW = W - padX * 2;
   var nameW = 220, cntW = 104, dayW = Math.floor((tableW - nameW - cntW) / 7);
-  var headH = 56, footH = 52;
-  var availH = H - topY - 44 - headH - footH;
+  var headH = 56, footH = 52, recH = (model.actualRow && model.actualRow.length) ? 46 : 0;
+  var availH = H - topY - 44 - headH - footH - recH;
   var rowH = Math.min(62, Math.max(46, Math.floor(availH / Math.max(pageRows.length, 1))));
 
   var xs = [padX, padX + nameW];
@@ -29358,8 +29372,23 @@ function sch173RenderPageCanvas_(model, pageRows, pageIdx, totalPages){
     ctx.fillText(String(model.dailyTotals[ti]) + ' 人', xs[ti + 1] + dayW / 2, y + footH / 2);
   }
   ctx.fillText(String(model.totalShifts), xs[8] + (xs[9] - xs[8]) / 2, y + footH / 2);
+  if (recH > 0) {
+    var ry = y + footH;
+    ctx.fillStyle = '#ecfdf5';
+    ctx.fillRect(padX, ry, tableW, recH);
+    ctx.fillStyle = '#065f46';
+    ctx.font = 'bold 20px ' + fontSans;
+    ctx.textAlign = 'center';
+    ctx.fillText('實際出勤 (前/後/總)', padX + nameW / 2, ry + recH / 2);
+    for (var ai = 0; ai < model.actualRow.length; ai++) {
+      ctx.fillText(String(model.actualRow[ai]), xs[ai + 1] + dayW / 2, ry + recH / 2);
+    }
+    ctx.strokeStyle = '#9bb6ce';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(padX, ry); ctx.lineTo(padX + tableW, ry); ctx.stroke();
+  }
 
-  var totalH = (y + footH) - topY;
+  var totalH = (y + footH + recH) - topY;
   ctx.strokeStyle = '#cbd5e1';
   ctx.lineWidth = 1.5;
   for (var gx = 0; gx < xs.length; gx++) {
@@ -36699,6 +36728,468 @@ html.wwd-an230-modal-open,html.wwd-an230-modal-open body{overflow:hidden !import
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind226_); else bind226_();
 })();
 // ===================== end v226 =====================
+</script>
+<style id="wwd-v231-schedule-style">
+/* ---- v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽（簡訊／Email／離開） ---- */
+#wwd-schedule-screen .wwd-sch-pdf-btn-v231{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;border:1px solid #1f4e79;background:#eef5fc;color:#1f4e79;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+#wwd-schedule-screen .wwd-sch-pdf-btn-v231:hover{background:#dceaf8}
+#wwd-schedule-screen .wwd-sch-pdf-btn-v231:active{background:#c8dff5}
+#wwd-schedule-screen .wwd-sch-lp-hint-v231{margin:0 0 5px;padding:3px 8px;border-radius:8px;background:#f8fafc;border:1px dashed #cbd5e1;color:#475569;font-size:11.5px;font-weight:600;line-height:1.35;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#wwd-schedule-screen .wwd-sch-table-wrap{position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:box-shadow .18s ease}
+#wwd-schedule-screen .wwd-sch-table-wrap.wwd-sch-lp-pressing{box-shadow:0 0 0 3px rgba(31,78,121,.35)}
+#wwd-schedule-screen .wwd-sch-table-wrap table.wwd-sch-table{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.wwd-sch-share-bar-v231{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:560px;margin:0 auto}
+.wwd-sch-out-btn.is-leave{background:#f1f5f9;border-color:#cbd5e1;color:#334155}
+.wwd-sch-out-btn.is-leave:active{background:#e2e8f0}
+html.wwd-sch231-modal-open,html.wwd-sch231-modal-open body,
+html.wwd-sch231-share-open,html.wwd-sch231-share-open body{overflow:hidden!important}
+
+#wwd-sched-landscape-modal-v231{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;background:transparent}
+#wwd-sched-landscape-modal-v231[hidden]{display:none!important}
+#wwd-sched-landscape-modal-v231 .wwd-sch231-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.58)}
+#wwd-sched-landscape-modal-v231 .wwd-sch231-stage{position:relative;z-index:1;background:#ffffff;width:96vw;height:92vh;max-width:1440px;max-height:880px;border-radius:16px;box-shadow:0 18px 48px rgba(15,23,42,.28);display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
+#wwd-sched-landscape-modal-v231 .wwd-sch231-stage.is-rotated{position:fixed;top:50%;left:50%;width:100vh;height:100vw;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center;border-radius:0;max-width:none;max-height:none;box-shadow:none;padding-left:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-bottom,0px)}
+#wwd-sched-landscape-modal-v231 .wwd-sch231-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;border-bottom:1px solid #d5dee8;background:#f8fafc;flex:0 0 auto}
+#wwd-sched-landscape-modal-v231 .wwd-sch231-hd-txt{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;overflow:hidden;flex-wrap:wrap}
+#wwd-sched-landscape-modal-v231 .wwd-sch231-title{margin:0;font-size:15px;font-weight:800;color:#1f4e79;white-space:nowrap}
+#wwd-sched-landscape-modal-v231 .wwd-sch231-sub{font-size:12.5px;font-weight:700;color:#475569;white-space:nowrap}
+#wwd-sched-landscape-modal-v231 .wwd-sch231-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;white-space:nowrap}
+#wwd-sched-landscape-modal-v231 .wwd-sch231-badge.is-ro{background:#eef2f6;color:#475569;border:1px solid #cbd5e1}
+#wwd-sched-landscape-modal-v231 .wwd-sch231-badge.is-edit{background:#e6f6ec;color:#15803d;border:1px solid #86efac}
+#wwd-sched-landscape-modal-v231 .wwd-sch231-close{flex:0 0 auto;border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;font:inherit;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+#wwd-sched-landscape-modal-v231 .wwd-sch231-close:active{background:#f1f5f9}
+#wwd-sched-landscape-modal-v231 .wwd-sch231-body{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 10px 8px;background:#fff;box-sizing:border-box}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table{border-collapse:separate;border-spacing:0;width:100%;min-width:740px;font-size:12.5px}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table th,
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table td{border:0;border-right:1px solid #d5dee8;border-bottom:1px solid #d5dee8;text-align:center;vertical-align:middle;padding:4px 4px}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table th:first-child,
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table td:first-child{border-left:1px solid #d5dee8}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table thead tr:first-child th{border-top:1px solid #d5dee8}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table thead tr.wwd-sch-hr-date th{background:#e3ecf5;color:#153e67;font-weight:800;font-size:12px}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table thead tr.wwd-sch-hr-rec th,
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table thead tr.wwd-sch-hr-rec td{background:#f4f8fc;font-size:11.5px}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table thead tr.wwd-sch-hr-dept th,
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table thead tr.wwd-sch-hr-dept td{background:#fafcff;font-size:11.5px}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table thead tr.wwd-sch-hr-all th,
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table thead tr.wwd-sch-hr-all td{background:#f1f5f9;font-size:11.5px}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table thead tr.wwd-sch-hr-rec222 th,
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table thead tr.wwd-sch-hr-rec222 td{background:#ecfdf5}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table thead tr.wwd-sch-hr-rec222 th.emp{background:#d1fae5;color:#065f46;white-space:nowrap}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table thead .wwd-sch-rec222-v{display:inline-block;font-weight:800;font-size:11.5px;color:#065f46;white-space:nowrap}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table td.emp,
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table th.emp{width:108px;min-width:96px;max-width:128px;text-align:left;padding:4px 6px;background:#f8fafc;position:sticky;left:0;z-index:2}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table td.emp .nm{display:block;font-weight:700;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table td.emp small{display:block;font-size:10px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table td.wwd-sch-cell{min-width:74px;cursor:pointer;position:relative}
+#wwd-sched-landscape-modal-v231.is-readonly table.wwd-sch-table td.wwd-sch-cell{cursor:default}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table td.wwd-sch-cell.s-off{background:#f8f9fa;color:#94a3b8}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table td.wwd-sch-cell.s-full_day{background:#e8f6ef;color:#145a32}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table td.wwd-sch-cell.s-evening{background:#fdebd0;color:#7e5109}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table td.wwd-sch-cell.s-morning{background:#d6eaf8;color:#1b4f72}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table td.wwd-sch-cell.wwd-sch-clocked{padding-top:16px;padding-bottom:3px;background:#d1fae5!important;box-shadow:inset 0 0 0 2px #16a34a;color:#065f46}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table td.wwd-sch-cell .wwd-sch-att{position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#16a34a;color:#fff;font-size:10px;font-weight:800;line-height:14px;text-align:center;pointer-events:none;box-shadow:0 0 0 1px #fff}
+#wwd-sched-landscape-modal-v231 table.wwd-sch-table td.cnt{width:46px;min-width:42px;font-weight:800;color:#1f4e79;background:#f8fafc}
+/* ---- end v231 ---- */
+</style>
+
+<div id="wwd-sched-landscape-modal-v231" role="dialog" aria-modal="true" aria-labelledby="wwd-sch231-title" hidden>
+  <div class="wwd-sch231-backdrop" id="wwd-sch231-backdrop"></div>
+  <div class="wwd-sch231-stage" id="wwd-sch231-stage">
+    <div class="wwd-sch231-hd">
+      <div class="wwd-sch231-hd-txt">
+        <h2 class="wwd-sch231-title" id="wwd-sch231-title">排班表橫向檢視</h2>
+        <span class="wwd-sch231-sub" id="wwd-sch231-sub"></span>
+        <span class="wwd-sch231-badge is-ro" id="wwd-sch231-badge"></span>
+      </div>
+      <button type="button" class="wwd-sch231-close" id="wwd-sch231-close" aria-label="關閉橫向全螢幕">✕ 關閉</button>
+    </div>
+    <div class="wwd-sch231-body" id="wwd-sch231-body"></div>
+  </div>
+</div>
+
+<script id="wwd-v231-schedule-script">
+// ===================== v231（Todd 2026-12-25 11:00 CST 電話）：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽（簡訊／Email／離開） =====================
+(function(){
+  var LP_DELAY_MS = 450;
+  var LP_MOVE_TOL = 10;
+  var lpTimer = null;
+  var lpPressTimer = null;
+  var lpStartX = 0;
+  var lpStartY = 0;
+  var suppressClickUntil = 0;
+  var savedScrollY = 0;
+  var shareScrollY = 0;
+  var modalOpen = false;
+  var activeBlobUrls = [];
+
+  function trackBlobUrl_(url){
+    if (url) activeBlobUrls.push(url);
+  }
+  function revokeTrackedBlobUrls_(){
+    while (activeBlobUrls.length) {
+      var u = activeBlobUrls.pop();
+      try { if (typeof URL !== 'undefined' && URL.revokeObjectURL) URL.revokeObjectURL(u); } catch (e) {}
+    }
+  }
+
+  function currentStoreName_(){
+    var d = (typeof SCH170 !== 'undefined' && SCH170.data) ? SCH170.data : {};
+    var sid = d.store_id || (typeof SCH170 !== 'undefined' ? SCH170.store : '');
+    var stores = d.stores || [];
+    for (var i = 0; i < stores.length; i++) {
+      if (stores[i].store_id === sid) return stores[i].short_name || stores[i].store_name || sid;
+    }
+    var sel = document.getElementById('wwd-sch-store');
+    if (sel && sel.options && sel.selectedIndex >= 0) return sel.options[sel.selectedIndex].textContent || sid;
+    return d.store_name || sid || '';
+  }
+
+  function currentDeptLabel_(){
+    var dep = (typeof SCH170 !== 'undefined' && SCH170.dept) ? SCH170.dept : 'front';
+    return (typeof sch170DeptName_ === 'function') ? (sch170DeptName_(dep) + '排班') : (dep === 'back' ? '後廚排班' : '前台排班');
+  }
+
+  function currentWeekRange_(){
+    var d = (typeof SCH170 !== 'undefined' && SCH170.data) ? SCH170.data : null;
+    if (d && d.week_start && d.week_end) return d.week_start + ' ～ ' + d.week_end;
+    var el = document.getElementById('wwd-sch-range');
+    return el ? (el.textContent || '') : '';
+  }
+
+  function updateModalOrientation_(){
+    var stage = document.getElementById('wwd-sch231-stage');
+    if (!stage || !modalOpen) return;
+    var portrait = window.innerHeight > window.innerWidth;
+    stage.classList.toggle('is-rotated', portrait);
+    if (portrait) {
+      stage.style.width = window.innerHeight + 'px';
+      stage.style.height = window.innerWidth + 'px';
+    } else {
+      stage.style.width = '';
+      stage.style.height = '';
+    }
+  }
+
+  function syncModalTable_(){
+    var body = document.getElementById('wwd-sch231-body');
+    var srcWrap = document.getElementById('wwd-sch-table-wrap');
+    var modal = document.getElementById('wwd-sched-landscape-modal-v231');
+    if (!body || !srcWrap || !modal) return;
+    var ro = (typeof sch222ReadOnly_ === 'function') ? sch222ReadOnly_() : false;
+    modal.classList.toggle('is-readonly', ro);
+
+    var titleEl = document.getElementById('wwd-sch231-title');
+    var subEl = document.getElementById('wwd-sch231-sub');
+    var badgeEl = document.getElementById('wwd-sch231-badge');
+    if (titleEl) titleEl.textContent = currentStoreName_() + ' · ' + currentDeptLabel_();
+    if (subEl) subEl.textContent = currentWeekRange_();
+    if (badgeEl) {
+      badgeEl.textContent = ro ? '唯讀：班表與實際出勤' : '可點格編輯班表';
+      badgeEl.className = 'wwd-sch231-badge ' + (ro ? 'is-ro' : 'is-edit');
+    }
+
+    var sl = body.scrollLeft, st = body.scrollTop;
+    body.innerHTML = srcWrap.innerHTML;
+    if (typeof sch171FixHeadOffsets_ === 'function') sch171FixHeadOffsets_(body);
+    body.scrollLeft = sl;
+    body.scrollTop = st;
+  }
+
+  function openSchedLandscapeV231_(){
+    var modal = document.getElementById('wwd-sched-landscape-modal-v231');
+    var srcWrap = document.getElementById('wwd-sch-table-wrap');
+    if (!modal || !srcWrap || !srcWrap.querySelector('table')) return;
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+    modalOpen = true;
+    syncModalTable_();
+    modal.hidden = false;
+    document.documentElement.classList.add('wwd-sch231-modal-open');
+    updateModalOrientation_();
+    try {
+      if (screen && screen.orientation && typeof screen.orientation.lock === 'function') {
+        var p = screen.orientation.lock('landscape');
+        if (p && typeof p.catch === 'function') p.catch(function(){});
+      }
+    } catch (e) {}
+  }
+
+  function closeSchedLandscapeV231_(){
+    var modal = document.getElementById('wwd-sched-landscape-modal-v231');
+    if (!modal || !modalOpen) return;
+    modalOpen = false;
+    modal.hidden = true;
+    document.documentElement.classList.remove('wwd-sch231-modal-open');
+    try {
+      if (screen && screen.orientation && typeof screen.orientation.unlock === 'function') {
+        screen.orientation.unlock();
+      }
+    } catch (e) {}
+    try { window.scrollTo(0, savedScrollY); } catch (e) {}
+  }
+
+  function cancelLongPress_(){
+    if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
+    if (lpPressTimer) { clearTimeout(lpPressTimer); lpPressTimer = null; }
+    var wrap = document.getElementById('wwd-sch-table-wrap');
+    if (wrap) wrap.classList.remove('wwd-sch-lp-pressing');
+  }
+
+  function startLongPress_(x, y){
+    cancelLongPress_();
+    lpStartX = x;
+    lpStartY = y;
+    var wrap = document.getElementById('wwd-sch-table-wrap');
+    lpPressTimer = setTimeout(function(){
+      if (wrap) wrap.classList.add('wwd-sch-lp-pressing');
+    }, 120);
+    lpTimer = setTimeout(function(){
+      lpTimer = null;
+      if (lpPressTimer) { clearTimeout(lpPressTimer); lpPressTimer = null; }
+      if (wrap) wrap.classList.remove('wwd-sch-lp-pressing');
+      suppressClickUntil = Date.now() + 650;
+      openSchedLandscapeV231_();
+    }, LP_DELAY_MS);
+  }
+
+  function checkLongPressMove_(x, y){
+    if (!lpTimer && !lpPressTimer) return;
+    var dx = x - lpStartX, dy = y - lpStartY;
+    if ((dx * dx + dy * dy) > (LP_MOVE_TOL * LP_MOVE_TOL)) {
+      cancelLongPress_();
+    }
+  }
+
+  function openDeptPdfPreviewV231_(){
+    if (typeof SCH170 === 'undefined' || !SCH170.data || SCH170.loading) {
+      if (typeof sch170Msg_ === 'function') sch170Msg_('班表資料尚未載入完成，請稍候。', 'err');
+      return;
+    }
+    if (typeof sch173GenerateSchedulePdf_ !== 'function') return;
+    var bundle = sch173GenerateSchedulePdf_();
+    SCH170.sharePdf = bundle;
+    var sub = document.getElementById('wwd-sch-share-sub');
+    if (sub) {
+      var suffix = SCH170.dirty ? '（含未存修改）' : '';
+      sub.textContent = bundle.model.storeName + ' · ' + bundle.model.deptName + '排班 · ' + bundle.model.weekStart + ' ～ ' + bundle.model.weekEnd + suffix;
+    }
+    var pinfo = document.getElementById('wwd-sch-share-pageinfo');
+    if (pinfo) pinfo.textContent = '共 ' + bundle.pages.length + ' 頁';
+    var viewer = document.getElementById('wwd-sch-pdf-viewer');
+    if (viewer) {
+      viewer.innerHTML = bundle.pages.map(function(pg, idx){
+        return '<div class="wwd-sch-pdf-sheet"><img class="wwd-sch-pdf-page-img" alt="排班表第 ' + (idx + 1) + ' 頁" src="' + pg.dataUrl + '">'
+          + (bundle.pages.length > 1 ? '<div class="wwd-sch-pdf-pgcap">第 ' + (idx + 1) + ' / ' + bundle.pages.length + ' 頁</div>' : '')
+          + '</div>';
+      }).join('');
+    }
+    if (typeof sch173ShareStatus_ === 'function') sch173ShareStatus_('');
+    shareScrollY = window.scrollY || window.pageYOffset || 0;
+    var page = document.getElementById('wwd-sch-share-page');
+    if (page) {
+      page.hidden = false;
+      document.documentElement.classList.add('wwd-sch231-share-open');
+    }
+  }
+
+  function closeDeptPdfPreviewV231_(){
+    var page = document.getElementById('wwd-sch-share-page');
+    if (page) page.hidden = true;
+    document.documentElement.classList.remove('wwd-sch231-share-open');
+    revokeTrackedBlobUrls_();
+    try { window.scrollTo(0, shareScrollY); } catch (e) {}
+  }
+
+  if (typeof window.sch173CloseSharePreview_ === 'function') {
+    var origCloseShare_ = window.sch173CloseSharePreview_;
+    window.sch173CloseSharePreview_ = function(){
+      origCloseShare_();
+      closeDeptPdfPreviewV231_();
+    };
+  }
+  if (typeof window.sch173DownloadPdf_ === 'function') {
+    window.sch173DownloadPdf_ = function(){
+      var b = (typeof SCH170 !== 'undefined') ? SCH170.sharePdf : null;
+      if (!b) return;
+      var url = (typeof URL !== 'undefined' && URL.createObjectURL) ? URL.createObjectURL(b.blob) : '';
+      trackBlobUrl_(url);
+      var a = document.createElement('a');
+      a.href = url || '#';
+      a.download = b.fileName;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){
+        if (a.parentNode) a.parentNode.removeChild(a);
+      }, 800);
+    };
+  }
+
+  function bindV231_(){
+    var wrap = document.getElementById('wwd-sch-table-wrap');
+    if (wrap && !wrap.dataset.v231Bound) {
+      wrap.dataset.v231Bound = '1';
+      wrap.addEventListener('pointerdown', function(ev){
+        if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+        startLongPress_(ev.clientX, ev.clientY);
+      });
+      wrap.addEventListener('pointermove', function(ev){
+        checkLongPressMove_(ev.clientX, ev.clientY);
+      });
+      wrap.addEventListener('pointerup', cancelLongPress_);
+      wrap.addEventListener('pointercancel', cancelLongPress_);
+      wrap.addEventListener('touchstart', function(ev){
+        if (!ev.touches || ev.touches.length !== 1) { cancelLongPress_(); return; }
+        if (!lpTimer && !lpPressTimer) {
+          startLongPress_(ev.touches[0].clientX, ev.touches[0].clientY);
+        }
+      }, { passive: true });
+      wrap.addEventListener('touchmove', function(ev){
+        if (!ev.touches || !ev.touches.length) return;
+        checkLongPressMove_(ev.touches[0].clientX, ev.touches[0].clientY);
+      }, { passive: true });
+      wrap.addEventListener('touchend', cancelLongPress_);
+      wrap.addEventListener('touchcancel', cancelLongPress_);
+      wrap.addEventListener('scroll', cancelLongPress_, { passive: true });
+      wrap.addEventListener('contextmenu', function(ev){
+        ev.preventDefault();
+      });
+      wrap.addEventListener('click', function(ev){
+        if (Date.now() < suppressClickUntil) {
+          ev.preventDefault();
+          ev.stopPropagation();
+        }
+      }, true);
+    }
+
+    var closeBtn = document.getElementById('wwd-sch231-close');
+    if (closeBtn && !closeBtn.dataset.v231Bound) {
+      closeBtn.dataset.v231Bound = '1';
+      closeBtn.addEventListener('click', closeSchedLandscapeV231_);
+    }
+    var backdrop = document.getElementById('wwd-sch231-backdrop');
+    if (backdrop && !backdrop.dataset.v231Bound) {
+      backdrop.dataset.v231Bound = '1';
+      backdrop.addEventListener('click', closeSchedLandscapeV231_);
+    }
+    var modalBody = document.getElementById('wwd-sch231-body');
+    if (modalBody && !modalBody.dataset.v231Bound) {
+      modalBody.dataset.v231Bound = '1';
+      modalBody.addEventListener('click', function(ev){
+        var cell = ev.target && ev.target.closest ? ev.target.closest('td.wwd-sch-cell') : null;
+        if (!cell) return;
+        if (typeof sch222ReadOnly_ === 'function' && sch222ReadOnly_()) return;
+        var emp = cell.getAttribute('data-emp'), date = cell.getAttribute('data-date');
+        if (!emp || !date) return;
+        if (typeof sch170Cycle_ === 'function' && typeof sch170Get_ === 'function' && typeof sch170Set_ === 'function') {
+          var next = sch170Cycle_(sch170Get_(SCH170.dept, emp, date));
+          sch170Set_(SCH170.dept, emp, date, next);
+          if (typeof sch170Render_ === 'function') sch170Render_();
+          syncModalTable_();
+        }
+      });
+    }
+
+    var pdfBtn = document.getElementById('wwd-sch-pdf-btn-v231');
+    if (pdfBtn && !pdfBtn.dataset.v231Bound) {
+      pdfBtn.dataset.v231Bound = '1';
+      pdfBtn.addEventListener('click', openDeptPdfPreviewV231_);
+    }
+    var leaveBtn = document.getElementById('wwd-sch-share-leave-v231');
+    if (leaveBtn && !leaveBtn.dataset.v231Bound) {
+      leaveBtn.dataset.v231Bound = '1';
+      leaveBtn.addEventListener('click', closeDeptPdfPreviewV231_);
+    }
+    var shareCloseBtn = document.getElementById('wwd-sch-share-close');
+    if (shareCloseBtn && !shareCloseBtn.dataset.v231Bound) {
+      shareCloseBtn.dataset.v231Bound = '1';
+      shareCloseBtn.addEventListener('click', closeDeptPdfPreviewV231_);
+    }
+
+    window.addEventListener('resize', updateModalOrientation_);
+    window.addEventListener('orientationchange', updateModalOrientation_);
+    document.addEventListener('keydown', function(ev){
+      if (ev.key !== 'Escape') return;
+      if (modalOpen) { closeSchedLandscapeV231_(); return; }
+      var sp = document.getElementById('wwd-sch-share-page');
+      if (sp && !sp.hidden) closeDeptPdfPreviewV231_();
+    });
+  }
+
+  window.WWD_SCH231_ = {
+    openLandscape: openSchedLandscapeV231_,
+    closeLandscape: closeSchedLandscapeV231_,
+    openPdfPreview: openDeptPdfPreviewV231_,
+    closePdfPreview: closeDeptPdfPreviewV231_,
+    syncModalTable: syncModalTable_
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindV231_);
+  else bindV231_();
+})();
+// ===================== end v231 =====================
+</script>
+
+<style id="wwd-v231b-share-landscape-style">
+/* ---- v231b（Todd 2026-12-25 11:31 CST 電話）：班表 PDF 預覽／分享頁固定橫向 ---- */
+#wwd-sch-share-page.is-rotated{top:50%;left:50%;right:auto;bottom:auto;width:100vh;height:100vw;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center;padding-left:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+#wwd-sch-share-page.is-rotated .wwd-sch-share-topbar{padding:4px 10px;gap:8px}
+#wwd-sch-share-page.is-rotated .wwd-sch-share-headtxt h2{font-size:15px}
+#wwd-sch-share-page.is-rotated .wwd-sch-share-sub{font-size:11.5px}
+#wwd-sch-share-page.is-rotated .wwd-sch-share-preview{padding:6px 8px}
+#wwd-sch-share-page.is-rotated .wwd-sch-pdf-viewer{max-width:none;width:100%;gap:8px}
+#wwd-sch-share-page.is-rotated .wwd-sch-share-footer{padding:4px 10px 5px}
+#wwd-sch-share-page.is-rotated .wwd-sch-share-status{margin:0 0 4px;padding:3px 8px;font-size:12px}
+#wwd-sch-share-page.is-rotated .wwd-sch-share-bar{max-width:640px;gap:8px}
+#wwd-sch-share-page.is-rotated .wwd-sch-out-btn{flex-direction:row;gap:6px;min-height:40px;padding:4px 8px;border-radius:10px}
+#wwd-sch-share-page.is-rotated .wwd-sch-out-btn svg{width:18px;height:18px}
+#wwd-sch-share-page.is-rotated .wwd-sch-share-hint{display:none}
+/* desktop / landscape viewport: big landscape preview */
+@media (min-width: 900px) and (orientation: landscape){
+  #wwd-sch-share-page:not(.is-rotated) .wwd-sch-pdf-viewer{max-width:1180px}
+}
+/* ---- end v231b ---- */
+</style>
+
+<script id="wwd-v231b-share-landscape-script">
+// ===================== v231b（Todd 2026-12-25 11:31 CST 電話）：班表 PDF 預覽／分享頁（#wwd-sch-share-page）固定橫向 =====================
+(function(){
+  function shareOpen_(){
+    var page = document.getElementById('wwd-sch-share-page');
+    return !!(page && !page.hidden);
+  }
+  function updateShareOrientationV231b_(){
+    var page = document.getElementById('wwd-sch-share-page');
+    if (!page) return;
+    if (!shareOpen_()) {
+      page.classList.remove('is-rotated');
+      page.style.width = ''; page.style.height = '';
+      return;
+    }
+    var portrait = window.innerHeight > window.innerWidth;
+    page.classList.toggle('is-rotated', portrait);
+    if (portrait) {
+      page.style.width = window.innerHeight + 'px';
+      page.style.height = window.innerWidth + 'px';
+    } else {
+      page.style.width = ''; page.style.height = '';
+    }
+    document.documentElement.classList.add('wwd-sch231-share-open');
+  }
+  function bind_(){
+    var page = document.getElementById('wwd-sch-share-page');
+    if (!page || page.dataset.v231bBound) return;
+    page.dataset.v231bBound = '1';
+    if (typeof MutationObserver === 'function') {
+      new MutationObserver(function(){ updateShareOrientationV231b_(); }).observe(page, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    window.addEventListener('resize', updateShareOrientationV231b_);
+    window.addEventListener('orientationchange', updateShareOrientationV231b_);
+    updateShareOrientationV231b_();
+  }
+  window.WWD_SCH231B_ = { updateShareOrientation: updateShareOrientationV231b_ };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind_); else bind_();
+})();
+// ===================== end v231b =====================
 </script>
 </body>
 </html>
