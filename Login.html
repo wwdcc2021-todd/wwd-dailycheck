@@ -2115,6 +2115,28 @@ body.wwd-view-login::before,body.wwd-view-home::before{-webkit-backdrop-filter:n
 /* v149：出勤記錄查詢 部門視圖 — 可折疊部門區塊 */
 .v149-depts{margin:6px 0 4px}.v149-dept{border:1px solid #c9d6e3;border-radius:10px;margin:0 0 8px;background:#fff;overflow:hidden}.v149-dept-head{display:block;width:100%;box-sizing:border-box;margin:0;padding:8px 10px;border:0;background:#1f4e79;color:#fff;text-align:left;font:inherit;cursor:pointer}.v149-dept-head:focus-visible{outline:3px solid #f5a623;outline-offset:-3px}.v149-dept-top{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:800;line-height:1.3}.v212-out-ratio{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}.v149-chev{display:inline-block;width:14px;font-size:14px}.v149-stats{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.v149-chip{display:inline-block;padding:1px 6px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap;background:#eef3f8;color:#33475b;border:1px solid #d5e0ea}.v149-chip b{font-weight:800}.v149-chip.v149-zero{background:#f1f3f5;color:#8a95a1;border-color:#e3e7eb}.v149-chip.v149-late-on{background:#ffe0b2;color:#b71c1c;border-color:#ffb74d}.v149-chip.v149-early-on{background:#ffe0b2;color:#e65100;border-color:#ffb74d}.v149-chip.v149-un-on{background:#e3e7ec;color:#37474f;border-color:#b0bec5}.v149-dept-body{padding:0}.v149-dept-body .v121-att-table{margin:0}.v149-dept-empty{margin:6px 10px;color:#7a8694;font-size:13px}
 .v149-store{border:2px solid #1f4e79;border-radius:12px;background:#fff;overflow:hidden}.v149-store-head{display:block;width:100%;box-sizing:border-box;margin:0;padding:10px 10px;border:0;background:#163a5a;color:#fff;text-align:left;font:inherit;cursor:pointer}.v149-store-head:focus-visible{outline:3px solid #f5a623;outline-offset:-3px}.v149-store-top{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:800;line-height:1.3}.v149-store-body{padding:8px 6px 0;background:#f4f7fa}.v149-store-body .v149-dept{margin:0 0 8px}
+
+/* ===== v225（Todd 2026-12-25 00:25 CST 電話）：出勤記錄查詢的 Plano 1505／Lewisville 2505 店名框框加大（字、內距、點擊範圍）；店別下拉也放大一點 ===== */
+#wwd-ci-attlog .v153-store > .v153-store-head{padding:18px 16px;min-height:76px}
+#wwd-ci-attlog .v153-store-head .v149-store-top{font-size:22px;gap:10px;line-height:1.35}
+#wwd-ci-attlog .v153-store-head .v149-chev{font-size:20px;width:20px}
+#wwd-ci-attlog .v153-store-head .v212-store-ratio{font-size:22px}
+#wwd-ci-attlog .v153-store-head .v149-chip{font-size:13px;padding:3px 9px}
+#wwd-ci-attlog .v153-store-head .v149-stats{gap:6px;margin-top:8px}
+#wwd-ci-attlog #wwd-v121-store{min-height:52px;font-size:18px;padding:10px 12px}
+/* v225：經常遲到或忘記打卡（前 5%）— 店區塊內、員工列／第一個部門之前 */
+.v225-top5{margin:8px 4px 10px;padding:10px 12px;border:1px solid #f0b27a;border-left:5px solid #e8743b;border-radius:12px;background:#fff6ec;color:#5a2d0c}
+.v225-top5-title{margin:0 0 6px;font-size:15px;font-weight:800;color:#9a3412}
+.v225-top5-sub{margin:6px 0 2px;font-size:13px;font-weight:700;color:#7c2d12}
+.v225-top5-list{list-style:none;margin:0;padding:0}
+.v225-top5-list li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding:4px 0;border-top:1px dashed #f3cfae;font-size:14px}
+.v225-top5-list li:first-child{border-top:0}
+.v225-top5-name{font-weight:700;color:#3b1d08}
+.v225-top5-dept{font-size:12px;color:#7c5a3c}
+.v225-top5-val{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;color:#b91c1c;white-space:nowrap}
+.v225-top5-none{margin:6px 4px 8px;font-size:12.5px;color:#8a95a1}
+.v225-top5-rule{margin:6px 0 0;font-size:11.5px;color:#8a6a4a}
+@media (min-width:700px){.v225-top5-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}}
 /* ---- v151：底部版號旁的「重整」按鈕（繞過 GitHub Pages 10 分鐘快取，重新載入最新版本）---- */
 .wwd-v151-reload-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0 0 0 8px;padding:2px 10px;min-height:24px;border:1px solid #c9d6e3;border-radius:999px;background:#fff;color:#536579;font:inherit;font-size:11px;font-weight:600;line-height:1.3;letter-spacing:.04em;vertical-align:middle;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .wwd-v151-reload-btn:active{background:#eef3f8}
@@ -2548,7 +2570,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v224 · 2026-12-24 21:30 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v226 · 2026-12-25 00:45 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2598,7 +2620,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v224 · 2026-12-24 21:30 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v226 · 2026-12-25 00:45 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2960,7 +2982,7 @@ button.wwd-v160-item{cursor:pointer}
     </header>
   </div>
   <div class="wwd-check-wrap">
-    <section id="wwd-ci-manual">
+    <section id="wwd-ci-manual" hidden>
       <div class="wwd-ci-card">
         <label for="wwd-ci-store" data-i18n-en="Store" data-i18n-es="Sucursal">店別</label>
         <select id="wwd-ci-store">
@@ -3062,7 +3084,7 @@ button.wwd-v160-item{cursor:pointer}
         <p class="wwd-ci-status" id="wwd-ci-r-status" role="status"></p>
       </div>
     </section>
-    <section id="wwd-ci-attlog" hidden>
+    <section id="wwd-ci-attlog">
       <div class="wwd-ci-card">
         <p class="wwd-ci-section" style="margin-top:0;padding-top:0;border-top:0">出勤記錄查詢</p>
         <div class="wwd-ci-grid2">
@@ -3160,10 +3182,10 @@ button.wwd-v160-item{cursor:pointer}
     </section>
   </div>
   <nav class="wwd-ci-tabbar" role="tablist" aria-label="出勤系統" data-i18n-en-aria-label="Attendance sections" data-i18n-es-aria-label="Secciones de asistencia">
-    <button type="button" role="tab" id="wwd-ci-tab-manual" data-ci-tab="manual" class="is-active" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n-en="Missed punch" data-i18n-es="Marcación">補刷卡</span></button>
+    <button type="button" role="tab" id="wwd-ci-tab-attlog" data-ci-tab="attlog" class="is-active" aria-selected="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M11 7v4l3 2M20 20l-4-4"/></svg><span>出勤記錄查詢</span></button>
+    <button type="button" role="tab" id="wwd-ci-tab-manual" data-ci-tab="manual" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n-en="Missed punch" data-i18n-es="Marcación">補刷卡</span></button>
     <button type="button" role="tab" id="wwd-ci-tab-hours" data-ci-tab="hours" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-i18n-en="Half-month hours" data-i18n-es="Horas quincena">半月工時</span></button>
     <button type="button" role="tab" id="wwd-ci-tab-employee" data-ci-tab="employee" hidden aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M19 8v6M16 11h6"/></svg><span data-i18n-en="Add employee" data-i18n-es="Agregar empleado">新增員工</span></button>
-    <button type="button" role="tab" id="wwd-ci-tab-attlog" data-ci-tab="attlog" aria-selected="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M11 7v4l3 2M20 20l-4-4"/></svg><span>出勤記錄查詢</span></button>
     <button type="button" role="tab" id="wwd-ci-tab-emplist" data-ci-tab="emplist" aria-selected="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2.5"/></svg><span>員工名單管理</span></button>
   </nav>
 </div>
@@ -18111,7 +18133,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v224';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v226';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -20045,7 +20067,7 @@ function bindHomeNav(){
   var attendanceBtn = document.getElementById('wwd-btn-attendance');
   if (attendanceBtn && !attendanceBtn.dataset.wwdBound) {
     attendanceBtn.dataset.wwdBound = '1';
-    attendanceBtn.addEventListener('click', function(){ showCheckin_('manual'); });
+    attendanceBtn.addEventListener('click', function(){ showCheckin_('attlog'); });   // v225：打開出勤系統預設「出勤記錄查詢」
   }
   var placeholders = [];   // v92：內廚房頁已不是「內容待補」的占位頁
   var preOpenBtn = document.getElementById('wwd-btn-pre-open');   // v99
@@ -22540,6 +22562,7 @@ function showCheckin_(tab){
   wwdV167SyncHoursTab_();   // v167：例外開通的 002-12 → 隱藏半月工時分頁
   wwdV186SyncManualTab_();   // v186：唯讀帳號 → 隱藏補刷卡分頁
   if (wwdV187ManualBlockedNow_() && wwdV121Allowed_()) tab = 'attlog';   // v186：唯讀帳號打開出勤系統 → 直接進出勤記錄查詢；v187：綁定部門 → 照一般從補刷卡開始
+  if (tab === 'attlog' && !wwdV121Allowed_()) tab = 'manual';   // v225：沒有出勤記錄查詢權限 → 照舊從補刷卡開始
   wwdV113Bind_(); wwdV113Reset_();   // v113
   wwdV115Bind_();   // v115
   wwdV116Bind_();   // v116
@@ -26604,6 +26627,74 @@ function wwdV212DeptRatioHtml_(b){
 function wwdV212StoreRatioHtml_(g){
   return ' <span class="v212-out-ratio v212-store-ratio" data-v212-store-ratio="' + escapeHtml(String(g.sid)) + '">' + wwdV212DeptOutRatio_(g.rows) + '</span>';
 }
+// ===================== v225：出勤記錄查詢 — 每店「經常遲到或忘記打卡（前 5%）」（Todd 2026-12-25 00:25 CST 電話）=====================
+//   範圍：該店區塊目前已載入、且伺服器依權限回傳的員工（部門限定帳號只會拿到自己部門；只看總覽的帳號不畫員工，所以不會出現這塊）。
+//   N＝該店當天員工數（有打卡的人＋未打卡的人，同一人只算一次）；前 5% 人數 topCount = max(1, ceil(N × 0.05))。
+//   未打卡／漏打卡：整天未打卡，或某一段缺上班；過去日期（早於今天）已上班但沒下班也算漏打下班。只列次數 > 0 的人，依次數由多到少，最多 topCount 位。
+//   常遲到：遲到次數由多到少，再比累計遲到分鐘（上班打卡 − 配對班別上班時間；沒有班表時以 10:00 計）。只列遲到 > 0 的人，最多 topCount 位。
+//   兩項都沒有人 → 只顯示一行「無未打卡或遲到異常」。
+function wwdV225HmSec_(t){
+  var m = String(t == null ? '' : t).trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+  return m ? (+m[1]) * 3600 + (+m[2]) * 60 + (+(m[3] || 0)) : null;
+}
+function wwdV225LateMin_(r){
+  var inSec = (r.inSec != null && isFinite(Number(r.inSec))) ? Number(r.inSec) : wwdV225HmSec_(r.inTime);
+  if (inSec == null) return 0;
+  var st = wwdV225HmSec_(r.matchedShiftStart); if (st == null) st = 10 * 3600;
+  var d = ((inSec - st) % 86400 + 86400) % 86400; if (d > 43200) d -= 86400;
+  return Math.max(0, Math.round(d / 60));
+}
+function wwdV225Top5Calc_(g, res){
+  var people = {}, order = [];
+  function P(x){
+    var id = String(x.employeeId || '');
+    if (!people[id]) { people[id] = { id: id, name: x.name || id, section: x.section || '', shifts: 0, missed: 0, late: 0, lateMin: 0 }; order.push(id); }
+    var p = people[id]; if (!p.section && x.section) p.section = x.section; if ((!p.name || p.name === id) && x.name) p.name = x.name;
+    return p;
+  }
+  var dt = (res && res.date) || '', today = (res && res.today) || ((typeof wwdV121Today_ === 'function') ? wwdV121Today_() : '');
+  var past = !!(dt && today && dt < today);
+  (g.rows || []).forEach(function(r){
+    var p = P(r); p.shifts++;
+    if (r.missingIn || !r.inTime) p.missed++;
+    else if (past && !r.outTime) p.missed++;
+    if (r.late) { p.late++; p.lateMin += wwdV225LateMin_(r); }
+  });
+  (g.un || []).forEach(function(u){ var p = P(u); if (!(g.rows || []).some(function(r){ return String(r.employeeId) === p.id; })) { p.shifts++; p.missed++; } });
+  var N = order.length, topCount = Math.max(1, Math.ceil(N * 0.05));
+  var all = order.map(function(id){ return people[id]; });
+  function dept(p){ var k = p.section ? wwdV129SecKey_(p.section) : ''; return k ? wwdV126SecLabel_(k.charAt(0) === '?' ? k.slice(1) : k) : wwdV126SecLabel_(''); }
+  all.forEach(function(p){ p.dept = dept(p); });
+  var missed = all.filter(function(p){ return p.missed > 0; }).sort(function(a, b){ return b.missed - a.missed || a.id.localeCompare(b.id); }).slice(0, topCount);
+  var late = all.filter(function(p){ return p.late > 0; }).sort(function(a, b){ return b.late - a.late || b.lateMin - a.lateMin || a.id.localeCompare(b.id); }).slice(0, topCount);
+  return { N: N, topCount: topCount, missed: missed, late: late };
+}
+function wwdV225Top5Html_(g, res){
+  try {
+    if (typeof wwdV166OverviewOnly_ === 'function' && wwdV166OverviewOnly_()) return '';
+    var c = wwdV225Top5Calc_(g, res), sid = String(g.sid || '');
+    if (!c.N) return '';
+    var T = wwdV126T_;
+    if (!c.missed.length && !c.late.length) return '<p class="v225-top5-none" data-v225-top5="' + escapeHtml(sid) + '" data-v225-none="1">' + escapeHtml(T('無未打卡或遲到異常', 'No missed punches or late arrivals', 'Sin faltas ni tardanzas')) + '</p>';
+    var store = wwdV153StoreLabel_(sid);
+    var h = '<div class="v225-top5" data-v225-top5="' + escapeHtml(sid) + '" data-v225-n="' + c.N + '" data-v225-top="' + c.topCount + '">';
+    h += '<p class="v225-top5-title">' + escapeHtml(T('經常遲到或忘記打卡（前 5%）', 'Often late or missed punches (top 5%)', 'Tardanzas o faltas frecuentes (5% superior)')) + '</p><div class="v225-top5-cols">';
+    h += '<div data-v225-list="missed"><p class="v225-top5-sub">' + escapeHtml(T('未打卡／漏打卡前 5%', 'Missed punches top 5%', 'Faltas de marcación 5%')) + '</p>';
+    if (!c.missed.length) h += '<p class="v225-top5-none">' + escapeHtml(T('無', 'None', 'Ninguno')) + '</p>';
+    else { h += '<ul class="v225-top5-list">'; c.missed.forEach(function(p){
+      var pct = p.shifts ? Math.round(p.missed / p.shifts * 100) : 0;
+      h += '<li data-v225-emp="' + escapeHtml(p.id) + '" data-v225-missed="' + p.missed + '"><span class="v225-top5-name">' + escapeHtml(p.name) + '</span><span class="v225-top5-dept">' + escapeHtml(store + ' · ' + p.dept) + '</span><span class="v225-top5-val">' + escapeHtml(T('未打卡 ', 'Missed ', 'Faltas ') + p.missed + T(' 次（', ' (', ' (') + pct + '%）') + '</span></li>';
+    }); h += '</ul>'; }
+    h += '</div><div data-v225-list="late"><p class="v225-top5-sub">' + escapeHtml(T('常遲到前 5%', 'Frequently late top 5%', 'Tardanzas 5%')) + '</p>';
+    if (!c.late.length) h += '<p class="v225-top5-none">' + escapeHtml(T('無', 'None', 'Ninguno')) + '</p>';
+    else { h += '<ul class="v225-top5-list">'; c.late.forEach(function(p){
+      h += '<li data-v225-emp="' + escapeHtml(p.id) + '" data-v225-late="' + p.late + '" data-v225-latemin="' + p.lateMin + '"><span class="v225-top5-name">' + escapeHtml(p.name) + '</span><span class="v225-top5-dept">' + escapeHtml(store + ' · ' + p.dept) + '</span><span class="v225-top5-val">' + escapeHtml(T('遲到 ', 'Late ', 'Tarde ') + p.late + T(' 次，累計 ', ', total ', ', total ') + p.lateMin + T(' 分鐘', ' min', ' min')) + '</span></li>';
+    }); h += '</ul>'; }
+    h += '</div></div><p class="v225-top5-rule">' + escapeHtml(T('本店 ' + c.N + ' 人，前 5% ＝ ' + c.topCount + ' 人；只列有異常的人', 'Store ' + c.N + ' people; top 5% = ' + c.topCount, c.N + ' personas; 5% = ' + c.topCount)) + '</p></div>';
+    return h;
+  } catch (e225) { return ''; }
+}
+// =================== end v225 前 5% ===================
 function wwdV153Render_(res, rows, un, rowHtml_, unRowHtml_){
   var box = wwdV153Box_(); if (!box) return false;
   var sel = document.getElementById('wwd-v121-store'), sv = sel ? sel.value : '';
@@ -26622,6 +26713,7 @@ function wwdV153Render_(res, rows, un, rowHtml_, unRowHtml_){
     h += '<span class="v149-store-top"><span class="v149-chev" aria-hidden="true">' + (sOpen ? '▾' : '▸') + '</span><span class="v149-store-name">' + escapeHtml(wwdV153StoreLabel_(g.sid)) + '</span>' + wwdV212StoreRatioHtml_(g) + '</span>';   // v212b：店名後加整店 X/Y
     h += wwdV149Chips_(st) + '</button>';
     h += '<div class="v149-store-body v153-store-body" id="' + sbid + '"' + (sOpen ? '' : ' hidden') + '>';
+    h += wwdV225Top5Html_(g, res);   // v225：經常遲到或忘記打卡（前 5%），放在員工列／第一個部門之前
     if (!(g.rows.length + g.un.length)) {
       h += '<p class="v149-dept-empty">' + escapeHtml(wwdV132T_('這一天沒有員工資料', 'No employee data for this day', 'No hay datos de empleados este día')) + '</p>';
     } else if (bySection) {
@@ -32092,15 +32184,36 @@ function wwdV211AttachGeo_(method, args){
       </section>
     </div>
     <div id="wwd-rev-pane-analytics" role="tabpanel" hidden>
-      <div class="wwd-an-toolbar">
-        <div class="wwd-rev-seg" id="wwd-an-stores" role="tablist" aria-label="店別"></div>
-        <label class="wwd-an-range"><select id="wwd-an-range" aria-label="期間">
-          <option value="month" selected>本月</option>
-          <option value="d14">近 14 天</option>
-          <option value="d30">近 30 天</option>
-        </select></label>
+      <div class="wwd-an226-ctrl" id="wwd-an-ctrl-v226">
+        <div class="wwd-an226-row1">
+          <div class="wwd-an226-store-wrap" id="wwd-an-stores">
+            <label class="wwd-an226-lbl" for="wwd-an-store-select">分店</label>
+            <select id="wwd-an-store-select" class="wwd-an226-select" aria-label="分店">
+              <option value="all">全部</option>
+              <option value="plano_1505">Plano 1505</option>
+              <option value="lewisville_2505">Lewisville 2505</option>
+            </select>
+          </div>
+          <div class="wwd-an226-seg" id="wwd-an-mode-seg" role="tablist" aria-label="分析週期">
+            <button type="button" role="tab" data-an-mode="day" aria-selected="true">日</button>
+            <button type="button" role="tab" data-an-mode="week" aria-selected="false">週</button>
+            <button type="button" role="tab" data-an-mode="month" aria-selected="false">月</button>
+          </div>
+        </div>
+        <div class="wwd-an226-row2">
+          <button type="button" class="wwd-an226-step" id="wwd-an-prev" aria-label="上一個期間">◀</button>
+          <div class="wwd-an226-picker-wrap">
+            <input type="date" id="wwd-an-date" class="wwd-an226-picker" aria-label="選擇日期">
+            <div id="wwd-an-week-wrap" class="wwd-an226-week-wrap" hidden>
+              <input type="date" id="wwd-an-week-date" class="wwd-an226-picker" aria-label="選擇週期日期">
+              <span id="wwd-an-week-label" class="wwd-an226-week-badge"></span>
+            </div>
+            <input type="month" id="wwd-an-month" class="wwd-an226-picker" aria-label="選擇月份" hidden>
+          </div>
+          <button type="button" class="wwd-an226-step" id="wwd-an-next" aria-label="下一個期間">▶</button>
+        </div>
+        <p class="wwd-an-period wwd-an226-sub" id="wwd-an-period"></p>
       </div>
-      <p class="wwd-an-period" id="wwd-an-period"></p>
       <div id="wwd-an-body" aria-live="polite"></div>
     </div>
   </div>
@@ -34502,6 +34615,978 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindTip_); else bindTip_();
 })();
 // ===================== end v224 =====================
+</script>
+
+<style id="wwd-v226-style">
+/* ===================== v226：餐館營收資訊「分析」日／週／月對比（不改 v219 原生捲動與 v216 底部列） ===================== */
+#wwd-revenue-screen .wwd-an226-ctrl{background:#fff;border:1px solid #d5dee8;border-radius:14px;box-shadow:0 1px 3px rgba(31,78,121,.06);padding:10px 12px;margin:0 0 12px;box-sizing:border-box}
+#wwd-revenue-screen .wwd-an226-row1{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap}
+#wwd-revenue-screen .wwd-an226-store-wrap{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0}
+#wwd-revenue-screen .wwd-an226-lbl{font-size:13px;font-weight:700;color:#1f4e79;white-space:nowrap;flex:0 0 auto}
+#wwd-revenue-screen .wwd-an226-select{flex:1 1 auto;min-width:0;min-height:36px;font:inherit;font-size:14px;font-weight:700;color:#1f2933;background:#f7fafd;border:1px solid #b5c8da;border-radius:10px;padding:4px 26px 4px 10px;box-sizing:border-box}
+#wwd-revenue-screen .wwd-an226-seg{display:inline-flex;align-items:center;background:#eef3f8;border:1px solid #d5dee8;border-radius:10px;padding:2px;gap:2px;flex:0 0 auto}
+#wwd-revenue-screen .wwd-an226-seg button{border:0;background:transparent;color:#3e4c59;font:inherit;font-size:14px;font-weight:700;min-width:40px;min-height:32px;padding:4px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
+#wwd-revenue-screen .wwd-an226-seg button[aria-selected="true"]{background:#1f4e79;color:#fff;box-shadow:0 1px 2px rgba(31,78,121,.22)}
+#wwd-revenue-screen .wwd-an226-row2{display:flex;align-items:center;gap:6px;margin-top:8px}
+#wwd-revenue-screen .wwd-an226-step{flex:0 0 auto;min-width:38px;min-height:36px;border:1px solid #b5c8da;border-radius:10px;background:#f7fafd;color:#1f4e79;font:inherit;font-size:15px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#wwd-revenue-screen .wwd-an226-step:active{background:#e4eef8}
+#wwd-revenue-screen .wwd-an226-picker-wrap{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px}
+#wwd-revenue-screen .wwd-an226-picker{width:100%;max-width:220px;min-height:36px;font:inherit;font-size:14px;font-weight:700;color:#1f2933;background:#fff;border:1px solid #b5c8da;border-radius:10px;padding:4px 10px;box-sizing:border-box;text-align:center}
+#wwd-revenue-screen .wwd-an226-week-wrap{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;width:100%}
+#wwd-revenue-screen .wwd-an226-week-wrap[hidden]{display:none}
+#wwd-revenue-screen .wwd-an226-week-wrap .wwd-an226-picker{max-width:146px;font-size:13px;padding:4px 6px}
+#wwd-revenue-screen .wwd-an226-week-badge{font-size:12.5px;font-weight:700;color:#1f4e79;background:#eef5fc;border:1px solid #c7dbef;border-radius:8px;padding:5px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#wwd-revenue-screen .wwd-an226-sub{margin:8px 0 0;font-size:12.5px;font-weight:600;color:#52606d;line-height:1.35;font-variant-numeric:tabular-nums}
+
+/* KPI 對比卡 */
+#wwd-revenue-screen .wwd-an226-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+@media (min-width:720px){#wwd-revenue-screen .wwd-an226-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#wwd-revenue-screen .wwd-an226-kpi{background:#f4f7fb;border:1px solid #e4ebf2;border-radius:12px;padding:9px 10px;min-width:0;font-variant-numeric:tabular-nums}
+#wwd-revenue-screen .wwd-an226-kpi .k{display:block;font-size:11.5px;font-weight:700;color:#52606d}
+#wwd-revenue-screen .wwd-an226-kpi .v{display:block;font-size:17px;font-weight:800;color:#1C1C1E;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wwd-revenue-screen .wwd-an226-kpi .p{display:block;font-size:11px;color:#6b7785;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wwd-revenue-screen .wwd-an226-delta{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;border-radius:999px;padding:2px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#wwd-revenue-screen .wwd-an226-delta.is-up{background:rgba(52,199,89,.16);color:#1E8E3E}
+#wwd-revenue-screen .wwd-an226-delta.is-down{background:rgba(255,59,48,.14);color:#C0392B}
+#wwd-revenue-screen .wwd-an226-delta.is-flat{background:#e9edf2;color:#52606d}
+
+/* 兩店並排摘要 */
+#wwd-revenue-screen .wwd-an226-stores2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+#wwd-revenue-screen .wwd-an226-stcard{background:#f9fbfd;border:1px solid #e4ebf2;border-left:4px solid #0a84ff;border-radius:10px;padding:8px 10px;min-width:0;font-variant-numeric:tabular-nums}
+#wwd-revenue-screen .wwd-an226-stcard .nm{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:12.5px;font-weight:800}
+#wwd-revenue-screen .wwd-an226-stcard .big{display:block;font-size:16px;font-weight:800;color:#1C1C1E;margin-top:3px}
+#wwd-revenue-screen .wwd-an226-stcard .meta{display:block;font-size:11.5px;color:#52606d;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 圖例 */
+#wwd-revenue-screen .wwd-an226-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 6px;font-size:12px;color:#3A3A3C;font-weight:600}
+#wwd-revenue-screen .wwd-an226-legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#wwd-revenue-screen .wwd-an226-legend i.sq{display:inline-block;width:10px;height:10px;border-radius:3px;flex:0 0 auto}
+#wwd-revenue-screen .wwd-an226-legend i.ln{display:inline-block;width:16px;height:0;border-top:2.5px solid currentColor;flex:0 0 auto}
+#wwd-revenue-screen .wwd-an226-legend i.ln-dash{display:inline-block;width:16px;height:0;border-top:2.5px dashed currentColor;flex:0 0 auto}
+
+/* 橫向金額比例長條圖（共用全圖最大金額比例尺） */
+#wwd-revenue-screen .wwd-an226-bars{margin-top:6px}
+#wwd-revenue-screen .wwd-an226-brow{padding:7px 0;border-bottom:.5px solid #E5E5EA}
+#wwd-revenue-screen .wwd-an226-brow:last-child{border-bottom:0}
+#wwd-revenue-screen .wwd-an226-bcat{font-size:13px;font-weight:700;color:#1C1C1E;margin-bottom:4px}
+#wwd-revenue-screen .wwd-an226-bline{display:grid;grid-template-columns:minmax(0,1fr) 134px;align-items:center;gap:8px;margin:3px 0}
+#wwd-revenue-screen .wwd-an226-bar-track{display:block;width:100%;height:11px;background:#F2F2F7;border-radius:6px;overflow:hidden}
+#wwd-revenue-screen .wwd-an226-bar-fill{display:block;height:100%;border-radius:6px;min-width:0}
+#wwd-revenue-screen .wwd-an226-bar-val{font-size:11.5px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;color:#3A3A3C;white-space:nowrap}
+#wwd-revenue-screen .wwd-an226-bscale{font-size:11px;color:#8E8E93;margin:4px 0 0;font-variant-numeric:tabular-nums}
+
+/* 兩店對照表 */
+#wwd-revenue-screen .wwd-an226-tbl{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px;font-variant-numeric:tabular-nums}
+#wwd-revenue-screen .wwd-an226-tbl th,#wwd-revenue-screen .wwd-an226-tbl td{padding:6px 5px;border-bottom:.5px solid #E5E5EA;text-align:right;white-space:nowrap}
+#wwd-revenue-screen .wwd-an226-tbl th{font-size:11.5px;color:#52606d;font-weight:700}
+#wwd-revenue-screen .wwd-an226-tbl th:first-child,#wwd-revenue-screen .wwd-an226-tbl td:first-child{text-align:left;font-weight:700;color:#1C1C1E}
+/* ===================== end v226 style ===================== */
+</style>
+<script id="wwd-v226-script">
+// ===================== v226（Todd 2026-12-25 00:29–00:37 CST 電話）：餐館營收資訊「分析」分頁全面改版 =====================
+//   1) 頂部兩列控制列（仿 002-6 餐館 Audit 風格）：分店（全部｜Plano 1505｜Lewisville 2505）＋ 日／週／月分段 ＋ ◀ 日期／週／月選擇器 ▶。
+//   2) 單店對比基準：日＝所選日 vs 上週同日（-7 天）；週＝所選週 vs 上週；月＝所選月 vs 上個月。
+//   3) 全部（兩店）對比：日／週／月皆顯示兩店合計 KPI ＋ Plano 1505（#0a84ff）vs Lewisville 2505（#ff9500）並排對比。
+//   4) 橫向長條圖（銷售通路、付款方式等）：所有對比條共用同一組 globalMaxAmount 金額比例尺，金額後方標示比例（%）。
+(function(){
+  var COL_PLANO = '#0a84ff';
+  var COL_LEW = '#ff9500';
+  var COL_CUR = '#0a84ff';
+  var COL_PRIOR = '#8E8E93';
+  var EXTRA_COLS = ['#34C759', '#AF52DE', '#FF3B30', '#0d9488'];
+  var WD_NAMES = ['日', '一', '二', '三', '四', '五', '六'];
+  var WD_ORDER = [1, 2, 3, 4, 5, 6, 0];
+
+  var AN226 = {
+    mode: 'day',          // 'day' | 'week' | 'month'
+    store: 'all',         // 'all' | 'plano_1505' | 'lewisville_2505'
+    date: '',             // YYYY-MM-DD (used for day & week)
+    month: '',            // YYYY-MM (used for month)
+    cache: {},            // key -> response
+    data: null,
+    reqId: 0,
+    tipSel: null,         // interactive chart selection
+    alertOpen: false
+  };
+  window.WWD_AN226_ = AN226;
+
+  function todayCst_(){
+    return (typeof REV214 !== 'undefined' && REV214.today) ? REV214.today : rev214TodayCst_();
+  }
+  function storeColor_(code, idx){
+    if (code === 'plano_1505') return COL_PLANO;
+    if (code === 'lewisville_2505') return COL_LEW;
+    return EXTRA_COLS[idx % EXTRA_COLS.length];
+  }
+  function esc_(s){ return rev215Esc_(s); }
+  function num_(v){ return rev215Num_(v); }
+  function money_(v){ return rev214Money_(v); }
+  function money0_(v){ return rev215Money0_(v); }
+  function int_(v){ return rev214Int_(v); }
+  function shortD_(d){ return rev215Short_(d); }
+  function dow_(d){ return rev215Dow_(d); }
+  function addDays_(d, n){ return rev215AddDays_(d, n); }
+  function mondayOf_(d){ return rev215WeekRange_(d).start; }
+  function monthEnd_(ym){ return rev215MonthEnd_(ym); }
+  function prevMonth_(ym){
+    var y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7)) - 1;
+    if (m < 1) { y -= 1; m = 12; }
+    return y + '-' + (m < 10 ? '0' : '') + m;
+  }
+  function nextMonth_(ym){
+    var y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7)) + 1;
+    if (m > 12) { y += 1; m = 1; }
+    return y + '-' + (m < 10 ? '0' : '') + m;
+  }
+
+  function ensureDates_(){
+    var t = todayCst_();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(AN226.date)) AN226.date = t;
+    if (!/^\d{4}-\d{2}$/.test(AN226.month)) AN226.month = AN226.date.slice(0, 7);
+  }
+
+  function computeWindow_(){
+    ensureDates_();
+    var t = todayCst_();
+    if (AN226.mode === 'day') {
+      var d = AN226.date;
+      var p = addDays_(d, -7);
+      return { mode: 'day', today: t, current: { start: d, end: d }, prior: { start: p, end: p }, fetch_start: p, fetch_end: d, compare_label: '上週同日' };
+    }
+    if (AN226.mode === 'week') {
+      var cs = mondayOf_(AN226.date), ce = addDays_(cs, 6);
+      var ps = addDays_(cs, -7), pe = addDays_(cs, -1);
+      return { mode: 'week', today: t, current: { start: cs, end: ce }, prior: { start: ps, end: pe }, fetch_start: ps, fetch_end: ce, compare_label: '上週' };
+    }
+    var ym = AN226.month, pym = prevMonth_(ym);
+    var ms = ym + '-01', me = monthEnd_(ym);
+    var pms = pym + '-01', pme = monthEnd_(pym);
+    return { mode: 'month', today: t, month: ym, prior_month: pym, current: { start: ms, end: me }, prior: { start: pms, end: pme }, fetch_start: pms, fetch_end: me, compare_label: '上個月' };
+  }
+
+  function syncControls_(){
+    ensureDates_();
+    // Mode buttons
+    Array.prototype.forEach.call(document.querySelectorAll('#wwd-an-mode-seg [data-an-mode]'), function(b){
+      b.setAttribute('aria-selected', b.getAttribute('data-an-mode') === AN226.mode ? 'true' : 'false');
+    });
+    // Pickers visibility
+    var di = document.getElementById('wwd-an-date');
+    var ww = document.getElementById('wwd-an-week-wrap');
+    var wd = document.getElementById('wwd-an-week-date');
+    var wl = document.getElementById('wwd-an-week-label');
+    var mi = document.getElementById('wwd-an-month');
+    if (di) { di.hidden = AN226.mode !== 'day'; if (di.value !== AN226.date) di.value = AN226.date; }
+    if (ww) {
+      ww.hidden = AN226.mode !== 'week';
+      if (wd && wd.value !== AN226.date) wd.value = AN226.date;
+      if (wl) {
+        var wr = rev215WeekRange_(AN226.date);
+        wl.textContent = shortD_(wr.start) + '（一）～' + shortD_(wr.end) + '（日）';
+      }
+    }
+    if (mi) { mi.hidden = AN226.mode !== 'month'; if (mi.value !== AN226.month) mi.value = AN226.month; }
+  }
+
+  function syncStoreSelect_(stores, storeLocked){
+    var sel = document.getElementById('wwd-an-store-select');
+    if (!sel) return;
+    var list = (stores && stores.length) ? stores : [{ store_code: 'plano_1505', store: 'Plano 1505' }, { store_code: 'lewisville_2505', store: 'Lewisville 2505' }];
+    var opts = [];
+    if (!storeLocked && list.length > 1) opts.push({ value: 'all', label: '全部' });
+    list.forEach(function(s){ opts.push({ value: s.store_code, label: s.store || s.store_code }); });
+    var valid = opts.some(function(o){ return o.value === AN226.store; });
+    if (!valid) AN226.store = opts[0].value;
+    REV215.anStore = AN226.store;
+    var html = opts.map(function(o){ return '<option value="' + esc_(o.value) + '">' + esc_(o.label) + '</option>'; }).join('');
+    if (sel.innerHTML !== html) sel.innerHTML = html;
+    if (sel.value !== AN226.store) sel.value = AN226.store;
+  }
+
+  function sumMetrics_(rows){
+    var m = {
+      days: 0, net_sales: 0, num_orders: 0, num_guests: 0, tips: 0,
+      discount_void_amt: 0, discount_void_cnt: 0,
+      order_discount: 0, item_discount: 0,
+      void_orders_amt: 0, void_orders_cnt: 0, void_items_amt: 0, void_items_cnt: 0,
+      hasData: false
+    };
+    var seenDays = {};
+    (rows || []).forEach(function(r){
+      if (!r || r.hasData === false) return;
+      var ns = num_(r.net_sales);
+      if (ns === null && num_(r.num_orders) === null) return;
+      m.hasData = true;
+      if (r.business_date && !seenDays[r.business_date]) { seenDays[r.business_date] = 1; m.days++; }
+      m.net_sales += ns || 0;
+      m.num_orders += num_(r.num_orders) || 0;
+      m.num_guests += num_(r.num_guests) || 0;
+      m.tips += num_(r.tips) || 0;
+      var od = Math.abs(num_(r.order_discount) || 0);
+      var id = Math.abs(num_(r.item_discount) || 0);
+      var voa = Math.abs(num_(r.voided_orders_amount) || 0);
+      var via = Math.abs(num_(r.voided_items_amount) || 0);
+      var voc = num_(r.voided_orders_count) || 0;
+      var vic = num_(r.voided_items_count) || 0;
+      m.order_discount += od; m.item_discount += id;
+      m.void_orders_amt += voa; m.void_items_amt += via;
+      m.void_orders_cnt += voc; m.void_items_cnt += vic;
+      m.discount_void_amt += od + id + voa + via;
+      m.discount_void_cnt += voc + vic;
+    });
+    m.net_sales = Math.round(m.net_sales * 100) / 100;
+    m.tips = Math.round(m.tips * 100) / 100;
+    m.discount_void_amt = Math.round(m.discount_void_amt * 100) / 100;
+    m.avg_ticket = (m.hasData && m.num_orders > 0) ? Math.round(m.net_sales / m.num_orders * 100) / 100 : null;
+    m.daily_avg = (m.hasData && m.days > 0) ? Math.round(m.net_sales / m.days * 100) / 100 : null;
+    return m;
+  }
+
+  function deltaBadge_(cur, prior, fmtFn, invertColor){
+    if (cur === null || cur === undefined || prior === null || prior === undefined) {
+      return '<span class="wwd-an226-delta is-flat">對比待補</span>';
+    }
+    var diff = cur - prior;
+    var pctStr = prior > 0 ? ((diff / prior * 100).toFixed(1) + '%') : (cur > 0 ? '+100%' : '0.0%');
+    var cls = diff > 0.005 ? (invertColor ? 'is-down' : 'is-up') : (diff < -0.005 ? (invertColor ? 'is-up' : 'is-down') : 'is-flat');
+    var arrow = diff > 0.005 ? '▲ +' : (diff < -0.005 ? '▼ -' : '— ');
+    return '<span class="wwd-an226-delta ' + cls + '">' + arrow + esc_(fmtFn(Math.abs(diff))) + '（' + (diff > 0.005 && pctStr[0] !== '+' ? '+' : '') + esc_(pctStr) + '）</span>';
+  }
+
+  // ---------- CRITICAL: 共用最大金額比例尺的橫向對比長條圖（Todd 2026-12-25 00:37 CST） ----------
+  function renderDollarBarChart_(cardType, title, subtitle, categories, seriesList, footerHtml){
+    var globalMax = 0;
+    seriesList.forEach(function(s){
+      s.values.forEach(function(v){ if (v > globalMax) globalMax = v; });
+    });
+    var hasAny = globalMax > 0;
+    var h = '<section class="wwd-an-card" data-an-card="' + esc_(cardType) + '" data-an-dollar-scale="1" data-an-global-max="' + globalMax.toFixed(2) + '">';
+    h += '<h2>' + esc_(title) + '</h2>';
+    if (subtitle) h += '<p class="wwd-an-sub">' + esc_(subtitle) + '</p>';
+    h += '<div class="wwd-an226-legend">' + seriesList.map(function(s){
+      return '<span><i class="sq" style="background:' + s.color + '"></i>' + esc_(s.name) + '（' + esc_(money0_(s.total)) + '）</span>';
+    }).join('') + '</div>';
+    if (!hasAny) {
+      h += '<p class="wwd-rev-none">這段期間尚無' + esc_(title) + '資料（待補）</p>';
+    } else {
+      h += '<div class="wwd-an226-bars">';
+      categories.forEach(function(cat, ci){
+        h += '<div class="wwd-an226-brow" data-bar-cat="' + esc_(cat) + '"><div class="wwd-an226-bcat">' + esc_(cat) + '</div>';
+        seriesList.forEach(function(s){
+          var amt = s.values[ci] || 0;
+          var pct = s.total > 0 ? (amt / s.total * 100) : 0;
+          var wPct = globalMax > 0 ? Math.max(0, Math.min(100, amt / globalMax * 100)) : 0;
+          h += '<div class="wwd-an226-bline">' +
+            '<span class="wwd-an226-bar-track">' +
+              '<i class="wwd-an226-bar-fill" style="width:' + wPct.toFixed(2) + '%;background:' + s.color + '" ' +
+              'data-bar-series="' + esc_(s.key) + '" data-bar-cat="' + esc_(cat) + '" data-bar-amt="' + amt.toFixed(2) + '" data-bar-max="' + globalMax.toFixed(2) + '" data-bar-pct="' + pct.toFixed(1) + '"></i>' +
+            '</span>' +
+            '<span class="wwd-an226-bar-val">' + esc_(money0_(amt)) + ' · ' + pct.toFixed(1) + '%</span>' +
+          '</div>';
+        });
+        h += '</div>';
+      });
+      h += '</div>';
+      h += '<p class="wwd-an226-bscale">條長依金額比例繪製（全圖最大基準：' + esc_(money0_(globalMax)) + '），右側括號／點後為各系列佔比（%）。</p>';
+    }
+    if (footerHtml) h += footerHtml;
+    h += '</section>';
+    return h;
+  }
+
+  // ---------- 折線趨勢圖（支援實線 vs 虛線，或雙店雙實線） ----------
+  function renderCompareLineSvg_(labels, seriesList, chartId){
+    var W = 640, H = 200, padL = 50, padR = 14, padT = 16, padB = 28;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var maxV = 0;
+    seriesList.forEach(function(s){
+      s.values.forEach(function(v){ if (v !== null && v > maxV) maxV = v; });
+    });
+    if (!(maxV > 0)) return '<p class="wwd-rev-none">這段期間尚無趨勢資料（待補）</p>';
+    var nice = rev215NiceMax_(maxV * 1.1);
+    var n = Math.max(1, labels.length);
+    var xOf = function(i){ return padL + (n === 1 ? plotW / 2 : (i / (n - 1)) * plotW); };
+    var yOf = function(v){ return padT + plotH - (v / nice) * plotH; };
+
+    var svg = '<svg class="wwd-an-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="營收趨勢對比圖" data-an226-chart="' + esc_(chartId) + '">';
+    // Grid lines
+    for (var g = 0; g <= 4; g++) {
+      var gv = nice * g / 4, gy = yOf(gv);
+      svg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="#E5E5EA" stroke-width="1"/>';
+      svg += '<text x="' + (padL - 6) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" font-size="10" fill="#8E8E93">$' + (gv >= 1000 ? (gv / 1000).toFixed(gv % 1000 === 0 ? 0 : 1) + 'k' : Math.round(gv)) + '</text>';
+    }
+    // X-axis labels
+    var step = n <= 8 ? 1 : (n <= 16 ? 2 : 5);
+    labels.forEach(function(lab, i){
+      if (i === 0 || i === n - 1 || i % step === 0) {
+        svg += '<text x="' + xOf(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" fill="#8E8E93">' + esc_(lab) + '</text>';
+      }
+    });
+    // Series lines (draw dashed/prior first so solid/current is on top)
+    var ordered = seriesList.slice().sort(function(a, b){ return (a.dashed ? 0 : 1) - (b.dashed ? 0 : 1); });
+    ordered.forEach(function(s){
+      var segs = [], curSeg = [];
+      s.values.forEach(function(v, i){
+        if (v !== null && v !== undefined) curSeg.push({ x: xOf(i), y: yOf(v), v: v, i: i });
+        else if (curSeg.length) { segs.push(curSeg); curSeg = []; }
+      });
+      if (curSeg.length) segs.push(curSeg);
+      segs.forEach(function(pts){
+        if (pts.length > 1) {
+          svg += '<path d="' + rev215SmoothPath_(pts) + '" fill="none" stroke="' + s.color + '" stroke-width="' + (s.dashed ? '2' : '2.6') + '"' + (s.dashed ? ' stroke-dasharray="5,4"' : '') + ' stroke-linecap="round"/>';
+        }
+        pts.forEach(function(pt){
+          svg += '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="' + (s.dashed ? '2.6' : '3.4') + '" fill="' + s.color + '"/>';
+        });
+      });
+    });
+    // Interactive hit columns
+    var colW = plotW / n;
+    for (var hi = 0; hi < n; hi++) {
+      var hx = Math.max(padL, xOf(hi) - colW / 2);
+      svg += '<rect x="' + hx.toFixed(1) + '" y="' + padT + '" width="' + Math.max(12, colW).toFixed(1) + '" height="' + plotH + '" fill="transparent" style="cursor:pointer" data-an226-hit="' + hi + '" data-an226-chart="' + esc_(chartId) + '"/>';
+    }
+    svg += '</svg>';
+    return svg;
+  }
+
+  // ---------- 群組垂直長條圖（星期幾 / 每週比較） ----------
+  function renderGroupedBarSvg_(labels, seriesList, avgLines){
+    var W = 640, H = 190, padL = 50, padR = 12, padT = 16, padB = 30;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var maxV = 0;
+    seriesList.forEach(function(s){ s.values.forEach(function(v){ if (v !== null && v > maxV) maxV = v; }); });
+    (avgLines || []).forEach(function(a){ if (a.val > maxV) maxV = a.val; });
+    if (!(maxV > 0)) return '<p class="wwd-rev-none">尚無資料（待補）</p>';
+    var nice = rev215NiceMax_(maxV * 1.12);
+    var n = labels.length, ns = seriesList.length;
+    var gw = plotW / n;
+    var bw = Math.min(26, Math.max(8, (gw - 12) / ns));
+    var yOf = function(v){ return padT + plotH - (v / nice) * plotH; };
+
+    var svg = '<svg class="wwd-an-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="比較長條圖">';
+    for (var g = 0; g <= 3; g++) {
+      var gv = nice * g / 3, gy = yOf(gv);
+      svg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="#E5E5EA" stroke-width="1"/>';
+      svg += '<text x="' + (padL - 6) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" font-size="10" fill="#8E8E93">$' + (gv >= 1000 ? (gv / 1000).toFixed(gv % 1000 === 0 ? 0 : 1) + 'k' : Math.round(gv)) + '</text>';
+    }
+    labels.forEach(function(lab, i){
+      var cx = padL + i * gw + gw / 2;
+      var totalW = ns * bw + (ns - 1) * 3;
+      var sx = cx - totalW / 2;
+      seriesList.forEach(function(s, si){
+        var v = s.values[i];
+        if (v !== null && v > 0) {
+          var bh = Math.max(2, (v / nice) * plotH);
+          var bx = sx + si * (bw + 3), by = padT + plotH - bh;
+          svg += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="3" fill="' + s.color + '" opacity="' + (s.muted ? '0.68' : '0.95') + '"/>';
+        }
+      });
+      svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="10.5" fill="#52606d">' + esc_(lab) + '</text>';
+    });
+    (avgLines || []).forEach(function(a){
+      if (!(a.val > 0)) return;
+      var ay = yOf(a.val);
+      svg += '<line x1="' + padL + '" y1="' + ay.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + ay.toFixed(1) + '" stroke="' + a.color + '" stroke-width="1.8" stroke-dasharray="5,4"/>';
+    });
+    svg += '</svg>';
+    return svg;
+  }
+
+  // ---------- 每小時快照聚合（日模式） ----------
+  function hourlySeries_(snapRows, storeCode){
+    var byHour = {};
+    (snapRows || []).forEach(function(r){
+      if (!r) return;
+      if (storeCode && storeCode !== 'all' && r.store_code !== storeCode) return;
+      var t = String(r.snapshot_at_ct || r.captured_at_ct || '');
+      var m = /(\d{2}):(\d{2})/.exec(t);
+      if (!m) return;
+      var hr = Number(m[1]);
+      var ns = num_(r.net_sales);
+      if (ns === null) return;
+      // Keep latest cumulative snapshot per (store, hour)
+      var sk = (r.store_code || '_') + '|' + hr;
+      if (!byHour[sk] || t >= byHour[sk].t) byHour[sk] = { hr: hr, t: t, ns: ns, store: r.store_code };
+    });
+    var hours = {};
+    Object.keys(byHour).forEach(function(sk){
+      var o = byHour[sk];
+      hours[o.hr] = (hours[o.hr] || 0) + o.ns;
+    });
+    return hours;
+  }
+
+  function renderHourlyCard_(hourly, storeCode, stores, w){
+    var hasCur = hourly && Array.isArray(hourly.current) && hourly.current.length > 0;
+    var hasPri = hourly && Array.isArray(hourly.prior) && hourly.prior.length > 0;
+    if (!hasCur && !hasPri) {
+      return '<section class="wwd-an-card" data-an-card="hourly"><h2>每小時營收對比</h2><p class="wwd-rev-none">當日尚無每小時快照資料（待補）</p></section>';
+    }
+    var hrSet = {};
+    var series = [];
+    if (storeCode === 'all') {
+      stores.forEach(function(st, idx){
+        var map = hourlySeries_(hourly.current, st.store_code);
+        Object.keys(map).forEach(function(h){ hrSet[h] = 1; });
+        series.push({ name: st.store, color: storeColor_(st.store_code, idx), dashed: false, map: map });
+      });
+    } else {
+      var curMap = hourlySeries_(hourly.current, storeCode);
+      var priMap = hourlySeries_(hourly.prior, storeCode);
+      Object.keys(curMap).forEach(function(h){ hrSet[h] = 1; });
+      Object.keys(priMap).forEach(function(h){ hrSet[h] = 1; });
+      series.push({ name: '當日 ' + shortD_(w.current.start), color: COL_CUR, dashed: false, map: curMap });
+      series.push({ name: '上週同日 ' + shortD_(w.prior.start), color: COL_PRIOR, dashed: true, map: priMap });
+    }
+    var hrs = Object.keys(hrSet).map(Number).sort(function(a, b){ return a - b; });
+    if (!hrs.length) {
+      return '<section class="wwd-an-card" data-an-card="hourly"><h2>每小時營收對比</h2><p class="wwd-rev-none">當日尚無每小時快照資料（待補）</p></section>';
+    }
+    var labels = hrs.map(function(h){ return (h < 10 ? '0' : '') + h + ':00'; });
+    var plotSeries = series.map(function(s){
+      return { name: s.name, color: s.color, dashed: s.dashed, values: hrs.map(function(h){ return s.map[h] !== undefined ? Math.round(s.map[h] * 100) / 100 : null; }) };
+    });
+    var h = '<section class="wwd-an-card" data-an-card="hourly"><h2>每小時累計營收對比</h2>';
+    h += '<div class="wwd-an226-legend">' + plotSeries.map(function(s){
+      return '<span><i class="' + (s.dashed ? 'ln-dash' : 'ln') + '" style="color:' + s.color + '"></i>' + esc_(s.name) + '</span>';
+    }).join('') + '</div>';
+    h += renderCompareLineSvg_(labels, plotSeries, 'hourly');
+    h += '</section>';
+    return h;
+  }
+
+  // ---------- 週彙總（月模式用） ----------
+  function monthWeeks_(rows, startYmd, endYmd){
+    var byDate = {};
+    (rows || []).forEach(function(r){
+      var n = num_(r.net_sales);
+      if (n !== null && r.business_date) byDate[r.business_date] = (byDate[r.business_date] || 0) + n;
+    });
+    var weeks = [], cur = mondayOf_(startYmd);
+    while (cur <= endYmd) {
+      var ws = cur < startYmd ? startYmd : cur;
+      var weFull = addDays_(cur, 6);
+      var we = weFull > endYmd ? endYmd : weFull;
+      var sum = 0, days = 0, d = ws;
+      while (d <= we) {
+        if (byDate[d] !== undefined) { sum += byDate[d]; days++; }
+        d = addDays_(d, 1);
+      }
+      weeks.push({ label: shortD_(ws) + '～' + shortD_(we), days: days, total: days > 0 ? Math.round(sum * 100) / 100 : null });
+      cur = addDays_(cur, 7);
+    }
+    var valid = weeks.filter(function(w){ return w.total !== null; });
+    var avg = valid.length ? Math.round(valid.reduce(function(s, w){ return s + w.total; }, 0) / valid.length * 100) / 100 : 0;
+    var best = null, worst = null;
+    valid.forEach(function(w){
+      if (!best || w.total > best.total) best = w;
+      if (!worst || w.total < worst.total) worst = w;
+    });
+    return { weeks: weeks, avg: avg, best: best, worst: worst };
+  }
+
+  // ---------- 星期幾平均 ----------
+  function weekdayAvgMap_(rows){
+    var sum = {}, cnt = {};
+    (rows || []).forEach(function(r){
+      var n = num_(r.net_sales);
+      if (n === null || !r.business_date) return;
+      var w = dow_(r.business_date);
+      sum[w] = (sum[w] || 0) + n;
+      cnt[w] = (cnt[w] || 0) + 1;
+    });
+    return WD_ORDER.map(function(w){
+      return cnt[w] ? Math.round(sum[w] / cnt[w] * 100) / 100 : null;
+    });
+  }
+
+  // ---------- 異常卡 ----------
+  function renderAlertCard_(curRows, priorRows, stores, isAll, compareLabel){
+    var s = rev215AnomalySummary_(curRows);
+    var ps = rev215AnomalySummary_(priorRows);
+    var open = !!AN226.alertOpen && (s.hasAnomaly || ps.hasAnomaly);
+    var h = '<section class="wwd-an-card wwd-an-alert ' + (s.hasAnomaly ? 'is-warn' : 'is-calm') + (open ? ' is-open' : '') + '" data-an-card="alert" data-an-alert="' + (s.hasAnomaly ? 'warn' : 'calm') + '">';
+    h += '<button type="button" class="wwd-an-alert-hdr" id="wwd-an-alert-toggle" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+      '<span class="wwd-an-alert-ico" aria-hidden="true">' + (s.hasAnomaly ? '!' : '✓') + '</span>' +
+      '<span class="wwd-an-alert-title">異常與防漏損</span>' +
+      '<span class="wwd-an-alert-pill">' + (s.hasAnomaly ? '異常提醒 · ' + esc_(s.kinds.join('/')) : '無異常') + '</span>' +
+      ((s.hasAnomaly || ps.hasAnomaly) ? '<span class="wwd-an-alert-caret" aria-hidden="true">▼</span>' : '') + '</button>';
+    if (open) {
+      var cell = function(k, v, hot){ return '<div class="wwd-an-acell' + (hot ? ' is-hot' : '') + '"><span class="k">' + k + '</span><span class="v">' + esc_(v) + '</span></div>'; };
+      h += '<div class="wwd-an-alert-body"><div class="wwd-an-agrid">' +
+        cell('退款（當期／' + compareLabel + '）', money0_(s.refunds) + '／' + money0_(ps.refunds), s.refunds > 0) +
+        cell('作廢訂單', int_(s.voidOrders) + ' 筆／' + money0_(s.voidOrdersAmt), s.voidOrders > 0) +
+        cell('作廢品項', int_(s.voidItems) + ' 筆／' + money0_(s.voidItemsAmt), s.voidItems > 0) +
+        cell('Open Food', int_(s.openFood) + ' 筆／' + money0_(s.openFoodAmt), s.openFood > 0) +
+        cell('改價次數', int_(s.priceOverride) + ' 次', s.priceOverride > 0) + '</div>';
+      if (isAll && stores.length > 1) {
+        h += '<table class="wwd-an226-tbl"><thead><tr><th>分店</th><th>退款</th><th>作廢單</th><th>作廢項</th><th>改價</th></tr></thead><tbody>';
+        stores.forEach(function(st){
+          var sr = rev215AnomalySummary_(curRows.filter(function(r){ return r.store_code === st.store_code; }));
+          h += '<tr><td>' + esc_(st.store) + '</td><td>' + esc_(money0_(sr.refunds)) + '</td><td>' + int_(sr.voidOrders) + '</td><td>' + int_(sr.voidItems) + '</td><td>' + int_(sr.priceOverride) + '</td></tr>';
+        });
+        h += '</tbody></table>';
+      }
+      if (s.dates.length) {
+        var uniq = [];
+        s.dates.forEach(function(d){ if (uniq.indexOf(d) < 0) uniq.push(d); });
+        h += '<div class="wwd-an-dates"><b>有異常的日期（' + uniq.length + ' 天）</b>' + uniq.map(function(d){ return '<span>' + esc_(shortD_(d) + '（' + WD_NAMES[dow_(d)] + '）') + '</span>'; }).join('') + '</div>';
+      }
+      h += '</div>';
+    }
+    h += '</section>';
+    return h;
+  }
+
+  // ---------- 主繪製 ----------
+  function renderAnalyticsV226_(){
+    var box = document.getElementById('wwd-an-body');
+    var res = AN226.data;
+    if (!box || !res) return;
+    syncControls_();
+    var w = res.window || computeWindow_();
+    var stores = (res.stores && res.stores.length) ? res.stores : [{ store_code: 'plano_1505', store: 'Plano 1505' }, { store_code: 'lewisville_2505', store: 'Lewisville 2505' }];
+    syncStoreSelect_(stores, !!res.storeLocked);
+
+    var isAll = AN226.store === 'all';
+    var storeObj = stores.filter(function(s){ return s.store_code === AN226.store; })[0];
+    var storeName = isAll ? '全部（兩店對比）' : (storeObj ? storeObj.store : AN226.store);
+
+    // Subtitle
+    var per = document.getElementById('wwd-an-period');
+    if (per) {
+      if (w.mode === 'day') {
+        var dLab = w.current.start + '（' + WD_NAMES[dow_(w.current.start)] + '）';
+        var pLab = w.prior.start + '（' + WD_NAMES[dow_(w.prior.start)] + '）';
+        per.textContent = isAll
+          ? ('全部兩店對比 · ' + dLab + '｜Plano 1505 vs Lewisville 2505（對比上週同日 ' + shortD_(w.prior.start) + '）')
+          : (storeName + ' · ' + dLab + ' vs 上週同日 ' + pLab);
+      } else if (w.mode === 'week') {
+        var cw = shortD_(w.current.start) + '～' + shortD_(w.current.end);
+        var pw = shortD_(w.prior.start) + '～' + shortD_(w.prior.end);
+        per.textContent = isAll
+          ? ('全部兩店對比 · 本週 ' + cw + '｜Plano 1505 vs Lewisville 2505（對比上週 ' + pw + '）')
+          : (storeName + ' · 本週 ' + cw + ' vs 上週 ' + pw);
+      } else {
+        var cm = w.month || w.current.start.slice(0, 7);
+        var pm = w.prior_month || w.prior.start.slice(0, 7);
+        per.textContent = isAll
+          ? ('全部兩店對比 · ' + cm + '｜Plano 1505 vs Lewisville 2505（對比上個月 ' + pm + '）')
+          : (storeName + ' · ' + cm + ' vs 上個月 ' + pm);
+      }
+    }
+
+    var allCur = res.current_rows || [];
+    var allPri = res.prior_rows || [];
+    var curRows = isAll ? allCur : allCur.filter(function(r){ return r.store_code === AN226.store; });
+    var priRows = isAll ? allPri : allPri.filter(function(r){ return r.store_code === AN226.store; });
+
+    var curM = sumMetrics_(curRows);
+    var priM = sumMetrics_(priRows);
+    var curPeriodName = w.mode === 'day' ? '當日' : (w.mode === 'week' ? '本週' : '本月');
+    var priPeriodName = w.compare_label || (w.mode === 'day' ? '上週同日' : (w.mode === 'week' ? '上週' : '上個月'));
+
+    var h = '';
+    // 1. KPI Summary Card
+    h += '<section class="wwd-an-card" data-an-card="kpi">';
+    h += '<h2>' + esc_(isAll ? ('兩店合計核心指標（' + curPeriodName + ' vs ' + priPeriodName + '）') : (storeName + ' 核心指標（' + curPeriodName + ' vs ' + priPeriodName + '）')) + '</h2>';
+    if (!curM.hasData && !priM.hasData) {
+      h += '<p class="wwd-rev-none">這段期間尚無營收資料（待補）</p>';
+    } else {
+      h += '<div class="wwd-an226-kpis">';
+      // 淨營收
+      h += '<div class="wwd-an226-kpi" data-kpi="net_sales"><span class="k">淨營收' + (w.mode !== 'day' && curM.daily_avg !== null ? ('（日均 ' + money0_(curM.daily_avg) + '）') : '') + '</span>' +
+        '<span class="v">' + esc_(curM.hasData ? money_(curM.net_sales) : '待補') + '</span>' +
+        '<span class="p">' + esc_(priPeriodName) + '：' + esc_(priM.hasData ? money_(priM.net_sales) : '待補') + '</span>' +
+        deltaBadge_(curM.hasData ? curM.net_sales : null, priM.hasData ? priM.net_sales : null, money0_, false) + '</div>';
+      // 訂單數
+      h += '<div class="wwd-an226-kpi" data-kpi="num_orders"><span class="k">訂單數</span>' +
+        '<span class="v">' + esc_(curM.hasData ? int_(curM.num_orders) + ' 單' : '待補') + '</span>' +
+        '<span class="p">' + esc_(priPeriodName) + '：' + esc_(priM.hasData ? int_(priM.num_orders) + ' 單' : '待補') + '</span>' +
+        deltaBadge_(curM.hasData ? curM.num_orders : null, priM.hasData ? priM.num_orders : null, function(x){ return int_(Math.round(x)) + ' 單'; }, false) + '</div>';
+      // 客單價
+      h += '<div class="wwd-an226-kpi" data-kpi="avg_ticket"><span class="k">客單價</span>' +
+        '<span class="v">' + esc_(curM.avg_ticket !== null ? money_(curM.avg_ticket) : '待補') + '</span>' +
+        '<span class="p">' + esc_(priPeriodName) + '：' + esc_(priM.avg_ticket !== null ? money_(priM.avg_ticket) : '待補') + '</span>' +
+        deltaBadge_(curM.avg_ticket, priM.avg_ticket, money_, false) + '</div>';
+      // 折扣／作廢
+      h += '<div class="wwd-an226-kpi" data-kpi="discount_void"><span class="k">折扣／作廢</span>' +
+        '<span class="v">' + esc_(curM.hasData ? money0_(curM.discount_void_amt) : '待補') + '</span>' +
+        '<span class="p">' + esc_(priPeriodName) + '：' + esc_(priM.hasData ? money0_(priM.discount_void_amt) : '待補') + '</span>' +
+        deltaBadge_(curM.hasData ? curM.discount_void_amt : null, priM.hasData ? priM.discount_void_amt : null, money0_, true) + '</div>';
+      h += '</div>';
+    }
+    // 兩店並排摘要 (when 全部)
+    if (isAll) {
+      h += '<div class="wwd-an226-stores2" data-an-store-compare="1">';
+      stores.forEach(function(st, idx){
+        var c = storeColor_(st.store_code, idx);
+        var sm = sumMetrics_(allCur.filter(function(r){ return r.store_code === st.store_code; }));
+        var sp = sumMetrics_(allPri.filter(function(r){ return r.store_code === st.store_code; }));
+        var share = (curM.net_sales > 0 && sm.hasData) ? (sm.net_sales / curM.net_sales * 100).toFixed(1) + '%' : '待補';
+        h += '<div class="wwd-an226-stcard" style="border-left-color:' + c + '">' +
+          '<span class="nm" style="color:' + c + '"><span>' + esc_(st.store) + '</span><span>佔 ' + esc_(share) + '</span></span>' +
+          '<span class="big">' + esc_(sm.hasData ? money_(sm.net_sales) : '待補') + '</span>' +
+          '<span class="meta">單數 ' + esc_(sm.hasData ? int_(sm.num_orders) : '待補') + ' · 客單 ' + esc_(sm.avg_ticket !== null ? money_(sm.avg_ticket) : '待補') + '</span>' +
+          deltaBadge_(sm.hasData ? sm.net_sales : null, sp.hasData ? sp.net_sales : null, money0_, false) +
+        '</div>';
+      });
+      h += '</div>';
+    }
+    h += '</section>';
+
+    // 2. Mode-specific Trend / Hourly / Weekly / Weekday Cards
+    var tipData = null;
+    if (w.mode === 'day') {
+      h += renderHourlyCard_(res.hourly, AN226.store, stores, w);
+    } else if (w.mode === 'week') {
+      // 7-day trend (Mon..Sun)
+      var wkLabels = ['週一', '週二', '週三', '週四', '週五', '週六', '週日'];
+      var wkDatesCur = [], wkDatesPri = [];
+      for (var di = 0; di < 7; di++) {
+        wkDatesCur.push(addDays_(w.current.start, di));
+        wkDatesPri.push(addDays_(w.prior.start, di));
+      }
+      var seriesLine = [];
+      if (isAll) {
+        stores.forEach(function(st, idx){
+          var byD = {};
+          allCur.filter(function(r){ return r.store_code === st.store_code; }).forEach(function(r){ byD[r.business_date] = num_(r.net_sales); });
+          seriesLine.push({ name: st.store, color: storeColor_(st.store_code, idx), dashed: false, values: wkDatesCur.map(function(d){ return byD[d] !== undefined ? byD[d] : null; }) });
+        });
+      } else {
+        var cMap = {}, pMap = {};
+        curRows.forEach(function(r){ cMap[r.business_date] = num_(r.net_sales); });
+        priRows.forEach(function(r){ pMap[r.business_date] = num_(r.net_sales); });
+        seriesLine.push({ name: '本週（' + shortD_(w.current.start) + '～' + shortD_(w.current.end) + '）', color: COL_CUR, dashed: false, values: wkDatesCur.map(function(d){ return cMap[d] !== undefined ? cMap[d] : null; }) });
+        seriesLine.push({ name: '上週（' + shortD_(w.prior.start) + '～' + shortD_(w.prior.end) + '）', color: COL_PRIOR, dashed: true, values: wkDatesPri.map(function(d){ return pMap[d] !== undefined ? pMap[d] : null; }) });
+      }
+      tipData = { labels: wkLabels, datesCur: wkDatesCur, datesPri: wkDatesPri, series: seriesLine };
+      h += '<section class="wwd-an-card" data-an-card="trend"><h2>7 天每日營收趨勢對比</h2>';
+      h += '<div class="wwd-an226-legend">' + seriesLine.map(function(s){
+        return '<span><i class="' + (s.dashed ? 'ln-dash' : 'ln') + '" style="color:' + s.color + '"></i>' + esc_(s.name) + '</span>';
+      }).join('') + '</div>';
+      h += renderCompareLineSvg_(wkLabels, seriesLine, 'trend');
+      h += '<div class="wwd-an-tip" id="wwd-an-tip"><span class="muted">點選圖上各日看詳細對比</span></div></section>';
+
+      // Weekday grouped bar
+      var wdSeries = seriesLine.map(function(s){ return { name: s.name, color: s.color, muted: s.dashed, values: s.values }; });
+      h += '<section class="wwd-an-card" data-an-card="weekday"><h2>星期幾營收對比</h2>' + renderGroupedBarSvg_(wkLabels, wdSeries) + '</section>';
+    } else {
+      // mode === 'month'
+      var curDays = Number(w.current.end.slice(8, 10));
+      var priDays = Number(w.prior.end.slice(8, 10));
+      var maxDays = Math.max(curDays, priDays);
+      var mLabels = [];
+      for (var dayNum = 1; dayNum <= maxDays; dayNum++) mLabels.push(String(dayNum));
+      var mSeries = [];
+      if (isAll) {
+        stores.forEach(function(st, idx){
+          var byDay = {};
+          allCur.filter(function(r){ return r.store_code === st.store_code; }).forEach(function(r){
+            byDay[Number(r.business_date.slice(8, 10))] = num_(r.net_sales);
+          });
+          mSeries.push({ name: st.store, color: storeColor_(st.store_code, idx), dashed: false, values: mLabels.map(function(lb){ var k = Number(lb); return byDay[k] !== undefined ? byDay[k] : null; }) });
+        });
+      } else {
+        var cmMap = {}, pmMap = {};
+        curRows.forEach(function(r){ cmMap[Number(r.business_date.slice(8, 10))] = num_(r.net_sales); });
+        priRows.forEach(function(r){ pmMap[Number(r.business_date.slice(8, 10))] = num_(r.net_sales); });
+        mSeries.push({ name: '本月（' + (w.month || w.current.start.slice(0, 7)) + '）', color: COL_CUR, dashed: false, values: mLabels.map(function(lb){ var k = Number(lb); return cmMap[k] !== undefined ? cmMap[k] : null; }) });
+        mSeries.push({ name: '上個月（' + (w.prior_month || w.prior.start.slice(0, 7)) + '）', color: COL_PRIOR, dashed: true, values: mLabels.map(function(lb){ var k = Number(lb); return pmMap[k] !== undefined ? pmMap[k] : null; }) });
+      }
+      tipData = { labels: mLabels.map(function(x){ return x + ' 日'; }), series: mSeries };
+      h += '<section class="wwd-an-card" data-an-card="trend"><h2>每日營收趨勢對比</h2>';
+      h += '<div class="wwd-an226-legend">' + mSeries.map(function(s){
+        return '<span><i class="' + (s.dashed ? 'ln-dash' : 'ln') + '" style="color:' + s.color + '"></i>' + esc_(s.name) + '</span>';
+      }).join('') + '</div>';
+      h += renderCompareLineSvg_(mLabels, mSeries, 'trend');
+      h += '<div class="wwd-an-tip" id="wwd-an-tip"><span class="muted">點選圖上各日看詳細對比</span></div></section>';
+
+      // Weekly bars vs weekly average
+      var wkCardSeries = [], wkAvgLines = [], wkBadges = [];
+      var wkBase = monthWeeks_(curRows, w.current.start, w.current.end);
+      var wkAxis = wkBase.weeks.map(function(x){ return x.label; });
+      if (isAll) {
+        stores.forEach(function(st, idx){
+          var c = storeColor_(st.store_code, idx);
+          var sw = monthWeeks_(allCur.filter(function(r){ return r.store_code === st.store_code; }), w.current.start, w.current.end);
+          wkCardSeries.push({ name: st.store, color: c, values: sw.weeks.map(function(x){ return x.total; }) });
+          if (sw.avg > 0) {
+            wkAvgLines.push({ val: sw.avg, color: c });
+            wkBadges.push('<span class="wwd-an-pill" style="background:' + c + '22;color:' + c + '">' + esc_(st.store) + ' 週平均 ' + esc_(money0_(sw.avg)) + '</span>');
+          }
+        });
+      } else {
+        wkCardSeries.push({ name: storeName, color: COL_CUR, values: wkBase.weeks.map(function(x){ return x.total; }) });
+        if (wkBase.avg > 0) {
+          wkAvgLines.push({ val: wkBase.avg, color: COL_CUR });
+          wkBadges.push('<span class="wwd-an-pill" style="background:rgba(10,132,255,.14);color:#0a84ff">週平均 ' + esc_(money0_(wkBase.avg)) + '</span>');
+        }
+        if (wkBase.best) wkBadges.push('<span class="wwd-an-pill is-best">最強週：' + esc_(wkBase.best.label) + ' ' + esc_(money0_(wkBase.best.total)) + '</span>');
+        if (wkBase.worst && wkBase.best && wkBase.worst.label !== wkBase.best.label) {
+          wkBadges.push('<span class="wwd-an-pill is-worst">最弱週：' + esc_(wkBase.worst.label) + ' ' + esc_(money0_(wkBase.worst.total)) + '</span>');
+        }
+      }
+      h += '<section class="wwd-an-card" data-an-card="weekly"><h2>每週營收與週平均比較</h2>' +
+        (wkBadges.length ? '<div class="wwd-an-badges">' + wkBadges.join('') + '</div>' : '') +
+        renderGroupedBarSvg_(wkAxis, wkCardSeries, wkAvgLines) + '</section>';
+
+      // Weekday averages
+      var wdLabels = ['週一', '週二', '週三', '週四', '週五', '週六', '週日'];
+      var wdBarSeries = [];
+      if (isAll) {
+        stores.forEach(function(st, idx){
+          wdBarSeries.push({ name: st.store, color: storeColor_(st.store_code, idx), values: weekdayAvgMap_(allCur.filter(function(r){ return r.store_code === st.store_code; })) });
+        });
+      } else {
+        wdBarSeries.push({ name: '本月', color: COL_CUR, values: weekdayAvgMap_(curRows) });
+        wdBarSeries.push({ name: '上個月', color: COL_PRIOR, muted: true, values: weekdayAvgMap_(priRows) });
+      }
+      h += '<section class="wwd-an-card" data-an-card="weekday"><h2>星期幾平均營收</h2>' +
+        '<div class="wwd-an226-legend">' + wdBarSeries.map(function(s){
+          return '<span><i class="sq" style="background:' + s.color + '"></i>' + esc_(s.name) + '</span>';
+        }).join('') + '</div>' +
+        renderGroupedBarSvg_(wdLabels, wdBarSeries) + '</section>';
+    }
+
+    // 3. 銷售通路對比（CRITICAL：橫向長條圖共用金額最大比例尺！）
+    var chCats = ['堂食', '自取', 'To-Go', '其他／外送'];
+    var chSeries = [];
+    if (isAll) {
+      stores.forEach(function(st, idx){
+        var cm = rev215ChannelMix_(allCur.filter(function(r){ return r.store_code === st.store_code; }));
+        chSeries.push({ key: st.store_code, name: st.store, color: storeColor_(st.store_code, idx), total: cm.total, values: cm.items.map(function(x){ return x.amount; }) });
+      });
+    } else {
+      var cCh = rev215ChannelMix_(curRows), pCh = rev215ChannelMix_(priRows);
+      chSeries.push({ key: 'current', name: curPeriodName, color: COL_CUR, total: cCh.total, values: cCh.items.map(function(x){ return x.amount; }) });
+      chSeries.push({ key: 'prior', name: priPeriodName, color: COL_PRIOR, total: pCh.total, values: pCh.items.map(function(x){ return x.amount; }) });
+    }
+    h += renderDollarBarChart_('channel', '銷售通路對比', isAll ? '兩店金額橫向並排（同比例尺）' : (curPeriodName + ' vs ' + priPeriodName + '（同比例尺）'), chCats, chSeries);
+
+    // 4. 付款方式對比（CRITICAL：橫向長條圖共用金額最大比例尺！）
+    var payCats = ['刷卡', '現金', 'DoorDash', 'Uber Eats', 'Grubhub'];
+    var paySeries = [];
+    var tipsFooter = '';
+    if (isAll) {
+      var tipParts = [];
+      stores.forEach(function(st, idx){
+        var pm = rev215PaymentMix_(allCur.filter(function(r){ return r.store_code === st.store_code; }));
+        paySeries.push({ key: st.store_code, name: st.store, color: storeColor_(st.store_code, idx), total: pm.total, values: pm.items.map(function(x){ return x.amount; }) });
+        tipParts.push(esc_(st.store) + ' ' + esc_(money0_(pm.tips)));
+      });
+      tipsFooter = '<div class="wwd-an-tips"><span>小費合計</span><b>' + tipParts.join('｜') + '</b></div>';
+    } else {
+      var cPm = rev215PaymentMix_(curRows), pPm = rev215PaymentMix_(priRows);
+      paySeries.push({ key: 'current', name: curPeriodName, color: COL_CUR, total: cPm.total, values: cPm.items.map(function(x){ return x.amount; }) });
+      paySeries.push({ key: 'prior', name: priPeriodName, color: COL_PRIOR, total: pPm.total, values: pPm.items.map(function(x){ return x.amount; }) });
+      tipsFooter = '<div class="wwd-an-tips"><span>小費合計</span><b>' + esc_(money0_(cPm.tips)) + '（' + esc_(priPeriodName) + ' ' + esc_(money0_(pPm.tips)) + '）</b></div>';
+    }
+    h += renderDollarBarChart_('payment', '付款方式對比', isAll ? '兩店金額橫向並排（同比例尺）' : (curPeriodName + ' vs ' + priPeriodName + '（同比例尺）'), payCats, paySeries, tipsFooter);
+
+    // 5. 兩店核心指標對照表（全部模式）
+    if (isAll && stores.length > 1) {
+      var stStats = stores.map(function(st){
+        var sRows = allCur.filter(function(r){ return r.store_code === st.store_code; });
+        var sm = sumMetrics_(sRows);
+        var ch = rev215ChannelMix_(sRows);
+        var pm = rev215PaymentMix_(sRows);
+        return { store: st.store, m: sm, dineIn: ch.items[0].amount, delivery: pm.items[2].amount + pm.items[3].amount + pm.items[4].amount };
+      });
+      h += '<section class="wwd-an-card" data-an-card="table"><h2>兩店核心指標對照表</h2><table class="wwd-an226-tbl"><thead><tr><th>指標</th>' +
+        stStats.map(function(x){ return '<th>' + esc_(x.store) + '</th>'; }).join('') + '<th>合計</th></tr></thead><tbody>';
+      var rowHtml = function(label, vals, tot){
+        return '<tr><td>' + esc_(label) + '</td>' + vals.map(function(v){ return '<td>' + esc_(v) + '</td>'; }).join('') + '<td><b>' + esc_(tot) + '</b></td></tr>';
+      };
+      h += rowHtml('淨營收', stStats.map(function(x){ return x.m.hasData ? money0_(x.m.net_sales) : '待補'; }), curM.hasData ? money0_(curM.net_sales) : '待補');
+      h += rowHtml('訂單數', stStats.map(function(x){ return x.m.hasData ? int_(x.m.num_orders) : '待補'; }), curM.hasData ? int_(curM.num_orders) : '待補');
+      h += rowHtml('客單價', stStats.map(function(x){ return x.m.avg_ticket !== null ? money_(x.m.avg_ticket) : '待補'; }), curM.avg_ticket !== null ? money_(curM.avg_ticket) : '待補');
+      h += rowHtml('折扣／作廢', stStats.map(function(x){ return x.m.hasData ? money0_(x.m.discount_void_amt) : '待補'; }), curM.hasData ? money0_(curM.discount_void_amt) : '待補');
+      h += rowHtml('小費', stStats.map(function(x){ return x.m.hasData ? money0_(x.m.tips) : '待補'; }), curM.hasData ? money0_(curM.tips) : '待補');
+      h += rowHtml('堂食', stStats.map(function(x){ return x.m.hasData ? money0_(x.dineIn) : '待補'; }), curM.hasData ? money0_(stStats.reduce(function(s, x){ return s + x.dineIn; }, 0)) : '待補');
+      h += rowHtml('外送平台', stStats.map(function(x){ return x.m.hasData ? money0_(x.delivery) : '待補'; }), curM.hasData ? money0_(stStats.reduce(function(s, x){ return s + x.delivery; }, 0)) : '待補');
+      h += '</tbody></table></section>';
+    }
+
+    // 6. 異常與防漏損
+    h += renderAlertCard_(curRows, priRows, stores, isAll, priPeriodName);
+
+    box.innerHTML = h;
+    box.__tipData226 = tipData;
+  }
+
+  // ---------- 資料讀取（呼叫 getPosAnalyticsV226，舊 mock 自動退回 getPosLiveSalesV214） ----------
+  function buildFromRangeRes_(w, rangeRes){
+    var rows = (rangeRes && Array.isArray(rangeRes.rows)) ? rangeRes.rows : [];
+    var cur = rows.filter(function(r){ return r.business_date >= w.current.start && r.business_date <= w.current.end; });
+    var pri = rows.filter(function(r){ return r.business_date >= w.prior.start && r.business_date <= w.prior.end; });
+    var stores = (rangeRes && Array.isArray(rangeRes.stores) && rangeRes.stores.length)
+      ? rangeRes.stores
+      : [{ store_code: 'plano_1505', store: 'Plano 1505' }, { store_code: 'lewisville_2505', store: 'Lewisville 2505' }];
+    return {
+      ok: true, mode: w.mode, window: w, today: w.today,
+      current_rows: cur, prior_rows: pri, rows: rows, stores: stores,
+      available_dates: (rangeRes && rangeRes.available_dates) || [],
+      hourly: null, storeLocked: !!(rangeRes && rangeRes.storeLocked)
+    };
+  }
+
+  function loadAnalyticsV226_(){
+    var box = document.getElementById('wwd-an-body');
+    if (!box) return;
+    syncControls_();
+    var w = computeWindow_();
+    var key = w.mode + '|' + w.current.start + '|' + w.current.end;
+    if (AN226.cache[key]) {
+      AN226.data = AN226.cache[key];
+      renderAnalyticsV226_();
+      return;
+    }
+    var reqId = ++AN226.reqId;
+    box.innerHTML = '<section class="wwd-an-card"><p class="wwd-rev-none">載入中…</p></section>';
+    var opt = { mode: w.mode, date: AN226.date, week_start: w.mode === 'week' ? w.current.start : '', month: AN226.month, store: AN226.store };
+    var onDone = function(res){
+      if (reqId !== AN226.reqId) return;
+      if (res && res.ok) {
+        AN226.cache[key] = res;
+        AN226.data = res;
+        renderAnalyticsV226_();
+        return;
+      }
+      // Fallback to getPosLiveSalesV214 range call if getPosAnalyticsV226 is not mocked in legacy test harnesses
+      runServer_('getPosLiveSalesV214', [wwdToken, null, { start_date: w.fetch_start, end_date: w.fetch_end }], function(r2){
+        if (reqId !== AN226.reqId) return;
+        if (r2 && r2.ok) {
+          var norm = buildFromRangeRes_(w, r2);
+          AN226.cache[key] = norm;
+          AN226.data = norm;
+          renderAnalyticsV226_();
+        } else {
+          box.innerHTML = '<section class="wwd-an-card"><p class="wwd-rev-none">' + esc_((res && res.message) || (r2 && r2.message) || '讀取營收分析資料失敗') + '</p></section>';
+        }
+      }, function(err){
+        if (reqId !== AN226.reqId) return;
+        box.innerHTML = '<section class="wwd-an-card"><p class="wwd-rev-none">' + esc_((err && (err.message || err.error)) || '讀取營收分析資料失敗') + '</p></section>';
+      });
+    };
+    runServer_('getPosAnalyticsV226', [wwdToken, opt], onDone, function(){ onDone(null); });
+  }
+
+  function stepPeriod_(dir){
+    ensureDates_();
+    if (AN226.mode === 'day') {
+      AN226.date = addDays_(AN226.date, dir);
+      AN226.month = AN226.date.slice(0, 7);
+    } else if (AN226.mode === 'week') {
+      AN226.date = addDays_(AN226.date, dir * 7);
+      AN226.month = AN226.date.slice(0, 7);
+    } else {
+      AN226.month = dir < 0 ? prevMonth_(AN226.month) : nextMonth_(AN226.month);
+    }
+    AN226.alertOpen = false;
+    loadAnalyticsV226_();
+  }
+
+  // Override v215/v223 analytics hooks cleanly
+  rev215LoadAnalytics_ = loadAnalyticsV226_;
+  rev215RenderAnalytics_ = renderAnalyticsV226_;
+  var origInv226 = typeof rev215Invalidate_ === 'function' ? rev215Invalidate_ : null;
+  rev215Invalidate_ = function(){
+    AN226.cache = {};
+    if (origInv226) return origInv226.apply(this, arguments);
+  };
+
+  function bind226_(){
+    var ctrl = document.getElementById('wwd-an-ctrl-v226');
+    if (!ctrl || ctrl.dataset.bound226) return;
+    ctrl.dataset.bound226 = '1';
+    var sw = document.getElementById('wwd-an-stores');
+    if (sw) sw.dataset.bound223 = '1';   // prevent duplicate v223 handler
+
+    var sel = document.getElementById('wwd-an-store-select');
+    if (sel) sel.addEventListener('change', function(ev){
+      AN226.store = ev.target.value;
+      REV215.anStore = AN226.store;
+      AN226.alertOpen = false;
+      renderAnalyticsV226_();
+    });
+
+    var seg = document.getElementById('wwd-an-mode-seg');
+    if (seg) seg.addEventListener('click', function(ev){
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-an-mode]') : null;
+      if (!b) return;
+      var m = b.getAttribute('data-an-mode');
+      if (m !== 'day' && m !== 'week' && m !== 'month') return;
+      if (AN226.mode === m) return;
+      AN226.mode = m;
+      AN226.alertOpen = false;
+      loadAnalyticsV226_();
+    });
+
+    var prevBtn = document.getElementById('wwd-an-prev');
+    var nextBtn = document.getElementById('wwd-an-next');
+    if (prevBtn) prevBtn.addEventListener('click', function(){ stepPeriod_(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function(){ stepPeriod_(1); });
+
+    var di = document.getElementById('wwd-an-date');
+    if (di) di.addEventListener('change', function(ev){
+      var v = String(ev.target.value || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(v)) {
+        AN226.date = v; AN226.month = v.slice(0, 7); AN226.alertOpen = false;
+        loadAnalyticsV226_();
+      }
+    });
+
+    var wd = document.getElementById('wwd-an-week-date');
+    if (wd) wd.addEventListener('change', function(ev){
+      var v = String(ev.target.value || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(v)) {
+        AN226.date = v; AN226.month = v.slice(0, 7); AN226.alertOpen = false;
+        loadAnalyticsV226_();
+      }
+    });
+
+    var mi = document.getElementById('wwd-an-month');
+    if (mi) mi.addEventListener('change', function(ev){
+      var v = String(ev.target.value || '').trim();
+      if (/^\d{4}-\d{2}$/.test(v)) {
+        AN226.month = v; AN226.alertOpen = false;
+        loadAnalyticsV226_();
+      }
+    });
+
+    var body = document.getElementById('wwd-an-body');
+    if (body) body.addEventListener('click', function(ev){
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var tog = t.closest('#wwd-an-alert-toggle');
+      if (tog) {
+        AN226.alertOpen = !AN226.alertOpen;
+        renderAnalyticsV226_();
+        return;
+      }
+      var hit = t.closest('[data-an226-hit]');
+      if (hit && body.__tipData226) {
+        var idx = Number(hit.getAttribute('data-an226-hit'));
+        var td = body.__tipData226;
+        var tip = document.getElementById('wwd-an-tip');
+        if (tip && td && td.labels[idx] !== undefined) {
+          var parts = ['<b>' + esc_(td.labels[idx]) + '</b>'];
+          td.series.forEach(function(s){
+            var v = s.values[idx];
+            parts.push('<span style="color:' + s.color + '">' + esc_(s.name) + ' <b>' + esc_(v !== null && v !== undefined ? money_(v) : '待補') + '</b></span>');
+          });
+          tip.innerHTML = parts.join(' ');
+        }
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind226_); else bind226_();
+})();
+// ===================== end v226 =====================
 </script>
 </body>
 </html>
