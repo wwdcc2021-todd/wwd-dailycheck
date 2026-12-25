@@ -146,9 +146,9 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v228';   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
+var APP_VERSION = 'v229';   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-25';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '02:13';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '09:26';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -25785,6 +25785,82 @@ function posAnAlignV227_(w, currentRows, priorRows) {
   };
 }
 
+// ===== v229（Todd 2026-12-25 09:24 CST 電話）：分析頁「日」模式「去年」對比，去年對應日休店時往前退到最近有營業的一天 =====
+//   全店每年 12-25 聖誕節公休：先判定為公休（reason: 'holiday_closed'），再往前找有營業的日子。
+//   其他日期：沒有資料列，或所有資料列 net_sales <= 0 且訂單數 <= 0，視為休店（reason: 'closed_day'）。
+//   最多往前 maxLookbackDays（預設 3）天；4 天都沒有營業資料時不退，維持原日期與空資料（前端顯示「待補」），不估算。
+var WWD_ANNUAL_CLOSED_MMDD = { '12-25': '聖誕節公休' };
+var POS_PRIOR_LOOKBACK_DAYS_V229 = 3;
+
+function posPriorHolidayNameV229_(ymd) {
+  var mmdd = String(ymd || '').slice(5, 10);
+  return Object.prototype.hasOwnProperty.call(WWD_ANNUAL_CLOSED_MMDD, mmdd) ? WWD_ANNUAL_CLOSED_MMDD[mmdd] : '';
+}
+
+/** v229：storeId 可比對 store_code（plano_1505）或 storeId（plano）；空值／ALL／all 代表全部店。 */
+function posPriorStoreMatchV229_(row, storeId) {
+  var s = String(storeId || '').trim();
+  if (!s || s.toUpperCase() === 'ALL') return true;
+  var sl = s.toLowerCase();
+  var code = String((row && row.store_code) || '').trim().toLowerCase();
+  var sid = String((row && row.storeId) || '').trim().toLowerCase();
+  if (!sid && code) { try { sid = String(posLsStoreIdV214_(code) || '').toLowerCase(); } catch (e) { sid = ''; } }
+  return code === sl || sid === sl;
+}
+
+function posPriorRowOpenV229_(row) {
+  if (!row) return false;
+  var ns = Number(row.net_sales);
+  var oc = (row.order_count !== undefined && row.order_count !== null) ? Number(row.order_count) : Number(row.num_orders);
+  return (isFinite(ns) && ns > 0) || (isFinite(oc) && oc > 0);
+}
+
+function posPriorDayOpenV229_(rows, ymd, storeId) {
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    if (!r || String(r.business_date || '').slice(0, 10) !== ymd) continue;
+    if (!posPriorStoreMatchV229_(r, storeId)) continue;
+    if (posPriorRowOpenV229_(r)) return true;
+  }
+  return false;
+}
+
+/**
+ * v229：找出去年對比日實際要用的營業日。
+ * 回傳 { target_date, resolved_date, days_back, fallback: null | { original_date, resolved_date, reason, days_back, holiday_name? }, no_open_day }
+ */
+function resolvePosPriorOpenDayV229_(priorRows, targetYmd, storeId, maxLookbackDays) {
+  var rows = Array.isArray(priorRows) ? priorRows : [];
+  var target = String(targetYmd || '').slice(0, 10);
+  var maxLb = (maxLookbackDays === undefined || maxLookbackDays === null || maxLookbackDays === '') ? POS_PRIOR_LOOKBACK_DAYS_V229 : Number(maxLookbackDays);
+  if (!isFinite(maxLb) || maxLb < 0) maxLb = POS_PRIOR_LOOKBACK_DAYS_V229;
+  maxLb = Math.floor(maxLb);
+  var none = { target_date: target, resolved_date: target, days_back: 0, fallback: null, no_open_day: false };
+  if (!posLsValidDateV214_(target)) return none;
+  var hol = posPriorHolidayNameV229_(target);
+  if (!hol && posPriorDayOpenV229_(rows, target, storeId)) return none;
+  for (var k = 1; k <= maxLb; k++) {
+    var cand = posAnAddDaysV226_(target, -k);
+    if (posPriorHolidayNameV229_(cand)) continue;   // 往前遇到的年度公休日也跳過
+    if (posPriorDayOpenV229_(rows, cand, storeId)) {
+      var fb = { original_date: target, resolved_date: cand, reason: hol ? 'holiday_closed' : 'closed_day', days_back: k };
+      if (hol) fb.holiday_name = hol;
+      return { target_date: target, resolved_date: cand, days_back: k, fallback: fb, no_open_day: false };
+    }
+  }
+  none.no_open_day = true;
+  return none;
+}
+
+/** v229：對比期標籤，例：去年前一日 2025-12-24（三）／去年前 2 日 2025-12-23（二）。 */
+function posPriorFallbackLabelV229_(resolvedYmd, daysBack) {
+  var iw = posAnIsoWeekOfYmdV228_(resolvedYmd);
+  var wd = iw ? (['', '一', '二', '三', '四', '五', '六', '日'][iw.isoDow] || '') : '';
+  var pre = (daysBack === 1) ? '去年前一日' : ('去年前 ' + daysBack + ' 日');
+  return pre + ' ' + resolvedYmd + '（' + wd + '）';
+}
+// ===== end v229 helpers =====
+
 /** 餐館營收資訊「分析」v226：依日／週／月讀取當期與對比期資料（單店／全部皆適用）。 */
 function getPosAnalyticsV226(token, opt) {
   try {
@@ -25816,7 +25892,9 @@ function getPosAnalyticsV226(token, opt) {
       if (Array.isArray(rCur.body.rows)) rawRows = rawRows.concat(rCur.body.rows);
       if (Array.isArray(rCur.body.available_dates)) availDatesRaw = availDatesRaw.concat(rCur.body.available_dates);
       try {
-        var rPri = loginMacCall_('/pos/live_sales', { start_date: w.prior.start, end_date: w.prior.end });
+        // v229：日模式「去年」對比多讀前 3 天（共 4 天），供休店時往前找營業日；仍只 1 次呼叫
+        var priFetchStartV229 = (w.mode === 'day' && w.compare_mode === 'yoy') ? posAnAddDaysV226_(w.prior.start, -POS_PRIOR_LOOKBACK_DAYS_V229) : w.prior.start;
+        var rPri = loginMacCall_('/pos/live_sales', { start_date: priFetchStartV229, end_date: w.prior.end });
         if (rPri && rPri.ok && rPri.body) {
           if (Array.isArray(rPri.body.rows)) rawRows = rawRows.concat(rPri.body.rows);
           if (Array.isArray(rPri.body.available_dates)) availDatesRaw = availDatesRaw.concat(rPri.body.available_dates);
@@ -25838,6 +25916,9 @@ function getPosAnalyticsV226(token, opt) {
     try { bound = dcReqTest_() ? '' : v158BoundStoreId_(session); } catch (eB) { bound = ''; }
 
     var rows = [], currentRows = [], priorRows = [];
+    var lookbackRowsV229 = [], lookbackStartV229 = '';
+    var dayYoyV229 = (w.mode === 'day' && w.compare_mode === 'yoy');
+    if (dayYoyV229) lookbackStartV229 = posAnAddDaysV226_(w.prior.start, -POS_PRIOR_LOOKBACK_DAYS_V229);
     var storeMap = {}, storeCodes = POS_LS_DEFAULT_STORES_V214.slice();
     rawRows.forEach(function (x) {
       if (!x || typeof x !== 'object') return;
@@ -25847,6 +25928,7 @@ function getPosAnalyticsV226(token, opt) {
       rows.push(row);
       if (row.business_date >= w.current.start && row.business_date <= w.current.end) currentRows.push(row);
       if (row.business_date >= w.prior.start && row.business_date <= w.prior.end) priorRows.push(row);
+      if (dayYoyV229 && row.business_date >= lookbackStartV229 && row.business_date <= w.prior.end) lookbackRowsV229.push(row);
       if (!storeMap[row.store_code]) storeMap[row.store_code] = { store_code: row.store_code, store: row.store, storeId: row.storeId };
       if (storeCodes.indexOf(row.store_code) < 0) storeCodes.push(row.store_code);
     });
@@ -25857,6 +25939,34 @@ function getPosAnalyticsV226(token, opt) {
     rows.sort(sortFn);
     currentRows.sort(sortFn);
     priorRows.sort(sortFn);
+    lookbackRowsV229.sort(sortFn);
+
+    // v229：日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時往前退到最近有營業的一天
+    var priorFallbackV229 = null, priorTargetV229 = '', priorLookbackV229 = null;
+    if (dayYoyV229) {
+      priorTargetV229 = w.prior.start;
+      var scopeV229 = String((opt && typeof opt === 'object' && opt.store) || '').trim();
+      if (bound) scopeV229 = bound;
+      if (!scopeV229) scopeV229 = 'ALL';
+      var rv229 = resolvePosPriorOpenDayV229_(lookbackRowsV229, priorTargetV229, scopeV229, POS_PRIOR_LOOKBACK_DAYS_V229);
+      if (rv229.fallback) {
+        priorFallbackV229 = rv229.fallback;
+        priorFallbackV229.store_scope = scopeV229;
+        w.prior.start = rv229.resolved_date;
+        w.prior.end = rv229.resolved_date;
+        w.prior.label = posPriorFallbackLabelV229_(rv229.resolved_date, rv229.days_back);
+        priorRows = lookbackRowsV229.filter(function (r) { return r.business_date === rv229.resolved_date; });
+        rows = rows.filter(function (r) {
+          return (r.business_date >= w.current.start && r.business_date <= w.current.end) || r.business_date === rv229.resolved_date;
+        });
+      }
+      priorLookbackV229 = { start: lookbackStartV229, end: priorTargetV229, rows: lookbackRowsV229, hourly: {} };
+      // rows 只保留當期與（退回後的）對比日，和 v228 一樣不含往前多讀的日子
+      rows = rows.filter(function (r) {
+        return (r.business_date >= w.current.start && r.business_date <= w.current.end) ||
+          (r.business_date >= w.prior.start && r.business_date <= w.prior.end);
+      });
+    }
 
     var stores = [];
     storeCodes.forEach(function (c) {
@@ -25879,11 +25989,20 @@ function getPosAnalyticsV226(token, opt) {
         var prevSnap = posSnapLastWeekV224_(w.prior.start, bound);
         hourly = {
           current_date: w.current.start,
-          prior_date: w.prior.start,
+          prior_date: w.prior.start,   // v229：已是退回後的營業日
           current: curSnap.rows || [],
           prior: prevSnap.rows || [],
           ok: !!(curSnap.ok || prevSnap.ok)
         };
+        if (priorLookbackV229) {
+          // v229：附上前 3 天的每小時快照，讓前端切換單店時也能對齊該店退回的營業日
+          priorLookbackV229.hourly[w.prior.start] = prevSnap.rows || [];
+          for (var hb = 0; hb <= POS_PRIOR_LOOKBACK_DAYS_V229; hb++) {
+            var hd = posAnAddDaysV226_(priorTargetV229, -hb);
+            if (priorLookbackV229.hourly[hd]) continue;
+            try { priorLookbackV229.hourly[hd] = posSnapLastWeekV224_(hd, bound).rows || []; } catch (eHL) { priorLookbackV229.hourly[hd] = []; }
+          }
+        }
       } catch (eH) {
         hourly = { current_date: w.current.start, prior_date: w.prior.start, current: [], prior: [], ok: false };
       }
@@ -25905,6 +26024,9 @@ function getPosAnalyticsV226(token, opt) {
       available_dates: dates,
       hourly: hourly,
       storeLocked: !!bound,
+      prior_target_date: dayYoyV229 ? priorTargetV229 : null,
+      prior_fallback: priorFallbackV229,
+      prior_lookback: priorLookbackV229,
       version: APP_VERSION
     };
   } catch (err) {

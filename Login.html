@@ -2570,7 +2570,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v228 · 2026-12-25 02:13 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v229 · 2026-12-25 09:26 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2620,7 +2620,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v228 · 2026-12-25 02:13 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v229 · 2026-12-25 09:26 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -18133,7 +18133,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v228';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v229';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -35378,12 +35378,91 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     return h;
   }
 
+  // ---------- v229：日模式「去年」對比，去年對應日休店（含每年 12-25 聖誕節公休）時改比前一個營業日 ----------
+  var WWD_ANNUAL_CLOSED_MMDD_V229 = { '12-25': '聖誕節公休' };
+  function anRowOpenV229_(r){
+    var ns = Number(r && r.net_sales);
+    var ocRaw = (r && r.order_count !== undefined && r.order_count !== null) ? r.order_count : (r ? r.num_orders : null);
+    var oc = Number(ocRaw);
+    return (isFinite(ns) && ns > 0) || (isFinite(oc) && oc > 0);
+  }
+  function anDayOpenV229_(rows, ymd, storeCode){
+    return (rows || []).some(function(r){
+      if (!r || String(r.business_date || '').slice(0, 10) !== ymd) return false;
+      if (storeCode && storeCode !== 'all' && r.store_code !== storeCode) return false;
+      return anRowOpenV229_(r);
+    });
+  }
+  function anResolvePriorV229_(rows, target, storeCode){
+    var hol = WWD_ANNUAL_CLOSED_MMDD_V229[String(target).slice(5, 10)] || '';
+    if (!hol && anDayOpenV229_(rows, target, storeCode)) return null;
+    for (var k = 1; k <= 3; k++) {
+      var cand = addDays_(target, -k);
+      if (WWD_ANNUAL_CLOSED_MMDD_V229[String(cand).slice(5, 10)]) continue;
+      if (anDayOpenV229_(rows, cand, storeCode)) {
+        var fb = { original_date: target, resolved_date: cand, reason: hol ? 'holiday_closed' : 'closed_day', days_back: k };
+        if (hol) fb.holiday_name = hol;
+        return fb;
+      }
+    }
+    return null;
+  }
+  function anFallbackNoteV229_(fb){
+    if (!fb || !fb.original_date || !fb.resolved_date) return '';
+    var why = fb.holiday_name ? fb.holiday_name : '休店';
+    var back = (fb.days_back && fb.days_back > 1) ? ('前 ' + fb.days_back + ' 天') : '前一天';
+    return '原 ' + fb.original_date + ' ' + why + '，改比' + back + ' ' + fb.resolved_date + '（' + WD_NAMES[dow_(fb.resolved_date)] + '）';
+  }
+  // 依目前選的店別，從後端附上的往前 3 天資料決定實際對比日；回傳調整後的 res（不改動快取原物件）
+  function anApplyFallbackV229_(res){
+    if (!res || !res.window || res.window.mode !== 'day' || res.window.compare_mode !== 'yoy') return res;
+    var lb = res.prior_lookback;
+    if (!lb || !Array.isArray(lb.rows)) return res;   // 舊後端：維持原樣
+    var target = res.prior_target_date || lb.end;
+    if (!target) return res;
+    var scope = AN226.store === 'all' ? '' : AN226.store;
+    var fb = anResolvePriorV229_(lb.rows, target, scope);
+    var resolved = fb ? fb.resolved_date : target;
+    var w2 = JSON.parse(JSON.stringify(res.window));
+    w2.prior.start = resolved;
+    w2.prior.end = resolved;
+    if (fb) {
+      var pre = fb.days_back === 1 ? '去年前一日' : ('去年前 ' + fb.days_back + ' 日');
+      w2.prior.label = pre + ' ' + resolved + '（' + WD_NAMES[dow_(resolved)] + '）';
+    } else {
+      delete w2.prior.label;
+    }
+    var pri = lb.rows.filter(function(r){ return String(r.business_date || '').slice(0, 10) === resolved; });
+    var out = {};
+    Object.keys(res).forEach(function(k){ out[k] = res[k]; });
+    out.window = w2;
+    out.prior_rows = pri;
+    out.prior_fallback = fb;
+    if (res.hourly) {
+      var h2 = {};
+      Object.keys(res.hourly).forEach(function(k){ h2[k] = res.hourly[k]; });
+      h2.prior_date = resolved;
+      if (lb.hourly && Array.isArray(lb.hourly[resolved])) h2.prior = lb.hourly[resolved];
+      else if (resolved !== (res.hourly.prior_date || '')) h2.prior = [];
+      out.hourly = h2;
+    }
+    if (res.aligned) {
+      var a2 = {};
+      Object.keys(res.aligned).forEach(function(k){ a2[k] = res.aligned[k]; });
+      a2.prior = { start: resolved, end: resolved };
+      a2.aligned_prior_rows = pri.slice();
+      out.aligned = a2;
+    }
+    return out;
+  }
+
   // ---------- 主繪製 ----------
   function renderAnalyticsV226_(){
     var box = document.getElementById('wwd-an-body');
     var res = AN226.data;
     if (!box || !res) return;
     syncControls_();
+    res = anApplyFallbackV229_(res);   // v229
     var w = res.window || computeWindow_();
     var stores = (res.stores && res.stores.length) ? res.stores : [{ store_code: 'plano_1505', store: 'Plano 1505' }, { store_code: 'lewisville_2505', store: 'Lewisville 2505' }];
     syncStoreSelect_(stores, !!res.storeLocked);
@@ -35415,6 +35494,26 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         per.textContent = isAll
           ? ('全部兩店對比 · ' + dLab + '｜Plano 1505 vs Lewisville 2505（對比' + priDayLbl + ' ' + (isYoY ? w.prior.start : shortD_(w.prior.start)) + '）')
           : (storeName + ' · ' + dLab + ' vs ' + priDayLbl + ' ' + pLab);
+        var fbNote229 = anFallbackNoteV229_(res.prior_fallback);
+        if (fbNote229) {
+          // 日期不在連字號處斷行
+          per.appendChild(document.createTextNode('｜'));
+          var fbSpan229 = document.createElement('span');
+          fbSpan229.className = 'wwd-an229-fbnote';
+          fbNote229.split(/(\d{4}-\d{2}-\d{2})/).forEach(function(part, i){
+            if (!part) return;
+            if (i % 2 === 1) {
+              var ds = document.createElement('span');
+              ds.style.whiteSpace = 'nowrap';
+              ds.textContent = part;
+              fbSpan229.appendChild(ds);
+            } else {
+              fbSpan229.appendChild(document.createTextNode(part));
+            }
+          });
+          per.appendChild(fbSpan229);
+        }
+        per.setAttribute('data-an-prior-fallback', fbNote229 ? '1' : '0');
       } else if (w.mode === 'week') {
         if (al.partial) {
           var wkPart = shortD_(al.curStart) + '–' + shortD_(al.curEnd) + ' vs ' + priWkTag + ' ' + (isYoY ? (al.priStart + '–' + shortD_(al.priEnd)) : (shortD_(al.priStart) + '–' + shortD_(al.priEnd))) + '（同 ' + al.days + ' 天）';
