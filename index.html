@@ -10,7 +10,7 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v227">
+<meta name="wwd-standalone" content="v228">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
@@ -2585,7 +2585,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v227 · 2026-12-25 01:14 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v228 · 2026-12-25 02:13 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2635,7 +2635,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v227 · 2026-12-25 01:14 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v228 · 2026-12-25 02:13 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -18148,7 +18148,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v227';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v228';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -32189,6 +32189,11 @@ function wwdV211AttachGeo_(method, args){
       <div class="wwd-rev-controls wwd-snap-controls">
         <span class="wwd-snap-today" id="wwd-snap-today">今日</span>
         <span class="wwd-snap-latest" id="wwd-snap-latest"></span>
+        <div class="wwd-snap-cmp-seg" id="wwd-snap-cmp-seg" role="tablist" aria-label="對比基準">
+          <button type="button" role="tab" data-snap-cmp="week" aria-selected="true">上週</button>
+          <button type="button" role="tab" data-snap-cmp="month" aria-selected="false">上月</button>
+          <button type="button" role="tab" data-snap-cmp="year" aria-selected="false">去年</button>
+        </div>
         <button type="button" class="pbtn" id="wwd-snap-refresh">重新整理</button>
       </div>
       <p class="wwd-rev-msg" id="wwd-snap-msg" role="status" hidden></p>
@@ -32216,16 +32221,22 @@ function wwdV211AttachGeo_(method, args){
           </div>
         </div>
         <div class="wwd-an226-row2">
-          <button type="button" class="wwd-an226-step" id="wwd-an-prev" aria-label="上一個期間">◀</button>
-          <div class="wwd-an226-picker-wrap">
-            <input type="date" id="wwd-an-date" class="wwd-an226-picker" aria-label="選擇日期">
-            <div id="wwd-an-week-wrap" class="wwd-an226-week-wrap" hidden>
-              <input type="date" id="wwd-an-week-date" class="wwd-an226-picker" aria-label="選擇週期日期">
-              <span id="wwd-an-week-label" class="wwd-an226-week-badge"></span>
+          <div class="wwd-an228-nav" id="wwd-an-nav">
+            <button type="button" class="wwd-an226-step" id="wwd-an-prev" aria-label="上一個期間">◀</button>
+            <div class="wwd-an226-picker-wrap">
+              <input type="date" id="wwd-an-date" class="wwd-an226-picker" aria-label="選擇日期">
+              <div id="wwd-an-week-wrap" class="wwd-an226-week-wrap" hidden>
+                <input type="date" id="wwd-an-week-date" class="wwd-an226-picker" aria-label="選擇週期日期">
+                <span id="wwd-an-week-label" class="wwd-an226-week-badge"></span>
+              </div>
+              <input type="month" id="wwd-an-month" class="wwd-an226-picker" aria-label="選擇月份" hidden>
             </div>
-            <input type="month" id="wwd-an-month" class="wwd-an226-picker" aria-label="選擇月份" hidden>
+            <button type="button" class="wwd-an226-step" id="wwd-an-next" aria-label="下一個期間">▶</button>
           </div>
-          <button type="button" class="wwd-an226-step" id="wwd-an-next" aria-label="下一個期間">▶</button>
+          <div class="wwd-an226-seg wwd-an228-cmp-seg" id="wwd-an-cmp-seg" role="tablist" aria-label="對比基準">
+            <button type="button" role="tab" data-an-cmp="prior" aria-selected="true">上週</button>
+            <button type="button" role="tab" data-an-cmp="yoy" aria-selected="false">去年</button>
+          </div>
         </div>
         <p class="wwd-an-period wwd-an226-sub" id="wwd-an-period"></p>
       </div>
@@ -33877,9 +33888,10 @@ function rev220Msg_(t){ var m = document.getElementById('wwd-snap-msg'); if (!m)
 function rev220Load_(quiet){
   if (quiet && REV220.inFlight) return;
   var seq = ++REV220.seq;
+  var cm = REV220.compareMode || 'week';
   REV220.inFlight = true;
   if (!quiet) rev220Msg_('載入中…');
-  runServer_('getPosLiveSnapshotsV220', [wwdToken], function(res){
+  runServer_('getPosLiveSnapshotsV220', [wwdToken, { compare_mode: cm }], function(res){
     if (seq !== REV220.seq) return;
     REV220.inFlight = false; REV220.lastFetchAt = Date.now();
     if (!res || res.ok !== true) {
@@ -33887,7 +33899,7 @@ function rev220Load_(quiet){
       rev220Msg_((res && (res.message || res.error)) || '讀取營收快照失敗');
       return;
     }
-    var snap = JSON.stringify([res.business_date, res.rows]);
+    var snap = JSON.stringify([res.business_date, res.compare_mode || cm, res.compare_date || res.last_week_date || '', res.rows, res.compare_rows || res.last_week_rows || []]);
     if (quiet && snap === REV220.snap && REV220.data) return;
     rev220Msg_('');
     REV220.snap = snap; REV220.data = res;
@@ -34382,6 +34394,9 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 #wwd-revenue-screen .wwd-snap-tbl td.lw.miss{color:#B26A00}
 #wwd-revenue-screen .wwd-snap-tbl td.d-up{color:#15803D}
 #wwd-revenue-screen .wwd-snap-tbl td.d-down{color:#C2410C}
+#wwd-revenue-screen .wwd-snap-cmp-seg{display:inline-flex;align-items:center;background:#eef3f8;border:1px solid #d5dee8;border-radius:10px;padding:2px;gap:2px;flex:0 0 auto}
+#wwd-revenue-screen .wwd-snap-cmp-seg button{border:0;background:transparent;color:#3e4c59;font:inherit;font-size:12.5px;font-weight:700;min-width:40px;min-height:28px;padding:3px 8px;border-radius:8px;cursor:pointer;white-space:nowrap}
+#wwd-revenue-screen .wwd-snap-cmp-seg button[aria-selected="true"]{background:#1f4e79;color:#fff;box-shadow:0 1px 2px rgba(31,78,121,.22)}
 /* ---- end v224 ---- */
 </style>
 <script id="wwd-v224-script">
@@ -34393,19 +34408,63 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 (function(){
   var LW_BAR = '#64748B', LW_LINE = '#475569';
   function md_(ymd){ var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || '')); return m ? (m[2] + '/' + m[3]) : ''; }
-  function minus7_(ymd){
+  function shiftDays_(ymd, n){
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || '')); if (!m) return '';
-    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] - 7)), p = function(x){ return (x < 10 ? '0' : '') + x; };
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + n)), p = function(x){ return (x < 10 ? '0' : '') + x; };
     return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate());
+  }
+  function isoWeekOf_(ymd){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || '')); if (!m) return null;
+    var y = +m[1], mo = +m[2], day = +m[3];
+    var d = new Date(Date.UTC(y, mo - 1, day)), isoDow = d.getUTCDay() || 7;
+    var th = new Date(Date.UTC(y, mo - 1, day + (4 - isoDow)));
+    var isoYear = th.getUTCFullYear(), jan1 = new Date(Date.UTC(isoYear, 0, 1));
+    return { isoYear: isoYear, isoWeek: Math.ceil((((th - jan1) / 86400000) + 1) / 7), isoDow: isoDow };
+  }
+  function isoPriorYearDay_(ymd){
+    var iw = isoWeekOf_(ymd); if (!iw) return '';
+    var py = iw.isoYear - 1, maxW = (isoWeekOf_(py + '-12-28') || { isoWeek: 52 }).isoWeek;
+    var w = Math.max(1, Math.min(maxW, iw.isoWeek));
+    var jan4 = new Date(Date.UTC(py, 0, 4)), jan4Dow = jan4.getUTCDay() || 7;
+    var t = new Date(Date.UTC(py, 0, 4 - (jan4Dow - 1) + (w - 1) * 7 + (iw.isoDow - 1)));
+    var p = function(x){ return (x < 10 ? '0' : '') + x; };
+    return t.getUTCFullYear() + '-' + p(t.getUTCMonth() + 1) + '-' + p(t.getUTCDate());
+  }
+  function cmpMeta_(){
+    var res = REV220.data || {};
+    var cm = res.compare_mode || REV220.compareMode || 'week';
+    if (cm === 'month') return { mode: 'month', short: '上月', full: '上月同星期', col: '上月同小時', delta: '較上月', cum: '上月累計' };
+    if (cm === 'year') {
+      var bd = res.business_date || rev214TodayCst_();
+      var iw = isoWeekOf_(bd);
+      var wdn = ['', '一', '二', '三', '四', '五', '六', '日'];
+      var fullLbl = res.compare_label || ('去年同週' + (iw ? (wdn[iw.isoDow] || '') : ''));
+      return { mode: 'year', short: '去年', full: fullLbl, col: '去年同小時', delta: '較去年', cum: '去年累計' };
+    }
+    return { mode: 'week', short: '上週', full: '上週同日', col: '上週同小時', delta: '較上週', cum: '上週累計' };
   }
   function lwDate_(){
     var res = REV220.data || {};
-    return res.last_week_date || minus7_(res.business_date || rev214TodayCst_());
+    if (res.compare_date) return res.compare_date;
+    if (res.last_week_date) return res.last_week_date;
+    var bd = res.business_date || rev214TodayCst_();
+    var cm = REV220.compareMode || 'week';
+    if (cm === 'month') return shiftDays_(bd, -28);
+    if (cm === 'year') return isoPriorYearDay_(bd);
+    return shiftDays_(bd, -7);
   }
   function lwRowsFor_(code){
     var res = REV220.data || {};
-    var all = Array.isArray(res.last_week_rows) ? res.last_week_rows : (Array.isArray(res.last_week_snapshots) ? res.last_week_snapshots : []);
+    var all = Array.isArray(res.compare_rows) ? res.compare_rows : (Array.isArray(res.last_week_rows) ? res.last_week_rows : (Array.isArray(res.last_week_snapshots) ? res.last_week_snapshots : []));
     return all.filter(function(r){ return r && r.store_code === code; });
+  }
+  function syncSnapCmpSeg_(){
+    var seg = document.getElementById('wwd-snap-cmp-seg');
+    if (!seg) return;
+    var cur = REV220.compareMode || 'week';
+    Array.prototype.forEach.call(seg.querySelectorAll('[data-snap-cmp]'), function(b){
+      b.setAttribute('aria-selected', b.getAttribute('data-snap-cmp') === cur ? 'true' : 'false');
+    });
   }
   function hms_(ts){ var m = String(ts || '').match(/[ T](\d{2}:\d{2}(?::\d{2})?)/); return m ? m[1] : ''; }
   /** 該小時長條總高度（與堆疊柱相同：NULL、負增量當 0） */
@@ -34456,7 +34515,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     var bw = Math.min(18, (slot * 0.78 - gap) / 2);
     var yL = function(v){ return T + ph - (v / leftMax) * ph; };
     var yR = function(v){ return T + ph - (v / rightMax) * ph; };
-    var g = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="每小時營收快照圖（含上週同日對比）" data-snap-hours="' + n + '" data-snap-compare="1" data-snap-leftmax="' + leftMax + '" data-snap-rightmax="' + rightMax + '">';
+    var metaC = cmpMeta_();
+    var g = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="每小時營收快照圖（含' + rev220Esc_(metaC.full) + '對比）" data-snap-hours="' + n + '" data-snap-compare="1" data-snap-cmp-mode="' + rev220Esc_(metaC.mode) + '" data-snap-leftmax="' + leftMax + '" data-snap-rightmax="' + rightMax + '">';
     for (var t = 0; t <= 4; t++) {
       var yy = T + ph - ph * t / 4;
       g += '<line x1="' + Lm + '" x2="' + (W - Rm) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="#E5E5EA" stroke-width="1"/>';
@@ -34504,7 +34564,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   rev220LegendHtml_ = function(H){
     var base = origLegend(H);
     if (!H || !H.lw224) return base;
-    var extra = '<span data-snap-legend="lwbar"><i class="lwbar"></i>上週同日（每小時）</span><span data-snap-legend="lwcum"><i class="ln lwdash"></i>上週累計</span>';
+    var metaL = cmpMeta_();
+    var extra = '<span data-snap-legend="lwbar"><i class="lwbar"></i>' + rev220Esc_(metaL.full) + '（每小時）</span><span data-snap-legend="lwcum"><i class="ln lwdash"></i>' + rev220Esc_(metaL.cum) + '</span>';
     return base.replace(/<\/div>$/, extra + '</div>');
   };
 
@@ -34518,7 +34579,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     var doc = document.createElement('div'); doc.innerHTML = base;
     var tbl = doc.querySelector('table');
     var hr = tbl.querySelector('thead tr');
-    hr.insertAdjacentHTML('beforeend', '<th class="lw" data-snap-col="lw">上週同小時</th><th class="lw" data-snap-col="dlw">較上週</th>');
+    var metaT = cmpMeta_();
+    hr.insertAdjacentHTML('beforeend', '<th class="lw" data-snap-col="lw">' + rev220Esc_(metaT.col) + '</th><th class="lw" data-snap-col="dlw">' + rev220Esc_(metaT.delta) + '</th>');
     var tb = tbl.querySelector('tbody');
     var oldRows = {}; Array.prototype.forEach.call(tb.querySelectorAll('tr'), function(tr){ oldRows[tr.getAttribute('data-snap-row')] = tr; });
     var ncol = hr.children.length - 3;
@@ -34559,17 +34621,19 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   }
 
   rev220CardHtml_ = function(st, rows, W){
+    syncSnapCmpSeg_();
+    var meta = cmpMeta_();
     var lwRows = lwRowsFor_(st.store_code);
     var L = lwRows.length ? rev220Hourly_(lwRows) : null;
     var lwHas = !!(L && L.latest);
     var lwm = md_(lwDate_());
     if (!lwHas) {
       var html0 = origCard(st, rows, W);
-      var note = '<p class="wwd-snap-lw is-none" data-snap-lw="none"><i class="sw"></i>上週同日（' + rev220Esc_(lwm) + '）尚無快照資料（待補）</p>';
+      var note = '<p class="wwd-snap-lw is-none" data-snap-lw="none" data-snap-cmp-mode="' + rev220Esc_(meta.mode) + '"><i class="sw"></i>' + rev220Esc_(meta.full) + '（' + rev220Esc_(lwm) + '）尚無快照資料（待補）</p>';
       // 放在門市標題之後
       return html0.replace('</div>', '</div>' + note);
     }
-    // 有上週資料：暫時包住原函式所用的繪圖函式，讓它們讀到上週資料
+    // 有對比資料：暫時包住原函式所用的繪圖函式，讓它們讀到對比資料
     var H = rev220Hourly_(rows);
     if (!H.latest) return origCard(st, rows, W);
     H.lw224 = L;
@@ -34583,10 +34647,10 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     var same = lwSameTime_(lwRows, H.latest.captured_at_ct);
     var tCum = rev220Num_(H.latest.net_sales), lCum = same ? rev220Num_(same.net_sales) : null;
     var pill;
-    if (lCum === null) pill = '<p class="wwd-snap-lw is-none" data-snap-lw="nosame"><i class="sw"></i>上週 ' + rev220Esc_(lwm) + ' 同時段尚無快照資料（待補）</p>';
+    if (lCum === null) pill = '<p class="wwd-snap-lw is-none" data-snap-lw="nosame" data-snap-cmp-mode="' + rev220Esc_(meta.mode) + '"><i class="sw"></i>' + rev220Esc_(meta.short) + ' ' + rev220Esc_(lwm) + ' 同時段尚無快照資料（待補）</p>';
     else {
       var p = pct_(tCum, lCum);
-      pill = '<p class="wwd-snap-lw" data-snap-lw="cmp" data-snap-lw-cum="' + lCum + '"><i class="sw"></i>上週 ' + rev220Esc_(lwm) + ' 同時段 <b>' + rev220Esc_(rev220Money_(lCum)) + '</b>' +
+      pill = '<p class="wwd-snap-lw" data-snap-lw="cmp" data-snap-cmp-mode="' + rev220Esc_(meta.mode) + '" data-snap-lw-cum="' + lCum + '"><i class="sw"></i>' + rev220Esc_(meta.short) + ' ' + rev220Esc_(lwm) + ' 同時段 <b>' + rev220Esc_(rev220Money_(lCum)) + '</b>' +
         (p === null ? '' : '（<span class="' + (p > 0 ? 'up' : (p < 0 ? 'down' : '')) + '">' + pctTxt_(p) + '</span>）') + '</p>';
     }
     html = html.replace('</div>', '</div>' + pill);
@@ -34596,7 +34660,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       var y = byHour_(L)[x.h];
       tip[x.h] = { t: x.has ? hourTotal_(x) : null, th: x.has, tc: x.has ? x.cum : null, l: y && y.has ? hourTotal_(y) : null, lh: !!(y && y.has), lc: y && y.has ? y.cum : null };
     });
-    html = html.replace('<div class="wwd-snap-chart">', '<div class="wwd-snap-chart" data-snap-tipdata="' + rev220Esc_(JSON.stringify({ lw: lwm, tip: tip })) + '">');
+    html = html.replace('<div class="wwd-snap-chart">', '<div class="wwd-snap-chart" data-snap-tipdata="' + rev220Esc_(JSON.stringify({ lw: lwm, short: meta.short, tip: tip })) + '">');
     return html;
   };
 
@@ -34610,7 +34674,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     var f = function(v, has){ return !has ? '—' : (v === null || v === undefined ? '待補' : rev220Money_(v)); };
     var lab = (Number(h) < 10 ? '0' : '') + h + ':00';
     tip.innerHTML = '<b>' + lab + '</b><br>今日 ' + rev220Esc_(f(d.t, d.th)) + '｜累計 ' + rev220Esc_(f(d.tc, d.th)) +
-      '<br><span class="lw">上週 ' + rev220Esc_(data.lw) + ' ' + rev220Esc_(f(d.l, d.lh)) + '｜累計 ' + rev220Esc_(f(d.lc, d.lh)) + '</span>';
+      '<br><span class="lw">' + rev220Esc_(data.short || '上週') + ' ' + rev220Esc_(data.lw) + ' ' + rev220Esc_(f(d.l, d.lh)) + '｜累計 ' + rev220Esc_(f(d.lc, d.lh)) + '</span>';
     tip.hidden = false;
     var svg = chart.querySelector('svg'), sr = svg.getBoundingClientRect(), hr = hit.getBoundingClientRect(), cr = chart.getBoundingClientRect();
     var cx = hr.left + hr.width / 2 - cr.left;
@@ -34620,6 +34684,20 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     hit.setAttribute('data-snap-hit-on', '1');
   }
   function bindTip_(){
+    var seg = document.getElementById('wwd-snap-cmp-seg');
+    if (seg && !seg.dataset.bound228) {
+      seg.dataset.bound228 = '1';
+      seg.addEventListener('click', function(ev){
+        var b = ev.target && ev.target.closest ? ev.target.closest('[data-snap-cmp]') : null;
+        if (!b) return;
+        var cm = b.getAttribute('data-snap-cmp');
+        if (cm !== 'week' && cm !== 'month' && cm !== 'year') return;
+        if ((REV220.compareMode || 'week') === cm) return;
+        REV220.compareMode = cm;
+        syncSnapCmpSeg_();
+        rev220Load_(false);
+      });
+    }
     var list = document.getElementById('wwd-snap-list');
     if (!list || list.dataset.bound224) return;
     list.dataset.bound224 = '1';
@@ -34642,15 +34720,19 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 #wwd-revenue-screen .wwd-an226-seg{display:inline-flex;align-items:center;background:#eef3f8;border:1px solid #d5dee8;border-radius:10px;padding:2px;gap:2px;flex:0 0 auto}
 #wwd-revenue-screen .wwd-an226-seg button{border:0;background:transparent;color:#3e4c59;font:inherit;font-size:14px;font-weight:700;min-width:40px;min-height:32px;padding:4px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
 #wwd-revenue-screen .wwd-an226-seg button[aria-selected="true"]{background:#1f4e79;color:#fff;box-shadow:0 1px 2px rgba(31,78,121,.22)}
-#wwd-revenue-screen .wwd-an226-row2{display:flex;align-items:center;gap:6px;margin-top:8px}
-#wwd-revenue-screen .wwd-an226-step{flex:0 0 auto;min-width:38px;min-height:36px;border:1px solid #b5c8da;border-radius:10px;background:#f7fafd;color:#1f4e79;font:inherit;font-size:15px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#wwd-revenue-screen .wwd-an226-row2{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;flex-wrap:nowrap}
+@media (min-width:600px){#wwd-revenue-screen .wwd-an226-row2{justify-content:flex-start;gap:10px}}
+#wwd-revenue-screen .wwd-an228-nav{display:inline-flex;align-items:center;gap:4px;flex:0 1 auto;min-width:0;max-width:236px}
+#wwd-revenue-screen .wwd-an226-step{flex:0 0 auto;min-width:30px;width:30px;min-height:34px;padding:0;border:1px solid #b5c8da;border-radius:9px;background:#f7fafd;color:#1f4e79;font:inherit;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 #wwd-revenue-screen .wwd-an226-step:active{background:#e4eef8}
-#wwd-revenue-screen .wwd-an226-picker-wrap{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px}
-#wwd-revenue-screen .wwd-an226-picker{width:100%;max-width:220px;min-height:36px;font:inherit;font-size:14px;font-weight:700;color:#1f2933;background:#fff;border:1px solid #b5c8da;border-radius:10px;padding:4px 10px;box-sizing:border-box;text-align:center}
-#wwd-revenue-screen .wwd-an226-week-wrap{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;width:100%}
+#wwd-revenue-screen .wwd-an226-picker-wrap{flex:0 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px}
+#wwd-revenue-screen .wwd-an226-picker{width:154px;max-width:100%;min-width:0;min-height:34px;font:inherit;font-size:13px;font-weight:700;color:#1f2933;background:#fff;border:1px solid #b5c8da;border-radius:9px;padding:3px 6px;box-sizing:border-box;text-align:center}
+#wwd-revenue-screen .wwd-an226-week-wrap{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;max-width:166px}
 #wwd-revenue-screen .wwd-an226-week-wrap[hidden]{display:none}
-#wwd-revenue-screen .wwd-an226-week-wrap .wwd-an226-picker{max-width:146px;font-size:13px;padding:4px 6px}
-#wwd-revenue-screen .wwd-an226-week-badge{font-size:12.5px;font-weight:700;color:#1f4e79;background:#eef5fc;border:1px solid #c7dbef;border-radius:8px;padding:5px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#wwd-revenue-screen .wwd-an226-week-wrap .wwd-an226-picker{width:128px;max-width:100%;font-size:12.5px;padding:3px 4px}
+#wwd-revenue-screen .wwd-an226-week-badge{font-size:11.5px;font-weight:700;color:#1f4e79;background:#eef5fc;border:1px solid #c7dbef;border-radius:7px;padding:3px 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#wwd-revenue-screen .wwd-an228-cmp-seg{flex:0 0 auto}
+#wwd-revenue-screen .wwd-an228-cmp-seg button{min-width:44px;min-height:30px;padding:3px 9px;font-size:12.5px}
 #wwd-revenue-screen .wwd-an226-sub{margin:8px 0 0;font-size:12.5px;font-weight:600;color:#52606d;line-height:1.35;font-variant-numeric:tabular-nums}
 
 /* KPI 對比卡 */
@@ -34723,6 +34805,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
   var AN226 = {
     mode: 'day',          // 'day' | 'week' | 'month'
+    compareMode: 'prior', // 'prior' | 'yoy'
     store: 'all',         // 'all' | 'plano_1505' | 'lewisville_2505'
     date: '',             // YYYY-MM-DD (used for day & week)
     month: '',            // YYYY-MM (used for month)
@@ -34780,23 +34863,64 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     if (!/^\d{4}-\d{2}$/.test(AN226.month)) AN226.month = AN226.date.slice(0, 7);
   }
 
+  function isoWeekOfYmd_(ymd){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || '')); if (!m) return null;
+    var y = +m[1], mo = +m[2], day = +m[3];
+    var d = new Date(Date.UTC(y, mo - 1, day)), isoDow = d.getUTCDay() || 7;
+    var th = new Date(Date.UTC(y, mo - 1, day + (4 - isoDow)));
+    var isoYear = th.getUTCFullYear(), jan1 = new Date(Date.UTC(isoYear, 0, 1));
+    return { isoYear: isoYear, isoWeek: Math.ceil((((th - jan1) / 86400000) + 1) / 7), isoDow: isoDow };
+  }
+  function isoWeeksInYear_(isoYear){
+    var iw = isoWeekOfYmd_(isoYear + '-12-28');
+    return iw ? iw.isoWeek : 52;
+  }
+  function ymdFromIsoWeek_(isoYear, isoWeek, isoDow){
+    var maxW = isoWeeksInYear_(isoYear);
+    var w = Math.max(1, Math.min(maxW, Number(isoWeek) || 1));
+    var dow = Math.max(1, Math.min(7, Number(isoDow) || 1));
+    var jan4 = new Date(Date.UTC(isoYear, 0, 4)), jan4Dow = jan4.getUTCDay() || 7;
+    var target = new Date(Date.UTC(isoYear, 0, 4 - (jan4Dow - 1) + (w - 1) * 7 + (dow - 1)));
+    var p = function(x){ return (x < 10 ? '0' : '') + x; };
+    return target.getUTCFullYear() + '-' + p(target.getUTCMonth() + 1) + '-' + p(target.getUTCDate());
+  }
   function computeWindow_(){
     ensureDates_();
     var t = todayCst_();
+    var cm = AN226.compareMode === 'yoy' ? 'yoy' : 'prior';
+    var isoWd = ['', '一', '二', '三', '四', '五', '六', '日'];
     if (AN226.mode === 'day') {
       var d = AN226.date;
-      var p = addDays_(d, -7);
-      return { mode: 'day', today: t, current: { start: d, end: d }, prior: { start: p, end: p }, fetch_start: p, fetch_end: d, compare_label: '上週同日' };
+      var p, lbl;
+      if (cm === 'yoy') {
+        var iwD = isoWeekOfYmd_(d);
+        p = ymdFromIsoWeek_(iwD.isoYear - 1, iwD.isoWeek, iwD.isoDow);
+        lbl = '去年同週' + (isoWd[iwD.isoDow] || '');
+      } else {
+        p = addDays_(d, -7);
+        lbl = '上週同日';
+      }
+      return { mode: 'day', compare_mode: cm, today: t, current: { start: d, end: d }, prior: { start: p, end: p }, fetch_start: p, fetch_end: d, compare_label: lbl };
     }
     if (AN226.mode === 'week') {
       var cs = mondayOf_(AN226.date), ce = addDays_(cs, 6);
-      var ps = addDays_(cs, -7), pe = addDays_(cs, -1);
-      return { mode: 'week', today: t, current: { start: cs, end: ce }, prior: { start: ps, end: pe }, fetch_start: ps, fetch_end: ce, compare_label: '上週' };
+      var ps, pe, wlbl;
+      if (cm === 'yoy') {
+        var iwW = isoWeekOfYmd_(cs);
+        ps = ymdFromIsoWeek_(iwW.isoYear - 1, iwW.isoWeek, 1);
+        pe = addDays_(ps, 6);
+        wlbl = '去年同週';
+      } else {
+        ps = addDays_(cs, -7); pe = addDays_(cs, -1);
+        wlbl = '上週';
+      }
+      return { mode: 'week', compare_mode: cm, today: t, current: { start: cs, end: ce }, prior: { start: ps, end: pe }, fetch_start: ps, fetch_end: ce, compare_label: wlbl };
     }
-    var ym = AN226.month, pym = prevMonth_(ym);
+    var ym = AN226.month;
+    var pym = cm === 'yoy' ? ((Number(ym.slice(0, 4)) - 1) + '-' + ym.slice(5, 7)) : prevMonth_(ym);
     var ms = ym + '-01', me = monthEnd_(ym);
     var pms = pym + '-01', pme = monthEnd_(pym);
-    return { mode: 'month', today: t, month: ym, prior_month: pym, current: { start: ms, end: me }, prior: { start: pms, end: pme }, fetch_start: pms, fetch_end: me, compare_label: '上個月' };
+    return { mode: 'month', compare_mode: cm, today: t, month: ym, prior_month: pym, current: { start: ms, end: me }, prior: { start: pms, end: pme }, fetch_start: pms, fetch_end: me, compare_label: cm === 'yoy' ? '去年同月' : '上個月' };
   }
 
   // ---------- v227：進行中週／月的同期天數對齊（只供 KPI／通路／付款／對照表／異常；趨勢與星期幾用完整上期） ----------
@@ -34878,6 +35002,15 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       wkBadge.textContent = shortD_(ws) + '–' + shortD_(we);
     }
     if (mInp) { mInp.hidden = AN226.mode !== 'month'; mInp.value = AN226.month; }
+    var cmpSeg = document.getElementById('wwd-an-cmp-seg');
+    if (cmpSeg) {
+      var priorTxt = AN226.mode === 'month' ? '上月' : '上週';
+      Array.prototype.forEach.call(cmpSeg.querySelectorAll('[data-an-cmp]'), function(b){
+        var k = b.getAttribute('data-an-cmp');
+        if (k === 'prior') b.textContent = priorTxt;
+        b.setAttribute('aria-selected', k === AN226.compareMode ? 'true' : 'false');
+      });
+    }
   }
 
   function syncStoreSelect_(stores, locked){
@@ -35144,7 +35277,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         var pmap = hourlySeries_(hourly.prior, st.store_code);
         if (Object.keys(pmap).length) {
           Object.keys(pmap).forEach(function(h){ hrSet[h] = 1; });
-          series.push({ key: st.store_code + '_pri', name: st.store + ' 上週同日', color: storePriorColor_(st.store_code, idx), dashed: true, map: pmap });
+          series.push({ key: st.store_code + '_pri', name: st.store + ' ' + (w.compare_label || '上週同日'), color: storePriorColor_(st.store_code, idx), dashed: true, map: pmap });
         }
       });
     } else {
@@ -35153,7 +35286,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       Object.keys(curMap).forEach(function(h){ hrSet[h] = 1; });
       Object.keys(priMap).forEach(function(h){ hrSet[h] = 1; });
       series.push({ key: 'current', name: '當日 ' + shortD_(w.current.start), color: COL_CUR, dashed: false, map: curMap });
-      series.push({ key: 'prior', name: '上週同日 ' + shortD_(w.prior.start), color: COL_PRIOR, dashed: true, map: priMap });
+      series.push({ key: 'prior', name: (w.compare_label || '上週同日') + ' ' + shortD_(w.prior.start), color: COL_PRIOR, dashed: true, map: priMap });
     }
     var hrs = Object.keys(hrSet).map(Number).sort(function(a, b){ return a - b; });
     if (!hrs.length) {
@@ -35283,6 +35416,11 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     var al = alignComparison_(w, curRows, fullPriRows);
     var alignedPriRows = al.alignedPriRows;
 
+    var isYoY = (w.compare_mode === 'yoy');
+    var priDayLbl = w.compare_label || (isYoY ? '去年同期' : '上週同日');
+    var priWkTag = isYoY ? '去年同週' : '上週';
+    var priMoTag = isYoY ? '去年同月' : '上月';
+    var priMoFull = isYoY ? '去年同月' : '上個月';
     // Subtitle
     var per = document.getElementById('wwd-an-period');
     if (per) {
@@ -35290,24 +35428,24 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         var dLab = w.current.start + '（' + WD_NAMES[dow_(w.current.start)] + '）';
         var pLab = w.prior.start + '（' + WD_NAMES[dow_(w.prior.start)] + '）';
         per.textContent = isAll
-          ? ('全部兩店對比 · ' + dLab + '｜Plano 1505 vs Lewisville 2505（對比上週同日 ' + shortD_(w.prior.start) + '）')
-          : (storeName + ' · ' + dLab + ' vs 上週同日 ' + pLab);
+          ? ('全部兩店對比 · ' + dLab + '｜Plano 1505 vs Lewisville 2505（對比' + priDayLbl + ' ' + (isYoY ? w.prior.start : shortD_(w.prior.start)) + '）')
+          : (storeName + ' · ' + dLab + ' vs ' + priDayLbl + ' ' + pLab);
       } else if (w.mode === 'week') {
         if (al.partial) {
-          var wkPart = shortD_(al.curStart) + '–' + shortD_(al.curEnd) + ' vs 上週 ' + shortD_(al.priStart) + '–' + shortD_(al.priEnd) + '（同 ' + al.days + ' 天）';
+          var wkPart = shortD_(al.curStart) + '–' + shortD_(al.curEnd) + ' vs ' + priWkTag + ' ' + (isYoY ? (al.priStart + '–' + shortD_(al.priEnd)) : (shortD_(al.priStart) + '–' + shortD_(al.priEnd))) + '（同 ' + al.days + ' 天）';
           per.textContent = isAll
             ? ('全部兩店對比 · ' + wkPart + '｜Plano 1505 vs Lewisville 2505')
             : (storeName + ' · ' + wkPart);
         } else {
           var cw = shortD_(w.current.start) + '–' + shortD_(w.current.end);
-          var pw = shortD_(w.prior.start) + '–' + shortD_(w.prior.end);
+          var pw = isYoY ? (w.prior.start + '–' + shortD_(w.prior.end)) : (shortD_(w.prior.start) + '–' + shortD_(w.prior.end));
           per.textContent = isAll
-            ? ('全部兩店對比 · 本週 ' + cw + ' vs 上週 ' + pw + '（完整 7 天）｜Plano 1505 vs Lewisville 2505')
-            : (storeName + ' · 本週 ' + cw + ' vs 上週 ' + pw + '（完整 7 天）');
+            ? ('全部兩店對比 · 本週 ' + cw + ' vs ' + priWkTag + ' ' + pw + '（完整 7 天）｜Plano 1505 vs Lewisville 2505')
+            : (storeName + ' · 本週 ' + cw + ' vs ' + priWkTag + ' ' + pw + '（完整 7 天）');
         }
       } else {
         if (al.partial) {
-          var moPart = shortD_(al.curStart) + '–' + shortD_(al.curEnd) + ' vs 上個月 ' + shortD_(al.priStart) + '–' + shortD_(al.priEnd) + '（同 ' + al.days + ' 天）';
+          var moPart = shortD_(al.curStart) + '–' + shortD_(al.curEnd) + ' vs ' + priMoFull + ' ' + (isYoY ? (al.priStart + '–' + shortD_(al.priEnd)) : (shortD_(al.priStart) + '–' + shortD_(al.priEnd))) + '（同 ' + al.days + ' 天）';
           per.textContent = isAll
             ? ('全部兩店對比 · ' + moPart + '｜Plano 1505 vs Lewisville 2505')
             : (storeName + ' · ' + moPart);
@@ -35315,8 +35453,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
           var cm = w.month || w.current.start.slice(0, 7);
           var pm = w.prior_month || w.prior.start.slice(0, 7);
           per.textContent = isAll
-            ? ('全部兩店對比 · ' + cm + ' vs 上個月 ' + pm + '（完整月份）｜Plano 1505 vs Lewisville 2505')
-            : (storeName + ' · ' + cm + ' vs 上個月 ' + pm + '（完整月份）');
+            ? ('全部兩店對比 · ' + cm + ' vs ' + priMoFull + ' ' + pm + '（完整月份）｜Plano 1505 vs Lewisville 2505')
+            : (storeName + ' · ' + cm + ' vs ' + priMoFull + ' ' + pm + '（完整月份）');
         }
       }
     }
@@ -35324,8 +35462,16 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     var curM = sumMetrics_(curRows);
     var priM = sumMetrics_(alignedPriRows);
     var curPeriodName = w.mode === 'day' ? '本日' : (w.mode === 'week' ? '本週' : '本月');
-    var priPeriodShort = w.mode === 'day' ? '上週同日' : (w.mode === 'week' ? (al.partial ? '上週同期' : '上週') : (al.partial ? '上月同期' : '上月'));
-    var priPeriodName = w.mode === 'day' ? '上週同日' : (w.mode === 'week' ? (al.partial ? ('上週同期（同 ' + al.days + ' 天）') : '上週') : (al.partial ? ('上月同期（同 ' + al.days + ' 天）') : '上個月'));
+    var priPeriodShort = w.mode === 'day'
+      ? priDayLbl
+      : (w.mode === 'week'
+          ? (isYoY ? (al.partial ? '去年同期' : '去年同週') : (al.partial ? '上週同期' : '上週'))
+          : (isYoY ? (al.partial ? '去年同期' : '去年同月') : (al.partial ? '上月同期' : '上月')));
+    var priPeriodName = w.mode === 'day'
+      ? priDayLbl
+      : (w.mode === 'week'
+          ? (al.partial ? ((isYoY ? '去年同期' : '上週同期') + '（同 ' + al.days + ' 天）') : priWkTag)
+          : (al.partial ? ((isYoY ? '去年同期' : '上月同期') + '（同 ' + al.days + ' 天）') : priMoFull));
 
     var h = '';
     // 1. KPI Summary Card (strictly aligned!)
@@ -35391,14 +35537,14 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
           allCur.filter(function(r){ return r.store_code === st.store_code; }).forEach(function(r){ byC[r.business_date] = num_(r.net_sales); });
           allPri.filter(function(r){ return r.store_code === st.store_code; }).forEach(function(r){ byP[r.business_date] = num_(r.net_sales); });
           seriesLine.push({ key: st.store_code + '_cur', pairKey: st.store_code, isCur: true, name: st.store + ' 本週', color: storeColor_(st.store_code, idx), dashed: false, values: wkDatesCur.map(function(d){ return byC[d] !== undefined ? byC[d] : null; }) });
-          seriesLine.push({ key: st.store_code + '_pri', pairKey: st.store_code, isCur: false, name: st.store + ' 上週', color: storePriorColor_(st.store_code, idx), dashed: true, values: wkDatesPri.map(function(d){ return byP[d] !== undefined ? byP[d] : null; }) });
+          seriesLine.push({ key: st.store_code + '_pri', pairKey: st.store_code, isCur: false, name: st.store + ' ' + priWkTag, color: storePriorColor_(st.store_code, idx), dashed: true, values: wkDatesPri.map(function(d){ return byP[d] !== undefined ? byP[d] : null; }) });
         });
       } else {
         var cMap = {}, pMap = {};
         curRows.forEach(function(r){ cMap[r.business_date] = num_(r.net_sales); });
         fullPriRows.forEach(function(r){ pMap[r.business_date] = num_(r.net_sales); });
         seriesLine.push({ key: 'current', pairKey: 'single', isCur: true, name: '本週（' + shortD_(w.current.start) + '–' + shortD_(w.current.end) + '）', color: COL_CUR, dashed: false, values: wkDatesCur.map(function(d){ return cMap[d] !== undefined ? cMap[d] : null; }) });
-        seriesLine.push({ key: 'prior', pairKey: 'single', isCur: false, name: '上週（' + shortD_(w.prior.start) + '–' + shortD_(w.prior.end) + '）', color: COL_PRIOR, dashed: true, values: wkDatesPri.map(function(d){ return pMap[d] !== undefined ? pMap[d] : null; }) });
+        seriesLine.push({ key: 'prior', pairKey: 'single', isCur: false, name: priWkTag + '（' + shortD_(w.prior.start) + '–' + shortD_(w.prior.end) + '）', color: COL_PRIOR, dashed: true, values: wkDatesPri.map(function(d){ return pMap[d] !== undefined ? pMap[d] : null; }) });
       }
       tipData = { labels: wkLabels.map(function(lb, i){ return lb + '（' + shortD_(wkDatesCur[i]) + ' vs ' + shortD_(wkDatesPri[i]) + '）'; }), series: seriesLine };
       h += '<section class="wwd-an-card" data-an-card="trend"><h2>7 天每日營收趨勢對比</h2>';
@@ -35406,7 +35552,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         return '<span><i class="' + (s.dashed ? 'ln-dash' : 'ln') + '" style="color:' + s.color + '"></i>' + esc_(s.name) + '</span>';
       }).join('') + '</div>';
       h += renderCompareLineSvg_(wkLabels, seriesLine, 'trend');
-      h += '<div class="wwd-an-tip" id="wwd-an-tip"><span class="muted">點選圖上各日看本週與上週詳細對比</span></div></section>';
+      h += '<div class="wwd-an-tip" id="wwd-an-tip"><span class="muted">點選圖上各日看本週與' + esc_(priWkTag) + '詳細對比</span></div></section>';
 
       // Weekday grouped bar (4 bars per elapsed weekday in 全部 mode, 2 bars for unelapsed Fri-Sun; 2 / 1 in single-store)
       var wdSeries = seriesLine.map(function(s){ return { key: s.key, pairKey: s.pairKey, isCur: s.isCur, name: s.name, color: s.color, muted: s.dashed, values: s.values }; });
@@ -35436,14 +35582,14 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
             byDayP[Number(r.business_date.slice(8, 10))] = num_(r.net_sales);
           });
           mSeries.push({ key: st.store_code + '_cur', pairKey: st.store_code, isCur: true, name: st.store + ' 本月', color: storeColor_(st.store_code, idx), dashed: false, values: mLabels.map(function(lb){ var k = Number(lb); return byDayC[k] !== undefined ? byDayC[k] : null; }) });
-          mSeries.push({ key: st.store_code + '_pri', pairKey: st.store_code, isCur: false, name: st.store + ' 上月', color: storePriorColor_(st.store_code, idx), dashed: true, values: mLabels.map(function(lb){ var k = Number(lb); return byDayP[k] !== undefined ? byDayP[k] : null; }) });
+          mSeries.push({ key: st.store_code + '_pri', pairKey: st.store_code, isCur: false, name: st.store + ' ' + priMoTag, color: storePriorColor_(st.store_code, idx), dashed: true, values: mLabels.map(function(lb){ var k = Number(lb); return byDayP[k] !== undefined ? byDayP[k] : null; }) });
         });
       } else {
         var cmMap = {}, pmMap = {};
         curRows.forEach(function(r){ cmMap[Number(r.business_date.slice(8, 10))] = num_(r.net_sales); });
         fullPriRows.forEach(function(r){ pmMap[Number(r.business_date.slice(8, 10))] = num_(r.net_sales); });
         mSeries.push({ key: 'current', pairKey: 'single', isCur: true, name: '本月（' + (w.month || w.current.start.slice(0, 7)) + '）', color: COL_CUR, dashed: false, values: mLabels.map(function(lb){ var k = Number(lb); return cmMap[k] !== undefined ? cmMap[k] : null; }) });
-        mSeries.push({ key: 'prior', pairKey: 'single', isCur: false, name: '上個月（' + (w.prior_month || w.prior.start.slice(0, 7)) + '）', color: COL_PRIOR, dashed: true, values: mLabels.map(function(lb){ var k = Number(lb); return pmMap[k] !== undefined ? pmMap[k] : null; }) });
+        mSeries.push({ key: 'prior', pairKey: 'single', isCur: false, name: priMoFull + '（' + (w.prior_month || w.prior.start.slice(0, 7)) + '）', color: COL_PRIOR, dashed: true, values: mLabels.map(function(lb){ var k = Number(lb); return pmMap[k] !== undefined ? pmMap[k] : null; }) });
       }
       tipData = { labels: mLabels.map(function(x){ return x + ' 日'; }), series: mSeries };
       h += '<section class="wwd-an-card" data-an-card="trend"><h2>每日營收趨勢對比</h2>';
@@ -35451,7 +35597,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         return '<span><i class="' + (s.dashed ? 'ln-dash' : 'ln') + '" style="color:' + s.color + '"></i>' + esc_(s.name) + '</span>';
       }).join('') + '</div>';
       h += renderCompareLineSvg_(mLabels, mSeries, 'trend');
-      h += '<div class="wwd-an-tip" id="wwd-an-tip"><span class="muted">點選圖上各日看本月與上月詳細對比</span></div></section>';
+      h += '<div class="wwd-an-tip" id="wwd-an-tip"><span class="muted">點選圖上各日看本月與' + esc_(priMoTag) + '詳細對比</span></div></section>';
 
       // Weekly bars vs weekly average (第 1 週..第 5 週; 4 bars in 全部 mode, 2 bars in single-store)
       var wkCardSeries = [], wkAvgLines = [], wkBadges = [];
@@ -35466,7 +35612,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
           var swC = monthWeekBuckets_(allCur.filter(function(r){ return r.store_code === st.store_code; }), w.current.end);
           var swP = monthWeekBuckets_(allPri.filter(function(r){ return r.store_code === st.store_code; }), w.prior.end);
           wkCardSeries.push({ key: st.store_code + '_cur', pairKey: st.store_code, isCur: true, name: st.store + ' 本月', color: c, values: swC.weeks.map(function(x){ return x.total; }) });
-          wkCardSeries.push({ key: st.store_code + '_pri', pairKey: st.store_code, isCur: false, name: st.store + ' 上月', color: cp, muted: true, values: swP.weeks.map(function(x){ return x.total; }) });
+          wkCardSeries.push({ key: st.store_code + '_pri', pairKey: st.store_code, isCur: false, name: st.store + ' ' + priMoTag, color: cp, muted: true, values: swP.weeks.map(function(x){ return x.total; }) });
           if (swC.avg > 0) {
             wkAvgLines.push({ val: swC.avg, color: c });
             wkBadges.push('<span class="wwd-an-pill" style="background:' + c + '22;color:' + c + '">' + esc_(st.store) + ' 本月週均 ' + esc_(money0_(swC.avg)) + '</span>');
@@ -35474,7 +35620,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         });
       } else {
         wkCardSeries.push({ key: 'current', pairKey: 'single', isCur: true, name: '本月', color: COL_CUR, values: wkBaseC.weeks.map(function(x){ return x.total; }) });
-        wkCardSeries.push({ key: 'prior', pairKey: 'single', isCur: false, name: '上月', color: COL_PRIOR, muted: true, values: wkBaseP.weeks.map(function(x){ return x.total; }) });
+        wkCardSeries.push({ key: 'prior', pairKey: 'single', isCur: false, name: priMoTag, color: COL_PRIOR, muted: true, values: wkBaseP.weeks.map(function(x){ return x.total; }) });
         if (wkBaseC.avg > 0) {
           wkAvgLines.push({ val: wkBaseC.avg, color: COL_CUR });
           wkBadges.push('<span class="wwd-an-pill" style="background:rgba(10,132,255,.14);color:#0a84ff">本月週均 ' + esc_(money0_(wkBaseC.avg)) + '</span>');
@@ -35491,7 +35637,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
           return '<span><i class="sq" style="background:' + s.color + '"></i>' + esc_(s.name) + '</span>';
         }).join('') + '</div>' +
         renderGroupedBarSvg_(wkAxis, wkCardSeries, wkAvgLines, 'weekly') +
-        '<div class="wwd-an-tip" id="wwd-an-wk-tip"><span class="muted">點選各週看本月與上月詳細金額</span></div></section>';
+        '<div class="wwd-an-tip" id="wwd-an-wk-tip"><span class="muted">點選各週看本月與' + esc_(priMoTag) + '詳細金額</span></div></section>';
 
       // Weekday averages (4 bars in 全部 mode: Plano 本月/上月 + Lewisville 本月/上月; 2 bars in single-store)
       var wdLabels = ['週一', '週二', '週三', '週四', '週五', '週六', '週日'];
@@ -35499,11 +35645,11 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       if (isAll) {
         stores.forEach(function(st, idx){
           wdBarSeries.push({ key: st.store_code + '_cur', pairKey: st.store_code, isCur: true, name: st.store + ' 本月', color: storeColor_(st.store_code, idx), values: weekdayAvgMap_(allCur.filter(function(r){ return r.store_code === st.store_code; })) });
-          wdBarSeries.push({ key: st.store_code + '_pri', pairKey: st.store_code, isCur: false, name: st.store + ' 上月', color: storePriorColor_(st.store_code, idx), muted: true, values: weekdayAvgMap_(allPri.filter(function(r){ return r.store_code === st.store_code; })) });
+          wdBarSeries.push({ key: st.store_code + '_pri', pairKey: st.store_code, isCur: false, name: st.store + ' ' + priMoTag, color: storePriorColor_(st.store_code, idx), muted: true, values: weekdayAvgMap_(allPri.filter(function(r){ return r.store_code === st.store_code; })) });
         });
       } else {
         wdBarSeries.push({ key: 'current', pairKey: 'single', isCur: true, name: '本月', color: COL_CUR, values: weekdayAvgMap_(curRows) });
-        wdBarSeries.push({ key: 'prior', pairKey: 'single', isCur: false, name: '上個月', color: COL_PRIOR, muted: true, values: weekdayAvgMap_(fullPriRows) });
+        wdBarSeries.push({ key: 'prior', pairKey: 'single', isCur: false, name: priMoFull, color: COL_PRIOR, muted: true, values: weekdayAvgMap_(fullPriRows) });
       }
       gTipMap.weekday = { tipId: 'wwd-an-wd-tip', labels: wdLabels, series: wdBarSeries };
       h += '<section class="wwd-an-card" data-an-card="weekday"><h2>星期幾平均營收</h2>' +
@@ -35644,7 +35790,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     if (!box) return;
     syncControls_();
     var w = computeWindow_();
-    var key = w.mode + '|' + w.current.start + '|' + w.current.end;
+    var key = w.mode + '|' + (w.compare_mode || 'prior') + '|' + w.current.start + '|' + w.current.end;
     if (AN226.cache[key]) {
       AN226.data = AN226.cache[key];
       renderAnalyticsV226_();
@@ -35652,7 +35798,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     }
     var reqId = ++AN226.reqId;
     box.innerHTML = '<section class="wwd-an-card"><p class="wwd-rev-none">載入中…</p></section>';
-    var opt = { mode: w.mode, date: AN226.date, week_start: w.mode === 'week' ? w.current.start : '', month: AN226.month, store: AN226.store };
+    var opt = { mode: w.mode, compare_mode: AN226.compareMode, date: AN226.date, week_start: w.mode === 'week' ? w.current.start : '', month: AN226.month, store: AN226.store };
     var onDone = function(res){
       if (reqId !== AN226.reqId) return;
       if (res && res.ok) {
@@ -35725,6 +35871,18 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       if (m !== 'day' && m !== 'week' && m !== 'month') return;
       if (AN226.mode === m) return;
       AN226.mode = m;
+      AN226.alertOpen = false;
+      loadAnalyticsV226_();
+    });
+
+    var cmpSeg = document.getElementById('wwd-an-cmp-seg');
+    if (cmpSeg) cmpSeg.addEventListener('click', function(ev){
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-an-cmp]') : null;
+      if (!b) return;
+      var cm = b.getAttribute('data-an-cmp');
+      if (cm !== 'prior' && cm !== 'yoy') return;
+      if (AN226.compareMode === cm) return;
+      AN226.compareMode = cm;
       AN226.alertOpen = false;
       loadAnalyticsV226_();
     });

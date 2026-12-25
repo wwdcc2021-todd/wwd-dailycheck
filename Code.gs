@@ -146,9 +146,9 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v227';   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
+var APP_VERSION = 'v228';   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-25';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '01:14';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '02:13';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -25563,23 +25563,83 @@ function posAnPrevMonthV226_(ym) {
   return y + '-' + (m < 10 ? '0' : '') + m;
 }
 
-/** 計算日／週／月分析的當期與對比期日期視窗（純函式，方便單元測試）。 */
+/** v228：ISO 8601 週次計算（回傳 { isoYear, isoWeek, isoDow }，isoDow 1=週一..7=週日）。 */
+function posAnIsoWeekOfYmdV228_(ymd) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ''));
+  if (!m) return null;
+  var y = +m[1], mo = +m[2], day = +m[3];
+  var d = new Date(Date.UTC(y, mo - 1, day));
+  var isoDow = d.getUTCDay() || 7;
+  var th = new Date(Date.UTC(y, mo - 1, day + (4 - isoDow)));
+  var isoYear = th.getUTCFullYear();
+  var jan1 = new Date(Date.UTC(isoYear, 0, 1));
+  var isoWeek = Math.ceil((((th.getTime() - jan1.getTime()) / 86400000) + 1) / 7);
+  return { isoYear: isoYear, isoWeek: isoWeek, isoDow: isoDow };
+}
+
+/** v228：該 ISO 年共有幾週（52 或 53；12 月 28 日必定落在該 ISO 年最後一週）。 */
+function posAnIsoWeeksInYearV228_(isoYear) {
+  var iw = posAnIsoWeekOfYmdV228_(String(isoYear) + '-12-28');
+  return iw ? iw.isoWeek : 52;
+}
+
+/** v228：由 ISO 年／週／星期幾（1..7）還原 YYYY-MM-DD；若第 53 週在該 ISO 年不存在則夾到最後一週（52）。 */
+function posAnYmdFromIsoWeekV228_(isoYear, isoWeek, isoDow) {
+  var maxW = posAnIsoWeeksInYearV228_(isoYear);
+  var w = Math.max(1, Math.min(maxW, Number(isoWeek) || 1));
+  var dow = Math.max(1, Math.min(7, Number(isoDow) || 1));
+  var jan4 = new Date(Date.UTC(isoYear, 0, 4));
+  var jan4Dow = jan4.getUTCDay() || 7;
+  var target = new Date(Date.UTC(isoYear, 0, 4 - (jan4Dow - 1) + (w - 1) * 7 + (dow - 1)));
+  var p = function (x) { return (x < 10 ? '0' : '') + x; };
+  return target.getUTCFullYear() + '-' + p(target.getUTCMonth() + 1) + '-' + p(target.getUTCDate());
+}
+
+/** v228：去年同 ISO 週同星期幾（例：2026-12-25 2026-W52 週五 → 2025-W52 週五 = 2025-12-26）。 */
+function posAnIsoPriorYearDayV228_(ymd) {
+  var iw = posAnIsoWeekOfYmdV228_(ymd);
+  if (!iw) return '';
+  return posAnYmdFromIsoWeekV228_(iw.isoYear - 1, iw.isoWeek, iw.isoDow);
+}
+
+/** v228：去年同 ISO 週（週一至週日）。 */
+function posAnIsoPriorYearWeekV228_(curMondayYmd) {
+  var iw = posAnIsoWeekOfYmdV228_(curMondayYmd);
+  if (!iw) return null;
+  var py = iw.isoYear - 1;
+  var pw = Math.min(iw.isoWeek, posAnIsoWeeksInYearV228_(py));
+  var ps = posAnYmdFromIsoWeekV228_(py, pw, 1);
+  return { start: ps, end: posAnAddDaysV226_(ps, 6), isoYear: py, isoWeek: pw };
+}
+
+/** 計算日／週／月分析的當期與對比期日期視窗（純函式，方便單元測試）。v228 支援 compare_mode: 'prior' | 'yoy'。 */
 function posAnWindowV226_(opt, todayYmd) {
   opt = (opt && typeof opt === 'object') ? opt : {};
   var today = posLsValidDateV214_(String(todayYmd || '').trim()) ? String(todayYmd).trim() : chicagoTodayYmd_();
   var mode = String(opt.mode || 'day').trim().toLowerCase();
   if (mode !== 'day' && mode !== 'week' && mode !== 'month') mode = 'day';
+  var compareMode = String(opt.compare_mode || opt.compareMode || 'prior').trim().toLowerCase();
+  if (compareMode !== 'yoy') compareMode = 'prior';
+  var isoWdNames = ['', '一', '二', '三', '四', '五', '六', '日'];
 
   if (mode === 'day') {
     var d = String(opt.date || '').trim() || today;
     if (!posLsValidDateV214_(d)) return { ok: false, error: 'BAD_DATE', message: '日期格式不對' };
-    var prior = posAnAddDaysV226_(d, -7);
+    var prior, cmpLabel;
+    if (compareMode === 'yoy') {
+      var iwD = posAnIsoWeekOfYmdV228_(d);
+      prior = posAnYmdFromIsoWeekV228_(iwD.isoYear - 1, iwD.isoWeek, iwD.isoDow);
+      cmpLabel = '去年同週' + (isoWdNames[iwD.isoDow] || '');
+    } else {
+      prior = posAnAddDaysV226_(d, -7);
+      cmpLabel = '上週同日';
+    }
     return {
-      ok: true, mode: 'day', today: today, anchor_date: d,
+      ok: true, mode: 'day', compare_mode: compareMode, today: today, anchor_date: d,
       current: { start: d, end: d },
       prior: { start: prior, end: prior },
       fetch_start: prior, fetch_end: d,
-      compare_label: '上週同日'
+      compare_label: cmpLabel
     };
   }
 
@@ -25588,14 +25648,23 @@ function posAnWindowV226_(opt, todayYmd) {
     if (!posLsValidDateV214_(anchor)) return { ok: false, error: 'BAD_DATE', message: '日期格式不對' };
     var curStart = posAnMondayV226_(anchor);
     var curEnd = posAnAddDaysV226_(curStart, 6);
-    var prevStart = posAnAddDaysV226_(curStart, -7);
-    var prevEnd = posAnAddDaysV226_(curStart, -1);
+    var prevStart, prevEnd, wkCmpLabel;
+    if (compareMode === 'yoy') {
+      var pyW = posAnIsoPriorYearWeekV228_(curStart);
+      prevStart = pyW.start;
+      prevEnd = pyW.end;
+      wkCmpLabel = '去年同週';
+    } else {
+      prevStart = posAnAddDaysV226_(curStart, -7);
+      prevEnd = posAnAddDaysV226_(curStart, -1);
+      wkCmpLabel = '上週';
+    }
     return {
-      ok: true, mode: 'week', today: today, anchor_date: curStart,
+      ok: true, mode: 'week', compare_mode: compareMode, today: today, anchor_date: curStart,
       current: { start: curStart, end: curEnd },
       prior: { start: prevStart, end: prevEnd },
       fetch_start: prevStart, fetch_end: curEnd,
-      compare_label: '上週'
+      compare_label: wkCmpLabel
     };
   }
 
@@ -25609,16 +25678,18 @@ function posAnWindowV226_(opt, todayYmd) {
   }
   if (!ym) ym = today.slice(0, 7);
   if (!posAnValidMonthV226_(ym)) return { ok: false, error: 'BAD_DATE', message: '月份格式不對' };
-  var prevYm = posAnPrevMonthV226_(ym);
+  var prevYm = (compareMode === 'yoy')
+    ? ((Number(ym.slice(0, 4)) - 1) + '-' + ym.slice(5, 7))
+    : posAnPrevMonthV226_(ym);
   var curStartM = ym + '-01', curEndM = posAnMonthEndV226_(ym);
   var prevStartM = prevYm + '-01', prevEndM = posAnMonthEndV226_(prevYm);
   return {
-    ok: true, mode: 'month', today: today, anchor_date: curStartM,
+    ok: true, mode: 'month', compare_mode: compareMode, today: today, anchor_date: curStartM,
     month: ym, prior_month: prevYm,
     current: { start: curStartM, end: curEndM },
     prior: { start: prevStartM, end: prevEndM },
     fetch_start: prevStartM, fetch_end: curEndM,
-    compare_label: '上個月'
+    compare_label: compareMode === 'yoy' ? '去年同月' : '上個月'
   };
 }
 
@@ -25729,16 +25800,40 @@ function getPosAnalyticsV226(token, opt) {
     var w = posAnWindowV226_(opt, chicagoTodayYmd_());
     if (!w.ok) return fail_(w.error || 'BAD_DATE', w.message || '日期格式不對');
 
-    var r = loginMacCall_('/pos/live_sales', { start_date: w.fetch_start, end_date: w.fetch_end });
-    if (!r || !r.ok || !r.body) {
-      var se = r && r.serverError ? String(r.serverError) : '';
-      if (se === 'BAD_DATE') return fail_('BAD_DATE', '日期格式不對');
-      if (se === 'BAD_RANGE') return fail_('BAD_RANGE', '開始日期不能晚於結束日期');
-      if (se === 'RANGE_TOO_LONG') return fail_('RANGE_TOO_LONG', '一次最多查 90 天');
-      return fail_('MAC_UNREACHABLE', '目前連不上營收資料庫，請稍後再試');
+    var rawRows = [], availDatesRaw = [];
+    var spanDays = posAnDiffDaysV227_(w.fetch_start, w.fetch_end);
+    var splitFetch = (w.compare_mode === 'yoy') || (spanDays > 85);
+    if (splitFetch) {
+      // v228：Mac /pos/live_sales 單次上限 90 天，跨年對比分成當期與對比期兩次讀取
+      var rCur = loginMacCall_('/pos/live_sales', { start_date: w.current.start, end_date: w.current.end });
+      if (!rCur || !rCur.ok || !rCur.body) {
+        var seC = rCur && rCur.serverError ? String(rCur.serverError) : '';
+        if (seC === 'BAD_DATE') return fail_('BAD_DATE', '日期格式不對');
+        if (seC === 'BAD_RANGE') return fail_('BAD_RANGE', '開始日期不能晚於結束日期');
+        if (seC === 'RANGE_TOO_LONG') return fail_('RANGE_TOO_LONG', '一次最多查 90 天');
+        return fail_('MAC_UNREACHABLE', '目前連不上營收資料庫，請稍後再試');
+      }
+      if (Array.isArray(rCur.body.rows)) rawRows = rawRows.concat(rCur.body.rows);
+      if (Array.isArray(rCur.body.available_dates)) availDatesRaw = availDatesRaw.concat(rCur.body.available_dates);
+      try {
+        var rPri = loginMacCall_('/pos/live_sales', { start_date: w.prior.start, end_date: w.prior.end });
+        if (rPri && rPri.ok && rPri.body) {
+          if (Array.isArray(rPri.body.rows)) rawRows = rawRows.concat(rPri.body.rows);
+          if (Array.isArray(rPri.body.available_dates)) availDatesRaw = availDatesRaw.concat(rPri.body.available_dates);
+        }
+      } catch (ePri) {}
+    } else {
+      var r = loginMacCall_('/pos/live_sales', { start_date: w.fetch_start, end_date: w.fetch_end });
+      if (!r || !r.ok || !r.body) {
+        var se = r && r.serverError ? String(r.serverError) : '';
+        if (se === 'BAD_DATE') return fail_('BAD_DATE', '日期格式不對');
+        if (se === 'BAD_RANGE') return fail_('BAD_RANGE', '開始日期不能晚於結束日期');
+        if (se === 'RANGE_TOO_LONG') return fail_('RANGE_TOO_LONG', '一次最多查 90 天');
+        return fail_('MAC_UNREACHABLE', '目前連不上營收資料庫，請稍後再試');
+      }
+      if (Array.isArray(r.body.rows)) rawRows = r.body.rows;
+      if (Array.isArray(r.body.available_dates)) availDatesRaw = r.body.available_dates;
     }
-    var body = r.body;
-    var rawRows = Array.isArray(body.rows) ? body.rows : [];
     var bound = '';
     try { bound = dcReqTest_() ? '' : v158BoundStoreId_(session); } catch (eB) { bound = ''; }
 
@@ -25770,9 +25865,12 @@ function getPosAnalyticsV226(token, opt) {
       stores.push(storeMap[c] || { store_code: c, store: posLsStoreNameV214_(c, ''), storeId: sid });
     });
 
-    var dates = (Array.isArray(body.available_dates) ? body.available_dates : [])
-      .map(function (d) { return String(d || '').slice(0, 10); })
-      .filter(function (d) { return posLsValidDateV214_(d); });
+    var dateSeen = {}, dates = [];
+    availDatesRaw.forEach(function (d) {
+      var s = String(d || '').slice(0, 10);
+      if (posLsValidDateV214_(s) && !dateSeen[s]) { dateSeen[s] = 1; dates.push(s); }
+    });
+    dates.sort();
 
     var hourly = null;
     if (w.mode === 'day') {
@@ -25794,6 +25892,7 @@ function getPosAnalyticsV226(token, opt) {
     return {
       ok: true,
       mode: w.mode,
+      compare_mode: w.compare_mode,
       window: w,
       today: w.today,
       start_date: w.fetch_start,
@@ -25875,8 +25974,41 @@ function posSnapLastWeekV224_(lw, bound) {
   return out;
 }
 
-/** 餐館營收資訊 Snapshot：讀今天（CST）各店每 5 分鐘快照。v224：另外附上上週同日快照（last_week_date、last_week_rows）。 */
-function getPosLiveSnapshotsV220(token) {
+/** v228：計算 Snapshot 對比基準日（week=-7天、month=-28天同星期、year=去年同ISO週同星期；或指定 compare_date）。 */
+function posSnapCompareInfoV228_(bd, opt) {
+  var cm = 'week', explicit = '';
+  if (typeof opt === 'string') {
+    var s = String(opt).trim().toLowerCase();
+    if (s === 'week' || s === 'month' || s === 'year') cm = s;
+    else if (posLsValidDateV214_(s)) explicit = s;
+  } else if (opt && typeof opt === 'object') {
+    var raw = String(opt.compare_mode || opt.compareMode || 'week').trim().toLowerCase();
+    if (raw === 'week' || raw === 'month' || raw === 'year') cm = raw;
+    var ed = String(opt.compare_date || opt.compareDate || '').trim();
+    if (posLsValidDateV214_(ed)) explicit = ed;
+  }
+  var isoWdNames = ['', '一', '二', '三', '四', '五', '六', '日'];
+  var date = '', label = '上週同日', shortLbl = '上週';
+  if (cm === 'month') {
+    date = posSnapAddDaysV224_(bd, -28);
+    label = '上月同星期';
+    shortLbl = '上月';
+  } else if (cm === 'year') {
+    var iw = posAnIsoWeekOfYmdV228_(bd);
+    date = iw ? posAnYmdFromIsoWeekV228_(iw.isoYear - 1, iw.isoWeek, iw.isoDow) : '';
+    label = '去年同週' + (iw ? (isoWdNames[iw.isoDow] || '') : '');
+    shortLbl = '去年';
+  } else {
+    date = posSnapAddDaysV224_(bd, -7);
+    label = '上週同日';
+    shortLbl = '上週';
+  }
+  if (explicit) date = explicit;
+  return { mode: cm, date: date, label: label, short: shortLbl };
+}
+
+/** 餐館營收資訊 Snapshot：讀今天（CST）各店每 5 分鐘快照。v228：支援 compare_mode ('week'|'month'|'year') 或 compare_date。 */
+function getPosLiveSnapshotsV220(token, opt) {
   try {
     var session = loadSession_(token);
     if (!session) return fail_('NO_SESSION');
@@ -25900,10 +26032,13 @@ function getPosLiveSnapshotsV220(token) {
     var rows = col.rows, codes = col.codes;
     if (bound) codes = codes.filter(function (c) { return posLsStoreIdV214_(c) === bound; });
     var stores = codes.map(function (c) { return { store_code: c, storeId: posLsStoreIdV214_(c), store: posLsStoreNameV214_(c, '') }; });
-    // v224：上週同日（CST 日期 − 7 天）
-    var lw = posSnapAddDaysV224_(bd, -7);
+    // v228：依對比模式（上週 -7d／上月 -28d 同星期／去年同 ISO 週同星期）讀取對比日快照
+    var cmp = posSnapCompareInfoV228_(bd, opt);
+    var lw = cmp.date;
     var lwr = lw ? posSnapLastWeekV224_(lw, bound) : { rows: [], ok: false };
     return { ok: true, business_date: bd, today: bd, rows: rows, stores: stores, storeLocked: !!bound, version: APP_VERSION,
+      compare_mode: cmp.mode, compare_date: lw, compare_label: cmp.label, compare_short: cmp.short,
+      compare_rows: lwr.rows, compare_ok: lwr.ok,
       last_week_date: lw, last_week_rows: lwr.rows, last_week_snapshots: lwr.rows, last_week_ok: lwr.ok };
   } catch (err) {
     return fail_('SERVER_ERROR', '讀取營收快照失敗');
