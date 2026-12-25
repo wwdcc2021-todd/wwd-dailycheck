@@ -2570,7 +2570,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v231 · 2026-12-25 11:34 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v232 · 2026-12-25 11:59 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2620,7 +2620,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v231 · 2026-12-25 11:34 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v232 · 2026-12-25 11:59 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -28391,6 +28391,7 @@ button.wwd-mt-stt-toggle-v165{display:inline-flex;align-items:center;margin:0 0 
       <button type="button" class="pbtn wwd-sch-primary" id="wwd-sch-share-dl">下載 PDF</button>
     </div>
   </div>
+  <div class="wwd-sch-share-body-v232" id="wwd-sch-share-body-v232">
   <div class="wwd-sch-share-preview" id="wwd-sch-share-preview">
     <div id="wwd-sch-pdf-viewer" class="wwd-sch-pdf-viewer"></div>
   </div>
@@ -28411,6 +28412,7 @@ button.wwd-mt-stt-toggle-v165{display:inline-flex;align-items:center;margin:0 0 
       </button>
     </div>
     <p class="wwd-sch-share-hint">iPhone／手機可直接將 PDF 傳送至簡訊或 Email；電腦版會先下載 PDF 並開啟簡訊或郵件供附檔。</p>
+  </div>
   </div>
 </div>
 <div id="wwd-sch-print-root" class="wwd-sch-print-root" aria-hidden="true"></div>
@@ -37175,6 +37177,173 @@ html.wwd-sch231-share-open,html.wwd-sch231-share-open body{overflow:hidden!impor
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind_); else bind_();
 })();
 // ===================== end v231b =====================
+</script>
+
+<style id="wwd-v232-style">
+/* ---- v232（Todd 2026-12-25 11:57 CST 電話）：班表 PDF 預覽／分享頁橫向時，簡訊／Email／離開 三顆按鈕移到右手邊，由上到下排列 ---- */
+#wwd-sch-share-page .wwd-sch-share-body-v232{flex:1 1 auto;min-height:0;display:flex;flex-direction:row;overflow:hidden}
+#wwd-sch-share-page .wwd-sch-share-body-v232 > .wwd-sch-share-preview{flex:1 1 auto;min-width:0;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;padding:6px 8px}
+#wwd-sch-share-page .wwd-sch-share-body-v232 .wwd-sch-pdf-viewer{max-width:none;width:100%;height:100%;min-height:0;gap:8px;justify-content:center}
+#wwd-sch-share-page .wwd-sch-share-body-v232 .wwd-sch-pdf-sheet{width:auto;max-width:100%;height:100%;max-height:100%;aspect-ratio:792/612;display:flex;flex-direction:column;box-sizing:border-box}
+#wwd-sch-share-page .wwd-sch-share-body-v232 .wwd-sch-pdf-page-img{flex:1 1 auto;min-height:0;width:100%;height:auto;object-fit:contain}
+#wwd-sch-share-page .wwd-sch-share-body-v232 .wwd-sch-pdf-pgcap{flex:0 0 auto}
+#wwd-sch-share-page .wwd-sch-share-body-v232 > .wwd-sch-share-footer{flex:0 0 auto;width:92px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:8px 10px;background:#fff;border-top:0;border-left:1px solid #d5dee8;overflow:hidden}
+#wwd-sch-share-page .wwd-sch-share-body-v232 .wwd-sch-share-bar,
+#wwd-sch-share-page .wwd-sch-share-body-v232 .wwd-sch-share-bar-v231{display:flex!important;flex-direction:column;justify-content:center;gap:10px;width:100%;max-width:none!important;margin:0;grid-template-columns:none!important}
+#wwd-sch-share-page .wwd-sch-share-body-v232 .wwd-sch-out-btn{flex-direction:column;gap:3px;width:100%;min-height:52px;padding:6px 2px;border-radius:10px;font-size:13px;box-sizing:border-box}
+#wwd-sch-share-page .wwd-sch-share-body-v232 .wwd-sch-out-btn svg{width:18px;height:18px}
+#wwd-sch-share-page .wwd-sch-share-body-v232 .wwd-sch-share-status{margin:0;padding:4px 4px;font-size:11px;line-height:1.3;word-break:break-word}
+#wwd-sch-share-page .wwd-sch-share-body-v232 .wwd-sch-share-hint{display:none}
+#wwd-sch-share-page .wwd-sch-share-topbar{padding:4px 10px;gap:8px}
+#wwd-sch-share-page .wwd-sch-share-headtxt h2{font-size:15px}
+#wwd-sch-share-page .wwd-sch-share-topbar .pbtn{min-height:32px;padding:4px 10px}
+@media (min-width: 900px) and (orientation: landscape){
+  #wwd-sch-share-page:not(.is-rotated) .wwd-sch-share-body-v232 > .wwd-sch-share-footer{width:116px;padding:10px 12px}
+  #wwd-sch-share-page:not(.is-rotated) .wwd-sch-share-body-v232 .wwd-sch-out-btn{min-height:64px;font-size:15px}
+  #wwd-sch-share-page:not(.is-rotated) .wwd-sch-share-body-v232 .wwd-sch-out-btn svg{width:22px;height:22px}
+}
+/* ---- v232（Todd 2026-12-25）：排班表 ｜ 員工出勤 一鍵切換 ---- */
+.wwd-sch-att-switch-v232{display:flex;width:max-content;max-width:100%;margin:6px auto 4px;padding:3px;gap:2px;border-radius:999px;background:#e6ecf3;border:1px solid #d3dde8;box-sizing:border-box}
+.wwd-sch-att-switch-v232[hidden]{display:none!important}
+.wwd-sch-att-switch-v232 button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:#334155;font:inherit;font-size:13.5px;font-weight:700;line-height:1.2;min-height:36px;padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.wwd-sch-att-switch-v232 button.is-active{background:#1f4e79;color:#fff;box-shadow:0 1px 4px rgba(31,78,121,.3);cursor:default}
+#wwd-schedule-screen .wwd-sch-att-switch-v232{margin:6px auto 2px}
+#wwd-checkin-screen .wwd-sch-att-switch-v232{margin:8px auto 2px}
+/* ---- end v232 ---- */
+</style>
+
+<script id="wwd-v232-switch-script">
+// ===================== v232：排班表（002-17）｜員工出勤（002-15 出勤記錄查詢）一鍵切換 =====================
+// 權限只看伺服器依 function_permissions 算出的結果：002-17 → permAllowed 含 shift_scheduling（或主畫面 homeItems）；002-15 → wwdV121Allowed_()（permAllowed 含 checkin_attendance_records）。不看角色名稱或帳號。
+(function(){
+  function canSched_(){
+    try {
+      if (Array.isArray(wwdPermAllowed_)) return wwdPermAllowed_.indexOf('shift_scheduling') >= 0;
+      return typeof canOpenHomeItem_ === 'function' && canOpenHomeItem_('shift_scheduling');
+    } catch (e) { return false; }
+  }
+  function canAtt_(){
+    try { return typeof wwdV121Allowed_ === 'function' && wwdV121Allowed_(); } catch (e) { return false; }
+  }
+  function bothAllowed_(){ return canSched_() && canAtt_(); }
+  function mkSwitch_(active){
+    var d = document.createElement('div');
+    d.className = 'wwd-sch-att-switch-v232';
+    d.setAttribute('data-v232-switch', active);
+    d.setAttribute('role', 'tablist');
+    d.setAttribute('aria-label', '排班表與員工出勤切換');
+    d.hidden = true;
+    d.innerHTML = '<button type="button" role="tab" data-v232-go="schedule">📅 排班表</button><button type="button" role="tab" data-v232-go="att">🕒 員工出勤</button>';
+    var bs = d.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) {
+      var on = bs[i].getAttribute('data-v232-go') === active;
+      bs[i].classList.toggle('is-active', on);
+      bs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    d.addEventListener('click', function(ev){
+      var b = ev.target && ev.target.closest ? ev.target.closest('button[data-v232-go]') : null;
+      if (!b) return;
+      var go = b.getAttribute('data-v232-go');
+      if (go === active) return;
+      if (!bothAllowed_()) { sync_(); return; }
+      if (go === 'att') goAtt_(); else goSched_();
+    });
+    return d;
+  }
+  function ensure_(){
+    var sch = document.getElementById('wwd-schedule-screen');
+    if (sch && !sch.querySelector('[data-v232-switch="schedule"]')) {
+      var wrap = sch.querySelector('.wwd-sch-wrap');
+      if (wrap) wrap.insertBefore(mkSwitch_('schedule'), wrap.firstChild);
+    }
+    var ci = document.getElementById('wwd-checkin-screen');
+    if (ci && !ci.querySelector('[data-v232-switch="att"]')) {
+      var cw = ci.querySelector('.wwd-check-wrap');
+      if (cw) cw.insertBefore(mkSwitch_('att'), cw.firstChild);
+    }
+  }
+  function attTabVisible_(){
+    var ci = document.getElementById('wwd-checkin-screen');
+    var sec = document.getElementById('wwd-ci-attlog');
+    return !!(ci && !ci.hidden && sec && !sec.hidden);
+  }
+  function sync_(){
+    ensure_();
+    var ok = bothAllowed_();
+    var s1 = document.querySelector('#wwd-schedule-screen [data-v232-switch="schedule"]');
+    if (s1) s1.hidden = !ok;
+    var s2 = document.querySelector('#wwd-checkin-screen [data-v232-switch="att"]');
+    if (s2) s2.hidden = !(ok && attTabVisible_());
+  }
+  function hasOpt_(sel, v){
+    if (!sel || !v) return false;
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === v && !sel.options[i].disabled) return true;
+    return false;
+  }
+  function schedStore_(){
+    var s = document.getElementById('wwd-sch-store');
+    try { return (s && s.value) || SCH170.store || ''; } catch (e) { return (s && s.value) || ''; }
+  }
+  function goAtt_(){
+    var store = schedStore_();
+    var proceed = function(){
+      try { SCH170.dirty = false; } catch (e) {}
+      showCheckin_('attlog');
+      var setIt = function(){
+        var sel = document.getElementById('wwd-v121-store');
+        if (sel && hasOpt_(sel, store) && sel.value !== store && !sel.disabled) {
+          sel.value = store;
+          try { sel.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+        }
+        sync_();
+      };
+      setIt();
+      setTimeout(setIt, 350);
+    };
+    if (typeof sch173ConfirmLeave_ === 'function') sch173ConfirmLeave_(proceed); else proceed();
+  }
+  function goSched_(){
+    var sel = document.getElementById('wwd-v121-store');
+    var store = sel ? String(sel.value || '') : '';
+    if (Array.isArray(wwdPermAllowed_) && wwdPermAllowed_.indexOf('shift_scheduling') < 0) { showHome(); return; }
+    sch170Bind_();
+    setView_('schedule');
+    SCH170.dept = SCH170.dept || 'front';
+    SCH170.store = '';
+    sch170Load_(sch222NextMonday_());
+    if (store && store !== 'all' && store !== 'stores') {
+      var tries = 0;
+      var apply = function(){
+        tries++;
+        var ss = document.getElementById('wwd-sch-store');
+        if (ss && hasOpt_(ss, store)) {
+          if (ss.value !== store && !ss.disabled) { ss.value = store; SCH170.store = store; sch170Load_(SCH170.week); }
+          sync_();
+          return;
+        }
+        if (tries < 20) setTimeout(apply, 100);
+      };
+      setTimeout(apply, 60);
+    }
+    sync_();
+  }
+  function bind_(){
+    ensure_();
+    if (typeof MutationObserver === 'function') {
+      var mo = new MutationObserver(function(){ sync_(); });
+      ['wwd-schedule-screen', 'wwd-checkin-screen', 'wwd-ci-attlog'].forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) mo.observe(el, { attributes: true, attributeFilter: ['hidden'] });
+      });
+      var home = document.getElementById('wwd-home-screen');
+      if (home) mo.observe(home, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    sync_();
+  }
+  window.WWD_V232_SWITCH_ = { sync: sync_, bothAllowed: bothAllowed_ };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind_); else bind_();
+})();
+// ===================== end v232 =====================
 </script>
 </body>
 </html>
