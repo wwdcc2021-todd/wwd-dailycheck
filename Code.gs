@@ -146,9 +146,9 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v226';   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
+var APP_VERSION = 'v227';   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-25';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '00:45';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '01:14';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -25622,6 +25622,98 @@ function posAnWindowV226_(opt, todayYmd) {
   };
 }
 
+/** v227：兩日期（YYYY-MM-DD）相隔天數（b - a）。 */
+function posAnDiffDaysV227_(a, b) {
+  if (!posLsValidDateV214_(a) || !posLsValidDateV214_(b)) return 0;
+  var da = Date.UTC(Number(a.slice(0, 4)), Number(a.slice(5, 7)) - 1, Number(a.slice(8, 10)));
+  var db = Date.UTC(Number(b.slice(0, 4)), Number(b.slice(5, 7)) - 1, Number(b.slice(8, 10)));
+  return Math.round((db - da) / 86400000);
+}
+
+/** v227：計算進行中週／月的同期已過天數對齊範圍（供 KPI／通路／付款／異常使用；趨勢圖與星期幾仍保留完整上期資料）。 */
+function posAnAlignV227_(w, currentRows, priorRows) {
+  var today = (w && w.today) ? w.today : chicagoTodayYmd_();
+  var curStart = w.current.start, curEnd = w.current.end;
+  var priStart = w.prior.start, priEnd = w.prior.end;
+  var curArr = Array.isArray(currentRows) ? currentRows : [];
+  var priArr = Array.isArray(priorRows) ? priorRows : [];
+
+  if (w.mode === 'day') {
+    return {
+      partial: false, days: 1,
+      current: { start: curStart, end: curEnd },
+      prior: { start: priStart, end: priEnd },
+      aligned_prior_rows: priArr.slice()
+    };
+  }
+
+  var maxCur = '';
+  curArr.forEach(function (r) {
+    var d = r && r.business_date ? String(r.business_date).slice(0, 10) : '';
+    if (d >= curStart && d <= curEnd && d > maxCur) maxCur = d;
+  });
+
+  if (w.mode === 'week') {
+    var inProgress = (curEnd >= today);
+    if (!inProgress) {
+      return {
+        partial: false, days: 7,
+        current: { start: curStart, end: curEnd },
+        prior: { start: priStart, end: priEnd },
+        aligned_prior_rows: priArr.slice()
+      };
+    }
+    var cutW = maxCur || ((today >= curStart && today <= curEnd) ? today : curEnd);
+    var elapsedW = Math.max(1, Math.min(7, posAnDiffDaysV227_(curStart, cutW) + 1));
+    if (elapsedW < 7) {
+      var priCutW = posAnAddDaysV226_(priStart, elapsedW - 1);
+      return {
+        partial: true, days: elapsedW,
+        current: { start: curStart, end: cutW },
+        prior: { start: priStart, end: priCutW },
+        aligned_prior_rows: priArr.filter(function (r) { return r.business_date >= priStart && r.business_date <= priCutW; })
+      };
+    }
+    return {
+      partial: false, days: 7,
+      current: { start: curStart, end: curEnd },
+      prior: { start: priStart, end: priEnd },
+      aligned_prior_rows: priArr.slice()
+    };
+  }
+
+  // mode === 'month'
+  var curMonthEndDay = Number(curEnd.slice(8, 10)) || 31;
+  var inProgressM = (curEnd >= today);
+  if (!inProgressM) {
+    return {
+      partial: false, days: curMonthEndDay,
+      current: { start: curStart, end: curEnd },
+      prior: { start: priStart, end: priEnd },
+      aligned_prior_rows: priArr.slice()
+    };
+  }
+  var cutM = maxCur || ((today >= curStart && today <= curEnd) ? today : curEnd);
+  var dayD = Math.max(1, Math.min(curMonthEndDay, Number(cutM.slice(8, 10)) || curMonthEndDay));
+  if (dayD < curMonthEndDay) {
+    var prevMonthEndDay = Number(priEnd.slice(8, 10)) || 30;
+    var priD = Math.min(dayD, prevMonthEndDay);
+    var priCutM = priStart.slice(0, 8) + (priD < 10 ? '0' : '') + priD;
+    return {
+      partial: true, days: dayD,
+      current: { start: curStart, end: cutM },
+      prior: { start: priStart, end: priCutM },
+      aligned_prior_rows: priArr.filter(function (r) { return r.business_date >= priStart && r.business_date <= priCutM; })
+    };
+  }
+  return {
+    partial: false, days: curMonthEndDay,
+    current: { start: curStart, end: curEnd },
+    prior: { start: priStart, end: priEnd },
+    aligned_prior_rows: priArr.slice()
+  };
+}
+
 /** 餐館營收資訊「分析」v226：依日／週／月讀取當期與對比期資料（單店／全部皆適用）。 */
 function getPosAnalyticsV226(token, opt) {
   try {
@@ -25708,6 +25800,7 @@ function getPosAnalyticsV226(token, opt) {
       end_date: w.fetch_end,
       current_rows: currentRows,
       prior_rows: priorRows,
+      aligned: posAnAlignV227_(w, currentRows, priorRows),
       rows: rows,
       stores: stores,
       available_dates: dates,
