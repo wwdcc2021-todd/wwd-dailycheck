@@ -2570,7 +2570,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v229 · 2026-12-25 09:26 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v230 · 2026-12-25 10:36 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2620,7 +2620,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v229 · 2026-12-25 09:26 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v230 · 2026-12-25 10:36 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -18133,7 +18133,7 @@ function wwdLoginTimingShow_(t){
 }
 
 /* v111（Todd 12/15 電話）：登入時送給伺服器的頁面版本。建置時寫死，不從伺服器或版本字讀（版本字之後會加上時間）。 */
-var WWD_CLIENT_VERSION_V112 = 'v229';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
+var WWD_CLIENT_VERSION_V112 = 'v230';   // v164：與線上版號同步   // v113 hotfix；v114 改為 v114；v115 改為 v115
 function wwdLoginVersionOpts_(base){
   var o = {};
   if (base && typeof base === 'object') { for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) o[k] = base[k]; }
@@ -34767,6 +34767,79 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 #wwd-revenue-screen .wwd-an226-tbl-4 td{font-size:11.5px;padding:6px 4px}
 #wwd-revenue-screen .wwd-an226-tbl-4 .th-dot{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:3px;vertical-align:middle}
 #wwd-revenue-screen .wwd-an226-core-tot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;padding-top:8px;border-top:.5px solid #E5E5EA;font-size:12px;color:#3A3A3C;font-variant-numeric:tabular-nums}
+
+/* ---- v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤 ---- */
+#wwd-revenue-screen .wwd-an230-card-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;margin:0 0 2px}
+#wwd-revenue-screen .wwd-an230-card-hd h2{margin:0;flex:1 1 auto;min-width:0}
+#wwd-revenue-screen .wwd-an230-expand-btn{flex:0 0 auto;border:1px solid #c7d6e6;background:#f2f7fc;color:#1f4e79;font:inherit;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;line-height:1.2;-webkit-tap-highlight-color:transparent}
+#wwd-revenue-screen .wwd-an230-expand-btn:active{background:#dceaf8}
+#wwd-revenue-screen [data-an-card="channel"] .wwd-an226-bars,
+#wwd-revenue-screen [data-an-card="payment"] .wwd-an226-bars{cursor:pointer}
+.wwd-an230-chart-wrap{position:relative}
+#wwd-revenue-screen .wwd-an-svg[data-an230-scrub="1"]{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}
+#wwd-an-landscape-modal-v230 .wwd-an-svg[data-an230-scrub="1"]{touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.wwd-an-crosshair-v230,.wwd-an-focus-dot-v230{pointer-events:none}
+.wwd-an230-popover{background:rgba(255,255,255,.97);border:1px solid #c7d6e6;border-radius:12px;box-shadow:0 4px 16px rgba(15,23,42,.13);padding:8px 10px;font-size:12px;line-height:1.45;color:#1C1C1E;box-sizing:border-box}
+.wwd-an230-chart-wrap .wwd-an230-popover{margin:6px 0 4px;width:100%}
+.wwd-an230-modal-chart-wrap .wwd-an230-popover{position:absolute;top:8px;z-index:5;max-width:340px;min-width:210px;pointer-events:none}
+.wwd-an230-modal-chart-wrap .wwd-an230-popover.is-left{left:10px;right:auto}
+.wwd-an230-modal-chart-wrap .wwd-an230-popover.is-right{right:10px;left:auto}
+.wwd-an230-pop-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid #edf2f7;padding-bottom:4px;margin-bottom:5px;flex-wrap:wrap}
+.wwd-an230-pop-date{font-weight:800;color:#1f4e79;font-size:12.5px}
+.wwd-an230-pop-cmp{font-size:11px;color:#64748b}
+.wwd-an230-pop-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 0;flex-wrap:wrap}
+.wwd-an230-pop-st{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:#1C1C1E;white-space:nowrap}
+.wwd-an230-pop-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.wwd-an230-pop-vals{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.wwd-an230-pop-cur{font-weight:800;color:#1C1C1E}
+.wwd-an230-pop-pri{color:#64748b}
+.wwd-an230-pop-unelapsed{color:#8E8E93;font-style:italic}
+html.wwd-an230-modal-open,html.wwd-an230-modal-open body{overflow:hidden !important}
+#wwd-an-landscape-modal-v230{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:transparent}
+#wwd-an-landscape-modal-v230[hidden]{display:none !important}
+#wwd-an-landscape-modal-v230 .wwd-an230-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.58)}
+#wwd-an-landscape-modal-v230 .wwd-an230-stage{position:relative;z-index:1;background:#ffffff;width:96vw;height:92vh;max-width:1360px;max-height:860px;border-radius:16px;box-shadow:0 18px 48px rgba(15,23,42,.28);display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
+#wwd-an-landscape-modal-v230 .wwd-an230-stage.is-rotated{position:fixed;top:50%;left:50%;width:100vh;height:100vw;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center;border-radius:0;max-width:none;max-height:none;box-shadow:none;padding-left:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-bottom,0px)}
+#wwd-an-landscape-modal-v230 .wwd-an230-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-bottom:1px solid #e2e8f0;background:#f8fafc;flex:0 0 auto}
+#wwd-an-landscape-modal-v230 .wwd-an230-hd-txt{display:flex;align-items:baseline;gap:10px;min-width:0;flex:1 1 auto;overflow:hidden}
+#wwd-an-landscape-modal-v230 .wwd-an230-title{margin:0;font-size:15px;font-weight:800;color:#1f4e79;white-space:nowrap}
+#wwd-an-landscape-modal-v230 .wwd-an230-sub{font-size:12px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wwd-an-landscape-modal-v230 .wwd-an230-close{flex:0 0 auto;border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;font:inherit;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+#wwd-an-landscape-modal-v230 .wwd-an230-close:active{background:#f1f5f9}
+#wwd-an-landscape-modal-v230 .wwd-an230-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 14px 10px;display:flex;flex-direction:column;box-sizing:border-box}
+#wwd-an-landscape-modal-v230 .wwd-an230-modal-chart-wrap{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center}
+#wwd-an-landscape-modal-v230 .wwd-an230-modal-chart-wrap .wwd-an-svg{width:100%;height:100%;max-height:100%;display:block}
+#wwd-an-landscape-modal-v230 .wwd-an230-modal-hint{font-size:11.5px;color:#64748b;text-align:center;margin-top:4px;flex:0 0 auto}
+#wwd-an-landscape-modal-v230 .wwd-an226-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 6px;font-size:12px;color:#3A3A3C;flex:0 0 auto}
+#wwd-an-landscape-modal-v230 .wwd-an226-legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#wwd-an-landscape-modal-v230 .wwd-an226-legend i.sq{display:inline-block;width:10px;height:10px;border-radius:3px}
+#wwd-an-landscape-modal-v230 .wwd-an226-legend i.ln{display:inline-block;width:16px;height:0;border-top:2.5px solid currentColor}
+#wwd-an-landscape-modal-v230 .wwd-an226-legend i.ln-dash{display:inline-block;width:16px;height:0;border-top:2.5px dashed currentColor}
+#wwd-an-landscape-modal-v230 .wwd-an-badges{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px;flex:0 0 auto}
+#wwd-an-landscape-modal-v230 .wwd-an-pill{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#eef2f7;color:#334e68}
+#wwd-an-landscape-modal-v230 .wwd-an-pill.is-best{background:#e6f6ec;color:#1E8E3E}
+#wwd-an-landscape-modal-v230 .wwd-an-pill.is-worst{background:#fdecea;color:#C0392B}
+#wwd-an-landscape-modal-v230 .wwd-an-tip{margin-top:6px;padding:7px 10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;color:#1C1C1E;flex:0 0 auto}
+#wwd-an-landscape-modal-v230 .wwd-an-tip .muted{color:#8E8E93}
+#wwd-an-landscape-modal-v230 .wwd-an226-bars{display:flex;flex-direction:column;gap:10px;margin:6px 0}
+#wwd-an-landscape-modal-v230 .wwd-an226-brow{display:flex;flex-direction:column;gap:4px}
+#wwd-an-landscape-modal-v230 .wwd-an226-bcat{font-size:13px;font-weight:700;color:#1C1C1E}
+#wwd-an-landscape-modal-v230 .wwd-an226-bline{display:flex;align-items:center;gap:10px}
+#wwd-an-landscape-modal-v230 .wwd-an226-bar-track{flex:1 1 auto;height:14px;background:#edf2f7;border-radius:7px;overflow:hidden;min-width:80px}
+#wwd-an-landscape-modal-v230 .wwd-an226-bar-fill{display:block;height:100%;border-radius:7px}
+#wwd-an-landscape-modal-v230 .wwd-an226-bar-val{flex:0 0 auto;min-width:128px;text-align:right;font-size:12px;font-weight:600;color:#334e68;font-variant-numeric:tabular-nums}
+#wwd-an-landscape-modal-v230 .wwd-an226-bscale{font-size:11.5px;color:#64748b;margin:6px 0 0}
+#wwd-an-landscape-modal-v230 .wwd-an-tips{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:12.5px;color:#334e68;flex-wrap:wrap}
+#wwd-an-landscape-modal-v230 .wwd-an230-pager{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:5px 12px calc(5px + env(safe-area-inset-right,0px));border-top:1px solid #e2e8f0;background:#f8fafc;touch-action:none;user-select:none;-webkit-user-select:none}
+#wwd-an-landscape-modal-v230 .wwd-an230-nav{flex:0 0 auto;width:36px;height:32px;border:1px solid #c7d6e6;background:#ffffff;color:#1f4e79;font:inherit;font-size:15px;font-weight:800;border-radius:999px;cursor:pointer;line-height:1;-webkit-tap-highlight-color:transparent}
+#wwd-an-landscape-modal-v230 .wwd-an230-nav:active{background:#dceaf8}
+#wwd-an-landscape-modal-v230 .wwd-an230-pager-count{flex:0 0 auto;font-size:12px;font-weight:700;color:#475569;font-variant-numeric:tabular-nums;min-width:28px;text-align:center}
+#wwd-an-landscape-modal-v230 .wwd-an230-pills{display:flex;align-items:center;gap:6px;min-width:0;overflow-x:auto}
+#wwd-an-landscape-modal-v230 .wwd-an230-pill{flex:0 0 auto;border:1px solid #d5dee8;background:#ffffff;color:#334e68;font:inherit;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+#wwd-an-landscape-modal-v230 .wwd-an230-pill.is-active{background:#1f4e79;border-color:#1f4e79;color:#ffffff;font-weight:800}
+#wwd-an-landscape-modal-v230 .wwd-an230-pager-hint{flex:0 1 auto;font-size:11px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:4px}
+#wwd-an-landscape-modal-v230 .wwd-an230-hd,#wwd-an-landscape-modal-v230 .wwd-an226-legend,#wwd-an-landscape-modal-v230 .wwd-an-badges{touch-action:none}
+@media (max-width:900px){#wwd-an-landscape-modal-v230 .wwd-an230-pager-hint{display:none}}
 /* ===================== end v226 style ===================== */
 </style>
 <script id="wwd-v226-script">
@@ -35075,17 +35148,21 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     return '<span style="color:' + col + ';font-weight:700">(' + sign + money0_(Math.abs(diff)) + ' / ' + (diff > 0.005 && pct[0] !== '+' ? '+' : '') + pct + ')</span>';
   }
 
+  function cardHeaderV230_(chartKey, title){
+    return '<div class="wwd-an230-card-hd" data-an230-expand="' + esc_(chartKey) + '">' +
+      '<h2>' + esc_(title) + '</h2>' +
+      '<button type="button" class="wwd-an230-expand-btn" data-an230-expand="' + esc_(chartKey) + '" aria-label="橫向放大檢視 ' + esc_(title) + '">⤢ 橫向放大</button>' +
+    '</div>';
+  }
+
   // ---------- CRITICAL: 共用最大金額比例尺的橫向對比長條圖（Todd 2026-12-25 00:37 & 01:13 CST） ----------
-  function renderDollarBarChart_(cardType, title, subtitle, categories, seriesList, footerHtml){
+  function renderDollarBarBodyHtml_(title, categories, seriesList, footerHtml){
     var globalMax = 0;
     seriesList.forEach(function(s){
       s.values.forEach(function(v){ if (v > globalMax) globalMax = v; });
     });
     var hasAny = globalMax > 0;
-    var h = '<section class="wwd-an-card" data-an-card="' + esc_(cardType) + '" data-an-dollar-scale="1" data-an-global-max="' + globalMax.toFixed(2) + '">';
-    h += '<h2>' + esc_(title) + '</h2>';
-    if (subtitle) h += '<p class="wwd-an-sub">' + esc_(subtitle) + '</p>';
-    h += '<div class="wwd-an226-legend">' + seriesList.map(function(s){
+    var h = '<div class="wwd-an226-legend">' + seriesList.map(function(s){
       return '<span><i class="sq" style="background:' + s.color + '"></i>' + esc_(s.name) + '（' + esc_(money0_(s.total)) + '）</span>';
     }).join('') + '</div>';
     if (!hasAny) {
@@ -35112,13 +35189,22 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       h += '<p class="wwd-an226-bscale">條長依金額比例繪製（全圖最大基準：' + esc_(money0_(globalMax)) + '），右側點後為各系列佔比（%）。</p>';
     }
     if (footerHtml) h += footerHtml;
+    return { html: h, globalMax: globalMax };
+  }
+
+  function renderDollarBarChart_(cardType, title, subtitle, categories, seriesList, footerHtml){
+    var built = renderDollarBarBodyHtml_(title, categories, seriesList, footerHtml);
+    var h = '<section class="wwd-an-card" data-an-card="' + esc_(cardType) + '" data-an-dollar-scale="1" data-an-global-max="' + built.globalMax.toFixed(2) + '">';
+    h += cardHeaderV230_(cardType, title);
+    if (subtitle) h += '<p class="wwd-an-sub">' + esc_(subtitle) + '</p>';
+    h += built.html;
     h += '</section>';
     return h;
   }
 
   // ---------- 折線趨勢圖（支援單店 1 實＋1 虛，或雙店 2 實＋2 虛；上期虛線延伸完整上週／上月） ----------
-  function renderCompareLineSvg_(labels, seriesList, chartId){
-    var W = 640, H = 200, padL = 50, padR = 14, padT = 16, padB = 28;
+  function renderCompareLineSvg_(labels, seriesList, chartId, dims){
+    var W = (dims && dims.W) || 640, H = (dims && dims.H) || 200, padL = 52, padR = 16, padT = 18, padB = 28;
     var plotW = W - padL - padR, plotH = H - padT - padB;
     var maxV = 0;
     seriesList.forEach(function(s){
@@ -35130,7 +35216,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     var xOf = function(i){ return padL + (n === 1 ? plotW / 2 : (i / (n - 1)) * plotW); };
     var yOf = function(v){ return padT + plotH - (v / nice) * plotH; };
 
-    var svg = '<svg class="wwd-an-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="營收趨勢對比圖" data-an226-chart="' + esc_(chartId) + '">';
+    var svg = '<svg class="wwd-an-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="營收趨勢對比圖" data-an226-chart="' + esc_(chartId) + '" data-an230-scrub="1" data-an230-chart="' + esc_(chartId) + '" data-an230-vb-w="' + W + '" data-an230-vb-h="' + H + '" data-an230-pad-l="' + padL + '" data-an230-pad-r="' + padR + '" data-an230-pad-t="' + padT + '" data-an230-pad-b="' + padB + '" data-an230-n="' + n + '" data-an230-nice="' + nice + '">';
     for (var g = 0; g <= 4; g++) {
       var gv = nice * g / 4, gy = yOf(gv);
       svg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="#E5E5EA" stroke-width="1"/>';
@@ -35162,18 +35248,19 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         });
       });
     });
+    svg += '<g class="wwd-an230-overlay-g"></g>';
     var colW = plotW / n;
     for (var hi = 0; hi < n; hi++) {
       var hx = Math.max(padL, xOf(hi) - colW / 2);
-      svg += '<rect x="' + hx.toFixed(1) + '" y="' + padT + '" width="' + Math.max(12, colW).toFixed(1) + '" height="' + plotH + '" fill="transparent" style="cursor:pointer" data-an226-hit="' + hi + '" data-an226-chart="' + esc_(chartId) + '"/>';
+      svg += '<rect x="' + hx.toFixed(1) + '" y="' + padT + '" width="' + Math.max(12, colW).toFixed(1) + '" height="' + plotH + '" fill="transparent" style="cursor:crosshair" data-an226-hit="' + hi + '" data-an226-chart="' + esc_(chartId) + '"/>';
     }
     svg += '</svg>';
     return svg;
   }
 
   // ---------- 群組垂直長條圖（星期幾／每週比較；未到來日期只畫有資料的上期條，不畫 0 值空條） ----------
-  function renderGroupedBarSvg_(labels, seriesList, avgLines, chartId){
-    var W = 640, H = 196, padL = 50, padR = 12, padT = 16, padB = 30;
+  function renderGroupedBarSvg_(labels, seriesList, avgLines, chartId, dims){
+    var W = (dims && dims.W) || 640, H = (dims && dims.H) || 196, padL = 52, padR = 14, padT = 18, padB = 30;
     var plotW = W - padL - padR, plotH = H - padT - padB;
     var maxV = 0;
     seriesList.forEach(function(s){ s.values.forEach(function(v){ if (v !== null && v !== undefined && v > maxV) maxV = v; }); });
@@ -35246,7 +35333,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     return hours;
   }
 
-  function renderHourlyCard_(hourly, storeCode, stores, w){
+  function renderHourlyCard_(hourly, storeCode, stores, w, chartsMap, storeName){
     var hasCur = hourly && Array.isArray(hourly.current) && hourly.current.length > 0;
     var hasPri = hourly && Array.isArray(hourly.prior) && hourly.prior.length > 0;
     if (!hasCur && !hasPri) {
@@ -35254,15 +35341,16 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     }
     var hrSet = {};
     var series = [];
+    var priLbl = w.compare_label || '上週同日';
     if (storeCode === 'all') {
       stores.forEach(function(st, idx){
         var map = hourlySeries_(hourly.current, st.store_code);
         Object.keys(map).forEach(function(h){ hrSet[h] = 1; });
-        series.push({ key: st.store_code + '_cur', name: st.store + ' 本日', color: storeColor_(st.store_code, idx), dashed: false, map: map });
+        series.push({ key: st.store_code + '_cur', pairKey: st.store_code, isCur: true, storeName: st.store, name: st.store + ' 本日', color: storeColor_(st.store_code, idx), dashed: false, map: map });
         var pmap = hourlySeries_(hourly.prior, st.store_code);
         if (Object.keys(pmap).length) {
           Object.keys(pmap).forEach(function(h){ hrSet[h] = 1; });
-          series.push({ key: st.store_code + '_pri', name: st.store + ' ' + (w.compare_label || '上週同日'), color: storePriorColor_(st.store_code, idx), dashed: true, map: pmap });
+          series.push({ key: st.store_code + '_pri', pairKey: st.store_code, isCur: false, storeName: st.store, name: st.store + ' ' + priLbl, color: storePriorColor_(st.store_code, idx), dashed: true, map: pmap });
         }
       });
     } else {
@@ -35270,8 +35358,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       var priMap = hourlySeries_(hourly.prior, storeCode);
       Object.keys(curMap).forEach(function(h){ hrSet[h] = 1; });
       Object.keys(priMap).forEach(function(h){ hrSet[h] = 1; });
-      series.push({ key: 'current', name: '當日 ' + shortD_(w.current.start), color: COL_CUR, dashed: false, map: curMap });
-      series.push({ key: 'prior', name: (w.compare_label || '上週同日') + ' ' + shortD_(w.prior.start), color: COL_PRIOR, dashed: true, map: priMap });
+      series.push({ key: 'current', pairKey: 'single', isCur: true, storeName: storeName || storeCode, name: '當日 ' + shortD_(w.current.start), color: COL_CUR, dashed: false, map: curMap });
+      series.push({ key: 'prior', pairKey: 'single', isCur: false, storeName: storeName || storeCode, name: priLbl + ' ' + shortD_(w.prior.start), color: COL_PRIOR, dashed: true, map: priMap });
     }
     var hrs = Object.keys(hrSet).map(Number).sort(function(a, b){ return a - b; });
     if (!hrs.length) {
@@ -35279,13 +35367,39 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     }
     var labels = hrs.map(function(h){ return (h < 10 ? '0' : '') + h + ':00'; });
     var plotSeries = series.map(function(s){
-      return { key: s.key, name: s.name, color: s.color, dashed: s.dashed, values: hrs.map(function(h){ return s.map[h] !== undefined ? Math.round(s.map[h] * 100) / 100 : null; }) };
+      return { key: s.key, pairKey: s.pairKey, isCur: s.isCur, storeName: s.storeName, name: s.name, color: s.color, dashed: s.dashed, values: hrs.map(function(h){ return s.map[h] !== undefined ? Math.round(s.map[h] * 100) / 100 : null; }) };
     });
-    var h = '<section class="wwd-an-card" data-an-card="hourly"><h2>每小時累計營收對比</h2>';
-    h += '<div class="wwd-an226-legend">' + plotSeries.map(function(s){
+    var legendHtml = '<div class="wwd-an226-legend">' + plotSeries.map(function(s){
       return '<span><i class="' + (s.dashed ? 'ln-dash' : 'ln') + '" style="color:' + s.color + '"></i>' + esc_(s.name) + '</span>';
     }).join('') + '</div>';
+    var hourlyMeta = labels.map(function(lab){
+      return {
+        isHourly: true,
+        title: w.current.start + '（' + WD_NAMES[dow_(w.current.start)] + '） ' + lab,
+        cmpLabel: priLbl + ' ' + w.prior.start + '（' + WD_NAMES[dow_(w.prior.start)] + '）',
+        unelapsed: false
+      };
+    });
+    if (chartsMap) {
+      chartsMap.hourly = {
+        type: 'line',
+        chartId: 'hourly',
+        title: '每小時累計營收對比',
+        subtitle: w.current.start + ' vs ' + priLbl + ' ' + w.prior.start,
+        labels: labels,
+        series: plotSeries,
+        meta: hourlyMeta,
+        legendHtml: legendHtml
+      };
+    }
+    var h = '<section class="wwd-an-card" data-an-card="hourly">';
+    h += cardHeaderV230_('hourly', '每小時累計營收對比');
+    h += legendHtml;
+    h += '<div class="wwd-an230-chart-wrap" data-an230-wrap="hourly">';
     h += renderCompareLineSvg_(labels, plotSeries, 'hourly');
+    h += '<div class="wwd-an230-popover" data-an230-pop="hourly" hidden></div>';
+    h += '</div>';
+    h += '<div class="wwd-an-tip" id="wwd-an-hourly-tip"><span class="muted">點選或滑動圖上各時段看當日與' + esc_(priLbl) + '累計對比</span></div>';
     h += '</section>';
     return h;
   }
@@ -35604,8 +35718,10 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     // 2. Mode-specific Trend / Hourly / Weekly / Weekday Cards
     var tipData = null;
     var gTipMap = {};
+    var chartsMap = {};
+    var todayYmd = w.today || todayCst_();
     if (w.mode === 'day') {
-      h += renderHourlyCard_(res.hourly, AN226.store, stores, w);
+      h += renderHourlyCard_(res.hourly, AN226.store, stores, w, chartsMap, storeName);
     } else if (w.mode === 'week') {
       // 7-day trend (Mon..Sun): solid = current elapsed days; dashed = FULL previous week (all 7 days with data!)
       var wkLabels = ['週一', '週二', '週三', '週四', '週五', '週六', '週日'];
@@ -35620,31 +35736,56 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
           var byC = {}, byP = {};
           allCur.filter(function(r){ return r.store_code === st.store_code; }).forEach(function(r){ byC[r.business_date] = num_(r.net_sales); });
           allPri.filter(function(r){ return r.store_code === st.store_code; }).forEach(function(r){ byP[r.business_date] = num_(r.net_sales); });
-          seriesLine.push({ key: st.store_code + '_cur', pairKey: st.store_code, isCur: true, name: st.store + ' 本週', color: storeColor_(st.store_code, idx), dashed: false, values: wkDatesCur.map(function(d){ return byC[d] !== undefined ? byC[d] : null; }) });
-          seriesLine.push({ key: st.store_code + '_pri', pairKey: st.store_code, isCur: false, name: st.store + ' ' + priWkTag, color: storePriorColor_(st.store_code, idx), dashed: true, values: wkDatesPri.map(function(d){ return byP[d] !== undefined ? byP[d] : null; }) });
+          seriesLine.push({ key: st.store_code + '_cur', pairKey: st.store_code, isCur: true, storeName: st.store, name: st.store + ' 本週', color: storeColor_(st.store_code, idx), dashed: false, values: wkDatesCur.map(function(d){ return byC[d] !== undefined ? byC[d] : null; }) });
+          seriesLine.push({ key: st.store_code + '_pri', pairKey: st.store_code, isCur: false, storeName: st.store, name: st.store + ' ' + priWkTag, color: storePriorColor_(st.store_code, idx), dashed: true, values: wkDatesPri.map(function(d){ return byP[d] !== undefined ? byP[d] : null; }) });
         });
       } else {
         var cMap = {}, pMap = {};
         curRows.forEach(function(r){ cMap[r.business_date] = num_(r.net_sales); });
         fullPriRows.forEach(function(r){ pMap[r.business_date] = num_(r.net_sales); });
-        seriesLine.push({ key: 'current', pairKey: 'single', isCur: true, name: '本週（' + shortD_(w.current.start) + '–' + shortD_(w.current.end) + '）', color: COL_CUR, dashed: false, values: wkDatesCur.map(function(d){ return cMap[d] !== undefined ? cMap[d] : null; }) });
-        seriesLine.push({ key: 'prior', pairKey: 'single', isCur: false, name: priWkTag + '（' + shortD_(w.prior.start) + '–' + shortD_(w.prior.end) + '）', color: COL_PRIOR, dashed: true, values: wkDatesPri.map(function(d){ return pMap[d] !== undefined ? pMap[d] : null; }) });
+        seriesLine.push({ key: 'current', pairKey: 'single', isCur: true, storeName: storeName, name: '本週（' + shortD_(w.current.start) + '–' + shortD_(w.current.end) + '）', color: COL_CUR, dashed: false, values: wkDatesCur.map(function(d){ return cMap[d] !== undefined ? cMap[d] : null; }) });
+        seriesLine.push({ key: 'prior', pairKey: 'single', isCur: false, storeName: storeName, name: priWkTag + '（' + shortD_(w.prior.start) + '–' + shortD_(w.prior.end) + '）', color: COL_PRIOR, dashed: true, values: wkDatesPri.map(function(d){ return pMap[d] !== undefined ? pMap[d] : null; }) });
       }
-      tipData = { labels: wkLabels.map(function(lb, i){ return lb + '（' + shortD_(wkDatesCur[i]) + ' vs ' + shortD_(wkDatesPri[i]) + '）'; }), series: seriesLine };
-      h += '<section class="wwd-an-card" data-an-card="trend"><h2>7 天每日營收趨勢對比</h2>';
-      h += '<div class="wwd-an226-legend">' + seriesLine.map(function(s){
+      var wkTrendMeta = wkDatesCur.map(function(cd, i){
+        var pd = wkDatesPri[i];
+        var anyCur = seriesLine.some(function(s){ return s.isCur && s.values[i] !== null && s.values[i] !== undefined; });
+        return {
+          title: cd + '（' + WD_NAMES[dow_(cd)] + '）',
+          cmpLabel: priWkTag + ' ' + pd + '（' + WD_NAMES[dow_(pd)] + '）',
+          curDate: cd,
+          priDate: pd,
+          unelapsed: !anyCur && (cd > todayYmd || (al.partial && cd > al.curEnd))
+        };
+      });
+      var wkTrendLegend = '<div class="wwd-an226-legend">' + seriesLine.map(function(s){
         return '<span><i class="' + (s.dashed ? 'ln-dash' : 'ln') + '" style="color:' + s.color + '"></i>' + esc_(s.name) + '</span>';
       }).join('') + '</div>';
+      var wkSubStr = shortD_(w.current.start) + '–' + shortD_(w.current.end) + ' vs ' + priWkTag + ' ' + (isYoY ? (w.prior.start + '–' + shortD_(w.prior.end)) : (shortD_(w.prior.start) + '–' + shortD_(w.prior.end)));
+      chartsMap.trend = {
+        type: 'line', chartId: 'trend', title: '7 天每日營收趨勢對比', subtitle: wkSubStr,
+        labels: wkLabels, series: seriesLine, meta: wkTrendMeta, legendHtml: wkTrendLegend
+      };
+      tipData = { labels: wkLabels.map(function(lb, i){ return lb + '（' + shortD_(wkDatesCur[i]) + ' vs ' + shortD_(wkDatesPri[i]) + '）'; }), series: seriesLine };
+      h += '<section class="wwd-an-card" data-an-card="trend">' + cardHeaderV230_('trend', '7 天每日營收趨勢對比');
+      h += wkTrendLegend;
+      h += '<div class="wwd-an230-chart-wrap" data-an230-wrap="trend">';
       h += renderCompareLineSvg_(wkLabels, seriesLine, 'trend');
-      h += '<div class="wwd-an-tip" id="wwd-an-tip"><span class="muted">點選圖上各日看本週與' + esc_(priWkTag) + '詳細對比</span></div></section>';
+      h += '<div class="wwd-an230-popover" data-an230-pop="trend" hidden></div>';
+      h += '</div>';
+      h += '<div class="wwd-an-tip" id="wwd-an-tip"><span class="muted">點選或滑動圖上各日看本週與' + esc_(priWkTag) + '詳細對比</span></div></section>';
 
       // Weekday grouped bar (4 bars per elapsed weekday in 全部 mode, 2 bars for unelapsed Fri-Sun; 2 / 1 in single-store)
       var wdSeries = seriesLine.map(function(s){ return { key: s.key, pairKey: s.pairKey, isCur: s.isCur, name: s.name, color: s.color, muted: s.dashed, values: s.values }; });
-      gTipMap.weekday = { tipId: 'wwd-an-wd-tip', labels: tipData.labels, series: wdSeries };
-      h += '<section class="wwd-an-card" data-an-card="weekday"><h2>星期幾營收對比</h2>';
-      h += '<div class="wwd-an226-legend">' + wdSeries.map(function(s){
+      var wdLegendWk = '<div class="wwd-an226-legend">' + wdSeries.map(function(s){
         return '<span><i class="sq" style="background:' + s.color + '"></i>' + esc_(s.name) + '</span>';
       }).join('') + '</div>';
+      gTipMap.weekday = { tipId: 'wwd-an-wd-tip', labels: tipData.labels, series: wdSeries };
+      chartsMap.weekday = {
+        type: 'groupedBar', chartId: 'weekday', title: '星期幾營收對比', subtitle: wkSubStr,
+        labels: wkLabels, tipLabels: tipData.labels, series: wdSeries, avgLines: null, legendHtml: wdLegendWk, badgesHtml: ''
+      };
+      h += '<section class="wwd-an-card" data-an-card="weekday">' + cardHeaderV230_('weekday', '星期幾營收對比');
+      h += wdLegendWk;
       h += renderGroupedBarSvg_(wkLabels, wdSeries, null, 'weekday');
       h += '<div class="wwd-an-tip" id="wwd-an-wd-tip"><span class="muted">點選各星期看詳細金額</span></div></section>';
     } else {
@@ -35665,23 +35806,48 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
           allPri.filter(function(r){ return r.store_code === st.store_code; }).forEach(function(r){
             byDayP[Number(r.business_date.slice(8, 10))] = num_(r.net_sales);
           });
-          mSeries.push({ key: st.store_code + '_cur', pairKey: st.store_code, isCur: true, name: st.store + ' 本月', color: storeColor_(st.store_code, idx), dashed: false, values: mLabels.map(function(lb){ var k = Number(lb); return byDayC[k] !== undefined ? byDayC[k] : null; }) });
-          mSeries.push({ key: st.store_code + '_pri', pairKey: st.store_code, isCur: false, name: st.store + ' ' + priMoTag, color: storePriorColor_(st.store_code, idx), dashed: true, values: mLabels.map(function(lb){ var k = Number(lb); return byDayP[k] !== undefined ? byDayP[k] : null; }) });
+          mSeries.push({ key: st.store_code + '_cur', pairKey: st.store_code, isCur: true, storeName: st.store, name: st.store + ' 本月', color: storeColor_(st.store_code, idx), dashed: false, values: mLabels.map(function(lb){ var k = Number(lb); return byDayC[k] !== undefined ? byDayC[k] : null; }) });
+          mSeries.push({ key: st.store_code + '_pri', pairKey: st.store_code, isCur: false, storeName: st.store, name: st.store + ' ' + priMoTag, color: storePriorColor_(st.store_code, idx), dashed: true, values: mLabels.map(function(lb){ var k = Number(lb); return byDayP[k] !== undefined ? byDayP[k] : null; }) });
         });
       } else {
         var cmMap = {}, pmMap = {};
         curRows.forEach(function(r){ cmMap[Number(r.business_date.slice(8, 10))] = num_(r.net_sales); });
         fullPriRows.forEach(function(r){ pmMap[Number(r.business_date.slice(8, 10))] = num_(r.net_sales); });
-        mSeries.push({ key: 'current', pairKey: 'single', isCur: true, name: '本月（' + (w.month || w.current.start.slice(0, 7)) + '）', color: COL_CUR, dashed: false, values: mLabels.map(function(lb){ var k = Number(lb); return cmMap[k] !== undefined ? cmMap[k] : null; }) });
-        mSeries.push({ key: 'prior', pairKey: 'single', isCur: false, name: priMoFull + '（' + (w.prior_month || w.prior.start.slice(0, 7)) + '）', color: COL_PRIOR, dashed: true, values: mLabels.map(function(lb){ var k = Number(lb); return pmMap[k] !== undefined ? pmMap[k] : null; }) });
+        mSeries.push({ key: 'current', pairKey: 'single', isCur: true, storeName: storeName, name: '本月（' + (w.month || w.current.start.slice(0, 7)) + '）', color: COL_CUR, dashed: false, values: mLabels.map(function(lb){ var k = Number(lb); return cmMap[k] !== undefined ? cmMap[k] : null; }) });
+        mSeries.push({ key: 'prior', pairKey: 'single', isCur: false, storeName: storeName, name: priMoFull + '（' + (w.prior_month || w.prior.start.slice(0, 7)) + '）', color: COL_PRIOR, dashed: true, values: mLabels.map(function(lb){ var k = Number(lb); return pmMap[k] !== undefined ? pmMap[k] : null; }) });
       }
-      tipData = { labels: mLabels.map(function(x){ return x + ' 日'; }), series: mSeries };
-      h += '<section class="wwd-an-card" data-an-card="trend"><h2>每日營收趨勢對比</h2>';
-      h += '<div class="wwd-an226-legend">' + mSeries.map(function(s){
+      var curYmStr = w.month || w.current.start.slice(0, 7);
+      var priYmStr = w.prior_month || w.prior.start.slice(0, 7);
+      var moTrendMeta = mLabels.map(function(lb, idx){
+        var dn = Number(lb);
+        var dd = (dn < 10 ? '0' : '') + dn;
+        var cd = dn <= curDays ? (curYmStr + '-' + dd) : '';
+        var pd = dn <= priDays ? (priYmStr + '-' + dd) : '';
+        var anyCur = mSeries.some(function(s){ return s.isCur && s.values[idx] !== null && s.values[idx] !== undefined; });
+        return {
+          title: cd ? (cd + '（' + WD_NAMES[dow_(cd)] + '）') : (curYmStr + ' 無 ' + dn + ' 日'),
+          cmpLabel: pd ? (priMoFull + ' ' + pd + '（' + WD_NAMES[dow_(pd)] + '）') : (priMoFull + ' 無 ' + dn + ' 日'),
+          curDate: cd,
+          priDate: pd,
+          unelapsed: !anyCur && (!cd || cd > todayYmd || (al.partial && cd > al.curEnd))
+        };
+      });
+      var moTrendLegend = '<div class="wwd-an226-legend">' + mSeries.map(function(s){
         return '<span><i class="' + (s.dashed ? 'ln-dash' : 'ln') + '" style="color:' + s.color + '"></i>' + esc_(s.name) + '</span>';
       }).join('') + '</div>';
+      var moSubStr = (al.partial ? (shortD_(al.curStart) + '–' + shortD_(al.curEnd)) : curYmStr) + ' vs ' + priMoFull + ' ' + priYmStr;
+      chartsMap.trend = {
+        type: 'line', chartId: 'trend', title: '每日營收趨勢對比', subtitle: moSubStr,
+        labels: mLabels, series: mSeries, meta: moTrendMeta, legendHtml: moTrendLegend
+      };
+      tipData = { labels: mLabels.map(function(x){ return x + ' 日'; }), series: mSeries };
+      h += '<section class="wwd-an-card" data-an-card="trend">' + cardHeaderV230_('trend', '每日營收趨勢對比');
+      h += moTrendLegend;
+      h += '<div class="wwd-an230-chart-wrap" data-an230-wrap="trend">';
       h += renderCompareLineSvg_(mLabels, mSeries, 'trend');
-      h += '<div class="wwd-an-tip" id="wwd-an-tip"><span class="muted">點選圖上各日看本月與' + esc_(priMoTag) + '詳細對比</span></div></section>';
+      h += '<div class="wwd-an230-popover" data-an230-pop="trend" hidden></div>';
+      h += '</div>';
+      h += '<div class="wwd-an-tip" id="wwd-an-tip"><span class="muted">點選或滑動圖上各日看本月與' + esc_(priMoTag) + '詳細對比</span></div></section>';
 
       // Weekly bars vs weekly average (第 1 週..第 5 週; 4 bars in 全部 mode, 2 bars in single-store)
       var wkCardSeries = [], wkAvgLines = [], wkBadges = [];
@@ -35714,12 +35880,18 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
           wkBadges.push('<span class="wwd-an-pill is-worst">最弱週：' + esc_(wkBaseC.worst.label) + ' ' + esc_(money0_(wkBaseC.worst.total)) + '</span>');
         }
       }
+      var wkBadgesHtml = wkBadges.length ? '<div class="wwd-an-badges">' + wkBadges.join('') + '</div>' : '';
+      var wkLegendHtml = '<div class="wwd-an226-legend">' + wkCardSeries.map(function(s){
+        return '<span><i class="sq" style="background:' + s.color + '"></i>' + esc_(s.name) + '</span>';
+      }).join('') + '</div>';
       gTipMap.weekly = { tipId: 'wwd-an-wk-tip', labels: wkTipLabels, series: wkCardSeries };
-      h += '<section class="wwd-an-card" data-an-card="weekly"><h2>每週營收與週平均比較</h2>' +
-        (wkBadges.length ? '<div class="wwd-an-badges">' + wkBadges.join('') + '</div>' : '') +
-        '<div class="wwd-an226-legend">' + wkCardSeries.map(function(s){
-          return '<span><i class="sq" style="background:' + s.color + '"></i>' + esc_(s.name) + '</span>';
-        }).join('') + '</div>' +
+      chartsMap.weekly = {
+        type: 'groupedBar', chartId: 'weekly', title: '每週營收與週平均比較', subtitle: moSubStr,
+        labels: wkAxis, tipLabels: wkTipLabels, series: wkCardSeries, avgLines: wkAvgLines,
+        badgesHtml: wkBadgesHtml, legendHtml: wkLegendHtml
+      };
+      h += '<section class="wwd-an-card" data-an-card="weekly">' + cardHeaderV230_('weekly', '每週營收與週平均比較') +
+        wkBadgesHtml + wkLegendHtml +
         renderGroupedBarSvg_(wkAxis, wkCardSeries, wkAvgLines, 'weekly') +
         '<div class="wwd-an-tip" id="wwd-an-wk-tip"><span class="muted">點選各週看本月與' + esc_(priMoTag) + '詳細金額</span></div></section>';
 
@@ -35735,11 +35907,17 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
         wdBarSeries.push({ key: 'current', pairKey: 'single', isCur: true, name: '本月', color: COL_CUR, values: weekdayAvgMap_(curRows) });
         wdBarSeries.push({ key: 'prior', pairKey: 'single', isCur: false, name: priMoFull, color: COL_PRIOR, muted: true, values: weekdayAvgMap_(fullPriRows) });
       }
+      var wdLegendMo = '<div class="wwd-an226-legend">' + wdBarSeries.map(function(s){
+        return '<span><i class="sq" style="background:' + s.color + '"></i>' + esc_(s.name) + '</span>';
+      }).join('') + '</div>';
       gTipMap.weekday = { tipId: 'wwd-an-wd-tip', labels: wdLabels, series: wdBarSeries };
-      h += '<section class="wwd-an-card" data-an-card="weekday"><h2>星期幾平均營收</h2>' +
-        '<div class="wwd-an226-legend">' + wdBarSeries.map(function(s){
-          return '<span><i class="sq" style="background:' + s.color + '"></i>' + esc_(s.name) + '</span>';
-        }).join('') + '</div>' +
+      chartsMap.weekday = {
+        type: 'groupedBar', chartId: 'weekday', title: '星期幾平均營收', subtitle: moSubStr,
+        labels: wdLabels, tipLabels: wdLabels, series: wdBarSeries, avgLines: null,
+        badgesHtml: '', legendHtml: wdLegendMo
+      };
+      h += '<section class="wwd-an-card" data-an-card="weekday">' + cardHeaderV230_('weekday', '星期幾平均營收') +
+        wdLegendMo +
         renderGroupedBarSvg_(wdLabels, wdBarSeries, null, 'weekday') +
         '<div class="wwd-an-tip" id="wwd-an-wd-tip"><span class="muted">點選各星期看詳細平均金額</span></div></section>';
     }
@@ -35759,7 +35937,9 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       chSeries.push({ key: 'current', name: curPeriodName, color: COL_CUR, total: cCh.total, values: cCh.items.map(function(x){ return x.amount; }) });
       chSeries.push({ key: 'prior', name: priPeriodShort, color: COL_PRIOR, total: pCh.total, values: pCh.items.map(function(x){ return x.amount; }) });
     }
-    h += renderDollarBarChart_('channel', '銷售通路對比', isAll ? ('兩店' + curPeriodName + ' vs ' + priPeriodShort + '（同比例尺）') : (curPeriodName + ' vs ' + priPeriodName + '（同比例尺）'), chCats, chSeries);
+    var chSub = isAll ? ('兩店' + curPeriodName + ' vs ' + priPeriodShort + '（同比例尺）') : (curPeriodName + ' vs ' + priPeriodName + '（同比例尺）');
+    chartsMap.channel = { type: 'dollarBar', chartId: 'channel', title: '銷售通路對比', subtitle: chSub, categories: chCats, series: chSeries, footerHtml: '' };
+    h += renderDollarBarChart_('channel', '銷售通路對比', chSub, chCats, chSeries);
 
     // 4. 付款方式對比（CRITICAL：橫向長條圖共用單一 globalMax 金額比例尺；全部模式 4 條、單店 2 條，上期採同期對齊！）
     var payCats = ['刷卡', '現金', 'DoorDash', 'Uber Eats', 'Grubhub'];
@@ -35781,7 +35961,9 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       paySeries.push({ key: 'prior', name: priPeriodShort, color: COL_PRIOR, total: pPm.total, values: pPm.items.map(function(x){ return x.amount; }) });
       tipsFooter = '<div class="wwd-an-tips"><span>小費合計</span><b>' + esc_(money0_(cPm.tips)) + '（' + esc_(priPeriodShort) + ' ' + esc_(money0_(pPm.tips)) + '）</b></div>';
     }
-    h += renderDollarBarChart_('payment', '付款方式對比', isAll ? ('兩店' + curPeriodName + ' vs ' + priPeriodShort + '（同比例尺）') : (curPeriodName + ' vs ' + priPeriodName + '（同比例尺）'), payCats, paySeries, tipsFooter);
+    var paySub = isAll ? ('兩店' + curPeriodName + ' vs ' + priPeriodShort + '（同比例尺）') : (curPeriodName + ' vs ' + priPeriodName + '（同比例尺）');
+    chartsMap.payment = { type: 'dollarBar', chartId: 'payment', title: '付款方式對比', subtitle: paySub, categories: payCats, series: paySeries, footerHtml: tipsFooter };
+    h += renderDollarBarChart_('payment', '付款方式對比', paySub, payCats, paySeries, tipsFooter);
 
     // 5. 兩店核心指標對照表（全部模式：4 欄＝Plano 本期、Lewisville 本期、Plano 上期同期、Lewisville 上期同期）
     if (isAll && stores.length > 1) {
@@ -35834,6 +36016,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     box.innerHTML = h;
     box.__tipData226 = tipData;
     box.__gTipMap227 = gTipMap;
+    box.__an230Charts = chartsMap;
   }
 
   function formatTipHtml_(label, seriesList, idx){
@@ -36003,37 +36186,499 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       }
     });
 
-    var body = document.getElementById('wwd-an-body');
-    if (body) body.addEventListener('click', function(ev){
-      var t = ev.target;
-      if (!t || !t.closest) return;
-      var tog = t.closest('#wwd-an-alert-toggle');
-      if (tog) {
-        AN226.alertOpen = !AN226.alertOpen;
-        renderAnalyticsV226_();
-        return;
+
+  // ---------- v230：每日／每小時趨勢圖觸控追蹤（最近一日十字線＋明細氣泡）＋全圖表橫向鎖定全螢幕彈窗 ----------
+  var AN230_MODAL = { open: false, chartKey: '', lastIdx: null, prevHtmlOv: '', prevBodyOv: '', resizeBound: false, list: [], currentIndex: 0, suppressClick: false };
+
+  function buildScrubPopoverHtml_(spec, idx){
+    var m = (spec.meta && spec.meta[idx]) ? spec.meta[idx] : { title: spec.labels[idx] || '', cmpLabel: '', unelapsed: false };
+    var pairs = [], byKey = {};
+    (spec.series || []).forEach(function(s){
+      var pk = s.pairKey || s.key || '_';
+      if (!byKey[pk]) {
+        byKey[pk] = { name: s.storeName || s.name, color: s.color, cur: null, pri: null };
+        pairs.push(byKey[pk]);
       }
-      var hit = t.closest('[data-an226-hit]');
-      if (hit && body.__tipData226) {
-        var idx = Number(hit.getAttribute('data-an226-hit'));
-        var td = body.__tipData226;
-        var tip = document.getElementById('wwd-an-tip');
-        if (tip && td && td.labels[idx] !== undefined) {
-          tip.innerHTML = formatTipHtml_(td.labels[idx], td.series, idx);
-        }
-        return;
-      }
-      var ghit = t.closest('[data-an226-ghit]');
-      if (ghit && body.__gTipMap227) {
-        var cid = ghit.getAttribute('data-an226-gchart');
-        var gidx = Number(ghit.getAttribute('data-an226-ghit'));
-        var gtd = body.__gTipMap227[cid];
-        var gtip = gtd ? document.getElementById(gtd.tipId) : null;
-        if (gtip && gtd && gtd.labels[gidx] !== undefined) {
-          gtip.innerHTML = formatTipHtml_(gtd.labels[gidx], gtd.series, gidx);
-        }
+      if (s.isCur) {
+        byKey[pk].cur = s.values[idx];
+        byKey[pk].color = s.color;
+        if (s.storeName) byKey[pk].name = s.storeName;
+      } else {
+        byKey[pk].pri = s.values[idx];
       }
     });
+    var html = '<div class="wwd-an230-pop-hd">' +
+      '<span class="wwd-an230-pop-date">' + esc_(m.title) + '</span>' +
+      (m.cmpLabel ? '<span class="wwd-an230-pop-cmp">對比 ' + esc_(m.cmpLabel) + '</span>' : '') +
+    '</div>';
+    pairs.forEach(function(p){
+      var hasCur = p.cur !== null && p.cur !== undefined;
+      var hasPri = p.pri !== null && p.pri !== undefined;
+      var curHtml = hasCur
+        ? '<span class="wwd-an230-pop-cur">本期 ' + esc_(money0_(p.cur)) + '</span>'
+        : (m.unelapsed ? '<span class="wwd-an230-pop-unelapsed">本期：尚未營業</span>' : '<span class="wwd-an230-pop-unelapsed">本期：待補</span>');
+      var priHtml = hasPri
+        ? '<span class="wwd-an230-pop-pri">對比 ' + esc_(money0_(p.pri)) + '</span>'
+        : '<span class="wwd-an230-pop-pri">對比：待補</span>';
+      var deltaHtml = (hasCur && hasPri) ? deltaInline_(p.cur, p.pri) : '';
+      html += '<div class="wwd-an230-pop-row">' +
+        '<span class="wwd-an230-pop-st"><i class="wwd-an230-pop-dot" style="background:' + p.color + '"></i>' + esc_(p.name) + '</span>' +
+        '<span class="wwd-an230-pop-vals">' + curHtml + ' · ' + priHtml + (deltaHtml ? ' ' + deltaHtml : '') + '</span>' +
+      '</div>';
+    });
+    return html;
+  }
+
+  function applyScrubAtIndex_(svg, spec, idx, isModal){
+    if (!svg || !spec || !spec.labels || !spec.labels.length) return;
+    var n = spec.labels.length;
+    idx = Math.max(0, Math.min(n - 1, idx));
+    var W = Number(svg.getAttribute('data-an230-vb-w')) || 640;
+    var H = Number(svg.getAttribute('data-an230-vb-h')) || 200;
+    var padL = Number(svg.getAttribute('data-an230-pad-l')) || 52;
+    var padR = Number(svg.getAttribute('data-an230-pad-r')) || 16;
+    var padT = Number(svg.getAttribute('data-an230-pad-t')) || 18;
+    var padB = Number(svg.getAttribute('data-an230-pad-b')) || 28;
+    var nice = Number(svg.getAttribute('data-an230-nice')) || 1;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var cx = padL + (n === 1 ? plotW / 2 : (idx / (n - 1)) * plotW);
+    var yOf = function(v){ return padT + plotH - (v / nice) * plotH; };
+
+    var ov = svg.querySelector('.wwd-an230-overlay-g');
+    if (ov) {
+      var gHtml = '<line class="wwd-an-crosshair-v230" x1="' + cx.toFixed(1) + '" y1="' + padT + '" x2="' + cx.toFixed(1) + '" y2="' + (padT + plotH) + '" stroke="#1f4e79" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.78"/>';
+      (spec.series || []).forEach(function(s){
+        var v = s.values[idx];
+        if (v !== null && v !== undefined) {
+          var cy = yOf(v);
+          gHtml += '<circle class="wwd-an-focus-dot-v230" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (s.dashed ? '4.5' : '5.5') + '" fill="' + s.color + '" stroke="#ffffff" stroke-width="2" data-focus-series="' + esc_(s.key || '') + '"/>';
+        }
+      });
+      ov.innerHTML = gHtml;
+    }
+    svg.setAttribute('data-an230-active-idx', String(idx));
+
+    var wrap = svg.closest('.wwd-an230-chart-wrap, .wwd-an230-modal-chart-wrap');
+    var pop = wrap ? wrap.querySelector('.wwd-an230-popover') : null;
+    if (pop) {
+      pop.innerHTML = buildScrubPopoverHtml_(spec, idx);
+      pop.setAttribute('data-an230-idx', String(idx));
+      pop.hidden = false;
+      if (isModal) {
+        var frac = n <= 1 ? 0.5 : (idx / (n - 1));
+        pop.classList.toggle('is-left', frac > 0.52);
+        pop.classList.toggle('is-right', frac <= 0.52);
+      }
+    }
+    if (!isModal) {
+      var body = document.getElementById('wwd-an-body');
+      if (spec.chartId === 'trend' && body && body.__tipData226 && body.__tipData226.labels[idx] !== undefined) {
+        var tip = document.getElementById('wwd-an-tip');
+        if (tip) tip.innerHTML = formatTipHtml_(body.__tipData226.labels[idx], body.__tipData226.series, idx);
+      } else if (spec.chartId === 'hourly') {
+        var htip = document.getElementById('wwd-an-hourly-tip');
+        if (htip && spec.labels[idx] !== undefined) htip.innerHTML = formatTipHtml_(spec.labels[idx], spec.series, idx);
+      }
+    } else {
+      AN230_MODAL.lastIdx = idx;
+    }
+  }
+
+  function pointerToNearestIdx_(svg, ev){
+    var pt = (ev.touches && ev.touches.length) ? ev.touches[0]
+      : ((ev.changedTouches && ev.changedTouches.length) ? ev.changedTouches[0] : ev);
+    if (!pt || typeof pt.clientX !== 'number' || typeof pt.clientY !== 'number') return null;
+    var rect = svg.getBoundingClientRect();
+    if (!(rect.width > 0 && rect.height > 0)) return null;
+    var stage = svg.closest('.wwd-an230-stage');
+    var isRot = !!(stage && stage.classList.contains('is-rotated'));
+    var W = Number(svg.getAttribute('data-an230-vb-w')) || 640;
+    var H = Number(svg.getAttribute('data-an230-vb-h')) || 200;
+    var padL = Number(svg.getAttribute('data-an230-pad-l')) || 52;
+    var padR = Number(svg.getAttribute('data-an230-pad-r')) || 16;
+    var n = Number(svg.getAttribute('data-an230-n')) || 1;
+    // CRITICAL: when stage is rotated 90deg clockwise, visual horizontal axis runs along screen Y
+    var visW = isRot ? rect.height : rect.width;
+    var visH = isRot ? rect.width : rect.height;
+    var localX = isRot ? (pt.clientY - rect.top) : (pt.clientX - rect.left);
+    var scale = Math.min(visW / W, visH / H);
+    if (!(scale > 0)) return null;
+    var offsetX = (visW - W * scale) / 2;
+    var vbX = (localX - offsetX) / scale;
+    if (n <= 1) return 0;
+    var t = (vbX - padL) / (W - padL - padR);
+    return Math.round(Math.max(0, Math.min(1, t)) * (n - 1));
+  }
+
+  function handleScrubEvent_(svg, ev, isModal){
+    var cid = svg.getAttribute('data-an230-chart');
+    var body = document.getElementById('wwd-an-body');
+    var spec = (body && body.__an230Charts && cid) ? body.__an230Charts[cid] : null;
+    if (!spec || spec.type !== 'line') return;
+    var idx = pointerToNearestIdx_(svg, ev);
+    if (idx === null) return;
+    applyScrubAtIndex_(svg, spec, idx, isModal);
+  }
+
+  function ensureModalEl_(){
+    var m = document.getElementById('wwd-an-landscape-modal-v230');
+    if (m) return m;
+    m = document.createElement('div');
+    m.id = 'wwd-an-landscape-modal-v230';
+    m.className = 'wwd-an230-modal';
+    m.setAttribute('role', 'dialog');
+    m.setAttribute('aria-modal', 'true');
+    m.setAttribute('aria-label', '橫向放大圖表');
+    m.hidden = true;
+    m.innerHTML =
+      '<div class="wwd-an230-backdrop" data-an230-close="1"></div>' +
+      '<div class="wwd-an230-stage">' +
+        '<div class="wwd-an230-hd">' +
+          '<div class="wwd-an230-hd-txt"><h3 class="wwd-an230-title"></h3><span class="wwd-an230-sub"></span></div>' +
+          '<button type="button" class="wwd-an230-close" data-an230-close="1" aria-label="關閉橫向圖表">✕ 關閉</button>' +
+        '</div>' +
+        '<div class="wwd-an230-body"></div>' +
+        '<div class="wwd-an230-pager" data-an230-pager="1">' +
+          '<button type="button" class="wwd-an230-nav" data-an230-nav="-1" aria-label="上一張圖表">◀</button>' +
+          '<span class="wwd-an230-pager-count"></span>' +
+          '<div class="wwd-an230-pills"></div>' +
+          '<button type="button" class="wwd-an230-nav" data-an230-nav="1" aria-label="下一張圖表">▶</button>' +
+          '<span class="wwd-an230-pager-hint"></span>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(m);
+
+    m.addEventListener('click', function(ev){
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      if (t.closest('[data-an230-close="1"]')) {
+        closeModalV230_();
+        return;
+      }
+      if (AN230_MODAL.suppressClick) {
+        AN230_MODAL.suppressClick = false;
+        if (!t.closest('[data-an230-nav]') && !t.closest('[data-an230-pill]') && !t.closest('[data-an230-close]')) return;
+      }
+      var nav = t.closest('[data-an230-nav]');
+      if (nav) { stepModalChartV230_(Number(nav.getAttribute('data-an230-nav'))); return; }
+      var pill = t.closest('[data-an230-pill]');
+      if (pill) { goModalChartV230_(Number(pill.getAttribute('data-an230-pill'))); return; }
+      var ghit = t.closest('[data-an226-ghit]');
+      if (ghit) {
+        var cid = ghit.getAttribute('data-an226-gchart');
+        var gidx = Number(ghit.getAttribute('data-an226-ghit'));
+        var body = document.getElementById('wwd-an-body');
+        var spec = body && body.__an230Charts && body.__an230Charts[cid];
+        var mtip = m.querySelector('.wwd-an230-modal-gtip');
+        if (spec && mtip && spec.tipLabels && spec.tipLabels[gidx] !== undefined) {
+          mtip.innerHTML = formatTipHtml_(spec.tipLabels[gidx], spec.series, gidx);
+        }
+        return;
+      }
+      var svg = t.closest('svg[data-an230-scrub="1"]');
+      if (svg) handleScrubEvent_(svg, ev, true);
+    });
+
+    var modalDragging = false;
+    m.addEventListener('pointerdown', function(ev){
+      var svg = ev.target && ev.target.closest ? ev.target.closest('svg[data-an230-scrub="1"]') : null;
+      if (!svg) return;
+      modalDragging = true;
+      if (svg.setPointerCapture && ev.pointerId !== undefined) { try { svg.setPointerCapture(ev.pointerId); } catch (e) {} }
+      handleScrubEvent_(svg, ev, true);
+    });
+    m.addEventListener('pointermove', function(ev){
+      var svg = ev.target && ev.target.closest ? ev.target.closest('svg[data-an230-scrub="1"]') : null;
+      if (!svg) return;
+      if (modalDragging || ev.buttons > 0 || ev.pointerType === 'mouse') {
+        handleScrubEvent_(svg, ev, true);
+      }
+    });
+    m.addEventListener('pointerup', function(){ modalDragging = false; });
+    m.addEventListener('pointercancel', function(){ modalDragging = false; });
+    m.addEventListener('touchstart', function(ev){
+      var svg = ev.target && ev.target.closest ? ev.target.closest('svg[data-an230-scrub="1"]') : null;
+      if (!svg) return;
+      if (ev.cancelable) ev.preventDefault();
+      handleScrubEvent_(svg, ev, true);
+    }, { passive: false });
+    m.addEventListener('touchmove', function(ev){
+      var svg = ev.target && ev.target.closest ? ev.target.closest('svg[data-an230-scrub="1"]') : null;
+      if (!svg) return;
+      if (ev.cancelable) ev.preventDefault();
+      handleScrubEvent_(svg, ev, true);
+    }, { passive: false });
+
+    // v230 carousel：橫向滑動切換圖表（90° 旋轉時以螢幕 Y 軸判斷視覺左右）
+    var swipe = { active: false, x: 0, y: 0, id: null, viaPointer: false };
+    function swipeStart_(t, x, y, id, viaPointer){
+      swipe.active = false;
+      if (!AN230_MODAL.open || !t || !t.closest) return;
+      if (t.closest('[data-an230-close="1"]') || t.closest('[data-an230-nav]') || t.closest('[data-an230-pill]')) return;
+      var key = AN230_MODAL.chartKey;
+      if ((key === 'trend' || key === 'hourly') && t.closest('svg[data-an230-scrub="1"]')) return;   // 趨勢圖內拖曳＝追蹤單日，不切換
+      swipe.active = true; swipe.x = x; swipe.y = y; swipe.id = id; swipe.viaPointer = viaPointer;
+    }
+    function swipeEnd_(x, y){
+      if (!swipe.active) return;
+      swipe.active = false;
+      var dx = x - swipe.x, dy = y - swipe.y;
+      var stage = m.querySelector('.wwd-an230-stage');
+      var rot = !!(stage && stage.classList.contains('is-rotated'));
+      var along = rot ? dy : dx;          // 視覺水平方向位移
+      var cross = rot ? dx : dy;
+      if (Math.abs(along) < 45 || Math.abs(along) <= Math.abs(cross)) return;
+      AN230_MODAL.suppressClick = true;
+      setTimeout(function(){ AN230_MODAL.suppressClick = false; }, 400);
+      stepModalChartV230_(along < 0 ? 1 : -1);   // 視覺向左滑＝下一張；向右滑＝上一張
+    }
+    m.addEventListener('pointerdown', function(ev){
+      swipeStart_(ev.target, ev.clientX, ev.clientY, ev.pointerId, true);
+    });
+    m.addEventListener('pointerup', function(ev){
+      if (swipe.active && swipe.viaPointer) swipeEnd_(ev.clientX, ev.clientY);
+    });
+    m.addEventListener('pointercancel', function(){ if (swipe.viaPointer) swipe.active = false; });
+    m.addEventListener('touchstart', function(ev){
+      if (swipe.active && swipe.viaPointer) return;   // 同一次觸控已由 pointer 事件處理
+      var t = ev.touches && ev.touches[0]; if (!t) return;
+      swipeStart_(ev.target, t.clientX, t.clientY, null, false);
+    }, { passive: true });
+    m.addEventListener('touchend', function(ev){
+      if (!swipe.active || swipe.viaPointer) return;
+      var t = ev.changedTouches && ev.changedTouches[0]; if (!t) { swipe.active = false; return; }
+      swipeEnd_(t.clientX, t.clientY);
+    }, { passive: true });
+    m.addEventListener('touchcancel', function(){ if (!swipe.viaPointer) swipe.active = false; });
+
+    return m;
+  }
+
+  function layoutModalV230_(){
+    var m = document.getElementById('wwd-an-landscape-modal-v230');
+    if (!m || m.hidden) return;
+    var stage = m.querySelector('.wwd-an230-stage');
+    if (!stage) return;
+    var vw = window.innerWidth || document.documentElement.clientWidth || 390;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 844;
+    if (vh > vw) {
+      stage.classList.add('is-rotated');
+      stage.style.width = vh + 'px';
+      stage.style.height = vw + 'px';
+    } else {
+      stage.classList.remove('is-rotated');
+      stage.style.width = '';
+      stage.style.height = '';
+    }
+  }
+
+  // ---------- v230 carousel：橫向模式左右滑動／◀ ▶／指示標籤切換圖表 ----------
+  var AN230_ORDER = { month: ['trend', 'weekly', 'weekday', 'channel', 'payment'], week: ['trend', 'weekday', 'channel', 'payment'], day: ['hourly', 'channel', 'payment'] };
+  var AN230_SHORT = { trend: '每日趨勢', weekly: '每週比較', weekday: '星期幾', channel: '通路', payment: '付款', hourly: '每小時' };
+
+  function modalChartListV230_(){
+    var body = document.getElementById('wwd-an-body');
+    var charts = (body && body.__an230Charts) || {};
+    var order = AN230_ORDER[AN226.mode] || AN230_ORDER.day;
+    return order.filter(function(k){ return !!charts[k]; });
+  }
+
+  function renderModalChartV230_(chartKey){
+    var body = document.getElementById('wwd-an-body');
+    var spec = (body && body.__an230Charts) ? body.__an230Charts[chartKey] : null;
+    var m = document.getElementById('wwd-an-landscape-modal-v230');
+    if (!spec || !m) return;
+    var titleEl = m.querySelector('.wwd-an230-title');
+    var subEl = m.querySelector('.wwd-an230-sub');
+    var mBody = m.querySelector('.wwd-an230-body');
+    if (titleEl) titleEl.textContent = spec.title || '';
+    if (subEl) subEl.textContent = spec.subtitle || '';
+    var vw = window.innerWidth || 390, vh = window.innerHeight || 844;
+    var isPortrait = vh > vw;
+    var svgDims = isPortrait ? { W: 900, H: 255 } : { W: 980, H: 360 };
+    var mh = '';
+    if (spec.type === 'line') {
+      mh += spec.legendHtml || '';
+      mh += '<div class="wwd-an230-modal-chart-wrap" data-an230-wrap="' + esc_(spec.chartId) + '">';
+      mh += renderCompareLineSvg_(spec.labels, spec.series, spec.chartId, svgDims);
+      mh += '<div class="wwd-an230-popover is-right" data-an230-pop="' + esc_(spec.chartId) + '" hidden></div>';
+      mh += '</div>';
+    } else if (spec.type === 'groupedBar') {
+      mh += (spec.badgesHtml || '') + (spec.legendHtml || '');
+      mh += '<div class="wwd-an230-modal-chart-wrap">';
+      mh += renderGroupedBarSvg_(spec.labels, spec.series, spec.avgLines, spec.chartId, svgDims);
+      mh += '</div>';
+      mh += '<div class="wwd-an-tip wwd-an230-modal-gtip"><span class="muted">點選長條看詳細對比金額</span></div>';
+    } else if (spec.type === 'dollarBar') {
+      mh += renderDollarBarBodyHtml_(spec.title, spec.categories, spec.series, spec.footerHtml).html;
+    }
+    if (mBody) { mBody.innerHTML = mh; mBody.scrollTop = 0; }
+    m.setAttribute('data-an230-modal-chart', chartKey);
+    var list = AN230_MODAL.list || [];
+    var idx = list.indexOf(chartKey);
+    AN230_MODAL.currentIndex = idx < 0 ? 0 : idx;
+    var cnt = m.querySelector('.wwd-an230-pager-count');
+    if (cnt) cnt.textContent = (AN230_MODAL.currentIndex + 1) + '/' + Math.max(1, list.length);
+    var pills = m.querySelector('.wwd-an230-pills');
+    if (pills) pills.innerHTML = list.map(function(k, i){
+      return '<button type="button" class="wwd-an230-pill' + (i === AN230_MODAL.currentIndex ? ' is-active' : '') + '" data-an230-pill="' + i + '" data-an230-pill-key="' + esc_(k) + '">' + esc_(AN230_SHORT[k] || k) + '</button>';
+    }).join('');
+    var hint = m.querySelector('.wwd-an230-pager-hint');
+    if (hint) hint.textContent = (chartKey === 'trend' || chartKey === 'hourly')
+      ? '圖內滑動追蹤單日明細 · 滑動上下欄或點 ◀ ▶ 切換圖表'
+      : '左右滑動或點 ◀ ▶ 切換圖表';
+    var pager = m.querySelector('.wwd-an230-pager');
+    if (pager) pager.hidden = list.length < 2;
+  }
+
+  function goModalChartV230_(i){
+    var list = AN230_MODAL.list || [];
+    if (!AN230_MODAL.open || !list.length) return;
+    var n = list.length;
+    var j = ((i % n) + n) % n;   // wrap-around
+    AN230_MODAL.chartKey = list[j];
+    renderModalChartV230_(list[j]);
+  }
+  function stepModalChartV230_(d){ goModalChartV230_((AN230_MODAL.currentIndex || 0) + d); }
+
+  function openModalV230_(chartKey){
+    var body = document.getElementById('wwd-an-body');
+    var spec = (body && body.__an230Charts) ? body.__an230Charts[chartKey] : null;
+    if (!spec) return;
+    var m = ensureModalEl_();
+    AN230_MODAL.list = modalChartListV230_();
+    if (AN230_MODAL.list.indexOf(chartKey) < 0) AN230_MODAL.list.unshift(chartKey);
+    AN230_MODAL.suppressClick = false;
+    renderModalChartV230_(chartKey);
+
+    if (!AN230_MODAL.open) {
+      AN230_MODAL.prevHtmlOv = document.documentElement.style.overflow;
+      AN230_MODAL.prevBodyOv = document.body.style.overflow;
+      document.documentElement.classList.add('wwd-an230-modal-open');
+    }
+    AN230_MODAL.open = true;
+    AN230_MODAL.chartKey = chartKey;
+    m.hidden = false;
+    layoutModalV230_();
+
+    try {
+      if (window.screen && window.screen.orientation && typeof window.screen.orientation.lock === 'function') {
+        var lp = window.screen.orientation.lock('landscape');
+        if (lp && typeof lp.catch === 'function') lp.catch(function(){});
+      }
+    } catch (e) {}
+
+    if (!AN230_MODAL.resizeBound) {
+      AN230_MODAL.resizeBound = true;
+      window.addEventListener('resize', layoutModalV230_);
+      window.addEventListener('orientationchange', layoutModalV230_);
+      document.addEventListener('keydown', function(ev){
+        if (!AN230_MODAL.open) return;
+        if (ev.key === 'Escape') { closeModalV230_(); return; }
+        if (ev.key === 'ArrowRight') { ev.preventDefault(); stepModalChartV230_(1); }
+        else if (ev.key === 'ArrowLeft') { ev.preventDefault(); stepModalChartV230_(-1); }
+      });
+    }
+  }
+
+  function closeModalV230_(){
+    var m = document.getElementById('wwd-an-landscape-modal-v230');
+    if (m) {
+      m.hidden = true;
+      var mBody = m.querySelector('.wwd-an230-body');
+      if (mBody) mBody.innerHTML = '';
+    }
+    if (AN230_MODAL.open) {
+      document.documentElement.classList.remove('wwd-an230-modal-open');
+      document.documentElement.style.overflow = AN230_MODAL.prevHtmlOv || '';
+      document.body.style.overflow = AN230_MODAL.prevBodyOv || '';
+      AN230_MODAL.open = false;
+      AN230_MODAL.chartKey = '';
+    }
+    try {
+      if (window.screen && window.screen.orientation && typeof window.screen.orientation.unlock === 'function') {
+        window.screen.orientation.unlock();
+      }
+    } catch (e) {}
+  }
+  window.WWD_AN230_MODAL_ = { open: openModalV230_, close: closeModalV230_, layout: layoutModalV230_, go: goModalChartV230_, step: stepModalChartV230_, state: AN230_MODAL };
+
+    var body = document.getElementById('wwd-an-body');
+    if (body) {
+      var inlineDragging = false;
+      body.addEventListener('pointerdown', function(ev){
+        var svg = ev.target && ev.target.closest ? ev.target.closest('svg[data-an230-scrub="1"]') : null;
+        if (!svg) return;
+        inlineDragging = true;
+        handleScrubEvent_(svg, ev, false);
+      });
+      body.addEventListener('pointermove', function(ev){
+        var svg = ev.target && ev.target.closest ? ev.target.closest('svg[data-an230-scrub="1"]') : null;
+        if (!svg) return;
+        if (inlineDragging || ev.buttons > 0) handleScrubEvent_(svg, ev, false);
+      });
+      body.addEventListener('pointerup', function(){ inlineDragging = false; });
+      body.addEventListener('pointercancel', function(){ inlineDragging = false; });
+      body.addEventListener('touchstart', function(ev){
+        var svg = ev.target && ev.target.closest ? ev.target.closest('svg[data-an230-scrub="1"]') : null;
+        if (svg) handleScrubEvent_(svg, ev, false);
+      }, { passive: true });
+      body.addEventListener('touchmove', function(ev){
+        var svg = ev.target && ev.target.closest ? ev.target.closest('svg[data-an230-scrub="1"]') : null;
+        if (svg) handleScrubEvent_(svg, ev, false);
+      }, { passive: true });
+
+      body.addEventListener('click', function(ev){
+        var t = ev.target;
+        if (!t || !t.closest) return;
+        var tog = t.closest('#wwd-an-alert-toggle');
+        if (tog) {
+          AN226.alertOpen = !AN226.alertOpen;
+          renderAnalyticsV226_();
+          return;
+        }
+        var exp = t.closest('[data-an230-expand]');
+        if (exp) {
+          openModalV230_(exp.getAttribute('data-an230-expand'));
+          return;
+        }
+        var scrubSvg = t.closest('svg[data-an230-scrub="1"]');
+        if (scrubSvg) {
+          var hitEl = t.closest('[data-an226-hit]');
+          if (hitEl) {
+            var hIdx = Number(hitEl.getAttribute('data-an226-hit'));
+            var hCid = scrubSvg.getAttribute('data-an230-chart');
+            var hSpec = body.__an230Charts && body.__an230Charts[hCid];
+            if (hSpec && !isNaN(hIdx)) {
+              applyScrubAtIndex_(scrubSvg, hSpec, hIdx, false);
+              return;
+            }
+          }
+          handleScrubEvent_(scrubSvg, ev, false);
+          return;
+        }
+        var ghit = t.closest('[data-an226-ghit]');
+        if (ghit && body.__gTipMap227) {
+          var cid = ghit.getAttribute('data-an226-gchart');
+          var gidx = Number(ghit.getAttribute('data-an226-ghit'));
+          var gtd = body.__gTipMap227[cid];
+          var gtip = gtd ? document.getElementById(gtd.tipId) : null;
+          if (gtip && gtd && gtd.labels[gidx] !== undefined) {
+            gtip.innerHTML = formatTipHtml_(gtd.labels[gidx], gtd.series, gidx);
+          }
+          return;
+        }
+        var barsEl = t.closest('.wwd-an226-bars');
+        if (barsEl) {
+          var barCard = barsEl.closest('[data-an-card]');
+          var bKey = barCard ? barCard.getAttribute('data-an-card') : '';
+          if (bKey && body.__an230Charts && body.__an230Charts[bKey]) {
+            openModalV230_(bKey);
+            return;
+          }
+        }
+      });
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind226_); else bind226_();
