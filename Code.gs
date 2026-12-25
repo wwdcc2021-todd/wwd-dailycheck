@@ -146,9 +146,10 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v233';   // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
+var APP_VERSION = 'v234';   // v234：出勤查詢預設回單日明細；週對照／週｜月／傳送 PDF 只有老闆（role_weight >= 999）；老闆週對照部門加「全部」＋排序
+   // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-25';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '16:18';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '17:24';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -26293,6 +26294,8 @@ function getAttendanceWeekCompareV233(token, p) {
     var schOk = false;
     try { schOk = scheduleAllowedV170_(session); } catch (eS) { schOk = false; }
     if (!attOk && !schOk) return fail_('FORBIDDEN', '無權使用此功能');
+    // v234（Todd 2026-12-25 17:13 CST 電話）：週／月出勤對照只有老闆（dc_accounts.role_weight >= 999）可用；其他帳號一律 FORBIDDEN。只看工作階段裡的 role_weight，不看角色名或帳號名。
+    if (!v234OwnerWeight_(session)) return fail_('FORBIDDEN', '週／月出勤對照只有老闆可以使用');
     p = p || {};
     if (attOk && attendanceOverviewOnlyOutV186_(session)) {
       return { ok: true, overviewOnly: true, employees: [], schedules: [], days: [], punches: {}, byDate: {} };
@@ -26331,13 +26334,21 @@ function getAttendanceWeekCompareV233(token, p) {
     }
     var deptOnly = attOk ? String(attendanceDeptOnlyV186_(session) || '') : '';
     var lockDept = sc.deptLocked || '';
+    // v234（Todd 2026-12-25 17:14 CST 電話）：部門「全部」。員工加上 section（員工名單的工作區域：前台／小籠包／noodle／back kitchen），前端用來依部門分組。
+    var wantDept234 = String(p.department || p.dept || '').trim().toLowerCase();
+    var secById234 = {};
+    try {
+      attendanceEmployeesFromMaster_().forEach(function (m) { secById234[String(m['工號'] || '').trim()] = String(m._section || '').trim(); });
+    } catch (eSec234) { secById234 = {}; }
     var employees = wkEmps.filter(function (e) {
       var dep = String(e.department || '').trim();
-      if (dep !== 'front' && dep !== 'back') return false;
+      if (!dep) return false;   // v234：保留其他部門（若排班資料有），只排除沒有部門的人
       if (lockDept && dep !== lockDept) return false;
       return true;
     }).map(function (e) {
-      return { employee_id: String(e.employee_id == null ? '' : e.employee_id).trim(), name: e.name || '', department: String(e.department || '').trim(),
+      var id234 = String(e.employee_id == null ? '' : e.employee_id).trim();
+      return { employee_id: id234, name: e.name || '', department: String(e.department || '').trim(),
+        section: secById234[id234] || String(e.section || '').trim(),   // v234
         title: e.title || '', title_zh: e.title_zh || '' };
     });
     var deptOf = {};
@@ -26363,6 +26374,7 @@ function getAttendanceWeekCompareV233(token, p) {
 
     var out = { ok: true, storeId: sc.storeId, store_id: wk.store_id || sc.storeId, store_name: wk.store_name || '',
       stores: wk.stores || [], storeLocked: !!sc.storeLocked, departmentLocked: lockDept, attendanceDeptOnly: deptOnly,
+      department: lockDept || ((wantDept234 === 'all' || wantDept234 === '全部') ? 'all' : (wantDept234 || '')),   // v234：回傳要求的部門（all＝全部）
       rangeMode: rangeMode, month: month, rangeStart: rangeStart, rangeEnd: rangeEnd,
       weekStart: rangeStart, weekEnd: rangeEnd, week_start: rangeStart, week_end: rangeEnd,
       today: today, days: days, employees: employees, schedules: schedules,
@@ -26421,3 +26433,8 @@ function getAttendanceWeekCompareV233(token, p) {
   }
 }
 // ===================== end v233 =====================
+
+// v234：老闆＝伺服器端工作階段裡的 dc_accounts.role_weight（session.acctWeight）>= 999。不看角色名稱、不看前端傳來的權重。
+function v234OwnerWeight_(session) {
+  return !!session && typeof session.acctWeight === 'number' && session.acctWeight >= 999;
+}

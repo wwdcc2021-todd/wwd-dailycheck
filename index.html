@@ -10,7 +10,7 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v233">
+<meta name="wwd-standalone" content="v234">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
@@ -2585,7 +2585,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v233 · 2026-12-25 16:18 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v234 · 2026-12-25 17:24 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2635,7 +2635,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v233 · 2026-12-25 16:18 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v234 · 2026-12-25 17:24 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -37499,13 +37499,38 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
 // 資料：Code.gs getAttendanceWeekCompareV233（唯讀；班表 /schedule/week＋既有打卡紀錄）。嚴格唯讀，不能在此修改班表或打卡。
 // 另：PDF 預覽頁固定直式（停用 v231b 的 90° 旋轉）。
 (function(){
-  var ATT = { data: null, store: '', dept: 'front', week: '', view: 'week', loading: false, seq: 0, cache: {}, shareTitleSaved: null, range: 'week', month: '' };
+  var ATT = { data: null, store: '', dept: 'front', week: '', view: 'day', sort: 'section', wasShown: false, loading: false, seq: 0, cache: {}, shareTitleSaved: null, range: 'week', month: '' };
   var WD = ['週一', '週二', '週三', '週四', '週五', '週六', '週日'];
   var SHIFT = { off: '休', full_day: '全天', evening: '晚', morning: '早' };
   function esc_(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function todayCT_(){ try { return sch222TodayCT_(); } catch (e) { return sch170Ymd_(new Date()); } }
   function thisMonday_(){ return sch170Monday_(todayCT_()); }
-  function deptName_(d){ return d === 'back' ? '後廚' : '前台'; }
+  function deptName_(d){ return d === 'back' ? '後廚' : (d === 'all' ? '全部' : (d === 'front' ? '前台' : String(d || ''))); }
+  // v234：老闆＝帳號代碼（伺服器依 dc_accounts.role_weight 算出，wwdAccount.accountCode）>= 999。不看角色名或帳號名。
+  function isOwner234_(){
+    try {
+      if (typeof wwdV198IsOwner_ === 'function') return wwdV198IsOwner_();
+      if (typeof wwdAccount === 'undefined' || !wwdAccount) return false;
+      var v = wwdAccount.accountCode;
+      if (v === null || v === undefined || v === '') return false;
+      var n = Number(v);
+      return isFinite(n) && n >= 999;
+    } catch (e) { return false; }
+  }
+  // v234：部門分組（前台 → 小籠包 → 麵點 → 後廚 → 其他），優先用員工名單的工作區域 section
+  var GRP_ORDER234 = ['前台', '小籠包', '麵點', '後廚'];
+  function grpOf234_(e){
+    var s = String((e && e.section) || '').trim().toLowerCase();
+    if (s === '前台' || s === 'front' || s === 'foh') return '前台';
+    if (s === '小籠包' || s === 'xlb') return '小籠包';
+    if (s === 'noodle' || s === '麵點' || s === 'noodles') return '麵點';
+    if (s === 'back kitchen' || s === 'back' || s === '後廚' || s === 'kitchen') return '後廚';
+    if (s) return String(e.section).trim();
+    var d = String((e && e.department) || '').trim();
+    return d === 'front' ? '前台' : (d === 'back' ? '後廚' : (d || '其他'));
+  }
+  function grpRank234_(g){ var i = GRP_ORDER234.indexOf(g); return i < 0 ? (g === '其他' ? 99 : 50) : i; }
+  function empDep234_(e){ var d = String((e && e.department) || '').trim(); return d || ATT.dept; }
   function works_(st){ return st === 'full_day' || st === 'evening' || st === 'morning'; }
 
   // ---------- v231b 旋轉停用：PDF 預覽頁一律直式 ----------
@@ -37542,7 +37567,8 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
     panel.innerHTML =
       '<div class="wwd-sch-controls" id="wwd-att233-controls">' +
         '<label>門市 <select id="wwd-att233-store" aria-label="門市"></select></label>' +
-        '<label>部門 <select id="wwd-att233-dept" aria-label="部門"><option value="front">前台</option><option value="back">後廚</option></select></label>' +
+        '<label>部門 <select id="wwd-att233-dept" aria-label="部門"><option value="all">全部</option><option value="front" selected>前台</option><option value="back">後廚</option></select></label>' +
+        '<label id="wwd-att233-sort-wrap" hidden>排序 <select id="wwd-att233-sort" aria-label="排序"><option value="section">依部門</option><option value="time">依時間</option></select></label>' +
         '<button type="button" class="pbtn wwd-sch-pdf-btn-v231" id="wwd-att233-pdf" aria-label="傳送員工出勤對照表 PDF" title="預覽並透過簡訊或 Email 傳送員工出勤對照表 PDF">📄 傳送 PDF</button>' +
         '<div class="wwd-sch-weeknav">' +
           '<button type="button" class="pbtn wwd-sch-arrow" id="wwd-att233-prev" aria-label="上一週" title="上一週">◀</button>' +
@@ -37566,7 +37592,15 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
       syncDayStore_(ATT.store);
       reloadCurrent_();
     });
-    document.getElementById('wwd-att233-dept').addEventListener('change', function(){ ATT.dept = this.value === 'back' ? 'back' : 'front'; render_(); });
+    document.getElementById('wwd-att233-dept').addEventListener('change', function(){
+      var v = String(this.value || '');
+      ATT.dept = (v === 'back' || v === 'all') ? v : (v === 'front' ? 'front' : (v || 'front'));
+      if (ATT.dept === 'all' && !ATT.sort) ATT.sort = 'section';
+      syncSort234_();
+      render_();
+    });
+    var srt = document.getElementById('wwd-att233-sort');
+    if (srt) srt.addEventListener('change', function(){ ATT.sort = this.value === 'time' ? 'time' : 'section'; render_(); });
     document.getElementById('wwd-att233-prev').addEventListener('click', function(){ if (ATT.range === 'month') loadMonth_(addMonth_(ATT.month || thisMonth_(), -1)); else load_(sch170AddDays_(ATT.week || thisMonday_(), -7)); });
     document.getElementById('wwd-att233-next').addEventListener('click', function(){ if (ATT.range === 'month') loadMonth_(addMonth_(ATT.month || thisMonth_(), 1)); else load_(sch170AddDays_(ATT.week || thisMonday_(), 7)); });
     document.getElementById('wwd-att233-pdf').addEventListener('click', openPdf_);
@@ -37614,7 +37648,22 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
     return (ATT.data && ATT.data.store_name) || ATT.store || '';
   }
 
+  function syncSort234_(){
+    var wrap = document.getElementById('wwd-att233-sort-wrap');
+    if (wrap) wrap.hidden = !(ATT.dept === 'all' && isOwner234_());
+    var s = document.getElementById('wwd-att233-sort'); if (s && s.value !== ATT.sort) s.value = ATT.sort || 'section';
+  }
+  function applyOwner234_(){
+    var own = isOwner234_();
+    if (!own) { ATT.view = 'day'; }
+    var tg = document.getElementById('wwd-att233-viewtoggle');
+    if (tg) { tg.hidden = !own; tg.setAttribute('data-v234-owner', own ? '1' : '0'); }
+    var pdf = document.getElementById('wwd-att233-pdf'); if (pdf) pdf.hidden = !own;
+    var rt = document.getElementById('wwd-att233-range-toggle'); if (rt) rt.hidden = !own;
+    syncSort234_();
+  }
   function setView_(v){
+    if (!isOwner234_()) v = 'day';   // v234：非老闆只能看單日明細
     ATT.view = v === 'day' ? 'day' : 'week';
     applyView_();
     if (ATT.view === 'week' && !ATT.data && !ATT.loading) reloadCurrent_();
@@ -37623,7 +37672,9 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
     var sec = attSection_(); if (!sec) return;
     var panel = document.getElementById('wwd-att233');
     var tg = document.getElementById('wwd-att233-viewtoggle');
+    if (!isOwner234_()) ATT.view = 'day';
     if (panel) panel.hidden = ATT.view !== 'week';
+    applyOwner234_();
     if (tg) {
       var bs = tg.querySelectorAll('button');
       for (var i = 0; i < bs.length; i++) {
@@ -37654,9 +37705,14 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
   function onShown_(){
     if (!ensureDom_()) return;
     var sec = attSection_();
-    if (!sec || sec.hidden) return;
     var ci = document.getElementById('wwd-checkin-screen');
-    if (ci && ci.hidden) return;
+    if (!sec || sec.hidden || (ci && ci.hidden)) { ATT.wasShown = false; return; }   // v234
+    if (!ATT.wasShown) {   // v234：每次打開出勤記錄查詢都回到單日明細（今天）
+      ATT.wasShown = true;
+      ATT.view = 'day';
+      var dt0 = document.getElementById('wwd-v121-date');
+      if (dt0 && dt0.value && dt0.value !== todayCT_()) { dt0.value = todayCT_(); try { dt0.dispatchEvent(new Event('change', { bubbles: true })); } catch (eD) {} }
+    }
     applyView_();
     var ds = dayStoreValue_();
     if (isStore_(ds) && ds !== ATT.store) { ATT.store = ds; ATT.data = null; }
@@ -37759,6 +37815,8 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
   function afterLoad_(){
     msg_('');
     fillStores_();
+    fillDepts234_();
+    syncSort234_();
     var pdf = document.getElementById('wwd-att233-pdf'); if (pdf) pdf.disabled = !ATT.data;
     var rng = document.getElementById('wwd-att233-range');
     if (rng && ATT.data) rng.textContent = ATT.range === 'month' ? (ATT.data.month || ATT.month) : (ATT.data.weekStart + ' ～ ' + ATT.data.weekEnd);
@@ -37766,9 +37824,49 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
     render_();
   }
 
+  function startKey234_(e){
+    var days = (ATT.data && ATT.data.days) || [];
+    var best = null, worked = false, nom = null;
+    var NOM = { morning: '10:00', full_day: '10:30', evening: '16:00' };
+    days.forEach(function(day){
+      var p = punchOf_(e.employee_id, day.date);
+      if (p && p.in && /^\d\d:\d\d/.test(p.in)) { worked = true; if (best == null || p.in < best) best = p.in; }
+      var st = shiftOf_(empDep234_(e), e.employee_id, day.date);
+      if (works_(st)) { worked = true; var n = NOM[st] || '10:00'; if (nom == null || n < nom) nom = n; }
+    });
+    if (!worked) return { end: 1, t: '99:99' };
+    return { end: 0, t: best || nom || '23:58' };
+  }
   function employees_(dep){
     var es = (ATT.data && ATT.data.employees) || [];
+    if (dep === 'all') {
+      es = es.slice();
+      if (ATT.sort === 'time') {
+        es.sort(function(a, b){
+          var ka = startKey234_(a), kb = startKey234_(b);
+          return (ka.end - kb.end) || (ka.t < kb.t ? -1 : ka.t > kb.t ? 1 : 0) || String(a.employee_id).localeCompare(String(b.employee_id));
+        });
+      } else {
+        es.sort(function(a, b){
+          var ga = grpOf234_(a), gb = grpOf234_(b);
+          return (grpRank234_(ga) - grpRank234_(gb)) || ga.localeCompare(gb) || String(a.employee_id).localeCompare(String(b.employee_id));
+        });
+      }
+      return es;
+    }
     return es.filter(function(e){ return e.department === dep; });
+  }
+  function fillDepts234_(){
+    var sel = document.getElementById('wwd-att233-dept'); if (!sel || sel.disabled) return;
+    var known = { all: 1, front: 1, back: 1 };
+    ((ATT.data && ATT.data.employees) || []).forEach(function(e){
+      var d = String(e.department || '').trim();
+      if (d && !known[d]) {
+        known[d] = 1;
+        var o = document.createElement('option'); o.value = d; o.textContent = d; sel.appendChild(o);
+      }
+    });
+    if (ATT.dept) sel.value = ATT.dept;
   }
   function shiftOf_(dep, empId, date){
     var rs = (ATT.data && ATT.data.schedules) || [];
@@ -37788,7 +37886,7 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
   }
   /** 回傳 { kind, html, attended, scheduled } */
   function cell_(e, date, today){
-    var dep = ATT.dept;
+    var dep = empDep234_(e);   // v234：用員工自己的部門找班表（全部部門時也正確）
     var st = shiftOf_(dep, e.employee_id, date);
     var sch = works_(st);
     var p = punchOf_(e.employee_id, date);
@@ -37831,10 +37929,18 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
     });
     h += '<td></td></tr></thead><tbody>';
     if (!emps.length) h += '<tr><td colspan="' + (days.length + 2) + '">這家店目前沒有' + deptName_(dep) + '在職員工</td></tr>';
+    var prevG234 = null, grouped234 = dep === 'all' && ATT.sort !== 'time';
     emps.forEach(function(e){
+      if (grouped234) {
+        var g234 = grpOf234_(e);
+        if (g234 !== prevG234) {
+          prevG234 = g234;
+          h += '<tr class="wwd-att234-grp" data-dept-group="' + esc_(g234) + '"><td class="emp">' + esc_(g234) + '</td><td colspan="' + (days.length + 1) + '">' + esc_(g234) + '</td></tr>';
+        }
+      }
       var att = 0, schN = 0;
       var tz = String(e.title_zh || e.title || '');
-      h += '<tr data-emp="' + esc_(e.employee_id) + '"><td class="emp" title="' + esc_(e.name + ' · ' + tz + ' · ' + e.employee_id) + '"><span class="nm">' + esc_(e.name) + '</span><small>' + esc_(tz) + ' · ' + esc_(e.employee_id) + '</small></td>';
+      h += '<tr data-emp="' + esc_(e.employee_id) + '"' + (dep === 'all' ? ' data-dept-group="' + esc_(grpOf234_(e)) + '"' : '') + '><td class="emp" title="' + esc_(e.name + ' · ' + tz + ' · ' + e.employee_id) + '"><span class="nm">' + esc_(e.name) + '</span><small>' + (dep === 'all' ? esc_(grpOf234_(e)) + ' · ' : '') + esc_(tz) + ' · ' + esc_(e.employee_id) + '</small></td>';
       days.forEach(function(day){
         var c = cell_(e, day.date, today);
         if (c.attended && day.date <= today) att++;
@@ -37913,7 +38019,7 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
     var body = document.getElementById('wwd-att233-lp-body');
     var src = document.getElementById('wwd-att233-wrap');
     if (!body || !src) return;
-    document.getElementById('wwd-att233-lp-title').textContent = storeName_() + ' · ' + deptName_(ATT.dept) + '員工出勤對照表';
+    document.getElementById('wwd-att233-lp-title').textContent = storeName_() + ' · ' + deptName_(ATT.dept) + (ATT.dept === 'all' ? '部門' : '') + '員工出勤對照表';
     document.getElementById('wwd-att233-lp-sub').textContent = ATT.data ? (ATT.data.weekStart + ' ～ ' + ATT.data.weekEnd) : '';
     var sl = body.scrollLeft, st = body.scrollTop;
     body.innerHTML = '<div class="wwd-att233-wrap">' + src.innerHTML + '</div>';
@@ -37954,7 +38060,8 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
         if (c.scheduled) schN++;
         cells.push({ kind: c.kind, punch: punchText_(p), shift: SHIFT[st] || '休' });
       });
-      return { name: e.name || e.employee_id, title: e.title_zh || e.title || '', cells: cells, att: att, sch: schN };
+      var tzp = e.title_zh || e.title || '';
+      return { name: e.name || e.employee_id, title: dep === 'all' ? (grpOf234_(e) + (tzp ? ' · ' + tzp : '')) : tzp, deptGroup: grpOf234_(e), cells: cells, att: att, sch: schN };
     });
     var actual = days.map(function(day){
       if (day.date > today) return '—';
@@ -37965,7 +38072,7 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
     if (!rows.length) pages.push([]);
     for (var i = 0; i < rows.length; i += 18) pages.push(rows.slice(i, i + 18));
     var sn = storeName_();
-    return { isMonth: ATT.range === 'month', month: d.month || ATT.month || '', storeName: sn, deptName: deptName_(dep), weekStart: d.weekStart, weekEnd: d.weekEnd, today: today,
+    return { isMonth: ATT.range === 'month', month: d.month || ATT.month || '', storeName: sn, deptName: deptName_(dep) + (dep === 'all' ? '部門' : ''), sortMode: dep === 'all' ? (ATT.sort || 'section') : '', weekStart: d.weekStart, weekEnd: d.weekEnd, today: today,
       days: days.map(function(day, i){ return { date: day.date, md: sch170Md_(day.date), wd: day.weekday_zh || WD[i] }; }),
       rows: rows, pages: pages, actual: actual, generatedCst: sch173FmtCst_(),
       fileName: 'WuWeiDin_Attendance_' + sch173SafeToken_(sn) + '_' + sch173SafeToken_(dep) + '_' + d.weekStart + '.pdf' };
@@ -38124,6 +38231,7 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
     return { width: W, height: H, dataUrl: dataUrl, jpegBytes: sch173B64ToBytes_(m[1]) };
   }
   function openPdf_(){
+    if (!isOwner234_()) return;   // v234：傳送 PDF 只有老闆
     if (!ATT.data || ATT.loading) { msg_('出勤資料尚未載入完成，請稍候。', true); return; }
     var model = pdfModel_();
     var pages = model.pages.map(function(pr, idx){ return renderPdfPage_(model, pr, idx, model.pages.length); });
@@ -38350,6 +38458,14 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
 })();
 // ===================== end v233b =====================
 </script>
+<style id="wwd-v234-style">
+/* v234：老闆週對照「全部」部門的分組列；非老闆隱藏的控制項 */
+#wwd-att233-viewtoggle[hidden],#wwd-att233-pdf[hidden],#wwd-att233-range-toggle[hidden],#wwd-att233-sort-wrap[hidden]{display:none!important}
+#wwd-att233 #wwd-att233-controls{flex-wrap:wrap}
+.wwd-att233-table tr.wwd-att234-grp td{background:#e8eef5!important;color:#153e67;font-weight:800;font-size:12px;text-align:left;padding:3px 8px}
+.wwd-att233-table tr.wwd-att234-grp td.emp{position:sticky;left:0;z-index:2}
+.wwd-att233-table tr.wwd-att234-grp td + td{color:transparent}
+</style>
 </body>
 </html>
 
