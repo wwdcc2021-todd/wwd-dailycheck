@@ -146,9 +146,9 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v232';   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
+var APP_VERSION = 'v233';   // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-25';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '11:59';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '16:18';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -695,6 +695,7 @@ function dcApiMethods_() {
     getPosLiveSnapshotsV220: getPosLiveSnapshotsV220,   // v220：餐館營收資訊 Snapshot（唯讀，今日 pos_live_snapshots）
     getPosAnalyticsV226: getPosAnalyticsV226,   // v226：餐館營收資訊「分析」日／週／月對比（唯讀）
     getScheduleActualAttendanceV222: getScheduleActualAttendanceV222,   // v222：排班系統實際出勤（唯讀，讀既有打卡紀錄）
+    getAttendanceWeekCompareV233: getAttendanceWeekCompareV233,   // v233：員工出勤週對照表（唯讀，班表 vs 實際打卡）
     getXlbDeptNightAuditList: getXlbDeptNightAuditList, sendXlbDeptNightAuditRequest: sendXlbDeptNightAuditRequest   // v170：排班系統：公開唯讀，open 店清單（Daily Check 與 Check-in 2 共用）
   };
 }
@@ -22737,6 +22738,7 @@ var V158_POS_STORE_ = {   // 店別是位置參數的方法 → 參數索引
 var V158_OBJ_STORE_METHODS_ = {   // 店別在物件參數裡、而且物件一定要帶店別的方法
   getScheduleWeekV170: 1, saveScheduleWeekV170: 1, copyLastWeekScheduleV170: 1, saveStaffingRulesV170: 1,   // v170
   getScheduleActualAttendanceV222: 1,   // v222
+  getAttendanceWeekCompareV233: 1,   // v233
   listAttendanceRecordsV121: 1, listEmployeeRosterV119: 1, getEmployeePunchesV113: 1, correctEmployeePunchV113: 1,
   updateAttendanceRecordV154: 1, clearAttendancePunchV154: 1, listXlbNightChecks: 1, getServerTipsSummary: 1, listCheckRecords: 1,
   addEmployeeV131: 1, submitChecklist: 1, submitNightlyClosing: 1
@@ -26278,3 +26280,144 @@ function getScheduleActualAttendanceV222(token, p) {
   }
 }
 // ===================== end v222 =====================
+
+// ===================== v233（Todd 2026-12-25 15:55 CST 電話）：員工出勤（002-15 出勤記錄查詢）週對照表 — 班表 vs 實際打卡 =====================
+// 唯讀。不改 Mac server.py、不新增資料表：班表與員工名單讀既有 Mac /schedule/week；打卡讀既有 ckrOpen_（Mac /checkin/punches），配對方式同出勤記錄查詢 v121BuildDay_。
+// 權限：出勤記錄查詢（checkin_attendance_records）或排班系統（shift_scheduling）。只因例外開通而只能看全店總覽的帳號（v166b）不回個人資料。
+function getAttendanceWeekCompareV233(token, p) {
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('NO_SESSION');
+    try { permEnsureV110_(token, session); } catch (eP) {}
+    var attOk = v121AttLogAllowed_(session);
+    var schOk = false;
+    try { schOk = scheduleAllowedV170_(session); } catch (eS) { schOk = false; }
+    if (!attOk && !schOk) return fail_('FORBIDDEN', '無權使用此功能');
+    p = p || {};
+    if (attOk && attendanceOverviewOnlyOutV186_(session)) {
+      return { ok: true, overviewOnly: true, employees: [], schedules: [], days: [], punches: {}, byDate: {} };
+    }
+    var sc = scheduleScopeV170_(session, p, false);
+    if (sc.err) return sc.err;
+    var today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+    var raw = String(p.weekStart || p.week_start || '').trim();
+    var weekStart = raw ? sch222MondayOf_(nightlyNormalizeYmd_(raw)) : sch222MondayOf_(today);
+    if (!weekStart) return fail_('BAD_REQUEST', '週起始日格式不對');
+    // v233b（Todd 2026-12-25 16:12 CST 電話）：員工出勤「週｜月」區間。月模式讀該月涵蓋的每一週 /schedule/week（唯讀）。
+    var rangeMode = String(p.rangeMode || p.range_mode || 'week').trim().toLowerCase() === 'month' ? 'month' : 'week';
+    var month = '', rangeStart = weekStart, rangeEnd = sch222AddDays_(weekStart, 6);
+    if (rangeMode === 'month') {
+      month = String(p.month || '').trim().slice(0, 7);
+      if (!/^[0-9]{4}-[0-9]{2}$/.test(month)) month = (raw ? (nightlyNormalizeYmd_(raw) || today) : today).slice(0, 7);
+      rangeStart = month + '-01';
+      var ny = +month.slice(0, 4), nm = +month.slice(5, 7) + 1;
+      if (nm > 12) { nm = 1; ny++; }
+      rangeEnd = sch222AddDays_(ny + '-' + (nm < 10 ? '0' : '') + nm + '-01', -1);
+      weekStart = sch222MondayOf_(rangeStart);
+    }
+    var wk = scheduleMacV170_('/schedule/week', { store_id: sc.storeId, week_start: weekStart, department: '' });
+    if (!wk || wk.ok !== true) return wk || fail_('MAC_UNREACHABLE', '目前連不上排班資料庫，請稍後再試');
+    var wkDays = (wk.days || []).slice(), wkScheds = (wk.schedules || []).slice(), wkEmps = (wk.employees || []).slice();
+    if (rangeMode === 'month') {
+      var seenEmp = {};
+      wkEmps.forEach(function (e) { seenEmp[String(e.employee_id)] = 1; });
+      for (var wm = sch222AddDays_(weekStart, 7); wm <= rangeEnd; wm = sch222AddDays_(wm, 7)) {
+        var wk2 = scheduleMacV170_('/schedule/week', { store_id: sc.storeId, week_start: wm, department: '' });
+        if (!wk2 || wk2.ok !== true) return wk2 || fail_('MAC_UNREACHABLE', '目前連不上排班資料庫，請稍後再試');
+        wkDays = wkDays.concat(wk2.days || []);
+        wkScheds = wkScheds.concat(wk2.schedules || []);
+        (wk2.employees || []).forEach(function (e) { if (!seenEmp[String(e.employee_id)]) { seenEmp[String(e.employee_id)] = 1; wkEmps.push(e); } });
+      }
+    }
+    var deptOnly = attOk ? String(attendanceDeptOnlyV186_(session) || '') : '';
+    var lockDept = sc.deptLocked || '';
+    var employees = wkEmps.filter(function (e) {
+      var dep = String(e.department || '').trim();
+      if (dep !== 'front' && dep !== 'back') return false;
+      if (lockDept && dep !== lockDept) return false;
+      return true;
+    }).map(function (e) {
+      return { employee_id: String(e.employee_id == null ? '' : e.employee_id).trim(), name: e.name || '', department: String(e.department || '').trim(),
+        title: e.title || '', title_zh: e.title_zh || '' };
+    });
+    var deptOf = {};
+    employees.forEach(function (e) { deptOf[e.employee_id] = e.department; });
+    var schedules = wkScheds.filter(function (r) { return (!lockDept || r.department === lockDept) && (rangeMode !== 'month' || (String(r.work_date) >= rangeStart && String(r.work_date) <= rangeEnd)); }).map(function (r) {
+      return { department: r.department, employee_id: String(r.employee_id), work_date: r.work_date, shift_type: r.shift_type || 'off', status: r.status || '' };
+    });
+    var WD233 = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+    var days;
+    if (rangeMode === 'month') {
+      var wdOf = {};
+      wkDays.forEach(function (d) { if (d && d.date) wdOf[d.date] = d.weekday_zh || ''; });
+      days = [];
+      for (var dm = rangeStart; dm <= rangeEnd; dm = sch222AddDays_(dm, 1)) {
+        var dd = sch222YmdUtc_(dm);
+        days.push({ date: dm, weekday_zh: wdOf[dm] || (dd ? WD233[dd.getUTCDay()] : '') });
+      }
+    } else {
+      days = wkDays.map(function (d) { return { date: d.date, weekday_zh: d.weekday_zh || '' }; });
+      if (!days.length) { for (var di = 0; di < 7; di++) days.push({ date: sch222AddDays_(weekStart, di), weekday_zh: '' }); }
+    }
+    var nDays = days.length;
+
+    var out = { ok: true, storeId: sc.storeId, store_id: wk.store_id || sc.storeId, store_name: wk.store_name || '',
+      stores: wk.stores || [], storeLocked: !!sc.storeLocked, departmentLocked: lockDept, attendanceDeptOnly: deptOnly,
+      rangeMode: rangeMode, month: month, rangeStart: rangeStart, rangeEnd: rangeEnd,
+      weekStart: rangeStart, weekEnd: rangeEnd, week_start: rangeStart, week_end: rangeEnd,
+      today: today, days: days, employees: employees, schedules: schedules,
+      schedule_status_by_dept: wk.schedule_status_by_dept || null, punches: {}, byDate: {}, version: APP_VERSION };
+    if (rangeStart > today) { out.future = true; return out; }
+
+    var info = ckrOpen_();
+    var punches = [];
+    if (info.lastRow >= 2) {
+      var srcCol = info.opt.source;
+      var vals = info.values;
+      punches = ckrRowsToPunches_(vals.slice(1, info.lastRow), info);
+      var k = 0;
+      for (var r = 1; r < info.lastRow; r++) {
+        var row = vals[r] || [];
+        var d0 = String(row[info.idx.date] == null ? '' : row[info.idx.date]).trim(), id0 = String(row[info.idx.id] == null ? '' : row[info.idx.id]).trim();
+        if (!d0 && !id0) continue;
+        if (punches[k]) punches[k]._src = srcCol == null ? '' : String(row[srcCol] == null ? '' : row[srcCol]).trim();
+        k++;
+      }
+    }
+    var emps = [];
+    try { emps = attendanceEmployeesFromMaster_(); } catch (eE) { emps = []; }
+    for (var i = 0; i < nDays; i++) {
+      var date = days[i].date;
+      if (date > today) continue;
+      var res = v121BuildDay_(punches, emps, sc.storeId, date);
+      var seen = {}, ids = [], front = 0, back = 0, other = [];
+      (res.rows || []).forEach(function (row2) {
+        var id = String(row2.employeeId || '').trim();
+        if (!id) return;
+        var hasIn = !(row2.missingIn || !row2.inTime);
+        if (!out.punches[id]) out.punches[id] = {};
+        var cur = out.punches[id][date];
+        if (!cur) cur = out.punches[id][date] = { in: '', out: '', clocked: false, segs: 0, missingIn: false, outNextDay: false };
+        cur.segs++;
+        if (hasIn) {
+          if (!cur.in) cur.in = row2.inTime;
+          cur.clocked = true;
+        } else {
+          cur.missingIn = true;
+        }
+        if (row2.outTime) { cur.out = row2.outTime; cur.outNextDay = !!row2.outNextDay; }
+        if (!hasIn || seen[id]) return;
+        seen[id] = 1;
+        var dep = deptOf[id];
+        if (dep === 'front') { front++; ids.push(id); }
+        else if (dep === 'back') { back++; ids.push(id); }
+        else other.push(id);
+      });
+      out.byDate[date] = { empIds: ids, frontCount: front, backCount: back, totalCount: front + back, notOnGrid: other };
+    }
+    return out;
+  } catch (err) {
+    return attMacFail_(err, errMsg_(err));
+  }
+}
+// ===================== end v233 =====================
