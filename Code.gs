@@ -146,10 +146,10 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v239';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
+var APP_VERSION = 'v240';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
    // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-26';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '13:45';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '14:20';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -25881,6 +25881,102 @@ function posPriorFallbackLabelV229_(resolvedYmd, daysBack) {
 }
 // ===== end v229 helpers =====
 
+// ===== v240：日模式每小時累計圖，同時提供上週與去年基準（唯讀；不改動既有 current／prior／KPI） =====
+function posHourlyDailyByStoreV240_(dailyRows, date) {
+  var out = {};
+  (dailyRows || []).forEach(function (r) {
+    if (!r || String(r.business_date || '').slice(0, 10) !== date) return;
+    var n = posLsNumV214_(r.net_sales);
+    if (n === null) return;
+    var c = r.store_code;
+    out[c] = Math.round(((Object.prototype.hasOwnProperty.call(out, c) ? out[c] : 0) + n) * 100) / 100;
+  });
+  return out;
+}
+
+function posAddHourlyBenchmarksV240_(hourly, w, opt, bound, existingRows, priorLookback, stores) {
+  var snapCache = {};
+  if (hourly && hourly.ok && hourly.prior_date) snapCache[hourly.prior_date] = hourly.prior || [];
+  if (priorLookback && priorLookback.hourly) {
+    Object.keys(priorLookback.hourly).forEach(function (d) { snapCache[d] = priorLookback.hourly[d] || []; });
+  }
+  function snapshots(d) {
+    if (!Object.prototype.hasOwnProperty.call(snapCache, d)) {
+      try { snapCache[d] = posSnapLastWeekV224_(d, bound).rows || []; } catch (e) { snapCache[d] = []; }
+    }
+    return snapCache[d];
+  }
+  function fetchDaily(start, end) {
+    var out = [];
+    try {
+      var r = loginMacCall_('/pos/live_sales', { start_date: start, end_date: end });
+      if (r && r.ok && r.body && Array.isArray(r.body.rows)) {
+        r.body.rows.forEach(function (x) {
+          if (!x || typeof x !== 'object') return;
+          var row = posLsNormalizeRowV214_(x);
+          if (!row.store_code) return;
+          if (bound && row.storeId !== bound) return;
+          if (row.business_date < start || row.business_date > end) return;
+          out.push(row);
+        });
+      }
+    } catch (e) {}
+    return out;
+  }
+  var scope = bound || String((opt && typeof opt === 'object' && opt.store) || '').trim() || 'ALL';
+  var scopes = ['ALL'];
+  if (scopes.indexOf(scope) < 0) scopes.push(scope);
+  (stores || []).forEach(function (st) {
+    if (st && st.store_code && scopes.indexOf(st.store_code) < 0) scopes.push(st.store_code);
+  });
+
+  function build(target, dailyRows) {
+    var start = posAnAddDaysV226_(target, -POS_PRIOR_LOOKBACK_DAYS_V229);
+    dailyRows = (dailyRows || []).filter(function (r) {
+      return r && r.business_date >= start && r.business_date <= target;
+    }).slice().sort(function (a, b) {
+      if (a.business_date !== b.business_date) return a.business_date < b.business_date ? -1 : 1;
+      return a.store_code < b.store_code ? -1 : (a.store_code > b.store_code ? 1 : 0);
+    });
+    var resolved = resolvePosPriorOpenDayV229_(dailyRows, target, scope, POS_PRIOR_LOOKBACK_DAYS_V229);
+    var lookHourly = {};
+    scopes.forEach(function (sc) {
+      var rv = resolvePosPriorOpenDayV229_(dailyRows, target, sc, POS_PRIOR_LOOKBACK_DAYS_V229);
+      if (!Object.prototype.hasOwnProperty.call(lookHourly, rv.resolved_date)) lookHourly[rv.resolved_date] = snapshots(rv.resolved_date);
+    });
+    return {
+      date: resolved.resolved_date,
+      targetDate: resolved.target_date,
+      fallbackUsed: !!resolved.fallback,
+      fallback: resolved.fallback,
+      rows: snapshots(resolved.resolved_date),
+      dailyByStore: posHourlyDailyByStoreV240_(dailyRows, resolved.resolved_date),
+      lookback: { start: start, end: target, rows: dailyRows, hourly: lookHourly }
+    };
+  }
+
+  var d = w.current.start;
+  var lwTarget = posAnAddDaysV226_(d, -7);
+  var lyTarget = posAnIsoPriorYearDayV228_(d);
+  var lwStart = posAnAddDaysV226_(lwTarget, -POS_PRIOR_LOOKBACK_DAYS_V229);
+  var lyStart = posAnAddDaysV226_(lyTarget, -POS_PRIOR_LOOKBACK_DAYS_V229);
+
+  var lwRows;
+  if (w.compare_mode !== 'yoy') {
+    lwRows = (existingRows || []).filter(function (r) { return r && r.business_date === lwTarget; });
+    var needsLookback = !!posPriorHolidayNameV229_(lwTarget) || scopes.some(function (sc) {
+      return !posPriorDayOpenV229_(lwRows, lwTarget, sc);
+    });
+    if (needsLookback) lwRows = fetchDaily(lwStart, posAnAddDaysV226_(lwTarget, -1)).concat(lwRows);
+  } else {
+    lwRows = fetchDaily(lwStart, lwTarget);
+  }
+  var lyRows = priorLookback && Array.isArray(priorLookback.rows) ? priorLookback.rows : fetchDaily(lyStart, lyTarget);
+
+  hourly.lastWeek = build(lwTarget, lwRows);
+  hourly.lastYear = build(lyTarget, lyRows);
+}
+
 /** 餐館營收資訊「分析」v226：依日／週／月讀取當期與對比期資料（單店／全部皆適用）。 */
 function getPosAnalyticsV226(token, opt) {
   try {
@@ -26025,6 +26121,12 @@ function getPosAnalyticsV226(token, opt) {
         }
       } catch (eH) {
         hourly = { current_date: w.current.start, prior_date: w.prior.start, current: [], prior: [], ok: false };
+      }
+      try {
+        posAddHourlyBenchmarksV240_(hourly, w, opt, bound, rows, priorLookbackV229, stores);
+      } catch (eB240) {
+        delete hourly.lastWeek;
+        delete hourly.lastYear;
       }
     }
 
