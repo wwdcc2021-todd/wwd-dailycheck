@@ -2570,7 +2570,7 @@ button.wwd-v160-item{cursor:pointer}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v234 · 2026-12-25 17:24 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v235 · 2026-12-25 17:49 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2620,7 +2620,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v234 · 2026-12-25 17:24 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v235 · 2026-12-25 17:49 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -37545,8 +37545,9 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
     var tg = document.createElement('div');
     tg.id = 'wwd-att233-viewtoggle';
     tg.setAttribute('role', 'tablist');
-    tg.setAttribute('aria-label', '週對照表與單日明細切換');
-    tg.innerHTML = '<button type="button" role="tab" data-att233-view="week">週對照表</button><button type="button" role="tab" data-att233-view="day">單日明細</button>';
+    tg.setAttribute('aria-label', '日、週、月切換');
+    tg.innerHTML = '<button type="button" role="tab" data-att235-mode="day" data-att233-view="day">日</button><span class="wwd-att235-sep" aria-hidden="true">｜</span><button type="button" role="tab" data-att235-mode="week" data-att233-view="week">週</button><span class="wwd-att235-sep" aria-hidden="true">｜</span><button type="button" role="tab" data-att235-mode="month">月</button>';   // v235：日｜週｜月
+    tg.setAttribute('data-v235', '1');
     var panel = document.createElement('div');
     panel.id = 'wwd-att233';
     panel.innerHTML =
@@ -37569,8 +37570,8 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
     sec.insertBefore(tg, sec.firstChild);
     sec.insertBefore(panel, tg.nextSibling);
     tg.addEventListener('click', function(ev){
-      var b = ev.target && ev.target.closest ? ev.target.closest('button[data-att233-view]') : null;
-      if (b) setView_(b.getAttribute('data-att233-view'));
+      var b = ev.target && ev.target.closest ? ev.target.closest('button[data-att235-mode]') : null;
+      if (b) setMode235_(b.getAttribute('data-att235-mode'));
     });
     document.getElementById('wwd-att233-store').addEventListener('change', function(){
       ATT.store = this.value;
@@ -37644,8 +37645,20 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
     var tg = document.getElementById('wwd-att233-viewtoggle');
     if (tg) { tg.hidden = !own; tg.setAttribute('data-v234-owner', own ? '1' : '0'); }
     var pdf = document.getElementById('wwd-att233-pdf'); if (pdf) pdf.hidden = !own;
-    var rt = document.getElementById('wwd-att233-range-toggle'); if (rt) rt.hidden = !own;
+    var rt = document.getElementById('wwd-att233-range-toggle'); if (rt) rt.hidden = true;   // v235：週｜月 改由頂部 日｜週｜月 取代
     syncSort234_();
+  }
+  // v235（Todd 2026-12-25 17:47 CST 電話）：老闆在出勤查詢頂部直接看到 日｜週｜月
+  function mode235_(){
+    if (ATT.view !== 'week') return 'day';
+    return ATT.range === 'month' ? 'month' : 'week';
+  }
+  function setMode235_(mode){
+    if (!isOwner234_()) mode = 'day';
+    if (mode !== 'week' && mode !== 'month') { setView_('day'); return; }
+    ATT.view = 'week';
+    if (mode === 'month') { ATT.range = 'month'; applyView_(); loadMonth_(ATT.month || thisMonth_()); }
+    else { ATT.range = 'week'; applyView_(); load_(ATT.week || thisMonday_()); }
   }
   function setView_(v){
     if (!isOwner234_()) v = 'day';   // v234：非老闆只能看單日明細
@@ -37662,8 +37675,9 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
     applyOwner234_();
     if (tg) {
       var bs = tg.querySelectorAll('button');
+      var cur235 = mode235_();
       for (var i = 0; i < bs.length; i++) {
-        var on = bs[i].getAttribute('data-att233-view') === ATT.view;
+        var on = (bs[i].getAttribute('data-att235-mode') || bs[i].getAttribute('data-att233-view')) === cur235;
         bs[i].classList.toggle('is-active', on);
         bs[i].setAttribute('aria-selected', on ? 'true' : 'false');
       }
@@ -38359,6 +38373,7 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
       row2.id = 'wwd-att233-row2';
       var tg = document.createElement('div');
       tg.id = 'wwd-att233-range-toggle';
+      tg.hidden = true;   // v235
       tg.setAttribute('role', 'tablist');
       tg.setAttribute('aria-label', '週或月區間');
       tg.innerHTML = '<button type="button" role="tab" data-att233-range="week" class="is-active" aria-selected="true">週</button><button type="button" role="tab" data-att233-range="month" aria-selected="false">月</button>';
@@ -38392,7 +38407,11 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
     var s2 = document.querySelector('#wwd-checkin-screen [data-v232-switch="att"]');
     if (ad && s2 && s2.parentNode !== ad) ad.appendChild(s2);
     var vt = document.getElementById('wwd-att233-viewtoggle');
-    if (ad && vt && vt.parentNode !== ad) {
+    var secTop235 = document.getElementById('wwd-ci-attlog');
+    if (vt && secTop235 && (vt.parentNode !== secTop235 || secTop235.firstElementChild !== vt)) {
+      secTop235.insertBefore(vt, secTop235.firstChild);   // v235：日｜週｜月 固定在出勤查詢最上方
+    }
+    if (false && ad && vt && vt.parentNode !== ad) {
       var bs = vt.querySelectorAll('button');
       for (var i = 0; i < bs.length; i++) if (bs[i].getAttribute('data-att233-view') === 'week') bs[i].textContent = '週對照';
       ad.appendChild(vt);
@@ -38413,7 +38432,7 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
       var vt = document.getElementById('wwd-att233-viewtoggle');
       var attTab = !!(ci && !ci.hidden && sec && !sec.hidden);
       if (vt && attTab && vt.hidden && vt.getAttribute('data-v233b-keep') !== '1') { /* overview-only hides toggle: respect */ }
-      var showVt = attTab && vt && !vt.hidden;
+      var showVt = attTab && vt && !vt.hidden && vt.parentNode === ad;   // v235
       var showS2 = !!(s2 && !s2.hidden);
       ad.hidden = !(showVt || showS2);
     }
@@ -38450,6 +38469,15 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
 .wwd-att233-table tr.wwd-att234-grp td{background:#e8eef5!important;color:#153e67;font-weight:800;font-size:12px;text-align:left;padding:3px 8px}
 .wwd-att233-table tr.wwd-att234-grp td.emp{position:sticky;left:0;z-index:2}
 .wwd-att233-table tr.wwd-att234-grp td + td{color:transparent}
+</style>
+<style id="wwd-v235-style">
+/* v235（Todd 2026-12-25 17:47 CST 電話）：老闆出勤查詢頂部 日｜週｜月；移除底部 週對照｜單日明細 與面板內重複的 週｜月 */
+#wwd-ci-attlog > #wwd-att233-viewtoggle{display:flex;align-items:center;justify-content:center;width:100%;max-width:100%;margin:0 0 10px;padding:4px;gap:2px;border-radius:14px;background:#e8eef5;border:1px solid #c9d6e5;box-sizing:border-box}
+#wwd-ci-attlog > #wwd-att233-viewtoggle[hidden]{display:none!important}
+#wwd-ci-attlog > #wwd-att233-viewtoggle button{flex:1 1 0;min-height:44px;font-size:17px;font-weight:800;padding:6px 10px;border-radius:10px;color:#334155}
+#wwd-ci-attlog > #wwd-att233-viewtoggle button.is-active{background:#1f4e79;color:#fff;box-shadow:0 1px 4px rgba(15,23,42,.25)}
+#wwd-ci-attlog > #wwd-att233-viewtoggle .wwd-att235-sep{color:#94a3b8;font-weight:700;padding:0 1px;user-select:none}
+#wwd-att233-range-toggle,#wwd-att233-range-toggle[hidden]{display:none!important}
 </style>
 </body>
 </html>
