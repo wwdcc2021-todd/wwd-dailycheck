@@ -2568,9 +2568,18 @@ button.wwd-v160-item{cursor:pointer}
 .wwd-v197-head-lights .wwd-v197-circle{width:22px;height:22px;font-size:9.5px;margin-right:0}
 .wwd-v197-head-lights .wwd-v197-score-pill{display:none}
 </style>
+<style id="wwd-v237-attendance-css">
+/* v237：預設隱藏；只有 role_weight >= 999 才顯示前 5%。保留原本前 5% 樣式。 */
+html:not([data-v237-owner="1"]) [data-v225-top5],
+html:not([data-v237-owner="1"]) .v225-top5{display:none!important}
+/* v237：非老闆看到的遲到員工列使用橘色背景；老闆維持原樣。 */
+html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late td{background:#ffd8a8!important}
+html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late td.v121-in{color:#222;font-weight:400}
+html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-late-tag{display:none!important}
+</style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v236 · 2026-12-25 18:25 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+<p id="wwd-app-version">版本 v237 · 2026-12-26 10:50 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2620,7 +2629,7 @@ button.wwd-v160-item{cursor:pointer}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v236 · 2026-12-25 18:25 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v237 · 2026-12-26 10:50 CST<button type="button" class="wwd-v151-reload-btn" aria-label="重新載入最新版本" data-i18n-en="Reload" data-i18n-es="Recargar" data-i18n-en-aria-label="Reload latest version" data-i18n-es-aria-label="Recargar la última versión">重整</button></p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -4125,6 +4134,7 @@ function isSupervisorRole_(){
 }
 
 function applySessionHomeItems_(res){
+  if (typeof wwdV237Sync_ === 'function') wwdV237Sync_();
   try { wwdV211Onsite_ = (res && res.onsite && typeof res.onsite === 'object') ? res.onsite : null; } catch (e211g) { wwdV211Onsite_ = null; }   // v211
   if (res && res.homeItems && res.homeItems.length) wwdHomeItems_ = res.homeItems.slice();
   else wwdHomeItems_ = null;
@@ -5019,6 +5029,7 @@ function applyStaticI18n(root){
 }
 
 function setLang(l){
+  if (typeof wwdV237Sync_ === 'function') wwdV237Sync_();
   try { if (typeof wwdV123ProfRelabel_ === 'function') setTimeout(wwdV123ProfRelabel_, 0); } catch (eV123) {}   // v123
   try { if (typeof wwdV126PaintMode_ === 'function') { wwdV126PaintMode_(); if (typeof wwdV121LastRes_ !== 'undefined' && wwdV121LastRes_) wwdV121Render_(wwdV121LastRes_); } } catch (eV126) {}
   wwdLang = wwdNormLang_(l);
@@ -5105,6 +5116,7 @@ function placeLangToggle_(view){
 }
 
 function setView_(name){
+  if (typeof wwdV237Sync_ === 'function') wwdV237Sync_();
   if (wwdV211ViewBlocked_(name)) { if (name !== 'home') { wwdV211Notice_(wwdV211ViewItem_(name)); try { showHome(); } catch (e211v) {} } return; }   // v211：離店時不能進入 requires_onsite 頁面
   if (name !== 'nightly-closing' && !wwdNcLeavePass_ && typeof wwdNcIsOnPage_ === 'function' && wwdNcIsOnPage_() && typeof wwdNcHasProgress_ === 'function' && wwdNcHasProgress_()) {
     wwdNcOpenLeaveModal_(function(action){
@@ -22472,6 +22484,7 @@ function wwdCiSetStatus_(id, text, ok){
 }
 
 function wwdCiShowTab_(tab){
+  if (typeof wwdV237Sync_ === 'function') wwdV237Sync_();
   if (tab === 'employee') tab = wwdV119Allowed_() ? 'emplist' : 'manual';   // v131：新增員工已搬進員工名單管理
   if (tab === 'hours' && wwdV167HoursHiddenNow_()) tab = 'manual';   // v167：例外開通的 002-12 不能開半月工時 → 回補刷卡
   if (wwdV187ManualBlockedNow_() && tab !== 'attlog' && wwdV121Allowed_()) tab = 'attlog';   // v186：唯讀帳號只能用出勤記錄查詢；v187：綁定部門 → 可用補刷卡
@@ -22568,6 +22581,7 @@ function wwdCiLoadRoster_(done){
 }
 
 function showCheckin_(tab){
+  if (typeof wwdV237Sync_ === 'function') wwdV237Sync_();
   if (!canOpenHomeItem_('checkin')) { showHome(); return; }
   bindCheckinScreen_();
   wwdV119SyncTab_();   // v119：每次打開出勤系統依權重決定是否顯示「員工名單管理」
@@ -25097,6 +25111,7 @@ function wwdV121Bind_(){
 }
 var wwdV121Seq_ = 0;
 function wwdV121Load_(){
+  if (typeof wwdV237Sync_ === 'function') wwdV237Sync_();
   wwdV121SyncTab_();
   if (!wwdV121Allowed_()) return;
   var st = document.getElementById('wwd-v121-store'), dt = document.getElementById('wwd-v121-date');
@@ -25454,6 +25469,7 @@ function wwdV149LoadAll_(seq, date, stale){
     var dept186_ = (a && typeof a.attendanceDeptOnly === 'string' && a.attendanceDeptOnly.trim()) ? a.attendanceDeptOnly.trim() : ((b && typeof b.attendanceDeptOnly === 'string' && b.attendanceDeptOnly.trim()) ? b.attendanceDeptOnly.trim() : '');   // v188
     wwdV121Render_({ ok: true, storeId: 'all', date: a.date || b.date, rows: (a.rows || []).concat(b.rows || []), unpunched: (a.unpunched || []).concat(b.unpunched || []),
       updatedAt: a.updatedAt || b.updatedAt, stores: ['plano', 'lewisville'],
+      attendanceTop5Allowed: a.attendanceTop5Allowed === true && b.attendanceTop5Allowed === true,
       attendanceOverviewOnly: ov166_, attendanceReadOnly: ro186_, attendanceDeptOnly: dept186_,
       storeOverviews: ov166_ ? [{ storeId: 'plano', overview: a.overview || null }, { storeId: 'lewisville', overview: b.overview || null }] : null });
   }
@@ -26658,7 +26674,29 @@ function wwdV225LateMin_(r){
   var d = ((inSec - st) % 86400 + 86400) % 86400; if (d > 43200) d -= 86400;
   return Math.max(0, Math.round(d / 60));
 }
+function wwdV237Owner_(){
+  try { return typeof wwdV198IsOwner_ === 'function' && wwdV198IsOwner_(); } catch (e) { return false; }
+}
+function wwdV237Top5Allowed_(res){
+  return wwdV237Owner_() && !!res && res.attendanceTop5Allowed === true;
+}
+var wwdV237LastOwner_ = false;
+function wwdV237Sync_(){
+  var own = wwdV237Owner_(), root = document.documentElement;
+  if (own) {
+    if (root.getAttribute('data-v237-owner') !== '1') root.setAttribute('data-v237-owner', '1');
+  } else if (root.hasAttribute('data-v237-owner')) root.removeAttribute('data-v237-owner');
+  var allowed = typeof wwdV121LastRes_ !== 'undefined' && wwdV237Top5Allowed_(wwdV121LastRes_);
+  if (!allowed) {
+    var nodes = document.querySelectorAll('[data-v225-top5], .v225-top5');
+    for (var i = 0; i < nodes.length; i++) if (nodes[i].parentNode) nodes[i].parentNode.removeChild(nodes[i]);
+  }
+  var changed = own !== wwdV237LastOwner_;
+  wwdV237LastOwner_ = own;
+  if (changed && own && allowed && typeof wwdV121Render_ === 'function') wwdV121Render_(wwdV121LastRes_);
+}
 function wwdV225Top5Calc_(g, res){
+  if (!wwdV237Top5Allowed_(res)) return { N: 0, topCount: 0, missed: [], late: [] };
   var people = {}, order = [];
   function P(x){
     var id = String(x.employeeId || '');
@@ -26685,6 +26723,7 @@ function wwdV225Top5Calc_(g, res){
 }
 function wwdV225Top5Html_(g, res){
   try {
+    if (!wwdV237Top5Allowed_(res)) return '';
     if (typeof wwdV166OverviewOnly_ === 'function' && wwdV166OverviewOnly_()) return '';
     var c = wwdV225Top5Calc_(g, res), sid = String(g.sid || '');
     if (!c.N) return '';
@@ -26755,6 +26794,7 @@ function wwdV153Render_(res, rows, un, rowHtml_, unRowHtml_){
     h += '</div></div>';
   });
   box.innerHTML = h;
+  if (typeof wwdV237Sync_ === 'function') wwdV237Sync_();
   return true;
 }
 
@@ -38522,6 +38562,27 @@ p.wwd-ci-note:not([id]),
   display: none !important;
 }
 </style>
+<script id="wwd-v237-attendance-script">
+(function(){
+  wwdV237Sync_();
+  new MutationObserver(function(records){
+    var own = wwdV237Owner_();
+    var marked = document.documentElement.getAttribute("data-v237-owner") === "1";
+    if (own !== marked || own !== wwdV237LastOwner_) { wwdV237Sync_(); return; }
+    if (!own || !(typeof wwdV121LastRes_ !== "undefined" && wwdV237Top5Allowed_(wwdV121LastRes_))) {
+      for (var i = 0; i < records.length; i++) {
+        for (var j = 0; j < records[i].addedNodes.length; j++) {
+          var n = records[i].addedNodes[j];
+          if (n.nodeType === 1 && (n.matches("[data-v225-top5], .v225-top5") || n.querySelector("[data-v225-top5], .v225-top5"))) { wwdV237Sync_(); return; }
+        }
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(wwdV237Sync_, 250);
+  window.addEventListener("pageshow", wwdV237Sync_);
+  document.addEventListener("visibilitychange", wwdV237Sync_);
+})();
+</script>
 </body>
 </html>
 
