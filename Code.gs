@@ -146,10 +146,10 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v238';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
+var APP_VERSION = 'v239';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
    // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-26';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '11:29';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '13:45';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -17282,6 +17282,8 @@ function meetingDbInsert_(rec) {
   var fields = {};
   MEETING_DB_FIELDS.forEach(function (h) { fields[h] = rec[h] == null ? '' : String(rec[h]); });
   if (rec.department) fields.department = String(rec.department);   // v167c：寫進 app_json.department
+  if (rec._uploadTokenSha256) fields.upload_token_sha256 = String(rec._uploadTokenSha256);   // v239：單場直傳驗證雜湊（只存 SHA-256，不存明文）
+  if (rec._uploadTokenExp) fields.upload_token_exp = String(rec._uploadTokenExp);
   var r = meetingMacDbCall_('/meetings/upsert', { meeting_id: String(rec.meeting_id || '').trim(), mode: 'insert', fields: fields });
   if (!r.ok) throw meetingDbErr_(r);
   rec._orig = meetingRecToRow_(rec); rec._origMeta = rec.summary_meta || '';
@@ -17541,8 +17543,20 @@ function meetingCreate_(session, req) {
     var pub = meetingPublic_(rec, true, session);
     rec.tmp_folder_id = tmpId;
     rec.summary_meta = '';
+    // v239：手機錄音直傳 Mac 伺服器（每場獨立 8 小時上傳權杖；絕不暴露 CHECKIN_MAC_TOKEN / MEETING_MAC_RECEIVER_TOKEN 給前端）
+    var directUpload = null;
+    try {
+      var macCfgV239 = meetingMacConfig_();
+      if (macCfgV239 && macCfgV239.valid) {
+        var rawTokV239 = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');
+        var expMsV239 = meetingNowMs_() + 8 * 3600 * 1000;
+        rec._uploadTokenSha256 = sha256Hex_(rawTokV239);
+        rec._uploadTokenExp = String(expMsV239);
+        directUpload = { url: macCfgV239.base, meetingId: newId, uploadToken: rawTokV239, expiresAt: expMsV239 };
+      }
+    } catch (eDu) { directUpload = null; }
     meetingDbInsert_(rec);   // v77：新增到 Postgres wuweidin.meetings（store、store_id、start_time 從這裡就進資料庫）
-    return { ok: true, meeting: pub, perms: meetingPermsForSession_(session, req) };
+    return { ok: true, meeting: pub, perms: meetingPermsForSession_(session, req), directUpload: directUpload };
   })();
 }
 
