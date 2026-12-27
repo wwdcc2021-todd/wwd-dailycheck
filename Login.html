@@ -2574,7 +2574,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v248 · 2026-12-27 01:21 CST</p>
+<p id="wwd-app-version">版本 v249 · 2026-12-27 01:36 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2624,7 +2624,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v248 · 2026-12-27 01:21 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v249 · 2026-12-27 01:36 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -9272,7 +9272,7 @@ var wwdNcServers = [];
 var wwdNcUploaderSign_ = { dataUrl: '', url: '', fileId: '', hasStroke: false, status: '', error: '' };
 var wwdNcRosterCache_ = {};
 var wwdNcBusy = false;
-var wwdNcOcr_ = { fileId: '', busy: false, status: '', method: '', netSales: null, taxAmount: null, discountAmount: null, expectedCash: null, ccBatchTotal: null, cashTips: null, ccTips: null, ccTipsPos: null, ccTipsOnline: null, voidCount: null, voidAmount: null, voidItemCount: null, voidItemAmount: null, storeDetected: '', storeDetectedName: '', storeDetectNote: '', reportDate: '', reportDateNote: '' };
+var wwdNcOcr_ = { fileId: '', busy: false, status: '', method: '', netSales: null, taxAmount: null, discountAmount: null, expectedCash: null, ccBatchTotal: null, cashTips: null, ccTips: null, ccTipsPos: null, ccTipsOnline: null, onlineToGoTips: null, voidCount: null, voidAmount: null, voidItemCount: null, voidItemAmount: null, storeDetected: '', storeDetectedName: '', storeDetectNote: '', reportDate: '', reportDateNote: '' };
 var wwdNcReportMismatchAck_ = false;
 var wwdNcClosingLocked_ = false;
 var wwdNcOfficialRosterNames_ = [];
@@ -9296,7 +9296,7 @@ var NIGHTLY_NUMERIC_FIELDS_ = [
   { key: 'cashTips', id: 'wwd-nc-cash-tips', ocrKey: 'cashTips', kind: 'money' },
   { key: 'cashTips2', id: 'wwd-nc-cash-tips2', ocrKey: null, kind: 'money', noUnread: true, blankDefault: true },   // 手動填；不讀 PDF、不自動帶；可空白（當 0）；v174 起計入小費合計
   { key: 'ccTips', id: 'wwd-nc-cc-tips', ocrKey: 'ccTips', kind: 'money' },   // v180（Todd 2026-12-20 23:48 CST）：Credit Tips ＝ 報表 Total Tips（伺服端解析後放在 ccTips），不再用 POS&Other＋Online Order
-  { key: 'onlineToGoTips', id: 'wwd-nc-online-togo-tips', ocrKey: null, kind: 'money', noUnread: true, blankDefault: true },   // v174：收銀手動填；可空白（當 0）；只用來算 Dine-in Credit Tips
+  { key: 'onlineToGoTips', id: 'wwd-nc-online-togo-tips', ocrKey: 'onlineToGoTips', kind: 'money', noUnread: true, blankDefault: true },   // v174：收銀手動填；可空白（當 0）；只用來算 Dine-in Credit Tips
   { key: 'cashierCashTips', id: 'wwd-nc-cashier-cash-tips', ocrKey: null, kind: 'money', noUnread: true, blankDefault: true },   // v175：Dine-in Credit Tips 下方，收銀員手填現金小費；可空白；僅供記錄，不進小費合計、不寫入資料庫
   { key: 'ccTipsPos', id: 'wwd-nc-cc-tips-pos', ocrKey: 'ccTipsPos', kind: 'money', noUnread: true, blankDefault: true },
   { key: 'ccTipsOnline', id: 'wwd-nc-cc-tips-online', ocrKey: 'ccTipsOnline', kind: 'money', noUnread: true, blankDefault: true },
@@ -10832,7 +10832,7 @@ function paintNightlyOcrFields_(){
 }
 
 function clearNightlyOcr_(keepEdited){
-  wwdNcOcr_ = { fileId: '', busy: false, status: '', method: '', netSales: null, taxAmount: null, discountAmount: null, expectedCash: null, ccBatchTotal: null, cashTips: null, ccTips: null, ccTipsPos: null, ccTipsOnline: null, voidCount: null, voidAmount: null, voidItemCount: null, voidItemAmount: null, storeDetected: '', storeDetectedName: '', storeDetectNote: '', reportDate: '', reportDateNote: '' };
+  wwdNcOcr_ = { fileId: '', busy: false, status: '', method: '', netSales: null, taxAmount: null, discountAmount: null, expectedCash: null, ccBatchTotal: null, cashTips: null, ccTips: null, ccTipsPos: null, ccTipsOnline: null, onlineToGoTips: null, voidCount: null, voidAmount: null, voidItemCount: null, voidItemAmount: null, storeDetected: '', storeDetectedName: '', storeDetectNote: '', reportDate: '', reportDateNote: '' };
   wwdNcOcrApplied_ = false;
   clearNightlyReportMetaUi_();
   paintNightlyOcrFields_();
@@ -10877,6 +10877,7 @@ function applyNightlyOcrResult_(res){
   wwdNcOcr_.ccBatchTotal = (fields.ccBatchTotal == null ? null : fields.ccBatchTotal);
   wwdNcOcr_.cashTips = (fields.cashTips == null ? null : fields.cashTips);
   wwdNcOcr_.ccTips = (fields.ccTips == null ? null : fields.ccTips);
+  wwdNcOcr_.onlineToGoTips = (fields.onlineToGoTips == null ? null : fields.onlineToGoTips);
   wwdNcOcr_.ccTipsPos = (fields.ccTipsPos == null ? null : fields.ccTipsPos);
   wwdNcOcr_.ccTipsOnline = (fields.ccTipsOnline == null ? null : fields.ccTipsOnline);
   wwdNcOcr_.voidCount = (fields.voidCount == null ? null : fields.voidCount);
@@ -11356,6 +11357,7 @@ function wwdNcRestoreDraftIfAny_(){
       if (el && vals[spec.key] != null) el.value = String(vals[spec.key]);
     }
     wwdNcOcr_ = data.ocr || wwdNcOcr_;
+    if (wwdNcOcr_ && wwdNcOcr_.onlineToGoTips == null) wwdNcOcr_.onlineToGoTips = null;
     wwdNcOcrApplied_ = !!data.ocrApplied;
     wwdNcDrivePdf = data.drivePdf && (data.drivePdf.id || data.drivePdf.name) ? data.drivePdf : null;
     wwdNcPosPhoto = (data.posPhoto && data.posPhoto.fileId) ? { dataUrl: '', thumbUrl: '', url: data.posPhoto.url || '', fileId: data.posPhoto.fileId, name: data.posPhoto.name || '', source: data.posPhoto.source || '', capturedAt: data.posPhoto.capturedAt || '', testPhoto: !!data.posPhoto.testPhoto, status: 'ok', error: '' } : null;
