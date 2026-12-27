@@ -10,7 +10,7 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v250">
+<meta name="wwd-standalone" content="v251">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
@@ -2621,7 +2621,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v250 · 2026-12-27 10:27 CST</p>
+<p id="wwd-app-version">版本 v251 · 2026-12-27 11:25 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2671,7 +2671,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v250 · 2026-12-27 10:27 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v251 · 2026-12-27 11:25 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -22311,6 +22311,33 @@ function wwdMtDispatchFinish_(attempt){
   wwdMtBgRefresh_(id, 0);
   return true;
 }
+/** v251：直傳 Mac 的會議由 Apps Script 沿用 Gemini 自動產生會議紀錄；這裡只是 Mac 通知失敗時的備援。 */
+var wwdMtAutoSummarySentV251_ = {};
+function wwdMtDirectFinalV251_(m){
+  if (!m || String(m.processState || m.process_state || '') !== 'queued') return false;
+  return m.status === '完成' || (m.status === '測試' && !!m.test);
+}
+function wwdMtDirectHasSummaryV251_(m){
+  return !!(m && (String(m.summaryUrl || m.summary_url || '').trim() || m.hasSummary || (m.summaryState || m.summary_state) === 'done'));
+}
+function wwdMtAutoSummaryV251_(id, m, done){
+  if (!id || !wwdMtDirectFinalV251_(m) || (m.meetingId && m.meetingId !== id)) return false;
+  var ws = String(m.webhookStatus || m.webhook_status || '');
+  var ss = String(m.summaryState || m.summary_state || '');
+  if (wwdMtDirectHasSummaryV251_(m) || ws || (ss && ss !== 'waiting') || m.canEdit === false) return false;
+  if (wwdMtAutoSummarySentV251_[id]) return false;
+  wwdMtAutoSummarySentV251_[id] = true;
+  var S = wwdMt_;
+  wwdMtCall_('meeting.webhook', { meetingId: id, auto: true }, function(r){
+    if (S.meetingId !== id || !S.meeting || S.meeting.meetingId !== id) return;
+    if (r && r.ok && r.meeting) {
+      S.meeting = r.meeting;
+      if (S.screen === 'result') wwdMtPaintResult_();
+    }
+    if (done) done(r);
+  });
+  return true;
+}
 /** v70：結果頁在背景製作期間，過幾秒問一次 meeting.get（不擋畫面）；伺服器存好（status=saved）就換成完整結果。 */
 function wwdMtBgRefresh_(id, n){
   var S = wwdMt_;
@@ -22321,6 +22348,32 @@ function wwdMtBgRefresh_(id, n){
     if (S.meetingId !== id || !(S.meeting && S.meeting.bgPending)) return;
     wwdMtCall_('meeting.get', { meetingId: id }, function(g){
       if (S.meetingId !== id || !(S.meeting && S.meeting.bgPending)) return;
+      var m251 = g && g.ok && g.meeting;
+      if (m251 && wwdMtDirectFinalV251_(m251)) {
+        var show251 = function(next){
+          if (S.meetingId !== id || !S.meeting || S.meeting.meetingId !== id) return;
+          var value = next || m251;
+          if (!wwdMtDirectHasSummaryV251_(value) && value.summaryState === 'sending' && n + 1 < waits.length) {
+            value.bgPending = true; value.directFinishV251 = true;
+            S.meeting = value;
+            if (S.screen === 'result') wwdMtPaintResult_();
+            wwdMtBgRefresh_(id, n + 1);
+            return;
+          }
+          delete value.bgPending;
+          S.meeting = value;
+          if (S.screen === 'result') wwdMtPaintResult_();
+        };
+        if (wwdMtAutoSummaryV251_(id, m251, function(r){ show251(r && r.ok && r.meeting ? r.meeting : m251); })) return;
+        show251(m251);
+        return;
+      }
+      // v251：Mac 收到結束請求時先寫 saved／queued；逐字稿完成前繼續等。
+      if (m251 && S.meeting.directFinishV251 && m251.status === 'saved' && m251.processState === 'queued') {
+        if (n + 1 >= waits.length) { S.meeting = m251; if (S.screen === 'result') wwdMtPaintResult_(); return; }
+        wwdMtBgRefresh_(id, n + 1);
+        return;
+      }
       if (g && g.ok && g.meeting && g.meeting.status === 'saved') { S.meeting = g.meeting; if (S.screen === 'result') wwdMtPaintResult_(); return; }
       if (g && g.ok && g.meeting && g.meeting.processState === 'error') { S.meeting.bgFailed = String(g.meeting.processError || g.meeting.errorCode || 'ERROR'); if (S.screen === 'result') wwdMtPaintResult_(); return; }
       wwdMtBgRefresh_(id, n + 1);
@@ -22387,7 +22440,7 @@ function wwdMtDirectFinish_(attempt){
       var id = S.meetingId;
       S.queue = []; S.sent = {}; S.tailDefer = false; S.uploading = false; S.ending = false;
       var m0 = {}; Object.keys(S.meeting || {}).forEach(function(k){ m0[k] = S.meeting[k]; });
-      m0.meetingId = id; m0.bgPending = true; m0.audioMs = S.durationMs || m0.audioMs || 0;
+      m0.meetingId = id; m0.bgPending = true; m0.directFinishV251 = true; m0.audioMs = S.durationMs || m0.audioMs || 0;
       wwdMtShowResult_(m0, S.openFrom || 'setup');
       wwdMtBgRefresh_(id, 0);
       resolve(true);
@@ -22593,7 +22646,7 @@ function wwdMtOpen_(id, from, btnV165){
     S.meetingId = m.meetingId; S.meeting = m; S.ending = false; S.procInFlight = false; S.localStep = ''; S.localStopped = false; S.openFrom = from || 'setup';
     S.sttOpenV165 = false; S.sttErrV165 = null;   // v165：「已轉文字」預設收合
     if (res.transcribed) wwdMtApplyTranscribed_(res.transcribed);
-    if (m.status === 'saved' || m.status === '完成') return wwdMtShowResult_(m, from);
+    if (m.status === 'saved' || m.status === '完成' || wwdMtDirectFinalV251_(m)) return wwdMtShowResult_(m, from);
     S.st = { state: m.processState, hasAudioSaved: m.hasAudioSaved, hasTranscript: m.hasTranscript, hasSummary: m.hasSummary, errorStage: m.errorStage, errorCode: m.errorCode };
     var busy = m.processState === 'transcribing' || m.processState === 'summarizing' || m.processState === 'saving';
     if (m.hasAudioSaved) {
@@ -22636,6 +22689,12 @@ function wwdMtShowResult_(m, from){
   wwdMtShow_('result'); wwdMtPaintResult_();
   if (wwdMtSttFinished_()) { wwdMtStopSttPoll_(); wwdMtPaintResultStt_(); }   // v165：已完成的會議不自動讀分段逐字稿，展開「已轉文字」時才讀
   else wwdMtStartSttPoll_();
+  if (wwdMtDirectFinalV251_(m)) wwdMtAutoSummaryV251_(m.meetingId, m);   // v251：重新開啟尚未產生會議紀錄的直傳會議
+  else if (m.status === 'saved' && m.processState === 'queued' && !m.bgPending && !wwdMtDirectHasSummaryV251_(m)) {
+    m.bgPending = true; m.directFinishV251 = true;
+    wwdMtPaintResult_();
+    wwdMtBgRefresh_(m.meetingId, 0);   // v251：重新開啟仍在直傳轉錄中的會議，繼續等逐字稿
+  }
 }
 function wwdMtPaintResult_(){
   var S = wwdMt_, m = S.meeting, box = wwdMtEl_('wwd-mt-result-body');
