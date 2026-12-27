@@ -10,7 +10,7 @@
 <meta name="application-name" content="Daily Check">
 <meta name="theme-color" content="#1f4e79">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="wwd-standalone" content="v247">
+<meta name="wwd-standalone" content="v248">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=127" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
@@ -2589,7 +2589,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v247 · 2026-12-27 00:43 CST</p>
+<p id="wwd-app-version">版本 v248 · 2026-12-27 01:21 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2639,7 +2639,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v247 · 2026-12-27 00:43 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v248 · 2026-12-27 01:21 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -3377,7 +3377,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
         <div class="wwd-nc-bo-actions">
           <button type="button" class="wwd-nc-bo-reset-btn" id="wwd-nc-batch-out-reset-btn" hidden>重設 Batch Out 狀態（Owner）</button>
           <details class="wwd-nc-fb-details" id="wwd-nc-drive-fallback-wrap">
-            <summary class="wwd-nc-fb-summary">備援選項（Drive PDF）</summary>
+            <summary class="wwd-nc-fb-summary" data-i18n-en="Fallback options (Drive PDF)" data-i18n-es="Opciones de respaldo (Drive PDF)">備援選項（Drive PDF）</summary>
             <div class="wwd-nc-fb-body">
               <button type="button" class="wwd-nc-fb-btn" id="wwd-nc-drive-fallback-btn" disabled>改用 Drive PDF 備援讀取</button>
               <button type="button" class="wwd-nc-analyze-btn" id="wwd-nc-analyze-btn" disabled hidden data-i18n-skip>analyze today's report</button>
@@ -41222,11 +41222,11 @@ p.wwd-ci-note:not([id]),
     if (st.status === 'running') {
       btn.disabled = true;
       btn.classList.add('is-running');
-      btn.innerHTML = '<span class="wwd-nc-bo-spin" aria-hidden="true"></span><span>確認中…</span>';
+      btn.innerHTML = '<span class="wwd-nc-bo-spin" aria-hidden="true"></span><span>' + wwdT('確認中…', 'Confirming…', 'Confirmando…') + '</span>';
       var elapsed = st.startedAtMs ? Math.max(0, Math.floor((Date.now() - st.startedAtMs) / 1000)) : 0;
       banner.hidden = false;
       banner.classList.add('is-running');
-      banner.textContent = '正在讀取 MenuSifu Batch Report（已等待 ' + elapsed + ' 秒，約需 40–70 秒，請稍候）…';
+      banner.textContent = wwdT('正在讀取 MenuSifu Batch Report（已等待 ' + elapsed + ' 秒，約需 40–70 秒，請稍候）…', 'Reading MenuSifu Batch Report (waited ' + elapsed + 's, usually 40–70s, please wait)…', 'Leyendo MenuSifu Batch Report (esperando ' + elapsed + ' s)…');
       if (resetBtn) resetBtn.hidden = true;
     } else if (st.status === 'confirmed') {
       btn.disabled = !(testActiveV247_() && !locked);
@@ -41234,7 +41234,7 @@ p.wwd-ci-note:not([id]),
       btn.textContent = batchLabelV247_(true);
       banner.hidden = false;
       banner.classList.add('is-confirmed');
-      var parts = ['已確認 Batch Out'];
+      var parts = [wwdT('已確認 Batch Out', 'Batch Out confirmed', 'Batch Out confirmado')];
       if (st.confirmedBy) parts.push(st.confirmedBy);
       if (st.confirmedAtCt) parts.push(st.confirmedAtCt);
       banner.textContent = parts.join(' · ');
@@ -41244,7 +41244,7 @@ p.wwd-ci-note:not([id]),
       btn.textContent = batchLabelV247_(false);
       banner.hidden = false;
       banner.classList.add('is-failed');
-      banner.textContent = st.errorMessage || 'Batch Report 讀取失敗，請確認 POS 已完成 Batch Out 後重試';
+      banner.textContent = st.errorMessage || wwdT('Batch Report 讀取失敗，請確認 POS 已完成 Batch Out 後重試', 'Failed to read Batch Report. Please verify Batch Out is complete on POS and retry.', 'No se pudo leer el Batch Report. Verifique Batch Out en POS e intente de nuevo.');
       if (resetBtn) resetBtn.hidden = !isOwner || locked;
     } else {
       btn.disabled = locked;
