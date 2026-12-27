@@ -2552,6 +2552,38 @@ button.wwd-v160-item{cursor:pointer}
   color: #b91c1c;
   font-weight: 600;
 }
+/* v250：整體平均分可收合 */
+.wwd-v197-summary-bar .wwd-v250-summary-toggle {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+}
+.wwd-v197-summary-bar .wwd-v250-summary-toggle:focus-visible {
+  outline: 2px solid #153e67;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.wwd-v250-summary-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #153e67;
+  white-space: nowrap;
+}
+.wwd-v197-summary-bar .wwd-v250-summary-detail[hidden] {
+  display: none !important;
+}
 #wwd-restaurant-audit-tab-score.wwd-v197-rich {
   padding: 0;
   background: transparent;
@@ -2574,7 +2606,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v249 · 2026-12-27 01:36 CST</p>
+<p id="wwd-app-version">版本 v250 · 2026-12-27 10:27 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2624,7 +2656,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v249 · 2026-12-27 01:36 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v250 · 2026-12-27 10:27 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -5118,6 +5150,7 @@ function setLang(l){
   try { if (typeof wwdV208RelabelHomeGroups_ === 'function') wwdV208RelabelHomeGroups_(); } catch (eV208L) {}   // v208：收合群組標題／預覽／筆數隨語言更新
   try { if (typeof wwdLocalizeDom_ === 'function') { wwdLocalizeDom_(document.body); setTimeout(function(){ try { wwdLocalizeDom_(document.body); } catch(e){} }, 30); } } catch (eV236) {} // wwdV236Relang_
   if (typeof paintBatchOutLabelsV247_ === 'function') paintBatchOutLabelsV247_();
+  if (typeof wwdV250SummaryRelabel_ === 'function') wwdV250SummaryRelabel_();
 }
 
 /** v34b-local：把檢查項目／照片欄的三語標籤也放進字典（伺服器回傳的報表項目名稱用得到）。 */
@@ -15076,7 +15109,7 @@ function wwdV199StoreHeaderAvgLightsHtml_(sid, per, rng, today){
   return '<span class="wwd-v197-head-lights" data-v197-lights="' + escapeHtml(sid) + '" data-v199-lights-period="' + escapeHtml(per) + '" data-v199-lights-range="' + escapeHtml(span) + '">' + html + '</span>';
 }
 
-function wwdV197SummaryBarHtml_(rows, prefix){
+function wwdV197SummaryBarHtml_(rows, prefix, collapseKey){
   rows = rows || [];
   var sum = 0, n = 0;
   var zOrder = [], zMap = {};
@@ -15110,12 +15143,61 @@ function wwdV197SummaryBarHtml_(rows, prefix){
     zones.push({ zone: zg.zone, avg: Math.round((zg.sum / zg.count) * 10) / 10, count: zg.count });
   }
   zones.sort(function(a, b){ return a.avg - b.avg; });
-  var html = '<div class="wwd-v197-summary-bar" data-v197-summary="1">';
-  html += '<div class="wwd-v197-summary-top"><span class="wwd-v197-summary-main">' + topCircle + '<span>' + escapeHtml(head + '：' + avgText) + '</span></span>';
-  html += '<span class="wwd-v197-summary-sub">' + escapeHtml(n + ' / ' + rows.length + ' ' + wwdT('筆已評分', 'scored', 'calificadas')) + '</span></div>';
+  var key250 = collapseKey === 'list' ? 'list' : 'overview';
+  var open250 = !!wwdV250SummaryOpen_[key250];
+  var detailId250 = 'wwd-v250-summary-detail-' + key250;
+  var html = '<div class="wwd-v197-summary-bar' + (open250 ? ' is-open' : '') + '" data-v197-summary="1">';
+  html += '<button type="button" class="wwd-v197-summary-top wwd-v250-summary-toggle" id="wwd-v250-summary-toggle-' + key250 + '" data-v250-summary-toggle="' + key250 + '" aria-expanded="' + (open250 ? 'true' : 'false') + '" aria-controls="' + detailId250 + '"><span class="wwd-v197-summary-main">' + topCircle + '<span>' + escapeHtml(head + '：' + avgText) + '</span></span>';
+  html += '<span class="wwd-v197-summary-sub">' + escapeHtml(n + ' / ' + rows.length + ' ' + wwdT('筆已評分', 'scored', 'calificadas')) + '</span>';
+  html += '<span class="wwd-v250-summary-action" data-i18n-skip>' + wwdV250SummaryActionHtml_(open250) + '</span></button>';
+  html += '<div class="wwd-v250-summary-detail" id="' + detailId250 + '" role="region" aria-labelledby="wwd-v250-summary-toggle-' + key250 + '"' + (open250 ? '' : ' hidden style="display:none"') + '>';
   if (zones.length) html += wwdV197ZoneSummaryHtml_(zones);
-  html += '</div>';
+  else html += '<p class="wwd-v197-zone-title" data-v250-summary-empty="1" data-i18n-skip>' + escapeHtml(wwdT('尚無各區平均分', 'No section averages yet', 'Aún no hay promedios por zona')) + '</p>';
+  html += '</div></div>';
   return html;
+}
+
+/* v250：餐館 Audit 整體平均分預設收合；背景更新保留目前狀態，重新進入頁面時恢復收合。 */
+var wwdV250SummaryOpen_ = { overview: false, list: false };
+
+function wwdV250SummaryActionHtml_(open){
+  return '<span>' + escapeHtml(open ? wwdT('收合', 'Collapse', 'Contraer') : wwdT('展開詳情', 'Details', 'Ver detalles')) + '</span>'
+    + '<span class="wwd-v250-summary-chev" aria-hidden="true">' + (open ? '▾' : '▸') + '</span>';
+}
+
+function wwdV250SummaryRelabel_(){
+  if (typeof document === 'undefined' || !document.querySelectorAll) return;
+  var buttons = document.querySelectorAll('[data-v250-summary-toggle]');
+  for (var i = 0; i < buttons.length; i++) {
+    var b = buttons[i];
+    var action = b.querySelector('.wwd-v250-summary-action');
+    if (action) action.innerHTML = wwdV250SummaryActionHtml_(b.getAttribute('aria-expanded') === 'true');
+  }
+  var empty = document.querySelectorAll('[data-v250-summary-empty]');
+  for (var j = 0; j < empty.length; j++) {
+    empty[j].textContent = wwdT('尚無各區平均分', 'No section averages yet', 'Aún no hay promedios por zona');
+  }
+}
+
+if (typeof document !== 'undefined' && document.addEventListener) {
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    var b = t && t.closest ? t.closest('[data-v250-summary-toggle]') : null;
+    if (!b) return;
+    var bar = b.closest('.wwd-v197-summary-bar');
+    if (!bar) return;
+    var detail = bar.querySelector('.wwd-v250-summary-detail');
+    if (!detail) return;
+    var key = b.getAttribute('data-v250-summary-toggle') === 'list' ? 'list' : 'overview';
+    var open = b.getAttribute('aria-expanded') !== 'true';
+    wwdV250SummaryOpen_[key] = open;
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    bar.classList.toggle('is-open', open);
+    detail.hidden = !open;
+    detail.style.display = open ? '' : 'none';
+    var action = b.querySelector('.wwd-v250-summary-action');
+    if (action) action.innerHTML = wwdV250SummaryActionHtml_(open);
+  });
 }
 
 function restaurantAuditRowScore_(row){
@@ -15228,7 +15310,7 @@ function rerenderRestaurantAuditVisible_(){
   }
   var visibleRows = visible.map(function(idx){ return wwdRestaurantAuditRows_[idx]; });
   if (scoreEl && visibleRows.length) {
-    scoreEl.innerHTML = wwdV197SummaryBarHtml_(visibleRows);
+    scoreEl.innerHTML = wwdV197SummaryBarHtml_(visibleRows, null, 'list');
     scoreEl.classList.add('wwd-v197-rich');
     scoreEl.hidden = false;
   }
@@ -27897,6 +27979,7 @@ function wwdV160ResetOverview_(){
   wwdV160Ov_.type = 'all';
   wwdV160Ov_.date = chicagoTodayYmd_();
   wwdV160OvOpen_ = {};
+  wwdV250SummaryOpen_ = { overview: false, list: false };   // v250
 }
 function wwdV160Enter_(){
   wwdV160BuildTabbar_();
@@ -28193,6 +28276,7 @@ wwdV160ResetOverview_ = function(){
   wwdV160Ov_.weekAnchor = today;
   wwdV160Ov_.month = today.slice(0, 7);
   wwdV160OvOpen_ = {};
+  wwdV250SummaryOpen_ = { overview: false, list: false };   // v250
   wwdV161WeekOpen_ = {};
   wwdV161MonthSel_ = {};
 };
@@ -28384,7 +28468,7 @@ wwdV160RenderOverview_ = function(){
         }
       }
     }
-    if (ovAllRows197.length) html += wwdV197SummaryBarHtml_(ovAllRows197);
+    if (ovAllRows197.length) html += wwdV197SummaryBarHtml_(ovAllRows197, null, 'overview');
     if (!stores.length) html += '<p class="wwd-v160-status">' + escapeHtml(wwdT('沒有可顯示的分店', 'No stores to show', 'No hay sucursales')) + '</p>';
     for (var s = 0; s < stores.length; s++) {
       var st = stores[s], sid = st.id, open = wwdV160IsOpen_(sid, stores.length);
