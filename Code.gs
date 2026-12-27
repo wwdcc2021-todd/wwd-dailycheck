@@ -146,10 +146,10 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v250';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
+var APP_VERSION = 'v253';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
    // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-27';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '10:27';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '12:47';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -16840,6 +16840,8 @@ function meetingCanEditRow_(session, rec, req) {
   if (!meetingCanCreate_(session) || !meetingCanSeeRow_(session, rec, req)) return false;
   if (isOwnerRole_(meetingRole_(session))) return true;
   if (rec.store_id === MEETING_STORE_ALL) return false;
+  // v252：綁定部門的非 owner 只能查看「全部門」會議，不能修改、重新產生或捨棄。
+  if (meetingSessionDeptV167_(session) && meetingRecDeptV167_(rec) === '') return false;
   return true;
 }
 
@@ -16955,6 +16957,7 @@ var MEETING_ACTIONS = {
   'meeting.doc': function (req, s) { return meetingDoc_(s, req); },
   'meeting.audio': function (req, s) { return meetingAudio_(s, req); },
   'meeting.pdfPreview': function (req, s) { return meetingPdfPreview_(s, req); },   // v152：PDF 預覽與分享視窗
+  'meeting.updateMeta': function (req, s) { return meetingUpdateMeta_(s, req); },   // v253：只有老闆
   'meeting.delete': function (req, s) { return deleteMeetingRecordV165(req.token, req.meetingId); },   // v165：只有權重 999
   // v75：Mac 寫完 transcript_full 後通知（不需要登入；金鑰在 meetingTranscriptNotify_ 裡檢查，不對就不處理）
   'meeting.transcriptNotify': function (req) { return meetingTranscriptNotify_(req); }
@@ -17302,6 +17305,7 @@ function meetingDbRecFrom_(obj) {
   rec._orig = meetingRecToRow_(rec);
   rec._origMeta = rec.summary_meta;
   rec.deleted_v165 = obj.deleted_v165 == null ? '' : String(obj.deleted_v165);   // v165：Postgres app_json.deleted_v165（Mac 原樣攤平回傳；不在 MEETING_HEADERS，meetingWrite_ 不會動它）
+  rec.department_all_v253 = obj.department_all_v253 == null ? '' : String(obj.department_all_v253);
   rec.department = obj.department == null ? '' : String(obj.department);   // v167c：Postgres app_json.department（同樣攤平回傳；meetingWrite_ 不會動它）
   return rec;
 }
@@ -17373,7 +17377,7 @@ function meetingPublic_(rec, full, session, lite165) {   // v165：lite165＝只
     creatorAccount: rec.creator_account == null ? '' : String(rec.creator_account),   // v80：開會人＝建立者帳號（Postgres app_json.creator_account，Mac /meetings/list、/meetings/get 已攤平回傳）
     processState: rec.process_state, errorStage: ep.stage, errorCode: ep.code,
     audioMs: parseInt(rec.audio_ms, 10) || 0, chunkCount: parseInt(rec.chunk_count, 10) || 0,
-    hasTranscript: !!rec.transcript, hasSummary: meetingHasSummary_(rec), hasAudioSaved: !!rec.audio_file_id,
+    hasTranscript: !!rec.transcript, hasSummary: meetingHasSummary_(rec) || meetingDirectHasSummaryV251_(rec), hasAudioSaved: !!rec.audio_file_id,
     summaryUrl: rec.summary_url, transcriptUrl: rec.transcript_url, audioUrl: rec.audio_url, statusText: rec.status_text, savedBy: rec.confirmed_by, savedAt: rec.confirmed_at,
     pdfUrl: meetingPdfFastUrlFor_(rec),   // v150：PDF 捷徑；v153：清單（full=false）不查 Drive；v165：「查看」單場會議也不再同步查 Drive（meeting.pdfPreview 開 PDF 時仍會查同資料夾的 PDF）
     transcriptSource: rec.transcript_source || '', webhookStatus: rec.webhook_status || '',
@@ -17476,7 +17480,11 @@ function meetingRecords_(session, req) {
   base.forEach(function (r) { if (r.date) months[String(r.date).slice(0, 7)] = 1; });
   var rows = base.filter(function (r) {
     if (wantStore && r.store_id !== wantStore && r.store_id !== MEETING_STORE_ALL) return false;
-    if (wantDeptV167 && meetingRecDeptV167_(r) !== wantDeptV167) return false;   // v167c：部門篩選
+    if (wantDeptV167) {   // v167c：部門篩選；v252：綁定部門的帳號也列出「全部門」會議（權限已在 base 檢查）
+      var recDeptV252 = meetingRecDeptV167_(r);
+      var sharedV252 = !!deptLockedV167 && deptLockedV167 !== '__unknown__' && recDeptV252 === '';
+      if (recDeptV252 !== wantDeptV167 && !sharedV252) return false;
+    }
     if (month && String(r.date).slice(0, 7) !== month) return false;
     if (from && r.date < from) return false;
     if (to && r.date > to) return false;
@@ -17513,6 +17521,7 @@ function meetingValidTime_(s) { return /^([01]\d|2[0-3]):[0-5]\d$/.test(String(s
 function meetingCreate_(session, req) {
   if (!meetingCanCreate_(session)) return meetingFail_('FORBIDDEN');
   req = req || {};
+  if (req.storeId === '__unset__' || req.department === '__unset__') return meetingFail_('BAD_REQUEST', '請先選擇分店與部門再開始錄音');
   var nowP = chicagoNowParts_();
   var today = nowP.date;
   var rawDate = String(req.date || '').trim();
@@ -18619,6 +18628,18 @@ function meetingWebhookRetry_(session, req) {
   var rec = got.rec;
   if (!meetingCanEditRow_(session, rec)) return meetingFail_('FORBIDDEN');
   if (!meetingSummaryEnded_(rec)) return meetingFail_('NOT_READY');
+  // v251：直傳會議的自動備援；不強制重試，沿用 summary_meta 的認領鎖。手動按鈕仍走下面原本的流程。
+  if (req.auto === true) {
+    if (!meetingDirectFinalizedV251_(rec)) return meetingFail_('NOT_READY');
+    var autoV251;
+    if (meetingDirectHasSummaryV251_(rec)) autoV251 = { state: 'done', url: String(rec.summary_url || '').trim().split(/\s+/)[0] || '', already: true };
+    else if (meetingDirectLegacyBusyV251_(rec)) autoV251 = { state: meetingSummaryMeta_(rec).state || '', already: true };
+    else {
+      meetingSummaryMark_(rec.meeting_id);
+      autoV251 = meetingSummaryTry_(rec.meeting_id, { via: 'direct-client', auto: true });
+    }
+    return { ok: true, summary: meetingSummaryPublic_(autoV251), webhook: { status: '', runUuid: '', error: MEETING_MM_WEBHOOK_OFF }, meeting: meetingPublic_(meetingFind_(rec.meeting_id), true, session) };
+  }
   // v73：不再送 Meeting Minutes（原 v72 第 15451、15453 行）。這個動作改成「再試一次產生會議紀錄」（Mac 逐字稿＋Gemini；強制＝不受自動重試次數／間隔限制，但正在做或已做好就不重做）。
   meetingSummaryMark_(rec.meeting_id);
   var r = meetingSummaryTry_(rec.meeting_id, { via: 'retry', force: true });
@@ -19087,6 +19108,7 @@ function meetingBuildSummaryDoc_(rec, summary, folder, confirmedBy, info) {
 function meetingFillSummaryDoc_(docId, rec, summary, confirmedBy, info) {
   var doc = DocumentApp.openById(docId);
   var body = doc.getBody();
+  body.appendParagraph('');   // v252：文件以原生清單結尾時，先補一個空段落再清空（Google Issue 440465247）
   body.clear();
   var ps = body.getParagraphs ? body.getParagraphs() : [];
   meetingWriteSummaryBody_(body, rec, summary, confirmedBy, info, ps && ps.length ? ps[0] : null);
@@ -19414,23 +19436,39 @@ function meetingTranscriptNotify_(req) {
 }
 
 /** 會議已結束、音檔已存：status=saved，或 Meeting Minutes／Mac 已把 status 欄改成自己的值（例「完成」）但 app 的 process_state 是 done。草稿／捨棄＝否。 */
+/** v251：v239 直傳 Mac 完成逐字稿後，status＝完成（測試會議＝測試），process_state 仍為 queued，且沒有 segments_json。 */
+function meetingDirectFinalizedV251_(rec) {
+  if (!rec || String(rec.process_state || '') !== 'queued') return false;
+  var st = String(rec.status || '');
+  return st === '完成' || (st === '測試' && meetingRecIsTest_(rec));
+}
+function meetingDirectHasSummaryV251_(rec) {
+  return !!(meetingDirectFinalizedV251_(rec) && (String(rec.summary_url || '').trim() || meetingHasSummary_(rec)));
+}
+function meetingDirectLegacyBusyV251_(rec) {
+  var ws = String((rec && rec.webhook_status) || '');
+  return meetingDirectFinalizedV251_(rec) && (ws === 'sending' || ws === 'sent');
+}
+
 function meetingSummaryEnded_(rec) {
   if (!rec) return false;
   var st = String(rec.status || '');
   if (st === 'draft' || st === 'discarded' || st === '') return false;
-  return st === 'saved' || rec.process_state === 'done';
+  return st === 'saved' || rec.process_state === 'done' || meetingDirectFinalizedV251_(rec);
 }
 
 /** 這一列現在需不需要（再）試著產生會議紀錄。force＝按鈕（不受舊列／重試次數／間隔限制）。 */
 function meetingSummaryNeedsTry_(rec, nowMs, force, notify) {
   if (!meetingSummaryEnded_(rec)) return false;
   if (String(rec.summary_url || '').trim()) return false;          // 已有會議紀錄連結（app 或別人寫的）→ 不做、不覆寫
-  if (!meetingSegmentsOf_(rec).length) return false;
+  var directV251 = meetingDirectFinalizedV251_(rec);
+  if (!meetingSegmentsOf_(rec).length && !directV251) return false;   // v251：直傳會議的逐字稿在 Postgres，下面仍會確認 transcript_full
+  if (directV251 && (meetingDirectHasSummaryV251_(rec) || meetingDirectLegacyBusyV251_(rec))) return false;
   var m = meetingSummaryMeta_(rec);
   if (m.state === 'done') return false;
   if (m.state === 'sending' && nowMs - (parseInt(m.claimAt, 10) || 0) < MEETING_SUMMARY_STALE_MS) return false;
   if (force === true) return true;
-  if (!m.state) return false;                                       // v73 以前結束的舊列：只在按鈕時做
+  if (!m.state) return directV251;                                  // v73 以前結束的舊列：只在按鈕時做；v251 直傳會議可自動補做
   if (m.state === 'failed') {
     if ((parseInt(m.attempts, 10) || 0) >= MEETING_SUMMARY_MAX_ATTEMPTS) return false;
     if (notify !== true && nowMs - (parseInt(m.atMs, 10) || 0) < MEETING_SUMMARY_RETRY_GAP_MS) return false;   // v75：Mac 通知＝有新逐字稿，不等 10 分鐘（但仍最多 3 次）
@@ -19484,8 +19522,10 @@ function meetingSummaryRun_(meetingId, opt) {
     }
     return doneOut;
   }
-  if (opt.auto === true && !m0.state) return { state: '', already: true };   // 輪詢路徑只碰 v73+ 結束的會議（有 summary_meta）
-  if (opt.notify === true && !m0.state && meetingSummaryEnded_(rec)) { meetingSummaryMark_(meetingId); rec = meetingFind_(meetingId) || rec; m0 = meetingSummaryMeta_(rec); }   // v75：Mac 指名通知 → 舊列也記成 waiting 再做
+  var directV251 = meetingDirectFinalizedV251_(rec);
+  if (directV251 && meetingDirectHasSummaryV251_(rec)) return { state: 'done', url: String(rec.summary_url || '').trim().split(/\s+/)[0] || '', already: true };
+  if (opt.auto === true && !m0.state && !directV251) return { state: '', already: true };   // 輪詢路徑只碰 v73+ 結束的會議（有 summary_meta）
+  if ((opt.notify === true || directV251) && !m0.state && meetingSummaryEnded_(rec)) { meetingSummaryMark_(meetingId); rec = meetingFind_(meetingId) || rec; m0 = meetingSummaryMeta_(rec); }   // v75：Mac 指名通知 → 舊列也記成 waiting 再做
   if (!meetingSummaryNeedsTry_(rec, nowMs, opt.force === true, opt.notify === true)) return { state: m0.state || '', error: m0.error || '', reason: m0.reason || '', already: true };
   var tr = meetingTranscriptFull_(rec);   // v75：只讀 transcript_full
   if (!tr.ready) {
@@ -19511,13 +19551,17 @@ function meetingSummaryRun_(meetingId, opt) {
     return true;
   });
   if (!claimed) { var r0 = meetingFind_(meetingId), mm = meetingSummaryMeta_(r0); return { state: mm.state || '', error: mm.error || '', already: true }; }
-  var cur0 = claimed.rec, res, stage = 'summary';
+  var cur0 = claimed.rec, res, stage = 'summary', docDetailV252 = null, docOkV252 = false;
   try {
     res = meetingGeminiSummarize_(key, cur0, tr.text);
     if (res && res.ok) {
       stage = 'doc';   // v77：照 v75 建會議紀錄 Google 文件（meeting minutes/YYYY-MM）；已有 doc_id 就沿用，不重複建。建不起來也不丟掉 Gemini 摘要。
-      try { res.doc = meetingMinutesDocFor_(cur0, res.summary, { chars: tr.chars }, meetingSummaryMeta_(cur0)); }
-      catch (eDoc) { res.doc = null; res.docError = 'DOC_FAILED'; Logger.log('meeting %s: minutes doc not made: %s', cur0.meeting_id, meetingSummaryRedact_(errMsg_(eDoc)).slice(0, 160)); }
+      try { res.doc = meetingMinutesDocFor_(cur0, res.summary, { chars: tr.chars }, meetingSummaryMeta_(cur0)); docOkV252 = !!res.doc; }
+      catch (eDoc) {
+        res.doc = null; res.docError = 'DOC_FAILED';
+        docDetailV252 = meetingSummaryRedact_(errMsg_(eDoc)).slice(0, 160);   // v252：另存一份，資料庫寫入失敗時也不會遺失
+        Logger.log('meeting %s: minutes doc not made: %s', cur0.meeting_id, docDetailV252);
+      }
       stage = 'db';   // 摘要＋summary_url＋doc_id 一次寫進 Postgres（經 Mac /minutes/write）
       var wr = meetingMacDbCall_('/minutes/write', meetingMinutesWriteBody_(cur0, { summary_json: JSON.stringify(res.summary), summary_state: 'done' }, res.doc));
       if (!wr.ok) res = { ok: false, code: 'DB_WRITE_FAILED', detail: String(wr.error || '').slice(0, 200), doc: res.doc };
@@ -19531,6 +19575,8 @@ function meetingSummaryRun_(meetingId, opt) {
     return meetingSummarySetMeta_(meetingId, function (cur, m) {
       if (m.state !== 'sending' || m.claim !== claimId) return false;   // 已被別人接手（逾時）→ 不蓋掉
       delete m.claim; delete m.claimAt;
+      if (docDetailV252 !== null) m.docErrorDetail = docDetailV252;
+      else if (docOkV252) delete m.docErrorDetail;
       m.atMs = meetingNowMs_(); m.at = chicagoNowParts_().datetime;
       if (res.ok) {
         m.state = 'done'; m.error = ''; m.detail = ''; m.store = 'postgres'; m.source = MEETING_SUMMARY_SOURCE; m.transcriptChars = tr.chars; m.transcriptSha = tr.sha;
@@ -22799,6 +22845,7 @@ function v158ScopeApiArgs_(method, args) {
     if (!bound) return args;
     args = args.slice();
     if (method === 'meetingApi') {
+      if (args[1] === 'meeting.updateMeta' && typeof meetingIsOwnerV253_ === 'function' && meetingIsOwnerV253_(session)) return args;
       if (args[2] && typeof args[2] === 'object') { args[2] = JSON.parse(JSON.stringify(args[2])); v158ScopeMeetingReq_(args[2], session); }
       return args;
     }
@@ -22821,6 +22868,7 @@ function v158ScopeApiArgs_(method, args) {
 function v158ScopeMeetingReq_(req, session) {
   try {
     if (!req || !session) return;
+    if (String(req.action || '') === 'meeting.updateMeta' && typeof meetingIsOwnerV253_ === 'function' && meetingIsOwnerV253_(session)) return;
     if (typeof meetingReqIsTest_ === 'function' && meetingReqIsTest_(req)) return;
     var bound = v158BoundStoreId_(session);
     if (!bound) return;
@@ -23319,10 +23367,10 @@ function deleteMeetingRecordV165(token, meetingId) {
 //   部門值：front＝前台、back＝後台／後廚；''（空白）／all／both／admin／multiple＝不限部門。
 //   dc_accounts.role_weight 999（老闆）一律不限部門。
 //   有綁定部門的帳號（例如前台主管、後廚主管；前台經理 Sandy department=front、後廚經理 Orlando department=back 也一樣）：
-//     只能看到「自己部門」的會議；若帳號同時綁定單一店（v158），也只能看到「自己店」的會議（含店別為「全部店」但部門相同的會議）。
+//     v252：可以看到「自己部門」與「全部門」的會議（「全部門」只能查看）；若帳號同時綁定單一店（v158），也只能看到「自己店」的會議（含店別為「全部店」的會議）。
 //   會議的部門：建立時寫進 Postgres meetings.app_json.department（Mac 讀 /meetings/get、/meetings/list 時會把 app_json 攤平回傳，不用改 Mac）。
 //   舊會議沒有 app_json.department → 用建立者（creator_account）目前在 dc_accounts 的部門（經 /auth/lookup，快取 5 分鐘）；
-//     建立者不限部門、建立者不明或查不到 → 視為「沒有部門」，有綁定部門的帳號看不到（fail-closed）。
+//     v252：建立者不限部門或沒有建立者 → 視為「全部門」，有綁定部門的帳號可以查看；建立者不存在或查不到 → 仍看不到（fail-closed）。
 var MEETING_DEPT_UNRESTRICTED_V167_ = { '': 1, all: 1, both: 1, admin: 1, multiple: 1 };
 var MEETING_DEPT_LABELS_V167_ = { front: '前台', back: '後廚' };
 var meetingDeptMemoV167_ = {};
@@ -23379,6 +23427,7 @@ function meetingRecDeptV167_(rec) {
   if (!rec) return '';
   var tagged = rec.department;
   if (tagged !== undefined && tagged !== null && String(tagged).trim() !== '') return meetingDeptNormV167_(tagged);
+  if (String(rec.department_all_v253 || '') === '1') return '';   // v253：老闆明確指定全部門
   var creator = String(rec.creator_account || '').trim();
   if (!creator) return '';
   var lk = meetingAcctDeptLookupV167_(creator);
@@ -23396,7 +23445,18 @@ function meetingCanSeeDeptV167_(session, rec, req) {
   var mine = meetingSessionDeptV167_(session);
   if (!mine) return true;
   if (mine === '__unknown__') return false;
-  if (meetingRecDeptV167_(rec) !== mine) return false;
+  var recDept = meetingRecDeptV167_(rec);
+  // v252：「全部門」（''）會議讓前台、後廚都看得到；下面仍檢查店別。
+  if (recDept !== mine && !(recDept === '' && (mine === 'front' || mine === 'back'))) return false;
+  if (recDept === '' && rec) {
+    // 舊會議沒有標部門，且暫時查不到建立者部門 → 仍不開放，避免跨部門外洩。
+    var taggedV252 = (rec.department != null && String(rec.department).trim() !== '') || String(rec.department_all_v253 || '') === '1';
+    var creatorV252 = String(rec.creator_account || '').trim();
+    if (!taggedV252 && creatorV252) {
+      var lkV252 = meetingAcctDeptLookupV167_(creatorV252);
+      if (!lkV252.ok || lkV252.missing) return false;
+    }
+  }
   var bound = '';
   try { bound = (req && meetingReqIsTest_(req)) ? '' : v158BoundStoreId_(session); } catch (e) { bound = ''; }
   if (bound) {
@@ -23416,6 +23476,64 @@ function meetingCreateDeptV167_(session, req) {
 function meetingDeptOptionsV167_() {
   return [{ id: 'front', name: '前台' }, { id: 'back', name: '後廚' }];
 }
+// ===================== v253：只有老闆可以修改會議所屬分店與部門 =====================
+function meetingIsOwnerV253_(session) {
+  return !!session && isOwnerRole_(meetingRole_(session)) && meetingIsOwnerWeightV165_(session);
+}
+function meetingUpdateMeta_(session, req) {
+  req = req || {};
+  var s = req.token ? loadSession_(req.token) : session;
+  if (!s) return meetingFail_('NO_SESSION');
+  if (!meetingIsOwnerV253_(s)) return meetingFail_('FORBIDDEN', '權限不足（僅限老闆）');
+  var id = typeof req.meetingId === 'string' ? req.meetingId.trim() : '';
+  if (!id) return meetingFail_('BAD_REQUEST', '缺少會議編號');
+  return meetingWithLock_(function () {
+    var rec = meetingFind_(id);
+    if (!rec || rec.status === 'discarded') return meetingFail_('NOT_FOUND', '找不到這筆會議紀錄');
+
+    var rawStore = Object.prototype.hasOwnProperty.call(req, 'store_id') ? req.store_id : req.storeId;
+    if (typeof rawStore !== 'string' || !rawStore.trim()) return meetingFail_('INVALID_STORE', '請選擇有效的分店');
+    var key = rawStore.trim(), storeId = '', storeName = '';
+    if (key === MEETING_STORE_ALL || key === '全部店') {
+      storeId = MEETING_STORE_ALL;
+      storeName = MEETING_DOC_LABELS.allStores;
+    } else {
+      var st = findStore_(key);
+      var open = !!st && STORES.some(function (x) { return x.id === st.id; });
+      if (!open) return meetingFail_('INVALID_STORE', '請選擇目前營業中的分店或全部店');
+      storeId = st.id;
+      storeName = st.shortName || st.name;
+    }
+
+    if (typeof req.department !== 'string') return meetingFail_('INVALID_DEPARTMENT', '請選擇有效的部門');
+    var rawDept = req.department.trim().toLowerCase();
+    if (['', 'all', '全部門', '全部部門', 'front', '前台', 'back', '後廚'].indexOf(rawDept) < 0) {
+      return meetingFail_('INVALID_DEPARTMENT', '請選擇全部門、前台或後廚');
+    }
+    var dept = (rawDept === '全部門' || rawDept === '全部部門') ? '' : meetingDeptNormV167_(rawDept);
+    if (['', 'front', 'back'].indexOf(dept) < 0) return meetingFail_('INVALID_DEPARTMENT', '請選擇全部門、前台或後廚');
+
+    // 只送這幾個欄位；不經過 meetingWrite_，避免連帶改到狀態或其他欄位。不碰 Drive。
+    var fields = { store: storeName, store_id: storeId, department: dept };
+    // 舊資料：department 空白時會沿用建立者的部門。老闆明確改成「全部門」時，記下這個選擇，避免又回到建立者的部門。
+    if (dept === '' && rec.creator_account) {
+      var creator = meetingAcctDeptLookupV167_(rec.creator_account);
+      if (!creator.ok || creator.missing || creator.dept) fields.department_all_v253 = '1';
+    }
+    var w = meetingMacDbCall_('/meetings/upsert', { meeting_id: String(rec.meeting_id), mode: 'update', fields: fields });
+    if (!w.ok) {
+      var werr = String(w.error || '');
+      if (/^HTTP_404(:|$)/.test(werr) && /NOT_FOUND/.test(werr)) return meetingFail_('NOT_FOUND', '找不到這筆會議紀錄');
+      throw meetingDbErr_(w);
+    }
+    var wb = w.body || {};
+    if (wb.found === false) return meetingFail_('NOT_FOUND', '找不到這筆會議紀錄');
+    if (wb.updated === false) return meetingFail_('SERVER_ERROR', '沒有儲存，請重新整理後再試');
+    return { ok: true, id: String(rec.meeting_id), store: storeName, store_id: storeId, department: dept, department_label: dept ? MEETING_DEPT_LABELS_V167_[dept] : '全部門' };
+  }, MEETING_LOCK_RESULT_WAIT_MS);
+}
+// ===================== end v253 =====================
+
 // ===== end v167c =====
 
 // ===== v170（Todd 2026-12-20 電話）：排班系統第一版（002-17）=====
