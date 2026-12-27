@@ -2574,7 +2574,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v243 · 2026-12-26 18:02 CST</p>
+<p id="wwd-app-version">版本 v244 · 2026-12-26 18:19 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2624,7 +2624,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v243 · 2026-12-26 18:02 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v244 · 2026-12-26 18:19 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -32537,7 +32537,7 @@ function wwdV211AttachGeo_(method, args){
       <div id="wwd-snap-list" aria-live="polite"></div>
       <section class="wwd-rev-card wwd-snap-note" id="wwd-snap-note">
         <h2>欄位對照</h2>
-        <p class="wwd-snap-map">Online Order ＝ ONLINE_PICKUP、TOGO ＝ TOGO、其他 ＝ BOT_PICKUP＋現場自取（PICKUP）＋禮卡（GIFT_CARD）；若某平台欄位為 NULL 則顯示「待補」。</p>
+        <p class="wwd-snap-map">Online Order ＝ ONLINE_PICKUP、TOGO ＝ TOGO、其他 ＝ BOT_PICKUP＋現場自取（PICKUP）＋禮卡（GIFT_CARD）；若某平台欄位為 NULL 則顯示「$0.00」。</p>
       </section>
     </div>
     <div id="wwd-rev-pane-analytics" role="tabpanel" hidden>
@@ -34060,7 +34060,7 @@ function rev221Val_(r, ch){ return ch.k === 'other' ? rev221Other_(r) : rev220Nu
 
 function rev220Esc_(s){ return rev214Esc_(s); }
 function rev220Num_(v){ return rev214Num_(v); }
-function rev220Money_(v){ return rev214Money_(v); }
+function rev220Money_(v){ var n = rev220Num_(v); return rev214Money_(n === null ? 0 : n); }
 function rev220HourLabel_(h){ var x = h % 12; if (x === 0) x = 12; return x + (h < 12 ? 'a' : 'p'); }
 function rev220Hm_(ts){ var m = String(ts || '').match(/[ T](\d{2}:\d{2})/); return m ? m[1] : ''; }
 
@@ -34161,11 +34161,11 @@ function rev220LegendHtml_(){
     return '<span data-snap-legend="' + ch.k + '"><i style="background:' + C[ch.k] + '"></i>' + REV221_LEGEND[ch.k] + '</span>';
   }).join('') + '<span data-snap-legend="cum"><i class="ln"></i>累計營收</span></div>';
 }
-function rev220CellTxt_(v){ return v === null || v === undefined ? '待補' : rev220Money_(v); }
+function rev220CellTxt_(v){ return rev220Money_(v); }
 function rev220TableHtml_(H){
   var chs = REV221_CHANNELS;
   var h = '<div class="wwd-snap-tblwrap"><table class="wwd-snap-tbl"><thead><tr><th>時段</th>' + chs.map(function(ch){ return '<th data-snap-col="' + ch.k + '">' + ch.label + '</th>'; }).join('') + '<th data-snap-col="cum">累計營收</th></tr></thead><tbody>';
-  var blanks = chs.map(function(){ return '<td class="blank">—</td>'; }).join('') + '<td class="blank">—</td>';
+  var blanks = chs.map(function(){ return '<td class="blank">$0.00</td>'; }).join('') + '<td class="blank">$0.00</td>';
   H.hours.forEach(function(x){
     var lab = (x.h < 10 ? '0' : '') + x.h + ':00';
     if (!x.has) { h += '<tr data-snap-row="' + x.h + '" data-snap-blank="1"><td>' + lab + '</td>' + blanks + '</tr>'; return; }
@@ -34183,7 +34183,13 @@ function rev220CardHtml_(st, rows, W){
   if (H.latest) h += '<span class="wwd-snap-time">快照 ' + rev220Esc_(rev220Hm_(H.latest.captured_at_ct)) + ' CST</span>';
   h += '</div>';
   if (!H.latest) {
-    h += '<p class="wwd-snap-none">今日尚無快照資料（待補）</p></section>';
+    var zeroH = { hours: [], latest: null };
+    for (var zh = 10; zh <= 22; zh++) zeroH.hours.push({ h: zh, has: false });
+    h += '<p class="wwd-snap-none">今日尚無快照資料</p>';
+    h += '<div class="wwd-snap-kpis"><div class="wwd-snap-kpi is-main"><span class="k">最新累計營收</span><span class="v">$0.00</span></div>' +
+      '<div class="wwd-snap-kpi"><span class="k">快照筆數</span><span class="v">0</span></div></div>';
+    h += '<p class="wwd-snap-swipe">← 左右滑動表格可看全部欄位 →</p>';
+    h += rev220TableHtml_(zeroH) + '</section>';
     return h;
   }
   h += '<div class="wwd-snap-kpis"><div class="wwd-snap-kpi is-main"><span class="k">最新累計營收</span><span class="v">' + rev220Esc_(rev220Money_(H.latest.net_sales)) + '</span></div>' +
@@ -34228,7 +34234,7 @@ function rev220Load_(quiet){
   var cm = REV220.compareMode || 'week';
   REV220.inFlight = true;
   if (!quiet) rev220Msg_('載入中…');
-  runServer_('getPosLiveSnapshotsV220', [wwdToken, { compare_mode: cm }], function(res){
+  runServer_('getPosLiveSnapshotsV220', [wwdToken, { compare_mode: cm, include_monitor: true }], function(res){
     if (seq !== REV220.seq) return;
     REV220.inFlight = false; REV220.lastFetchAt = Date.now();
     if (!res || res.ok !== true) {
@@ -34236,7 +34242,10 @@ function rev220Load_(quiet){
       rev220Msg_((res && (res.message || res.error)) || '讀取營收快照失敗');
       return;
     }
-    var snap = JSON.stringify([res.stores || [], res.business_date, res.compare_mode || cm, res.compare_date || res.last_week_date || '', res.rows, res.compare_rows || res.last_week_rows || []]);
+    if (quiet && res.monitor_ok === false && REV220.data && REV220.data.business_date === res.business_date && Array.isArray(REV220.data.monitor)) {
+      res = Object.assign({}, res, { monitor: REV220.data.monitor, monitor_ok: true });
+    }
+    var snap = JSON.stringify([res.stores || [], res.business_date, res.compare_mode || cm, res.compare_date || res.last_week_date || '', res.rows, res.compare_rows || res.last_week_rows || [], res.monitor || [], res.monitor_ok !== false]);
     if (quiet && snap === REV220.snap && REV220.data) return;
     rev220Msg_('');
     REV220.snap = snap; REV220.data = res;
@@ -34906,7 +34915,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     return base.replace(/<\/div>$/, extra + '</div>');
   };
 
-  function lwCell_(v, cls){ return '<td class="lw' + (v === null || v === undefined ? ' miss' : '') + (cls ? ' ' + cls : '') + '" data-snap-cell="' + (cls === 'dlw' ? 'dlw' : 'lw') + '">' + rev220Esc_(v === null || v === undefined ? '待補' : rev220Money_(v)) + '</td>'; }
+  function lwCell_(v, cls){ return '<td class="lw' + (v === null || v === undefined ? ' miss' : '') + (cls ? ' ' + cls : '') + '" data-snap-cell="' + (cls === 'dlw' ? 'dlw' : 'lw') + '">' + rev220Esc_(rev220Money_(v)) + '</td>'; }
   rev220TableHtml_ = function(H){
     var base = origTable(H);
     if (!H || !H.lw224) return base;
@@ -34927,18 +34936,14 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
       if (!tr) {
         tr = document.createElement('tr'); tr.setAttribute('data-snap-row', x.h); tr.setAttribute('data-snap-blank', '1');
         var lab = (x.h < 10 ? '0' : '') + x.h + ':00';
-        var s = '<td>' + lab + '</td>'; for (var k = 0; k < ncol; k++) s += '<td class="blank">—</td>';
+        var s = '<td>' + lab + '</td>'; for (var k = 0; k < ncol; k++) s += '<td class="blank">$0.00</td>';
         tr.innerHTML = s;
       }
       var y = lm[x.h], lv = y && y.has ? hourTotal_(y) : null;
       var tv = x.has ? hourTotal_(x) : null;
       var extra;
-      if (!y || !y.has) extra = '<td class="lw blank" data-snap-cell="lw">—</td><td class="lw blank" data-snap-cell="dlw">—</td>';
-      else {
-        extra = lwCell_(lv);
-        if (tv === null || lv === null) extra += '<td class="lw blank" data-snap-cell="dlw">—</td>';
-        else { var d = Math.round((tv - lv) * 100) / 100; extra += '<td class="lw ' + (d > 0 ? 'd-up' : (d < 0 ? 'd-down' : '')) + '" data-snap-cell="dlw">' + rev220Esc_((d > 0 ? '+' : '') + rev220Money_(d)) + '</td>'; }
-      }
+      var d = Math.round(((tv || 0) - (lv || 0)) * 100) / 100;
+      extra = lwCell_(lv) + '<td class="lw ' + (d > 0 ? 'd-up' : (d < 0 ? 'd-down' : '')) + '" data-snap-cell="dlw">' + rev220Esc_((d > 0 ? '+' : '') + rev220Money_(d)) + '</td>';
       tr.insertAdjacentHTML('beforeend', extra);
       tb.appendChild(tr);
     });
@@ -34966,7 +34971,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     var lwm = md_(lwDate_());
     if (!lwHas) {
       var html0 = origCard(st, rows, W);
-      var note = '<p class="wwd-snap-lw is-none" data-snap-lw="none" data-snap-cmp-mode="' + rev220Esc_(meta.mode) + '"><i class="sw"></i>' + rev220Esc_(meta.full) + '（' + rev220Esc_(lwm) + '）尚無快照資料（待補）</p>';
+      var note = '<p class="wwd-snap-lw is-none" data-snap-lw="none" data-snap-cmp-mode="' + rev220Esc_(meta.mode) + '"><i class="sw"></i>' + rev220Esc_(meta.full) + '（' + rev220Esc_(lwm) + '）尚無快照資料（$0.00）</p>';
       // 放在門市標題之後
       return html0.replace('</div>', '</div>' + note);
     }
@@ -34984,11 +34989,11 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     var same = lwSameTime_(lwRows, H.latest.captured_at_ct);
     var tCum = rev220Num_(H.latest.net_sales), lCum = same ? rev220Num_(same.net_sales) : null;
     var pill;
-    if (lCum === null) pill = '<p class="wwd-snap-lw is-none" data-snap-lw="nosame" data-snap-cmp-mode="' + rev220Esc_(meta.mode) + '"><i class="sw"></i>' + rev220Esc_(meta.short) + ' ' + rev220Esc_(lwm) + ' 同時段尚無快照資料（待補）</p>';
+    if (lCum === null) pill = '<p class="wwd-snap-lw is-none" data-snap-lw="nosame" data-snap-cmp-mode="' + rev220Esc_(meta.mode) + '"><i class="sw"></i>' + rev220Esc_(meta.short) + ' ' + rev220Esc_(lwm) + ' 同時段尚無快照資料（$0.00）</p>';
     else {
       var p = pct_(tCum, lCum);
       pill = '<p class="wwd-snap-lw" data-snap-lw="cmp" data-snap-cmp-mode="' + rev220Esc_(meta.mode) + '" data-snap-lw-cum="' + lCum + '"><i class="sw"></i>' + rev220Esc_(meta.short) + ' ' + rev220Esc_(lwm) + ' 同時段 <b>' + rev220Esc_(rev220Money_(lCum)) + '</b>' +
-        (p === null ? '' : '（<span class="' + (p > 0 ? 'up' : (p < 0 ? 'down' : '')) + '">' + pctTxt_(p) + '</span>）') + '</p>';
+        '（<span class="' + (p > 0 ? 'up' : (p < 0 ? 'down' : '')) + '">' + pctTxt_(p === null ? 0 : p) + '</span>）' + '</p>';
     }
     html = html.replace('</div>', '</div>' + pill);
     // 提示資料
@@ -35008,7 +35013,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     var h = hit.getAttribute('data-snap-hit'), d = data && data.tip ? data.tip[h] : null; if (!d) return;
     var tip = chart.querySelector('.wwd-snap-tip');
     if (!tip) { tip = document.createElement('div'); tip.className = 'wwd-snap-tip'; chart.appendChild(tip); }
-    var f = function(v, has){ return !has ? '—' : (v === null || v === undefined ? '待補' : rev220Money_(v)); };
+    var f = function(v, has){ return !has ? '$0.00' : rev220Money_(v); };
     var lab = (Number(h) < 10 ? '0' : '') + h + ':00';
     tip.innerHTML = '<b>' + lab + '</b><br>今日 ' + rev220Esc_(f(d.t, d.th)) + '｜累計 ' + rev220Esc_(f(d.tc, d.th)) +
       '<br><span class="lw">' + rev220Esc_(data.short || '上週') + ' ' + rev220Esc_(data.lw) + ' ' + rev220Esc_(f(d.l, d.lh)) + '｜累計 ' + rev220Esc_(f(d.lc, d.lh)) + '</span>';
@@ -39778,12 +39783,12 @@ p.wwd-ci-note:not([id]),
     var x=Number(v); return isFinite(x)?x:null;
   }
   function r2(v){ return Math.round(v*100)/100; }
-  function miss(){ return t('待補','Pending','Pendiente'); }
+  function miss(){ return '$0.00'; }
   function money(v){
-    v=n(v); if(v===null) return miss();
+    v=n(v); if(v===null) v=0;
     return (v<0?'-$':'$')+Math.abs(v).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
   }
-  function signed(v){ return v===null?miss():(v>0?'+':(v<0?'−':''))+money(Math.abs(v)); }
+  function signed(v){ v=v===null||v===undefined?0:v; return (v>0?'+':(v<0?'−':''))+money(Math.abs(v)); }
   function pad(h){ return (h<10?'0':'')+h+':00'; }
   function hm(ts){ return rev220Hm_(ts); }
   function hms(ts){ var m=String(ts||'').match(/[ T](\d{2}):(\d{2})(?::(\d{2}))?/); return m?m[1]+':'+m[2]+':'+(m[3]||'00'):''; }
@@ -39843,7 +39848,8 @@ p.wwd-ci-note:not([id]),
     return t('上週','Last week','Semana anterior');
   }
   function difference(values){
-    if(!values.length||values.some(function(v){return v===null||v===undefined;})) return null;
+    if(!values.length) return null;
+    values=values.map(function(v){return v===null||v===undefined?0:v;});
     var hi=0,lo=0;
     values.forEach(function(v,i){if(v>values[hi])hi=i;if(v<values[lo])lo=i;});
     return {hi:hi,lo:lo,gap:r2(values[hi]-values[lo])};
@@ -39859,19 +39865,18 @@ p.wwd-ci-note:not([id]),
   function colon(){ return lang()==='zh'?'：':': '; }
   function fixColon(s){ return lang()==='zh'?s:s.replace(/：/g,': '); }
   function meta(){
-    return e(M.date)+' · '+e(M.last?t('最新快照','Latest snapshot','Última captura')+' '+hm(M.last)+' CST':t('最新快照','Latest snapshot','Última captura')+colon()+miss());
+    return e(M.date)+' · '+e(M.last?t('最新快照','Latest snapshot','Última captura')+' '+hm(M.last)+' CST':t('今日尚無快照','No snapshots today','Sin capturas hoy'));
   }
   function toggleAttrs(key,id){
     return ' class="sc242-toggle" role="button" tabindex="0" data-sc242-expand="'+e(key)+'" aria-expanded="'+(expanded[key]?'true':'false')+'" aria-controls="'+e(id)+'"';
   }
   function compareSummary(){
-    var vals=M.stores.map(function(s){return s.total;});
-    var complete=vals.every(function(v){return v!==null;});
-    var sum=complete?vals.reduce(function(a,b){return a+b;},0):0;
-    var shares=complete&&sum>0&&vals.every(function(v){return v>=0;});
+    var vals=M.stores.map(function(s){return s.total===null?0:s.total;});
+    var sum=vals.reduce(function(a,b){return a+b;},0);
+    var shares=sum>0&&vals.every(function(v){return v>=0;});
     var h='<div'+toggleAttrs('__compare__','wwd-snap-v242-detail')+'><div class="sc242-head"><div><h2 class="sc242-title">'+e(title())+'</h2><span class="sc242-meta">'+meta()+'</span></div>'+chev()+'</div>';
     h+='<div class="sc242-kpis'+(M.stores.length>2?' sc242-many':'')+'">'+M.stores.map(function(s){
-      return '<div class="sc242-kpi" data-sc242-kpi="'+e(s.code)+'" style="--sc242-color:'+e(s.color)+'"><span class="sc242-name"><i class="sc242-dot"></i><span>'+e(s.name)+'</span></span><b class="sc242-amount">'+e(money(s.total))+'</b><span class="sc242-share">'+e(t('佔比','Share','Participación')+colon()+(shares?(s.total/sum*100).toFixed(1)+'%':miss()))+'</span></div>';
+      return '<div class="sc242-kpi" data-sc242-kpi="'+e(s.code)+'" style="--sc242-color:'+e(s.color)+'"><span class="sc242-name"><i class="sc242-dot"></i><span>'+e(s.name)+'</span></span><b class="sc242-amount">'+e(money(s.total))+'</b><span class="sc242-share">'+e(t('佔比','Share','Participación')+colon()+(shares?((s.total||0)/sum*100).toFixed(1)+'%':'0.0%'))+'</span></div>';
     }).join('')+'</div><div class="sc242-badge" data-sc242-diff="1">'+e(fixColon(diffText(M.stores,vals)))+'</div></div>';
     return h;
   }
@@ -39891,12 +39896,13 @@ p.wwd-ci-note:not([id]),
   function storeSummary(s,idx){
     var key='store:'+s.code, row=s.cur.latest;
     var prior=sameTime(s);
-    var delta=s.total!==null&&prior!==null?r2(s.total-prior):null;
-    var pct=delta!==null&&prior>0?(delta>0?'+':(delta<0?'−':''))+Math.abs(delta/prior*100).toFixed(1)+'%':'';
+    var delta=r2((s.total||0)-(prior||0));
+    var change=prior>0?delta/prior*100:0;
+    var pct=(change>0?'+':(change<0?'−':''))+Math.abs(change).toFixed(1)+'%';
     var orders=row?n(row.num_orders):null, guests=row?n(row.num_guests):null;
     var cls=delta===null||delta===0?'':(delta>0?' sc242-up':' sc242-down');
     return '<div'+toggleAttrs(key,'wwd-snap-v242-store-'+idx)+'><div class="sc242-head"><div class="sc242-store-info"><div class="sc242-store-line"><span class="sc242-name"><i class="sc242-dot"></i><span>'+e(s.name)+'</span></span><b class="sc242-store-amount">'+e(money(s.total))+'</b></div>'+
-      '<div class="sc242-store-kpis"><span>'+e(t('訂單','Orders','Pedidos')+colon()+(orders===null?miss():String(orders)))+'</span><span>'+e(t('客數','Guests','Clientes')+colon()+(guests===null?miss():String(guests)))+'</span><span>'+e(row?t('快照','Snapshot','Captura')+' '+hm(row.captured_at_ct)+' CST':t('快照','Snapshot','Captura')+colon()+miss())+'</span></div>'+
+      '<div class="sc242-store-kpis"><span>'+e(t('訂單','Orders','Pedidos')+colon()+(orders===null?'0':String(orders)))+'</span><span>'+e(t('客數','Guests','Clientes')+colon()+(guests===null?'0':String(guests)))+'</span><span>'+e(row?t('快照','Snapshot','Captura')+' '+hm(row.captured_at_ct)+' CST':t('今日尚無快照','No snapshots today','Sin capturas hoy'))+'</span></div>'+
       '<div class="sc242-store-kpis"><span class="'+cls.trim()+'" data-sc242-store-delta="1">'+e(t('較','vs ','vs. ')+(lang()==='zh'?'':'')+priorName()+t('同時段',' same time',' misma hora')+colon()+signed(delta)+(pct?' ('+pct+')':''))+'</span></div>'+
       '</div>'+chev()+'</div></div>';
   }
@@ -40345,6 +40351,349 @@ p.wwd-ci-note:not([id]),
   window.addEventListener('resize',function(){if(modal)renderFull();});
   window.addEventListener('orientationchange',function(){if(modal)renderFull();});
   if(REV220.data)sync();
+})();
+</script>
+
+
+
+
+<style id="wwd-v244-style">
+#wwd-revenue-screen .mon244,#wwd-revenue-screen .mon244 *{box-sizing:border-box}
+#wwd-revenue-screen .mon244{margin:0 0 14px;padding:12px;border:1px solid #dbe3ec;border-radius:12px;background:#fff;color:#1e293b;min-width:0;max-width:100%;font-variant-numeric:tabular-nums}
+#wwd-revenue-screen .mon244 [hidden]{display:none!important}
+#wwd-revenue-screen .mon244-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin-bottom:3px}
+#wwd-revenue-screen .mon244 h2{margin:0;font-size:16px;line-height:1.35;font-weight:750;color:#1f4e79}
+#wwd-revenue-screen .mon244-meta{font-size:11.5px;line-height:1.45;color:#64748b;margin:0 0 10px}
+#wwd-revenue-screen .mon244-label{font-size:12px;font-weight:700;color:#9a3412;margin:0 0 6px}
+#wwd-revenue-screen .mon244-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#wwd-revenue-screen .mon244-item{min-width:0;border:1px solid #e2e8f0;border-radius:9px;background:#f8fafc;overflow:hidden}
+#wwd-revenue-screen .mon244-item.has-data{background:#fffaf5;border-color:#f1d5bd}
+#wwd-revenue-screen .mon244-item.is-open{grid-column:1/-1;border-color:#8fb0d0;background:#fff}
+#wwd-revenue-screen .mon244 button{font-family:inherit;touch-action:manipulation;margin:0}
+#wwd-revenue-screen .mon244 .mon244-toggle{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-height:54px;padding:8px 10px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;line-height:1.35;box-shadow:none}
+#wwd-revenue-screen .mon244 .mon244-toggle:focus-visible,#wwd-revenue-screen .mon244 .mon244-scroll:focus-visible{outline:2px solid #1f4e79;outline-offset:-2px}
+#wwd-revenue-screen .mon244-name{display:block;font-size:13px;font-weight:700;color:#1e293b}
+#wwd-revenue-screen .mon244-values{display:flex;flex-wrap:wrap;gap:1px 8px;margin-top:3px;font-size:13px;color:#475569}
+#wwd-revenue-screen .mon244-values b{font-weight:700;color:#1e293b}
+#wwd-revenue-screen .mon244-item.has-data .mon244-values b{color:#b45309}
+#wwd-revenue-screen .mon244-chev{flex:0 0 auto;font-size:12px;color:#64748b;transition:transform .15s}
+#wwd-revenue-screen .mon244 [aria-expanded="true"] .mon244-chev{transform:rotate(180deg)}
+#wwd-revenue-screen .mon244-panel{padding:0 10px 10px;min-width:0}
+#wwd-revenue-screen .mon244-empty{margin:0;padding:10px;border-radius:7px;background:#f8fafc;color:#64748b;font-size:12.5px}
+#wwd-revenue-screen .mon244-swipe{margin:0 0 5px;font-size:11px;color:#64748b}
+#wwd-revenue-screen .mon244-scroll{width:100%;max-width:100%;max-height:420px;overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e8f0;border-radius:8px;background:#fff}
+#wwd-revenue-screen .mon244 table{width:100%;min-width:max-content;border-collapse:separate;border-spacing:0;table-layout:auto;font-size:12.5px;line-height:1.4}
+#wwd-revenue-screen .mon244 th,#wwd-revenue-screen .mon244 td{padding:8px 10px;text-align:left;vertical-align:top;border:0;border-bottom:1px solid #e5eaf0;white-space:normal;overflow-wrap:anywhere;min-width:76px;max-width:240px}
+#wwd-revenue-screen .mon244 thead th{position:sticky;top:0;background:#eef3f8;color:#334155;font-weight:700;z-index:1}
+#wwd-revenue-screen .mon244 tbody tr:nth-child(even) td{background:#f8fafc}
+#wwd-revenue-screen .mon244 tbody tr:last-child td{border-bottom:0}
+#wwd-revenue-screen .mon244-openfood{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:7px;padding:8px 10px;border:1px solid #e2e8f0;border-radius:9px;background:#f8fafc}
+#wwd-revenue-screen .mon244-openfood .mon244-values{margin:0}
+#wwd-revenue-screen .mon244-secondary{margin-top:10px;border-top:1px solid #e5eaf0;padding-top:7px}
+#wwd-revenue-screen .mon244 .mon244-secondary-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:38px;padding:5px 2px;border:0;background:transparent;color:#64748b;font-size:12px;font-weight:600;text-align:left;cursor:pointer;box-shadow:none}
+#wwd-revenue-screen .mon244-secondary .mon244-item{background:#f8fafc;border-color:#e2e8f0}
+#wwd-revenue-screen .mon244-secondary .mon244-item.has-data .mon244-values b{color:#475569}
+#wwd-revenue-screen .mon244-secondary-body{margin-top:5px}
+@media(min-width:700px){
+ #wwd-revenue-screen .mon244{padding:14px}
+ #wwd-revenue-screen .mon244-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ #wwd-revenue-screen .mon244-secondary .mon244-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:350px){
+ #wwd-revenue-screen .mon244{padding:8px}
+ #wwd-revenue-screen .mon244 .mon244-toggle{padding:7px}
+}
+</style>
+
+<script id="wwd-v244-script">
+(function(){
+  'use strict';
+  var state=Object.create(null), secondary=Object.create(null);
+  var lastDate='', lastToken=null;
+  var cats=[
+    {key:'Void Order Details',zh:'整單作廢',en:'Void Order',es:'Pedido anulado',count:'voided_orders_count',amount:'voided_orders_amount'},
+    {key:'Void Item Details',zh:'單品作廢',en:'Void Item',es:'Artículo anulado',count:'voided_items_count',amount:'voided_items_amount'},
+    {key:'Price Override',zh:'改價',en:'Price Override',es:'Cambio de precio',count:'price_override_count'},
+    {key:'Refund Details',zh:'退款',en:'Refund',es:'Reembolso',amount:'total_refunds'},
+    {key:'Order Discount',zh:'整單折扣',en:'Order Discount',es:'Descuento del pedido',amount:'order_discount'},
+    {key:'Item Discount',zh:'單品折扣',en:'Item Discount',es:'Descuento por artículo',amount:'item_discount'},
+    {key:'Order Charge',zh:'整單加收費',en:'Order Charge',es:'Cargo del pedido',secondary:true},
+    {key:'Item Charge',zh:'單品加收費',en:'Item Charge',es:'Cargo por artículo',secondary:true}
+  ];
+  function lang(){return typeof wwdLang!=='undefined'?wwdLang:'zh';}
+  function t(zh,en,es){var l=lang();return l==='en'?en:(l==='es'?es:zh);}
+  function e(v){return rev220Esc_(v);}
+  function own(o,k){return o!==null&&typeof o==='object'&&Object.prototype.hasOwnProperty.call(o,k);}
+  function num(v){
+    if(v===null||v===undefined||v===''||typeof v==='boolean')return 0;
+    var x=Number(v);return isFinite(x)?x:0;
+  }
+  function currency(v){
+    if(typeof v==='number')return isFinite(v)?v:0;
+    if(typeof v!=='string')return 0;
+    var s=v.trim(),neg=false;
+    if(s.charAt(0)==='('&&s.charAt(s.length-1)===')'){neg=true;s=s.slice(1,-1);}
+    s=s.split(',').join('').split('$').join('').trim();
+    if(!s)return 0;
+    var x=Number(s);if(!isFinite(x))return 0;
+    return neg?-x:x;
+  }
+  function money(v){
+    var n=num(v);
+    return (n<0?'-$':'$')+Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  }
+  function count(v){var n=num(v);return String(n)+t(' 筆','','');}
+  function parse(v){
+    if(typeof v==='string'){try{v=JSON.parse(v);}catch(err){return null;}}
+    return v&&typeof v==='object'&&!Array.isArray(v)?v:null;
+  }
+  function table(m,key){
+    var x=m&&own(m,key)?m[key]:null;
+    x=parse(x);
+    return {headers:x&&Array.isArray(x.headers)?x.headers:[],rows:x&&Array.isArray(x.rows)?x.rows:[]};
+  }
+  function cellValue(row,i,headers){
+    if(Array.isArray(row))return row[i];
+    if(row&&typeof row==='object')return own(row,String(headers[i]))?row[String(headers[i])]:null;
+    return i===0?row:null;
+  }
+  function amountIndex(headers){
+    var names=['amount','charge amount','charge','total charge','override amount','difference','price difference','discount amount','refund amount'];
+    for(var j=0;j<names.length;j++){
+      for(var i=0;i<headers.length;i++)if(String(headers[i]==null?'':headers[i]).trim().toLowerCase()===names[j])return i;
+    }
+    return -1;
+  }
+  function detailSum(tb){
+    var i=amountIndex(tb.headers);
+    if(i<0)return null;
+    var sum=0;
+    tb.rows.forEach(function(row){sum+=currency(cellValue(row,i,tb.headers));});
+    return Math.round(sum*100)/100;
+  }
+  function idKey(code,key){return JSON.stringify([String(code),String(key)]);}
+  function text(v){
+    if(v===null||v===undefined)return '';
+    if(typeof v==='object'){try{return JSON.stringify(v);}catch(err){return '';}}
+    return String(v);
+  }
+  function renderCell(v,h){
+    if(v===null||v===undefined||v===''){
+      var name=String(h==null?'':h).toLowerCase();
+      if(name.indexOf('amount')>=0||name.indexOf('price')>=0||name.indexOf('total')>=0||name==='discount'||name==='refund')return '$0.00';
+      if(name==='quantity'||name==='qty'||name==='count')return '0';
+      return '';
+    }
+    return text(v);
+  }
+  function detail(tb,cat,n,amt){
+    if(!tb.rows.length){
+      var msg=(n!==0||amt!==null&&amt!==0)
+        ?t('今日無明細紀錄','No detail records today','No hay detalles hoy')
+        :(cat.secondary?t('今日無紀錄','No records today','No hay registros hoy'):t('今日無異常紀錄','No anomalies today','No hay anomalías hoy'));
+      return '<p class="mon244-empty">'+e(msg)+'</p>';
+    }
+    var headers=tb.headers.slice();
+    tb.rows.forEach(function(row){
+      if(Array.isArray(row)){while(headers.length<row.length)headers.push('');}
+      else if(row&&typeof row==='object'){Object.keys(row).forEach(function(k){if(headers.indexOf(k)<0)headers.push(k);});}
+      else if(!headers.length)headers.push('');
+    });
+    var h='<p class="mon244-swipe">'+e(t('左右滑動表格可看全部欄位','Scroll horizontally to see all columns','Deslice horizontalmente para ver todas las columnas'))+'</p>';
+    h+='<div class="mon244-scroll" tabindex="0" role="region" aria-label="'+e(t(cat.zh,cat.en,cat.es))+'"><table><thead><tr>';
+    headers.forEach(function(x){h+='<th scope="col">'+e(text(x))+'</th>';});
+    h+='</tr></thead><tbody>';
+    tb.rows.forEach(function(row){
+      h+='<tr>';
+      headers.forEach(function(x,i){h+='<td>'+e(renderCell(cellValue(row,i,headers),x))+'</td>';});
+      h+='</tr>';
+    });
+    return h+'</tbody></table></div>';
+  }
+  function item(code,idx,cat,ci,row,m){
+    var tb=table(m,cat.key);
+    var n=cat.count?num(row[cat.count]):tb.rows.length;
+    var amt=cat.amount?num(row[cat.amount]):detailSum(tb);
+    if(cat.secondary&&amt===null)amt=0;
+    var k=idKey(code,cat.key),open=!!state[k];
+    var id='wwd-mon244-'+idx+'-'+ci;
+    var label=t(cat.zh,cat.en,cat.es);
+    var values='<span class="mon244-count"><b>'+e(count(n))+'</b>'+(lang()==='zh'?'':e(t('',' records',' registros')))+'</span>';
+    if(amt!==null)values+='<span class="mon244-amount">'+e(money(amt))+'</span>';
+    if(cat.key==='Price Override'&&tb.rows.length&&tb.rows.length!==n){
+      values+='<span>'+e(t('明細 ','Details ','Detalles ')+tb.rows.length+t(' 筆','',''))+'</span>';
+    }
+    return '<div class="mon244-item'+(open?' is-open':'')+((n!==0||amt!==null&&amt!==0)?' has-data':'')+'" data-mon244-item="'+e(cat.key)+'">'+
+      '<button type="button" class="mon244-toggle" data-mon244-toggle="'+e(cat.key)+'" aria-expanded="'+(open?'true':'false')+'" aria-controls="'+id+'">'+
+      '<span><span class="mon244-name">'+e(label)+'</span><span class="mon244-values">'+values+'</span></span><span class="mon244-chev" aria-hidden="true">▼</span></button>'+
+      '<div class="mon244-panel" id="'+id+'" data-mon244-panel="'+e(cat.key)+'"'+(open?'':' hidden')+'>'+(open?detail(tb,cat,n,amt):'')+'</div></div>';
+  }
+  function record(code){
+    var res=REV220.data||{};
+    var date=res.business_date||rev214TodayCst_();
+    var list=Array.isArray(res.monitor)?res.monitor:[];
+    for(var i=0;i<list.length;i++){
+      var r=list[i];
+      if(r&&String(r.store_code)===String(code)&&(!r.business_date||String(r.business_date).slice(0,10)===date))return r;
+    }
+    return {};
+  }
+  function html(code,idx){
+    var row=record(code),m=parse(row.monitor_json);
+    var h='<div class="mon244-head"><h2>'+e(t('當日 Monitor 異常','Today’s Monitor Anomalies','Anomalías del Monitor de hoy'))+'</h2></div>';
+    var meta=t('當日累計 · 資料抓取時間 10:00–22:30 CT，每 5 分鐘一次','Daily cumulative · Collected 10:00–22:30 CT, every 5 minutes','Acumulado del día · Recopilación 10:00–22:30 CT, cada 5 minutos');
+    var u=rev220Hm_(row.updated_at_ct);
+    if(u)meta+=' · '+t('更新 ','Updated ','Actualizado ')+u+' CST';
+    if(REV220.data&&REV220.data.monitor_ok===false)meta+=' · '+t('暫時無法更新 Monitor 資料','Monitor data could not be updated','No se pudieron actualizar los datos del Monitor');
+    h+='<p class="mon244-meta">'+e(meta)+'</p>';
+    h+='<div class="mon244-label">'+e(t('高風險項目','High-risk items','Elementos de alto riesgo'))+'</div><div class="mon244-grid">';
+    cats.forEach(function(c,i){if(!c.secondary)h+=item(code,idx,c,i,row,m);});
+    h+='</div><div class="mon244-openfood" data-mon244-openfood="1"><span class="mon244-name">'+e(t('開放式餐點','Open Food','Artículo abierto'))+'</span><span class="mon244-values"><span class="mon244-count"><b>'+e(count(row.open_food_count))+'</b>'+e(t('',' records',' registros'))+'</span><span class="mon244-amount">'+e(money(row.open_food_amount))+'</span></span></div>';
+    var sec=!!secondary[code];
+    h+='<div class="mon244-secondary"><button type="button" class="mon244-secondary-toggle" data-mon244-secondary="1" aria-expanded="'+(sec?'true':'false')+'" aria-controls="wwd-mon244-sec-'+idx+'"><span>'+e(t('次要項目（加收費）','Secondary items (charges)','Elementos secundarios (cargos)'))+'</span><span class="mon244-chev" aria-hidden="true">▼</span></button>';
+    h+='<div class="mon244-grid mon244-secondary-body" id="wwd-mon244-sec-'+idx+'"'+(sec?'':' hidden')+'>';
+    cats.forEach(function(c,i){if(c.secondary)h+=item(code,idx,c,i,row,m);});
+    return h+'</div></div>';
+  }
+
+  var saved=null;
+  function capture(){
+    var list=document.getElementById('wwd-snap-list');
+    saved={scroll:Object.create(null),focus:null};
+    if(!list)return;
+    list.querySelectorAll('.mon244').forEach(function(box){
+      var code=box.getAttribute('data-mon244-store');
+      box.querySelectorAll('[data-mon244-panel]').forEach(function(p){
+        var sc=p.querySelector('.mon244-scroll');
+        if(sc)saved.scroll[idKey(code,p.getAttribute('data-mon244-panel'))]={left:sc.scrollLeft,top:sc.scrollTop};
+      });
+    });
+    var a=document.activeElement;
+    if(a&&a.closest&&a.closest('.mon244')){
+      var b=a.closest('.mon244');
+      saved.focus={code:b.getAttribute('data-mon244-store'),key:a.getAttribute('data-mon244-toggle'),secondary:a.hasAttribute('data-mon244-secondary')};
+    }
+  }
+  function translateNotes(){
+    var l=lang();if(l!=='en'&&l!=='es')return;
+    var pane=document.getElementById('wwd-rev-pane-snapshot');if(!pane)return;
+    pane.querySelectorAll('.wwd-snap-lw.is-none,.wwd-snap-none,#wwd-snap-note .wwd-snap-map').forEach(function(el){
+      var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];
+      while(walker.nextNode())nodes.push(walker.currentNode);
+      nodes.forEach(function(nd){
+        var v=nd.nodeValue;
+        if(el.classList.contains('wwd-snap-none')){nd.nodeValue=t('今日尚無快照資料','No snapshot data for today','Sin capturas para hoy');return;}
+        if(v.indexOf('今日尚無快照資料')>=0){nd.nodeValue=t(v,'No snapshot data for today','Sin capturas para hoy');return;}
+        if(v.indexOf('若某平台欄位為 NULL')>=0){
+          nd.nodeValue=t(v,'Online Order = ONLINE_PICKUP, TOGO = TOGO, Other = BOT_PICKUP + in-store pickup (PICKUP) + gift cards (GIFT_CARD); if a platform field is NULL, $0.00 is shown.',
+            'Online Order = ONLINE_PICKUP, TOGO = TOGO, Otros = BOT_PICKUP + recogida en tienda (PICKUP) + tarjetas de regalo (GIFT_CARD); si un campo de plataforma es NULL, se muestra $0.00.');
+          return;
+        }
+        if(v.indexOf('尚無快照資料（$0.00）')>=0){
+          var tr=typeof wwdZh==='function'?wwdZh:function(x){return x;};
+          var parts=v.split('尚無快照資料（$0.00）');
+          var prefix=parts[0];
+          ['上週同日','上月同星期','去年同週','上週','上月','去年','同時段'].forEach(function(w){
+            if(prefix.indexOf(w)>=0){
+              var map={'上週同日':['Last week same day','Mismo día de la semana pasada'],'上月同星期':['Last month same weekday','Mismo día del mes pasado'],'去年同週':['Last year same week','Misma semana del año pasado'],'上週':['Last week','Semana pasada'],'上月':['Last month','Mes pasado'],'去年':['Last year','Año pasado'],'同時段':['same time','misma hora']};
+              prefix=prefix.split(w).join(map[w][l==='en'?0:1]);
+            }
+          });
+          prefix=prefix.split('（').join(' (').split('）').join(')');
+          nd.nodeValue=prefix.trim()+t('',' : No snapshot data ($0.00)',' : Sin capturas ($0.00)');
+          nd.nodeValue=nd.nodeValue.split(' : ').join(': ');
+        }
+      });
+    });
+  }
+  function attach(){
+    var list=document.getElementById('wwd-snap-list');if(!list)return;
+    var res=REV220.data||{};
+    var date=res.business_date||'';
+    var token=typeof wwdToken!=='undefined'?wwdToken:'';
+    if((lastDate&&date&&lastDate!==date)||(lastToken!==null&&lastToken!==token)){
+      state=Object.create(null);secondary=Object.create(null);saved=null;
+    }
+    if(date)lastDate=date;
+    lastToken=token;
+    list.querySelectorAll('.wwd-snap-card[data-snap-store]').forEach(function(card,idx){
+      var code=card.getAttribute('data-snap-store');
+      var host=card.querySelector(':scope > .sc242-store-detail');
+      if(!host)host=card;
+      var box=host.querySelector(':scope > .mon244');
+      if(!box){
+        box=document.createElement('div');
+        box.className='mon244';
+        box.setAttribute('data-i18n-skip','');
+        box.setAttribute('data-mon244-store',code);
+        host.insertBefore(box,host.firstChild);
+      }
+      box.innerHTML=html(code,idx);
+      if(saved){
+        box.querySelectorAll('[data-mon244-panel]').forEach(function(p){
+          var sc=p.querySelector('.mon244-scroll'),pos=saved.scroll[idKey(code,p.getAttribute('data-mon244-panel'))];
+          if(sc&&pos){sc.scrollLeft=pos.left;sc.scrollTop=pos.top;}
+        });
+        if(saved.focus&&saved.focus.code===code){
+          var target=null;
+          if(saved.focus.secondary)target=box.querySelector('[data-mon244-secondary]');
+          else box.querySelectorAll('[data-mon244-toggle]').forEach(function(b){if(b.getAttribute('data-mon244-toggle')===saved.focus.key)target=b;});
+          if(target)target.focus({preventScroll:true});
+        }
+      }
+    });
+    saved=null;
+    translateNotes();
+  }
+  var original=rev220Render_;
+  rev220Render_=function(){
+    capture();
+    var result=original.apply(this,arguments);
+    attach();
+    return result;
+  };
+  var originalLang=setLang;
+  setLang=function(){
+    var result=originalLang.apply(this,arguments);
+    capture();attach();
+    return result;
+  };
+  document.addEventListener('click',function(ev){
+    var target=ev.target;
+    if(!target||!target.closest)return;
+    var box=target.closest('#wwd-snap-list .mon244');
+    if(!box)return;
+    var code=box.getAttribute('data-mon244-store');
+    var sec=target.closest('[data-mon244-secondary]');
+    var toggle=target.closest('[data-mon244-toggle]');
+    if(!sec&&!toggle)return;
+    ev.stopPropagation();
+    var key=null;
+    if(sec)secondary[code]=!secondary[code];
+    else{
+      key=toggle.getAttribute('data-mon244-toggle');
+      if(!cats.some(function(c){return c.key===key;}))return;
+      var k=idKey(code,key);
+      state[k]=!state[k];
+    }
+    var boxes=Array.prototype.slice.call(document.querySelectorAll('#wwd-snap-list .mon244'));
+    var idx=boxes.indexOf(box);
+    var positions=Object.create(null);
+    box.querySelectorAll('[data-mon244-panel]').forEach(function(p){
+      var sc=p.querySelector('.mon244-scroll');
+      if(sc)positions[p.getAttribute('data-mon244-panel')]={left:sc.scrollLeft,top:sc.scrollTop};
+    });
+    box.innerHTML=html(code,idx);
+    box.querySelectorAll('[data-mon244-panel]').forEach(function(p){
+      var sc=p.querySelector('.mon244-scroll'),pos=positions[p.getAttribute('data-mon244-panel')];
+      if(sc&&pos){sc.scrollLeft=pos.left;sc.scrollTop=pos.top;}
+    });
+    var focus=null;
+    if(sec)focus=box.querySelector('[data-mon244-secondary]');
+    else box.querySelectorAll('[data-mon244-toggle]').forEach(function(b){if(b.getAttribute('data-mon244-toggle')===key)focus=b;});
+    if(focus)focus.focus({preventScroll:true});
+  });
+  attach();
 })();
 </script>
 </body>

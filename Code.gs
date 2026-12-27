@@ -146,10 +146,10 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v243';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
+var APP_VERSION = 'v244';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
    // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-26';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '18:02';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '18:19';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -25430,6 +25430,7 @@ function posLsNormalizeRowV214_(r) {
   out.anomalies = Array.isArray(an) ? an : (an && typeof an === 'object' ? [an] : []);
   var ot = posLsJsonV214_(r.order_types_json, null);
   out.order_types_json = (ot && typeof ot === 'object') ? ot : null;
+  out.monitor_json = (r.monitor_json === undefined || r.monitor_json === null) ? null : r.monitor_json;   // v244：原樣傳遞 Monitor 明細
   out.anomalyAlert = out.anomalies.length > 0 || (out.total_refunds !== null && Math.abs(out.total_refunds) > 0) ||
     (out.voided_orders_count !== null && out.voided_orders_count > 0) || (out.voided_items_count !== null && out.voided_items_count > 0);
   return out;
@@ -26280,14 +26281,122 @@ function getPosLiveSnapshotsV220(token, opt) {
     var cmp = posSnapCompareInfoV228_(bd, opt);
     var lw = cmp.date;
     var lwr = lw ? posSnapLastWeekV224_(lw, bound) : { rows: [], ok: false };
-    return { ok: true, business_date: bd, today: bd, rows: rows, stores: stores, storeLocked: !!bound, version: APP_VERSION,
+    var snapOut = { ok: true, business_date: bd, today: bd, rows: rows, stores: stores, storeLocked: !!bound, version: APP_VERSION,
       compare_mode: cmp.mode, compare_date: lw, compare_label: cmp.label, compare_short: cmp.short,
       compare_rows: lwr.rows, compare_ok: lwr.ok,
       last_week_date: lw, last_week_rows: lwr.rows, last_week_snapshots: lwr.rows, last_week_ok: lwr.ok };
+    if (opt && typeof opt === 'object' && opt.include_monitor === true) return posAttachMonitorV244_(snapOut, bd, bound);
+    return snapOut;
   } catch (err) {
     return fail_('SERVER_ERROR', '讀取營收快照失敗');
   }
 }
+// ===== v244：Snapshot 當日 Monitor 異常（唯讀）=====
+var POS_MONITOR_FIELDS_V244 = ['voided_orders_count', 'voided_orders_amount', 'voided_items_count', 'voided_items_amount',
+  'price_override_count', 'total_refunds', 'order_discount', 'item_discount', 'open_food_count', 'open_food_amount'];
+
+function posMonitorCodeV244_(st) {
+  var id = String(st && st.id || '').trim().toLowerCase();
+  if (id === 'plano') return 'plano_1505';
+  if (id === 'lewisville') return 'lewisville_2505';
+  if (id === 'fortworth') return 'fort_worth';
+  // store_codes.store_code 可能是內部數字編號（例如 003），不是 POS 門市代碼。
+  var c = String(st && st.storeCode || '').trim().toLowerCase();
+  if (c && !/^[0-9]+$/.test(c)) return c;
+  return id;
+}
+
+function posAttachMonitorV244_(out, bd, bound) {
+  var registry = [], open = [], known = false;
+  try {
+    v155SyncStores_();
+    known = V155_SOURCE_ === 'mac' || V155_SOURCE_ === 'cache';
+    if (known) {
+      open = STORES.filter(function (st) { return st && (!st.status || st.status === 'open') && st.isActive !== false; });
+      registry = (V155_ALL_STORES_ || []).concat(open);
+    }
+  } catch (e) { known = false; }
+
+  function match(code, list) {
+    code = String(code || '').trim().toLowerCase();
+    var mapped = Object.prototype.hasOwnProperty.call(POS_LS_STORE_CODE_TO_ID_V214, code) ? POS_LS_STORE_CODE_TO_ID_V214[code] : code;
+    for (var i = 0; i < list.length; i++) {
+      var st = list[i];
+      if (String(st.storeCode || '').toLowerCase() === code || st.id === code || st.id === mapped || posMonitorCodeV244_(st) === code) return st;
+      var prefix = code.replace(/_[0-9]+$/, '').split('_').join('');
+      if (prefix && prefix === String(st.id || '').toLowerCase().split('_').join('')) return st;
+    }
+    return null;
+  }
+  function storeId(code) {
+    var st = known ? match(code, registry) : null;
+    return st ? st.id : posLsStoreIdV214_(code);
+  }
+  function allowed(code) {
+    if (!code) return false;
+    if (bound && storeId(code) !== bound && code !== bound) return false;
+    if (known && match(code, registry) && !match(code, open)) return false;
+    return true;
+  }
+
+  var sales = [], ok = false;
+  try {
+    var r = loginMacCall_('/pos/live_sales', { business_date: bd });
+    if (r && r.ok && r.body && Array.isArray(r.body.rows)) { sales = r.body.rows; ok = true; }
+  } catch (e2) { ok = false; }
+
+  var stores = (out.stores || []).filter(function (st) { return st && allowed(String(st.store_code || '').toLowerCase()); });
+  function add(code, name) {
+    code = String(code || '').trim().toLowerCase();
+    if (!allowed(code)) return;
+    for (var i = 0; i < stores.length; i++) if (stores[i].store_code === code) return;
+    stores.push({ store_code: code, storeId: storeId(code), store: posLsStoreNameV214_(code, name || '') });
+  }
+
+  var byCode = Object.create(null);
+  sales.forEach(function (x) {
+    if (!x || typeof x !== 'object') return;
+    var c = String(x.store_code || '').trim().toLowerCase();
+    if (!c || String(x.business_date || '').slice(0, 10) !== bd || !allowed(c)) return;
+    byCode[c] = x;
+  });
+
+  // 今日已有營收、但尚無快照的門市，以及營業中但今天還沒有資料的門市。
+  Object.keys(byCode).sort().forEach(function (c) { add(c, byCode[c].store); });
+  if (known) open.forEach(function (st) {
+    var exists = stores.some(function (x) { return match(x.store_code, [st]) !== null; });
+    if (!exists) {
+      var c = posMonitorCodeV244_(st);
+      add(c, POS_LS_STORE_NAMES_V214[c] || st.shortName || st.name || c);
+    }
+  });
+
+  var monitor = [];
+  stores.forEach(function (st) {
+    var x = byCode[st.store_code];
+    if (!x) return;
+    var m = { store_code: st.store_code, business_date: bd, updated_at_ct: x.updated_at_ct == null ? '' : String(x.updated_at_ct) };
+    POS_MONITOR_FIELDS_V244.forEach(function (k) { m[k] = posLsNumV214_(x[k]); });
+    m.monitor_json = x.monitor_json === undefined || x.monitor_json === null ? null : x.monitor_json;
+    monitor.push(m);
+  });
+
+  if (known) {
+    out.rows = (out.rows || []).filter(function (x) { return allowed(x.store_code); });
+    ['compare_rows'].forEach(function (k) {
+      var filtered = (out[k] || []).filter(function (x) { return allowed(x.store_code); });
+      out[k] = filtered;
+      out.last_week_rows = filtered;
+      out.last_week_snapshots = filtered;
+    });
+  }
+  out.stores = stores;
+  out.monitor = monitor;
+  out.monitor_ok = ok;
+  return out;
+}
+// ===== end v244 =====
+
 // ===== end v220 =====
 
 // ===== v221（Todd 2026-12-24 16:44 CST 電話）：Snapshot 補上 Online Order、TOGO、Grubhub、其他 =====
