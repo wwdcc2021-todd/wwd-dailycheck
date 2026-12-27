@@ -2574,7 +2574,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v246 · 2026-12-27 00:18 CST</p>
+<p id="wwd-app-version">版本 v247 · 2026-12-27 00:43 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2624,7 +2624,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v246 · 2026-12-27 00:18 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v247 · 2026-12-27 00:43 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -3357,7 +3357,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
   <div class="wwd-check-wrap">
     <section class="wwd-nc-card wwd-nc-analyze-card" id="wwd-nc-section-analyze">
       <div class="wwd-nc-bo-bar" id="wwd-nc-batch-out-bar" data-i18n-skip>
-        <button type="button" class="wwd-nc-bo-btn" id="wwd-nc-batch-out-btn" disabled>確認已 Batch Out</button>
+        <button type="button" class="wwd-nc-bo-btn" id="wwd-nc-batch-out-btn" disabled>請確認已 Batch Out</button>
         <div class="wwd-nc-bo-banner" id="wwd-nc-batch-out-banner" role="status" aria-live="polite" hidden></div>
         <div class="wwd-nc-bo-actions">
           <button type="button" class="wwd-nc-bo-reset-btn" id="wwd-nc-batch-out-reset-btn" hidden>重設 Batch Out 狀態（Owner）</button>
@@ -3365,13 +3365,13 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
             <summary class="wwd-nc-fb-summary">備援選項（Drive PDF）</summary>
             <div class="wwd-nc-fb-body">
               <button type="button" class="wwd-nc-fb-btn" id="wwd-nc-drive-fallback-btn" disabled>改用 Drive PDF 備援讀取</button>
+              <button type="button" class="wwd-nc-analyze-btn" id="wwd-nc-analyze-btn" disabled hidden data-i18n-skip>analyze today's report</button>
+              <p class="wwd-nc-analyze-note" id="wwd-nc-analyze-note" role="status" data-i18n-skip></p>
+              <div class="wwd-nc-wait" id="wwd-nc-wait" role="status" aria-live="polite" hidden data-i18n-skip><span class="wwd-nc-wait-dots" id="wwd-nc-wait-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wwd-nc-wait-text" id="wwd-nc-wait-text"></span><button type="button" class="wwd-nc-wait-recheck" id="wwd-nc-wait-recheck" hidden>重新檢查</button></div>
             </div>
           </details>
         </div>
       </div>
-      <button type="button" class="wwd-nc-analyze-btn" id="wwd-nc-analyze-btn" disabled hidden data-i18n-skip>analyze today's report</button>
-      <p class="wwd-nc-analyze-note" id="wwd-nc-analyze-note" role="status" data-i18n-skip></p>
-      <div class="wwd-nc-wait" id="wwd-nc-wait" role="status" aria-live="polite" hidden data-i18n-skip><span class="wwd-nc-wait-dots" id="wwd-nc-wait-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="wwd-nc-wait-text" id="wwd-nc-wait-text"></span><button type="button" class="wwd-nc-wait-recheck" id="wwd-nc-wait-recheck" hidden>重新檢查</button></div>
       <p id="wwd-nc-ocr-status" hidden></p>
       <p id="wwd-nc-ocr-hint" role="status" hidden></p>
       <p id="wwd-nc-extract-method" hidden></p>
@@ -5117,6 +5117,7 @@ function setLang(l){
   if (typeof wwdV115Relang_ === 'function') wwdV115Relang_();   // v115：補刷卡頁表格跟著語言重畫
   try { if (typeof wwdV208RelabelHomeGroups_ === 'function') wwdV208RelabelHomeGroups_(); } catch (eV208L) {}   // v208：收合群組標題／預覽／筆數隨語言更新
   try { if (typeof wwdLocalizeDom_ === 'function') { wwdLocalizeDom_(document.body); setTimeout(function(){ try { wwdLocalizeDom_(document.body); } catch(e){} }, 30); } } catch (eV236) {} // wwdV236Relang_
+  if (typeof paintBatchOutLabelsV247_ === 'function') paintBatchOutLabelsV247_();
 }
 
 /** v34b-local：把檢查項目／照片欄的三語標籤也放進字典（伺服器回傳的報表項目名稱用得到）。 */
@@ -10960,6 +10961,14 @@ function applyNightlyDetectedStore_(storeId){
 function applyNightlyDetectedDate_(ymd){
   var dateEl = document.getElementById('wwd-nc-date');
   if (!dateEl || !ymd) return;
+  if (typeof nightlyTestRetestV247_ === 'function' && nightlyTestRetestV247_()) {
+    var selectedTestDateV247 = document.getElementById('wwd-nc-test-date');
+    if (selectedTestDateV247 && selectedTestDateV247.value) {
+      dateEl.value = selectedTestDateV247.value;
+      nightlyViewOnlyApply_();
+      return;
+    }
+  }
   var today187 = (typeof nightlyTodayYmd_ === 'function') ? nightlyTodayYmd_() : '';
   if (wwdV187NcUserDate_ && today187 && wwdV187NcUserDate_ < today187 && String(dateEl.value || '') === wwdV187NcUserDate_ && ymd !== wwdV187NcUserDate_) return;   // v187：使用者選的過去日期不被報表日期蓋掉
   dateEl.value = ymd;
@@ -11673,7 +11682,17 @@ function applyDcTestModeUi_(){
   else nightlyLeaveTestDate_();
   if (on && typeof wwdNcIsOnPage_ === 'function' && wwdNcIsOnPage_()) nightlyTestCheckSelectedStore_();
   else if (typeof paintNightlyAnalyze_ === 'function') paintNightlyAnalyze_();
+  if (typeof wwdNcIsOnPage_ === 'function' && wwdNcIsOnPage_() && typeof refreshBatchOutStatusV246_ === 'function') {
+    if (wwdNcLastTestModeV247_ !== null && wwdNcLastTestModeV247_ !== on) {
+      window.wwdNcBatchOut_.lastFetchedKey = '';
+      window.wwdNcBatchOut_.date = '';
+      window.wwdNcBatchOut_.status = 'pending';
+      refreshBatchOutStatusV246_();
+    }
+  }
+  wwdNcLastTestModeV247_ = on;
 }
+var wwdNcLastTestModeV247_ = null;
 
 function nightlyTotalsGeoPayload_(base){
   var p = base || {};
@@ -11830,6 +11849,7 @@ function nightlyDateNoteText_(locked){
 }
 function nightlyDateNoteShow_(show, locked){
   var n = document.getElementById('wwd-nc-date-note');
+  if (show && typeof nightlyTestRetestV247_ === 'function' && nightlyTestRetestV247_()) show = false;
   if (!n) return;
   n.hidden = !show;
   n.textContent = show ? nightlyDateNoteText_(!!locked) : '';
@@ -11849,13 +11869,58 @@ var wwdV187NcUserDate_ = '';   // v187：使用者在 Totals Report 表單日期
 document.addEventListener('change', function(e){ var t = e && e.target; if (t && t.id === 'wwd-nc-date') wwdV187NcUserDate_ = String(t.value || '').trim(); }, true);
 function nightlyLeaveTestDate_(){
   var today = nightlyTodayYmd_();
+  if (typeof wwdNcTestFormDateV247_ !== 'undefined' && wwdNcTestFormDateV247_) {
+    wwdNcTestFormDateV247_ = false;
+    wwdV187NcUserDate_ = '';
+  }
   var form = document.getElementById('wwd-nc-date');
   // v187（Todd 2026-12-22 17:18 CST）：一般模式下，表單已選的過去日期（補送用）不要被切回今天
   if (form && today && wwdV187NcUserDate_ && form.value === wwdV187NcUserDate_ && wwdV187NcUserDate_ !== today) { nightlyViewOnlyApply_(); return; }
   if (form && today) form.value = today;
   nightlyViewOnlyApply_();   // v103
 }
+/* v247：只有測試模式且測試日期欄顯示時，才能重測已送出日期。 */
+var wwdNcTestFormDateV247_ = false;
+function nightlyTestRetestV247_(){
+  if (typeof isDcTestMode_ !== 'function' || !isDcTestMode_()) return false;
+  var box = document.getElementById('wwd-nc-test-date-box');
+  if (!box || box.hidden) return false;
+  if (typeof box.hasAttribute === 'function' && box.hasAttribute('hidden')) return false;
+  if (box.style && (box.style.display === 'none' || box.style.visibility === 'hidden')) return false;
+  if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
+    var cs = window.getComputedStyle(box);
+    if (cs && (cs.display === 'none' || cs.visibility === 'hidden')) return false;
+  }
+  return true;
+}
+function nightlyValidTestDateV247_(v){
+  v = String(v || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || Number(v.slice(0, 4)) < 1000) return false;
+  var p = v.split('-').map(Number);
+  var d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+  return d.getUTCFullYear() === p[0] && d.getUTCMonth() === p[1] - 1 && d.getUTCDate() === p[2];
+}
+function nightlyApplyTestDateV247_(){
+  if (!nightlyTestRetestV247_()) return false;
+  var el = document.getElementById('wwd-nc-test-date');
+  var nd = el ? String(el.value || '').trim() : '';
+  if (!nightlyValidTestDateV247_(nd)) return false;
+  var form = document.getElementById('wwd-nc-date');
+  var same = wwdNcTestDateUserSet_ && wwdNcDateOk_ === nd && (!form || form.value === nd) && !wwdNcGps_.dateSubmitted;
+  wwdNcTestDateUserSet_ = true;
+  if (same) return true;
+  ++wwdNcDateSeq_;
+  wwdNcDateOk_ = nd;
+  wwdNcGps_.dateSubmitted = false;
+  nightlyDateNoteShow_(false);
+  nightlySyncFormDateFromTest_();
+  nightlyTestCheckSelectedStore_();
+  if (typeof onNightlyClosingDateChange_ === 'function') onNightlyClosingDateChange_();
+  return true;
+}
+
 function nightlyOnTestDateChange_(){
+  if (nightlyTestRetestV247_() && nightlyApplyTestDateV247_()) return;
   wwdNcTestDateUserSet_ = true;   // v69：使用者自己改了日期 → 這次進頁期間保留
   var el = document.getElementById('wwd-nc-test-date');
   if (!el) return;
@@ -11917,6 +11982,14 @@ function nightlyTestCheckSelectedStore_(){
   }
   // v69：目前的日期對這家店已送出過 → 改回今天（今天也送出過 → 仍顯示今天但鎖住），再做報表檢查
   var curD = nightlyTestDate_();
+  if (nightlyTestRetestV247_()) {
+    g.dateSubmitted = false;
+    wwdNcDateOk_ = curD;
+    nightlyDateNoteShow_(false);
+    nightlySyncFormDateFromTest_();
+    runCheck();
+    return;
+  }
   nightlyDateCheckSubmitted_(id, curD, function(sub){
     if (gen !== g.gen) return;
     if (sub !== true) { g.dateSubmitted = false; wwdNcDateOk_ = curD; nightlyDateNoteShow_(false); runCheck(); return; }
@@ -12265,7 +12338,7 @@ function nightlyAnalyzeNoteText_(){
     : wwdT('正在分析 ' + g.date + ' 的報表…', 'Analyzing the report for ' + g.date + '…', 'Analizando el reporte del ' + g.date + '…');
   if (g.status === 'locating' || g.status === 'checking') return wwdT('定位完成後才能分析。', 'You can analyze once locating finishes.', 'Podrá analizar cuando termine la ubicación.');
   if (g.status !== 'matched') return wwdT('需要先定位到門市才能分析。', 'You must be located at a store before analyzing.', 'Primero debe estar ubicado en una sucursal para analizar.');
-  if (g.dateSubmitted) return nightlyDateNoteText_(true);
+  if (g.dateSubmitted && !(typeof nightlyTestRetestV247_ === 'function' && nightlyTestRetestV247_())) return nightlyDateNoteText_(true);
   if (g.check === 'checking') return isToday
     ? wwdT('正在確認今天的報表狀態…', "Checking today's report status…", 'Revisando el estado del reporte de hoy…')
     : wwdT('正在確認 Drive 有沒有 ' + g.date + ' 的報表…', 'Checking Drive for the ' + g.date + ' report…', 'Revisando en Drive si existe el reporte del ' + g.date + '…');
@@ -12286,6 +12359,7 @@ function nightlyAnalyzeEnabled_(){
 
 /** 結帳數字／共享小費表／上傳人簽名：分析成功（有 PDF 且數字已帶入）之前整段灰掉、不能編輯。 */
 function nightlyGrayActive_(){
+  if (typeof nightlyBatchDbReady_ === 'function' && nightlyBatchDbReady_() && !(typeof wwdNcOcr_ !== 'undefined' && wwdNcOcr_ && wwdNcOcr_.busy)) return false;
   return !nightlyPdfReady_();
 }
 
@@ -40841,6 +40915,10 @@ p.wwd-ci-note:not([id]),
 .wwd-v246-audit-list{margin:0;padding-left:18px;font-size:13px;color:#4e342e;line-height:1.5}
 .wwd-v246-audit-tb{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f1f8ff;border:1px solid #bbdefb}
 .wwd-v246-audit-tb h4{margin:0 0 6px;font-size:14px;color:#153e67}
+#wwd-nightly-closing-screen #wwd-nc-analyze-btn{display:none!important}
+#wwd-nightly-closing-screen #wwd-nc-wait,#wwd-nightly-closing-screen #wwd-nc-analyze-note{display:none!important}
+#wwd-nightly-closing-screen #wwd-nc-drive-fallback-wrap[open] #wwd-nc-wait:not([hidden]){display:flex!important}
+#wwd-nightly-closing-screen #wwd-nc-drive-fallback-wrap[open] #wwd-nc-analyze-note{display:block!important}
 </style>
 <script id="wwd-v246-script">
 (function(){
@@ -40892,7 +40970,16 @@ p.wwd-ci-note:not([id]),
     return isValidStoreV246_(id) ? id : '';
   }
 
+  function testActiveV247_(){
+    return typeof nightlyTestRetestV247_ === 'function' && nightlyTestRetestV247_();
+  }
+
   function currentDateV246_(){
+    if (testActiveV247_()) {
+      var testEl = document.getElementById('wwd-nc-test-date');
+      var testValue = testEl && testEl.value ? String(testEl.value).trim() : '';
+      if (testValue) return testValue;
+    }
     var el = document.getElementById('wwd-nc-date');
     return (el && el.value) ? String(el.value).trim() : '';
   }
@@ -41083,6 +41170,13 @@ p.wwd-ci-note:not([id]),
     renderTipsBreakdownV246_(window.wwdNcTipsBreakdown_);
   };
 
+  function batchLabelV247_(confirmed){
+    var zh = confirmed ? 'Batch 已確認' : '請確認已 Batch Out';
+    var en = confirmed ? 'Batch Confirmed' : 'Please confirm Batch Out';
+    var es = confirmed ? 'Batch confirmado' : 'Confirme Batch Out';
+    return typeof wwdT === 'function' ? wwdT(zh, en, es) : zh;
+  }
+
   function paintBatchOutBannerAndBtnV246_(){
     var st = window.wwdNcBatchOut_;
     var btn = document.getElementById('wwd-nc-batch-out-btn');
@@ -41101,7 +41195,7 @@ p.wwd-ci-note:not([id]),
 
     if (!storeId) {
       btn.disabled = true;
-      btn.textContent = '確認已 Batch Out';
+      btn.textContent = batchLabelV247_(false);
       banner.hidden = true;
       banner.textContent = '';
       if (resetBtn) resetBtn.hidden = true;
@@ -41120,9 +41214,9 @@ p.wwd-ci-note:not([id]),
       banner.textContent = '正在讀取 MenuSifu Batch Report（已等待 ' + elapsed + ' 秒，約需 40–70 秒，請稍候）…';
       if (resetBtn) resetBtn.hidden = true;
     } else if (st.status === 'confirmed') {
-      btn.disabled = true;
+      btn.disabled = !(testActiveV247_() && !locked);
       btn.classList.add('is-confirmed');
-      btn.textContent = '已確認';
+      btn.textContent = batchLabelV247_(true);
       banner.hidden = false;
       banner.classList.add('is-confirmed');
       var parts = ['已確認 Batch Out'];
@@ -41132,15 +41226,14 @@ p.wwd-ci-note:not([id]),
       if (resetBtn) resetBtn.hidden = !isOwner || locked;
     } else if (st.status === 'failed') {
       btn.disabled = locked;
-      btn.textContent = '確認已 Batch Out';
+      btn.textContent = batchLabelV247_(false);
       banner.hidden = false;
       banner.classList.add('is-failed');
       banner.textContent = st.errorMessage || 'Batch Report 讀取失敗，請確認 POS 已完成 Batch Out 後重試';
       if (resetBtn) resetBtn.hidden = !isOwner || locked;
-      if (fbDetails) fbDetails.open = true;
     } else {
       btn.disabled = locked;
-      btn.textContent = '確認已 Batch Out';
+      btn.textContent = batchLabelV247_(false);
       banner.hidden = true;
       banner.textContent = '';
       if (resetBtn) resetBtn.hidden = true;
@@ -41198,10 +41291,31 @@ p.wwd-ci-note:not([id]),
 
   function batchOutGeoPayloadV246_(){
     var g = (typeof wwdNcGps_ !== 'undefined') ? wwdNcGps_ : {};
-    if (typeof nightlyTotalsGeoPayload_ === 'function') {
-      return nightlyTotalsGeoPayload_({ lat: g.lat, lng: g.lng, accuracy: g.accuracy });
+    var p = (typeof nightlyTotalsGeoPayload_ === 'function')
+      ? nightlyTotalsGeoPayload_({ lat: g.lat, lng: g.lng, accuracy: g.accuracy })
+      : { lat: g.lat, lng: g.lng, accuracy: g.accuracy };
+    if (testActiveV247_()) {
+      var d = currentDateV246_();
+      if (d) p.date = d;
     }
-    return { lat: g.lat, lng: g.lng, accuracy: g.accuracy };
+    return p;
+  }
+
+  var batchSeqV247_ = 0;
+  function batchContextV247_(){
+    return (testActiveV247_() ? 'test' : 'normal') + '|' + currentStoreV246_() + '|' + currentDateV246_();
+  }
+  function batchGuardV247_(success, failure){
+    var startedInTest = testActiveV247_();
+    var context = batchContextV247_();
+    var seq = ++batchSeqV247_;
+    function stale(){
+      return (startedInTest || testActiveV247_()) && (context !== batchContextV247_() || seq !== batchSeqV247_);
+    }
+    return [
+      function(value){ if (!stale()) success(value); },
+      function(value){ if (!stale()) failure(value); }
+    ];
   }
 
   window.fetchBatchOutStatusV246_ = function(storeOverride, forcePoll){
@@ -41226,28 +41340,40 @@ p.wwd-ci-note:not([id]),
       paintBatchOutBannerAndBtnV246_();
       return;
     }
-    runServer_('getBatchOutStatus', [wwdToken, batchOutGeoPayloadV246_()], function(res){
+    var callbacksV247 = batchGuardV247_(function(res){
       applyBatchOutServerRespV246_(res);
     }, function(err){
       applyBatchOutServerRespV246_({ ok: false, error: (typeof serverErrorText_ === 'function') ? serverErrorText_(null, err) : String(err || '') });
     });
+    runServer_('getBatchOutStatus', [wwdToken, batchOutGeoPayloadV246_()], callbacksV247[0], callbacksV247[1]);
   };
 
   window.triggerBatchOutConfirmV246_ = function(){
     var storeId = currentStoreV246_();
     if (!isValidStoreV246_(storeId)) return;
     var st = window.wwdNcBatchOut_;
+    if (st.status === 'confirmed' && testActiveV247_() && !(typeof wwdNcClosingLocked_ !== 'undefined' && wwdNcClosingLocked_)) {
+      // v247：測試模式可再次讀取已確認的資料；不重設正式確認紀錄。
+      window.fetchBatchOutStatusV246_(storeId, true);
+      return;
+    }
     if (st.status === 'running' || st.status === 'confirmed') return;
+    if (testActiveV247_()) {
+      var testDateV247 = currentDateV246_();
+      var formDateV247 = document.getElementById('wwd-nc-date');
+      if (formDateV247 && testDateV247) formDateV247.value = testDateV247;
+    }
     st.status = 'running';
     st.startedAtMs = Date.now();
     st.errorMessage = '';
     paintBatchOutBannerAndBtnV246_();
     if (typeof hasAppsScript !== 'function' || !hasAppsScript()) return;
-    runServer_('confirmBatchOut', [wwdToken, batchOutGeoPayloadV246_()], function(res){
+    var callbacksV247 = batchGuardV247_(function(res){
       applyBatchOutServerRespV246_(res);
     }, function(err){
       applyBatchOutServerRespV246_({ ok: false, error: (typeof serverErrorText_ === 'function') ? serverErrorText_(null, err) : String(err || '') });
     });
+    runServer_('confirmBatchOut', [wwdToken, batchOutGeoPayloadV246_()], callbacksV247[0], callbacksV247[1]);
   };
 
   window.triggerBatchOutResetOwnerV246_ = function(){
@@ -41279,8 +41405,47 @@ p.wwd-ci-note:not([id]),
     });
   };
 
+  window.refreshBatchOutStatusV246_ = function(){
+    var st = window.wwdNcBatchOut_;
+    var sid = currentStoreV246_();
+    var ymd = currentDateV246_();
+    var key = sid + '|' + ymd;
+    if (st.lastFetchedKey !== key || (st.date && st.date !== ymd)) {
+      stopBatchOutTimersV246_();
+      st.status = sid ? 'pending' : 'no_store';
+      st.storeId = sid;
+      st.date = ymd;
+      st.confirmedBy = '';
+      st.confirmedAtCt = '';
+      st.errorMessage = '';
+      st.startedAtMs = 0;
+      window.wwdNcBatchDbReady_ = false;
+      window.wwdNcAutoOriginals_ = {};
+      window.wwdNcFieldEdits_ = {};
+      window.wwdNcTipsBreakdown_ = null;
+      renderTipsBreakdownV246_(null);
+      if (typeof NIGHTLY_NUMERIC_FIELDS_ !== 'undefined') {
+        for (var i = 0; i < NIGHTLY_NUMERIC_FIELDS_.length; i++) renderFieldEditBadgeV246_(NIGHTLY_NUMERIC_FIELDS_[i], null);
+      }
+      var fb = document.getElementById('wwd-nc-drive-fallback-wrap');
+      if (fb) fb.open = false;
+    }
+    st.lastFetchedKey = '';
+    paintBatchOutBannerAndBtnV246_();
+    window.fetchBatchOutStatusV246_(sid, true);
+  };
+
+  window.paintBatchOutLabelsV247_ = function(){ paintBatchOutBannerAndBtnV246_(); };
+
   window.syncBatchOutUiV246_ = function(){
     var storeId = currentStoreV246_();
+    if (storeId && testActiveV247_()) {
+      var currentKeyV247 = storeId + '|' + currentDateV246_();
+      if (window.wwdNcBatchOut_.lastFetchedKey && window.wwdNcBatchOut_.lastFetchedKey !== currentKeyV247) {
+        window.refreshBatchOutStatusV246_();
+        return;
+      }
+    }
     if (storeId && window.wwdNcBatchOut_.storeId !== storeId) {
       window.fetchBatchOutStatusV246_(storeId, false);
     } else {
@@ -41354,9 +41519,51 @@ p.wwd-ci-note:not([id]),
     });
     var dateEl = document.getElementById('wwd-nc-date');
     if (dateEl) dateEl.addEventListener('change', function(){
+      if (testActiveV247_()) {
+        var chosen = String(dateEl.value || '').trim();
+        var testDate = document.getElementById('wwd-nc-test-date');
+        if (testDate && nightlyValidTestDateV247_(chosen)) {
+          wwdNcTestFormDateV247_ = true;
+          testDate.value = chosen;
+          nightlyApplyTestDateV247_();
+          window.refreshBatchOutStatusV246_();
+          return;
+        }
+      }
       window.wwdNcBatchOut_.lastFetchedKey = '';
       window.fetchBatchOutStatusV246_(currentStoreV246_(), true);
     });
+    var testDateElV247 = document.getElementById('wwd-nc-test-date');
+    if (testDateElV247) {
+      var inputRefreshedV247 = '';
+      ['input', 'change'].forEach(function(eventName){
+        testDateElV247.addEventListener(eventName, function(){
+          if (!testActiveV247_()) return;
+          var value = String(testDateElV247.value || '').trim();
+          if (!nightlyValidTestDateV247_(value)) {
+            if (eventName === 'change' && nightlyValidTestDateV247_(testDateElV247.value)) value = testDateElV247.value;
+            else {
+              if (eventName === 'change') {
+                // The existing change handler restores the previous date when the field is cleared.
+                setTimeout(function(){
+                  if (testActiveV247_()) window.refreshBatchOutStatusV246_();
+                }, 0);
+              }
+              return;
+            }
+          }
+          nightlyApplyTestDateV247_();
+          var key = currentStoreV246_() + '|' + currentDateV246_();
+          if (eventName === 'change' && inputRefreshedV247 === key && window.wwdNcBatchOut_.lastFetchedKey === key) {
+            inputRefreshedV247 = '';
+            paintBatchOutBannerAndBtnV246_();
+            return;
+          }
+          inputRefreshedV247 = eventName === 'input' ? key : '';
+          window.refreshBatchOutStatusV246_();
+        });
+      });
+    }
     // Also listen for direct input on #wwd-nc-online-togo-tips in case markNightlyFieldEdited_ is bypassed
     var otgEl = document.getElementById('wwd-nc-online-togo-tips');
     if (otgEl) otgEl.addEventListener('input', function(){
