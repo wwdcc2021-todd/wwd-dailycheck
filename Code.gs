@@ -146,10 +146,10 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v245';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
+var APP_VERSION = 'v246';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
    // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
-var APP_BUILD_DATE = '2026-12-26';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '19:42';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_DATE = '2026-12-27';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
+var APP_BUILD_TIME = '00:18';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -676,7 +676,7 @@ function dcApiMethods_() {
     getThreeStoreComparison: getThreeStoreComparison, getWeeklyReport: getWeeklyReport, getWeeklyReportDetail: getWeeklyReportDetail,
     getWeeklyReportWeeks: getWeeklyReportWeeks, getAuditResults: getAuditResults, getAuditStatusForReport: getAuditStatusForReport,
     triggerAuditForReport: triggerAuditForReport, deleteAuditRecord: deleteAuditRecord, sendXlbAuditRequest: sendXlbAuditRequest, sendInnerKitchenAuditRequest: sendInnerKitchenAuditRequest, getInnerKitchenAuditList: getInnerKitchenAuditList, sendInnerKitchenOtherAuditRequest: sendInnerKitchenOtherAuditRequest, getInnerKitchenOtherAuditList: getInnerKitchenOtherAuditList, sendPreOpenAuditRequest: sendPreOpenAuditRequest, getPreOpenAuditList: getPreOpenAuditList, sendPreCloseAuditRequest: sendPreCloseAuditRequest, getPreCloseAuditList: getPreCloseAuditList, translatePreOpenNote: translatePreOpenNote, getXlbNightAuditList: getXlbNightAuditList, getNightlyClosingAuditList: getNightlyClosingAuditList, getClosingAuditListV162: getClosingAuditListV162, submitNightlyClosing: submitNightlyClosing, uploadNightlyClosingFile: uploadNightlyClosingFile,
-    readPosReport: readPosReport, sendClosingEmail: sendClosingEmail, listDrivePdfs: listDrivePdfs, extractDrivePdf: extractDrivePdf, checkTodayTotalsReport: checkTodayTotalsReport, waitTotalsReportReady: waitTotalsReportReady, analyzeTodayTotalsReport: analyzeTodayTotalsReport, checkNightlyDateSubmitted: checkNightlyDateSubmitted, unlockTestMode: unlockTestMode, validateTestToken: validateTestToken,
+    readPosReport: readPosReport, sendClosingEmail: sendClosingEmail, listDrivePdfs: listDrivePdfs, extractDrivePdf: extractDrivePdf, checkTodayTotalsReport: checkTodayTotalsReport, waitTotalsReportReady: waitTotalsReportReady, analyzeTodayTotalsReport: analyzeTodayTotalsReport, getBatchOutStatus: getBatchOutStatus, confirmBatchOut: confirmBatchOut, resetBatchOutOwner: resetBatchOutOwner, logDriveFallbackV246: logDriveFallbackV246, checkNightlyDateSubmitted: checkNightlyDateSubmitted, unlockTestMode: unlockTestMode, validateTestToken: validateTestToken,
     getServerRoster: getServerRoster, getServerTipsSummary: getServerTipsSummary, submitManualPunch: submitManualPunch,
     getHalfMonthHours: getHalfMonthHours, getAttendanceRoster: getAttendanceRoster, getEmployeePunchesV113: getEmployeePunchesV113, correctEmployeePunchV113: correctEmployeePunchV113, updateAttendanceRecordV154: updateAttendanceRecordV154, clearAttendancePunchV154: clearAttendancePunchV154, listLoginAccounts: listLoginAccounts, saveAttendanceEmployee: saveAttendanceEmployee, getEmployeeMasterPreview: getEmployeeMasterPreview,
     getTitleShiftSchedules: getTitleShiftSchedules, saveTitleShiftSchedules: saveTitleShiftSchedules,
@@ -13319,7 +13319,7 @@ function analyzeTodayTotalsReport(token, geo) {
     var denied = denyUnlessHomeItem_(session, 'closing');
     if (denied) return denied;
     var reqOpts = {};
-    if (geo && typeof geo === 'object') reqOpts = { engine: geo.engine, retry: geo.retry };
+    if (geo && typeof geo === 'object') reqOpts = { engine: geo.engine, retry: geo.retry, fallback: geo.fallback };
     var resolved = totalsResolveStore_(geo);
     if (!resolved || resolved.ok === false) return resolved;
     var dated = totalsResolveDate_(geo);
@@ -13340,7 +13340,8 @@ function analyzeTodayTotalsReport(token, geo) {
       totalsLogGps_('analyzeTodayTotalsReport', session, gps, ymd, 'date-already-submitted');
       return bad_('DATE_ALREADY_SUBMITTED', '這家店這一天已送出報表，不能再分析');
     }
-    var dbRowV162 = totalsMenusifuDbRow_(gps.storeId, ymd);   // v162：Postgres 優先
+    if (reqOpts.fallback === 'drive') { try { dailyMacCall_('/pos/batch_out_log_fallback', { store_code: gps.storeId, business_date: ymd, triggered_by: String(session.display_name || session.account_id || '') }); } catch (eFb246) { Logger.log('v246 fallback log: %s', errMsg_(eFb246)); } }
+    var dbRowV162 = (reqOpts.fallback === 'drive') ? null : totalsMenusifuDbRow_(gps.storeId, ymd);   // v162：Postgres 優先；v246：備援按鈕直接走 Drive PDF
     if (dbRowV162) {
       var fdb = totalsFieldsFromMenusifuRow_(dbRowV162);
         if (fdb.totalTips == null && dbRowV162.drive_file_id) {   // v180：資料庫沒有 Total Tips → 從同一份 Drive PDF 讀 Total Tips
@@ -13464,7 +13465,8 @@ function submitNightlyClosing(token, payload) {
     // v32j: a POS photo (saved to Drive by uploadNightlyClosingFile, read by OCR.space)
     // OR a Drive PDF satisfies the report requirement.
     var photoFileId = nightlyDriveFileId_(payload.posPhotoFileId || posPhotoUrl);
-    if (!drivePdfId && !photoFileId) return fail_('BAD_REQUEST', '請先拍結帳報表或選取 PDF');
+    var batchConfirmedV246 = nightlyTruthy_(payload.batchConfirmed) || String(payload.totalsSource || '') === 'db';
+    if (!drivePdfId && !photoFileId && !batchConfirmedV246) return fail_('BAD_REQUEST', '請先確認已 Batch Out 或拍結帳報表／選取 PDF');
 
     var serversIn = payload.servers;
     if (typeof serversIn === 'string') {
@@ -13499,8 +13501,8 @@ function submitNightlyClosing(token, payload) {
       voidCount: nightlyClientOrOcrInt_(payload.voidCount, ocr.fields.voidCount, '# of Voided Orders', 0, 9999),
       voidAmount: nightlyClientOrOcrMoney_(payload.voidAmount, ocr.fields.voidAmount, 'Voided Order Amount'),
       // v69：Number of Void／Total Void 鎖定＝只採 PDF 辨識值，前端送來的（可能被改過的）值一律忽略；PDF 沒有 → 待補（不擋送出）
-      voidItemCount: nightlyOcrOnly_(ocr.fields.voidItemCount),
-      voidItemAmount: nightlyOcrOnly_(ocr.fields.voidItemAmount)
+      voidItemCount: (batchConfirmedV246 && ocr.fields.voidItemCount == null && payload.voidItemCount != null && String(payload.voidItemCount).trim() !== '') ? nightlyClientOrOcrInt_(payload.voidItemCount, null, 'Number of Void', 0, 99999) : nightlyOcrOnly_(ocr.fields.voidItemCount),
+      voidItemAmount: (batchConfirmedV246 && ocr.fields.voidItemAmount == null && payload.voidItemAmount != null && String(payload.voidItemAmount).trim() !== '') ? nightlyClientOrOcrMoney_(payload.voidItemAmount, null, 'Total Void') : nightlyOcrOnly_(ocr.fields.voidItemAmount)
     };
     var ek;
     for (ek in editable) {
@@ -13523,6 +13525,18 @@ function submitNightlyClosing(token, payload) {
 
     var figures = computeNightlyClosingFigures_(parsed);
     var ocrStatus = buildPosOcrSubmitStatus_(ocr, editable);
+    if (batchConfirmedV246 && (!ocrStatus || ocrStatus === '未辨識')) {
+      ocrStatus = 'wuweidin DB 自動帶入（v246 Batch Out 已確認）';
+    }
+    var fieldEditAuditV246 = computeNightlyFieldEditsV246_(payload, parsed, session);
+    if (fieldEditAuditV246.length) {
+      var auditLinesV246 = [];
+      for (var ae246 = 0; ae246 < fieldEditAuditV246.length; ae246++) {
+        auditLinesV246.push(formatNightlyFieldEditNoteLineV246_(fieldEditAuditV246[ae246]));
+      }
+      var joinedAuditV246 = auditLinesV246.join('\n');
+      notes = notes ? (notes + '\n' + joinedAuditV246) : joinedAuditV246;
+    }
     if (ENABLE_TEST_PHOTO_PICKER && nightlyTruthy_(payload.testPhoto)) {
       notes = nightlyPrefixTestNote_(notes);
       ocrStatus = nightlyAppendTestPhotoStatus_(ocrStatus);
@@ -13595,7 +13609,22 @@ function submitNightlyClosing(token, payload) {
     var tipObjs = buildServerTipsRecords_({ date: dateStr, storeName: store.shortName || store.name, shares: shareGot.shares,
       submissionId: submissionId, submittedAt: submittedAt, uploader: nightlyUploaderSignerName_(session) })
       .map(function (rec) { return dailyRowObject_(SERVER_TIPS_HEADERS, serverTipsBuildRow_(SERVER_TIPS_HEADERS, rec)); });
+    var tipsBreakdownV246 = null;
+    if (payload.tipsBreakdown && typeof payload.tipsBreakdown === 'object') {
+      tipsBreakdownV246 = payload.tipsBreakdown;
+    }
+    if (fieldEditAuditV246.length) {
+      rowObjV184['field_edit_audit_json'] = JSON.stringify(fieldEditAuditV246);
+    }
+    if (tipsBreakdownV246) {
+      rowObjV184['tips_breakdown_json'] = JSON.stringify(tipsBreakdownV246);
+    }
     var put = dailyPgSubmit_('closing', rowObjV184, tipObjs);
+    if (!put.ok && put.r && String(put.r.error || '').indexOf('UNKNOWN_FIELD') >= 0) {
+      delete rowObjV184['field_edit_audit_json'];
+      delete rowObjV184['tips_breakdown_json'];
+      put = dailyPgSubmit_('closing', rowObjV184, tipObjs);
+    }
     if (!put.ok) return dailyFail_(put.r, 'write');
     var sheetRow = put.rowNo;
     var reportKey = 'nightly:' + (sheetRow || '') + ':' + submittedAt;
@@ -23065,6 +23094,8 @@ function readClosingAuditListV162_(store, startDate, endDate) {
       reportKey: makeAuditReportKey_(rowNo, submitted),
       anomalyCount: over && over !== '0' && over !== '0.00' && over !== '待補' ? 1 : 0,
       anomalies: over ? ('現金溢短：' + over) : '',
+      fieldEditAudit: parseJsonArraySafeV246_(s.field_edit_audit_json),
+      tipsBreakdown: parseJsonObjectSafeV246_(s.tips_breakdown_json),
       triggerAudit: true
     };
     closingAuditApplyV162_(rec, closingAuditClassifyV162_(closingAuditRowsForV162_(s, pack)));
@@ -26665,4 +26696,256 @@ function getAttendanceWeekCompareV233(token, p) {
 // v234：老闆＝伺服器端工作階段裡的 dc_accounts.role_weight（session.acctWeight）>= 999。不看角色名稱、不看前端傳來的權重。
 function v234OwnerWeight_(session) {
   return !!session && typeof session.acctWeight === 'number' && session.acctWeight >= 999;
+}
+
+
+// ===================== v246：Totals Report Batch Out 確認、wuweidin 資料庫自動帶入、欄位修改稽核 =====================
+
+var NIGHTLY_FIELD_AUDIT_META_V246 = {
+  netSales: { label: 'Net Sales', kind: 'money' },
+  taxAmount: { label: 'Total Tax', kind: 'money' },
+  discountAmount: { label: 'Order Discount', kind: 'money' },
+  expectedCash: { label: 'Cash Net Income', kind: 'money' },
+  ccBatchTotal: { label: 'Credit Sales', kind: 'money' },
+  cashTips: { label: 'Cash Tips', kind: 'money' },
+  ccTips: { label: 'Credit Tips', kind: 'money' },
+  ccTipsPos: { label: 'POS&Other', kind: 'money' },
+  ccTipsOnline: { label: 'Online Order', kind: 'money' },
+  onlineToGoTips: { label: 'Online + To Go Tips', kind: 'money' },
+  voidCount: { label: '# of Voided Orders', kind: 'int' },
+  voidAmount: { label: 'Voided Order Amount', kind: 'money' },
+  voidItemCount: { label: 'Number of Void', kind: 'int' },
+  voidItemAmount: { label: 'Total Void', kind: 'money' }
+};
+
+function parseJsonArraySafeV246_(raw) {
+  if (!raw) return [];
+  if (Array.isArray(raw)) return raw;
+  try {
+    var p = JSON.parse(String(raw));
+    return Array.isArray(p) ? p : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function parseJsonObjectSafeV246_(raw) {
+  if (!raw) return null;
+  if (typeof raw === 'object' && !Array.isArray(raw)) return raw;
+  try {
+    var p = JSON.parse(String(raw));
+    return (p && typeof p === 'object' && !Array.isArray(p)) ? p : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function formatAuditValueV246_(val, kind) {
+  var n = Number(val);
+  if (!isFinite(n)) return String(val == null ? '' : val);
+  return kind === 'int' ? String(Math.round(n)) : n.toFixed(2);
+}
+
+/**
+ * 伺服端獨立重算被修改的自動帶入欄位（無法由前端繞過或刪改）。
+ * 數值比對精度為小數點後兩位（Math.round(a * 100) !== Math.round(b * 100)）。
+ */
+function computeNightlyFieldEditsV246_(payload, parsed, session) {
+  var originals = (payload && payload.autoOriginals && typeof payload.autoOriginals === 'object') ? payload.autoOriginals : null;
+  if (!originals) return [];
+  var editorName = String((session && session.display_name) || '').trim();
+  var editorAcc = String((session && session.account_id) || '').trim();
+  var editorLabel = editorName || editorAcc || 'unknown';
+  var editedAtCt = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm') + ' CST';
+  var out = [];
+  var keyMap = {
+    netSales: 'netSales',
+    tax: 'taxAmount',
+    taxAmount: 'taxAmount',
+    discount: 'discountAmount',
+    discountAmount: 'discountAmount',
+    drawerCash: 'expectedCash',
+    expectedCash: 'expectedCash',
+    ccBatch: 'ccBatchTotal',
+    ccBatchTotal: 'ccBatchTotal',
+    cashTips: 'cashTips',
+    ccTips: 'ccTips',
+    ccTipsPos: 'ccTipsPos',
+    ccTipsOnline: 'ccTipsOnline',
+    onlineToGoTips: 'onlineToGoTips',
+    voidCount: 'voidCount',
+    voidAmount: 'voidAmount',
+    voidItemCount: 'voidItemCount',
+    voidItemAmount: 'voidItemAmount'
+  };
+  var seen = {};
+  for (var rawKey in originals) {
+    if (!Object.prototype.hasOwnProperty.call(originals, rawKey)) continue;
+    var pKey = keyMap[rawKey] || rawKey;
+    if (seen[pKey]) continue;
+    seen[pKey] = true;
+    var meta = NIGHTLY_FIELD_AUDIT_META_V246[pKey];
+    if (!meta) continue;
+    var origEntry = originals[rawKey];
+    var origVal = (origEntry && typeof origEntry === 'object') ? origEntry.value : origEntry;
+    if (origVal == null || origVal === '') continue;
+    var origNum = Number(origVal);
+    if (!isFinite(origNum)) continue;
+    var curVal = parsed ? parsed[pKey] : null;
+    if (curVal == null || curVal === '') continue;
+    var curNum = Number(curVal);
+    if (!isFinite(curNum)) continue;
+    var changed = (meta.kind === 'int')
+      ? (Math.round(origNum) !== Math.round(curNum))
+      : (Math.round(origNum * 100) !== Math.round(curNum * 100));
+    if (!changed) continue;
+    var label = (origEntry && typeof origEntry === 'object' && origEntry.label) ? String(origEntry.label) : meta.label;
+    out.push({
+      field_key: pKey,
+      field_label: label,
+      kind: meta.kind,
+      original_value: formatAuditValueV246_(origNum, meta.kind),
+      new_value: formatAuditValueV246_(curNum, meta.kind),
+      edited_by: editorLabel,
+      edited_by_account: editorAcc,
+      edited_at_ct: editedAtCt
+    });
+  }
+  return out;
+}
+
+function formatNightlyFieldEditNoteLineV246_(ed) {
+  var prefix = ed.kind === 'int' ? '' : '$';
+  return '【此欄位已被修改】' + ed.field_label + '：原值 ' + prefix + ed.original_value + ' → 新值 ' + prefix + ed.new_value + '（修改人：' + ed.edited_by + '｜' + ed.edited_at_ct + '）';
+}
+
+function batchOutResolveContextV246_(token, geo, requireOwner) {
+  var session = loadSession_(token);
+  if (!session) return { error: fail_('NO_SESSION') };
+  var denied = denyUnlessHomeItem_(session, 'closing');
+  if (denied) return { error: denied };
+  if (requireOwner) {
+    var rw = Number(session.role_weight || 0);
+    if (!isFinite(rw) || rw < 999) {
+      return { error: fail_('FORBIDDEN', '只有老闆（權重 999）可重設 Batch Out 狀態') };
+    }
+  }
+  var resolved = totalsResolveStore_(geo);
+  if (!resolved || resolved.ok === false) return { error: resolved || fail_('STORE_REQUIRED') };
+  var dated = totalsResolveDate_(geo);
+  if (!dated || dated.ok === false) return { error: dated || fail_('DATE_REQUIRED') };
+  return { session: session, gps: resolved.gps, ymd: dated.date, testMode: !!resolved.testMode };
+}
+
+function getBatchOutStatus(token, geo) {
+  v211CaptureArgs_(arguments);
+  try {
+    var ctx = batchOutResolveContextV246_(token, geo, false);
+    if (ctx.error) return ctx.error;
+    if (!ctx.gps || ctx.gps.status !== 'matched' || !ctx.gps.storeId) {
+      return { ok: true, status: 'no_store', storeId: '', storeName: '', date: ctx.ymd };
+    }
+    var r = dailyMacCall_('/pos/batch_out_status', {
+      store_code: ctx.gps.storeId,
+      business_date: ctx.ymd
+    });
+    if (!r || r.ok === false) {
+      return fail_('MAC_UNAVAILABLE', (r && r.error) || '無法讀取 Batch Out 狀態');
+    }
+    return {
+      ok: true,
+      status: String(r.status || 'pending'),
+      storeId: ctx.gps.storeId,
+      storeName: ctx.gps.storeName || ctx.gps.storeId,
+      date: ctx.ymd,
+      dataSource: String(r.data_source || 'db'),
+      confirmedBy: String(r.confirmed_by || ''),
+      confirmedAtCt: String(r.confirmed_at_ct || ''),
+      errorMessage: String(r.error_message || ''),
+      startedAtMs: r.started_at_ms || null,
+      fields: r.fields || null,
+      tipsBreakdown: r.tipsBreakdown || null,
+      batchReport: r.batchReport || null
+    };
+  } catch (err) {
+    Logger.log('getBatchOutStatus error: %s', errMsg_(err));
+    return fail_('SERVER_ERROR', errMsg_(err));
+  }
+}
+
+function confirmBatchOut(token, geo) {
+  v211CaptureArgs_(arguments);
+  try {
+    var ctx = batchOutResolveContextV246_(token, geo, false);
+    if (ctx.error) return ctx.error;
+    if (!ctx.gps || ctx.gps.status !== 'matched' || !ctx.gps.storeId) {
+      return fail_('NOT_AT_STORE', '請先定位或選擇門市後再確認 Batch Out');
+    }
+    var r = dailyMacCall_('/pos/batch_out_confirm', {
+      store_code: ctx.gps.storeId,
+      business_date: ctx.ymd,
+      confirmed_by: String(ctx.session.display_name || ctx.session.account_id || '').trim(),
+      confirmed_by_account: String(ctx.session.account_id || '').trim()
+    });
+    if (!r || r.ok === false) {
+      return fail_('MAC_UNAVAILABLE', (r && r.error) || '無法觸發 Batch Out 讀取');
+    }
+    return {
+      ok: true,
+      status: String(r.status || 'running'),
+      storeId: ctx.gps.storeId,
+      storeName: ctx.gps.storeName || ctx.gps.storeId,
+      date: ctx.ymd,
+      startedAtMs: r.started_at_ms || Date.now(),
+      confirmedBy: String(r.confirmed_by || ''),
+      confirmedAtCt: String(r.confirmed_at_ct || ''),
+      errorMessage: String(r.error_message || ''),
+      fields: r.fields || null,
+      tipsBreakdown: r.tipsBreakdown || null,
+      batchReport: r.batchReport || null
+    };
+  } catch (err) {
+    Logger.log('confirmBatchOut error: %s', errMsg_(err));
+    return fail_('SERVER_ERROR', errMsg_(err));
+  }
+}
+
+function resetBatchOutOwner(token, geo) {
+  v211CaptureArgs_(arguments);
+  try {
+    var ctx = batchOutResolveContextV246_(token, geo, true);
+    if (ctx.error) return ctx.error;
+    if (!ctx.gps || ctx.gps.status !== 'matched' || !ctx.gps.storeId) {
+      return fail_('STORE_REQUIRED', '請先選擇門市');
+    }
+    var r = dailyMacCall_('/pos/batch_out_reset', {
+      store_code: ctx.gps.storeId,
+      business_date: ctx.ymd,
+      reset_by: String(ctx.session.display_name || ctx.session.account_id || '').trim()
+    });
+    if (!r || r.ok === false) {
+      return fail_('MAC_UNAVAILABLE', (r && r.error) || '無法重設 Batch Out 狀態');
+    }
+    return { ok: true, status: 'pending', storeId: ctx.gps.storeId, date: ctx.ymd };
+  } catch (err) {
+    Logger.log('resetBatchOutOwner error: %s', errMsg_(err));
+    return fail_('SERVER_ERROR', errMsg_(err));
+  }
+}
+
+function logDriveFallbackV246(token, geo) {
+  v211CaptureArgs_(arguments);
+  try {
+    var ctx = batchOutResolveContextV246_(token, geo, false);
+    if (ctx.error) return ctx.error;
+    if (!ctx.gps || ctx.gps.status !== 'matched' || !ctx.gps.storeId) return { ok: true };
+    dailyMacCall_('/pos/batch_out_log_fallback', {
+      store_code: ctx.gps.storeId,
+      business_date: ctx.ymd,
+      triggered_by: String(ctx.session.display_name || ctx.session.account_id || '').trim()
+    });
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: errMsg_(err) };
+  }
 }
