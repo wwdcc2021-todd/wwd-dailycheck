@@ -2609,7 +2609,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v262 · 2026-12-28 01:13 CST</p>
+<p id="wwd-app-version">版本 v263 · 2026-12-28 11:39 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2659,7 +2659,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v262 · 2026-12-28 01:13 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v263 · 2026-12-28 11:39 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -43191,7 +43191,7 @@ document.addEventListener('change', function(e){
    unique cache-busting URL. Inactive on Apps Script, file: and about:. */
 (function(){
   'use strict';
-  var CURRENT_SIG = 'v259|2026-12-27|23:43';
+  var baselineSig = '';
   var GUARD_KEY = 'wwd_v256_reload_guard';
   var THROTTLE_MS = 15000;
   var GUARD_MS = 60000;
@@ -43289,15 +43289,45 @@ document.addEventListener('change', function(e){
     } catch (_) {}
   }
 
+  function pageVersion_(){
+    try {
+      var w = String(window.WWD_APP_VERSION || '').trim();
+      if (/^v\d+[a-z0-9_-]*$/i.test(w)) return w.toLowerCase();
+      var els = Array.prototype.slice.call(document.querySelectorAll('#wwd-app-version, #wwd-login-version, .wwd-ver-tag, footer'));
+      for (var i = 0; i < els.length; i++) {
+        var text = String(els[i].textContent || '');
+        var m = /版本\s+(v\d+[a-z0-9_-]*)/i.exec(text) || /(?:Version|Versión)\s+(v\d+[a-z0-9_-]*)/i.exec(text);
+        if (m) return m[1].toLowerCase();
+      }
+    } catch (_) {}
+    return '';
+  }
+
   function apply_(remote){
     try {
-      var sig = remote.sig;
-      if (sig === CURRENT_SIG) { pending = null; return; }
+      if (!remote) return;
+      var rVer = String(remote.version || '').trim();
+      var rSig = String(remote.sig || '').trim();
+      if (!rSig) return;
+      var pVer = pageVersion_();
+      // Case A: this tab's HTML differs from the live version (stale cache or a new deploy).
+      if (pVer && rVer && rVer !== pVer) {
+        // Reload below, respecting busy_() and the reload guard.
+      } else if (!baselineSig) {
+        // Case B: establish the live version.json baseline on the first check.
+        baselineSig = rSig;
+        pending = null;
+        return;
+      } else if (rSig === baselineSig) {
+        // Case C: unchanged build; keep the current page and session.
+        pending = null;
+        return;
+      }
       if (busy_()) { pending = remote; scheduleRetry_(); return; }
-      if (guarded_(sig)) { pending = null; return; }
+      if (guarded_(rSig)) { pending = null; return; }
       pending = null;
-      remember_(sig);
-      location.replace(bustUrl_(remote.version));
+      remember_(rSig);
+      location.replace(bustUrl_(rVer));
     } catch (_) {}
   }
 
