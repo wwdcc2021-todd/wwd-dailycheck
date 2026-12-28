@@ -146,10 +146,10 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v257';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
+var APP_VERSION = 'v258';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
    // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-27';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '18:50';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '22:07';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -9045,7 +9045,7 @@ function computeNightlyClosingFigures_(input) {
   var ccTipsPos = nightlyOcrNumberOrNull_(input.ccTipsPos);
   var ccTipsOnline = nightlyOcrNumberOrNull_(input.ccTipsOnline);
   var ccSplit = nightlyCreditTipsFromSplit_(ccTipsPos, ccTipsOnline);
-  // v180（Todd 2026-12-20 23:48 CST）：Credit Tips ＝ 報表 Total Tips，不再用 POS&Other＋Online Order 覆寫
+  // v258（Todd 2026-12-27）：Credit Tips ＝ 純信用卡小費，不含現金小費
   var cashTips2 = nightlyOcrNumberOrNull_(input.cashTips2);
   var onlineToGoTips = nightlyOcrNumberOrNull_(input.onlineToGoTips);   // v174：Online + To Go Tips（收銀手動填）
   var tipReady = (cashTips != null && ccTips != null);
@@ -13293,9 +13293,8 @@ function totalsFieldsFromMenusifuRow_(row) {
   f.cashTips = n_(row.tips_cash);
   f.ccTipsPos = n_(row.tips_pos_and_other);
   f.ccTipsOnline = n_(row.tips_online_order);
-  // v180：Credit Tips ＝ 報表 Total Tips；資料庫列若有總額欄位就用，沒有就維持 tips_credit_card（呼叫端再試著從 Drive PDF 讀 Total Tips）
+  // v258（Todd 2026-12-27）：Credit Tips 只用純信用卡小費 tips_credit_card；現金小費已在現場分掉。Total Tips 另外保留。
   f.totalTips = n_(row.total_tips != null ? row.total_tips : (row.tips_total != null ? row.tips_total : row.tips_total_amount));
-  if (f.totalTips != null) f.ccTips = f.totalTips;
   f.voidCount = n_(row.num_void);
   f.voidAmount = n_(row.total_void);
   f.voidItemCount = n_(row.num_void);
@@ -13342,11 +13341,15 @@ function analyzeTodayTotalsReport(token, geo) {
     var dbRowV162 = (reqOpts.fallback === 'drive') ? null : totalsMenusifuDbRow_(gps.storeId, ymd);   // v162：Postgres 優先；v246：備援按鈕直接走 Drive PDF
     if (dbRowV162) {
       var fdb = totalsFieldsFromMenusifuRow_(dbRowV162);
-        if (fdb.totalTips == null && dbRowV162.drive_file_id) {   // v180：資料庫沒有 Total Tips → 從同一份 Drive PDF 讀 Total Tips
+        if ((fdb.totalTips == null || fdb.ccTips == null) && dbRowV162.drive_file_id) {   // v258：資料庫缺欄位 → 從同一份 Drive PDF 讀純信用卡小費
           try {
             var pdfV180 = extractDrivePdfFromFile_(String(dbRowV162.drive_file_id));
-            if (pdfV180 && pdfV180.fields && pdfV180.fields.totalTips != null) { fdb.totalTips = pdfV180.fields.totalTips; fdb.ccTips = pdfV180.fields.totalTips; }
-          } catch (eV180) { Logger.log('v180 total tips pdf read: %s', errMsg_(eV180)); }
+            if (pdfV180 && pdfV180.fields) {
+              if (fdb.totalTips == null && pdfV180.fields.totalTips != null) fdb.totalTips = pdfV180.fields.totalTips;
+              if (fdb.ccTips == null && pdfV180.fields.ccTips != null) fdb.ccTips = pdfV180.fields.ccTips;
+              if (fdb.cashTips == null && pdfV180.fields.cashTips != null) fdb.cashTips = pdfV180.fields.cashTips;
+            }
+          } catch (eV180) { Logger.log('v258 credit tips pdf read: %s', errMsg_(eV180)); }
         }
       if (fdb.netSales != null && fdb.ccTips != null) {   // 主要欄位齊全才採用，否則退回 Drive PDF
         var sdet = findStore_(gps.storeId);
@@ -13507,7 +13510,7 @@ function submitNightlyClosing(token, payload) {
       if (editable[ek].error) return fail_('BAD_REQUEST', editable[ek].error);
       parsed[ek] = editable[ek].value;
     }
-    // v180（Todd 2026-12-20 23:48 CST）：Credit Tips ＝ 報表 Total Tips（前端送來的 ccTips，或 OCR 的 Total Tips），不再由 POS&Other＋Online Order 相加覆寫
+    // v258（Todd 2026-12-27）：Credit Tips ＝ 純信用卡小費（前端送來的 ccTips，或 OCR 的 Credit Card 小費），不含現金小費
     // v69：Cash Tips 2 只能手動填（不讀 PDF、不從 OCR 帶）、可空白；v174 起空白當 0 並計入小費合計
     var ct2Got = nightlyOptionalMoneyOrPending_(payload.cashTips2, 'Cash Tips 2');
     if (ct2Got.error) return fail_('BAD_REQUEST', ct2Got.error);
@@ -13825,7 +13828,7 @@ function nightlyDriveFileId_(v) {
 }
 
 function posOcrCacheKey_(fileId) {
-  return 'wwd_pos_ocr_' + String(fileId || '');
+  return 'wwd_pos_ocr_v258_' + String(fileId || '');   // v258：不沿用舊版以 Total Tips 當 Credit Tips 的快取
 }
 
 function emptyPosOcrFields_() {
@@ -15614,11 +15617,44 @@ function parseMenuSifuPosReport_(text) {
     }
   }
   nightlyApplyTipsSliceFallbacks_(fields, original);
-  // v180（Todd 2026-12-20 23:48 CST）：Credit Tips 直接讀報表的「Total Tips」那一行（不再是 POS&Other＋Online Order）。
-  // 讀不到 Total Tips 時維持原本解析到的 Credit Tips。
+  // v258（Todd 2026-12-27）：Credit Tips 直接讀 Total Tips 底下的「Credit Card」，不含現金小費。
   fields.totalTips = nightlyReportTotalTips_(map, original);
-  if (fields.totalTips != null) fields.ccTips = fields.totalTips;
+  var creditV258 = nightlyReportCreditCardTipsV258_(map, original);
+  if (creditV258 != null) fields.ccTips = creditV258;
   return fields;
+}
+
+/** v258：只取 Tips 區段內的 Credit Card；付款區與退款區的 Credit Card 不算。 */
+function nightlyReportCreditCardTipsV258_(map, lines) {
+  var v = nightlyMapGet_(map, ['Credit Tips', 'Credit Card Tips', '信用卡小費', 'Total Tips — Credit Card', 'Total Tips - Credit Card', 'Total Tips – Credit Card']);
+  var tips = nightlyTipsSectionLines_(lines || []);
+  var end = tips.length;
+  for (var i = 0; i < tips.length; i++) {
+    if (/charged\s*shared\s*tips|refund\s*(total|details)|breakdown\s*by/i.test(String(tips[i] || ''))) { end = i; break; }
+  }
+  tips = tips.slice(0, end);
+  var direct = null;
+  for (var j = 0; j < tips.length; j++) {
+    var line = String(tips[j] || '').replace(/\f/g, '').trim();
+    var m = line.match(/^credit\s*card(?:\s*tips)?\s*(?::\s*)?(.*)$/i);
+    if (!m) continue;
+    var rest = m[1].trim();
+    if (!rest && j + 1 < tips.length && nightlyLineIsValueOnly_(tips[j + 1])) {
+      if (!(j + 2 < tips.length && nightlyLineIsValueOnly_(tips[j + 2]))) rest = String(tips[j + 1]).trim();
+    }
+    if (rest && /^(?:\(?\s*[-−+]?\s*\$?\s*[-−+]?\s*[\d,.]+(?:\s+\d{2})?\s*\)?)$/.test(rest)) {
+      direct = nightlyExtractMoneyToken_(rest, true);
+      if (direct != null) break;
+    }
+  }
+  if (direct == null && tips.length) {
+    var sectionMap = nightlyExactLabelMap_(tips);
+    direct = nightlyMapGet_(sectionMap, ['Credit Card', 'Credit Card Tips']);
+  }
+  if (direct != null) v = direct;
+  if (v == null || v === '') return null;
+  var n = (typeof v === 'number') ? v : Number(String(v).replace(/[$,\s]/g, ''));
+  return isFinite(n) ? n : null;
 }
 
 /** v180：報表「Total Tips」總額（只認標籤剛好是 Total Tips 的那一行；Total Tips — Cash／Credit Card／POS&Other… 不算）。 */
