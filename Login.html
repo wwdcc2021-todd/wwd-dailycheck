@@ -2609,7 +2609,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v256 · 2026-12-27 14:31 CST</p>
+<p id="wwd-app-version">版本 v257 · 2026-12-27 18:50 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2659,7 +2659,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v256 · 2026-12-27 14:31 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v257 · 2026-12-27 18:50 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -42861,13 +42861,329 @@ document.addEventListener('change', function(e){
  overflow:hidden;overflow-wrap:anywhere;
 }
 </style>
+<style id="wwd-v257-drag-popup">
+/* v257: fullscreen chart 「明細視窗」 is draggable (incl. CSS-rotated portrait) and slightly more compact. */
+#wwd-an-landscape-modal-v230 .wwd-an230-modal-chart-wrap .wwd-an230-popover{
+ padding:8px 7px 5px;font-size:11px;line-height:1.3;
+}
+#wwd-an-landscape-modal-v230 .wwd-an230-modal-chart-wrap .wwd-an230-popover:has(.wwd-an241-tip){
+ width:min(318px,42%);max-width:calc(100% - 20px);
+}
+#wwd-an-landscape-modal-v230 .wwd-an230-modal-chart-wrap .wwd-an230-popover:not(:has(.wwd-an241-tip)){
+ max-width:290px;min-width:180px;
+}
+#wwd-an-landscape-modal-v230 .wwd-an230-stage:not(.is-rotated) .wwd-an230-modal-chart-wrap .wwd-an230-popover:has(.wwd-an241-tip){
+ width:min(344px,46%);
+}
+#wwd-an-landscape-modal-v230 .wwd-an230-stage:not(.is-rotated) .wwd-an230-popover .wwd-an241-tip th,
+#wwd-an-landscape-modal-v230 .wwd-an230-stage:not(.is-rotated) .wwd-an230-popover .wwd-an241-tip td{padding:3px 2px!important}
+#wwd-an-landscape-modal-v230 .wwd-an230-stage:not(.is-rotated) .wwd-an230-modal-chart-wrap .wwd-an230-popover{padding:9px 8px 6px}
+#wwd-an-landscape-modal-v230 .wwd-an230-stage.is-rotated .wwd-an230-modal-chart-wrap .wwd-an230-popover:not([hidden]){
+ width:min(318px,42%)!important;max-width:42%!important;padding:8px 6px 4px!important;
+}
+#wwd-an-landscape-modal-v230 .wwd-an230-popover .wwd-an241-tip-title{font-size:11px;margin-bottom:2px;gap:1px 6px}
+#wwd-an-landscape-modal-v230 .wwd-an230-popover .wwd-an241-tip table{font-size:10.5px;line-height:1.22}
+#wwd-an-landscape-modal-v230 .wwd-an230-popover .wwd-an241-tip th,
+#wwd-an-landscape-modal-v230 .wwd-an230-popover .wwd-an241-tip td{padding:2px 2px!important;white-space:nowrap;overflow-wrap:normal}
+#wwd-an-landscape-modal-v230 .wwd-an230-popover .wwd-an241-tip b{font-size:10.5px}
+#wwd-an-landscape-modal-v230 .wwd-an230-popover .wwd-an241-tip small{font-size:8.5px}
+#wwd-an-landscape-modal-v230 .wwd-an230-popover .wwd-an230-pop-hd{padding-bottom:2px;margin-bottom:3px;gap:6px}
+#wwd-an-landscape-modal-v230 .wwd-an230-popover .wwd-an230-pop-date{font-size:11.5px}
+#wwd-an-landscape-modal-v230 .wwd-an230-popover .wwd-an230-pop-row{padding:1px 0}
+#wwd-an-landscape-modal-v230 .wwd-an230-stage.is-rotated .wwd-an230-modal-gtip.wwd-v243-selected:not([hidden]){
+ width:min(318px,40%)!important;max-width:40%!important;padding:9px 36px 4px 6px!important;font-size:11px!important;
+}
+#wwd-an-landscape-modal-v230 .wwd-an230-popover,
+#wwd-an-landscape-modal-v230 .wwd-an230-modal-gtip.wwd-v243-selected{
+ touch-action:none!important;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;
+}
+#wwd-an-landscape-modal-v230 .wwd-v257-dragging{cursor:grabbing!important}
+#wwd-an-landscape-modal-v230 .wwd-an230-popover .wwd-v243-x,
+#wwd-an-landscape-modal-v230 .wwd-an230-modal-gtip .wwd-v243-x{cursor:pointer;touch-action:manipulation}
+#wwd-an-landscape-modal-v230 .wwd-an230-popover::before,
+#wwd-an-landscape-modal-v230 .wwd-an230-modal-gtip.wwd-v243-selected::before{
+ content:"";position:absolute;top:3px;left:50%;width:32px;height:4px;margin-left:-16px;border-radius:2px;
+ background:rgba(0,0,0,0.18);pointer-events:none;z-index:1;
+}
+/* A user-dragged position wins over the default corner placement (incl. rotated !important rules). */
+#wwd-an-landscape-modal-v230 .wwd-an230-modal-chart-wrap .wwd-an230-popover.wwd-v257-placed,
+#wwd-an-landscape-modal-v230 .wwd-an230-stage.is-rotated .wwd-an230-modal-chart-wrap .wwd-an230-popover.wwd-v257-placed:not([hidden]),
+#wwd-an-landscape-modal-v230 .wwd-an230-modal-gtip.wwd-v257-placed,
+#wwd-an-landscape-modal-v230 .wwd-an230-stage.is-rotated .wwd-an230-modal-gtip.wwd-v243-selected.wwd-v257-placed:not([hidden]){
+ left:var(--wwd257-left)!important;top:var(--wwd257-top)!important;right:auto!important;bottom:auto!important;
+}
+/* end v257 */
+</style>
+<script id="wwd-v257-drag-popup">
+/* v257: drag the fullscreen chart 「明細視窗」 (.wwd-an230-popover / floating .wwd-an230-modal-gtip)
+   anywhere inside its container. Screen deltas are mapped into the popup's offsetParent space through
+   the inverse of the cumulative CSS transform, so the CSS-rotated (rotate(90deg)) portrait stage moves
+   the popup in the same screen direction as the finger. Position is kept (in container fractions) while
+   switching hours/points and charts, re-clamped on resize, and reset when the fullscreen chart closes. */
+(function(){
+  var MODAL_ID = 'wwd-an-landscape-modal-v230';
+  var MARGIN = 6;
+  var SEL = '.wwd-an230-popover, .wwd-an230-modal-gtip';
+  var saved = { pop: null, gtip: null };
+  var drag = null;
+  var applying = false;
+  var modalWasOpen = false;
+  var scheduled = false;
+
+  function modal_(){ return document.getElementById(MODAL_ID); }
+  function isOpen_(m){ return !!m && !m.hidden && getComputedStyle(m).display !== 'none'; }
+  function kind_(el){ return el.classList.contains('wwd-an230-modal-gtip') ? 'gtip' : 'pop'; }
+  function visible_(el){
+    if (!el || el.hidden) return false;
+    var cs = getComputedStyle(el);
+    return cs.display !== 'none' && cs.visibility !== 'hidden' && el.offsetWidth > 0 && el.offsetHeight > 0;
+  }
+  function floating_(el){
+    if (!visible_(el)) return false;
+    var pos = getComputedStyle(el).position;
+    return pos === 'absolute' || pos === 'fixed';
+  }
+  function popupFrom_(t){
+    if (!t || !t.closest) return null;
+    var m = modal_();
+    if (!isOpen_(m)) return null;
+    var el = t.closest(SEL);
+    if (!el || !m.contains(el)) return null;
+    return floating_(el) ? el : null;
+  }
+  function isControl_(t){
+    return !!(t && t.closest && t.closest('button, a, input, select, textarea, [data-close], [data-v243-close]'));
+  }
+
+  // Cumulative transform matrix mapping offsetParent local coordinates to screen coordinates.
+  function cumulativeMatrix_(op){
+    var M = new DOMMatrix();
+    var node = op;
+    while (node && node.nodeType === 1) {
+      var cs = getComputedStyle(node);
+      var t = cs.transform;
+      if (t && t !== 'none') {
+        var tm = new DOMMatrix(t);
+        var org = (cs.transformOrigin || '0 0').split(' ');
+        var ox = parseFloat(org[0]) || 0, oy = parseFloat(org[1]) || 0;
+        if (ox || oy) tm = new DOMMatrix().translate(ox, oy).multiply(tm).translate(-ox, -oy);
+        M = tm.multiply(M);
+      }
+      var z = cs.zoom;
+      if (z && z !== 'normal' && parseFloat(z) && parseFloat(z) !== 1) {
+        var s = parseFloat(z);
+        M = new DOMMatrix().scale(s, s).multiply(M);
+      }
+      node = node.parentElement;
+    }
+    return M;
+  }
+  function screenToLocalDelta_(op, dx, dy){
+    try {
+      var inv = cumulativeMatrix_(op).inverse();
+      var a = inv.transformPoint(new DOMPoint(0, 0));
+      var b = inv.transformPoint(new DOMPoint(dx, dy));
+      var lx = b.x - a.x, ly = b.y - a.y;
+      if (isFinite(lx) && isFinite(ly)) return { x: lx, y: ly };
+    } catch (e) {}
+    return { x: dx, y: dy };
+  }
+  function bounds_(el){
+    var op = el.offsetParent || el.parentElement;
+    var W = op.clientWidth, H = op.clientHeight;
+    var w = el.offsetWidth, h = el.offsetHeight;
+    var minL = MARGIN, minT = MARGIN;
+    var maxL = Math.max(minL, W - w - MARGIN);
+    var maxT = Math.max(minT, H - h - MARGIN);
+    return { op: op, W: W, H: H, w: w, h: h, minL: minL, minT: minT, maxL: maxL, maxT: maxT };
+  }
+  function clamp_(v, lo, hi){ return Math.min(Math.max(v, lo), hi); }
+  function place_(el, left, top){
+    el.style.setProperty('--wwd257-left', Math.round(left * 10) / 10 + 'px');
+    el.style.setProperty('--wwd257-top', Math.round(top * 10) / 10 + 'px');
+    if (!el.classList.contains('wwd-v257-placed')) el.classList.add('wwd-v257-placed');
+  }
+  function remember_(el, left, top, b){
+    var rx = b.maxL > b.minL ? (left - b.minL) / (b.maxL - b.minL) : 0;
+    var ry = b.maxT > b.minT ? (top - b.minT) / (b.maxT - b.minT) : 0;
+    saved[kind_(el)] = { rx: clamp_(rx, 0, 1), ry: clamp_(ry, 0, 1) };
+  }
+  function clearPlacement_(el){
+    if (!el.classList.contains('wwd-v257-placed')) return;
+    el.classList.remove('wwd-v257-placed');
+    el.style.removeProperty('--wwd257-left');
+    el.style.removeProperty('--wwd257-top');
+  }
+  function applySaved_(){
+    if (applying) return;
+    applying = true;
+    try {
+      var m = modal_();
+      var open = isOpen_(m);
+      if (!open) {
+        if (modalWasOpen) { saved.pop = null; saved.gtip = null; }
+        modalWasOpen = false;
+        return;
+      }
+      modalWasOpen = true;
+      Array.prototype.forEach.call(m.querySelectorAll(SEL), function(el){
+        var s = saved[kind_(el)];
+        if (!s) { clearPlacement_(el); return; }
+        if (!floating_(el)) return;
+        if (drag && drag.el === el) return;
+        var b = bounds_(el);
+        var left = b.minL + s.rx * (b.maxL - b.minL);
+        var top = b.minT + s.ry * (b.maxT - b.minT);
+        place_(el, clamp_(left, b.minL, b.maxL), clamp_(top, b.minT, b.maxT));
+      });
+    } finally { applying = false; }
+  }
+  function schedule_(){
+    if (scheduled) return;
+    scheduled = true;
+    var run = function(){ scheduled = false; applySaved_(); };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run); else setTimeout(run, 0);
+  }
+
+  function point_(ev){
+    if (ev.touches && ev.touches.length) return ev.touches[0];
+    if (ev.changedTouches && ev.changedTouches.length) return ev.changedTouches[0];
+    return ev;
+  }
+  function start_(el, x, y, source, id){
+    var b = bounds_(el);
+    drag = { el: el, x: x, y: y, left: el.offsetLeft, top: el.offsetTop, source: source, id: id, moved: false, b: b };
+  }
+  function move_(x, y){
+    if (!drag) return;
+    var el = drag.el;
+    if (!el.isConnected) { end_(); return; }
+    var sdx = x - drag.x, sdy = y - drag.y;
+    if (!drag.moved && Math.abs(sdx) < 3 && Math.abs(sdy) < 3) return;
+    if (!drag.moved) { drag.moved = true; el.classList.add('wwd-v257-dragging'); }
+    var b = bounds_(el);
+    var d = screenToLocalDelta_(b.op, sdx, sdy);
+    var left = clamp_(drag.left + d.x, b.minL, b.maxL);
+    var top = clamp_(drag.top + d.y, b.minT, b.maxT);
+    applying = true;
+    try { place_(el, left, top); } finally { applying = false; }
+    remember_(el, left, top, b);
+  }
+  function end_(){
+    if (!drag) return;
+    var el = drag.el;
+    var moved = drag.moved;
+    drag = null;
+    el.classList.remove('wwd-v257-dragging');
+    if (moved) {
+      // Swallow the click generated by the end of a drag so nothing underneath reacts.
+      suppressClickUntil = Date.now() + 350;
+      applySaved_();
+    }
+  }
+  var suppressClickUntil = 0;
+
+  var hasPointer = typeof window.PointerEvent === 'function';
+
+  document.addEventListener('pointerdown', function(ev){
+    if (ev.isPrimary === false) return;
+    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    var el = popupFrom_(ev.target);
+    if (!el || isControl_(ev.target)) return;
+    if (drag) return;
+    start_(el, ev.clientX, ev.clientY, 'pointer', ev.pointerId);
+    try { if (el.setPointerCapture && ev.pointerId !== undefined) el.setPointerCapture(ev.pointerId); } catch (e) {}
+    ev.stopPropagation();
+  }, true);
+  document.addEventListener('pointermove', function(ev){
+    if (!drag || drag.source !== 'pointer') return;
+    if (drag.id !== undefined && ev.pointerId !== undefined && ev.pointerId !== drag.id) return;
+    move_(ev.clientX, ev.clientY);
+    if (drag && drag.moved) { if (ev.cancelable) ev.preventDefault(); ev.stopPropagation(); }
+  }, true);
+  function pointerEnd_(ev){
+    if (!drag || drag.source !== 'pointer') return;
+    if (drag.id !== undefined && ev.pointerId !== undefined && ev.pointerId !== drag.id) return;
+    var moved = drag.moved;
+    end_();
+    if (moved) ev.stopPropagation();
+  }
+  document.addEventListener('pointerup', pointerEnd_, true);
+  document.addEventListener('pointercancel', pointerEnd_, true);
+
+  document.addEventListener('touchstart', function(ev){
+    if (drag) { if (drag.source === 'pointer') return; return; }
+    if (hasPointer) return;   // pointer events drive the drag; touchmove still blocks scrolling below
+    if (!ev.touches || ev.touches.length !== 1) return;
+    var el = popupFrom_(ev.target);
+    if (!el || isControl_(ev.target)) return;
+    var t = ev.touches[0];
+    start_(el, t.clientX, t.clientY, 'touch', t.identifier);
+    ev.stopPropagation();
+  }, { capture: true, passive: true });
+  document.addEventListener('touchmove', function(ev){
+    if (!drag) return;
+    var el = popupFrom_(ev.target) || (ev.target && ev.target.closest && modal_() && modal_().contains(ev.target) ? drag.el : null);
+    if (!el) return;
+    if (ev.cancelable) ev.preventDefault();   // iOS Safari: never scroll/bounce while dragging the popup
+    ev.stopPropagation();
+    if (drag.source !== 'touch') return;
+    var t = point_(ev);
+    move_(t.clientX, t.clientY);
+  }, { capture: true, passive: false });
+  function touchEnd_(ev){
+    if (!drag || drag.source !== 'touch') return;
+    end_();
+  }
+  document.addEventListener('touchend', touchEnd_, true);
+  document.addEventListener('touchcancel', touchEnd_, true);
+
+  document.addEventListener('click', function(ev){
+    if (suppressClickUntil && Date.now() < suppressClickUntil) {
+      var m = modal_();
+      if (m && ev.target && m.contains(ev.target) && !isControl_(ev.target)) {
+        ev.stopPropagation();
+        ev.preventDefault();
+      }
+      suppressClickUntil = 0;
+    }
+  }, true);
+
+  // Close button inside the popup: reset nothing; just make sure no drag is pending.
+  document.addEventListener('pointerdown', function(ev){
+    if (isControl_(ev.target) && drag && !drag.moved) drag = null;
+  }, false);
+
+  var mo = new MutationObserver(function(){ if (!applying) schedule_(); });
+  function observe_(){
+    var m = modal_();
+    if (m && !m.__wwd257Observed) {
+      m.__wwd257Observed = true;
+      mo.observe(m, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+      mo.observe(m, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    schedule_();
+  }
+  var rootMo = new MutationObserver(function(){ observe_(); });
+  rootMo.observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('resize', schedule_);
+  window.addEventListener('orientationchange', schedule_);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observe_); else observe_();
+
+  window.WWD_V257_DRAG = {
+    saved: function(){ return JSON.parse(JSON.stringify(saved)); },
+    localDelta: function(el, dx, dy){ return screenToLocalDelta_(el.offsetParent || el.parentElement, dx, dy); },
+    reset: function(){ saved.pop = null; saved.gtip = null; applySaved_(); }
+  };
+})();
+</script>
 <script id="wwd-v256-auto-update">
 /* v256: standalone auto-update. GitHub Pages always sends Cache-Control: max-age=600, so the
    standalone page checks ./version.json and, when a different build is live, reloads through a
    unique cache-busting URL. Inactive on Apps Script, file: and about:. */
 (function(){
   'use strict';
-  var CURRENT_SIG = 'v256|2026-12-27|14:31';
+  var CURRENT_SIG = 'v257|2026-12-27|18:50';
   var GUARD_KEY = 'wwd_v256_reload_guard';
   var THROTTLE_MS = 15000;
   var GUARD_MS = 60000;
