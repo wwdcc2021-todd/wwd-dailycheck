@@ -2609,7 +2609,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v260 · 2026-12-28 00:26 CST</p>
+<p id="wwd-app-version">版本 v261 · 2026-12-28 00:37 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2659,7 +2659,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v260 · 2026-12-28 00:26 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v261 · 2026-12-28 00:37 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -5233,7 +5233,7 @@ function setView_(name){
   }
   var wwdNcWasOn_ = (name !== 'nightly-closing') && typeof wwdNcIsOnPage_ === 'function' && wwdNcIsOnPage_();   // v69：這次換頁是不是「離開 Totals Report 頁」
   if (name !== 'check' && wwdXlbActive_) wwdLeaveXlbStore_();
-  document.body.classList.remove('wwd-view-schedule','wwd-view-home','wwd-view-check','wwd-view-evening','wwd-view-placeholder','wwd-view-nightly-closing','wwd-view-audit','wwd-view-restaurant-audit','wwd-view-dashboard','wwd-view-server-tips','wwd-view-checkin','wwd-view-records','wwd-view-meeting','wwd-view-revenue');   /* v214 */
+  document.body.classList.remove('wwd-view-schedule','wwd-view-home','wwd-view-check','wwd-view-evening','wwd-view-placeholder','wwd-view-nightly-closing','wwd-view-audit','wwd-view-restaurant-audit','wwd-view-dashboard','wwd-view-server-tips','wwd-view-checkin','wwd-view-records','wwd-view-meeting','wwd-view-revenue','wwd-view-snapshot');   /* v214 */
   document.body.classList.add('wwd-view-' + name);
   if (typeof meetingPrefetchSync_ === 'function') meetingPrefetchSync_(name);
   if (typeof placeLangToggle_ === 'function') placeLangToggle_(name);
@@ -43345,7 +43345,7 @@ document.addEventListener('change', function(e){
 <style id="wwd-v259-snapshot-style">
 /* ---- v259-draft 今日總覽 / Restaurant Snapshot ---- */
 #wwd-home-screen .wwd-home-btn[data-home-item="restaurant_snapshot"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%231f4e79%22%2F%3E%3Cg%20transform%3D%22translate%284%204%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%228%22%20height%3D%228%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%222%22%20width%3D%228%22%20height%3D%228%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%2218%22%20height%3D%228%22%20rx%3D%221.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
-#wwd-snapshot-screen{background:#f3f6fa;min-height:100vh;box-sizing:border-box}
+#wwd-snapshot-screen{background:#f3f6fa;padding:calc(12px + var(--wwd-sat,0px)) 0 calc(28px + var(--wwd-sab,0px));box-sizing:border-box}
 #wwd-snapshot-screen .wwd-snap-wrap{max-width:860px;margin:0 auto;padding:12px 12px 32px;box-sizing:border-box}
 #wwd-snapshot-screen .wwd-snap-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
 #wwd-snapshot-screen .wwd-snap-head h1{margin:0;font-size:20px;line-height:1.25;color:#1f4e79}
@@ -43374,7 +43374,7 @@ document.addEventListener('change', function(e){
 #wwd-snapshot-screen .wwd-snap-msg{background:#fff4e5;color:#8a4b00;padding:10px;border-radius:8px;margin:0 0 12px;font-size:14px}
 /* ---- end v259-draft ---- */
 </style>
-<div id="wwd-snapshot-screen" class="wwd-screen" hidden>
+<div id="wwd-snapshot-screen" class="wwd-gate-screen" hidden>
   <div class="wwd-snap-wrap">
     <div class="wwd-snap-head">
       <div>
