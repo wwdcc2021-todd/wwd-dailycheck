@@ -2609,7 +2609,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v263 · 2026-12-28 11:39 CST</p>
+<p id="wwd-app-version">版本 v264 · 2026-12-28 12:03 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2659,7 +2659,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v263 · 2026-12-28 11:39 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v264 · 2026-12-28 12:03 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -5281,6 +5281,7 @@ function setView_(name){
   if (name !== 'dashboard' && typeof closeDashboardDetail_ === 'function') closeDashboardDetail_(true);
   if (name !== 'audit' && typeof leaveAuditVerdictModal_ === 'function') leaveAuditVerdictModal_();
   if (name === 'home') wwdV254ClearHomeFocus_();
+  if (typeof window.wwdSnapViewChangedV264_ === 'function') window.wwdSnapViewChangedV264_(name);
 }
 
 /* v56：小籠包夜間頁的店別（Todd 12/5）：每個帳號都可自選 Plano 1505 或 Lewisville 2505；不鎖定（不受 GPS／帳號限制）、不預選。
@@ -8025,6 +8026,8 @@ function ensureStoreSelection(){
 }
 
 function showHome(){
+  if (typeof window.wwdSnapClearV264_ === 'function') window.wwdSnapClearV264_();
+  else window.wwdSnapReturnV264_ = '';
   if (typeof dcTestValidateAtLoad_ === 'function') dcTestValidateAtLoad_(true);   // v68：載入時沒問成（例如離線）→ 登入後再問一次
   ensureStoreSelection();
   paintHome();
@@ -14400,6 +14403,13 @@ function restaurantAuditSyncControls_(){
   if (typeSel && typeSel.value !== restaurantAuditCollection_()) typeSel.value = restaurantAuditCollection_();
   var per = document.getElementById('wwd-ra-period-select');
   if (per) {
+    var custom264 = per.querySelector('option[value="day"]');
+    if (wwdRaFilter_.mode === 'day' && wwdRaFilter_.date) {
+      if (!custom264) { custom264 = document.createElement('option'); custom264.value = 'day'; custom264.setAttribute('data-i18n-skip', ''); per.appendChild(custom264); }
+      custom264.textContent = wwdRaFilter_.date;
+    } else if (custom264) {
+      per.removeChild(custom264);
+    }
     var current = raSelectedYmIsCurrent_();
     var opts = per.querySelectorAll('option');
     for (var i = 0; i < opts.length; i++) {
@@ -14425,6 +14435,7 @@ function restaurantAuditPickYm_(ym){
   var m = Number(p[1]) || Number(today.slice(5, 7));
   wwdRaFilter_.year = y;
   wwdRaFilter_.month = m;
+  if (wwdRaFilter_.mode === 'day') { wwdRaFilter_.mode = 'month'; wwdRaFilter_.date = ''; }   // v264
   if (!raSelectedYmIsCurrent_() && (wwdRaFilter_.mode === 'today' || wwdRaFilter_.mode === 'week')) wwdRaFilter_.mode = 'month';
   restaurantAuditSyncControls_();
 }
@@ -14436,6 +14447,8 @@ function restaurantAuditPeriod_(){
 function restaurantAuditResolvedRange_(){
   var today = chicagoTodayYmd_();
   var mode = wwdRaFilter_.mode;
+  if (mode === 'day' && /^\d{4}-\d{2}-\d{2}$/.test(wwdRaFilter_.date || '')) return { period: 'day', start: wwdRaFilter_.date, end: wwdRaFilter_.date };   // v264
+
   if ((mode === 'today' || mode === 'week') && raSelectedYmIsCurrent_()) {
     if (mode === 'today') return { period: mode, start: today, end: today };
     var mon = mondayOfYmd_(today);
@@ -14639,9 +14652,11 @@ function setRestaurantAuditCollection_(kind){
 }
 
 function showRestaurantAudit(opt){
+  if (typeof window.wwdSnapNormalOpenV264_ === 'function') window.wwdSnapNormalOpenV264_();
   if (!canOpenHomeItem_('restaurant_audit')) { showHome(); return; }
   bindRestaurantAuditFilters_();
   restoreRestaurantAuditFilters_();
+  if (typeof window.wwdSnapApplyV264_ === 'function') window.wwdSnapApplyV264_('restaurant-audit', 'legacy');
   setRestaurantAuditCollection_(restaurantAuditCollection_());
   closeRestaurantAuditDetail_(true);
   setView_('restaurant-audit');
@@ -23206,6 +23221,7 @@ function wwdCiLoadRoster_(done){
 }
 
 function showCheckin_(tab){
+  if (typeof window.wwdSnapNormalOpenV264_ === 'function') window.wwdSnapNormalOpenV264_();
   if (typeof wwdV237Sync_ === 'function') wwdV237Sync_();
   if (!canOpenHomeItem_('checkin')) { showHome(); return; }
   bindCheckinScreen_();
@@ -23234,6 +23250,16 @@ function showCheckin_(tab){
   wwdCiFillPeriods_();
   wwdCiFillEmployees_();
   wwdCiFillEmpStores_();
+  var deep264 = typeof window.wwdSnapApplyV264_ === 'function' && window.wwdSnapApplyV264_('checkin', 'open');
+  if (deep264) {
+    setView_('checkin');
+    if (!document.getElementById('wwd-checkin-screen').hidden) {
+      window.wwdSnapApplyV264_('checkin', 'open');
+      wwdCiShowTab_('attlog');   // v264：attlog 會以今日總覽的門市與日期呼叫 wwdV121Load_()
+    }
+    if (!(wwdV187ManualBlockedNow_() && wwdV121Allowed_())) wwdCiLoadRoster_(function(){ if (!document.getElementById('wwd-ci-hours').hidden && !wwdCiHours_) wwdCiQuery_(); });
+    return;
+  }
   wwdCiShowTab_(tab);
   setView_('checkin');
   if (!(wwdV187ManualBlockedNow_() && wwdV121Allowed_())) wwdCiLoadRoster_(function(){ if (!document.getElementById('wwd-ci-hours').hidden && !wwdCiHours_) wwdCiQuery_(); });   // v186：唯讀帳號不讀補刷卡名單
@@ -28388,6 +28414,7 @@ function wwdV160Enter_(){
   wwdV160BuildTabbar_();
   wwdV160Tab_ = 'overview';
   wwdV160ResetOverview_();
+  if (typeof window.wwdSnapApplyV264_ === 'function') window.wwdSnapApplyV264_('restaurant-audit', 'overview');
   wwdV160SyncTabbar_();
   wwdV160LoadOverview_();
 }
@@ -33431,6 +33458,7 @@ function rev214Bind_(){
   });
 }
 function showRevenueV214_(){
+  if (typeof window.wwdSnapNormalOpenV264_ === 'function') window.wwdSnapNormalOpenV264_();
   if (!rev214Allowed_()) { showHome(); return; }
   rev214Bind_();
   setView_('revenue');
@@ -33439,7 +33467,8 @@ function showRevenueV214_(){
   var inp = document.getElementById('wwd-rev-date');
   if (inp) inp.max = REV214.today;
   REV214.snap = '';
-  rev214Load_(REV214.today);
+  if (typeof window.wwdSnapApplyV264_ === 'function' && window.wwdSnapApplyV264_('revenue', 'open')) rev214Load_(REV214.date);   // v264
+  else rev214Load_(REV214.today);
   rev214StartPoll_();   // v214
 }
 (function(){
@@ -39481,7 +39510,7 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
       ATT.wasShown = true;
       ATT.view = 'day';
       var dt0 = document.getElementById('wwd-v121-date');
-      if (dt0 && dt0.value && dt0.value !== todayCT_()) { dt0.value = todayCT_(); try { dt0.dispatchEvent(new Event('change', { bubbles: true })); } catch (eD) {} }
+      if (dt0 && dt0.value && dt0.value !== todayCT_() && window.wwdSnapReturnV264_ !== 'checkin') { dt0.value = todayCT_(); try { dt0.dispatchEvent(new Event('change', { bubbles: true })); } catch (eD) {} }
     }
     applyView_();
     var ds = dayStoreValue_();
@@ -43402,6 +43431,16 @@ document.addEventListener('change', function(e){
 #wwd-snapshot-screen .wwd-snap-kv .v.bad{color:#c5221f}
 #wwd-snapshot-screen .wwd-snap-detail{margin:6px 0 0;font-size:12.5px;color:#486581;line-height:1.5}
 #wwd-snapshot-screen .wwd-snap-msg{background:#fff4e5;color:#8a4b00;padding:10px;border-radius:8px;margin:0 0 12px;font-size:14px}
+/* ---- v264 今日總覽詳細資料連結 ---- */
+#wwd-snapshot-screen .wwd-snap-sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;min-height:36px;border-radius:8px}
+#wwd-snapshot-screen .wwd-snap-sec-head h2{margin:0;flex:1 1 auto;min-width:0;display:block;line-height:1.3}
+#wwd-snapshot-screen .wwd-rs264-tappable{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#wwd-snapshot-screen .wwd-rs264-tappable:hover{background:rgba(31,78,121,.045)}
+#wwd-snapshot-screen .wwd-rs264-tappable:active{background:rgba(31,78,121,.10)}
+#wwd-snapshot-screen a.wwd-rs264-link,#wwd-snapshot-screen a.wwd-rs264-link:hover,#wwd-snapshot-screen a.wwd-rs264-link:active,#wwd-snapshot-screen a.wwd-rs264-link:visited{flex:0 0 auto;margin-left:auto;padding:4px 0;border:0;background:transparent;box-shadow:none;color:#007aff;font-size:14px;font-weight:400;line-height:1.3;text-decoration:none;white-space:nowrap;cursor:pointer}
+#wwd-snapshot-screen a.wwd-rs264-link:focus-visible{outline:2px solid #007aff;outline-offset:2px;border-radius:3px}
+#wwd-revenue-screen .wwd-rs264-revenue-note{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:14px;color:#334e68}
+#wwd-revenue-screen .wwd-rs264-revenue-note a{color:#007aff;text-decoration:none}
 /* ---- end v259-draft ---- */
 </style>
 <div id="wwd-snapshot-screen" class="wwd-gate-screen" hidden>
@@ -43471,6 +43510,348 @@ document.addEventListener('change', function(e){
     box.innerHTML = html;
   }
 
+  // ===================== v264：今日總覽五段 → 詳細資料 =====================
+  Object.defineProperty(SNAP259, 'storeFilter', {
+    get: function(){ return SNAP259.filter; },
+    set: function(v){ SNAP259.filter = v || 'all'; },
+    enumerable: true
+  });
+  window.wwdSnapReturnV264_ = '';
+  var pending264 = null;
+  var savedScroll264 = null;
+  var backLabels264 = [];
+  var ROUTES264 = {
+    1: { view: 'checkin', key: 'checkin', perm: 'checkin', screen: 'wwd-checkin-screen' },
+    2: { view: 'restaurant-audit', key: 'restaurant_audit', perm: 'restaurant_audit', screen: 'wwd-restaurant-audit-screen', collection: 'pre_open' },
+    3: { view: 'revenue', key: 'pos_live_sales', perm: 'pos_live_sales', screen: 'wwd-revenue-screen' },
+    4: { view: 'checkin', key: 'checkin', perm: 'checkin', screen: 'wwd-checkin-screen' },
+    5: { view: 'restaurant-audit', key: 'restaurant_audit', perm: 'restaurant_audit', screen: 'wwd-restaurant-audit-screen', collection: 'all' }
+  };
+  function el264_(id){ return document.getElementById(id); }
+  function tr264_(zh, en, es){ return typeof wwdT === 'function' ? wwdT(zh, en, es) : zh; }
+  function normStore264_(v){
+    var s = String(v || 'all').trim().toLowerCase();
+    if (s === 'plano_1505') return 'plano';
+    if (s === 'lewisville_2505') return 'lewisville';
+    if (s === 'fortworth_3840' || s === 'fort_worth') return 'fortworth';
+    return s;
+  }
+  function allowed264_(route){
+    try {
+      if (!route || typeof canOpenHomeItem_ !== 'function') return false;
+      if (route.view === 'revenue') {
+        if (typeof rev214Allowed_ !== 'function' || !rev214Allowed_()) return false;
+      } else if (!canOpenHomeItem_(route.perm)) return false;
+      if (route.view === 'checkin' && (typeof wwdV121Allowed_ !== 'function' || !wwdV121Allowed_())) return false;
+      if (typeof wwdV211ItemBlocked_ === 'function' && wwdV211ItemBlocked_(route.perm)) return false;
+      if (route.collection && route.collection !== 'all') {
+        var types = typeof wwdV161SessionTypes_ === 'function' ? wwdV161SessionTypes_() : [];
+        if (!types.some(function(t){ return t.id === route.collection; })) return false;
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+  function header264_(n, title){
+    var route = ROUTES264[n];
+    if (!allowed264_(route)) return '<div class="wwd-snap-sec"><div class="wwd-snap-sec-head"><h2>' + esc_(title) + '</h2></div>';
+    return '<div class="wwd-snap-sec"><div class="wwd-snap-sec-head wwd-rs264-tappable" data-rs264-section="' + n + '"><h2>' + esc_(title) + '</h2>' +
+      '<a href="#" class="wwd-rs264-link" id="wwd-rs264-link-' + n + '" data-i18n-zh="詳細資料 ›" data-i18n-en="Details ›" data-i18n-es="Detalles ›">' +
+      esc_(tr264_('詳細資料 ›', 'Details ›', 'Detalles ›')) + '</a></div>';
+  }
+  function hasOption264_(sel, value){
+    if (!sel || !sel.options) return false;
+    return Array.prototype.some.call(sel.options, function(o){ return o.value === value && !o.disabled; });
+  }
+  function setStore264_(id, store){
+    var sel = el264_(id);
+    if (!sel) throw new Error(tr264_('找不到門市篩選', 'Store filter not found', 'No se encontró el filtro de sucursal'));
+    if (sel.disabled) {
+      if (sel.value === store) return;
+      throw new Error(tr264_('無法切換到所選門市', 'Cannot switch to the selected store', 'No se puede cambiar a la sucursal seleccionada'));
+    }
+    if (!hasOption264_(sel, store)) throw new Error(tr264_('此頁面無法顯示所選門市', 'The selected store is not available on this page', 'La sucursal seleccionada no está disponible en esta página'));
+    sel.value = store;
+  }
+  function revenueCode264_(store){
+    if (store === 'all') return 'all';
+    var known = ({ plano: 'plano_1505', lewisville: 'lewisville_2505', fortworth: 'fortworth_3840' })[store];
+    if (known) return known;
+    var stores = SNAP259.data && Array.isArray(SNAP259.data.stores) ? SNAP259.data.stores : [];
+    for (var i = 0; i < stores.length; i++) {
+      if (normStore264_(stores[i].store_id) === store && stores[i].store_code) return String(stores[i].store_code);
+    }
+    return ({ plano: 'plano_1505', lewisville: 'lewisville_2505', fortworth: 'fortworth_3840' })[store] || store;
+  }
+  function clearRevenue264_(){
+    var scr = el264_('wwd-revenue-screen');
+    if (scr) scr.removeAttribute('data-rs264-store');
+    var note = el264_('wwd-rs264-revenue-note');
+    if (note && note.parentNode) note.parentNode.removeChild(note);
+    var style = el264_('wwd-rs264-revenue-style');
+    if (style && style.parentNode) style.parentNode.removeChild(style);
+  }
+  function restoreBackLabels264_(){
+    backLabels264.forEach(function(x){
+      ['data-i18n-zh', 'data-i18n-en', 'data-i18n-es'].forEach(function(a){
+        if (x.attrs[a] === null) x.el.removeAttribute(a); else x.el.setAttribute(a, x.attrs[a]);
+      });
+      x.el.textContent = x.attrs['data-i18n-zh'] !== null ? tr264_(x.attrs['data-i18n-zh'], x.attrs['data-i18n-en'], x.attrs['data-i18n-es']) : x.text;
+    });
+    backLabels264 = [];
+  }
+  function clearReturn264_(){
+    window.wwdSnapReturnV264_ = '';
+    restoreBackLabels264_();
+    clearRevenue264_();
+  }
+  function markBack264_(route){
+    var scr = el264_(route.screen);
+    var back = scr && scr.querySelector('.wwd-btn-back');
+    if (!back) return;
+    var attrs = {};
+    ['data-i18n-zh', 'data-i18n-en', 'data-i18n-es'].forEach(function(a){ attrs[a] = back.getAttribute(a); });
+    backLabels264.push({ el: back, attrs: attrs, text: back.textContent });
+    back.setAttribute('data-i18n-zh', '今日總覽');
+    back.setAttribute('data-i18n-en', 'Snapshot');
+    back.setAttribute('data-i18n-es', 'Resumen');
+    back.textContent = tr264_('今日總覽', 'Snapshot', 'Resumen');
+  }
+  function applyAttendance264_(p){
+    wwdV153SetupSelect_();
+    setStore264_('wwd-v121-store', p.store);
+    var dt = el264_('wwd-v121-date');
+    if (!dt) throw new Error('Attendance date input not found');
+    dt.value = p.date;
+    if (typeof wwdV153Open_ !== 'undefined' && wwdV153Open_ && wwdV153Open_.stores) {
+      var ids = p.store === 'all' ? STORES.map(function(st){ return st.id; }) : [p.store];
+      ids.forEach(function(id){ wwdV153Open_.stores[id] = true; });
+    }
+  }
+  function applyAudit264_(p, phase){
+    if (phase === 'legacy') {
+      setStore264_('wwd-restaurant-audit-store', p.store);
+      wwdRaFilter_.year = Number(p.date.slice(0, 4));
+      wwdRaFilter_.month = Number(p.date.slice(5, 7));
+      wwdRaFilter_.date = p.date;
+      wwdRaFilter_.mode = p.date === chicagoTodayYmd_() ? 'today' : 'day';
+      setRestaurantAuditCollection_(p.collection);
+      wwdRaStatusFilter_.bot = 'all';
+      wwdRaStatusFilter_.human = 'all';
+      restaurantAuditSyncControls_();
+      return;
+    }
+    var bound = typeof wwdV160Bound_ === 'function' ? wwdV160Bound_() : '';
+    if (bound && p.store !== bound) throw new Error(tr264_('無法切換到所選門市', 'Cannot switch to the selected store', 'No se puede cambiar a la sucursal seleccionada'));
+    wwdV160Ov_.store = p.store;
+    wwdV160Ov_.type = p.collection;
+    wwdV160Ov_.period = 'day';
+    wwdV160Ov_.date = p.date;
+    wwdV160Ov_.weekAnchor = p.date;
+    wwdV160Ov_.month = p.date.slice(0, 7);
+    var ids = p.store === 'all' ? STORES.map(function(st){ return st.id; }) : [p.store];
+    wwdV160OvOpen_ = {};
+    ids.forEach(function(id){ wwdV160OvOpen_[id] = true; });
+    if (typeof wwdV205Bot_ !== 'undefined') {
+      wwdV205Bot_.store = p.store;
+      wwdV205Bot_.type = p.collection;
+      wwdV205Bot_.period = 'day';
+      wwdV205Bot_.date = p.date;
+      wwdV205Bot_.weekAnchor = p.date;
+      wwdV205Bot_.month = p.date.slice(0, 7);
+      wwdV205Inited_ = false;
+      wwdV205Data_ = {};
+      wwdV205State_ = 'idle';
+    }
+    wwdV160Tab_ = 'overview';
+    wwdV160SyncTabbar_();
+  }
+  function applyRevenue264_(p){
+    REV215.mode = 'day';
+    Array.prototype.forEach.call(document.querySelectorAll('#wwd-rev-mode [data-rev-mode]'), function(b){
+      b.setAttribute('aria-selected', b.getAttribute('data-rev-mode') === 'day' ? 'true' : 'false');
+    });
+    var dt = el264_('wwd-rev-date');
+    if (dt) dt.value = p.date;
+    REV214.date = p.date;
+    var month = p.date.slice(0, 7);
+    REV215.month = month;
+    if (REV215.months.indexOf(month) < 0) { REV215.months.push(month); REV215.months.sort().reverse(); }
+    rev215FillMonths_();
+    var code = revenueCode264_(p.store);
+    REV215.anStore = code;
+    var an = el264_('wwd-an-store-select');
+    if (an && !an.disabled && hasOption264_(an, code)) an.value = code;
+    if (window.WWD_AN226_) {
+      window.WWD_AN226_.store = code;
+      window.WWD_AN226_.mode = 'day';
+      window.WWD_AN226_.date = p.date;
+      window.WWD_AN226_.month = month;
+    }
+    clearRevenue264_();
+    if (p.store !== 'all') {
+      var scr = el264_('wwd-revenue-screen');
+      scr.setAttribute('data-rs264-store', p.store);
+      var codes = [code, p.store].filter(function(c, i, a){ return /^[a-zA-Z0-9_-]+$/.test(c) && a.indexOf(c) === i; });
+      var style = document.createElement('style');
+      style.id = 'wwd-rs264-revenue-style';
+      style.textContent = '#wwd-revenue-screen[data-rs264-store] #wwd-rev-list > .wwd-rev-card' +
+        codes.map(function(c){ return ':not([data-store-code="' + c + '"])'; }).join('') + '{display:none!important}';
+      document.head.appendChild(style);
+      var note = document.createElement('div');
+      note.id = 'wwd-rs264-revenue-note';
+      note.className = 'wwd-rs264-revenue-note';
+      var label = document.createElement('span');
+      var found = SNAP259.data && Array.isArray(SNAP259.data.stores) ? SNAP259.data.stores.filter(function(st){ return normStore264_(st.store_id) === p.store; })[0] : null;
+      label.textContent = tr264_('門市：', 'Store: ', 'Sucursal: ') + (found ? found.store_name : p.store);
+      var all = document.createElement('a');
+      all.href = '#';
+      all.textContent = tr264_('顯示全部門市', 'Show all stores', 'Mostrar todas las sucursales');
+      all.addEventListener('click', function(ev){ ev.preventDefault(); clearRevenue264_(); });
+      note.appendChild(label);
+      note.appendChild(all);
+      var list = el264_('wwd-rev-list');
+      if (list && list.parentNode) list.parentNode.insertBefore(note, list);
+      REV214.open = {};
+      REV214.open[code] = true;
+    }
+  }
+  // Called by the existing openers before their initial data request.
+  window.wwdSnapApplyV264_ = function(view, phase){
+    if (!pending264 || pending264.view !== view) return false;
+    if (view === 'checkin') applyAttendance264_(pending264);
+    else if (view === 'restaurant-audit') applyAudit264_(pending264, phase);
+    else if (view === 'revenue') applyRevenue264_(pending264);
+    return true;
+  };
+  window.wwdSnapClearV264_ = clearReturn264_;
+  window.wwdSnapViewChangedV264_ = function(name){
+    if (name === 'home' || name === 'login') { clearReturn264_(); return; }
+    if (!pending264 && window.wwdSnapReturnV264_) {
+      var current = null;
+      Object.keys(ROUTES264).forEach(function(k){ if (ROUTES264[k].key === window.wwdSnapReturnV264_) current = ROUTES264[k]; });
+      if (!current || current.view !== name) clearReturn264_();
+    }
+  };
+  window.wwdSnapNormalOpenV264_ = function(){
+    if (!pending264) clearReturn264_();
+  };
+
+  function wwdSnapOpenDetailV264_(n){
+    var route = ROUTES264[String(n)];
+    if (!snapAllowed_() || !allowed264_(route)) {
+      setMsg_(tr264_('沒有權限開啟此頁面', 'You do not have permission to open this page', 'No tiene permiso para abrir esta página'));
+      return false;
+    }
+    var p = {
+      view: route.view,
+      store: normStore264_(SNAP259.storeFilter),
+      date: SNAP259.date || todayCst_(),
+      collection: route.collection || ''
+    };
+    try {
+      // Validate the destination filter before leaving the snapshot.
+      if (route.view === 'checkin') {
+        wwdV153SetupSelect_();
+        var a = el264_('wwd-v121-store');
+        if (!a || (a.disabled ? a.value !== p.store : !hasOption264_(a, p.store))) throw new Error(tr264_('此頁面無法顯示所選門市', 'The selected store is not available on this page', 'La sucursal seleccionada no está disponible en esta página'));
+      } else if (route.view === 'restaurant-audit') {
+        var b = el264_('wwd-restaurant-audit-store');
+        var bound = typeof wwdV160Bound_ === 'function' ? wwdV160Bound_() : '';
+        if (!b || (b.disabled ? b.value !== p.store : !hasOption264_(b, p.store)) || (bound && bound !== p.store)) throw new Error(tr264_('此頁面無法顯示所選門市', 'The selected store is not available on this page', 'La sucursal seleccionada no está disponible en esta página'));
+      }
+    } catch (e) { setMsg_(e.message); return false; }
+
+    var snap = el264_('wwd-snapshot-screen');
+    savedScroll264 = { x: window.scrollX || 0, y: window.scrollY || 0, top: snap ? snap.scrollTop : 0 };
+    clearReturn264_();
+    pending264 = p;
+    try {
+      if (route.view === 'checkin') {
+        showCheckin_('attlog');
+      } else if (route.view === 'restaurant-audit') {
+        showRestaurantAudit();
+      } else if (route.view === 'revenue') {
+        showRevenueV214_();
+      }
+      var target = el264_(route.screen);
+      if (!target || target.hidden) { clearReturn264_(); return false; }
+      window.wwdSnapReturnV264_ = route.key;
+      if (route.view === 'checkin') {
+        if (window.WWD_ATT233_ && typeof window.WWD_ATT233_.setView === 'function') window.WWD_ATT233_.setView('day');
+      } else if (route.view === 'revenue') {
+        rev215SetTab_('overview');
+      }
+      if (route.view === 'checkin' && (el264_('wwd-v121-store').value !== p.store || el264_('wwd-v121-date').value !== p.date)) throw new Error(tr264_('無法套用所選門市或日期', 'Unable to apply the selected store or date', 'No se pudo aplicar la sucursal o fecha seleccionada'));
+      if (route.view === 'restaurant-audit' && (wwdV160Ov_.store !== p.store || wwdV160Ov_.date !== p.date || wwdV160Ov_.type !== p.collection)) throw new Error(tr264_('無法套用所選門市或日期', 'Unable to apply the selected store or date', 'No se pudo aplicar la sucursal o fecha seleccionada'));
+      markBack264_(route);
+      try { window.scrollTo(0, 0); } catch (e) {}
+      return true;
+    } catch (e) {
+      clearReturn264_();
+      if (snapAllowed_()) {
+        setView_('snapshot');
+        setMsg_((e && e.message) || tr264_('無法開啟詳細資料', 'Unable to open details', 'No se pueden abrir los detalles'));
+      }
+      return false;
+    } finally {
+      pending264 = null;
+    }
+  }
+  function return264_(){
+    clearReturn264_();
+    var scroll = savedScroll264;
+    savedScroll264 = null;
+    showSnapshotV259_();
+    if (scroll) {
+      var restore = function(){
+        var snap = el264_('wwd-snapshot-screen');
+        if (!snap || snap.hidden) return;
+        try { window.scrollTo(scroll.x, scroll.y); } catch (e) {}
+        snap.scrollTop = scroll.top;
+      };
+      restore();
+      savedScroll264 = scroll;
+    }
+  }
+  function bindDetails264_(){
+    var body = el264_('wwd-rs259-body');
+    if (body && !body.dataset.wwdBound264) {
+      body.dataset.wwdBound264 = '1';
+      body.addEventListener('click', function(ev){
+        var h = ev.target && ev.target.closest ? ev.target.closest('[data-rs264-section]') : null;
+        if (!h || !body.contains(h)) return;
+        ev.preventDefault();
+        wwdSnapOpenDetailV264_(h.getAttribute('data-rs264-section'));
+      });
+    }
+    if (!document.documentElement.dataset.wwdBound264) {
+      document.documentElement.dataset.wwdBound264 = '1';
+      document.addEventListener('click', function(ev){
+        var t = ev.target;
+        if (!t || !t.closest) return;
+        var homeItem = t.closest('#wwd-home-screen [data-home-item]');
+        if (homeItem) { clearReturn264_(); return; }
+        var back = t.closest('.wwd-btn-back');
+        if (!back || !window.wwdSnapReturnV264_) return;
+        var keys = Object.keys(ROUTES264);
+        for (var i = 0; i < keys.length; i++) {
+          var route = ROUTES264[keys[i]];
+          if (window.wwdSnapReturnV264_ !== route.key) continue;
+          var scr = el264_(route.screen);
+          if (scr && !scr.hidden && scr.contains(back)) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            ev.stopImmediatePropagation();
+            return264_();
+            return;
+          }
+        }
+      }, true);
+    }
+  }
+  window.wwdSnapOpenDetailV264_ = wwdSnapOpenDetailV264_;
+  // ===================== end v264 =====================
+
   function render_(data){
     var body = document.getElementById('wwd-rs259-body');
     var stamp = document.getElementById('wwd-rs259-stamp');
@@ -43482,7 +43863,7 @@ document.addEventListener('change', function(e){
     if (!stores.length) { body.innerHTML = '<div class="wwd-snap-sec">目前沒有可顯示的營業門市資料。</div>'; return; }
 
     // 1. 員工出勤狀況
-    var s1 = '<div class="wwd-snap-sec"><h2>1. 員工出勤狀況</h2>';
+    var s1 = header264_(1, '1. 員工出勤狀況');
     stores.forEach(function(s){
       var a = s.attendance || {};
       var corr = a.correction_count || 0;
@@ -43500,7 +43881,7 @@ document.addEventListener('change', function(e){
     s1 += '</div>';
 
     // 2. 開店前檢查即時狀態
-    var s2 = '<div class="wwd-snap-sec"><h2>2. 開店前檢查即時狀態</h2>';
+    var s2 = header264_(2, '2. 開店前檢查即時狀態');
     stores.forEach(function(s){
       var p = s.pre_open;
       s2 += '<div class="wwd-snap-row"><div class="wwd-snap-row-hdr"><span class="wwd-snap-store">' + esc_(s.store_name) + '</span>' +
@@ -43524,7 +43905,7 @@ document.addEventListener('change', function(e){
     s2 += '</div>';
 
     // 3. 即時營運狀況
-    var s3 = '<div class="wwd-snap-sec"><h2>3. 即時營運狀況</h2>';
+    var s3 = header264_(3, '3. 即時營運狀況');
     stores.forEach(function(s){
       var o = s.live_ops;
       s3 += '<div class="wwd-snap-row"><div class="wwd-snap-row-hdr"><span class="wwd-snap-store">' + esc_(s.store_name) + '</span>' +
@@ -43547,7 +43928,7 @@ document.addEventListener('change', function(e){
     s3 += '</div>';
 
     // 4. 員工離場打卡狀況
-    var s4 = '<div class="wwd-snap-sec"><h2>4. 員工離場打卡狀況</h2>';
+    var s4 = header264_(4, '4. 員工離場打卡狀況');
     stores.forEach(function(s){
       var co = s.clock_out || {};
       var still = co.still_on_shift || 0;
@@ -43566,7 +43947,7 @@ document.addEventListener('change', function(e){
     s4 += '</div>';
 
     // 5. 晚上結帳與夜間稽核狀況
-    var s5 = '<div class="wwd-snap-sec"><h2>5. 晚上結帳與夜間稽核狀況</h2>';
+    var s5 = header264_(5, '5. 晚上結帳與夜間稽核狀況');
     stores.forEach(function(s){
       var cn = s.closing_and_night || {};
       var cf = cn.closing_form;
@@ -43609,6 +43990,15 @@ document.addEventListener('change', function(e){
       setMsg_('');
       SNAP259.data = res;
       render_(res);
+      if (savedScroll264 && !window.wwdSnapReturnV264_) {
+        var restored = savedScroll264;
+        savedScroll264 = null;
+        var snapEl = document.getElementById('wwd-snapshot-screen');
+        if (snapEl && !snapEl.hidden) {
+          try { window.scrollTo(restored.x, restored.y); } catch (e) {}
+          snapEl.scrollTop = restored.top;
+        }
+      }
     };
     var fail = function(err){
       SNAP259.inFlight = false;
@@ -43630,6 +44020,7 @@ document.addEventListener('change', function(e){
   }
 
   function bind_(){
+    bindDetails264_();
     var btn = document.getElementById('wwd-btn-snapshot');
     if (btn && !btn.dataset.wwdBound259) { btn.dataset.wwdBound259 = '1'; btn.addEventListener('click', showSnapshotV259_); }
     var back = document.getElementById('wwd-rs259-back');
