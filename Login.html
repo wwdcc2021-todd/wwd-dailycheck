@@ -2609,7 +2609,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v258 · 2026-12-27 22:07 CST</p>
+<p id="wwd-app-version">版本 v259 · 2026-12-27 23:43 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2659,7 +2659,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v258 · 2026-12-27 22:07 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v259 · 2026-12-27 23:43 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2702,6 +2702,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
       <button type="button" class="wwd-home-btn" id="wwd-btn-dashboard" data-home-item="dashboard" hidden data-i18n-en="Aggregated results" data-i18n-es="Resultados agregados">集合結果</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-schedule" data-home-item="shift_scheduling" hidden data-i18n-en="Shift scheduling" data-i18n-es="Programación de turnos">排班系統</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-revenue" data-home-item="pos_live_sales" hidden data-i18n-en="Restaurant revenue" data-i18n-es="Ingresos del restaurante">餐館營收資訊</button>
+      <button type="button" class="wwd-home-btn" id="wwd-btn-snapshot" data-home-item="restaurant_snapshot" hidden data-i18n-en="Restaurant Snapshot" data-i18n-es="Resumen del Restaurante">今日總覽</button>
     </div>
     <div class="wwd-home-meta">
       <button type="button" class="pbtn" id="wwd-btn-logout" data-i18n-en="Log out" data-i18n-es="Cerrar sesión">登出</button>
@@ -5266,6 +5267,8 @@ function setView_(name){
   if (scheduleScreen) scheduleScreen.hidden = name !== 'schedule';   // v170
   var revenueScreen = document.getElementById('wwd-revenue-screen');
   if (revenueScreen) revenueScreen.hidden = name !== 'revenue';   // v214
+  var snapshotScreen = document.getElementById('wwd-snapshot-screen');
+  if (snapshotScreen) snapshotScreen.hidden = name !== 'snapshot';   // v259-draft
   if (name !== 'revenue' && typeof rev214StopPoll_ === 'function') rev214StopPoll_();   // v214：離開頁面 → 停止自動更新
   if (wwdNcWasOn_ && typeof wwdNcResetPageOnLeave_ === 'function') wwdNcResetPageOnLeave_();   // v69：離開 → 整頁重設
   if (typeof nightlyWaitSync_ === 'function') nightlyWaitSync_();   // v68：離開 Totals Report 頁 → 停止等報表
@@ -32637,6 +32640,7 @@ var WWD_V208_ITEM_TO_CODE_ = {
   closing: '002-9', server_tips: '002-10', audit_results: '002-11',
   checkin: '002-12', dashboard: '002-13', shift_scheduling: '002-17',
   pos_live_sales: '002-21',   // v214
+  restaurant_snapshot: '002-22',   // v259-draft
   xlb_dept_night: '002-18',
   restaurant_checks_group: '002-19', closing_tips_group: '002-20'
 };
@@ -43187,7 +43191,7 @@ document.addEventListener('change', function(e){
    unique cache-busting URL. Inactive on Apps Script, file: and about:. */
 (function(){
   'use strict';
-  var CURRENT_SIG = 'v258|2026-12-27|22:07';
+  var CURRENT_SIG = 'v259|2026-12-27|23:43';
   var GUARD_KEY = 'wwd_v256_reload_guard';
   var THROTTLE_MS = 15000;
   var GUARD_MS = 60000;
@@ -43337,6 +43341,289 @@ document.addEventListener('change', function(e){
   } catch (_) {}
 })();
 </script>
+
+<style id="wwd-v259-snapshot-style">
+/* ---- v259-draft 今日總覽 / Restaurant Snapshot ---- */
+#wwd-home-screen .wwd-home-btn[data-home-item="restaurant_snapshot"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%231f4e79%22%2F%3E%3Cg%20transform%3D%22translate%284%204%29%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%228%22%20height%3D%228%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%222%22%20width%3D%228%22%20height%3D%228%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%2218%22%20height%3D%228%22%20rx%3D%221.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+#wwd-snapshot-screen{background:#f3f6fa;min-height:100vh;box-sizing:border-box}
+#wwd-snapshot-screen .wwd-snap-wrap{max-width:860px;margin:0 auto;padding:12px 12px 32px;box-sizing:border-box}
+#wwd-snapshot-screen .wwd-snap-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+#wwd-snapshot-screen .wwd-snap-head h1{margin:0;font-size:20px;line-height:1.25;color:#1f4e79}
+#wwd-snapshot-screen .wwd-snap-sub{font-size:12.5px;color:#52606d;margin:2px 0 0}
+#wwd-snapshot-screen .wwd-snap-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fff;border:1px solid #d5dee8;border-radius:12px;padding:10px;margin:0 0 12px}
+#wwd-snapshot-screen .wwd-snap-bar input[type=date]{font:inherit;font-size:15px;padding:5px 8px;border:1px solid #9bb6ce;border-radius:8px;background:#fff}
+#wwd-snapshot-screen .wwd-snap-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+#wwd-snapshot-screen .wwd-snap-chip{border:1px solid #b8c7d9;background:#fff;color:#1f4e79;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer}
+#wwd-snapshot-screen .wwd-snap-chip.is-active{background:#1f4e79;color:#fff;border-color:#1f4e79}
+#wwd-snapshot-screen .wwd-snap-sec{background:#fff;border:1px solid #d5dee8;border-radius:12px;padding:12px;margin:0 0 12px}
+#wwd-snapshot-screen .wwd-snap-sec h2{margin:0 0 8px;font-size:16px;color:#1f4e79;display:flex;align-items:center;justify-content:space-between}
+#wwd-snapshot-screen .wwd-snap-row{border-top:1px solid #e6edf5;padding:10px 0}
+#wwd-snapshot-screen .wwd-snap-row:first-of-type{border-top:0;padding-top:4px}
+#wwd-snapshot-screen .wwd-snap-row-hdr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:0 0 6px}
+#wwd-snapshot-screen .wwd-snap-store{font-weight:700;font-size:15px;color:#102a43}
+#wwd-snapshot-screen .wwd-snap-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700}
+#wwd-snapshot-screen .wwd-snap-badge.ok{background:#e6f4ea;color:#137333}
+#wwd-snapshot-screen .wwd-snap-badge.warn{background:#fef7e0;color:#b06000}
+#wwd-snapshot-screen .wwd-snap-badge.bad{background:#fce8e6;color:#c5221f}
+#wwd-snapshot-screen .wwd-snap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:6px;font-size:13px;color:#334e68}
+#wwd-snapshot-screen .wwd-snap-kv{background:#f8fafc;border-radius:8px;padding:6px 8px}
+#wwd-snapshot-screen .wwd-snap-kv .k{display:block;font-size:11.5px;color:#627d98}
+#wwd-snapshot-screen .wwd-snap-kv .v{display:block;font-size:14px;font-weight:700;color:#102a43;margin-top:2px}
+#wwd-snapshot-screen .wwd-snap-kv .v.bad{color:#c5221f}
+#wwd-snapshot-screen .wwd-snap-detail{margin:6px 0 0;font-size:12.5px;color:#486581;line-height:1.5}
+#wwd-snapshot-screen .wwd-snap-msg{background:#fff4e5;color:#8a4b00;padding:10px;border-radius:8px;margin:0 0 12px;font-size:14px}
+/* ---- end v259-draft ---- */
+</style>
+<div id="wwd-snapshot-screen" class="wwd-screen" hidden>
+  <div class="wwd-snap-wrap">
+    <div class="wwd-snap-head">
+      <div>
+        <h1>今日總覽 · Restaurant Snapshot</h1>
+        <p class="wwd-snap-sub">餐廳快照（條列式自動適應營業門市｜權限：老闆 999）</p>
+      </div>
+      <button type="button" class="pbtn" id="wwd-snap-back">返回主頁</button>
+    </div>
+    <div class="wwd-snap-bar">
+      <label>日期 <input type="date" id="wwd-snap-date"></label>
+      <button type="button" class="pbtn" id="wwd-snap-refresh">重新整理</button>
+      <span id="wwd-snap-stamp" style="font-size:12.5px;color:#52606d"></span>
+    </div>
+    <div id="wwd-snap-chips" class="wwd-snap-chips"></div>
+    <div id="wwd-snap-msg" class="wwd-snap-msg" hidden></div>
+    <div id="wwd-snap-body"></div>
+  </div>
+</div>
+<script id="wwd-v259-snapshot-script">
+// ===================== v259-draft：今日總覽 / Restaurant Snapshot（002-22，權重 999）=====================
+(function(){
+  'use strict';
+  var SNAP259 = { date: '', filter: 'all', data: null, inFlight: false };
+
+  function snapAllowed_(){
+    if (Array.isArray(wwdPermAllowed_)) return wwdPermAllowed_.indexOf('restaurant_snapshot') >= 0;
+    return typeof canOpenHomeItem_ === 'function' && canOpenHomeItem_('restaurant_snapshot');
+  }
+  function esc_(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function money_(v){
+    if (v === null || v === undefined || !isFinite(Number(v))) return '待補';
+    var n = Number(v), neg = n < 0;
+    return (neg ? '-$' : '$') + Math.abs(n).toFixed(2).replace(/B(?=(d{3})+(?!d))/g, ',');
+  }
+  function numStr_(v, suffix){
+    if (v === null || v === undefined || v === '') return '待補';
+    return String(v) + (suffix || '');
+  }
+  function todayCst_(){
+    try {
+      var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var o = {}; p.forEach(function(x){ o[x.type] = x.value; });
+      return o.year + '-' + o.month + '-' + o.day;
+    } catch (e) { return new Date(Date.now() - 6 * 3600000).toISOString().slice(0, 10); }
+  }
+  function kv_(k, v, isBad){
+    return '<div class="wwd-snap-kv"><span class="k">' + esc_(k) + '</span><span class="v' + (isBad ? ' bad' : '') + '">' + esc_(v) + '</span></div>';
+  }
+  function badge_(text, cls){ return '<span class="wwd-snap-badge ' + cls + '">' + esc_(text) + '</span>'; }
+  function setMsg_(txt){
+    var el = document.getElementById('wwd-snap-msg');
+    if (!el) return;
+    if (!txt) { el.hidden = true; el.textContent = ''; }
+    else { el.hidden = false; el.textContent = txt; }
+  }
+
+  function renderChips_(stores){
+    var box = document.getElementById('wwd-snap-chips');
+    if (!box) return;
+    var html = '<button type="button" class="wwd-snap-chip' + (SNAP259.filter === 'all' ? ' is-active' : '') + '" data-snap-store="all">全部營業門市 (' + stores.length + ')</button>';
+    stores.forEach(function(s){
+      html += '<button type="button" class="wwd-snap-chip' + (SNAP259.filter === s.store_id ? ' is-active' : '') + '" data-snap-store="' + esc_(s.store_id) + '">' + esc_(s.store_name) + '</button>';
+    });
+    box.innerHTML = html;
+  }
+
+  function render_(data){
+    var body = document.getElementById('wwd-snap-body');
+    var stamp = document.getElementById('wwd-snap-stamp');
+    if (!body) return;
+    if (stamp) stamp.textContent = data && data.generated_at_ct ? ('更新：' + data.generated_at_ct) : '';
+    var allStores = (data && Array.isArray(data.stores)) ? data.stores : [];
+    renderChips_(allStores);
+    var stores = SNAP259.filter === 'all' ? allStores : allStores.filter(function(s){ return s.store_id === SNAP259.filter; });
+    if (!stores.length) { body.innerHTML = '<div class="wwd-snap-sec">目前沒有可顯示的營業門市資料。</div>'; return; }
+
+    // 1. 員工出勤狀況
+    var s1 = '<div class="wwd-snap-sec"><h2>1. 員工出勤狀況</h2>';
+    stores.forEach(function(s){
+      var a = s.attendance || {};
+      var corr = a.correction_count || 0;
+      s1 += '<div class="wwd-snap-row"><div class="wwd-snap-row-hdr"><span class="wwd-snap-store">' + esc_(s.store_name) + '</span>' +
+        badge_(corr > 0 ? (corr + ' 人補登') : '全數 App 正常', corr > 0 ? 'warn' : 'ok') + '</div>' +
+        '<div class="wwd-snap-grid">' +
+        kv_('在職名單', numStr_(a.active_roster, ' 人')) +
+        kv_('今日上班人數', numStr_(a.clocked_in, ' 人')) +
+        kv_('總打卡筆數', numStr_(a.total_punches, ' 筆')) +
+        kv_('補登／修正', corr + ' 人', corr > 0) +
+        kv_('遲到人數', a.late_count == null ? '待補' : (a.late_count + ' 人')) +
+        kv_('最早打卡', a.first_in || '待補') +
+        '</div></div>';
+    });
+    s1 += '</div>';
+
+    // 2. 開店前檢查即時狀態
+    var s2 = '<div class="wwd-snap-sec"><h2>2. 開店前檢查即時狀態</h2>';
+    stores.forEach(function(s){
+      var p = s.pre_open;
+      s2 += '<div class="wwd-snap-row"><div class="wwd-snap-row-hdr"><span class="wwd-snap-store">' + esc_(s.store_name) + '</span>' +
+        (p ? badge_(p.overall_result || '待補', p.overall_result === 'OK' ? 'ok' : 'bad') : badge_('待補', 'warn')) + '</div>';
+      if (!p) {
+        s2 += '<div class="wwd-snap-detail">今日尚無開店前檢查紀錄（待補）。</div>';
+      } else {
+        s2 += '<div class="wwd-snap-grid">' +
+          kv_('送出時間', p.submitted_at || '待補') +
+          kv_('檢查人', p.inspector || '待補') +
+          kv_('整體評分', p.overall_score != null ? (p.overall_score.toFixed(2) + ' / 10') : '待補', p.overall_result !== 'OK') +
+          kv_('照片通過', p.pass_count + ' / ' + p.photo_total) +
+          kv_('照片失敗', p.fail_count + ' 張', p.fail_count > 0) +
+          '</div>';
+        if (p.fail_items && p.fail_items.length) {
+          s2 += '<div class="wwd-snap-detail">異常摘要：' + esc_(p.fail_items.join(' ｜ ')) + '</div>';
+        }
+      }
+      s2 += '</div>';
+    });
+    s2 += '</div>';
+
+    // 3. 即時營運狀況
+    var s3 = '<div class="wwd-snap-sec"><h2>3. 即時營運狀況</h2>';
+    stores.forEach(function(s){
+      var o = s.live_ops;
+      s3 += '<div class="wwd-snap-row"><div class="wwd-snap-row-hdr"><span class="wwd-snap-store">' + esc_(s.store_name) + '</span>' +
+        (o ? badge_('更新 ' + (o.updated_at_ct || '').slice(11, 19), 'ok') : badge_('待補', 'warn')) + '</div>';
+      if (!o) {
+        s3 += '<div class="wwd-snap-detail">今日尚無 POS 即時營收資料（待補）。</div>';
+      } else {
+        s3 += '<div class="wwd-snap-grid">' +
+          kv_('淨銷售 Net Sales', money_(o.net_sales)) +
+          kv_('訂單數 / 來客數', numStr_(o.num_orders) + ' 單 / ' + numStr_(o.num_guests) + ' 人') +
+          kv_('內用 Dine-in', money_(o.dine_in_sales)) +
+          kv_('外帶 To-Go', money_(o.togo_sales)) +
+          kv_('線上自取 Pickup', money_(o.pickup_sales)) +
+          kv_('外送 Delivery', money_(o.delivery_amount)) +
+          kv_('小費 Tips', money_(o.tips)) +
+          '</div>';
+      }
+      s3 += '</div>';
+    });
+    s3 += '</div>';
+
+    // 4. 員工離場打卡狀況
+    var s4 = '<div class="wwd-snap-sec"><h2>4. 員工離場打卡狀況</h2>';
+    stores.forEach(function(s){
+      var co = s.clock_out || {};
+      var still = co.still_on_shift || 0;
+      s4 += '<div class="wwd-snap-row"><div class="wwd-snap-row-hdr"><span class="wwd-snap-store">' + esc_(s.store_name) + '</span>' +
+        badge_(still > 0 ? (still + ' 人未打下班卡') : '全員已離場', still > 0 ? 'bad' : 'ok') + '</div>' +
+        '<div class="wwd-snap-grid">' +
+        kv_('已打卡下班', numStr_(co.clocked_out, ' 人')) +
+        kv_('仍在班／未打卡', still + ' 人', still > 0) +
+        kv_('最晚下班時間', co.last_out || '待補') +
+        '</div>';
+      if (co.missing_list && co.missing_list.length) {
+        s4 += '<div class="wwd-snap-detail">未打下班卡名單：' + esc_(co.missing_list.map(function(x){ return x.name + '(' + x.eid + ')'; }).join('、')) + '</div>';
+      }
+      s4 += '</div>';
+    });
+    s4 += '</div>';
+
+    // 5. 晚上結帳與夜間稽核狀況
+    var s5 = '<div class="wwd-snap-sec"><h2>5. 晚上結帳與夜間稽核狀況</h2>';
+    stores.forEach(function(s){
+      var cn = s.closing_and_night || {};
+      var cf = cn.closing_form;
+      var ca = cn.cash_audit || { total: 0, counts: {}, anomalies: [] };
+      var badCnt = (ca.counts.fail || 0) + (ca.counts.missing || 0) + (ca.counts.review || 0);
+      var hy = cn.hygiene || {};
+      s5 += '<div class="wwd-snap-row"><div class="wwd-snap-row-hdr"><span class="wwd-snap-store">' + esc_(s.store_name) + '</span>' +
+        badge_(badCnt > 0 ? ('結帳異常 ' + badCnt + ' 項') : (ca.total ? '結帳全數符合' : '結帳待補'), badCnt > 0 ? 'bad' : (ca.total ? 'ok' : 'warn')) + '</div>' +
+        '<div class="wwd-snap-grid">' +
+        kv_('結帳淨銷售', cf ? money_(cf.net_sales) : '待補') +
+        kv_('信用卡小費', cf ? money_(cf.credit_tips) : '待補') +
+        kv_('分潤總和', cf ? money_(cf.tip_split_total) : '待補') +
+        kv_('結帳稽核', ca.total ? ((ca.counts.pass || 0) + '符 / ' + (ca.counts.fail || 0) + '不符 / ' + (ca.counts.missing || 0) + '待補') : '待補', badCnt > 0) +
+        kv_('關店前檢查', hy.preclose ? (hy.preclose.overall_result + ' (' + hy.preclose.fail_count + '敗)') : '待補', !!(hy.preclose && hy.preclose.fail_count > 0)) +
+        kv_('小籠包夜檢', hy.xlb ? (hy.xlb.overall_result + ' (' + hy.xlb.pass_count + '/' + (hy.xlb.pass_count + hy.xlb.fail_count) + ')') : '待補', !!(hy.xlb && hy.xlb.fail_count > 0)) +
+        kv_('內廚房夜檢', hy.kitchen ? (hy.kitchen.overall_result + ' (' + hy.kitchen.fail_count + '不符)') : '待補', !!(hy.kitchen && hy.kitchen.fail_count > 0)) +
+        kv_('內廚房(其他)', hy.kitchen_other ? (hy.kitchen_other.overall_result + ' (' + hy.kitchen_other.fail_count + '不符)') : '待補', !!(hy.kitchen_other && hy.kitchen_other.fail_count > 0)) +
+        '</div>';
+      if (ca.anomalies && ca.anomalies.length) {
+        s5 += '<div class="wwd-snap-detail">異常明細：' + esc_(ca.anomalies.map(function(a){ return a.item + '（' + a.result + (a.diff ? '，差 ' + a.diff : '') + '）'; }).join(' ｜ ')) + '</div>';
+      }
+      s5 += '</div>';
+    });
+    s5 += '</div>';
+
+    body.innerHTML = s1 + s2 + s3 + s4 + s5;
+  }
+
+  function load_(dateStr){
+    if (SNAP259.inFlight) return;
+    SNAP259.inFlight = true;
+    SNAP259.date = dateStr || todayCst_();
+    var inp = document.getElementById('wwd-snap-date');
+    if (inp) inp.value = SNAP259.date;
+    setMsg_('載入今日總覽資料中…');
+    var tok = (typeof getToken_ === 'function') ? getToken_() : '';
+    var done = function(res){
+      SNAP259.inFlight = false;
+      if (!res || res.ok === false) { setMsg_((res && (res.message || res.error)) || '讀取今日總覽失敗'); return; }
+      setMsg_('');
+      SNAP259.data = res;
+      render_(res);
+    };
+    var fail = function(err){
+      SNAP259.inFlight = false;
+      setMsg_((err && err.message) || '讀取今日總覽失敗');
+    };
+    if (typeof callServer_ === 'function') {
+      callServer_('getRestaurantSnapshot', [tok, SNAP259.date], done, fail);
+    } else if (window.google && google.script && google.script.run) {
+      google.script.run.withSuccessHandler(done).withFailureHandler(fail).getRestaurantSnapshot(tok, SNAP259.date);
+    } else {
+      fail({ message: '找不到伺服器呼叫介面' });
+    }
+  }
+
+  function showSnapshotV259_(){
+    if (!snapAllowed_()) { if (typeof showHome === 'function') showHome(); return; }
+    if (typeof setView_ === 'function') setView_('snapshot');
+    load_(SNAP259.date || todayCst_());
+  }
+
+  function bind_(){
+    var btn = document.getElementById('wwd-btn-snapshot');
+    if (btn && !btn.dataset.wwdBound259) { btn.dataset.wwdBound259 = '1'; btn.addEventListener('click', showSnapshotV259_); }
+    var back = document.getElementById('wwd-snap-back');
+    if (back && !back.dataset.wwdBound259) { back.dataset.wwdBound259 = '1'; back.addEventListener('click', function(){ if (typeof showHome === 'function') showHome(); }); }
+    var ref = document.getElementById('wwd-snap-refresh');
+    if (ref && !ref.dataset.wwdBound259) { ref.dataset.wwdBound259 = '1'; ref.addEventListener('click', function(){ load_(SNAP259.date); }); }
+    var dt = document.getElementById('wwd-snap-date');
+    if (dt && !dt.dataset.wwdBound259) { dt.dataset.wwdBound259 = '1'; dt.addEventListener('change', function(ev){ load_(ev.target.value); }); }
+    var chips = document.getElementById('wwd-snap-chips');
+    if (chips && !chips.dataset.wwdBound259) {
+      chips.dataset.wwdBound259 = '1';
+      chips.addEventListener('click', function(ev){
+        var b = ev.target && ev.target.closest ? ev.target.closest('[data-snap-store]') : null;
+        if (!b) return;
+        SNAP259.filter = b.getAttribute('data-snap-store') || 'all';
+        if (SNAP259.data) render_(SNAP259.data);
+      });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind_); else bind_();
+  window.showSnapshotV259_ = showSnapshotV259_;
+})();
+</script>
+
 </body>
 </html>
 
