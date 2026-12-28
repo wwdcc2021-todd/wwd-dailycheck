@@ -2609,7 +2609,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v259 · 2026-12-27 23:43 CST</p>
+<p id="wwd-app-version">版本 v260 · 2026-12-28 00:26 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2659,7 +2659,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v259 · 2026-12-27 23:43 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v260 · 2026-12-28 00:26 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -43407,7 +43407,7 @@ document.addEventListener('change', function(e){
   function money_(v){
     if (v === null || v === undefined || !isFinite(Number(v))) return '待補';
     var n = Number(v), neg = n < 0;
-    return (neg ? '-$' : '$') + Math.abs(n).toFixed(2).replace(/B(?=(d{3})+(?!d))/g, ',');
+    return (neg ? '-$' : '$') + Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
   function numStr_(v, suffix){
     if (v === null || v === undefined || v === '') return '待補';
@@ -43572,7 +43572,7 @@ document.addEventListener('change', function(e){
     var inp = document.getElementById('wwd-snap-date');
     if (inp) inp.value = SNAP259.date;
     setMsg_('載入今日總覽資料中…');
-    var tok = (typeof getToken_ === 'function') ? getToken_() : '';
+    var tok = (typeof wwdToken === 'string' && wwdToken) ? wwdToken : '';
     var done = function(res){
       SNAP259.inFlight = false;
       if (!res || res.ok === false) { setMsg_((res && (res.message || res.error)) || '讀取今日總覽失敗'); return; }
@@ -43584,8 +43584,8 @@ document.addEventListener('change', function(e){
       SNAP259.inFlight = false;
       setMsg_((err && err.message) || '讀取今日總覽失敗');
     };
-    if (typeof callServer_ === 'function') {
-      callServer_('getRestaurantSnapshot', [tok, SNAP259.date], done, fail);
+    if (typeof runServer_ === 'function') {
+      runServer_('getRestaurantSnapshot', [tok, SNAP259.date], done, fail);
     } else if (window.google && google.script && google.script.run) {
       google.script.run.withSuccessHandler(done).withFailureHandler(fail).getRestaurantSnapshot(tok, SNAP259.date);
     } else {
