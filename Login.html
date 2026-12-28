@@ -2609,7 +2609,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v261 · 2026-12-28 00:37 CST</p>
+<p id="wwd-app-version">版本 v262 · 2026-12-28 01:13 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2659,7 +2659,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v261 · 2026-12-28 00:37 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v262 · 2026-12-28 01:13 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -43381,16 +43381,16 @@ document.addEventListener('change', function(e){
         <h1>今日總覽 · Restaurant Snapshot</h1>
         <p class="wwd-snap-sub">餐廳快照（條列式自動適應營業門市｜權限：老闆 999）</p>
       </div>
-      <button type="button" class="pbtn" id="wwd-snap-back">返回主頁</button>
+      <button type="button" class="pbtn" id="wwd-rs259-back">返回主頁</button>
     </div>
     <div class="wwd-snap-bar">
-      <label>日期 <input type="date" id="wwd-snap-date"></label>
-      <button type="button" class="pbtn" id="wwd-snap-refresh">重新整理</button>
-      <span id="wwd-snap-stamp" style="font-size:12.5px;color:#52606d"></span>
+      <label>日期 <input type="date" id="wwd-rs259-date"></label>
+      <button type="button" class="pbtn" id="wwd-rs259-refresh">重新整理</button>
+      <span id="wwd-rs259-stamp" style="font-size:12.5px;color:#52606d"></span>
     </div>
-    <div id="wwd-snap-chips" class="wwd-snap-chips"></div>
-    <div id="wwd-snap-msg" class="wwd-snap-msg" hidden></div>
-    <div id="wwd-snap-body"></div>
+    <div id="wwd-rs259-chips" class="wwd-snap-chips"></div>
+    <div id="wwd-rs259-msg" class="wwd-snap-msg" hidden></div>
+    <div id="wwd-rs259-body"></div>
   </div>
 </div>
 <script id="wwd-v259-snapshot-script">
@@ -43425,14 +43425,14 @@ document.addEventListener('change', function(e){
   }
   function badge_(text, cls){ return '<span class="wwd-snap-badge ' + cls + '">' + esc_(text) + '</span>'; }
   function setMsg_(txt){
-    var el = document.getElementById('wwd-snap-msg');
+    var el = document.getElementById('wwd-rs259-msg');
     if (!el) return;
     if (!txt) { el.hidden = true; el.textContent = ''; }
     else { el.hidden = false; el.textContent = txt; }
   }
 
   function renderChips_(stores){
-    var box = document.getElementById('wwd-snap-chips');
+    var box = document.getElementById('wwd-rs259-chips');
     if (!box) return;
     var html = '<button type="button" class="wwd-snap-chip' + (SNAP259.filter === 'all' ? ' is-active' : '') + '" data-snap-store="all">全部營業門市 (' + stores.length + ')</button>';
     stores.forEach(function(s){
@@ -43442,8 +43442,8 @@ document.addEventListener('change', function(e){
   }
 
   function render_(data){
-    var body = document.getElementById('wwd-snap-body');
-    var stamp = document.getElementById('wwd-snap-stamp');
+    var body = document.getElementById('wwd-rs259-body');
+    var stamp = document.getElementById('wwd-rs259-stamp');
     if (!body) return;
     if (stamp) stamp.textContent = data && data.generated_at_ct ? ('更新：' + data.generated_at_ct) : '';
     var allStores = (data && Array.isArray(data.stores)) ? data.stores : [];
@@ -43569,7 +43569,7 @@ document.addEventListener('change', function(e){
     if (SNAP259.inFlight) return;
     SNAP259.inFlight = true;
     SNAP259.date = dateStr || todayCst_();
-    var inp = document.getElementById('wwd-snap-date');
+    var inp = document.getElementById('wwd-rs259-date');
     if (inp) inp.value = SNAP259.date;
     setMsg_('載入今日總覽資料中…');
     var tok = (typeof wwdToken === 'string' && wwdToken) ? wwdToken : '';
@@ -43602,13 +43602,13 @@ document.addEventListener('change', function(e){
   function bind_(){
     var btn = document.getElementById('wwd-btn-snapshot');
     if (btn && !btn.dataset.wwdBound259) { btn.dataset.wwdBound259 = '1'; btn.addEventListener('click', showSnapshotV259_); }
-    var back = document.getElementById('wwd-snap-back');
+    var back = document.getElementById('wwd-rs259-back');
     if (back && !back.dataset.wwdBound259) { back.dataset.wwdBound259 = '1'; back.addEventListener('click', function(){ if (typeof showHome === 'function') showHome(); }); }
-    var ref = document.getElementById('wwd-snap-refresh');
+    var ref = document.getElementById('wwd-rs259-refresh');
     if (ref && !ref.dataset.wwdBound259) { ref.dataset.wwdBound259 = '1'; ref.addEventListener('click', function(){ load_(SNAP259.date); }); }
-    var dt = document.getElementById('wwd-snap-date');
+    var dt = document.getElementById('wwd-rs259-date');
     if (dt && !dt.dataset.wwdBound259) { dt.dataset.wwdBound259 = '1'; dt.addEventListener('change', function(ev){ load_(ev.target.value); }); }
-    var chips = document.getElementById('wwd-snap-chips');
+    var chips = document.getElementById('wwd-rs259-chips');
     if (chips && !chips.dataset.wwdBound259) {
       chips.dataset.wwdBound259 = '1';
       chips.addEventListener('click', function(ev){
