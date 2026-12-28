@@ -2624,7 +2624,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v264 · 2026-12-28 12:03 CST</p>
+<p id="wwd-app-version">版本 v265 · 2026-12-28 12:25 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2674,7 +2674,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v264 · 2026-12-28 12:03 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v265 · 2026-12-28 12:25 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -6618,7 +6618,7 @@ function wwd109ReloginSubmit_(){
     wwdToken = res.token || '';
     wwdAccount = { account_id: res.account_id, display_name: res.display_name, role: res.role, accountCode: res.accountCode, title: res.title || '', storeId: res.storeId || '', accountStoreId: res.accountStoreId || res.storeId || '' };   // v153
     applySessionHomeItems_(res);
-    try { sessionStorage.setItem('wwd-daily-check-token', wwdToken); } catch (ex) {}
+    try { wwdSaveToken_(wwdToken); } catch (ex) {}
     // 新的工作階段沒有 signature_url → 清掉前端記的簽名網址，下次送出一定重傳簽名（簽名畫面的筆畫不動）
     if (wwdSignature) { wwdSignature.url = ''; wwdSignature.fileId = ''; wwdSignature.name = ''; }
     ov.hidden = true;
@@ -18476,7 +18476,7 @@ function bindLogin(){
         accountStoreId: res.accountStoreId || res.storeId || ''   // v153
       };
       applySessionHomeItems_(res);
-      try { sessionStorage.setItem('wwd-daily-check-token', wwdToken); } catch (ex) {}
+      try { wwdSaveToken_(wwdToken); } catch (ex) {}
       if (!tmShow) { showHome(); return; }
       var tmH0 = (window.performance && performance.now) ? performance.now() : Date.now();
       showHome();
@@ -20398,7 +20398,7 @@ function bindLogout(){
       wwdToken = '';
       wwdAccount = null;
       wwdHomeItems_ = null; wwdPermAllowed_ = null; wwdPermHidden_ = null;
-      try { sessionStorage.removeItem('wwd-daily-check-token'); } catch (ex) {}
+      try { wwdClearToken_(); } catch (ex) {}
       runServer_('logout', [token], function(){ showLogin(); }, function(){ showLogin(); });
       if (!hasAppsScript()) showLogin();
     });
@@ -20601,7 +20601,7 @@ function restoreSession(){
     runServer_('redeemHandoff', [hand], function(res){
       if (!res || !res.ok || !res.token) { restoreSessionFromStorage_(); return; }
       wwdToken = res.token;
-      try { sessionStorage.setItem('wwd-daily-check-token', wwdToken); } catch (e2) {}
+      try { wwdSaveToken_(wwdToken); } catch (e2) {}
       wwdAccount = { account_id: res.account_id, display_name: res.display_name, role: res.role, accountCode: res.accountCode, title: res.title || '', storeId: res.storeId || '', accountStoreId: res.accountStoreId || res.storeId || '' };   // v153
       applySessionHomeItems_(res);
       showHome();
@@ -20611,12 +20611,37 @@ function restoreSession(){
   }
   restoreSessionFromStorage_();
 }
+function wwdSaveToken_(t){
+  try {
+    localStorage.setItem('wwd-daily-check-token', t);
+  } catch (e) {
+    try { sessionStorage.setItem('wwd-daily-check-token', t); } catch (e2) {}
+    return;
+  }
+  try { sessionStorage.removeItem('wwd-daily-check-token'); } catch (e) {}
+}
+function wwdReadToken_(){
+  var token = '';
+  try { token = localStorage.getItem('wwd-daily-check-token') || ''; } catch (e) {}
+  if (!token) {
+    try { token = sessionStorage.getItem('wwd-daily-check-token') || ''; } catch (e) {}
+  }
+  return token;
+}
+function wwdClearToken_(){
+  try { localStorage.removeItem('wwd-daily-check-token'); } catch (e) {}
+  try { sessionStorage.removeItem('wwd-daily-check-token'); } catch (e) {}
+}
 function restoreSessionFromStorage_(){
   var token = '';
-  try { token = sessionStorage.getItem('wwd-daily-check-token') || ''; } catch (e) {}
+  token = wwdReadToken_();
   if (!token || !hasAppsScript()) return;
   runServer_('checkSession', [token], function(res){
-    if (!res || !res.ok) return;
+    if (!res || !res.ok) {
+      if (res && (res.code === 'NO_SESSION' || res.code === 'ROLE_LOGIN_DISABLED')) wwdClearToken_();
+      return;
+    }
+    wwdSaveToken_(token);
     wwdToken = token;
     wwdAccount = { account_id: res.account_id, display_name: res.display_name, role: res.role, accountCode: res.accountCode, title: res.title || '', storeId: res.storeId || '', accountStoreId: res.accountStoreId || res.storeId || '' };   // v153
     applySessionHomeItems_(res);
@@ -21176,7 +21201,7 @@ function wwdMtCall_(action, data, cb, retried){
 function wwdMtSessionLost_(){
   wwdMtStopAll_();
   wwdToken = ''; wwdAccount = null; wwdHomeItems_ = null; wwdPermAllowed_ = null; wwdPermHidden_ = null;
-  try { sessionStorage.removeItem('wwd-daily-check-token'); } catch (e) {}
+  try { wwdClearToken_(); } catch (e) {}
   showLogin();
   var err = document.getElementById('wwd-login-error');
   if (err) err.textContent = wwdT('登入已過期，請重新登入', 'Your session expired. Please sign in again.', 'Su sesión expiró. Vuelva a iniciar sesión.');
@@ -34853,19 +34878,51 @@ function rev220ChartWidth_(){
   if (w > 40) return Math.max(300, Math.min(720, Math.round(w - 28)));
   return 340;
 }
+function rev220MatchStore265_(st){
+  var f = REV220.filterStore265;
+  if (!f || f === 'all') return true;
+  if (!st) return false;
+  var norm = function(v){
+    var s = String(v || '').trim().toLowerCase();
+    if (s === 'plano_1505') return 'plano';
+    if (s === 'lewisville_2505') return 'lewisville';
+    if (s === 'fort_worth' || s === 'fortworth_3840' || s === 'fort_worth_3840') return 'fortworth';
+    return s;
+  };
+  return norm(st.store_code) === norm(f) || (!!st.storeId && norm(st.storeId) === norm(f)) ||
+    (!!REV220.filterCode265 && String(st.store_code || '').toLowerCase() === String(REV220.filterCode265).toLowerCase());
+}
+function rev220SetDate265_(date){
+  var before = REV220.date265 || rev214TodayCst_();
+  var after = date || rev214TodayCst_();
+  REV220.date265 = date || '';
+  if (before !== after || (REV220.data && REV220.data.business_date && REV220.data.business_date !== after)) {
+    REV220.seq++;
+    REV220.inFlight = false;
+    REV220.data = null;
+    REV220.snap = '';
+    rev220Msg_('');
+    rev220Render_();
+  }
+}
 function rev220Render_(){
   var list = document.getElementById('wwd-snap-list');
   if (!list) return;
   var res = REV220.data;
-  var today = (res && res.business_date) || rev214TodayCst_();
+  var today = REV220.date265 || (res && res.business_date) || rev214TodayCst_();
+  var historical265 = !!REV220.date265 && REV220.date265 !== rev214TodayCst_();
   var td = document.getElementById('wwd-snap-today');
-  if (td) td.textContent = '今日 ' + today;
+  if (td) td.textContent = (historical265 ? '日期 ' : '今日 ') + today;
   var rows = res && Array.isArray(res.rows) ? res.rows : [];
   var stores = res && Array.isArray(res.stores) && res.stores.length ? res.stores : [{ store_code: 'plano_1505', store: 'Plano 1505' }, { store_code: 'lewisville_2505', store: 'Lewisville 2505' }];
+  if (REV220.filterStore265 && REV220.filterStore265 !== 'all') {
+    stores = stores.filter(rev220MatchStore265_);
+    rows = rows.filter(function(r){ return stores.some(function(st){ return r.store_code === st.store_code; }); });
+  }
   var lastAt = '';
   rows.forEach(function(r){ if (String(r.captured_at_ct || '') > lastAt) lastAt = String(r.captured_at_ct); });
   var lt = document.getElementById('wwd-snap-latest');
-  if (lt) lt.textContent = lastAt ? ('最新快照 ' + rev220Hm_(lastAt) + ' CST') : '今日尚無快照';
+  if (lt) lt.textContent = lastAt ? ('最新快照 ' + rev220Hm_(lastAt) + ' CST') : (historical265 ? '當日尚無快照' : '今日尚無快照');
   var W = rev220ChartWidth_();
   list.innerHTML = stores.map(function(st){
     return rev220CardHtml_(st, rows.filter(function(r){ return r.store_code === st.store_code; }), W);
@@ -34878,12 +34935,20 @@ function rev220Load_(quiet){
   var cm = REV220.compareMode || 'week';
   REV220.inFlight = true;
   if (!quiet) rev220Msg_('載入中…');
-  runServer_('getPosLiveSnapshotsV220', [wwdToken, { compare_mode: cm, include_monitor: true }], function(res){
+  var opt265 = { compare_mode: cm, include_monitor: true };
+  if (REV220.date265) opt265.business_date = REV220.date265;
+  runServer_('getPosLiveSnapshotsV220', [wwdToken, opt265], function(res){
     if (seq !== REV220.seq) return;
     REV220.inFlight = false; REV220.lastFetchAt = Date.now();
     if (!res || res.ok !== true) {
       if (quiet) return;
       rev220Msg_((res && (res.message || res.error)) || '讀取營收快照失敗');
+      return;
+    }
+    if (REV220.date265 && res.business_date !== REV220.date265) {
+      REV220.data = null; REV220.snap = '';
+      rev220Render_();
+      rev220Msg_('無法讀取 ' + REV220.date265 + ' 的營收快照，請稍後再試');
       return;
     }
     if (quiet && res.monitor_ok === false && REV220.data && REV220.data.business_date === res.business_date && Array.isArray(REV220.data.monitor)) {
@@ -40496,6 +40561,7 @@ p.wwd-ci-note:not([id]),
     if(!res||res.ok===false) return null;
     var date=res.business_date||rev214TodayCst_();
     var stores=Array.isArray(res.stores)?res.stores.filter(function(s){return s&&s.store_code!==undefined&&s.store_code!==null&&s.store_code!=='';}):[];
+    if(REV220.filterStore265&&REV220.filterStore265!=='all')stores=stores.filter(rev220MatchStore265_);
     var cm=res.compare_mode||'week';
     var priorDate=res.compare_date||res.last_week_date||'';
     var priorRows=Array.isArray(res.compare_rows)?res.compare_rows:(Array.isArray(res.last_week_rows)?res.last_week_rows:(Array.isArray(res.last_week_snapshots)?res.last_week_snapshots:[]));
@@ -43604,6 +43670,13 @@ document.addEventListener('change', function(e){
     if (note && note.parentNode) note.parentNode.removeChild(note);
     var style = el264_('wwd-rs264-revenue-style');
     if (style && style.parentNode) style.parentNode.removeChild(style);
+    var snapNote = el264_('wwd-rs265-snapshot-note');
+    if (snapNote && snapNote.parentNode) snapNote.parentNode.removeChild(snapNote);
+    if (typeof REV220 !== 'undefined' && REV220.filterStore265) {
+      REV220.filterStore265 = '';
+      REV220.filterCode265 = '';
+      rev220Render_();
+    }
   }
   function restoreBackLabels264_(){
     backLabels264.forEach(function(x){
@@ -43616,6 +43689,7 @@ document.addEventListener('change', function(e){
   }
   function clearReturn264_(){
     window.wwdSnapReturnV264_ = '';
+    if (typeof REV220 !== 'undefined' && REV220.date265) rev220SetDate265_('');
     restoreBackLabels264_();
     clearRevenue264_();
   }
@@ -43703,7 +43777,11 @@ document.addEventListener('change', function(e){
       window.WWD_AN226_.month = month;
     }
     clearRevenue264_();
+    rev220SetDate265_(p.date);
     if (p.store !== 'all') {
+      REV220.filterStore265 = p.store;
+      REV220.filterCode265 = code;
+      rev220Render_();
       var scr = el264_('wwd-revenue-screen');
       scr.setAttribute('data-rs264-store', p.store);
       var codes = [code, p.store].filter(function(c, i, a){ return /^[a-zA-Z0-9_-]+$/.test(c) && a.indexOf(c) === i; });
@@ -43726,6 +43804,13 @@ document.addEventListener('change', function(e){
       note.appendChild(all);
       var list = el264_('wwd-rev-list');
       if (list && list.parentNode) list.parentNode.insertBefore(note, list);
+      var snapList = el264_('wwd-snap-list');
+      if (snapList && snapList.parentNode) {
+        var snapFilterNote = note.cloneNode(true);
+        snapFilterNote.id = 'wwd-rs265-snapshot-note';
+        snapFilterNote.querySelector('a').addEventListener('click', function(ev){ ev.preventDefault(); clearRevenue264_(); });
+        snapList.parentNode.insertBefore(snapFilterNote, snapList);
+      }
       REV214.open = {};
       REV214.open[code] = true;
     }
@@ -43794,7 +43879,7 @@ document.addEventListener('change', function(e){
       if (route.view === 'checkin') {
         if (window.WWD_ATT233_ && typeof window.WWD_ATT233_.setView === 'function') window.WWD_ATT233_.setView('day');
       } else if (route.view === 'revenue') {
-        rev215SetTab_('overview');
+        rev215SetTab_('snapshot');
       }
       if (route.view === 'checkin' && (el264_('wwd-v121-store').value !== p.store || el264_('wwd-v121-date').value !== p.date)) throw new Error(tr264_('無法套用所選門市或日期', 'Unable to apply the selected store or date', 'No se pudo aplicar la sucursal o fecha seleccionada'));
       if (route.view === 'restaurant-audit' && (wwdV160Ov_.store !== p.store || wwdV160Ov_.date !== p.date || wwdV160Ov_.type !== p.collection)) throw new Error(tr264_('無法套用所選門市或日期', 'Unable to apply the selected store or date', 'No se pudo aplicar la sucursal o fecha seleccionada'));
