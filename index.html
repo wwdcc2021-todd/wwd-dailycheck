@@ -2624,7 +2624,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v267 · 2026-12-28 18:38 CST</p>
+<p id="wwd-app-version">版本 v268 · 2026-12-28 19:21 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2674,7 +2674,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v267 · 2026-12-28 18:38 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v268 · 2026-12-28 19:21 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -44182,6 +44182,51 @@ html.wwd-sch266-fs-open.wwd-sch266-rotated #wwd-sch-leave-modal{top:50%;left:50%
   function scr_(){ return document.getElementById('wwd-schedule-screen'); }
   function isPortrait_(){ return window.innerHeight > window.innerWidth; }
 
+  // v268：全螢幕時用版面尺寸（offsetHeight／clientHeight，不受 rotate(90deg) 影響）計算表格可用高度，
+  // 讓表格延伸到全螢幕底部（旋轉後即畫面左側），只留 wrap 的下邊距。
+  function syncFsTableHeight_(){
+    var scr = scr_();
+    var tw = document.getElementById('wwd-sch-table-wrap');
+    if (!scr || !tw) return;
+    if (!fsOpen) { clearFsTableHeight_(); return; }
+    var wrap = tw.parentNode;
+    var stickyBar = scr.querySelector('.wwd-sticky-bar');
+    var controls = wrap ? wrap.querySelector('.wwd-sch-controls') : null;
+    var avail = scr.clientHeight;
+    if (stickyBar && stickyBar.offsetHeight) avail -= stickyBar.offsetHeight;
+    if (controls && controls.offsetHeight) {
+      var ccs = getComputedStyle(controls);
+      avail -= controls.offsetHeight + (parseFloat(ccs.marginTop) || 0) + (parseFloat(ccs.marginBottom) || 0);
+    }
+    if (wrap && wrap !== scr) {
+      var wcs = getComputedStyle(wrap);
+      avail -= (parseFloat(wcs.paddingTop) || 0) + (parseFloat(wcs.paddingBottom) || 0);
+      for (var i = 0; i < wrap.children.length; i++) {
+        var kid = wrap.children[i];
+        if (kid === tw || kid === controls || kid.hidden) continue;
+        var ks = getComputedStyle(kid);
+        if (ks.display === 'none' || ks.visibility === 'hidden' || ks.position === 'fixed' || ks.position === 'absolute') continue;
+        avail -= kid.offsetHeight + (parseFloat(ks.marginTop) || 0) + (parseFloat(ks.marginBottom) || 0);
+      }
+    }
+    avail = Math.floor(avail);
+    if (!(avail >= 180)) avail = 180;
+    tw.style.setProperty('height', avail + 'px', 'important');
+    tw.style.setProperty('max-height', avail + 'px', 'important');
+  }
+  function clearFsTableHeight_(){
+    var tw = document.getElementById('wwd-sch-table-wrap');
+    if (!tw) return;
+    tw.style.removeProperty('height');
+    tw.style.removeProperty('max-height');
+    if (tw.getAttribute('style') === '') tw.removeAttribute('style');
+  }
+  function syncFsTableHeightSoon_(){
+    syncFsTableHeight_();
+    setTimeout(syncFsTableHeight_, 60);
+    setTimeout(syncFsTableHeight_, 250);
+  }
+
   function updateOrientation_(){
     var scr = scr_();
     if (!scr || !fsOpen) return;
@@ -44198,6 +44243,7 @@ html.wwd-sch266-fs-open.wwd-sch266-rotated #wwd-sch-leave-modal{top:50%;left:50%
     if (typeof sch171FixHeadOffsets_ === 'function') {
       setTimeout(function(){ try { sch171FixHeadOffsets_(document.getElementById('wwd-sch-table-wrap')); } catch (e) {} }, 30);
     }
+    syncFsTableHeightSoon_();   // v268
   }
 
   // 旋轉 90° 時 getBoundingClientRect().height 會變成元素的「寬度」，原本的 sticky 表頭 top 會被放大而蓋住員工列。
@@ -44243,6 +44289,7 @@ html.wwd-sch266-fs-open.wwd-sch266-rotated #wwd-sch-leave-modal{top:50%;left:50%
     var exitBtn = document.getElementById('wwd-sch-fs-exit-v266');
     if (exitBtn) exitBtn.hidden = false;
     updateOrientation_();
+    syncFsTableHeightSoon_();   // v268
   }
 
   function closeFs_(){
@@ -44252,6 +44299,7 @@ html.wwd-sch266-fs-open.wwd-sch266-rotated #wwd-sch-leave-modal{top:50%;left:50%
     scr.classList.remove('wwd-sch266-fs', 'is-rotated');
     scr.style.removeProperty('width');
     scr.style.removeProperty('height');
+    clearFsTableHeight_();   // v268：移除全螢幕寫入的 height／max-height，回到一般直式
     document.documentElement.classList.remove('wwd-sch266-fs-open', 'wwd-sch266-rotated');
     var exitBtn = document.getElementById('wwd-sch-fs-exit-v266');
     if (exitBtn) exitBtn.hidden = true;
@@ -44291,8 +44339,21 @@ html.wwd-sch266-fs-open.wwd-sch266-rotated #wwd-sch-leave-modal{top:50%;left:50%
     open: openFs_,
     close: closeFs_,
     isOpen: function(){ return fsOpen; },
-    updateOrientation: updateOrientation_
+    updateOrientation: updateOrientation_,
+    syncTableHeight: syncFsTableHeight_   // v268
   };
+
+  // v268：重新繪製排班表（切門市／部門／週次、存檔後）時，若仍在全螢幕就重新計算表格高度
+  if (typeof sch170Render_ === 'function' && !sch170Render_.__v268Wrapped) {
+    var origRender268_ = sch170Render_;
+    var wrappedRender268_ = function(){
+      var r = origRender268_.apply(this, arguments);
+      try { if (fsOpen) syncFsTableHeightSoon_(); } catch (e) {}
+      return r;
+    };
+    wrappedRender268_.__v268Wrapped = true;
+    sch170Render_ = wrappedRender268_;
+  }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind_);
   else bind_();
@@ -44324,8 +44385,8 @@ html.wwd-sch266-fs-open.wwd-sch266-rotated #wwd-sch-leave-modal{top:50%;left:50%
 /* 全螢幕獨立滿版彈出視窗：純白背景、無殘留外部框線、捲動到底部完整高度 */
 #wwd-schedule-screen.wwd-sch266-fs{display:flex!important;flex-direction:column!important;overflow:hidden!important;background:#fff!important;z-index:12000!important}
 #wwd-schedule-screen.wwd-sch266-fs > .wwd-sticky-bar{flex:0 0 auto;background:#fff;border-bottom:1px solid #dbe3ec}
-#wwd-schedule-screen.wwd-sch266-fs > .wwd-sch-wrap{flex:1 1 auto;min-height:0;height:100%;display:flex;flex-direction:column;overflow:hidden;padding:4px 8px 6px!important;background:#fff}
-#wwd-schedule-screen.wwd-sch266-fs #wwd-sch-table-wrap{flex:1 1 auto;min-height:0!important;height:100%!important;max-height:none!important;overflow:auto!important;border-radius:6px}
+#wwd-schedule-screen.wwd-sch266-fs > .wwd-sch-wrap{flex:1 1 0%;min-height:0;height:auto;display:flex;flex-direction:column;overflow:hidden;padding:4px 8px 4px!important;background:#fff}
+#wwd-schedule-screen.wwd-sch266-fs #wwd-sch-table-wrap{flex:1 1 0%;min-height:0!important;height:auto!important;max-height:none!important;overflow:auto!important;border-radius:6px}
 #wwd-schedule-screen .wwd-sch-table-wrap{max-height:none}
 
 /* 7 日欄位嚴格固定等寬 */
@@ -44448,6 +44509,32 @@ html.wwd-sch266-fs-open.wwd-sch266-rotated #wwd-sch-note-modal-v267{top:50%;left
 })();
 // ===================== end v267 =====================
 </script>
+
+
+<style id="wwd-v268-schedule-style">
+/* ---- v268（Todd 2026-12-28 實機截圖）：修正全螢幕橫向排班底部（旋轉後畫面左側）約 70px 空白，以及工具列「門市／部門」標籤被擠壓造成的文字重疊與右側裁切 ---- */
+/* 1) 高度：拿掉與 flex 衝突的 height:100%，改用 flex:1 1 0% + height:auto；實際高度由 syncFsTableHeight_ 以 offsetHeight 量測後寫入 */
+#wwd-schedule-screen.wwd-sch266-fs > .wwd-sch-wrap{flex:1 1 0% !important;min-height:0 !important;height:auto !important;display:flex;flex-direction:column;overflow:hidden;padding:4px 8px 4px !important;background:#fff;box-sizing:border-box !important}
+#wwd-schedule-screen.wwd-sch266-fs #wwd-sch-table-wrap{flex:1 1 0% !important;min-height:0 !important;height:auto !important;max-height:none !important;overflow:auto !important;border-radius:6px;box-sizing:border-box !important}
+/* 全螢幕時版本列只是 visibility:hidden，仍佔約 62px（含上下 margin），這就是底部空白的來源；全螢幕期間改為不佔空間 */
+#wwd-schedule-screen.wwd-sch266-fs #wwd-app-version{display:none !important}
+/* 旋轉全螢幕捲動時，sticky 表頭維持不透明底色，資料列不會透出表頭 */
+#wwd-schedule-screen.wwd-sch266-fs #wwd-sch-table-wrap table.wwd-sch-table thead th{background-color:#eef3f8 !important;background-clip:padding-box !important}
+#wwd-schedule-screen.wwd-sch266-fs #wwd-sch-table-wrap table.wwd-sch-table thead th.emp{z-index:6 !important}
+/* 2) 工具列：全螢幕時每個項目不允許被擠壓，超出寬度時左右滑動 */
+#wwd-schedule-screen.wwd-sch266-fs .wwd-sch-controls{display:flex !important;align-items:center !important;flex-wrap:nowrap !important;overflow-x:auto !important;overflow-y:hidden !important;-webkit-overflow-scrolling:touch;gap:6px !important;margin:0 0 4px !important;padding:2px 2px 4px !important;zoom:1 !important}
+#wwd-schedule-screen.wwd-sch266-fs .wwd-sch-controls > label,
+#wwd-schedule-screen.wwd-sch266-fs .wwd-sch-controls > button,
+#wwd-schedule-screen.wwd-sch266-fs .wwd-sch-controls > .wwd-sch-weeknav,
+#wwd-schedule-screen.wwd-sch266-fs .wwd-sch-controls > .wwd-sch-actions{flex:0 0 auto !important;min-width:max-content !important;white-space:nowrap !important}
+#wwd-schedule-screen.wwd-sch266-fs .wwd-sch-controls > label{display:inline-flex !important;align-items:center !important;gap:4px !important}
+#wwd-schedule-screen.wwd-sch266-fs .wwd-sch-controls > .wwd-sch-weeknav,
+#wwd-schedule-screen.wwd-sch266-fs .wwd-sch-controls > .wwd-sch-actions{display:inline-flex !important;align-items:center !important;width:auto !important}
+#wwd-schedule-screen.wwd-sch266-fs #wwd-sch-store,
+#wwd-schedule-screen.wwd-sch266-fs #wwd-sch-dept{width:auto !important;max-width:none !important;min-width:0 !important;font-size:12.5px !important;padding:3px 6px !important;flex:0 0 auto !important}
+#wwd-schedule-screen.wwd-sch266-fs .wwd-sch-controls .pbtn{min-height:28px;padding:3px 8px;font-size:12.5px;white-space:nowrap;flex:0 0 auto}
+/* ---- end v268 ---- */
+</style>
 
 </body>
 </html>
