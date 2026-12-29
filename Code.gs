@@ -146,7 +146,7 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v279';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
+var APP_VERSION = 'v280';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
    // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-29';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
 var APP_BUILD_TIME = '16:39';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
@@ -27592,7 +27592,7 @@ function getRestaurantSnapshot(token, dateStr, opts) {
         }
       } catch (eBk271) { bkSchedAvail271 = false; bkAbsent271 = []; }
       var isTestEnv272 = (envInfo272.env === 'test');
-      var openSnap271 = snap271NormalizeOpenSnap_(openSnapRes, isTestEnv272 ? null : pos, sid);
+      var openSnap271 = snap280AttachNewOpen_(snap271NormalizeOpenSnap_(openSnapRes, isTestEnv272 ? null : pos, sid), openSnapRes, sid);
       var simStaff272 = isTestEnv272 ? snap272SimulatedStaffing_(sid) : null;
       var topV271Obj = {
         simulated: isTestEnv272,
@@ -27833,6 +27833,61 @@ function snap271NormalizeOpenSnap_(openSnapRes, posRow, storeId) {
   };
 }
 
+// v280：把 Mac 快照的十分鐘內新單欄位原樣帶到前端（完整快照與 30 秒輕量輪詢共用 snap271NormalizeOpenSnap_）。
+function snap280AttachNewOpen_(snap, openSnapRes, storeId) {
+  if (!snap || typeof snap !== 'object') return snap;
+  var o = null;
+  try {
+    if (openSnapRes && openSnapRes.ok && openSnapRes.body) {
+      var storesObj = openSnapRes.body.stores;
+      if (storesObj && !Array.isArray(storesObj) && typeof storesObj === 'object') {
+        Object.keys(storesObj).forEach(function (k) {
+          var code = String(k || '').toLowerCase();
+          var sid = code.indexOf('plano') >= 0 ? 'plano' : (code.indexOf('lewisville') >= 0 ? 'lewisville' : code);
+          if (sid === storeId && !o) o = storesObj[k];
+        });
+      } else {
+        var rows = storesObj || openSnapRes.body.rows || [];
+        if (Array.isArray(rows)) {
+          rows.forEach(function (r) {
+            var code = String(r.store_code || r.store_id || r.store || '').toLowerCase();
+            var sid = code.indexOf('plano') >= 0 ? 'plano' : (code.indexOf('lewisville') >= 0 ? 'lewisville' : code);
+            if (sid === storeId && !o) o = r;
+          });
+        }
+      }
+    }
+  } catch (e280) { o = null; }
+  var src = (o && o.open && typeof o.open === 'object') ? o.open : null;
+  if (!snap.open || typeof snap.open !== 'object') snap.open = {};
+  if (src && Array.isArray(src.order_numbers) && !Array.isArray(snap.open.order_numbers)) {
+    snap.open.order_numbers = src.order_numbers.map(String);
+  }
+  if (src && Array.isArray(src.order_items)) {
+    snap.open.order_items = src.order_items.map(function (it) {
+      it = (it && typeof it === 'object') ? it : {};
+      var age = (it.age_min == null || it.age_min === '') ? null : Number(it.age_min);
+      if (age != null && !isFinite(age)) age = null;
+      if (age != null && age < 0) age = 0;
+      return {
+        order_number: it.order_number == null ? '' : String(it.order_number),
+        opened_at_ct: it.opened_at_ct == null || it.opened_at_ct === '' ? null : String(it.opened_at_ct),
+        age_min: age,
+        is_new_10m: it.is_new_10m === true || (age != null && age <= 10)
+      };
+    });
+  }
+  if (src && Array.isArray(src.new_10m_order_numbers)) {
+    snap.open.new_10m_order_numbers = src.new_10m_order_numbers.map(String);
+  }
+  if (src && src.new_10m_count != null && isFinite(Number(src.new_10m_count))) {
+    snap.open.new_10m_count = Number(src.new_10m_count);
+  } else if (src && Array.isArray(src.new_10m_order_numbers)) {
+    snap.open.new_10m_count = src.new_10m_order_numbers.length;
+  }
+  return snap;
+}
+
 /**
  * v271：輕量唯讀端點（僅查詢 Mac /pos/open_orders_snapshot 開桌未結訂單 + 營收核對 + last_seen_at_ct，不重拉打卡／稽核／打烊）
  * 權限：嚴格依 function_permissions 002-22（permCodeAllowsV110_ ＋ permHiddenV146_）
@@ -27906,7 +27961,7 @@ function getRestaurantOpenOrdersV271(token, dateStr, opts) {
     }
 
     var stores = openStores.map(function (st) {
-      var snap = snap271NormalizeOpenSnap_(openSnapRes, envInfo272.env === 'test' ? null : (posByStore[st.store_id] || null), st.store_id);
+      var snap = snap280AttachNewOpen_(snap271NormalizeOpenSnap_(openSnapRes, envInfo272.env === 'test' ? null : (posByStore[st.store_id] || null), st.store_id), openSnapRes, st.store_id);
       snap.store_id = st.store_id;
       snap.store_name = st.store_name;
       return snap;

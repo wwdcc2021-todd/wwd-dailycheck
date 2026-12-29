@@ -2609,7 +2609,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v279 · 2026-12-29 16:39 CST</p>
+<p id="wwd-app-version">版本 v280 · 2026-12-29 16:59 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2659,7 +2659,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v279 · 2026-12-29 16:39 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v280 · 2026-12-29 16:59 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -44398,6 +44398,22 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
 .wwd-rs271-slip.is-closed{background:#fbf3e4;border:1.5px solid #475569;border-bottom:0}
 .wwd-rs271-slip.is-closed::before,.wwd-rs271-slip.is-closed::after{background:#334155}
 
+
+/* v280：十分鐘內新開的未結單 — 綠色小票 + N；一疊內有 k 張新單顯示 kN */
+.wwd-rs271-slip.is-open.is-new280{width:20px;height:26px;background:#dcfce7;border:1.5px solid #16a34a;border-bottom:0;display:inline-flex;align-items:flex-start;justify-content:center;padding-top:3px}
+.wwd-rs271-slip.is-open.is-new280::before,.wwd-rs271-slip.is-open.is-new280::after{background:#15803d;opacity:.28}
+.wwd-rs271-slip.is-open.is-new280::before{top:auto;bottom:5px}
+.wwd-rs271-slip.is-open.is-new280::after{display:none}
+.wwd-rs280-n{position:relative;z-index:2;font-style:normal;font-weight:900;font-size:12px;line-height:1;color:#15803d;letter-spacing:0}
+.wwd-rs271-stack.is-open.has-new280{width:30px;height:34px;background:#dcfce7;border:1.5px solid #16a34a;flex-direction:column;gap:1px;z-index:1}
+.wwd-rs271-stack.is-open.has-new280::before{background:#f0fdf4;border:1px solid #16a34a}
+.wwd-rs271-stack.is-open.has-new280::after{background:#dcfce7;border:1px solid #15803d}
+.wwd-rs271-stack.is-open.has-new280 > span{color:#166534;background:transparent;font-size:8px;padding:0}
+.wwd-rs280-kn{position:relative;z-index:2;font-style:normal;font-weight:900;font-size:11px;line-height:1;color:#15803d}
+.wwd-rs280-newpill{display:inline-flex;align-items:center;margin-left:3px;padding:0 5px;border-radius:999px;background:#dcfce7;border:1px solid #16a34a;color:#15803d;font-size:10px;font-weight:800;line-height:1.45;white-space:nowrap}
+.wwd-rs280-newpill[hidden]{display:none!important}
+#wwd-snapshot-screen .wwd-rs271-zone-hdr .wwd-rs280-hdr-right{display:inline-flex;align-items:center;gap:2px}
+
 /* Stack of 10 receipts (layered 3D stack + x10 badge) */
 .wwd-rs271-stack{position:relative;width:24px;height:25px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;border-radius:3px 3px 1px 1px;box-sizing:border-box;margin:2px 2px 0 0}
 .wwd-rs271-stack::before,.wwd-rs271-stack::after{content:'';position:absolute;inset:0;border-radius:3px 3px 1px 1px;pointer-events:none}
@@ -44563,7 +44579,82 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     return { total: n, stacks: stacks, singles: n - stacks * 20 };
   }
 
-  function renderChipsHtml_(count, kind, newStackStartIdx){
+
+  // v280：依 order_items / new_10m_order_numbers 判斷每一張未結小票是否為十分鐘內新單。
+  function openNewFlags280_(d){
+    d = d || {};
+    var open = (d.open && typeof d.open === 'object') ? d.open : {};
+    var ids = Array.isArray(d.open_order_ids) ? d.open_order_ids.map(String) : (Array.isArray(open.order_numbers) ? open.order_numbers.map(String) : []);
+    var items = Array.isArray(open.order_items) ? open.order_items : (Array.isArray(d.order_items) ? d.order_items : null);
+    var newList = Array.isArray(open.new_10m_order_numbers) ? open.new_10m_order_numbers : (Array.isArray(d.new_10m_order_numbers) ? d.new_10m_order_numbers : null);
+    var newSet = null;
+    if (newList) {
+      newSet = {};
+      newList.forEach(function(n){ newSet[String(n)] = 1; });
+    }
+    var n = Math.max(0, Math.floor(zeroNum_(open.tickets)));
+    var flags = [];
+    var i, it, isNew, num;
+    if (items) {
+      for (i = 0; i < n; i++) {
+        it = items[i];
+        isNew = false;
+        if (it && typeof it === 'object') {
+          if (it.is_new_10m === true) isNew = true;
+          else if (it.age_min != null && it.age_min !== '' && isFinite(Number(it.age_min)) && Number(it.age_min) <= 10) isNew = true;
+          else if (newSet && newSet[String(it.order_number)]) isNew = true;
+        } else if (newSet && ids[i] != null && newSet[String(ids[i])]) {
+          isNew = true;
+        }
+        flags.push(isNew);
+      }
+      return flags;
+    }
+    if (newSet && ids.length) {
+      for (i = 0; i < n; i++) {
+        num = ids[i];
+        flags.push(!!(num != null && newSet[String(num)]));
+      }
+      return flags;
+    }
+    return null;
+  }
+
+  function newOpenCount280_(d, flags){
+    var k = 0;
+    if (flags) {
+      flags.forEach(function(x){ if (x) k++; });
+      return k;
+    }
+    var open = d && d.open ? d.open : {};
+    if (open.new_10m_count != null && isFinite(Number(open.new_10m_count))) return Math.max(0, Math.round(Number(open.new_10m_count)));
+    if (Array.isArray(open.new_10m_order_numbers)) return open.new_10m_order_numbers.length;
+    return 0;
+  }
+
+  function newPillHtml280_(d){
+    var flags = openNewFlags280_(d);
+    var k = newOpenCount280_(d, flags);
+    if (!(k > 0)) return '<span class="wwd-rs280-newpill" data-rs280-newpill hidden></span>';
+    return '<span class="wwd-rs280-newpill" data-rs280-newpill>' + esc_(tr_('10分內 ', '≤10m ', '≤10m ')) + esc_(String(k)) + '</span>';
+  }
+
+  function paintNewPill280_(card, d){
+    if (!card) return;
+    var pill = card.querySelector('[data-rs280-newpill]');
+    if (!pill) return;
+    var flags = openNewFlags280_(d);
+    var k = newOpenCount280_(d, flags);
+    if (k > 0) {
+      pill.hidden = false;
+      pill.textContent = tr_('10分內 ', '≤10m ', '≤10m ') + String(k);
+    } else {
+      pill.hidden = true;
+      pill.textContent = '';
+    }
+  }
+
+  function renderChipsHtml_(count, kind, newStackStartIdx, newFlags){
     var info = calcStacks_(count);
     if (info.total === 0) {
       return '<span class="wwd-rs271-empty">' + esc_(kind === 'open' ? tr_('無未結單', 'No open', 'Sin abiertas') : tr_('尚無已結單', 'No closed', 'Sin cerradas')) + '</span>';
@@ -44572,10 +44663,15 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     var html = '';
     for (var i = 0; i < info.stacks; i++) {
       var isNew = typeof newStackStartIdx === 'number' && i >= newStackStartIdx;
-      html += '<span class="wwd-rs271-stack ' + cls + (isNew ? ' is-stack-pop' : '') + '" data-rs271-stack="20"' + (isNew ? ' data-rs272-new-stack="1"' : '') + ' title="20"><span>×20</span></span>';
+      var kNew280 = 0;
+      if (kind === 'open' && newFlags) {
+        for (var t280 = i * 20; t280 < i * 20 + 20 && t280 < newFlags.length; t280++) if (newFlags[t280]) kNew280++;
+      }
+      html += '<span class="wwd-rs271-stack ' + cls + (isNew ? ' is-stack-pop' : '') + (kNew280 > 0 ? ' has-new280' : '') + '" data-rs271-stack="20"' + (isNew ? ' data-rs272-new-stack="1"' : '') + (kNew280 > 0 ? ' data-rs280-new-in-stack="' + kNew280 + '"' : '') + ' title="20"><span>×20</span>' + (kNew280 > 0 ? '<b class="wwd-rs280-kn">' + kNew280 + 'N</b>' : '') + '</span>';
     }
     for (var j = 0; j < info.singles; j++) {
-      html += '<span class="wwd-rs271-slip ' + cls + '" data-rs271-slip="1" title="1"></span>';
+      var slipNew280 = kind === 'open' && newFlags && newFlags[info.stacks * 20 + j];
+      html += '<span class="wwd-rs271-slip ' + cls + (slipNew280 ? ' is-new280' : '') + '" data-rs271-slip="1"' + (slipNew280 ? ' data-rs280-new="1"' : '') + ' title="1">' + (slipNew280 ? '<b class="wwd-rs280-n">N</b>' : '') + '</span>';
     }
     return html;
   }
@@ -44605,7 +44701,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
       }
       var collapseMs = typeof opts.collapseMs === 'number' ? opts.collapseMs : 380;
       setTimeout(function(){
-        chipsEl.innerHTML = renderChipsHtml_(nextCount, kind, prevInfo.stacks);
+        chipsEl.innerHTML = renderChipsHtml_(nextCount, kind, prevInfo.stacks, opts.newFlags);
         chipsEl.removeAttribute('data-rs272-collapsing');
         setTimeout(function(){
           var pops = chipsEl.querySelectorAll('.is-stack-pop');
@@ -44614,7 +44710,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
       }, collapseMs);
       return true;
     }
-    chipsEl.innerHTML = renderChipsHtml_(nextCount, kind);
+    chipsEl.innerHTML = renderChipsHtml_(nextCount, kind, undefined, opts.newFlags);
     return false;
   }
 
@@ -44987,8 +45083,8 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
           '</div>' +
           '<div class="wwd-rs271-zones">' +
             '<div class="wwd-rs271-zone is-open" data-rs271-zone="open">' +
-              '<div class="wwd-rs271-zone-hdr"><span>' + esc_(tr_('未結 Open', 'Open', 'Abiertas')) + '</span><span data-rs271-field="zone-open-cnt">' + esc_(intStr_(d.open.tickets)) + '</span></div>' +
-              '<div class="wwd-rs271-chips" data-rs271-chips="open">' + renderChipsHtml_(d.open.tickets, 'open') + '</div>' +
+              '<div class="wwd-rs271-zone-hdr"><span>' + esc_(tr_('未結 Open', 'Open', 'Abiertas')) + '</span><span class="wwd-rs280-hdr-right">' + newPillHtml280_(d) + '<span data-rs271-field="zone-open-cnt">' + esc_(intStr_(d.open.tickets)) + '</span></span></div>' +
+              '<div class="wwd-rs271-chips" data-rs271-chips="open">' + renderChipsHtml_(d.open.tickets, 'open', undefined, openNewFlags280_(d)) + '</div>' +
             '</div>' +
             '<div class="wwd-rs271-zone-arrow" aria-hidden="true">→</div>' +
             '<div class="wwd-rs271-zone is-closed" data-rs271-zone="closed">' +
@@ -45240,7 +45336,9 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
 
       var openChips = card.querySelector('[data-rs271-chips="open"]');
       var closedChips = card.querySelector('[data-rs271-chips="closed"]');
-      if (updateZoneChips_(openChips, prev.open ? prev.open.tickets : 0, next.open.tickets, 'open', opts)) collapsedZones++;
+      var openOpts280 = Object.assign({}, opts, { newFlags: openNewFlags280_(next) });
+      if (updateZoneChips_(openChips, prev.open ? prev.open.tickets : 0, next.open.tickets, 'open', openOpts280)) collapsedZones++;
+      paintNewPill280_(card, next);
       if (updateZoneChips_(closedChips, prev.closed ? prev.closed.tickets : 0, next.closed.tickets, 'closed', opts)) collapsedZones++;
 
       var tsEl = card.querySelector('[data-rs271-ts]');
