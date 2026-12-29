@@ -2609,7 +2609,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v265 · 2026-12-28 12:25 CST</p>
+<p id="wwd-app-version">版本 v266 · 2026-12-28 18:15 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2659,7 +2659,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v265 · 2026-12-28 12:25 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v266 · 2026-12-28 18:15 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -29301,6 +29301,7 @@ button.wwd-mt-stt-toggle-v165{display:inline-flex;align-items:center;margin:0 0 
         </div>
       </div>
       <div class="wwd-sch-header-right">
+        <button type="button" class="pbtn wwd-sch-fs-exit-v266" id="wwd-sch-fs-exit-v266" aria-label="退出全螢幕橫向排班" title="退出全螢幕" hidden>✕ 退出全螢幕</button>
         <button type="button" class="pbtn wwd-btn-back">返回主畫面</button>
         <button type="button" class="pbtn wwd-sch-share-btn is-disabled" id="wwd-sch-share-btn" aria-label="分享班表" title="分享班表" aria-disabled="true">
           <svg class="wwd-sch-share-ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 10H6.5A1.5 1.5 0 0 0 5 11.5v7A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 17.5 10H15.5"/><path d="M12 15V3.5"/><path d="M8.25 7.25 12 3.5l3.75 3.75"/></svg>
@@ -29314,6 +29315,7 @@ button.wwd-mt-stt-toggle-v165{display:inline-flex;align-items:center;margin:0 0 
       <label>門市 <select id="wwd-sch-store"></select></label>
       <label>部門 <select id="wwd-sch-dept"><option value="front">前台排班</option><option value="back">後廚排班</option></select></label>
       <button type="button" class="pbtn wwd-sch-pdf-btn-v231" id="wwd-sch-pdf-btn-v231" aria-label="傳送該部門班表 PDF" title="預覽並透過簡訊或 Email 傳送該部門班表 PDF">📄 傳送 PDF</button>
+      <button type="button" class="pbtn wwd-sch-fs-btn-v266" id="wwd-sch-fs-btn-v266" aria-label="全螢幕橫向排班" title="全螢幕橫向排班（可直接編輯班表）">⛶ 全螢幕橫向排班</button>
       <div class="wwd-sch-weeknav">
         <button type="button" class="pbtn wwd-sch-arrow" id="wwd-sch-prev" aria-label="上一週" title="上一週">◀</button>
         <span id="wwd-sch-range" class="wwd-sch-range"></span>
@@ -29331,7 +29333,7 @@ button.wwd-mt-stt-toggle-v165{display:inline-flex;align-items:center;margin:0 0 
     <div id="wwd-sch-rules-panel" class="wwd-sch-rules" hidden></div>
     <div id="wwd-sch-strip" class="wwd-sch-strip" hidden></div>
     <div id="wwd-sch-base-warn" class="wwd-sch-base-warn" role="alert" hidden></div>
-    <div id="wwd-sch-lp-hint-v231" class="wwd-sch-lp-hint-v231">💡 長按排班表可進入固定橫向全螢幕檢視</div>
+    <div id="wwd-sch-lp-hint-v231" class="wwd-sch-lp-hint-v231">💡 按「⛶ 全螢幕橫向排班」或長按排班表，可進入全螢幕橫向排班（可直接編輯）</div>
     <div id="wwd-sch-table-wrap" class="wwd-sch-table-wrap"></div>
   </div>
 </div>
@@ -38799,7 +38801,8 @@ html.wwd-sch231-share-open,html.wwd-sch231-share-open body{overflow:hidden!impor
       if (lpPressTimer) { clearTimeout(lpPressTimer); lpPressTimer = null; }
       if (wrap) wrap.classList.remove('wwd-sch-lp-pressing');
       suppressClickUntil = Date.now() + 650;
-      openSchedLandscapeV231_();
+      if (window.WWD_SCH266_ && typeof window.WWD_SCH266_.open === 'function') window.WWD_SCH266_.open();   // v266：長按改開可編輯的全螢幕橫向排班
+      else openSchedLandscapeV231_();
     }, LP_DELAY_MS);
   }
 
@@ -44128,6 +44131,172 @@ document.addEventListener('change', function(e){
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind_); else bind_();
   window.showSnapshotV259_ = showSnapshotV259_;
 })();
+</script>
+
+
+<style id="wwd-v266-fullscreen-schedule-style">
+/* ---- v266（Todd 2026-12-28 18:11 CST 電話）：排班系統「全螢幕橫向排班」——直接把真正的排班畫面放大成全螢幕橫向，可編輯、可切前台／後廚、可傳送 PDF ---- */
+#wwd-schedule-screen .wwd-sch-fs-btn-v266{flex:0 0 auto;white-space:nowrap;background:#1f4e79;color:#fff;border:1px solid #1f4e79;font-weight:700;min-height:32px;padding:4px 10px;border-radius:8px}
+#wwd-schedule-screen .wwd-sch-fs-btn-v266:active{background:#173a5c}
+#wwd-schedule-screen .wwd-sch-fs-exit-v266{display:none;align-items:center;justify-content:center;white-space:nowrap;background:#fff;color:#b91c1c;border:1px solid #fca5a5;font-weight:800;border-radius:999px;min-height:34px;padding:5px 12px;cursor:pointer}
+#wwd-schedule-screen .wwd-sch-fs-exit-v266[hidden]{display:none!important}
+html.wwd-sch266-fs-open,html.wwd-sch266-fs-open body{overflow:hidden!important}
+html.wwd-sch266-fs-open #wwd-app-version,html.wwd-sch266-fs-open #wwd-test-tag{visibility:hidden!important}
+#wwd-schedule-screen.wwd-sch266-fs{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;z-index:12000!important;transform:none;background:#f4f6f8;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)!important}
+#wwd-schedule-screen.wwd-sch266-fs.is-rotated{top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;width:100vh!important;height:100vw!important;width:100dvh!important;height:100dvw!important;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center;padding:0 env(safe-area-inset-bottom,0px) 0 env(safe-area-inset-top,0px)!important}
+#wwd-schedule-screen.wwd-sch266-fs .wwd-sch-fs-btn-v266{display:none!important}
+#wwd-schedule-screen.wwd-sch266-fs .wwd-sch-fs-exit-v266:not([hidden]){display:inline-flex}
+#wwd-schedule-screen.wwd-sch266-fs .wwd-sticky-bar .wwd-check-header{padding:4px 10px!important}
+#wwd-schedule-screen.wwd-sch266-fs .wwd-sch-title-row h1{font-size:16px!important}
+#wwd-schedule-screen.wwd-sch266-fs .wwd-check-kicker{display:none}
+#wwd-schedule-screen.wwd-sch266-fs > .wwd-sch-wrap{display:flex;flex-direction:column;overflow:hidden;padding:4px 8px 4px!important}
+#wwd-schedule-screen.wwd-sch266-fs .wwd-sch-controls{flex:0 0 auto;flex-wrap:nowrap;gap:4px 8px;margin:0 0 4px;overflow-x:auto;zoom:1}
+#wwd-schedule-screen.wwd-sch266-fs .wwd-sch-controls > .wwd-sch-weeknav,
+#wwd-schedule-screen.wwd-sch266-fs .wwd-sch-controls > .wwd-sch-actions{flex:0 0 auto!important}
+#wwd-schedule-screen.wwd-sch266-fs .wwd-sch-controls .pbtn{min-height:30px;padding:3px 9px;font-size:12.5px;white-space:nowrap}
+#wwd-schedule-screen.wwd-sch266-fs .wwd-sch-controls > label{white-space:nowrap;font-size:12.5px}
+#wwd-schedule-screen.wwd-sch266-fs .wwd-sch-lp-hint-v231{display:none}
+#wwd-schedule-screen.wwd-sch266-fs #wwd-sch-table-wrap{flex:1 1 auto;min-height:0!important;max-height:none!important}
+#wwd-schedule-screen.wwd-sch266-fs > .wwd-v233b-dock{padding:3px 8px}
+/* 全螢幕期間，排班相關的確認視窗與 PDF 預覽／分享頁必須在全螢幕層之上 */
+html.wwd-sch266-fs-open #wwd-sch-leave-modal{z-index:12020!important}
+html.wwd-sch266-fs-open #wwd-sch-share-page{z-index:12030!important}
+html.wwd-sch266-fs-open #wwd-sched-landscape-modal-v231{z-index:12030!important}
+/* v233 把 PDF 預覽改回直式；但在「直向握持＋全螢幕旋轉」時，直式預覽相對使用者是側躺的，
+   所以只在這個狀態下把 PDF 預覽跟著旋轉 90°，與全螢幕排班同方向。一般模式與手機本身橫向時維持 v233 直式。 */
+html.wwd-sch266-fs-open.wwd-sch266-rotated #wwd-sch-share-page,
+html.wwd-sch266-fs-open.wwd-sch266-rotated #wwd-sch-share-page.is-rotated{top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;width:100vh!important;height:100vw!important;width:100dvh!important;height:100dvw!important;transform:translate(-50%,-50%) rotate(90deg)!important;transform-origin:center center!important;padding:0 env(safe-area-inset-bottom,0px) 0 env(safe-area-inset-top,0px)!important}
+html.wwd-sch266-fs-open.wwd-sch266-rotated #wwd-sch-leave-modal{top:50%;left:50%;right:auto;bottom:auto;width:100vh;height:100vw;width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center}
+/* ---- end v266 ---- */
+</style>
+
+<script id="wwd-v266-fullscreen-schedule-script">
+// ===================== v266（Todd 2026-12-28 18:11 CST 電話）：排班系統全螢幕橫向排班 =====================
+// 做法：不複製表格，而是把真正的 #wwd-schedule-screen 加上全螢幕 class（直向時旋轉 90°），
+// 所以所有既有的點格改班、門市／部門／週次切換、暫存／存檔、傳送 PDF 都原封不動可用。
+(function(){
+  var fsOpen = false;
+  var savedScrollY = 0;
+
+  function scr_(){ return document.getElementById('wwd-schedule-screen'); }
+  function isPortrait_(){ return window.innerHeight > window.innerWidth; }
+
+  function updateOrientation_(){
+    var scr = scr_();
+    if (!scr || !fsOpen) return;
+    var portrait = isPortrait_();
+    scr.classList.toggle('is-rotated', portrait);
+    document.documentElement.classList.toggle('wwd-sch266-rotated', portrait);
+    if (portrait) {
+      scr.style.setProperty('width', window.innerHeight + 'px', 'important');
+      scr.style.setProperty('height', window.innerWidth + 'px', 'important');
+    } else {
+      scr.style.removeProperty('width');
+      scr.style.removeProperty('height');
+    }
+    if (typeof sch171FixHeadOffsets_ === 'function') {
+      setTimeout(function(){ try { sch171FixHeadOffsets_(document.getElementById('wwd-sch-table-wrap')); } catch (e) {} }, 30);
+    }
+  }
+
+  // 旋轉 90° 時 getBoundingClientRect().height 會變成元素的「寬度」，原本的 sticky 表頭 top 會被放大而蓋住員工列。
+  // 旋轉狀態下改用 offsetHeight（不受 transform 影響）計算。
+  function fixRotatedHeadOffsets_(){
+    var box = document.getElementById('wwd-sch-table-wrap');
+    var t = box && box.querySelector('table.wwd-sch-table-v171');
+    if (!t) return;
+    var map = [
+      ['wwd-sch-hr-date', '--sch171-top1'],
+      ['wwd-sch-hr-rec', '--sch171-top2'],
+      ['wwd-sch-hr-dept', '--sch171-top3'],
+      ['wwd-sch-hr-all', '--sch171-top4'],
+      ['wwd-sch-hr-rec222', '--sch222-top5']
+    ];
+    var top = 0;
+    for (var i = 0; i < map.length; i++) {
+      var row = t.querySelector('thead tr.' + map[i][0]);
+      t.style.setProperty(map[i][1], top + 'px');
+      if (row) top += row.offsetHeight || 0;
+    }
+  }
+  if (typeof window.sch171FixHeadOffsets_ === 'function') {
+    var origFix266_ = window.sch171FixHeadOffsets_;
+    window.sch171FixHeadOffsets_ = function(box){
+      var r = origFix266_.apply(this, arguments);
+      try {
+        if (fsOpen && isPortrait_() && box && box.id === 'wwd-sch-table-wrap') fixRotatedHeadOffsets_();
+      } catch (e) {}
+      return r;
+    };
+  }
+
+  function openFs_(){
+    var scr = scr_();
+    if (!scr || scr.hidden || fsOpen) return;
+    var wrap = document.getElementById('wwd-sch-table-wrap');
+    if (!wrap || !wrap.querySelector('table')) return;
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+    fsOpen = true;
+    scr.classList.add('wwd-sch266-fs');
+    document.documentElement.classList.add('wwd-sch266-fs-open');
+    var exitBtn = document.getElementById('wwd-sch-fs-exit-v266');
+    if (exitBtn) exitBtn.hidden = false;
+    updateOrientation_();
+  }
+
+  function closeFs_(){
+    var scr = scr_();
+    if (!scr || !fsOpen) return;
+    fsOpen = false;
+    scr.classList.remove('wwd-sch266-fs', 'is-rotated');
+    scr.style.removeProperty('width');
+    scr.style.removeProperty('height');
+    document.documentElement.classList.remove('wwd-sch266-fs-open', 'wwd-sch266-rotated');
+    var exitBtn = document.getElementById('wwd-sch-fs-exit-v266');
+    if (exitBtn) exitBtn.hidden = true;
+    if (typeof sch171FixHeadOffsets_ === 'function') {
+      setTimeout(function(){ try { sch171FixHeadOffsets_(document.getElementById('wwd-sch-table-wrap')); } catch (e) {} }, 30);
+    }
+    try { window.scrollTo(0, savedScrollY); } catch (e) {}
+  }
+
+  function overlayOpen_(id){
+    var el = document.getElementById(id);
+    return !!(el && !el.hidden);
+  }
+
+  function bind_(){
+    var scr = scr_();
+    if (!scr || scr.dataset.v266Bound) return;
+    scr.dataset.v266Bound = '1';
+    var btn = document.getElementById('wwd-sch-fs-btn-v266');
+    if (btn) btn.addEventListener('click', openFs_);
+    var exitBtn = document.getElementById('wwd-sch-fs-exit-v266');
+    if (exitBtn) exitBtn.addEventListener('click', closeFs_);
+    window.addEventListener('resize', updateOrientation_);
+    window.addEventListener('orientationchange', function(){ setTimeout(updateOrientation_, 60); });
+    document.addEventListener('keydown', function(ev){
+      if (ev.key !== 'Escape' || !fsOpen) return;
+      if (overlayOpen_('wwd-sch-share-page') || overlayOpen_('wwd-sch-leave-modal')) return;   // 先讓上層視窗自己關閉
+      closeFs_();
+    });
+    // 離開排班畫面（例如按「返回主畫面」）時自動退出全螢幕
+    if (typeof MutationObserver === 'function') {
+      new MutationObserver(function(){ if (fsOpen && scr.hidden) closeFs_(); }).observe(scr, { attributes: true, attributeFilter: ['hidden'] });
+    }
+  }
+
+  window.WWD_SCH266_ = {
+    open: openFs_,
+    close: closeFs_,
+    isOpen: function(){ return fsOpen; },
+    updateOrientation: updateOrientation_
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind_);
+  else bind_();
+})();
+// ===================== end v266 =====================
 </script>
 
 </body>
