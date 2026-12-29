@@ -2624,7 +2624,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v269 · 2026-12-28 20:20 CST</p>
+<p id="wwd-app-version">版本 v270 · 2026-12-28 21:56 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2674,7 +2674,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v269 · 2026-12-28 20:20 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v270 · 2026-12-28 21:56 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -4248,7 +4248,7 @@ function applyHomeMenuVisibility_(){
   try { if (typeof wwdV208SyncHomeGroups_ === 'function') wwdV208SyncHomeGroups_(); } catch (eV208S) {}   // v208
   try { wwdV211SyncHomeButtons_(); } catch (e211b) {}   // v211：requires_onsite 頁面，離店時隱藏按鈕
 }
-var wwdGeo = { status: 'pending' };
+var wwdGeo = { status: 'idle' };   // v270：登入前不定位
 var wwdStoreLocked = false;
 var wwdStoreId = '';
 var wwdStoreSource = '';
@@ -5645,21 +5645,55 @@ function requestReverseGeocode(lat, lng){
   }, function(){});
 }
 
+var wwdGeoGen_ = 0;   // v270：每次重新定位 +1，舊的回呼／計時器一律作廢
 function startGeolocation(){
+  // v270：高精度 6 秒 → 失敗／逾時自動改一般精度（可用快取）5 秒 → 仍失敗顯示「無法定位」。
+  // 另外用 JS setTimeout 保險計時：iOS 低電量／PWA 回到前景時若 success 與 error 都不回呼，也不會永遠停在「定位中…」。
+  var gen = ++wwdGeoGen_;
   wwdGeo = { status: 'pending' };
   paintGps();
   if (!navigator.geolocation) {
     applyGeoFailure('unavailable');
     return;
   }
-  navigator.geolocation.getCurrentPosition(function(pos){
-    var c = pos && pos.coords;
-    if (!c) { applyGeoFailure('unavailable'); return; }
-    applyGeoResult(c.latitude, c.longitude, c.accuracy);
-  }, function(err){
-    if (err && err.code === 1) applyGeoFailure('denied');
-    else applyGeoFailure('unavailable');
-  }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
+  function request_(opts, guardMs, onFail){
+    var settled = false;
+    var timer = setTimeout(function(){
+      if (settled || gen !== wwdGeoGen_) return;
+      settled = true;
+      onFail(null);
+    }, guardMs);
+    try {
+      navigator.geolocation.getCurrentPosition(function(pos){
+        if (settled || gen !== wwdGeoGen_) return;
+        settled = true;
+        clearTimeout(timer);
+        var c = pos && pos.coords;
+        if (!c) { onFail(null); return; }
+        applyGeoResult(c.latitude, c.longitude, c.accuracy);
+      }, function(err){
+        if (settled || gen !== wwdGeoGen_) return;
+        settled = true;
+        clearTimeout(timer);
+        onFail(err || {});
+      }, opts);
+    } catch (eGeo) {
+      if (settled || gen !== wwdGeoGen_) return;
+      settled = true;
+      clearTimeout(timer);
+      onFail(null);
+    }
+  }
+  function fallback_(){
+    request_({ enableHighAccuracy: false, timeout: 5000, maximumAge: 300000 }, 5500, function(err){
+      if (err && err.code === 1) applyGeoFailure('denied');
+      else applyGeoFailure('unavailable');
+    });
+  }
+  request_({ enableHighAccuracy: true, timeout: 6000, maximumAge: 30000 }, 6500, function(err){
+    if (err && err.code === 1) { applyGeoFailure('denied'); return; }
+    fallback_();
+  });
   try { wwdV211SyncHomeButtons_(); } catch (e211g) {}   // v211
 }
 
@@ -8041,6 +8075,7 @@ function ensureStoreSelection(){
 }
 
 function showHome(){
+  try { if (!wwdGeo || !wwdGeo.status || wwdGeo.status === 'idle') setTimeout(startGeolocation, 0); } catch (e270g) {}   // v270：登入成功後才開始定位（含 JS 保險計時與一般精度備援）
   if (typeof window.wwdSnapClearV264_ === 'function') window.wwdSnapClearV264_();
   else window.wwdSnapReturnV264_ = '';
   if (typeof dcTestValidateAtLoad_ === 'function') dcTestValidateAtLoad_(true);   // v68：載入時沒問成（例如離線）→ 登入後再問一次
@@ -25351,8 +25386,7 @@ document.addEventListener('DOMContentLoaded', function(){
   bindStoreSelects();
   bindPhotoAndSummary();
   bindNightlyServerPicker_();
-  startGeolocation();
-  restoreSession();
+  restoreSession();   // v270：登入畫面不呼叫 startGeolocation()；登入成功進入 showHome() 後才定位
 });
 
 /* ===== v82（Todd 12/9 電話）：iOS Safari 的 touchmove 保險。手指上下拖、而手指下沒有還能往那個方向捲的內層捲動區時，
@@ -44591,12 +44625,17 @@ html.wwd-sch266-fs-open.wwd-sch266-rotated #wwd-sch-share-page .wwd-sch-share-bo
   var MAIL_ICO = '<svg class="wwd-v269-act-ico" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>';
   var CLOSE_ICO = '<svg class="wwd-v269-act-ico" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
   function wrapIco_(svg){ return '<span class="wwd-v269-actico" aria-hidden="true">' + svg + '</span>'; }
+  var I18N_ = { '簡訊': ['SMS', 'SMS'], 'Email': ['Email', 'Email'], '離開': ['Close', 'Cerrar'] };   // v270
+  function labelSpan_(label){
+    var t = I18N_[label];
+    return '<span' + (t ? ' data-i18n-en="' + t[0] + '" data-i18n-es="' + t[1] + '"' : '') + '>' + label + '</span>';
+  }
   function setBtn_(btn, ico, label){
     if (!btn) return;
     var span = btn.querySelector('span:not(.wwd-v269-actico)');
-    if (btn.dataset.v269Done === '1') { if (span && span.textContent !== label) span.textContent = label; return; }
+    if (btn.dataset.v269Done === '1') return;   // v270：已處理過就不再把文字寫回中文，避免與語言翻譯互相觸發無窮迴圈
     btn.dataset.v269Done = '1';
-    btn.innerHTML = wrapIco_(ico) + '<span>' + label + '</span>';
+    btn.innerHTML = wrapIco_(ico) + labelSpan_(label);
   }
   function applySharePage_(){
     setBtn_(document.getElementById('wwd-sch-share-sms'), SMS_ICO, '簡訊');
@@ -44618,7 +44657,7 @@ html.wwd-sch266-fs-open.wwd-sch266-rotated #wwd-sch-share-page .wwd-sch-share-bo
     if (!lv) {
       lv = document.createElement('button');
       lv.type = 'button'; lv.id = 'meetingPdfModalLeaveV269'; lv.className = 'wwd-v269-meet-leave';
-      lv.innerHTML = wrapIco_(CLOSE_ICO) + '<span>離開</span>';
+      lv.innerHTML = wrapIco_(CLOSE_ICO) + labelSpan_('離開');
       lv.setAttribute('aria-label', '離開 PDF 預覽');
       // v255 規則不變：會議紀錄只分享 PDF 檔案；「離開」只關閉視窗
       lv.addEventListener('click', function(){ if (typeof closeMeetingPdfModal_ === 'function') closeMeetingPdfModal_(); });
@@ -44630,15 +44669,36 @@ html.wwd-sch266-fs-open.wwd-sch266-rotated #wwd-sch-share-page .wwd-sch-share-bo
   function apply_(){ applySharePage_(); applyMeeting_(); }
   function bind_(){
     apply_();
-    if (typeof MutationObserver === 'function') {
-      new MutationObserver(function(){ apply_(); }).observe(document.body, { childList: true, subtree: true });
-    }
+    // v270：移除 document.body MutationObserver（英文／西文時與語言翻譯觀察器互相觸發，造成整個畫面凍結）。
+    // 會議紀錄 PDF 視窗是之後才動態建立的，改在開啟時補套一次（setBtn_ 已處理過就直接返回）。
+    try {
+      if (typeof openMeetingPdfModal_ === 'function' && !openMeetingPdfModal_.__v270Wrapped) {
+        var origOpen270_ = openMeetingPdfModal_;
+        var wrapped270_ = function(){
+          var r = origOpen270_.apply(this, arguments);
+          try { applyMeeting_(); if (typeof wwdLocalizeDom_ === 'function') { var m = document.getElementById('meetingPdfModal'); if (m) wwdLocalizeDom_(m); } } catch (e270m) {}
+          return r;
+        };
+        wrapped270_.__v270Wrapped = true;
+        openMeetingPdfModal_ = wrapped270_;
+      }
+    } catch (e270w) {}
   }
   window.WWD_V269_ = { apply: apply_ };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind_); else bind_();
 })();
 // ===================== end v269 =====================
 </script>
+
+<style id="wwd-v270-login-gps-style">
+/* ---- v270：登入畫面不再取得／顯示 GPS（Todd 2026-12-28）；登入輸入框在 iOS Safari／主畫面 App 一律可點可輸入；隱藏中的彈窗不得攔截觸控 ---- */
+#wwd-login-screen #wwd-gps-status,#wwd-login-screen #wwd-gps-details{display:none!important}
+#wwd-login-screen input,#wwd-login-screen textarea{-webkit-user-select:text!important;user-select:text!important;pointer-events:auto!important;touch-action:manipulation}
+#wwd-login-screen button{pointer-events:auto!important;touch-action:manipulation}
+#wwd-login-screen .wwd-gps-status{pointer-events:auto}
+#wwd-sch-share-page[hidden],#meetingPdfModal[hidden],#wwd-sch-note-modal-v267[hidden],#wwd-sch-leave-modal[hidden]{display:none!important;pointer-events:none!important}
+/* ---- end v270 ---- */
+</style>
 
 </body>
 </html>
