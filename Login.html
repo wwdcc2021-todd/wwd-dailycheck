@@ -2609,7 +2609,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v277 · 2026-12-29 12:04 CST</p>
+<p id="wwd-app-version">版本 v278 · 2026-12-29 16:07 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2659,7 +2659,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v277 · 2026-12-29 12:04 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v278 · 2026-12-29 16:07 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -44035,7 +44035,7 @@ document.addEventListener('change', function(e){
       var hasPos = !!s.live_ops;
       var o = s.live_ops || {};
       s3 += '<div class="wwd-snap-row"><div class="wwd-snap-row-hdr"><span class="wwd-snap-store">' + esc_(s.store_name) + '</span>' +
-        (hasPos ? badge_('更新 ' + (o.updated_at_ct || '').slice(11, 19), 'ok') : badge_(tr264_('尚無 POS 資料', 'No POS data', 'Sin datos POS'), 'warn')) + '</div>';
+        (hasPos ? '<span class="wwd-snap-badge ok" data-rs278-detail="' + esc_(s.store_id != null && s.store_id !== '' ? s.store_id : (s.store_code || s.store_name || '')) + '">' + esc_('更新 ' + String(o.updated_at_ct || '').slice(11, 19)) + '</span>' : badge_(tr264_('尚無 POS 資料', 'No POS data', 'Sin datos POS'), 'warn')) + '</div>';
       s3 += '<div class="wwd-snap-grid">' +
           kv_('淨銷售 Net Sales', posMoney_(o.net_sales)) +
           kv_('訂單數 / 來客數', numStr_(posZero_(o.num_orders)) + ' 單 / ' + numStr_(posZero_(o.num_guests)) + ' 人') +
@@ -44102,6 +44102,7 @@ document.addEventListener('change', function(e){
     if (window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.renderTopCards === 'function') window.WWD_SNAP271_.renderTopCards(data && Array.isArray(data.stores) && data.stores.length ? data : { stores: allStores });
     var newTrack277 = document.getElementById('wwd-rs271-top');
     if (savedLeft277 && newTrack277) newTrack277.scrollLeft = savedLeft277;
+    if (window.WWD_SNAP271_ && window.WWD_SNAP271_.paintTimestampsV278) window.WWD_SNAP271_.paintTimestampsV278();
   }
 
   function load_(dateStr){
@@ -44116,12 +44117,23 @@ document.addEventListener('change', function(e){
       window.WWD_SNAP271_.renderTopCards({ stores: [] });
     }
     var tok = (typeof wwdToken === 'string' && wwdToken) ? wwdToken : '';
+    var reqEnv278 = (window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.getEnvMode === 'function') ? window.WWD_SNAP271_.getEnvMode() : 'prod';
+    var req278 = window.WWD_SNAP271_ && window.WWD_SNAP271_.beginTimestampReadV278 ? window.WWD_SNAP271_.beginTimestampReadV278(reqEnv278, SNAP259.date) : null;
     var done = function(res){
       SNAP259.inFlight = false;
-      if (res && res.ok === false) { setMsg_(res.message || res.error || '讀取今日總覽失敗'); return; }
+      if (req278 && window.WWD_SNAP271_.isOldDbReadV278(req278)) {
+        setMsg_('');
+        setTimeout(function(){ load_(SNAP259.date || todayCst_()); }, 0);
+        return;
+      }
+      if (res && res.ok === false) {
+        if (window.WWD_SNAP271_ && window.WWD_SNAP271_.failTimestampReadV278) window.WWD_SNAP271_.failTimestampReadV278(req278);
+        setMsg_(res.message || res.error || '讀取今日總覽失敗'); return;
+      }
       if (!res) res = { ok: true, stores: [] };
       setMsg_('');
       SNAP259.data = res;
+      if (window.WWD_SNAP271_ && window.WWD_SNAP271_.recordFullTimestampV278) window.WWD_SNAP271_.recordFullTimestampV278(res, req278, reqEnv278);
       render_(res);
       if (savedScroll264 && !window.wwdSnapReturnV264_) {
         var restored = savedScroll264;
@@ -44135,9 +44147,15 @@ document.addEventListener('change', function(e){
     };
     var fail = function(err){
       SNAP259.inFlight = false;
+      if (req278 && window.WWD_SNAP271_.isOldDbReadV278(req278)) {
+        setMsg_('');
+        setTimeout(function(){ load_(SNAP259.date || todayCst_()); }, 0);
+        return;
+      }
+      if (window.WWD_SNAP271_ && window.WWD_SNAP271_.failTimestampReadV278) window.WWD_SNAP271_.failTimestampReadV278(req278);
       setMsg_((err && err.message) || '讀取今日總覽失敗');
     };
-    var envMode272 = (window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.getEnvMode === 'function') ? window.WWD_SNAP271_.getEnvMode() : 'prod';
+    var envMode272 = reqEnv278;
     var opts272 = { env: envMode272 };
     if (typeof runServer_ === 'function') {
       runServer_('getRestaurantSnapshot', [tok, SNAP259.date, opts272], done, fail);
@@ -44482,6 +44500,259 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     return false;
   }
 
+  // v278：只在實際讀取 POS 資料時更新各店時間顏色；重繪、篩選與旋轉不視為新讀取。
+  var ts278 = { env: 'prod', date: '', stores: Object.create(null), details: Object.create(null), summary: null, ready: false };
+  var tsSeq278 = 0, tsApplied278 = 0, tsDbGen278 = 0;
+  var tsVisibilityObserver278 = null;
+
+  function key278_(s){
+    s = s || {};
+    var k = s.store_id != null && s.store_id !== '' ? s.store_id : (s.store_code || s.store_name || '');
+    return String(k);
+  }
+
+  function parsePosTime278_(value){
+    var s = value == null ? '' : String(value).trim();
+    var m = s.match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d+))?)?(?:\s*(Z|[+-]\d{2}(?::?\d{2})?|CST|CDT|CT))?$/i);
+    if (!m) return NaN;
+    var y=+m[1], mo=+m[2], d=+m[3], h=+m[4], mi=+m[5], se=+(m[6]||0);
+    var ms = m[7] ? Math.floor(Number('0.' + m[7]) * 1000) : 0;
+    var utc = Date.UTC(y,mo-1,d,h,mi,se,ms);
+    var check = new Date(Date.UTC(y,mo-1,d,h,mi,se));
+    if (check.getUTCFullYear() !== y || check.getUTCMonth() !== mo-1 || check.getUTCDate() !== d || h > 23 || mi > 59 || se > 59) return NaN;
+    var z = (m[8] || '').toUpperCase();
+    if (z === 'Z') return utc;
+    if (z === 'CST') return utc + 6*3600000;
+    if (z === 'CDT') return utc + 5*3600000;
+    if (z && z !== 'CT') {
+      var digits = z.slice(1).replace(':','');
+      var mins = Number(digits.slice(0,2))*60 + Number(digits.slice(2) || 0);
+      return utc - (z.charAt(0) === '-' ? -1 : 1)*mins*60000;
+    }
+    try {
+      var offset = function(t){
+        var p = {};
+        new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
+          .formatToParts(new Date(t)).forEach(function(x){ p[x.type]=x.value; });
+        return Date.UTC(+p.year,+p.month-1,+p.day,Number(p.hour)%24,+p.minute,+p.second) - Math.floor(t/1000)*1000;
+      };
+      var first = utc - offset(utc);
+      return utc - offset(first);
+    } catch(e) { return utc + 6*3600000; }
+  }
+
+  function clearTs278_(){
+    ts278 = { env:state.envMode, date:'', stores:Object.create(null), details:Object.create(null), summary:null, ready:false };
+  }
+
+  function compareTs278_(map, key, value, env){
+    var prev = map[key];
+    var raw = value == null ? '' : String(value).trim();
+    var parsed = parsePosTime278_(raw);
+    var valid = isFinite(parsed);
+    var green = false;
+    if (valid) {
+      if (!prev) {
+        var age = Date.now() - parsed;
+        green = env === 'test' || (age <= 180000 && age >= -180000);
+      } else {
+        var before = parsePosTime278_(prev.value);
+        green = !isFinite(before) || parsed > before || (env === 'test' && parsed !== before);
+      }
+    }
+    var entry = {
+      value: valid ? raw : '',
+      displayed: valid ? raw : (prev ? prev.displayed : ''),
+      green: green,
+      env: env
+    };
+    map[key] = entry;
+    return entry;
+  }
+
+  function processVisibility278_(records){
+    if (!records || !records.length) return;
+    var scr = document.getElementById('wwd-snapshot-screen');
+    if (!scr) return;
+    var left = !!scr.hidden;
+    for (var i=1;i<records.length;i++) if (records[i].oldValue !== null) left=true;
+    if (left) {
+      clearTs278_();
+      ts278.left = true;
+    }
+  }
+
+  function flushVisibility278_(){
+    if (tsVisibilityObserver278) processVisibility278_(tsVisibilityObserver278.takeRecords());
+  }
+
+  function beginTsRead278_(env,date){
+    flushVisibility278_();
+    return { seq:++tsSeq278, dbGen:tsDbGen278, env:env || state.envMode, date:date || '' };
+  }
+
+  function oldDbRead278_(req){
+    return !!(req && req.dbGen !== tsDbGen278);
+  }
+
+  function acceptTsRead278_(req,res){
+    flushVisibility278_();
+    var scr = document.getElementById('wwd-snapshot-screen');
+    if (scr && scr.hidden) return false;
+    if (req) {
+      if (oldDbRead278_(req)) return false;
+      if (req.seq < tsApplied278) return false;
+    }
+    if (req) tsApplied278 = req.seq;
+    return true;
+  }
+
+  function contextTs278_(env,date){
+    date = date || '';
+    if (ts278.env !== env || (date && ts278.date && date !== ts278.date)) clearTs278_();
+    ts278.env = env;
+    if (date) ts278.date = date;
+    ts278.left = false;
+  }
+
+  function fullTsValue278_(s){
+    var d = normalizeStoreTop_(s);
+    var t = s && s.top_v271 || {};
+    var o = s && s.live_ops || {};
+    return d.last_seen_at_ct || t.sales_updated_at_ct || t.updated_at_ct || t.last_sync_at ||
+      (s && (s.updated_at_ct || s.last_sync_at || s.sales_updated_at)) || o.updated_at_ct || '';
+  }
+
+  function pollTsValue278_(s){
+    return s.last_seen_at_ct || s.updated_at_ct || s.last_sync_at || s.sales_updated_at || '';
+  }
+
+  function recordFullTs278_(res,req,env){
+    if (!acceptTsRead278_(req,res)) { paintTs278_(); return; }
+    contextTs278_(env,res && res.date || req && req.date || '');
+    var stores = res && Array.isArray(res.stores) ? res.stores : [];
+    var seen = Object.create(null);
+    stores.forEach(function(s){
+      if (!s) return;
+      var k=key278_(s);
+      seen[k]=true;
+      compareTs278_(ts278.stores,k,fullTsValue278_(s),env);
+      if (s.live_ops) compareTs278_(ts278.details,k,s.live_ops.updated_at_ct || '',env);
+      else if (ts278.details[k]) compareTs278_(ts278.details,k,'',env);
+    });
+    Object.keys(ts278.stores).forEach(function(k){
+      if (!seen[k]) delete ts278.stores[k];
+      if (!seen[k]) delete ts278.details[k];
+    });
+    finishTsRead278_();
+  }
+
+  function recordPollTs278_(res,req){
+    if (!acceptTsRead278_(req,res)) { paintTs278_(); return; }
+    var env = res && (res.env === 'test' || res.env === 'prod') ? res.env : (req && req.env || state.envMode);
+    if (!res || !res.ok || !Array.isArray(res.stores)) {
+      failTsMarked278_();
+      return;
+    }
+    contextTs278_(env,res.date || req && req.date || state.date);
+    var seen=Object.create(null);
+    res.stores.forEach(function(s){
+      if(!s) return;
+      var k=key278_(s);
+      seen[k]=true;
+      var value=pollTsValue278_(s);
+      compareTs278_(ts278.stores,k,value,env);
+      if (ts278.details[k]) {
+        var detail = s.sales_updated_at_ct || s.updated_at_ct || s.sales_updated_at || s.last_sync_at || value || '';
+        compareTs278_(ts278.details,k,detail,env);
+      }
+    });
+    Object.keys(ts278.stores).forEach(function(k){
+      if(!seen[k]) {
+        compareTs278_(ts278.stores,k,'',env);
+        if(ts278.details[k]) compareTs278_(ts278.details,k,'',env);
+      }
+    });
+    finishTsRead278_();
+  }
+
+  function finishTsRead278_(){
+    ts278.ready=true;
+    ts278.summary=Object.keys(ts278.stores).some(function(k){ return ts278.stores[k].green; });
+    paintTs278_();
+  }
+
+  function failTsMarked278_(){
+    [ts278.stores,ts278.details].forEach(function(map){
+      Object.keys(map).forEach(function(k){ map[k].green=false; });
+    });
+    ts278.ready=true;
+    ts278.summary=false;
+    paintTs278_();
+  }
+
+  function failTsRead278_(req){
+    if(!acceptTsRead278_(req,null)) { paintTs278_(); return; }
+    var env=req && req.env || state.envMode;
+    contextTs278_(env,req && req.date || state.date);
+    // If the very first read fails, the next successful read is a subsequent read.
+    if (!Object.keys(ts278.stores).length) {
+      var scr=document.getElementById('wwd-snapshot-screen');
+      if(scr) scr.querySelectorAll('#wwd-rs271-top [data-rs271-store]').forEach(function(card){
+        var k=card.getAttribute('data-rs271-store');
+        ts278.stores[k]={value:'',displayed:'',green:false,env:env};
+      });
+    }
+    failTsMarked278_();
+  }
+
+  function setTsColor278_(el,green){
+    if(!el) return;
+    el.classList.add('wwd-rs278-ts');
+    el.classList.toggle('is-updated',!!green);
+    el.classList.toggle('is-stale',!green);
+    el.setAttribute('data-rs278-status',green?'updated':'unchanged');
+    el.setAttribute('title',green ? tr_('POS 資料已更新','POS data updated','Datos POS actualizados') : tr_('POS 資料未更新','POS data not updated','Datos POS sin actualizar'));
+  }
+
+  function clearTsColors278_(){
+    var scr=document.getElementById('wwd-snapshot-screen');
+    if(!scr) return;
+    scr.querySelectorAll('.wwd-rs278-ts').forEach(function(el){
+      el.classList.remove('wwd-rs278-ts','is-updated','is-stale');
+      el.removeAttribute('data-rs278-status');
+      el.removeAttribute('title');
+    });
+  }
+
+  function paintTs278_(){
+    var scr=document.getElementById('wwd-snapshot-screen');
+    if(!scr) return;
+    if(!ts278.ready) { clearTsColors278_(); return; }
+    scr.querySelectorAll('#wwd-rs271-top [data-rs271-store]').forEach(function(card){
+      var k=card.getAttribute('data-rs271-store');
+      var entry=ts278.stores[k];
+      var el=card.querySelector('[data-rs271-ts]');
+      if(!el) return;
+      if(entry) {
+        var text=shortTime_(entry.displayed);
+        if(el.textContent!==text) el.textContent=text;
+        setTsColor278_(el,entry.green);
+      } else setTsColor278_(el,false);
+    });
+    scr.querySelectorAll('[data-rs278-detail]').forEach(function(el){
+      var entry=ts278.details[el.getAttribute('data-rs278-detail')];
+      if(entry) {
+        var time=shortTime_(entry.displayed).replace(/ CT$/,'');
+        var text='更新 '+(entry.displayed ? time : '');
+        if(el.textContent!==text) el.textContent=text;
+        setTsColor278_(el,entry.green);
+      } else setTsColor278_(el,false);
+    });
+    var summary=document.getElementById('wwd-rs259-stamp');
+    if(summary) setTsColor278_(summary,!!ts278.summary);
+  }
+
   function shortTime_(ts){
     if (!ts) return tr_('待補', 'N/A', 'Pend.');
     var s = String(ts).trim();
@@ -44782,11 +45053,19 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     wrap.innerHTML = html;
     body.insertBefore(wrap, body.firstChild);
     if (savedCarouselLeft && document.getElementById('wwd-snapshot-screen').classList.contains('wwd-rs277-landscape')) wrap.scrollLeft = savedCarouselLeft;
+    shown.forEach(function(s){
+      var k=key278_(s), entry=ts278.stores[k];
+      if (entry && state.storesById[s.store_id]) state.storesById[s.store_id].last_seen_at_ct=entry.displayed;
+    });
+    paintTs278_();
     fitAllMetrics_();
   }
 
   function applyOpenOrdersPoll_(res, opts){
     opts = opts || {};
+    if (opts.req278 && oldDbRead278_(opts.req278)) return { flown: 0 };
+    if (res && res.ok && res.env && (res.env === 'prod' || res.env === 'test') && res.env !== state.envMode && opts.req278) return { flown: 0 };
+    recordPollTs278_(res, opts.req278 || null);
     if (!res || !res.ok || !Array.isArray(res.stores)) return { flown: 0 };
     var totalFlown = 0;
     var collapsedZones = 0;
@@ -44856,6 +45135,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
       prev.reconciled = true;
       state.orderIdsByStore[sid] = nextIds;
     });
+    paintTs278_();
     return { flown: totalFlown, collapsed: collapsedZones };
   }
 
@@ -44871,8 +45151,9 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     state.pollCount++;
     var tok = (typeof wwdToken === 'string' && wwdToken) ? wwdToken : '';
     var dStr = state.date || (document.getElementById('wwd-rs259-date') && document.getElementById('wwd-rs259-date').value) || '';
-    var done = function(res){ state.pollInFlight = false; applyOpenOrdersPoll_(res); };
-    var fail = function(){ state.pollInFlight = false; };
+    var req278 = beginTsRead278_(state.envMode, dStr);
+    var done = function(res){ state.pollInFlight = false; applyOpenOrdersPoll_(res, { req278: req278 }); };
+    var fail = function(){ state.pollInFlight = false; failTsRead278_(req278); };
     var pollOpts = { env: state.envMode };
     if (typeof runServer_ === 'function') {
       runServer_('getRestaurantOpenOrdersV271', [tok, dStr, pollOpts], done, fail);
@@ -44912,6 +45193,13 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
   function toggleTestDbMode_(forceMode){
     if (!state.canUseTestDb) return;
     var nextMode = (forceMode === 'test' || forceMode === 'prod') ? forceMode : (state.envMode === 'test' ? 'prod' : 'test');
+    flushVisibility278_();
+    if (state.envMode !== nextMode) {
+      state.envMode = nextMode;
+      tsDbGen278++;
+      clearTs278_();
+      clearTsColors278_();
+    }
     state.envMode = nextMode;
     syncTestDbUi_();
     restartPolling_();
@@ -45049,6 +45337,8 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     window.addEventListener('resize', fitAllMetrics_);
     var scr = document.getElementById('wwd-snapshot-screen');
     if (scr && typeof MutationObserver === 'function') {
+      tsVisibilityObserver278 = new MutationObserver(processVisibility278_);
+      tsVisibilityObserver278.observe(scr, { attributes: true, attributeFilter: ['hidden'], attributeOldValue: true });
       new MutationObserver(function(){ syncLandscape_(); syncTestDbUi_(); syncSnapshotTitle_(); syncPolling_(); fitAllMetrics_(); }).observe(scr, { attributes: true, attributeFilter: ['hidden'] });
     }
     var body = document.getElementById('wwd-rs259-body');
@@ -45082,6 +45372,16 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     renderTopCards: renderTopCards_,
     fallbackStores: fallbackStores_,
     applyOpenOrdersPoll: applyOpenOrdersPoll_,
+    beginTimestampReadV278: beginTsRead278_,
+    isOldDbReadV278: oldDbRead278_,
+    recordFullTimestampV278: function(res, req, env){
+      var actual = res && res.env === 'test' ? 'test' : (res && res.env === 'prod' ? 'prod' : env);
+      if (actual === 'test' && res && res.can_use_test_db === false) actual='prod';
+      recordFullTs278_(res, req, actual || 'prod');
+    },
+    failTimestampReadV278: failTsRead278_,
+    paintTimestampsV278: paintTs278_,
+    getTimestampStateV278: function(){ return JSON.parse(JSON.stringify(ts278)); },
     launchFlyTickets: function(storeId, count, opts){
       var card = document.querySelector('#wwd-rs271-top [data-rs271-store="' + storeId + '"]');
       return launchFlyTickets_(card, count, opts);
@@ -45670,6 +45970,14 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
 #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-kbox{padding:3px 7px;line-height:1.2}
 #wwd-snapshot-screen.wwd-rs277-landscape #wwd-rs259-msg{position:absolute;top:3px;left:50%;transform:translateX(-50%);z-index:5;margin:0;padding:2px 8px;max-width:90%;background:rgba(255,255,255,.96);border-radius:6px;box-sizing:border-box;font-size:11px;pointer-events:none}
 #wwd-snapshot-screen.wwd-rs277-landscape #wwd-rs272-testdb-banner{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);z-index:5;margin:0;padding:1px 6px;max-width:95%;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+</style>
+<style id="wwd-v278-snapshot-timestamp-style">
+#wwd-snapshot-screen .wwd-rs278-ts{font-weight:700!important}
+#wwd-snapshot-screen .wwd-rs278-ts.is-updated{color:#15803d!important;-webkit-text-fill-color:#15803d!important}
+#wwd-snapshot-screen .wwd-rs278-ts.is-stale{color:#dc2626!important;-webkit-text-fill-color:#dc2626!important}
+#wwd-snapshot-screen .wwd-snap-badge.wwd-rs278-ts.is-updated{background:#e6f4ea!important}
+#wwd-snapshot-screen .wwd-snap-badge.wwd-rs278-ts.is-stale{background:#fef2f2!important}
+#wwd-snapshot-screen .wwd-rs271-sync>.wwd-rs271-dot+span.wwd-rs278-ts{font-size:12px}
 </style>
 </body>
 </html>
