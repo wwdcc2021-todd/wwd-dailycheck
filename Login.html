@@ -2609,7 +2609,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v271 · 2026-12-28 23:23 CST</p>
+<p id="wwd-app-version">版本 v272 · 2026-12-28 23:53 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2659,7 +2659,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v271 · 2026-12-28 23:23 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v272 · 2026-12-28 23:53 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -43544,9 +43544,11 @@ document.addEventListener('change', function(e){
     <div class="wwd-snap-bar">
       <label>日期 <input type="date" id="wwd-rs259-date"></label>
       <button type="button" class="pbtn" id="wwd-rs259-refresh">重新整理</button>
+      <button type="button" class="wwd-rs272-testdb-btn" id="wwd-rs272-testdb-btn" aria-pressed="false" hidden>測試庫</button>
       <span id="wwd-rs259-stamp" style="font-size:12.5px;color:#52606d"></span>
     </div>
     <div id="wwd-rs259-chips" class="wwd-snap-chips"></div>
+    <div id="wwd-rs272-testdb-banner" class="wwd-rs272-testdb-banner" hidden>測試資料庫模式（wuweidin_test，連續模擬 30 分鐘・有快有慢，不影響正式營收）</div>
     <div id="wwd-rs259-msg" class="wwd-snap-msg" hidden></div>
     <div id="wwd-rs259-body"></div>
   </div>
@@ -44113,10 +44115,12 @@ document.addEventListener('change', function(e){
       SNAP259.inFlight = false;
       setMsg_((err && err.message) || '讀取今日總覽失敗');
     };
+    var envMode272 = (window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.getEnvMode === 'function') ? window.WWD_SNAP271_.getEnvMode() : 'prod';
+    var opts272 = { env: envMode272 };
     if (typeof runServer_ === 'function') {
-      runServer_('getRestaurantSnapshot', [tok, SNAP259.date], done, fail);
+      runServer_('getRestaurantSnapshot', [tok, SNAP259.date, opts272], done, fail);
     } else if (window.google && google.script && google.script.run) {
-      google.script.run.withSuccessHandler(done).withFailureHandler(fail).getRestaurantSnapshot(tok, SNAP259.date);
+      google.script.run.withSuccessHandler(done).withFailureHandler(fail).getRestaurantSnapshot(tok, SNAP259.date, opts272);
     } else {
       fail({ message: '找不到伺服器呼叫介面' });
     }
@@ -44151,6 +44155,7 @@ document.addEventListener('change', function(e){
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind_); else bind_();
   window.showSnapshotV259_ = showSnapshotV259_;
+  window.wwdReloadSnapshotV272_ = function(){ load_(SNAP259.date || todayCst_()); };
 })();
 </script>
 <style id="wwd-v271-snapshot-top-style">
@@ -44262,6 +44267,14 @@ document.addEventListener('change', function(e){
 #wwd-snapshot-screen .wwd-rs271-drill > summary::after{content:'▾';font-size:14px;color:#64748b}
 #wwd-snapshot-screen .wwd-rs271-drill[open] > summary{margin-bottom:10px}
 #wwd-snapshot-screen .wwd-rs271-drill[open] > summary::after{content:'▴'}
+#wwd-snapshot-screen .wwd-rs272-testdb-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;font-size:12.5px;font-weight:700;cursor:pointer;line-height:1.2;white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease}
+#wwd-snapshot-screen .wwd-rs272-testdb-btn[hidden]{display:none!important}
+#wwd-snapshot-screen .wwd-rs272-testdb-btn.is-on{background:#fef3c7;border-color:#d97706;color:#92400e;box-shadow:0 0 0 2px rgba(245,158,11,.22)}
+#wwd-snapshot-screen .wwd-rs272-testdb-banner{background:#fffbeb;border:1px solid #f59e0b;color:#92400e;padding:8px 11px;border-radius:10px;margin:0 0 10px;font-size:12.5px;font-weight:700;line-height:1.4}
+#wwd-snapshot-screen .wwd-rs272-testdb-banner[hidden]{display:none!important}
+#wwd-snapshot-screen .wwd-rs271-slip.is-collapsing{transition:transform .38s cubic-bezier(.3,0,.2,1),opacity .38s ease;will-change:transform,opacity;pointer-events:none}
+@keyframes wwdRs272StackPop{0%{transform:scale(.62);opacity:.45}65%{transform:scale(1.16);opacity:1}100%{transform:scale(1);opacity:1}}
+#wwd-snapshot-screen .wwd-rs271-stack.is-stack-pop{animation:wwdRs272StackPop .28s cubic-bezier(.2,.9,.3,1.2) forwards}
 </style>
 
 <script id="wwd-v271-snapshot-top-script">
@@ -44269,7 +44282,9 @@ document.addEventListener('change', function(e){
 (function(){
   'use strict';
 
-  var POLL_MS = 60000;
+  var PROD_POLL_MS = 60000;
+  var TEST_POLL_MS = 10000;
+  var POLL_MS = PROD_POLL_MS;
   var state = {
     storesById: {},
     orderIdsByStore: {},
@@ -44277,8 +44292,11 @@ document.addEventListener('change', function(e){
     timerId: null,
     pollInFlight: false,
     pollCount: 0,
-    date: ''
+    date: '',
+    envMode: 'prod',
+    canUseTestDb: false
   };
+  function currentPollMs_(){ return state.envMode === 'test' ? TEST_POLL_MS : PROD_POLL_MS; }
 
   function lang_(){
     try { return (typeof wwdLang !== 'undefined' && wwdLang) ? String(wwdLang) : 'zh'; } catch (e) { return 'zh'; }
@@ -44320,11 +44338,11 @@ document.addEventListener('change', function(e){
 
   function calcStacks_(count){
     var n = Math.max(0, Math.floor(Number(count) || 0));
-    if (n <= 10) return { total: n, stacks: 0, singles: n };
-    return { total: n, stacks: Math.floor(n / 10), singles: n % 10 };
+    var stacks = n >= 20 ? Math.floor(n / 20) : 0;
+    return { total: n, stacks: stacks, singles: n - stacks * 20 };
   }
 
-  function renderChipsHtml_(count, kind){
+  function renderChipsHtml_(count, kind, newStackStartIdx){
     var info = calcStacks_(count);
     if (info.total === 0) {
       return '<span class="wwd-rs271-empty">' + esc_(kind === 'open' ? tr_('無未結單', 'No open', 'Sin abiertas') : tr_('尚無已結單', 'No closed', 'Sin cerradas')) + '</span>';
@@ -44332,12 +44350,51 @@ document.addEventListener('change', function(e){
     var cls = kind === 'open' ? 'is-open' : 'is-closed';
     var html = '';
     for (var i = 0; i < info.stacks; i++) {
-      html += '<span class="wwd-rs271-stack ' + cls + '" data-rs271-stack="10" title="10"><span>×10</span></span>';
+      var isNew = typeof newStackStartIdx === 'number' && i >= newStackStartIdx;
+      html += '<span class="wwd-rs271-stack ' + cls + (isNew ? ' is-stack-pop' : '') + '" data-rs271-stack="20"' + (isNew ? ' data-rs272-new-stack="1"' : '') + ' title="20"><span>×20</span></span>';
     }
     for (var j = 0; j < info.singles; j++) {
       html += '<span class="wwd-rs271-slip ' + cls + '" data-rs271-slip="1" title="1"></span>';
     }
     return html;
+  }
+
+  function updateZoneChips_(chipsEl, prevCount, nextCount, kind, opts){
+    if (!chipsEl) return false;
+    opts = opts || {};
+    var prevInfo = calcStacks_(prevCount);
+    var nextInfo = calcStacks_(nextCount);
+    if (nextInfo.stacks > prevInfo.stacks) {
+      var slips = chipsEl.querySelectorAll('.wwd-rs271-slip');
+      var targetX = 0, targetY = 0;
+      if (slips.length > 0) {
+        var r0 = slips[0].getBoundingClientRect();
+        targetX = r0.left;
+        targetY = r0.top;
+      }
+      chipsEl.setAttribute('data-rs272-collapsing', '1');
+      for (var i = 0; i < slips.length; i++) {
+        var sl = slips[i];
+        var rs = sl.getBoundingClientRect();
+        var dx = targetX - rs.left;
+        var dy = targetY - rs.top;
+        sl.classList.add('is-collapsing');
+        sl.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(0.45)';
+        sl.style.opacity = '0.15';
+      }
+      var collapseMs = typeof opts.collapseMs === 'number' ? opts.collapseMs : 380;
+      setTimeout(function(){
+        chipsEl.innerHTML = renderChipsHtml_(nextCount, kind, prevInfo.stacks);
+        chipsEl.removeAttribute('data-rs272-collapsing');
+        setTimeout(function(){
+          var pops = chipsEl.querySelectorAll('.is-stack-pop');
+          for (var p = 0; p < pops.length; p++) pops[p].classList.remove('is-stack-pop');
+        }, 320);
+      }, collapseMs);
+      return true;
+    }
+    chipsEl.innerHTML = renderChipsHtml_(nextCount, kind);
+    return false;
   }
 
   function shortTime_(ts){
@@ -44454,7 +44511,7 @@ document.addEventListener('change', function(e){
         '<div class="wwd-rs271-chart">' +
           '<div class="wwd-rs271-chart-top">' +
             '<span class="wwd-rs271-chart-title">' + esc_(tr_('Total 小票分布', 'Ticket Stack Chart', 'Gráfico de tickets')) + '</span>' +
-            '<span class="wwd-rs271-chart-legend">' + esc_(tr_('1 張＝1 單 ｜ >10 張十張一疊', '1 slip = 1 ticket | >10 stacked ×10', '1 papel = 1 orden | >10 pila ×10')) + '</span>' +
+            '<span class="wwd-rs271-chart-legend">' + esc_(tr_('1 張＝1 單 ｜ 20 張一疊', '1 slip = 1 ticket | 20/stack', '1 papel = 1 orden | 20/pila')) + '</span>' +
           '</div>' +
           '<div class="wwd-rs271-zones">' +
             '<div class="wwd-rs271-zone is-open" data-rs271-zone="open">' +
@@ -44568,10 +44625,34 @@ document.addEventListener('change', function(e){
     return chips;
   }
 
+  function syncTestDbUi_(){
+    var btn = document.getElementById('wwd-rs272-testdb-btn');
+    var banner = document.getElementById('wwd-rs272-testdb-banner');
+    var isOn = state.canUseTestDb && state.envMode === 'test';
+    if (btn) {
+      btn.hidden = !state.canUseTestDb;
+      btn.classList.toggle('is-on', isOn);
+      btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      btn.textContent = isOn ? tr_('測試庫 ON', 'Test DB ON', 'BD Prueba ON') : tr_('測試庫', 'Test DB', 'BD Prueba');
+    }
+    if (banner) {
+      banner.hidden = !isOn;
+      banner.textContent = tr_(
+        '測試資料庫模式（wuweidin_test，連續模擬 30 分鐘・有快有慢，不影響正式營收）',
+        'Test DB Mode (wuweidin_test, 30-min variable-pace sim, production unaffected)',
+        'Modo BD Prueba (wuweidin_test, sim 30 min, producción sin cambios)'
+      );
+    }
+  }
+
   function renderTopCards_(data){
     var body = document.getElementById('wwd-rs259-body');
     if (!body || !data || !Array.isArray(data.stores)) return;
     state.date = data.date || state.date;
+    if (typeof data.can_use_test_db === 'boolean') state.canUseTestDb = data.can_use_test_db;
+    if (data.env === 'test' && state.canUseTestDb) state.envMode = 'test';
+    else if (data.env === 'prod') state.envMode = 'prod';
+    syncTestDbUi_();
 
     var existingTop = document.getElementById('wwd-rs271-top');
     if (existingTop && existingTop.parentNode) existingTop.parentNode.removeChild(existingTop);
@@ -44609,6 +44690,7 @@ document.addEventListener('change', function(e){
     opts = opts || {};
     if (!res || !res.ok || !Array.isArray(res.stores)) return { flown: 0 };
     var totalFlown = 0;
+    var collapsedZones = 0;
     res.stores.forEach(function(next){
       var sid = next.store_id;
       var card = document.querySelector('#wwd-rs271-top [data-rs271-store="' + sid + '"]');
@@ -44655,8 +44737,8 @@ document.addEventListener('change', function(e){
 
       var openChips = card.querySelector('[data-rs271-chips="open"]');
       var closedChips = card.querySelector('[data-rs271-chips="closed"]');
-      if (openChips) openChips.innerHTML = renderChipsHtml_(next.open.tickets, 'open');
-      if (closedChips) closedChips.innerHTML = renderChipsHtml_(next.closed.tickets, 'closed');
+      if (updateZoneChips_(openChips, prev.open ? prev.open.tickets : 0, next.open.tickets, 'open', opts)) collapsedZones++;
+      if (updateZoneChips_(closedChips, prev.closed ? prev.closed.tickets : 0, next.closed.tickets, 'closed', opts)) collapsedZones++;
 
       var tsEl = card.querySelector('[data-rs271-ts]');
       if (tsEl && next.last_seen_at_ct) tsEl.textContent = shortTime_(next.last_seen_at_ct);
@@ -44670,7 +44752,7 @@ document.addEventListener('change', function(e){
       prev.reconciled = true;
       state.orderIdsByStore[sid] = nextIds;
     });
-    return { flown: totalFlown };
+    return { flown: totalFlown, collapsed: collapsedZones };
   }
 
   function isSnapshotActive_(){
@@ -44687,10 +44769,11 @@ document.addEventListener('change', function(e){
     var dStr = state.date || (document.getElementById('wwd-rs259-date') && document.getElementById('wwd-rs259-date').value) || '';
     var done = function(res){ state.pollInFlight = false; applyOpenOrdersPoll_(res); };
     var fail = function(){ state.pollInFlight = false; };
+    var pollOpts = { env: state.envMode };
     if (typeof runServer_ === 'function') {
-      runServer_('getRestaurantOpenOrdersV271', [tok, dStr], done, fail);
+      runServer_('getRestaurantOpenOrdersV271', [tok, dStr, pollOpts], done, fail);
     } else if (window.google && google.script && google.script.run) {
-      google.script.run.withSuccessHandler(done).withFailureHandler(fail).getRestaurantOpenOrdersV271(tok, dStr);
+      google.script.run.withSuccessHandler(done).withFailureHandler(fail).getRestaurantOpenOrdersV271(tok, dStr, pollOpts);
     } else {
       state.pollInFlight = false;
     }
@@ -44703,16 +44786,43 @@ document.addEventListener('change', function(e){
     }
   }
 
+  function restartPolling_(){
+    stopPolling_();
+    syncPolling_();
+  }
+
   function syncPolling_(){
+    var ms = currentPollMs_();
     if (isSnapshotActive_()) {
       if (state.timerId === null) {
-        state.timerId = setInterval(pollOnce_, POLL_MS);
+        state.timerId = setInterval(pollOnce_, ms);
       }
-      if (state.lastPollAt > 0 && (Date.now() - state.lastPollAt) >= POLL_MS) {
+      if (state.lastPollAt > 0 && (Date.now() - state.lastPollAt) >= ms) {
         pollOnce_();
       }
     } else {
       stopPolling_();
+    }
+  }
+
+  function toggleTestDbMode_(forceMode){
+    if (!state.canUseTestDb) return;
+    var nextMode = (forceMode === 'test' || forceMode === 'prod') ? forceMode : (state.envMode === 'test' ? 'prod' : 'test');
+    state.envMode = nextMode;
+    syncTestDbUi_();
+    restartPolling_();
+    var tok = (typeof wwdToken === 'string' && wwdToken) ? wwdToken : '';
+    var dStr = state.date || (document.getElementById('wwd-rs259-date') && document.getElementById('wwd-rs259-date').value) || '';
+    var act = nextMode === 'test' ? 'start' : 'stop';
+    var reload = function(){
+      if (typeof window.wwdReloadSnapshotV272_ === 'function') window.wwdReloadSnapshotV272_();
+    };
+    if (typeof runServer_ === 'function') {
+      runServer_('controlRestaurantTestSimV272', [tok, act, dStr], reload, reload);
+    } else if (window.google && google.script && google.script.run) {
+      google.script.run.withSuccessHandler(reload).withFailureHandler(reload).controlRestaurantTestSimV272(tok, act, dStr);
+    } else {
+      reload();
     }
   }
 
@@ -44732,11 +44842,22 @@ document.addEventListener('change', function(e){
         pollOnce_();
       });
     }
+    var testBtn = document.getElementById('wwd-rs272-testdb-btn');
+    if (testBtn && !testBtn.dataset.wwdBound272) {
+      testBtn.dataset.wwdBound272 = '1';
+      testBtn.addEventListener('click', function(){ toggleTestDbMode_(); });
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init_); else init_();
 
   window.WWD_SNAP271_ = {
-    POLL_MS: POLL_MS,
+    POLL_MS: PROD_POLL_MS,
+    PROD_POLL_MS: PROD_POLL_MS,
+    TEST_POLL_MS: TEST_POLL_MS,
+    getPollMs: currentPollMs_,
+    getEnvMode: function(){ return state.envMode; },
+    canUseTestDb: function(){ return state.canUseTestDb; },
+    toggleTestDbMode: toggleTestDbMode_,
     calcStacks: calcStacks_,
     fmtPlus: fmtPlus_,
     renderTopCards: renderTopCards_,

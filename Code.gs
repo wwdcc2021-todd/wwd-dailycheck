@@ -146,7 +146,7 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v271';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
+var APP_VERSION = 'v272';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
    // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-28';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
 var APP_BUILD_TIME = '23:23';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
@@ -698,6 +698,7 @@ function dcApiMethods_() {
     getPosAnalyticsV226: getPosAnalyticsV226,   // v226：餐館營收資訊「分析」日／週／月對比（唯讀）
   getRestaurantSnapshot: getRestaurantSnapshot,   // v259-draft：今日總覽 / Restaurant Snapshot（唯讀）
     getRestaurantOpenOrdersV271: getRestaurantOpenOrdersV271,   // v271：今日總覽 60s 輕量未結輪詢（唯讀）
+    controlRestaurantTestSimV272: controlRestaurantTestSimV272, // v272：僅老闆啟停 wuweidin_test 30 分鐘模擬器
     getScheduleActualAttendanceV222: getScheduleActualAttendanceV222,   // v222：排班系統實際出勤（唯讀，讀既有打卡紀錄）
     getAttendanceWeekCompareV233: getAttendanceWeekCompareV233,   // v233：員工出勤週對照表（唯讀，班表 vs 實際打卡）
     getXlbDeptNightAuditList: getXlbDeptNightAuditList, sendXlbDeptNightAuditRequest: sendXlbDeptNightAuditRequest   // v170：排班系統：公開唯讀，open 店清單（Daily Check 與 Check-in 2 共用）
@@ -27212,7 +27213,7 @@ function snapLoadOpenStoresV259_() {
   });
 }
 
-function getRestaurantSnapshot(token, dateStr) {
+function getRestaurantSnapshot(token, dateStr, opts) {
   v211CaptureArgs_(arguments);
   try {
     var session = loadSession_(token);
@@ -27241,8 +27242,9 @@ function getRestaurantSnapshot(token, dateStr) {
     var punchRes = dailyMacCall_('/checkin/punches', { date: ymd, start_date: ymd, end_date: ymd });
     var preopenListRes = dailyMacCall_('/preopen/list', { date: ymd, limit: 30 });
     var posLiveRes = dailyMacCall_('/pos/live_sales', { date: ymd, business_date: ymd });
+    var envInfo272 = snap272ResolveEnv_(session, opts);
     var openSnapRes = null;
-    try { openSnapRes = dailyMacCall_('/pos/open_orders_snapshot', { date: ymd, business_date: ymd }); } catch (eSnap271) { openSnapRes = null; }
+    try { openSnapRes = dailyMacCall_('/pos/open_orders_snapshot', { date: ymd, business_date: ymd, env: envInfo272.env }); } catch (eSnap271) { openSnapRes = null; }
     var closingListRes = dailyMacCall_('/daily/list', { kind: 'closing', format: 'objects', limit: 60, order: 'desc' });
     var cashAuditRes = dailyMacCall_('/audit/cash_list', { limit: 400, order: 'desc' });
     var precloseAuditRes = dailyMacCall_('/preclose/audit_list', { limit: 300, exclude_test: true });
@@ -27558,24 +27560,28 @@ function getRestaurantSnapshot(token, dateStr) {
           });
         }
       } catch (eBk271) { bkSchedAvail271 = false; bkAbsent271 = []; }
-      var openSnap271 = snap271NormalizeOpenSnap_(openSnapRes, pos, sid);
+      var isTestEnv272 = (envInfo272.env === 'test');
+      var openSnap271 = snap271NormalizeOpenSnap_(openSnapRes, isTestEnv272 ? null : pos, sid);
+      var simStaff272 = isTestEnv272 ? snap272SimulatedStaffing_(sid) : null;
       var topV271Obj = {
+        simulated: isTestEnv272,
+        env: envInfo272.env,
         last_seen_at_ct: openSnap271.last_seen_at_ct,
         sales_updated_at_ct: openSnap271.sales_updated_at_ct,
         reconciled: openSnap271.reconciled,
         data_complete: openSnap271.data_complete,
-        server_day: srvDay271,
-        server_evening: srvEve271,
-        manager_day: mgrDay271,
-        manager_evening: mgrEve271,
+        server_day: simStaff272 ? simStaff272.server_day : srvDay271,
+        server_evening: simStaff272 ? simStaff272.server_evening : srvEve271,
+        manager_day: simStaff272 ? simStaff272.manager_day : mgrDay271,
+        manager_evening: simStaff272 ? simStaff272.manager_evening : mgrEve271,
         total: openSnap271.total,
         closed: openSnap271.closed,
         open: openSnap271.open,
         open_order_ids: openSnap271.open_order_ids,
-        kitchen_xlb_on_duty: xlbOn271,
-        kitchen_noodle_on_duty: noodleOn271,
-        back_kitchen_schedule_available: bkSchedAvail271,
-        back_kitchen_absent: bkAbsent271
+        kitchen_xlb_on_duty: simStaff272 ? simStaff272.kitchen_xlb_on_duty : xlbOn271,
+        kitchen_noodle_on_duty: simStaff272 ? simStaff272.kitchen_noodle_on_duty : noodleOn271,
+        back_kitchen_schedule_available: simStaff272 ? true : bkSchedAvail271,
+        back_kitchen_absent: simStaff272 ? simStaff272.back_kitchen_absent : bkAbsent271
       };
 
       return {
@@ -27631,6 +27637,8 @@ function getRestaurantSnapshot(token, dateStr) {
     return {
       ok: true,
       version: APP_VERSION,
+      env: envInfo272.env,
+      can_use_test_db: envInfo272.can_use_test_db,
       date: ymd,
       generated_at_ct: Utilities.formatDate(new Date(), 'America/Chicago', 'yyyy-MM-dd HH:mm:ss') + ' CST',
       stores: storeItems
@@ -27747,7 +27755,31 @@ function snap271NormalizeOpenSnap_(openSnapRes, posRow, storeId) {
  * v271：輕量唯讀端點（僅查詢 Mac /pos/open_orders_snapshot 開桌未結訂單 + 營收核對 + last_seen_at_ct，不重拉打卡／稽核／打烊）
  * 權限：嚴格依 function_permissions 002-22（permCodeAllowsV110_ ＋ permHiddenV146_）
  */
-function getRestaurantOpenOrdersV271(token, dateStr) {
+function snap272ResolveEnv_(session, opts) {
+  var canTest = !!(session && Number(session.role_weight) >= 999);
+  var reqEnv = (opts && typeof opts === 'object' && opts.env) ? String(opts.env).trim().toLowerCase() : 'prod';
+  var envMode = (canTest && reqEnv === 'test') ? 'test' : 'prod';
+  return { env: envMode, can_use_test_db: canTest };
+}
+
+function snap272SimulatedStaffing_(storeId) {
+  if (storeId === 'lewisville_2505') {
+    return {
+      server_day: 4, server_evening: 2,
+      manager_day: 1, manager_evening: 0,
+      kitchen_xlb_on_duty: 3, kitchen_noodle_on_duty: 3,
+      back_kitchen_absent: []
+    };
+  }
+  return {
+    server_day: 7, server_evening: 1,
+    manager_day: 0, manager_evening: 1,
+    kitchen_xlb_on_duty: 3, kitchen_noodle_on_duty: 3,
+    back_kitchen_absent: ['Oscar Hernandez']
+  };
+}
+
+function getRestaurantOpenOrdersV271(token, dateStr, opts) {
   try {
     var session = loadSession_(token);
     if (!session) return fail_('UNAUTHORIZED', '請先登入');
@@ -27758,6 +27790,8 @@ function getRestaurantOpenOrdersV271(token, dateStr) {
       allowed = permCodeAllowsV110_(session.role_weight, code) && !permHiddenV146_(session.role_weight, code);
     } catch (e1) { allowed = false; }
     if (!allowed) return fail_('FORBIDDEN', '無權限查看今日總覽');
+
+    var envInfo272 = snap272ResolveEnv_(session, opts);
 
     var ymd = String(dateStr || '').trim();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) {
@@ -27771,10 +27805,10 @@ function getRestaurantOpenOrdersV271(token, dateStr) {
     }
 
     var openSnapRes = null;
-    try { openSnapRes = dailyMacCall_('/pos/open_orders_snapshot', { date: ymd, business_date: ymd }); } catch (eO) { openSnapRes = null; }
+    try { openSnapRes = dailyMacCall_('/pos/open_orders_snapshot', { date: ymd, business_date: ymd, env: envInfo272.env }); } catch (eO) { openSnapRes = null; }
 
     var posByStore = {};
-    if (!openSnapRes || !openSnapRes.ok || !openSnapRes.body || !openSnapRes.body.stores) {
+    if (envInfo272.env !== 'test' && (!openSnapRes || !openSnapRes.ok || !openSnapRes.body || !openSnapRes.body.stores)) {
       var posLiveRes = dailyMacCall_('/pos/live_sales', { date: ymd, business_date: ymd });
       if (posLiveRes && posLiveRes.ok && posLiveRes.body) {
         var pRows = posLiveRes.body.rows || posLiveRes.body.stores || [];
@@ -27788,7 +27822,7 @@ function getRestaurantOpenOrdersV271(token, dateStr) {
     }
 
     var stores = openStores.map(function (st) {
-      var snap = snap271NormalizeOpenSnap_(openSnapRes, posByStore[st.store_id] || null, st.store_id);
+      var snap = snap271NormalizeOpenSnap_(openSnapRes, envInfo272.env === 'test' ? null : (posByStore[st.store_id] || null), st.store_id);
       snap.store_id = st.store_id;
       snap.store_name = st.store_name;
       return snap;
@@ -27797,12 +27831,46 @@ function getRestaurantOpenOrdersV271(token, dateStr) {
     return {
       ok: true,
       version: APP_VERSION,
+      env: envInfo272.env,
+      can_use_test_db: envInfo272.can_use_test_db,
       date: ymd,
       polled_at_ct: Utilities.formatDate(new Date(), 'America/Chicago', 'yyyy-MM-dd HH:mm:ss') + ' CST',
       stores: stores
     };
   } catch (err) {
     Logger.log('getRestaurantOpenOrdersV271 error: %s', errMsg_(err));
+    return fail_('SERVER_ERROR', errMsg_(err));
+  }
+}
+
+/**
+ * v272：僅老闆（role_weight >= 999）可啟停隔離測試資料庫 wuweidin_test 的 30 分鐘有快有慢模擬器
+ */
+function controlRestaurantTestSimV272(token, action, dateStr) {
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('UNAUTHORIZED', '請先登入');
+    if (Number(session.role_weight) < 999) {
+      return fail_('FORBIDDEN', '僅老闆（權重 999）可操作測試庫模擬器');
+    }
+    var act = String(action || 'status').trim().toLowerCase();
+    if (act !== 'start' && act !== 'stop' && act !== 'status') {
+      return fail_('BAD_ACTION', '無效的模擬器指令');
+    }
+    var ymd = String(dateStr || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) {
+      ymd = Utilities.formatDate(new Date(), 'America/Chicago', 'yyyy-MM-dd');
+    }
+    var res = dailyMacCall_('/pos/test_sim_control', { action: act, date: ymd, duration: 1800 });
+    return {
+      ok: !!(res && res.ok),
+      version: APP_VERSION,
+      action: act,
+      date: ymd,
+      sim: (res && res.body) ? res.body : null
+    };
+  } catch (err) {
+    Logger.log('controlRestaurantTestSimV272 error: %s', errMsg_(err));
     return fail_('SERVER_ERROR', errMsg_(err));
   }
 }
