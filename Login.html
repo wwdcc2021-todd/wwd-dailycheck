@@ -2609,7 +2609,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v278 · 2026-12-29 16:07 CST</p>
+<p id="wwd-app-version">版本 v279 · 2026-12-29 16:39 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2659,7 +2659,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v278 · 2026-12-29 16:07 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v279 · 2026-12-29 16:39 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -43587,9 +43587,12 @@ document.addEventListener('change', function(e){
     return '<div class="wwd-snap-kv"><span class="k">' + esc_(k) + '</span><span class="v' + (isBad ? ' bad' : '') + '">' + esc_(v) + '</span></div>';
   }
   function badge_(text, cls){ return '<span class="wwd-snap-badge ' + cls + '">' + esc_(text) + '</span>'; }
-  function setMsg_(txt){
+  function setMsg_(txt, isError){
     var el = document.getElementById('wwd-rs259-msg');
     if (!el) return;
+    el.removeAttribute('data-rs279-poll');
+    if (txt && isError) el.setAttribute('data-rs279-error', '1');
+    else el.removeAttribute('data-rs279-error');
     if (!txt) { el.hidden = true; el.textContent = ''; }
     else { el.hidden = false; el.textContent = txt; }
   }
@@ -44105,8 +44108,46 @@ document.addEventListener('change', function(e){
     if (window.WWD_SNAP271_ && window.WWD_SNAP271_.paintTimestampsV278) window.WWD_SNAP271_.paintTimestampsV278();
   }
 
+  // v279：Safari／瀏覽器暫時性網路錯誤，靜默重試一次。
+  function isTransientNetErr_(err){
+    if (err == null) return false;
+    var msg = typeof err === 'string' ? err : String(err.message || err.error || '');
+    return /load failed|failed to fetch|networkerror|network request failed|fetch|timeout|aborted/i.test(msg);
+  }
+  window.isTransientNetErr_ = isTransientNetErr_;
+
+  var retryTimer279 = null;
+  function env279_(){
+    return (window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.getEnvMode === 'function') ? window.WWD_SNAP271_.getEnvMode() : 'prod';
+  }
+  function nav279_(){
+    return window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.getNavigationV279 === 'function' ? window.WWD_SNAP271_.getNavigationV279() : 0;
+  }
+  function clearError279_(){
+    var el = document.getElementById('wwd-rs259-msg');
+    if (el && !SNAP259.inFlight && el.getAttribute('data-rs279-error') === '1') setMsg_('');
+  }
+  window.wwdClearSnapshotErrorV279_ = clearError279_;
+  window.wwdSetSnapshotErrorV279_ = function(txt){ setMsg_(txt, !!txt); };
+  function resetPollUser279_(date){
+    if(window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.resetPollingV279==='function')
+      window.WWD_SNAP271_.resetPollingV279(date);
+  }
+
   function load_(dateStr){
-    if (SNAP259.inFlight) return;
+    if (SNAP259.inFlight) {
+      if (retryTimer279 === null) return;
+      // 新的讀取取代尚未送出的重試。
+      clearTimeout(retryTimer279.timer);
+      retryTimer279.dispose();
+      retryTimer279 = null;
+      SNAP259.inFlight = false;
+    }
+    if (window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.cancelWakeV279 === 'function') {
+      window.WWD_SNAP271_.cancelWakeV279();
+      // 若取代了尚未完成的喚醒，保留重試排程。
+      if(typeof window.WWD_SNAP271_.restorePendingRetryV279==='function') window.WWD_SNAP271_.restorePendingRetryV279();
+    }
     SNAP259.inFlight = true;
     SNAP259.date = dateStr || todayCst_();
     var inp = document.getElementById('wwd-rs259-date');
@@ -44128,7 +44169,7 @@ document.addEventListener('change', function(e){
       }
       if (res && res.ok === false) {
         if (window.WWD_SNAP271_ && window.WWD_SNAP271_.failTimestampReadV278) window.WWD_SNAP271_.failTimestampReadV278(req278);
-        setMsg_(res.message || res.error || '讀取今日總覽失敗'); return;
+        setMsg_(res.message || res.error || '讀取今日總覽失敗', true); return;
       }
       if (!res) res = { ok: true, stores: [] };
       setMsg_('');
@@ -44144,8 +44185,35 @@ document.addEventListener('change', function(e){
           snapEl.scrollTop = restored.top;
         }
       }
+      if (window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.fullLoadSuccessV279 === 'function') {
+        var banner279 = document.getElementById('wwd-rs259-msg');
+        window.WWD_SNAP271_.fullLoadSuccessV279(req278);
+        if (banner279 && banner279.getAttribute('data-rs279-error') === '1') setMsg_('');
+      }
     };
-    var fail = function(err){
+    var date279 = SNAP259.date;
+    var startNav279 = nav279_();
+    var retried279 = false;
+    var left279 = false;
+    var retryScreen279 = document.getElementById('wwd-snapshot-screen');
+    var retryObserver279 = null;
+    function cleanupRetry279_(){
+      if (retryObserver279) { retryObserver279.disconnect(); retryObserver279 = null; }
+    }
+    function changedView279_(){
+      if (retryScreen279 && retryScreen279.hidden) left279 = true;
+      return left279 || nav279_() !== startNav279;
+    }
+    function canRetry279_(){
+      var screen = document.getElementById('wwd-snapshot-screen');
+      var dateInput = document.getElementById('wwd-rs259-date');
+      return !!(screen && !screen.hidden && !document.hidden && document.visibilityState === 'visible' &&
+        !changedView279_() && env279_() === reqEnv278 &&
+        !(req278 && window.WWD_SNAP271_.isOldDbReadV278(req278)) &&
+        SNAP259.date === date279 && (!dateInput || !dateInput.value || dateInput.value === date279));
+    }
+    var finalFail279 = function(err){
+      cleanupRetry279_();
       SNAP259.inFlight = false;
       if (req278 && window.WWD_SNAP271_.isOldDbReadV278(req278)) {
         setMsg_('');
@@ -44153,22 +44221,72 @@ document.addEventListener('change', function(e){
         return;
       }
       if (window.WWD_SNAP271_ && window.WWD_SNAP271_.failTimestampReadV278) window.WWD_SNAP271_.failTimestampReadV278(req278);
-      setMsg_((err && err.message) || '讀取今日總覽失敗');
+      setMsg_((err && err.message) || (typeof err === 'string' && err) || '讀取今日總覽失敗', true);
     };
     var envMode272 = reqEnv278;
     var opts272 = { env: envMode272 };
-    if (typeof runServer_ === 'function') {
-      runServer_('getRestaurantSnapshot', [tok, SNAP259.date, opts272], done, fail);
-    } else if (window.google && google.script && google.script.run) {
-      google.script.run.withSuccessHandler(done).withFailureHandler(fail).getRestaurantSnapshot(tok, SNAP259.date, opts272);
-    } else {
-      fail({ message: '找不到伺服器呼叫介面' });
-    }
+    var send279;
+    var fail = function(err){
+      if (!retried279 && isTransientNetErr_(err) && canRetry279_()) {
+        retried279 = true;
+        if (retryScreen279 && typeof MutationObserver === 'function') {
+          retryObserver279 = new MutationObserver(function(){
+            if (retryScreen279.hidden) left279 = true;
+          });
+          retryObserver279.observe(retryScreen279, { attributes: true, attributeFilter: ['hidden'] });
+        }
+        var timer = setTimeout(function(){
+          retryTimer279 = null;
+          cleanupRetry279_();
+          if (canRetry279_()) {
+            // 重試是一次新的讀取，使用新的時間戳讀取序號。
+            if (req278 && window.WWD_SNAP271_ && window.WWD_SNAP271_.beginTimestampReadV278) {
+              req278 = window.WWD_SNAP271_.beginTimestampReadV278(reqEnv278, date279);
+            }
+            send279();
+            return;
+          }
+          // 等待期間已離開頁面或切換日期／資料庫：不重送舊請求。
+          var screen = document.getElementById('wwd-snapshot-screen');
+          if (screen && !screen.hidden && document.visibilityState === 'visible') {
+            var dateInput = document.getElementById('wwd-rs259-date');
+            if (changedView279_() || env279_() !== reqEnv278 ||
+                (req278 && window.WWD_SNAP271_.isOldDbReadV278(req278)) ||
+                (dateInput && dateInput.value && dateInput.value !== date279)) {
+              SNAP259.inFlight = false;
+              setMsg_('');
+              load_((dateInput && dateInput.value) || SNAP259.date || todayCst_());
+              return;
+            }
+          }
+          if (!screen || screen.hidden || changedView279_()) {
+            SNAP259.inFlight = false;
+            setMsg_('');
+            return;
+          }
+          finalFail279(err);
+        }, 1200);
+        retryTimer279 = { timer: timer, dispose: cleanupRetry279_ };
+        return;
+      }
+      finalFail279(err);
+    };
+    send279 = function(){
+      if (typeof runServer_ === 'function') {
+        runServer_('getRestaurantSnapshot', [tok, date279, opts272], done, fail);
+      } else if (window.google && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(done).withFailureHandler(fail).getRestaurantSnapshot(tok, date279, opts272);
+      } else {
+        fail({ message: '找不到伺服器呼叫介面' });
+      }
+    };
+    send279();
   }
 
   function showSnapshotV259_(){
     if (!snapAllowed_()) { if (typeof showHome === 'function') showHome(); return; }
     if (typeof setView_ === 'function') setView_('snapshot');
+    if (window.WWD_SNAP271_ && window.WWD_SNAP271_.getPollState().paused) resetPollUser279_();
     load_(SNAP259.date || todayCst_());
   }
 
@@ -44179,9 +44297,9 @@ document.addEventListener('change', function(e){
     var back = document.getElementById('wwd-rs259-back');
     if (back && !back.dataset.wwdBound259) { back.dataset.wwdBound259 = '1'; back.addEventListener('click', function(){ if (typeof showHome === 'function') showHome(); }); }
     var ref = document.getElementById('wwd-rs259-refresh');
-    if (ref && !ref.dataset.wwdBound259) { ref.dataset.wwdBound259 = '1'; ref.addEventListener('click', function(){ load_(SNAP259.date); }); }
+    if (ref && !ref.dataset.wwdBound259) { ref.dataset.wwdBound259 = '1'; ref.addEventListener('click', function(){ resetPollUser279_(); load_(SNAP259.date); }); }
     var dt = document.getElementById('wwd-rs259-date');
-    if (dt && !dt.dataset.wwdBound259) { dt.dataset.wwdBound259 = '1'; dt.addEventListener('change', function(ev){ load_(ev.target.value); }); }
+    if (dt && !dt.dataset.wwdBound259) { dt.dataset.wwdBound259 = '1'; dt.addEventListener('change', function(ev){ resetPollUser279_(ev.target.value); load_(ev.target.value); }); }
     var chips = document.getElementById('wwd-rs259-chips');
     if (chips && !chips.dataset.wwdBound259) {
       chips.dataset.wwdBound259 = '1';
@@ -44577,6 +44695,8 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     var left = !!scr.hidden;
     for (var i=1;i<records.length;i++) if (records[i].oldValue !== null) left=true;
     if (left) {
+      navigation279++;
+      if (typeof cancelWake279_ === 'function') cancelWake279_();
       clearTs278_();
       ts278.left = true;
     }
@@ -45144,31 +45264,209 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     return !!(scr && !scr.hidden && document.visibilityState === 'visible');
   }
 
+  var navigation279 = 0;
+
+  var consecutivePollFails = 0;
+  var pollEpoch279 = 0;
+  var activePoll279 = null;
+  var pollRetryTimer279 = false;
+  var POLL_RETRY_MS_279 = 10000;
+
+  function pollContextCurrent279_(ctx){
+    var dateInput=document.getElementById('wwd-rs259-date');
+    return !oldDbRead278_(ctx.req) && state.envMode===ctx.env &&
+      (state.date || (dateInput && dateInput.value) || '')===ctx.date &&
+      (!dateInput || dateInput.value===ctx.inputDate);
+  }
+
+  function pollNotice279_(){
+    var n=consecutivePollFails;
+    if(n>=3) return tr_('連線連續失敗 3 次，已暫停自動更新，請點「重新整理」重試',
+      'Failed 3 times in a row — auto-refresh paused. Tap Refresh to retry.',
+      'Falló 3 veces seguidas — actualización automática pausada. Toca Actualizar para reintentar.');
+    if(n===2) return tr_('連線連續失敗 2 次，10 秒後自動重試',
+      'Failed 2 times in a row — retrying in 10 seconds.',
+      'Falló 2 veces seguidas — se reintentará en 10 segundos.');
+    return tr_('更新失敗，10 秒後自動重試',
+      'Update failed — retrying in 10 seconds.',
+      'Error al actualizar — se reintentará en 10 segundos.');
+  }
+  function showPollNotice279_(){
+    var el=document.getElementById('wwd-rs259-msg');
+    if(!el)return;
+    if(typeof window.wwdSetSnapshotErrorV279_==='function'){
+      window.wwdSetSnapshotErrorV279_(pollNotice279_());
+      el.setAttribute('data-rs279-poll','1');
+    }
+  }
+  function refreshPollNotice279_(){
+    var el=document.getElementById('wwd-rs259-msg');
+    if(el && !el.hidden && el.getAttribute('data-rs279-poll')==='1' && consecutivePollFails>0){
+      var text=pollNotice279_();
+      if(el.textContent!==text)el.textContent=text;
+    }
+  }
+  function clearPollNotice279_(){
+    var el=document.getElementById('wwd-rs259-msg');
+    if(el && el.getAttribute('data-rs279-poll')==='1' && typeof window.wwdSetSnapshotErrorV279_==='function')
+      window.wwdSetSnapshotErrorV279_('');
+  }
+
+  function schedulePolling279_(){
+    stopPolling_();
+    if(!isSnapshotActive_() || consecutivePollFails>=3)return;
+    if(wakeTimer279!==null && consecutivePollFails>0)return;
+    if(consecutivePollFails>0){
+      pollRetryTimer279=true;
+      var retryId=setTimeout(function(){
+        if(state.timerId!==retryId)return;
+        state.timerId=null;
+        pollRetryTimer279=false;
+        pollOnce_();
+      },POLL_RETRY_MS_279);
+      state.timerId=retryId;
+    }else{
+      state.timerId=setInterval(pollOnce_,currentPollMs_());
+    }
+  }
+
+  function restoreNormalPolling279_(){
+    var previous=consecutivePollFails;
+    consecutivePollFails=0;
+    if(!isSnapshotActive_()){stopPolling_();return;}
+    if(previous>0 || pollRetryTimer279 || (state.timerId===null && wakeTimer279===null)){
+      schedulePolling279_();
+    }
+  }
+
+  function resetPolling279_(date){
+    flushVisibility278_();
+    consecutivePollFails=0;
+    pollEpoch279++;
+    // 使用者重新開始後，舊輪詢的回應不再影響新的計數。
+    activePoll279=null;
+    state.pollInFlight=false;
+    if(typeof date==='string' && date)state.date=date;
+    clearPollNotice279_();
+    state.lastPollAt=Date.now();
+    schedulePolling279_();
+  }
+
+  function fullLoadSuccess279_(req){
+    flushVisibility278_();
+    if(req && oldDbRead278_(req))return;
+    var dateInput=document.getElementById('wwd-rs259-date');
+    if(req && dateInput && dateInput.value && req.date && dateInput.value!==req.date)return;
+    var screen=document.getElementById('wwd-snapshot-screen');
+    if(screen && screen.hidden){
+      consecutivePollFails=0;
+      return;
+    }
+    pollEpoch279++;
+    activePoll279=null;
+    state.pollInFlight=false;
+    consecutivePollFails=0;
+    if(typeof window.wwdClearSnapshotErrorV279_==='function')window.wwdClearSnapshotErrorV279_();
+    schedulePolling279_();
+  }
+
   function pollOnce_(){
-    if (!isSnapshotActive_() || state.pollInFlight) return;
-    state.pollInFlight = true;
-    state.lastPollAt = Date.now();
+    if(!isSnapshotActive_() || state.pollInFlight || consecutivePollFails>=3)return;
+    if(pollRetryTimer279)stopPolling_();
+    state.pollInFlight=true;
+    state.lastPollAt=Date.now();
     state.pollCount++;
-    var tok = (typeof wwdToken === 'string' && wwdToken) ? wwdToken : '';
-    var dStr = state.date || (document.getElementById('wwd-rs259-date') && document.getElementById('wwd-rs259-date').value) || '';
-    var req278 = beginTsRead278_(state.envMode, dStr);
-    var done = function(res){ state.pollInFlight = false; applyOpenOrdersPoll_(res, { req278: req278 }); };
-    var fail = function(){ state.pollInFlight = false; failTsRead278_(req278); };
-    var pollOpts = { env: state.envMode };
-    if (typeof runServer_ === 'function') {
-      runServer_('getRestaurantOpenOrdersV271', [tok, dStr, pollOpts], done, fail);
-    } else if (window.google && google.script && google.script.run) {
-      google.script.run.withSuccessHandler(done).withFailureHandler(fail).getRestaurantOpenOrdersV271(tok, dStr, pollOpts);
-    } else {
-      state.pollInFlight = false;
+    var tok=(typeof wwdToken==='string' && wwdToken)?wwdToken:'';
+    var dStr=state.date || (document.getElementById('wwd-rs259-date') && document.getElementById('wwd-rs259-date').value) || '';
+    var req278=beginTsRead278_(state.envMode,dStr);
+    var pollOpts={env:state.envMode};
+    var input=document.getElementById('wwd-rs259-date');
+    var ctx={req:req278,env:state.envMode,date:dStr,inputDate:input?input.value:''};
+    var epoch=pollEpoch279;
+    var nav=navigation279;
+    var token={};
+    activePoll279=token;
+    var finished=false;
+
+    function take(){
+      if(finished)return false;
+      finished=true;
+      flushVisibility278_();
+      if(activePoll279!==token)return false;
+      activePoll279=null;
+      state.pollInFlight=false;
+      return true;
+    }
+
+    function failed(err,response){
+      var transient=typeof window.isTransientNetErr_==='function' && window.isTransientNetErr_(err);
+      stopPolling_();
+      consecutivePollFails++;
+      if(consecutivePollFails>=3){
+        failTsRead278_(req278);
+        failTsMarked278_();
+        showPollNotice279_();
+        stopPolling_();
+        return;
+      }
+      if(consecutivePollFails===1 && transient){
+        // 第一次暫時性網路錯誤：不顯示錯誤條，10 秒後重試。
+      }else{
+        if(response)applyOpenOrdersPoll_(err,{req278:req278});
+        else failTsRead278_(req278);
+        showPollNotice279_();
+      }
+      schedulePolling279_();
+    }
+
+    var done=function(res){
+      if(!take())return;
+      var dateInput=document.getElementById('wwd-rs259-date');
+      var current=epoch===pollEpoch279 && nav===navigation279 && pollContextCurrent279_(ctx) &&
+        req278.seq>=tsApplied278 &&
+        !(res && res.env && (res.env==='prod' || res.env==='test') && res.env!==state.envMode) &&
+        (!dateInput || !dateInput.value || !dStr || dateInput.value===dStr);
+      if(!current){
+        if(state.timerId===null)schedulePolling279_();
+        return;
+      }
+      if(res && res.ok && Array.isArray(res.stores)){
+        applyOpenOrdersPoll_(res,{req278:req278});
+        restoreNormalPolling279_();
+        if(typeof window.wwdClearSnapshotErrorV279_==='function')window.wwdClearSnapshotErrorV279_();
+        else clearPollNotice279_();
+      }else{
+        failed(res,{response:true});
+      }
+    };
+    var fail=function(err){
+      if(!take())return;
+      if(epoch!==pollEpoch279 || nav!==navigation279 || !pollContextCurrent279_(ctx) || req278.seq<tsApplied278){
+        if(state.timerId===null)schedulePolling279_();
+        return;
+      }
+      failed(err,null);
+    };
+    try{
+      if(typeof runServer_==='function'){
+        runServer_('getRestaurantOpenOrdersV271',[tok,dStr,pollOpts],done,fail);
+      }else if(window.google && google.script && google.script.run){
+        google.script.run.withSuccessHandler(done).withFailureHandler(fail).getRestaurantOpenOrdersV271(tok,dStr,pollOpts);
+      }else{
+        fail({message:'找不到伺服器呼叫介面'});
+      }
+    }catch(err){
+      fail(err);
     }
   }
 
   function stopPolling_(){
-    if (state.timerId !== null) {
-      clearInterval(state.timerId);
-      state.timerId = null;
+    if(state.timerId!==null){
+      if(pollRetryTimer279)clearTimeout(state.timerId);
+      else clearInterval(state.timerId);
+      state.timerId=null;
     }
+    pollRetryTimer279=false;
   }
 
   function restartPolling_(){
@@ -45177,15 +45475,13 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
   }
 
   function syncPolling_(){
-    var ms = currentPollMs_();
-    if (isSnapshotActive_()) {
-      if (state.timerId === null) {
-        state.timerId = setInterval(pollOnce_, ms);
-      }
-      if (state.lastPollAt > 0 && (Date.now() - state.lastPollAt) >= ms) {
-        pollOnce_();
-      }
-    } else {
+    var ms=currentPollMs_();
+    if(isSnapshotActive_()){
+      if(consecutivePollFails>=3){stopPolling_();return;}
+      if(wakeTimer279!==null && consecutivePollFails>0)return;
+      if(state.timerId===null)schedulePolling279_();
+      if(consecutivePollFails===0 && state.lastPollAt>0 && (Date.now()-state.lastPollAt)>=ms)pollOnce_();
+    }else{
       stopPolling_();
     }
   }
@@ -45202,7 +45498,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     }
     state.envMode = nextMode;
     syncTestDbUi_();
-    restartPolling_();
+    resetPolling279_();
     var tok = (typeof wwdToken === 'string' && wwdToken) ? wwdToken : '';
     var dStr = state.date || (document.getElementById('wwd-rs259-date') && document.getElementById('wwd-rs259-date').value) || '';
     var act = nextMode === 'test' ? 'start' : 'stop';
@@ -45224,6 +45520,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
   var FOCUS_REFRESH_MS = 3000;
 
   function syncSnapshotTitle_(){
+    if(typeof refreshPollNotice279_==='function')refreshPollNotice279_();
     var h = document.getElementById('wwd-rs277-title');
     if (!h) return;
     var l = lang_();
@@ -45268,29 +45565,76 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     landscapeTimer2 = setTimeout(syncLandscape_, 300);
   }
 
+  var wakeTimer279 = null;
+  var wakeCooldownReset279 = false;
+  var wakeObserver279 = null;
+  var wakeScreen279 = null;
+
+  function cancelWake279_(){
+    if (wakeTimer279 !== null) clearTimeout(wakeTimer279);
+    wakeTimer279 = null;
+    if (wakeObserver279) { wakeObserver279.disconnect(); wakeObserver279 = null; }
+    wakeScreen279 = null;
+  }
+
   function refreshOnReturn_(){
     syncLandscape_();
     syncTestDbUi_();
     syncSnapshotTitle_();
     var screen = document.getElementById('wwd-snapshot-screen');
     if (!screen || screen.hidden) {
+      cancelWake279_();
       wasHidden = false;
       syncPolling_();
       return;
     }
     var now = Date.now();
-    if (wasHidden && isSnapshotActive_()) {
+    if (document.visibilityState === 'visible' && wasHidden && isSnapshotActive_()) {
       wasHidden = false;
-      if (!lastFocusRefreshAt || now - lastFocusRefreshAt >= FOCUS_REFRESH_MS) {
+      if (wakeTimer279 === null && (!lastFocusRefreshAt || now - lastFocusRefreshAt >= FOCUS_REFRESH_MS || consecutivePollFails > 0)) {
         if (typeof window.wwdReloadSnapshotV272_ === 'function') {
-          lastFocusRefreshAt = now;
+          // 等待 800ms 期間不要讓輪詢立即發出請求。
+          wakeCooldownReset279 = !!(lastFocusRefreshAt && now - lastFocusRefreshAt < FOCUS_REFRESH_MS);
           state.lastPollAt = now;
-          window.wwdReloadSnapshotV272_();
-          stopPolling_();
+          wakeScreen279 = screen;
+          if (typeof MutationObserver === 'function') {
+            wakeObserver279 = new MutationObserver(checkWakeNavigation279_);
+            wakeObserver279.observe(screen, { attributes: true, attributeFilter: ['hidden'], attributeOldValue: true });
+          }
+          wakeTimer279 = setTimeout(function(){
+            if (wakeObserver279) checkWakeNavigation279_(wakeObserver279.takeRecords());
+            if (wakeTimer279 === null) return;
+            cancelWake279_();
+            if (!isSnapshotActive_() || document.hidden) return;
+            var firedAt = Date.now();
+            resetPolling279_();
+            if (wakeCooldownReset279 || (lastFocusRefreshAt && firedAt - lastFocusRefreshAt < FOCUS_REFRESH_MS)) {
+              wakeCooldownReset279 = false;
+              return;
+            }
+            lastFocusRefreshAt = firedAt;
+            state.lastPollAt = firedAt;
+            window.wwdReloadSnapshotV272_();
+            stopPolling_();
+            syncPolling_();
+          }, 800);
         }
       }
     }
     syncPolling_();
+  }
+
+  function checkWakeNavigation279_(records){
+    if (wakeTimer279 === null) return;
+    var screen = wakeScreen279;
+    var left = !screen || screen.hidden;
+    for (var i=1; records && i<records.length; i++) {
+      if (records[i].oldValue !== null) left = true;
+    }
+    if (left) {
+      cancelWake279_();
+      if(isSnapshotActive_() && state.timerId===null && consecutivePollFails>0 && consecutivePollFails<3) schedulePolling279_();
+    }
   }
 
   function bindV277_(){
@@ -45299,6 +45643,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     syncLandscape_();
     document.addEventListener('visibilitychange', function(){
       if (document.visibilityState !== 'visible') {
+        cancelWake279_();
         wasHidden = true;
         syncPolling_();
         return;
@@ -45310,7 +45655,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
       if (ev.target && ev.target !== window) return;
       wasHidden = true;
     });
-    window.addEventListener('pagehide', function(){ wasHidden = true; });
+    window.addEventListener('pagehide', function(){ cancelWake279_(); wasHidden = true; });
     window.addEventListener('focus', function(ev){
       if (ev.target && ev.target !== window) return;
       if (document.visibilityState !== 'visible') return;
@@ -45348,6 +45693,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
         var btn = ev.target && ev.target.closest ? ev.target.closest('[data-rs271-refresh]') : null;
         if (!btn) return;
         ev.preventDefault();
+        if(consecutivePollFails>0)resetPolling279_();
         pollOnce_();
       });
     }
@@ -45386,12 +45732,22 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
       var card = document.querySelector('#wwd-rs271-top [data-rs271-store="' + storeId + '"]');
       return launchFlyTickets_(card, count, opts);
     },
-    syncUiV277: function(){ syncLandscape_(); syncTestDbUi_(); syncSnapshotTitle_(); },
+    syncUiV277: function(){ flushVisibility278_(); syncLandscape_(); syncTestDbUi_(); syncSnapshotTitle_(); },
+    cancelWakeV279: cancelWake279_,
+    getNavigationV279: function(){ flushVisibility278_(); return navigation279; },
     syncPolling: syncPolling_,
     pollOnce: pollOnce_,
+    resetPollingV279: resetPolling279_,
+    fullLoadSuccessV279: fullLoadSuccess279_,
+    restorePendingRetryV279: function(){
+      if(isSnapshotActive_() && state.timerId===null && !state.pollInFlight && consecutivePollFails>0 && consecutivePollFails<3) schedulePolling279_();
+    },
     getPollState: function(){
       return {
         running: state.timerId !== null,
+        consecutivePollFails: consecutivePollFails,
+        paused: consecutivePollFails >= 3,
+        nextPollMs: state.timerId === null ? null : (pollRetryTimer279 ? POLL_RETRY_MS_279 : currentPollMs_()),
         pollCount: state.pollCount,
         lastPollAt: state.lastPollAt,
         active: isSnapshotActive_()
