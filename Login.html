@@ -2609,7 +2609,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v273 · 2026-12-29 00:05 CST</p>
+<p id="wwd-app-version">版本 v274 · 2026-12-29 09:00 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2659,7 +2659,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v273 · 2026-12-29 00:05 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v274 · 2026-12-29 09:00 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -43968,6 +43968,9 @@ document.addEventListener('change', function(e){
     if (!body) return;
     if (stamp) stamp.textContent = data && data.generated_at_ct ? ('更新：' + data.generated_at_ct) : '';
     var allStores = (data && Array.isArray(data.stores)) ? data.stores : [];
+    if (!allStores.length && window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.fallbackStores === 'function') {
+      allStores = window.WWD_SNAP271_.fallbackStores();
+    }
     renderChips_(allStores);
     var stores = SNAP259.filter === 'all' ? allStores : allStores.filter(function(s){ return s.store_id === SNAP259.filter; });
     if (!stores.length) { body.innerHTML = '<div class="wwd-snap-sec">目前沒有可顯示的營業門市資料。</div>'; return; }
@@ -44016,23 +44019,29 @@ document.addEventListener('change', function(e){
 
     // 3. 即時營運狀況
     var s3 = header264_(3, '3. 即時營運狀況');
+    function posZero_(v){
+      if (v === null || v === undefined || v === '' || typeof v === 'boolean') return 0;
+      var n = Number(v);
+      return isFinite(n) ? n : 0;
+    }
+    function posMoney_(v){
+      var n = posZero_(v);
+      return n === 0 ? '$0' : money_(n);
+    }
     stores.forEach(function(s){
-      var o = s.live_ops;
+      var hasPos = !!s.live_ops;
+      var o = s.live_ops || {};
       s3 += '<div class="wwd-snap-row"><div class="wwd-snap-row-hdr"><span class="wwd-snap-store">' + esc_(s.store_name) + '</span>' +
-        (o ? badge_('更新 ' + (o.updated_at_ct || '').slice(11, 19), 'ok') : badge_('待補', 'warn')) + '</div>';
-      if (!o) {
-        s3 += '<div class="wwd-snap-detail">今日尚無 POS 即時營收資料（待補）。</div>';
-      } else {
-        s3 += '<div class="wwd-snap-grid">' +
-          kv_('淨銷售 Net Sales', money_(o.net_sales)) +
-          kv_('訂單數 / 來客數', numStr_(o.num_orders) + ' 單 / ' + numStr_(o.num_guests) + ' 人') +
-          kv_('內用 Dine-in', money_(o.dine_in_sales)) +
-          kv_('外帶 To-Go', money_(o.togo_sales)) +
-          kv_('線上自取 Pickup', money_(o.pickup_sales)) +
-          kv_('外送 Delivery', money_(o.delivery_amount)) +
-          kv_('小費 Tips', money_(o.tips)) +
+        (hasPos ? badge_('更新 ' + (o.updated_at_ct || '').slice(11, 19), 'ok') : badge_(tr264_('尚無 POS 資料', 'No POS data', 'Sin datos POS'), 'warn')) + '</div>';
+      s3 += '<div class="wwd-snap-grid">' +
+          kv_('淨銷售 Net Sales', posMoney_(o.net_sales)) +
+          kv_('訂單數 / 來客數', numStr_(posZero_(o.num_orders)) + ' 單 / ' + numStr_(posZero_(o.num_guests)) + ' 人') +
+          kv_('內用 Dine-in', posMoney_(o.dine_in_sales)) +
+          kv_('外帶 To-Go', posMoney_(o.togo_sales)) +
+          kv_('線上自取 Pickup', posMoney_(o.pickup_sales)) +
+          kv_('外送 Delivery', posMoney_(o.delivery_amount)) +
+          kv_('小費 Tips', posMoney_(o.tips)) +
           '</div>';
-      }
       s3 += '</div>';
     });
     s3 += '</div>';
@@ -44084,7 +44093,7 @@ document.addEventListener('change', function(e){
     s5 += '</div>';
 
     body.innerHTML = s1 + s2 + s3 + s4 + s5;
-    if (window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.renderTopCards === 'function') window.WWD_SNAP271_.renderTopCards(data);
+    if (window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.renderTopCards === 'function') window.WWD_SNAP271_.renderTopCards(data && Array.isArray(data.stores) && data.stores.length ? data : { stores: allStores });
   }
 
   function load_(dateStr){
@@ -44094,10 +44103,15 @@ document.addEventListener('change', function(e){
     var inp = document.getElementById('wwd-rs259-date');
     if (inp) inp.value = SNAP259.date;
     setMsg_('載入今日總覽資料中…');
+    var initialBody = document.getElementById('wwd-rs259-body');
+    if (initialBody && !initialBody.querySelector('#wwd-rs271-top') && window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.renderTopCards === 'function') {
+      window.WWD_SNAP271_.renderTopCards({ stores: [] });
+    }
     var tok = (typeof wwdToken === 'string' && wwdToken) ? wwdToken : '';
     var done = function(res){
       SNAP259.inFlight = false;
-      if (!res || res.ok === false) { setMsg_((res && (res.message || res.error)) || '讀取今日總覽失敗'); return; }
+      if (res && res.ok === false) { setMsg_(res.message || res.error || '讀取今日總覽失敗'); return; }
+      if (!res) res = { ok: true, stores: [] };
       setMsg_('');
       SNAP259.data = res;
       render_(res);
@@ -44185,17 +44199,24 @@ document.addEventListener('change', function(e){
 
 /* Rows 2-4: Total / Closed / Open 3-col rows */
 #wwd-snapshot-screen .wwd-rs271-rows{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
-#wwd-snapshot-screen .wwd-rs271-mrow{display:grid;grid-template-columns:52px repeat(3,minmax(0,1fr));align-items:center;gap:4px;border-radius:10px;padding:7px 8px;border:1px solid transparent}
+#wwd-snapshot-screen .wwd-rs271-mrow{display:grid;grid-template-columns:44px minmax(0,1.12fr) minmax(0,.94fr) minmax(0,1.2fr);align-items:center;gap:4px;border-radius:10px;padding:8px 7px;border:1px solid transparent}
+html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mrow{grid-template-columns:50px minmax(0,1.12fr) minmax(0,.94fr) minmax(0,1.2fr);gap:3px;padding-left:5px;padding-right:5px}
 #wwd-snapshot-screen .wwd-rs271-mrow.is-total{background:#eff6ff;border-color:#bfdbfe}
 #wwd-snapshot-screen .wwd-rs271-mrow.is-closed{background:#f8fafc;border-color:#cbd5e1}
 #wwd-snapshot-screen .wwd-rs271-mrow.is-open{background:#ecfdf5;border-color:#a7f3d0}
-#wwd-snapshot-screen .wwd-rs271-mtag{font-size:12px;font-weight:800;line-height:1.15;white-space:nowrap}
+#wwd-snapshot-screen .wwd-rs271-mtag{font-size:12px;font-weight:800;line-height:1.15;white-space:nowrap;text-align:left}
+html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spacing:-.02em}
 #wwd-snapshot-screen .wwd-rs271-mrow.is-total .wwd-rs271-mtag{color:#1e40af}
 #wwd-snapshot-screen .wwd-rs271-mrow.is-closed .wwd-rs271-mtag{color:#334155}
 #wwd-snapshot-screen .wwd-rs271-mrow.is-open .wwd-rs271-mtag{color:#047857}
-#wwd-snapshot-screen .wwd-rs271-mcell{text-align:right;min-width:0}
-#wwd-snapshot-screen .wwd-rs271-mk{display:block;font-size:10.5px;color:#64748b;line-height:1.15;white-space:nowrap}
-#wwd-snapshot-screen .wwd-rs271-mv{display:block;font-size:14px;font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums;line-height:1.25;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wwd-snapshot-screen .wwd-rs271-mcell{text-align:center;min-width:0}
+#wwd-snapshot-screen .wwd-rs271-mv{display:flex;align-items:baseline;justify-content:center;font-size:30px;font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums;line-height:1.15;margin:0;white-space:nowrap;letter-spacing:-.02em}
+#wwd-snapshot-screen .wwd-rs271-mv > span{flex:0 0 auto;white-space:nowrap}
+#wwd-snapshot-screen .wwd-rs271-mv[data-rs271-field$="-tickets"]{font-size:34px;font-weight:900}
+#wwd-snapshot-screen .wwd-rs271-mv[data-rs271-field$="-guests"]{font-size:29px}
+#wwd-snapshot-screen .wwd-rs271-mv[data-rs271-field$="-amount"]{font-size:19px;font-weight:800;justify-content:flex-end}
+#wwd-snapshot-screen .wwd-rs271-unit{font-size:11px;font-weight:600;letter-spacing:0;margin-left:3px;color:#475569;white-space:nowrap}
+#wwd-snapshot-screen .wwd-rs271-mrow.is-total .wwd-rs271-mv{color:#1e3a8a}
 #wwd-snapshot-screen .wwd-rs271-mrow.is-open .wwd-rs271-mv{color:#065f46}
 #wwd-snapshot-screen .wwd-rs271-mrow.is-closed .wwd-rs271-mv{color:#1e293b}
 
@@ -44312,14 +44333,62 @@ document.addEventListener('change', function(e){
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
     });
   }
+  function zeroNum_(v){
+    if (v === null || v === undefined || typeof v === 'boolean') return 0;
+    if (typeof v === 'string' && v.trim() === '') return 0;
+    var n = Number(v);
+    return isFinite(n) ? n : 0;
+  }
+  function posGroup_(g){
+    return g && typeof g === 'object' ? g : { tickets: 0, guests: 0, amount: 0 };
+  }
   function money_(v){
-    if (v === null || v === undefined || !isFinite(Number(v))) return tr_('待補', 'N/A', 'Pend.');
-    var n = Number(v), neg = n < 0;
-    return (neg ? '-$' : '$') + Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var n = Math.round(zeroNum_(v));
+    return (n < 0 ? '-$' : '$') + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
   function intStr_(v){
-    if (v === null || v === undefined || !isFinite(Number(v))) return tr_('待補', 'N/A', 'Pend.');
-    return String(Math.round(Number(v)));
+    var n = Math.round(zeroNum_(v));
+    return String(n === 0 ? 0 : n);
+  }
+  function unit_(field){
+    if (/^(total|closed|open)-tickets$/.test(field || '')) return tr_('張', 'tkt', 'órd.');
+    if (/^(total|closed|open)-guests$/.test(field || '')) return tr_('人', 'ppl', 'pers.');
+    return '';
+  }
+  function metricHtml_(v, isMoney, field){
+    var u = unit_(field);
+    return '<span class="wwd-rs271-num">' + esc_(isMoney ? money_(v) : intStr_(v)) + '</span>' +
+      (u ? '<span class="wwd-rs271-unit">' + esc_(u) + '</span>' : '');
+  }
+  function fitMetric_(el){
+    if (!el || !el.classList.contains('wwd-rs271-mv')) return;
+    el.style.fontSize = '';
+    var cell = el.parentNode;
+    if (!cell || !cell.clientWidth) return;
+    var avail = cell.getBoundingClientRect().width;
+    var width = 0;
+    for (var i = 0; i < el.children.length; i++) {
+      var c = el.children[i];
+      width += c.getBoundingClientRect().width;
+      if (i > 0) width += parseFloat(getComputedStyle(c).marginLeft) || 0;
+    }
+    if (width > avail && width > 0) {
+      var base = parseFloat(getComputedStyle(el).fontSize);
+      el.style.fontSize = Math.max(8, Math.floor(base * (avail - 1) / width * 10) / 10) + 'px';
+    }
+  }
+  function fitAllMetrics_(){
+    var els = document.querySelectorAll('#wwd-rs271-top .wwd-rs271-mv');
+    for (var i = 0; i < els.length; i++) fitMetric_(els[i]);
+  }
+  function setMetric_(el, v, isMoney){
+    var field = el.getAttribute('data-rs271-field') || '';
+    if (/^(total|closed|open)-(tickets|guests|amount)$/.test(field)) {
+      el.innerHTML = metricHtml_(v, isMoney, field);
+      fitMetric_(el);
+    } else {
+      el.textContent = isMoney ? money_(v) : intStr_(v);
+    }
   }
 
   function fmtPlus_(dayCount, eveningCount){
@@ -44337,7 +44406,7 @@ document.addEventListener('change', function(e){
   }
 
   function calcStacks_(count){
-    var n = Math.max(0, Math.floor(Number(count) || 0));
+    var n = Math.max(0, Math.floor(zeroNum_(count)));
     var stacks = n >= 20 ? Math.floor(n / 20) : 0;
     return { total: n, stacks: stacks, singles: n - stacks * 20 };
   }
@@ -44405,6 +44474,7 @@ document.addEventListener('change', function(e){
   }
 
   function normalizeStoreTop_(s){
+    s = s || { store_id: '', store_name: '' };
     var t = s && s.top_v271 ? s.top_v271 : null;
     if (t) {
       return {
@@ -44463,7 +44533,10 @@ document.addEventListener('change', function(e){
         return '<span class="wwd-rs271-bk-absent">' + esc_(name) + '</span>';
       }).join('');
     }
-    var hasOpen = Number(d.open && d.open.tickets || 0) > 0;
+    d.total = posGroup_(d.total);
+    d.closed = posGroup_(d.closed);
+    d.open = posGroup_(d.open);
+    var hasOpen = zeroNum_(d.open.tickets) > 0;
     var dotCls = 'wwd-rs271-dot' + (!d.reconciled ? ' is-warn' : (hasOpen ? ' is-live' : ''));
     return (
       '<article class="wwd-rs271-card" data-rs271-store="' + esc_(d.store_id) + '">' +
@@ -44491,21 +44564,21 @@ document.addEventListener('change', function(e){
         '<div class="wwd-rs271-rows">' +
           '<div class="wwd-rs271-mrow is-total">' +
             '<span class="wwd-rs271-mtag">Total</span>' +
-            '<div class="wwd-rs271-mcell"><span class="wwd-rs271-mk">' + esc_(tr_('總單數', 'Tickets', 'Órdenes')) + '</span><span class="wwd-rs271-mv" data-rs271-field="total-tickets">' + esc_(intStr_(d.total.tickets)) + '</span></div>' +
-            '<div class="wwd-rs271-mcell"><span class="wwd-rs271-mk">' + esc_(tr_('總人數', 'Guests', 'Comensales')) + '</span><span class="wwd-rs271-mv" data-rs271-field="total-guests">' + esc_(intStr_(d.total.guests)) + '</span></div>' +
-            '<div class="wwd-rs271-mcell"><span class="wwd-rs271-mk">' + esc_(tr_('總營收金額', 'Revenue', 'Ventas')) + '</span><span class="wwd-rs271-mv" data-rs271-field="total-amount">' + esc_(money_(d.total.amount)) + '</span></div>' +
+            '<div class="wwd-rs271-mcell" role="group" aria-label="' + esc_(tr_('單數', 'Tickets', 'Órdenes')) + '"><span class="wwd-rs271-mv" data-rs271-field="total-tickets">' + metricHtml_(d.total.tickets, false, 'total-tickets') + '</span></div>' +
+            '<div class="wwd-rs271-mcell" role="group" aria-label="' + esc_(tr_('人數', 'Guests', 'Comensales')) + '"><span class="wwd-rs271-mv" data-rs271-field="total-guests">' + metricHtml_(d.total.guests, false, 'total-guests') + '</span></div>' +
+            '<div class="wwd-rs271-mcell" role="group" aria-label="' + esc_(tr_('金額', 'Sales', 'Ventas')) + '"><span class="wwd-rs271-mv" data-rs271-field="total-amount">' + metricHtml_(d.total.amount, true, 'total-amount') + '</span></div>' +
           '</div>' +
           '<div class="wwd-rs271-mrow is-closed">' +
             '<span class="wwd-rs271-mtag">' + esc_(tr_('已結帳', 'Closed', 'Cerradas')) + '</span>' +
-            '<div class="wwd-rs271-mcell"><span class="wwd-rs271-mk">' + esc_(tr_('已結單數', 'Tickets', 'Órdenes')) + '</span><span class="wwd-rs271-mv" data-rs271-field="closed-tickets">' + esc_(intStr_(d.closed.tickets)) + '</span></div>' +
-            '<div class="wwd-rs271-mcell"><span class="wwd-rs271-mk">' + esc_(tr_('已結人數', 'Guests', 'Comensales')) + '</span><span class="wwd-rs271-mv" data-rs271-field="closed-guests">' + esc_(intStr_(d.closed.guests)) + '</span></div>' +
-            '<div class="wwd-rs271-mcell"><span class="wwd-rs271-mk">' + esc_(tr_('已結金額', 'Amount', 'Monto')) + '</span><span class="wwd-rs271-mv" data-rs271-field="closed-amount">' + esc_(money_(d.closed.amount)) + '</span></div>' +
+            '<div class="wwd-rs271-mcell" role="group" aria-label="' + esc_(tr_('單數', 'Tickets', 'Órdenes')) + '"><span class="wwd-rs271-mv" data-rs271-field="closed-tickets">' + metricHtml_(d.closed.tickets, false, 'closed-tickets') + '</span></div>' +
+            '<div class="wwd-rs271-mcell" role="group" aria-label="' + esc_(tr_('人數', 'Guests', 'Comensales')) + '"><span class="wwd-rs271-mv" data-rs271-field="closed-guests">' + metricHtml_(d.closed.guests, false, 'closed-guests') + '</span></div>' +
+            '<div class="wwd-rs271-mcell" role="group" aria-label="' + esc_(tr_('金額', 'Sales', 'Ventas')) + '"><span class="wwd-rs271-mv" data-rs271-field="closed-amount">' + metricHtml_(d.closed.amount, true, 'closed-amount') + '</span></div>' +
           '</div>' +
           '<div class="wwd-rs271-mrow is-open">' +
             '<span class="wwd-rs271-mtag">' + esc_(tr_('未結', 'Open', 'Abiertas')) + '</span>' +
-            '<div class="wwd-rs271-mcell"><span class="wwd-rs271-mk">' + esc_(tr_('未結單數', 'Tickets', 'Órdenes')) + '</span><span class="wwd-rs271-mv" data-rs271-field="open-tickets">' + esc_(intStr_(d.open.tickets)) + '</span></div>' +
-            '<div class="wwd-rs271-mcell"><span class="wwd-rs271-mk">' + esc_(tr_('未結人數', 'Guests', 'Comensales')) + '</span><span class="wwd-rs271-mv" data-rs271-field="open-guests">' + esc_(intStr_(d.open.guests)) + '</span></div>' +
-            '<div class="wwd-rs271-mcell"><span class="wwd-rs271-mk">' + esc_(tr_('未結金額', 'Amount', 'Monto')) + '</span><span class="wwd-rs271-mv" data-rs271-field="open-amount">' + esc_(money_(d.open.amount)) + '</span></div>' +
+            '<div class="wwd-rs271-mcell" role="group" aria-label="' + esc_(tr_('單數', 'Tickets', 'Órdenes')) + '"><span class="wwd-rs271-mv" data-rs271-field="open-tickets">' + metricHtml_(d.open.tickets, false, 'open-tickets') + '</span></div>' +
+            '<div class="wwd-rs271-mcell" role="group" aria-label="' + esc_(tr_('人數', 'Guests', 'Comensales')) + '"><span class="wwd-rs271-mv" data-rs271-field="open-guests">' + metricHtml_(d.open.guests, false, 'open-guests') + '</span></div>' +
+            '<div class="wwd-rs271-mcell" role="group" aria-label="' + esc_(tr_('金額', 'Sales', 'Ventas')) + '"><span class="wwd-rs271-mv" data-rs271-field="open-amount">' + metricHtml_(d.open.amount, true, 'open-amount') + '</span></div>' +
           '</div>' +
         '</div>' +
         '<div class="wwd-rs271-chart">' +
@@ -44544,23 +44617,24 @@ document.addEventListener('change', function(e){
   }
 
   function rollNumber_(el, fromVal, toVal, isMoney, durationMs){
-    if (!el || fromVal == null || toVal == null || !isFinite(fromVal) || !isFinite(toVal)) {
-      if (el) el.textContent = isMoney ? money_(toVal) : intStr_(toVal);
-      return;
-    }
+    if (!el) return;
+    fromVal = zeroNum_(fromVal);
+    toVal = zeroNum_(toVal);
+    var seq = (el._wwdRollSeq || 0) + 1;
+    el._wwdRollSeq = seq;
     if (Math.abs(toVal - fromVal) < 0.005) {
-      el.textContent = isMoney ? money_(toVal) : intStr_(toVal);
+      setMetric_(el, toVal, isMoney);
       return;
     }
     var start = performance.now();
     var dur = durationMs || 900;
     function step(now){
+      if (el._wwdRollSeq !== seq) return;
       var t = Math.min(1, (now - start) / dur);
       var ease = 1 - Math.pow(1 - t, 3);
       var cur = fromVal + (toVal - fromVal) * ease;
-      el.textContent = isMoney ? money_(cur) : intStr_(Math.round(cur));
+      setMetric_(el, t < 1 ? (isMoney ? cur : Math.round(cur)) : toVal, isMoney);
       if (t < 1) requestAnimationFrame(step);
-      else el.textContent = isMoney ? money_(toVal) : intStr_(toVal);
     }
     requestAnimationFrame(step);
   }
@@ -44645,9 +44719,17 @@ document.addEventListener('change', function(e){
     }
   }
 
+  function fallbackStores_(){
+    return [
+      { store_id: 'plano_1505', store_name: 'Plano 1505' },
+      { store_id: 'lewisville_2505', store_name: 'Lewisville 2505' }
+    ];
+  }
+
   function renderTopCards_(data){
     var body = document.getElementById('wwd-rs259-body');
-    if (!body || !data || !Array.isArray(data.stores)) return;
+    if (!body) return;
+    data = data && typeof data === 'object' ? data : {};
     state.date = data.date || state.date;
     if (typeof data.can_use_test_db === 'boolean') state.canUseTestDb = data.can_use_test_db;
     if (data.env === 'test' && state.canUseTestDb) state.envMode = 'test';
@@ -44657,7 +44739,7 @@ document.addEventListener('change', function(e){
     var existingTop = document.getElementById('wwd-rs271-top');
     if (existingTop && existingTop.parentNode) existingTop.parentNode.removeChild(existingTop);
 
-    var stores = data.stores;
+    var stores = Array.isArray(data.stores) && data.stores.length ? data.stores : fallbackStores_();
     var activeChip = document.querySelector('#wwd-rs259-chips .wwd-snap-chip.is-active');
     var filterStore = activeChip ? (activeChip.getAttribute('data-snap-store') || 'all') : 'all';
     var shown = filterStore === 'all' ? stores : stores.filter(function(s){ return s.store_id === filterStore; });
@@ -44684,6 +44766,7 @@ document.addEventListener('change', function(e){
     });
     wrap.innerHTML = html;
     body.insertBefore(wrap, body.firstChild);
+    fitAllMetrics_();
   }
 
   function applyOpenOrdersPoll_(res, opts){
@@ -44692,6 +44775,7 @@ document.addEventListener('change', function(e){
     var totalFlown = 0;
     var collapsedZones = 0;
     res.stores.forEach(function(next){
+      if (!next) return;
       var sid = next.store_id;
       var card = document.querySelector('#wwd-rs271-top [data-rs271-store="' + sid + '"]');
       var prev = state.storesById[sid];
@@ -44703,6 +44787,10 @@ document.addEventListener('change', function(e){
         return;
       }
 
+      next = Object.assign({}, next, { total: posGroup_(next.total), closed: posGroup_(next.closed), open: posGroup_(next.open) });
+      prev.total = posGroup_(prev.total);
+      prev.closed = posGroup_(prev.closed);
+      prev.open = posGroup_(prev.open);
       var prevIds = state.orderIdsByStore[sid] || [];
       var nextIds = Array.isArray(next.open_order_ids) ? next.open_order_ids.map(String) : [];
       var closedNow = 0;
@@ -44743,7 +44831,7 @@ document.addEventListener('change', function(e){
       var tsEl = card.querySelector('[data-rs271-ts]');
       if (tsEl && next.last_seen_at_ct) tsEl.textContent = shortTime_(next.last_seen_at_ct);
       var dot = card.querySelector('[data-rs271-dot]');
-      if (dot) dot.className = 'wwd-rs271-dot' + (Number(next.open.tickets || 0) > 0 ? ' is-live' : '');
+      if (dot) dot.className = 'wwd-rs271-dot' + (zeroNum_(next.open.tickets) > 0 ? ' is-live' : '');
 
       prev.total = next.total;
       prev.closed = next.closed;
@@ -44828,9 +44916,10 @@ document.addEventListener('change', function(e){
 
   function init_(){
     document.addEventListener('visibilitychange', syncPolling_);
+    window.addEventListener('resize', fitAllMetrics_);
     var scr = document.getElementById('wwd-snapshot-screen');
     if (scr && typeof MutationObserver === 'function') {
-      new MutationObserver(syncPolling_).observe(scr, { attributes: true, attributeFilter: ['hidden'] });
+      new MutationObserver(function(){ syncPolling_(); fitAllMetrics_(); }).observe(scr, { attributes: true, attributeFilter: ['hidden'] });
     }
     var body = document.getElementById('wwd-rs259-body');
     if (body && !body.dataset.wwdBound271) {
@@ -44861,6 +44950,7 @@ document.addEventListener('change', function(e){
     calcStacks: calcStacks_,
     fmtPlus: fmtPlus_,
     renderTopCards: renderTopCards_,
+    fallbackStores: fallbackStores_,
     applyOpenOrdersPoll: applyOpenOrdersPoll_,
     launchFlyTickets: function(storeId, count, opts){
       var card = document.querySelector('#wwd-rs271-top [data-rs271-store="' + storeId + '"]');
