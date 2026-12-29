@@ -146,10 +146,10 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v275';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
+var APP_VERSION = 'v276';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
    // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-29';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '09:00';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '11:12';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -27256,6 +27256,8 @@ function getRestaurantSnapshot(token, dateStr, opts) {
     var activeRosterByStore = {};
     var empMetaById271 = {};
     var empMetaByName271 = {};
+    var checkinMetaById276 = Object.create(null);
+    var checkinMetaByName276 = Object.create(null);
     if (empRes && empRes.ok && empRes.body && Array.isArray(empRes.body.rows)) {
       var eh = empRes.body.headers || [];
       empRes.body.rows.forEach(function (row) {
@@ -27275,8 +27277,14 @@ function getRestaurantSnapshot(token, dateStr, opts) {
           section: String(rec['Location'] || rec['Section'] || rec['部門'] || '').trim(),
           store_id: sid
         };
-        if (eid271) empMetaById271[eid271] = meta271;
-        if (fullNm271) empMetaByName271[fullNm271.toLowerCase()] = meta271;
+        if (eid271) {
+          empMetaById271[eid271] = meta271;
+          checkinMetaById276[eid271] = meta271;
+        }
+        if (fullNm271) {
+          empMetaByName271[fullNm271.toLowerCase()] = meta271;
+          checkinMetaByName276[snap276NormName_(fullNm271)] = meta271;
+        }
       });
     }
 
@@ -27510,14 +27518,37 @@ function getRestaurantSnapshot(token, dateStr, opts) {
         xlbSummary = { inspector: String(xlbSub.inspector || ''), overall_result: xf > 0 ? '失敗' : '通過', pass_count: xp, fail_count: xf };
       }
 
-      // v271: Top-level Restaurant Snapshot (FOH server/manager day+evening, XLB/Noodle, back kitchen absent, open_orders_snapshot)
+      // v271: Top-level Restaurant Snapshot (FOH server/manager day+evening, XLB/Noodle, back kitchen attendance, open_orders_snapshot)
       var srvDay271 = 0, srvEve271 = 0, mgrDay271 = 0, mgrEve271 = 0, xlbOn271 = 0, noodleOn271 = 0;
+      var bkOn276 = 0;
       var clockedEids271 = {}, clockedNames271 = {};
+      // v276: fetch all departments once per store. Job titles come from the roster; presence comes from punches.
+      var wkRes276 = null;
+      try {
+        var wkStart271 = (typeof sch222MondayOf_ === 'function') ? sch222MondayOf_(ymd) : ymd;
+        wkRes276 = dailyMacCall_('/schedule/week', { store_id: sid, week_start: wkStart271 });
+      } catch (eWk276) { wkRes276 = null; }
+      var roster276 = snap276BuildRoster_(wkRes276, sid);
+      Object.keys(roster276.byId).forEach(function (k) { empMetaById271[k] = roster276.byId[k]; });
+      Object.keys(roster276.byNick).forEach(function (k) { empMetaByName271[k] = roster276.byNick[k]; });
+      Object.keys(roster276.byName).forEach(function (k) { empMetaByName271[k] = roster276.byName[k]; });
       Object.keys(byEmp).forEach(function (k) {
         var emp = byEmp[k];
-        if (emp.eid) clockedEids271[emp.eid] = 1;
+        var eid276 = String(emp.eid || '').trim();
+        var name276 = snap276NormName_(emp.name);
+        if (eid276) clockedEids271[eid276] = 1;
         if (emp.name) clockedNames271[emp.name.toLowerCase()] = 1;
-        var meta = (emp.eid && empMetaById271[emp.eid]) || (emp.name && empMetaByName271[emp.name.toLowerCase()]) || {};
+        if (name276) clockedNames271[name276] = 1;
+        var meta = (eid276 && roster276.byId[eid276]) ||
+          (name276 && (roster276.byName[name276] || roster276.byNick[name276])) ||
+          (eid276 && checkinMetaById276[eid276]) ||
+          (name276 && checkinMetaByName276[name276]) || {};
+        if (meta.source === 'schedule') {
+          // Record roster aliases so legacy absence checks also recognize nickname/full-name differences.
+          Object.keys(roster276.byId).forEach(function (aliasId) {
+            if (roster276.byId[aliasId] === meta) clockedEids271[aliasId] = 1;
+          });
+        }
         var firstTm = '';
         for (var ri = 0; ri < emp.recs.length; ri++) {
           var tp = String(emp.recs[ri]['Check-in/Check-out type'] || '').toLowerCase();
@@ -27537,13 +27568,13 @@ function getRestaurantSnapshot(token, dateStr, opts) {
         if (snap271IsManagerTitle_(meta.title)) { if (isEve) mgrEve271++; else mgrDay271++; }
         if (snap271IsXlb_(meta.title, meta.section)) xlbOn271++;
         if (snap271IsNoodle_(meta.title, meta.section)) noodleOn271++;
+        if (snap276IsBackKitchen_(meta.title, meta.section)) bkOn276++;
       });
       var bkSchedAvail271 = false, bkAbsent271 = [];
       try {
-        var wkStart271 = (typeof sch222MondayOf_ === 'function') ? sch222MondayOf_(ymd) : ymd;
-        var bkRes271 = dailyMacCall_('/schedule/week', { store_id: sid, week_start: wkStart271, department: 'back_kitchen' });
-        var bkSchedRows = (bkRes271 && bkRes271.ok && bkRes271.body && Array.isArray(bkRes271.body.schedules)) ? bkRes271.body.schedules : [];
+        var bkSchedRows = (wkRes276 && wkRes276.ok && wkRes276.body && Array.isArray(wkRes276.body.schedules)) ? wkRes276.body.schedules : [];
         var bkDayRows = bkSchedRows.filter(function (sr) {
+          if (!sr || String(sr.department || '').trim() !== 'back') return false;
           var d = String(sr.shift_date || sr.work_date || sr.date || '').slice(0, 10);
           var stVal = String(sr.shift_type || sr.shift || sr.status || '').trim().toLowerCase();
           return d === ymd && stVal && stVal !== 'off' && stVal !== '休' && stVal !== 'none';
@@ -27554,7 +27585,7 @@ function getRestaurantSnapshot(token, dateStr, opts) {
           bkDayRows.forEach(function (sr) {
             var eId = String(sr.employee_id || sr.eid || '').trim();
             var eNm = String(sr.employee_name || sr.name || '').trim();
-            if ((eId && clockedEids271[eId]) || (eNm && clockedNames271[eNm.toLowerCase()])) return;
+            if ((eId && clockedEids271[eId]) || (eNm && (clockedNames271[eNm.toLowerCase()] || clockedNames271[snap276NormName_(eNm)]))) return;
             var disp = eNm || eId;
             if (disp && !seenAbs271[disp]) { seenAbs271[disp] = 1; bkAbsent271.push(disp); }
           });
@@ -27580,6 +27611,7 @@ function getRestaurantSnapshot(token, dateStr, opts) {
         open_order_ids: openSnap271.open_order_ids,
         kitchen_xlb_on_duty: simStaff272 ? simStaff272.kitchen_xlb_on_duty : xlbOn271,
         kitchen_noodle_on_duty: simStaff272 ? simStaff272.kitchen_noodle_on_duty : noodleOn271,
+        back_kitchen_on: simStaff272 ? simStaff272.back_kitchen_on : bkOn276,
         back_kitchen_schedule_available: simStaff272 ? true : bkSchedAvail271,
         back_kitchen_absent: simStaff272 ? simStaff272.back_kitchen_absent : bkAbsent271
       };
@@ -27659,12 +27691,12 @@ function snap271NormTitle_(s) {
 
 function snap271IsServerTitle_(title) {
   var t = snap271NormTitle_(title);
-  return t === 'waiter' || t === 'waitress' || t.indexOf('服務生') >= 0 || t.indexOf('server') >= 0;
+  return t === 'waiter' || t === 'waitress' || t === '前台 supervisor' || t === 'front supervisor' || t === '前台主管' || t.indexOf('服務生') >= 0 || t.indexOf('server') >= 0;
 }
 
 function snap271IsManagerTitle_(title) {
   var t = snap271NormTitle_(title);
-  return t === '經理' || t === '前台經理' || t === '前台 supervisor' || t === 'manager' || t === 'front manager' || t === 'front supervisor';
+  return t === '經理' || t === '前台經理' || t === 'manager' || t === 'front manager';
 }
 
 function snap271IsXlb_(title, section) {
@@ -27681,6 +27713,56 @@ function snap271IsBackKitchen_(title, section) {
   var s = snap271NormTitle_(section), t = snap271NormTitle_(title);
   if (s === 'back kitchen' || s === '後廚') return true;
   return t === 'back kitchen' || t === 'cook' || t === 'deep fry' || t === 'dishwash' || t === 'preparation' || t === 'salad bar' || t === '後廚主管' || t === '後廚經理';
+}
+
+function snap276Text_(s) {
+  return String(s == null ? '' : s).trim();
+}
+
+function snap276NormName_(s) {
+  return snap276Text_(s).replace(/\s+/g, ' ').toLowerCase();
+}
+
+function snap276IsBackKitchen_(title, section) {
+  var t = snap271NormTitle_(title).replace(/_/g, ' ');
+  var s = snap271NormTitle_(section).replace(/_/g, ' ');
+  // 小籠包與麵點各有統計區塊，不重複計入後廚區
+  if (snap271IsXlb_(title, section) || snap271IsNoodle_(title, section)) return false;
+  var dedicated = /小籠包|小笼包|xiaolongbao|xlb|noodle|麵點|面点/;
+  if (dedicated.test(t) || dedicated.test(s)) return false;
+  if (s === 'back kitchen' || s === 'back' || s === '後廚' || s === '後廚區' || s === '內廚') return true;
+  return /\bcook\b|\bdish\s*wash(?:er|ing)?\b|\bdeep[ -]?fry|\bprep(?:aration)?\b|\bsalad[ -]?bar\b|\bback kitchen\b|後廚|內廚/.test(t);
+}
+
+function snap276BuildRoster_(wkRes, sid) {
+  var roster = { byId: Object.create(null), byName: Object.create(null), byNick: Object.create(null) };
+  var employees = (wkRes && wkRes.ok && wkRes.body && Array.isArray(wkRes.body.employees)) ? wkRes.body.employees : [];
+  employees.forEach(function (e) {
+    if (!e || typeof e !== 'object') return;
+    // Current live /schedule/week employees provide the actual job in 'title'.
+    var title = snap276Text_(e.job_title) || snap276Text_(e.role_title) || snap276Text_(e.title);
+    var department = snap276Text_(e.department);
+    var meta = {
+      title: title,
+      section: snap276Text_(e.section) || snap276Text_(e.map_section) || department,
+      department: department,
+      store_id: sid,
+      source: 'schedule'
+    };
+    [e.employee_id, e.id].forEach(function (v) {
+      var id = snap276Text_(v);
+      if (id) roster.byId[id] = meta;
+    });
+    [e.full_name, (snap276Text_(e.first_name) + ' ' + snap276Text_(e.last_name)).trim(), e.employee_name].forEach(function (v) {
+      var n = snap276NormName_(v);
+      if (n) roster.byName[n] = meta;
+    });
+    [e.name, e.nickname].forEach(function (v) {
+      var n = snap276NormName_(v);
+      if (n && !roster.byNick[n]) roster.byNick[n] = meta;
+    });
+  });
+  return roster;
 }
 
 function snap271NormalizeOpenSnap_(openSnapRes, posRow, storeId) {
@@ -27769,6 +27851,7 @@ function snap272SimulatedStaffing_(storeId) {
       server_day: 4, server_evening: 2,
       manager_day: 1, manager_evening: 0,
       kitchen_xlb_on_duty: 3, kitchen_noodle_on_duty: 3,
+      back_kitchen_on: 4,
       back_kitchen_absent: []
     };
   }
@@ -27776,6 +27859,7 @@ function snap272SimulatedStaffing_(storeId) {
     server_day: 7, server_evening: 1,
     manager_day: 0, manager_evening: 1,
     kitchen_xlb_on_duty: 3, kitchen_noodle_on_duty: 3,
+    back_kitchen_on: 5,
     back_kitchen_absent: ['Oscar Hernandez']
   };
 }

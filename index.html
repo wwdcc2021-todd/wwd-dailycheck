@@ -2624,7 +2624,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v275 · 2026-12-29 10:44 CST</p>
+<p id="wwd-app-version">版本 v276 · 2026-12-29 11:12 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2674,7 +2674,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v275 · 2026-12-29 10:44 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v276 · 2026-12-29 11:12 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -44516,6 +44516,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
         open_order_ids: Array.isArray(t.open_order_ids) ? t.open_order_ids.slice() : [],
         kitchen_xlb_on_duty: t.kitchen_xlb_on_duty,
         kitchen_noodle_on_duty: t.kitchen_noodle_on_duty,
+        back_kitchen_on: t.back_kitchen_on == null ? 0 : t.back_kitchen_on,
         back_kitchen_schedule_available: !!t.back_kitchen_schedule_available,
         back_kitchen_absent: Array.isArray(t.back_kitchen_absent) ? t.back_kitchen_absent.slice() : []
       };
@@ -44540,22 +44541,13 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
       open_order_ids: [],
       kitchen_xlb_on_duty: null,
       kitchen_noodle_on_duty: null,
+      back_kitchen_on: 0,
       back_kitchen_schedule_available: false,
       back_kitchen_absent: []
     };
   }
 
   function renderCardHtml_(d){
-    var bkHtml = '';
-    if (!d.back_kitchen_schedule_available) {
-      bkHtml = '<span class="wwd-rs271-bk-pending">' + esc_(tr_('班表待補', 'Schedule pending', 'Horario pendiente')) + '</span>';
-    } else if (!d.back_kitchen_absent || !d.back_kitchen_absent.length) {
-      bkHtml = '<span class="wwd-rs271-bk-ok">' + esc_(tr_('全員到齊', 'All present', 'Todos presentes')) + '</span>';
-    } else {
-      bkHtml = d.back_kitchen_absent.map(function(name){
-        return '<span class="wwd-rs271-bk-absent">' + esc_(name) + '</span>';
-      }).join('');
-    }
     d.total = posGroup_(d.total);
     d.closed = posGroup_(d.closed);
     d.open = posGroup_(d.open);
@@ -44631,9 +44623,9 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
             '<span class="wwd-rs271-kval" data-rs271-field="kitchen-noodle">' + (d.kitchen_noodle_on_duty == null ? esc_(tr_('待補', 'N/A', 'Pend.')) : esc_(String(d.kitchen_noodle_on_duty) + tr_(' 人上班', ' on duty', ' en turno'))) + '</span>' +
           '</div>' +
         '</div>' +
-        '<div class="wwd-rs271-bk">' +
-          '<span class="wwd-rs271-bk-lbl">' + esc_(tr_('後廚區（未到）', 'Back Kitchen (Absent)', 'Cocina (Ausentes)')) + '</span>' +
-          '<div class="wwd-rs271-bk-list" data-rs271-field="bk-absent">' + bkHtml + '</div>' +
+        '<div class="wwd-rs271-kbox">' +
+          '<span class="wwd-rs271-klbl">' + esc_(tr_('後廚區', 'Back Kitchen', 'Cocina')) + '</span>' +
+          '<span class="wwd-rs271-kval" data-rs271-field="kitchen-back">' + esc_(String(d.back_kitchen_on == null ? 0 : d.back_kitchen_on) + tr_(' 人上班', ' on duty', ' en turno')) + '</span>' +
         '</div>' +
       '</article>'
     );
