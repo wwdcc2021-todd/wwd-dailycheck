@@ -2624,7 +2624,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v276 · 2026-12-29 11:12 CST</p>
+<p id="wwd-app-version">版本 v277 · 2026-12-29 12:04 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2674,7 +2674,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v276 · 2026-12-29 11:12 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v277 · 2026-12-29 12:04 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -5170,6 +5170,7 @@ function setLang(l){
   try { if (typeof wwdLocalizeDom_ === 'function') { wwdLocalizeDom_(document.body); setTimeout(function(){ try { wwdLocalizeDom_(document.body); } catch(e){} }, 30); } } catch (eV236) {} // wwdV236Relang_
   if (typeof paintBatchOutLabelsV247_ === 'function') paintBatchOutLabelsV247_();
   if (typeof wwdV250SummaryRelabel_ === 'function') wwdV250SummaryRelabel_();
+  if (window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.syncUiV277 === 'function') window.WWD_SNAP271_.syncUiV277();
 }
 
 /** v34b-local：把檢查項目／照片欄的三語標籤也放進字典（伺服器回傳的報表項目名稱用得到）。 */
@@ -5284,6 +5285,7 @@ function setView_(name){
   if (revenueScreen) revenueScreen.hidden = name !== 'revenue';   // v214
   var snapshotScreen = document.getElementById('wwd-snapshot-screen');
   if (snapshotScreen) snapshotScreen.hidden = name !== 'snapshot';   // v259-draft
+  if (window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.syncUiV277 === 'function') window.WWD_SNAP271_.syncUiV277();
   if (name !== 'revenue' && typeof rev214StopPoll_ === 'function') rev214StopPoll_();   // v214：離開頁面 → 停止自動更新
   if (wwdNcWasOn_ && typeof wwdNcResetPageOnLeave_ === 'function') wwdNcResetPageOnLeave_();   // v69：離開 → 整頁重設
   if (typeof nightlyWaitSync_ === 'function') nightlyWaitSync_();   // v68：離開 Totals Report 頁 → 停止等報表
@@ -11776,6 +11778,7 @@ function dcTestPaintVersionUi_(on){
 function applyDcTestModeUi_(){
   var on = isDcTestMode_();
   dcTestPaintVersionUi_(on);
+  if (window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.syncUiV277 === 'function') window.WWD_SNAP271_.syncUiV277();
   dcTestSyncStorePickers_(on);
   var gpsBox = document.getElementById('wwd-nc-gps-box');
   var testBox = document.getElementById('wwd-nc-test-store-box');
@@ -43551,7 +43554,7 @@ document.addEventListener('change', function(e){
   <div class="wwd-snap-wrap">
     <div class="wwd-snap-head">
       <div>
-        <h1>今日總覽 · Restaurant Snapshot</h1>
+        <h1 id="wwd-rs277-title" data-i18n-zh="今日總覽" data-i18n-en="Restaurant Snapshot" data-i18n-es="Restaurant Snapshot" data-i18n-skip>今日總覽</h1>
         <p class="wwd-snap-sub">餐廳快照（條列式自動適應營業門市｜權限：老闆 999）</p>
       </div>
       <button type="button" class="pbtn" id="wwd-rs259-back">返回主頁</button>
@@ -44107,8 +44110,13 @@ document.addEventListener('change', function(e){
     });
     s5 += '</div>';
 
+    var oldTrack277 = document.getElementById('wwd-rs271-top');
+    var landscape277 = document.getElementById('wwd-snapshot-screen').classList.contains('wwd-rs277-landscape');
+    var savedLeft277 = landscape277 && oldTrack277 ? oldTrack277.scrollLeft : 0;
     body.innerHTML = s1 + s2 + s3 + s4 + s5;
     if (window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.renderTopCards === 'function') window.WWD_SNAP271_.renderTopCards(data && Array.isArray(data.stores) && data.stores.length ? data : { stores: allStores });
+    var newTrack277 = document.getElementById('wwd-rs271-top');
+    if (savedLeft277 && newTrack277) newTrack277.scrollLeft = savedLeft277;
   }
 
   function load_(dateStr){
@@ -44322,11 +44330,11 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
 </style>
 
 <script id="wwd-v271-snapshot-top-script">
-// ===================== v271：Restaurant Snapshot 最上層頁面 + 小票圖表 + 飛票動畫 + 60s 前景輕量輪詢 =====================
+// ===================== v271：Restaurant Snapshot 最上層頁面 + 小票圖表 + 飛票動畫 + 30s 前景輕量輪詢 =====================
 (function(){
   'use strict';
 
-  var PROD_POLL_MS = 60000;
+  var PROD_POLL_MS = 30000;
   var TEST_POLL_MS = 10000;
   var POLL_MS = PROD_POLL_MS;
   var state = {
@@ -44719,18 +44727,23 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     var banner = document.getElementById('wwd-rs272-testdb-banner');
     var isOn = state.canUseTestDb && state.envMode === 'test';
     if (btn) {
-      btn.hidden = !state.canUseTestDb;
-      btn.classList.toggle('is-on', isOn);
-      btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
-      btn.textContent = isOn ? tr_('測試庫 ON', 'Test DB ON', 'BD Prueba ON') : tr_('測試庫', 'Test DB', 'BD Prueba');
+      var testModeOn = false;
+      try { testModeOn = typeof isDcTestMode_ === 'function' && isDcTestMode_(); } catch (e) { testModeOn = false; }
+      var hideTestDb = !(state.canUseTestDb && (testModeOn || state.envMode === 'test'));
+      if (btn.hidden !== hideTestDb) btn.hidden = hideTestDb;
+      if (btn.classList.contains('is-on') !== isOn) btn.classList.toggle('is-on', isOn);
+      if (btn.getAttribute('aria-pressed') !== (isOn ? 'true' : 'false')) btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      var testDbLabel = isOn ? tr_('測試庫 ON', 'Test DB ON', 'BD Prueba ON') : tr_('測試庫', 'Test DB', 'BD Prueba');
+      if (btn.textContent !== testDbLabel) btn.textContent = testDbLabel;
     }
     if (banner) {
-      banner.hidden = !isOn;
-      banner.textContent = tr_(
+      if (banner.hidden !== !isOn) banner.hidden = !isOn;
+      var bannerLabel = tr_(
         '測試資料庫模式（wuweidin_test，連續模擬 30 分鐘・有快有慢，不影響正式營收）',
         'Test DB Mode (wuweidin_test, 30-min variable-pace sim, production unaffected)',
         'Modo BD Prueba (wuweidin_test, sim 30 min, producción sin cambios)'
       );
+      if (banner.textContent !== bannerLabel) banner.textContent = bannerLabel;
     }
   }
 
@@ -44750,8 +44763,10 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     if (data.env === 'test' && state.canUseTestDb) state.envMode = 'test';
     else if (data.env === 'prod') state.envMode = 'prod';
     syncTestDbUi_();
+    syncSnapshotTitle_();
 
     var existingTop = document.getElementById('wwd-rs271-top');
+    var savedCarouselLeft = existingTop ? existingTop.scrollLeft : 0;
     if (existingTop && existingTop.parentNode) existingTop.parentNode.removeChild(existingTop);
 
     var stores = Array.isArray(data.stores) && data.stores.length ? data.stores : fallbackStores_();
@@ -44781,6 +44796,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     });
     wrap.innerHTML = html;
     body.insertBefore(wrap, body.firstChild);
+    if (savedCarouselLeft && document.getElementById('wwd-snapshot-screen').classList.contains('wwd-rs277-landscape')) wrap.scrollLeft = savedCarouselLeft;
     fitAllMetrics_();
   }
 
@@ -44929,12 +44945,126 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     }
   }
 
+  // v277：切回前景時完整重載 Snapshot，合併連續的 visibility／focus／pageshow 事件。
+  var wasHidden = document.visibilityState !== 'visible';
+  var lastFocusRefreshAt = 0;
+  var FOCUS_REFRESH_MS = 3000;
+
+  function syncSnapshotTitle_(){
+    var h = document.getElementById('wwd-rs277-title');
+    if (!h) return;
+    var l = lang_();
+    var t = (l === 'en' || l === 'es') ? 'Restaurant Snapshot' : '今日總覽';
+    if (h.textContent !== t) h.textContent = t;
+  }
+
+  var landscapeMedia = null;
+  var landscapeSavedScroll = null;
+  var landscapeTimer1 = null, landscapeTimer2 = null;
+
+  function syncLandscape_(){
+    var scr = document.getElementById('wwd-snapshot-screen');
+    if (!scr) return;
+    var phoneLandscape = window.innerWidth > window.innerHeight && window.innerHeight <= 600;
+    var on = !!( !scr.hidden && phoneLandscape );
+    var prev = scr.classList.contains('wwd-rs277-landscape');
+    document.documentElement.classList.toggle('wwd-rs277-landscape-open', on);
+    if (on === prev) return;
+    var track = document.getElementById('wwd-rs271-top');
+    if (on) {
+      landscapeSavedScroll = { x: window.scrollX || 0, y: window.scrollY || 0, top: scr.scrollTop || 0 };
+      scr.classList.add('wwd-rs277-landscape');
+      scr.scrollTop = 0;
+    } else {
+      scr.classList.remove('wwd-rs277-landscape');
+      if (track) { track.scrollLeft = 0; track.scrollTop = 0; }
+      if (landscapeSavedScroll && !scr.hidden) {
+        scr.scrollTop = landscapeSavedScroll.top;
+        window.scrollTo(landscapeSavedScroll.x, landscapeSavedScroll.y);
+      }
+      landscapeSavedScroll = null;
+    }
+    fitAllMetrics_();
+  }
+
+  function syncLandscapeSoon_(){
+    syncLandscape_();
+    clearTimeout(landscapeTimer1);
+    clearTimeout(landscapeTimer2);
+    landscapeTimer1 = setTimeout(syncLandscape_, 80);
+    landscapeTimer2 = setTimeout(syncLandscape_, 300);
+  }
+
+  function refreshOnReturn_(){
+    syncLandscape_();
+    syncTestDbUi_();
+    syncSnapshotTitle_();
+    var screen = document.getElementById('wwd-snapshot-screen');
+    if (!screen || screen.hidden) {
+      wasHidden = false;
+      syncPolling_();
+      return;
+    }
+    var now = Date.now();
+    if (wasHidden && isSnapshotActive_()) {
+      wasHidden = false;
+      if (!lastFocusRefreshAt || now - lastFocusRefreshAt >= FOCUS_REFRESH_MS) {
+        if (typeof window.wwdReloadSnapshotV272_ === 'function') {
+          lastFocusRefreshAt = now;
+          state.lastPollAt = now;
+          window.wwdReloadSnapshotV272_();
+          stopPolling_();
+        }
+      }
+    }
+    syncPolling_();
+  }
+
+  function bindV277_(){
+    syncSnapshotTitle_();
+    syncTestDbUi_();
+    syncLandscape_();
+    document.addEventListener('visibilitychange', function(){
+      if (document.visibilityState !== 'visible') {
+        wasHidden = true;
+        syncPolling_();
+        return;
+      }
+      wasHidden = true;
+      refreshOnReturn_();
+    });
+    window.addEventListener('blur', function(ev){
+      if (ev.target && ev.target !== window) return;
+      wasHidden = true;
+    });
+    window.addEventListener('pagehide', function(){ wasHidden = true; });
+    window.addEventListener('focus', function(ev){
+      if (ev.target && ev.target !== window) return;
+      if (document.visibilityState !== 'visible') return;
+      refreshOnReturn_();
+    });
+    window.addEventListener('pageshow', function(ev){
+      if (ev && ev.persisted) wasHidden = true;
+      if (document.visibilityState === 'visible') refreshOnReturn_();
+    });
+    window.addEventListener('orientationchange', syncLandscapeSoon_);
+    window.addEventListener('resize', syncLandscape_);
+    if (typeof window.matchMedia === 'function') {
+      landscapeMedia = window.matchMedia('(orientation: landscape)');
+      if (landscapeMedia.addEventListener) landscapeMedia.addEventListener('change', syncLandscapeSoon_);
+      else if (landscapeMedia.addListener) landscapeMedia.addListener(syncLandscapeSoon_);
+    }
+    if (document.body && typeof MutationObserver === 'function') {
+      new MutationObserver(function(){ syncTestDbUi_(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
   function init_(){
-    document.addEventListener('visibilitychange', syncPolling_);
+    bindV277_();
     window.addEventListener('resize', fitAllMetrics_);
     var scr = document.getElementById('wwd-snapshot-screen');
     if (scr && typeof MutationObserver === 'function') {
-      new MutationObserver(function(){ syncPolling_(); fitAllMetrics_(); }).observe(scr, { attributes: true, attributeFilter: ['hidden'] });
+      new MutationObserver(function(){ syncLandscape_(); syncTestDbUi_(); syncSnapshotTitle_(); syncPolling_(); fitAllMetrics_(); }).observe(scr, { attributes: true, attributeFilter: ['hidden'] });
     }
     var body = document.getElementById('wwd-rs259-body');
     if (body && !body.dataset.wwdBound271) {
@@ -44971,6 +45101,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
       var card = document.querySelector('#wwd-rs271-top [data-rs271-store="' + storeId + '"]');
       return launchFlyTickets_(card, count, opts);
     },
+    syncUiV277: function(){ syncLandscape_(); syncTestDbUi_(); syncSnapshotTitle_(); },
     syncPolling: syncPolling_,
     pollOnce: pollOnce_,
     getPollState: function(){
@@ -45518,6 +45649,43 @@ html.wwd-sch266-fs-open.wwd-sch266-rotated #wwd-sch-share-page .wwd-sch-share-bo
 /* ---- end v270 ---- */
 </style>
 
+<style id="wwd-v277-snapshot-landscape-style">
+html.wwd-rs277-landscape-open,html.wwd-rs277-landscape-open body{overflow:hidden!important;overscroll-behavior:none}
+html.wwd-rs277-landscape-open #wwd-app-version,
+html.wwd-rs277-landscape-open #wwd-test-tag,
+html.wwd-rs277-landscape-open #wwd-test-exit-row{display:none!important}
+#wwd-snapshot-screen.wwd-rs277-landscape{position:fixed!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:100%!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important;z-index:12000!important;box-sizing:border-box!important;background:#f3f6fa!important}
+#wwd-snapshot-screen.wwd-rs277-landscape[hidden]{display:none!important}
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-snap-wrap{width:100%!important;max-width:none!important;height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box}
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-snap-wrap>.wwd-snap-head,
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-snap-wrap>.wwd-snap-bar,
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-snap-wrap>.wwd-snap-chips,
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-drill{display:none!important}
+#wwd-snapshot-screen.wwd-rs277-landscape #wwd-rs259-body{width:100%;height:100%;margin:0;padding:0}
+#wwd-snapshot-screen.wwd-rs277-landscape #wwd-rs271-top{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch;width:100%;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:8px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;gap:8px;padding:6px 8px;box-sizing:border-box;margin:0;scrollbar-width:none}
+#wwd-snapshot-screen.wwd-rs277-landscape #wwd-rs271-top::-webkit-scrollbar{display:none}
+#wwd-snapshot-screen.wwd-rs277-landscape #wwd-rs271-top>.wwd-rs271-card{flex:0 0 calc(50% - 4px);width:calc(50% - 4px);min-width:0;scroll-snap-align:start;scroll-snap-stop:always;height:100%;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:6px 8px;margin:0;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+#wwd-snapshot-screen.wwd-rs277-landscape #wwd-rs271-top>.wwd-rs271-card:only-child{flex-basis:100%;width:100%}
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-hdr{margin:0 0 4px}
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-store{font-size:15px;line-height:1.1}
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mini-ref{width:22px;height:22px}
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-foh{padding:3px 8px;margin:0 0 4px}
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-foh-val{font-size:15px;line-height:1.1}
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-rows{gap:3px;margin:0 0 4px}
+html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow{padding-top:2px;padding-bottom:2px}
+html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs271-mv{line-height:1}
+html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs271-mv[data-rs271-field="total-tickets"]{font-size:27px}
+html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs271-mv[data-rs271-field="total-guests"]{font-size:24px}
+html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs271-mv[data-rs271-field="total-amount"]{font-size:19px}
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-chart{padding:5px 6px;margin:0 0 4px}
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-chart-top{margin:0 0 3px}
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-zone{padding:4px 5px;min-height:0;gap:3px}
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-chips{min-height:22px;gap:3px}
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-kitchen{gap:4px;margin:0 0 4px}
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-kbox{padding:3px 7px;line-height:1.2}
+#wwd-snapshot-screen.wwd-rs277-landscape #wwd-rs259-msg{position:absolute;top:3px;left:50%;transform:translateX(-50%);z-index:5;margin:0;padding:2px 8px;max-width:90%;background:rgba(255,255,255,.96);border-radius:6px;box-sizing:border-box;font-size:11px;pointer-events:none}
+#wwd-snapshot-screen.wwd-rs277-landscape #wwd-rs272-testdb-banner{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);z-index:5;margin:0;padding:1px 6px;max-width:95%;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+</style>
 </body>
 </html>
 
