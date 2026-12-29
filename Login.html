@@ -2609,7 +2609,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v270 · 2026-12-28 21:56 CST</p>
+<p id="wwd-app-version">版本 v271 · 2026-12-28 23:23 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2659,7 +2659,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v270 · 2026-12-28 21:56 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v271 · 2026-12-28 23:23 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -44082,6 +44082,7 @@ document.addEventListener('change', function(e){
     s5 += '</div>';
 
     body.innerHTML = s1 + s2 + s3 + s4 + s5;
+    if (window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.renderTopCards === 'function') window.WWD_SNAP271_.renderTopCards(data);
   }
 
   function load_(dateStr){
@@ -44152,6 +44153,612 @@ document.addEventListener('change', function(e){
   window.showSnapshotV259_ = showSnapshotV259_;
 })();
 </script>
+<style id="wwd-v271-snapshot-top-style">
+/* ===================== v271：Restaurant Snapshot 最上層頁面（390px iPhone-first）===================== */
+#wwd-snapshot-screen .wwd-rs271-top{display:flex;flex-direction:column;gap:12px;margin:0 0 14px}
+#wwd-snapshot-screen .wwd-rs271-card{background:#fff;border:1px solid #d5dee8;border-radius:14px;padding:12px;box-shadow:0 2px 8px rgba(15,23,42,.05);position:relative;overflow:hidden}
+#wwd-snapshot-screen .wwd-rs271-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+#wwd-snapshot-screen .wwd-rs271-hdr-left{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+#wwd-snapshot-screen .wwd-rs271-store{font-size:16px;font-weight:800;color:#0f172a;letter-spacing:-.01em}
+#wwd-snapshot-screen .wwd-rs271-sim-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;white-space:nowrap}
+#wwd-snapshot-screen .wwd-rs271-hdr-right{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+#wwd-snapshot-screen .wwd-rs271-sync{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:#475569;font-variant-numeric:tabular-nums;white-space:nowrap}
+#wwd-snapshot-screen .wwd-rs271-dot{width:8px;height:8px;border-radius:999px;background:#10b981;flex:0 0 auto;box-shadow:0 0 0 2px rgba(16,185,129,.22)}
+#wwd-snapshot-screen .wwd-rs271-dot.is-warn{background:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.22)}
+#wwd-snapshot-screen .wwd-rs271-dot.is-live{animation:wwdRs271Pulse 2.2s ease-in-out infinite}
+@keyframes wwdRs271Pulse{0%,100%{box-shadow:0 0 0 2px rgba(16,185,129,.22)}50%{box-shadow:0 0 0 5px rgba(16,185,129,.08)}}
+#wwd-snapshot-screen .wwd-rs271-mini-ref{border:1px solid #cbd5e1;background:#f8fafc;color:#334155;border-radius:8px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;cursor:pointer;padding:0}
+#wwd-snapshot-screen .wwd-rs271-mini-ref:active{background:#e2e8f0}
+
+/* Row 1: Server + Manager */
+#wwd-snapshot-screen .wwd-rs271-foh{display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:7px 10px;margin:0 0 8px}
+#wwd-snapshot-screen .wwd-rs271-foh-item{display:flex;align-items:baseline;gap:6px;flex:1 1 0;min-width:0}
+#wwd-snapshot-screen .wwd-rs271-foh-div{width:1px;height:18px;background:#cbd5e1;flex:0 0 auto}
+#wwd-snapshot-screen .wwd-rs271-foh-lbl{font-size:12px;font-weight:700;color:#64748b;white-space:nowrap}
+#wwd-snapshot-screen .wwd-rs271-foh-val{font-size:17px;font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums;white-space:nowrap}
+#wwd-snapshot-screen .wwd-rs271-foh-plus{color:#d97706;font-weight:800}
+
+/* Rows 2-4: Total / Closed / Open 3-col rows */
+#wwd-snapshot-screen .wwd-rs271-rows{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
+#wwd-snapshot-screen .wwd-rs271-mrow{display:grid;grid-template-columns:52px repeat(3,minmax(0,1fr));align-items:center;gap:4px;border-radius:10px;padding:7px 8px;border:1px solid transparent}
+#wwd-snapshot-screen .wwd-rs271-mrow.is-total{background:#eff6ff;border-color:#bfdbfe}
+#wwd-snapshot-screen .wwd-rs271-mrow.is-closed{background:#f8fafc;border-color:#cbd5e1}
+#wwd-snapshot-screen .wwd-rs271-mrow.is-open{background:#ecfdf5;border-color:#a7f3d0}
+#wwd-snapshot-screen .wwd-rs271-mtag{font-size:12px;font-weight:800;line-height:1.15;white-space:nowrap}
+#wwd-snapshot-screen .wwd-rs271-mrow.is-total .wwd-rs271-mtag{color:#1e40af}
+#wwd-snapshot-screen .wwd-rs271-mrow.is-closed .wwd-rs271-mtag{color:#334155}
+#wwd-snapshot-screen .wwd-rs271-mrow.is-open .wwd-rs271-mtag{color:#047857}
+#wwd-snapshot-screen .wwd-rs271-mcell{text-align:right;min-width:0}
+#wwd-snapshot-screen .wwd-rs271-mk{display:block;font-size:10.5px;color:#64748b;line-height:1.15;white-space:nowrap}
+#wwd-snapshot-screen .wwd-rs271-mv{display:block;font-size:14px;font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums;line-height:1.25;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wwd-snapshot-screen .wwd-rs271-mrow.is-open .wwd-rs271-mv{color:#065f46}
+#wwd-snapshot-screen .wwd-rs271-mrow.is-closed .wwd-rs271-mv{color:#1e293b}
+
+/* Receipt-Chip Chart */
+#wwd-snapshot-screen .wwd-rs271-chart{border:1px solid #e2e8f0;border-radius:12px;padding:9px;background:#fff;margin:0 0 10px}
+#wwd-snapshot-screen .wwd-rs271-chart-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 7px;flex-wrap:wrap}
+#wwd-snapshot-screen .wwd-rs271-chart-title{font-size:12px;font-weight:800;color:#334155}
+#wwd-snapshot-screen .wwd-rs271-chart-legend{font-size:10.5px;color:#64748b;white-space:nowrap}
+#wwd-snapshot-screen .wwd-rs271-zones{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1.45fr);align-items:stretch;gap:4px}
+#wwd-snapshot-screen .wwd-rs271-zone{border-radius:10px;padding:7px;min-height:66px;display:flex;flex-direction:column;gap:5px;position:relative}
+#wwd-snapshot-screen .wwd-rs271-zone.is-open{background:#ecfdf5;border:1.5px solid #10b981}
+#wwd-snapshot-screen .wwd-rs271-zone.is-closed{background:#f8fafc;border:1.5px solid #94a3b8}
+#wwd-snapshot-screen .wwd-rs271-zone-hdr{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:11px;font-weight:800}
+#wwd-snapshot-screen .wwd-rs271-zone.is-open .wwd-rs271-zone-hdr{color:#047857}
+#wwd-snapshot-screen .wwd-rs271-zone.is-closed .wwd-rs271-zone-hdr{color:#334155}
+#wwd-snapshot-screen .wwd-rs271-zone-arrow{display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:13px;font-weight:800;user-select:none}
+#wwd-snapshot-screen .wwd-rs271-chips{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;min-height:32px}
+#wwd-snapshot-screen .wwd-rs271-empty{font-size:11px;color:#94a3b8;padding:6px 2px}
+
+/* Single miniature receipt slip (paper with serrated bottom edge) */
+.wwd-rs271-slip{position:relative;width:13px;height:19px;border-radius:2px 2px 0 0;flex:0 0 auto;box-sizing:border-box;clip-path:polygon(0 0,100% 0,100% 84%,83% 100%,67% 84%,50% 100%,33% 84%,17% 100%,0 84%)}
+.wwd-rs271-slip::before,.wwd-rs271-slip::after{content:'';position:absolute;left:2px;right:2px;height:1.5px;border-radius:1px;opacity:.55}
+.wwd-rs271-slip::before{top:4px}
+.wwd-rs271-slip::after{top:8px;right:4px}
+.wwd-rs271-slip.is-open{background:#d1fae5;border:1.5px solid #10b981;border-bottom:0}
+.wwd-rs271-slip.is-open::before,.wwd-rs271-slip.is-open::after{background:#047857}
+.wwd-rs271-slip.is-closed{background:#e2e8f0;border:1.5px solid #475569;border-bottom:0}
+.wwd-rs271-slip.is-closed::before,.wwd-rs271-slip.is-closed::after{background:#334155}
+
+/* Stack of 10 receipts (layered 3D stack + x10 badge) */
+.wwd-rs271-stack{position:relative;width:24px;height:25px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;border-radius:3px 3px 1px 1px;box-sizing:border-box;margin:2px 2px 0 0}
+.wwd-rs271-stack::before,.wwd-rs271-stack::after{content:'';position:absolute;inset:0;border-radius:3px 3px 1px 1px;pointer-events:none}
+.wwd-rs271-stack::before{transform:translate(2px,-2px);z-index:0}
+.wwd-rs271-stack::after{transform:translate(4px,-4px);z-index:-1}
+.wwd-rs271-stack > span{position:relative;z-index:2;font-size:9px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1;padding:1px 2px;border-radius:3px}
+.wwd-rs271-stack.is-open{background:#a7f3d0;border:1.5px solid #10b981;z-index:1}
+.wwd-rs271-stack.is-open::before{background:#d1fae5;border:1px solid #34d399}
+.wwd-rs271-stack.is-open::after{background:#ecfdf5;border:1px solid #6ee7b7}
+.wwd-rs271-stack.is-open > span{color:#065f46;background:rgba(255,255,255,.72)}
+.wwd-rs271-stack.is-closed{background:#cbd5e1;border:1.5px solid #475569;z-index:1}
+.wwd-rs271-stack.is-closed::before{background:#e2e8f0;border:1px solid #64748b}
+.wwd-rs271-stack.is-closed::after{background:#f1f5f9;border:1px solid #94a3b8}
+.wwd-rs271-stack.is-closed > span{color:#1e293b;background:rgba(255,255,255,.78)}
+
+/* Flying ticket overlay chip */
+.wwd-rs271-fly-chip{position:fixed;z-index:15000;pointer-events:none;width:18px;height:25px;border-radius:3px 3px 0 0;background:#a7f3d0;border:2px solid #10b981;border-bottom:0;box-shadow:0 8px 18px rgba(16,185,129,.42),0 0 0 4px rgba(16,185,129,.16);clip-path:polygon(0 0,100% 0,100% 84%,83% 100%,67% 84%,50% 100%,33% 84%,17% 100%,0 84%);will-change:transform,opacity}
+.wwd-rs271-fly-chip::before,.wwd-rs271-fly-chip::after{content:'';position:absolute;left:3px;right:3px;height:2px;border-radius:1px;background:#047857;opacity:.65}
+.wwd-rs271-fly-chip::before{top:5px}
+.wwd-rs271-fly-chip::after{top:10px;right:5px}
+
+/* Kitchen On-Duty Row */
+#wwd-snapshot-screen .wwd-rs271-kitchen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px}
+#wwd-snapshot-screen .wwd-rs271-kbox{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:7px 10px}
+#wwd-snapshot-screen .wwd-rs271-klbl{font-size:12.5px;font-weight:700;color:#475569;white-space:nowrap}
+#wwd-snapshot-screen .wwd-rs271-kval{font-size:14px;font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Back Kitchen Absent-Only Row */
+#wwd-snapshot-screen .wwd-rs271-bk{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#fff;border:1px dashed #cbd5e1;border-radius:10px;padding:7px 10px}
+#wwd-snapshot-screen .wwd-rs271-bk-lbl{font-size:12.5px;font-weight:800;color:#334155;white-space:nowrap}
+#wwd-snapshot-screen .wwd-rs271-bk-list{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:flex-end;flex:1 1 auto}
+#wwd-snapshot-screen .wwd-rs271-bk-absent{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
+#wwd-snapshot-screen .wwd-rs271-bk-ok{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#dcfce7;color:#15803d}
+#wwd-snapshot-screen .wwd-rs271-bk-pending{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#fef3c7;color:#92400e}
+
+/* Collapsible v259/v264 5-section drill-down below top-level cards */
+#wwd-snapshot-screen .wwd-rs271-drill{margin-top:8px}
+#wwd-snapshot-screen .wwd-rs271-drill > summary{list-style:none;cursor:pointer;background:#fff;border:1px solid #d5dee8;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700;color:#1f4e79;display:flex;align-items:center;justify-content:space-between;user-select:none}
+#wwd-snapshot-screen .wwd-rs271-drill > summary::-webkit-details-marker{display:none}
+#wwd-snapshot-screen .wwd-rs271-drill > summary::after{content:'▾';font-size:14px;color:#64748b}
+#wwd-snapshot-screen .wwd-rs271-drill[open] > summary{margin-bottom:10px}
+#wwd-snapshot-screen .wwd-rs271-drill[open] > summary::after{content:'▴'}
+</style>
+
+<script id="wwd-v271-snapshot-top-script">
+// ===================== v271：Restaurant Snapshot 最上層頁面 + 小票圖表 + 飛票動畫 + 60s 前景輕量輪詢 =====================
+(function(){
+  'use strict';
+
+  var POLL_MS = 60000;
+  var state = {
+    storesById: {},
+    orderIdsByStore: {},
+    lastPollAt: 0,
+    timerId: null,
+    pollInFlight: false,
+    pollCount: 0,
+    date: ''
+  };
+
+  function lang_(){
+    try { return (typeof wwdLang !== 'undefined' && wwdLang) ? String(wwdLang) : 'zh'; } catch (e) { return 'zh'; }
+  }
+  function tr_(zh, en, es){
+    var l = lang_();
+    if (l === 'en') return en;
+    if (l === 'es') return es || en;
+    return zh;
+  }
+  function esc_(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function money_(v){
+    if (v === null || v === undefined || !isFinite(Number(v))) return tr_('待補', 'N/A', 'Pend.');
+    var n = Number(v), neg = n < 0;
+    return (neg ? '-$' : '$') + Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function intStr_(v){
+    if (v === null || v === undefined || !isFinite(Number(v))) return tr_('待補', 'N/A', 'Pend.');
+    return String(Math.round(Number(v)));
+  }
+
+  function fmtPlus_(dayCount, eveningCount){
+    if (dayCount == null && eveningCount == null) return tr_('待補', 'N/A', 'Pend.');
+    var d = Math.max(0, Math.round(Number(dayCount || 0)));
+    var e = Math.max(0, Math.round(Number(eveningCount || 0)));
+    return e > 0 ? (d + '+' + e) : String(d);
+  }
+  function fmtPlusHtml_(dayCount, eveningCount){
+    if (dayCount == null && eveningCount == null) return esc_(tr_('待補', 'N/A', 'Pend.'));
+    var d = Math.max(0, Math.round(Number(dayCount || 0)));
+    var e = Math.max(0, Math.round(Number(eveningCount || 0)));
+    if (e > 0) return esc_(String(d)) + '<span class="wwd-rs271-foh-plus">+' + esc_(String(e)) + '</span>';
+    return esc_(String(d));
+  }
+
+  function calcStacks_(count){
+    var n = Math.max(0, Math.floor(Number(count) || 0));
+    if (n <= 10) return { total: n, stacks: 0, singles: n };
+    return { total: n, stacks: Math.floor(n / 10), singles: n % 10 };
+  }
+
+  function renderChipsHtml_(count, kind){
+    var info = calcStacks_(count);
+    if (info.total === 0) {
+      return '<span class="wwd-rs271-empty">' + esc_(kind === 'open' ? tr_('無未結單', 'No open', 'Sin abiertas') : tr_('尚無已結單', 'No closed', 'Sin cerradas')) + '</span>';
+    }
+    var cls = kind === 'open' ? 'is-open' : 'is-closed';
+    var html = '';
+    for (var i = 0; i < info.stacks; i++) {
+      html += '<span class="wwd-rs271-stack ' + cls + '" data-rs271-stack="10" title="10"><span>×10</span></span>';
+    }
+    for (var j = 0; j < info.singles; j++) {
+      html += '<span class="wwd-rs271-slip ' + cls + '" data-rs271-slip="1" title="1"></span>';
+    }
+    return html;
+  }
+
+  function shortTime_(ts){
+    if (!ts) return tr_('待補', 'N/A', 'Pend.');
+    var s = String(ts).trim();
+    var m = s.match(/(\d{2}:\d{2}:\d{2})/);
+    return (m ? m[1] : s) + ' CT';
+  }
+
+  function normalizeStoreTop_(s){
+    var t = s && s.top_v271 ? s.top_v271 : null;
+    if (t) {
+      return {
+        store_id: s.store_id,
+        store_name: s.store_name,
+        simulated: !!t.simulated,
+        last_seen_at_ct: t.last_seen_at_ct || (s.live_ops && s.live_ops.updated_at_ct) || '',
+        reconciled: t.reconciled !== false,
+        server_day: t.server_day,
+        server_evening: t.server_evening,
+        manager_day: t.manager_day,
+        manager_evening: t.manager_evening,
+        total: t.total || { guests: null, tickets: null, amount: null },
+        closed: t.closed || { tickets: null, guests: null, amount: null },
+        open: t.open || { tickets: null, guests: null, amount: null },
+        open_order_ids: Array.isArray(t.open_order_ids) ? t.open_order_ids.slice() : [],
+        kitchen_xlb_on_duty: t.kitchen_xlb_on_duty,
+        kitchen_noodle_on_duty: t.kitchen_noodle_on_duty,
+        back_kitchen_schedule_available: !!t.back_kitchen_schedule_available,
+        back_kitchen_absent: Array.isArray(t.back_kitchen_absent) ? t.back_kitchen_absent.slice() : []
+      };
+    }
+    var o = s && s.live_ops ? s.live_ops : null;
+    var totT = o && o.num_orders != null ? Number(o.num_orders) : null;
+    var totG = o && o.num_guests != null ? Number(o.num_guests) : null;
+    var totA = o && (o.gross_sales != null || o.net_sales != null) ? Number(o.gross_sales != null ? o.gross_sales : o.net_sales) : null;
+    return {
+      store_id: s.store_id,
+      store_name: s.store_name,
+      simulated: false,
+      last_seen_at_ct: o ? (o.updated_at_ct || '') : '',
+      reconciled: true,
+      server_day: null,
+      server_evening: null,
+      manager_day: null,
+      manager_evening: null,
+      total: { guests: totG, tickets: totT, amount: totA },
+      closed: { tickets: totT, guests: totG, amount: totA },
+      open: { tickets: 0, guests: 0, amount: 0 },
+      open_order_ids: [],
+      kitchen_xlb_on_duty: null,
+      kitchen_noodle_on_duty: null,
+      back_kitchen_schedule_available: false,
+      back_kitchen_absent: []
+    };
+  }
+
+  function renderCardHtml_(d){
+    var bkHtml = '';
+    if (!d.back_kitchen_schedule_available) {
+      bkHtml = '<span class="wwd-rs271-bk-pending">' + esc_(tr_('班表待補', 'Schedule pending', 'Horario pendiente')) + '</span>';
+    } else if (!d.back_kitchen_absent || !d.back_kitchen_absent.length) {
+      bkHtml = '<span class="wwd-rs271-bk-ok">' + esc_(tr_('全員到齊', 'All present', 'Todos presentes')) + '</span>';
+    } else {
+      bkHtml = d.back_kitchen_absent.map(function(name){
+        return '<span class="wwd-rs271-bk-absent">' + esc_(name) + '</span>';
+      }).join('');
+    }
+    var hasOpen = Number(d.open && d.open.tickets || 0) > 0;
+    var dotCls = 'wwd-rs271-dot' + (!d.reconciled ? ' is-warn' : (hasOpen ? ' is-live' : ''));
+    return (
+      '<article class="wwd-rs271-card" data-rs271-store="' + esc_(d.store_id) + '">' +
+        '<div class="wwd-rs271-hdr">' +
+          '<div class="wwd-rs271-hdr-left">' +
+            '<span class="wwd-rs271-store">' + esc_(d.store_name) + '</span>' +
+            (d.simulated ? '<span class="wwd-rs271-sim-badge">' + esc_(tr_('模擬營業中預覽', 'Simulated Live Preview', 'Vista previa simulada')) + '</span>' : '') +
+          '</div>' +
+          '<div class="wwd-rs271-hdr-right">' +
+            '<span class="wwd-rs271-sync"><span class="' + dotCls + '" data-rs271-dot></span><span data-rs271-ts>' + esc_(shortTime_(d.last_seen_at_ct)) + '</span></span>' +
+            '<button type="button" class="wwd-rs271-mini-ref" data-rs271-refresh="' + esc_(d.store_id) + '" aria-label="' + esc_(tr_('重新整理', 'Refresh', 'Actualizar')) + '" title="' + esc_(tr_('重新整理', 'Refresh', 'Actualizar')) + '">↻</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="wwd-rs271-foh">' +
+          '<div class="wwd-rs271-foh-item">' +
+            '<span class="wwd-rs271-foh-lbl">Server</span>' +
+            '<span class="wwd-rs271-foh-val" data-rs271-field="server">' + fmtPlusHtml_(d.server_day, d.server_evening) + '</span>' +
+          '</div>' +
+          '<span class="wwd-rs271-foh-div" aria-hidden="true"></span>' +
+          '<div class="wwd-rs271-foh-item">' +
+            '<span class="wwd-rs271-foh-lbl">Manager</span>' +
+            '<span class="wwd-rs271-foh-val" data-rs271-field="manager">' + fmtPlusHtml_(d.manager_day, d.manager_evening) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="wwd-rs271-rows">' +
+          '<div class="wwd-rs271-mrow is-total">' +
+            '<span class="wwd-rs271-mtag">Total</span>' +
+            '<div class="wwd-rs271-mcell"><span class="wwd-rs271-mk">' + esc_(tr_('總單數', 'Tickets', 'Órdenes')) + '</span><span class="wwd-rs271-mv" data-rs271-field="total-tickets">' + esc_(intStr_(d.total.tickets)) + '</span></div>' +
+            '<div class="wwd-rs271-mcell"><span class="wwd-rs271-mk">' + esc_(tr_('總人數', 'Guests', 'Comensales')) + '</span><span class="wwd-rs271-mv" data-rs271-field="total-guests">' + esc_(intStr_(d.total.guests)) + '</span></div>' +
+            '<div class="wwd-rs271-mcell"><span class="wwd-rs271-mk">' + esc_(tr_('總營收金額', 'Revenue', 'Ventas')) + '</span><span class="wwd-rs271-mv" data-rs271-field="total-amount">' + esc_(money_(d.total.amount)) + '</span></div>' +
+          '</div>' +
+          '<div class="wwd-rs271-mrow is-closed">' +
+            '<span class="wwd-rs271-mtag">' + esc_(tr_('已結帳', 'Closed', 'Cerradas')) + '</span>' +
+            '<div class="wwd-rs271-mcell"><span class="wwd-rs271-mk">' + esc_(tr_('已結單數', 'Tickets', 'Órdenes')) + '</span><span class="wwd-rs271-mv" data-rs271-field="closed-tickets">' + esc_(intStr_(d.closed.tickets)) + '</span></div>' +
+            '<div class="wwd-rs271-mcell"><span class="wwd-rs271-mk">' + esc_(tr_('已結人數', 'Guests', 'Comensales')) + '</span><span class="wwd-rs271-mv" data-rs271-field="closed-guests">' + esc_(intStr_(d.closed.guests)) + '</span></div>' +
+            '<div class="wwd-rs271-mcell"><span class="wwd-rs271-mk">' + esc_(tr_('已結金額', 'Amount', 'Monto')) + '</span><span class="wwd-rs271-mv" data-rs271-field="closed-amount">' + esc_(money_(d.closed.amount)) + '</span></div>' +
+          '</div>' +
+          '<div class="wwd-rs271-mrow is-open">' +
+            '<span class="wwd-rs271-mtag">' + esc_(tr_('未結', 'Open', 'Abiertas')) + '</span>' +
+            '<div class="wwd-rs271-mcell"><span class="wwd-rs271-mk">' + esc_(tr_('未結單數', 'Tickets', 'Órdenes')) + '</span><span class="wwd-rs271-mv" data-rs271-field="open-tickets">' + esc_(intStr_(d.open.tickets)) + '</span></div>' +
+            '<div class="wwd-rs271-mcell"><span class="wwd-rs271-mk">' + esc_(tr_('未結人數', 'Guests', 'Comensales')) + '</span><span class="wwd-rs271-mv" data-rs271-field="open-guests">' + esc_(intStr_(d.open.guests)) + '</span></div>' +
+            '<div class="wwd-rs271-mcell"><span class="wwd-rs271-mk">' + esc_(tr_('未結金額', 'Amount', 'Monto')) + '</span><span class="wwd-rs271-mv" data-rs271-field="open-amount">' + esc_(money_(d.open.amount)) + '</span></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="wwd-rs271-chart">' +
+          '<div class="wwd-rs271-chart-top">' +
+            '<span class="wwd-rs271-chart-title">' + esc_(tr_('Total 小票分布', 'Ticket Stack Chart', 'Gráfico de tickets')) + '</span>' +
+            '<span class="wwd-rs271-chart-legend">' + esc_(tr_('1 張＝1 單 ｜ >10 張十張一疊', '1 slip = 1 ticket | >10 stacked ×10', '1 papel = 1 orden | >10 pila ×10')) + '</span>' +
+          '</div>' +
+          '<div class="wwd-rs271-zones">' +
+            '<div class="wwd-rs271-zone is-open" data-rs271-zone="open">' +
+              '<div class="wwd-rs271-zone-hdr"><span>' + esc_(tr_('未結 Open', 'Open', 'Abiertas')) + '</span><span data-rs271-field="zone-open-cnt">' + esc_(intStr_(d.open.tickets)) + '</span></div>' +
+              '<div class="wwd-rs271-chips" data-rs271-chips="open">' + renderChipsHtml_(d.open.tickets, 'open') + '</div>' +
+            '</div>' +
+            '<div class="wwd-rs271-zone-arrow" aria-hidden="true">→</div>' +
+            '<div class="wwd-rs271-zone is-closed" data-rs271-zone="closed">' +
+              '<div class="wwd-rs271-zone-hdr"><span>' + esc_(tr_('已結帳 Closed', 'Closed', 'Cerradas')) + '</span><span data-rs271-field="zone-closed-cnt">' + esc_(intStr_(d.closed.tickets)) + '</span></div>' +
+              '<div class="wwd-rs271-chips" data-rs271-chips="closed">' + renderChipsHtml_(d.closed.tickets, 'closed') + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="wwd-rs271-kitchen">' +
+          '<div class="wwd-rs271-kbox">' +
+            '<span class="wwd-rs271-klbl">' + esc_(tr_('小籠包廚房', 'XLB Kitchen', 'Cocina XLB')) + '</span>' +
+            '<span class="wwd-rs271-kval" data-rs271-field="kitchen-xlb">' + (d.kitchen_xlb_on_duty == null ? esc_(tr_('待補', 'N/A', 'Pend.')) : esc_(String(d.kitchen_xlb_on_duty) + tr_(' 人上班', ' on duty', ' en turno'))) + '</span>' +
+          '</div>' +
+          '<div class="wwd-rs271-kbox">' +
+            '<span class="wwd-rs271-klbl">' + esc_(tr_('麵點', 'Noodle', 'Fideos')) + '</span>' +
+            '<span class="wwd-rs271-kval" data-rs271-field="kitchen-noodle">' + (d.kitchen_noodle_on_duty == null ? esc_(tr_('待補', 'N/A', 'Pend.')) : esc_(String(d.kitchen_noodle_on_duty) + tr_(' 人上班', ' on duty', ' en turno'))) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="wwd-rs271-bk">' +
+          '<span class="wwd-rs271-bk-lbl">' + esc_(tr_('後廚區（未到）', 'Back Kitchen (Absent)', 'Cocina (Ausentes)')) + '</span>' +
+          '<div class="wwd-rs271-bk-list" data-rs271-field="bk-absent">' + bkHtml + '</div>' +
+        '</div>' +
+      '</article>'
+    );
+  }
+
+  function rollNumber_(el, fromVal, toVal, isMoney, durationMs){
+    if (!el || fromVal == null || toVal == null || !isFinite(fromVal) || !isFinite(toVal)) {
+      if (el) el.textContent = isMoney ? money_(toVal) : intStr_(toVal);
+      return;
+    }
+    if (Math.abs(toVal - fromVal) < 0.005) {
+      el.textContent = isMoney ? money_(toVal) : intStr_(toVal);
+      return;
+    }
+    var start = performance.now();
+    var dur = durationMs || 900;
+    function step(now){
+      var t = Math.min(1, (now - start) / dur);
+      var ease = 1 - Math.pow(1 - t, 3);
+      var cur = fromVal + (toVal - fromVal) * ease;
+      el.textContent = isMoney ? money_(cur) : intStr_(Math.round(cur));
+      if (t < 1) requestAnimationFrame(step);
+      else el.textContent = isMoney ? money_(toVal) : intStr_(toVal);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function launchFlyTickets_(card, count, opts){
+    opts = opts || {};
+    var openZone = card && card.querySelector('[data-rs271-zone="open"]');
+    var closedZone = card && card.querySelector('[data-rs271-zone="closed"]');
+    if (!openZone || !closedZone) return [];
+    var r1 = openZone.getBoundingClientRect();
+    var r2 = closedZone.getBoundingClientRect();
+    var n = Math.max(1, Math.min(5, Math.round(count || 1)));
+    var chips = [];
+
+    for (var i = 0; i < n; i++) {
+      (function(idx){
+        var chip = document.createElement('div');
+        chip.className = 'wwd-rs271-fly-chip';
+        chip.setAttribute('data-rs271-flying', '1');
+        var sx = r1.left + r1.width * 0.55 - 9 + (idx * 6);
+        var sy = r1.top + r1.height * 0.55 - 12;
+        var ex = r2.left + r2.width * 0.45 - 9 + (idx * 5);
+        var ey = r2.top + r2.height * 0.55 - 12;
+        var cx = (sx + ex) / 2;
+        var cy = Math.min(sy, ey) - 46 - (idx * 8);
+
+        function place(t){
+          var u = 1 - t;
+          var x = u * u * sx + 2 * u * t * cx + t * t * ex;
+          var y = u * u * sy + 2 * u * t * cy + t * t * ey;
+          var rot = -10 + t * 22;
+          var sc = 1 + Math.sin(t * Math.PI) * 0.32;
+          chip.style.left = x.toFixed(1) + 'px';
+          chip.style.top = y.toFixed(1) + 'px';
+          chip.style.transform = 'rotate(' + rot.toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
+          chip.style.opacity = t > 0.88 ? String(Math.max(0.15, (1 - t) / 0.12)) : '1';
+        }
+
+        document.body.appendChild(chip);
+        chips.push(chip);
+
+        if (typeof opts.holdAtProgress === 'number') {
+          place(opts.holdAtProgress);
+          return;
+        }
+
+        var delay = idx * 140;
+        var dur = opts.durationMs || 1050;
+        var startAt = performance.now() + delay;
+        place(0);
+        function tick(now){
+          if (now < startAt) { requestAnimationFrame(tick); return; }
+          var p = Math.min(1, (now - startAt) / dur);
+          var ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          place(ease);
+          if (p < 1) requestAnimationFrame(tick);
+          else if (chip.parentNode) chip.parentNode.removeChild(chip);
+        }
+        requestAnimationFrame(tick);
+      })(i);
+    }
+    return chips;
+  }
+
+  function renderTopCards_(data){
+    var body = document.getElementById('wwd-rs259-body');
+    if (!body || !data || !Array.isArray(data.stores)) return;
+    state.date = data.date || state.date;
+
+    var existingTop = document.getElementById('wwd-rs271-top');
+    if (existingTop && existingTop.parentNode) existingTop.parentNode.removeChild(existingTop);
+
+    var stores = data.stores;
+    var activeChip = document.querySelector('#wwd-rs259-chips .wwd-snap-chip.is-active');
+    var filterStore = activeChip ? (activeChip.getAttribute('data-snap-store') || 'all') : 'all';
+    var shown = filterStore === 'all' ? stores : stores.filter(function(s){ return s.store_id === filterStore; });
+
+    if (!body.querySelector('.wwd-rs271-drill') && body.children.length > 0) {
+      var details = document.createElement('details');
+      details.className = 'wwd-rs271-drill';
+      var sum = document.createElement('summary');
+      sum.textContent = tr_('展開詳細五段總覽（出勤／開店前／營收明細／下班／打烊）', 'Expand 5-Section Details (Attendance / Pre-Open / Sales / Clock-Out / Closing)', 'Ver detalle de 5 secciones');
+      details.appendChild(sum);
+      while (body.firstChild) details.appendChild(body.firstChild);
+      body.appendChild(details);
+    }
+
+    var wrap = document.createElement('section');
+    wrap.id = 'wwd-rs271-top';
+    wrap.className = 'wwd-rs271-top';
+    var html = '';
+    shown.forEach(function(s){
+      var d = normalizeStoreTop_(s);
+      state.storesById[d.store_id] = d;
+      state.orderIdsByStore[d.store_id] = d.open_order_ids.slice();
+      html += renderCardHtml_(d);
+    });
+    wrap.innerHTML = html;
+    body.insertBefore(wrap, body.firstChild);
+  }
+
+  function applyOpenOrdersPoll_(res, opts){
+    opts = opts || {};
+    if (!res || !res.ok || !Array.isArray(res.stores)) return { flown: 0 };
+    var totalFlown = 0;
+    res.stores.forEach(function(next){
+      var sid = next.store_id;
+      var card = document.querySelector('#wwd-rs271-top [data-rs271-store="' + sid + '"]');
+      var prev = state.storesById[sid];
+      if (!card || !prev) return;
+
+      if (next.reconciled === false || next.data_complete === false) {
+        var dotW = card.querySelector('[data-rs271-dot]');
+        if (dotW) dotW.className = 'wwd-rs271-dot is-warn';
+        return;
+      }
+
+      var prevIds = state.orderIdsByStore[sid] || [];
+      var nextIds = Array.isArray(next.open_order_ids) ? next.open_order_ids.map(String) : [];
+      var closedNow = 0;
+      if (prevIds.length > 0) {
+        var nextSet = {};
+        nextIds.forEach(function(id){ nextSet[id] = 1; });
+        prevIds.forEach(function(id){ if (!nextSet[id]) closedNow++; });
+      } else if (prev.open && next.open && prev.open.tickets != null && next.open.tickets != null && next.open.tickets < prev.open.tickets) {
+        closedNow = prev.open.tickets - next.open.tickets;
+      }
+
+      if (closedNow > 0) {
+        totalFlown += closedNow;
+        launchFlyTickets_(card, closedNow, opts);
+      }
+
+      var dur = opts.durationMs || 900;
+      rollNumber_(card.querySelector('[data-rs271-field="total-guests"]'), prev.total.guests, next.total.guests, false, dur);
+      rollNumber_(card.querySelector('[data-rs271-field="total-tickets"]'), prev.total.tickets, next.total.tickets, false, dur);
+      rollNumber_(card.querySelector('[data-rs271-field="total-amount"]'), prev.total.amount, next.total.amount, true, dur);
+
+      rollNumber_(card.querySelector('[data-rs271-field="closed-tickets"]'), prev.closed.tickets, next.closed.tickets, false, dur);
+      rollNumber_(card.querySelector('[data-rs271-field="closed-guests"]'), prev.closed.guests, next.closed.guests, false, dur);
+      rollNumber_(card.querySelector('[data-rs271-field="closed-amount"]'), prev.closed.amount, next.closed.amount, true, dur);
+
+      rollNumber_(card.querySelector('[data-rs271-field="open-tickets"]'), prev.open.tickets, next.open.tickets, false, dur);
+      rollNumber_(card.querySelector('[data-rs271-field="open-guests"]'), prev.open.guests, next.open.guests, false, dur);
+      rollNumber_(card.querySelector('[data-rs271-field="open-amount"]'), prev.open.amount, next.open.amount, true, dur);
+
+      rollNumber_(card.querySelector('[data-rs271-field="zone-open-cnt"]'), prev.open.tickets, next.open.tickets, false, dur);
+      rollNumber_(card.querySelector('[data-rs271-field="zone-closed-cnt"]'), prev.closed.tickets, next.closed.tickets, false, dur);
+
+      var openChips = card.querySelector('[data-rs271-chips="open"]');
+      var closedChips = card.querySelector('[data-rs271-chips="closed"]');
+      if (openChips) openChips.innerHTML = renderChipsHtml_(next.open.tickets, 'open');
+      if (closedChips) closedChips.innerHTML = renderChipsHtml_(next.closed.tickets, 'closed');
+
+      var tsEl = card.querySelector('[data-rs271-ts]');
+      if (tsEl && next.last_seen_at_ct) tsEl.textContent = shortTime_(next.last_seen_at_ct);
+      var dot = card.querySelector('[data-rs271-dot]');
+      if (dot) dot.className = 'wwd-rs271-dot' + (Number(next.open.tickets || 0) > 0 ? ' is-live' : '');
+
+      prev.total = next.total;
+      prev.closed = next.closed;
+      prev.open = next.open;
+      prev.last_seen_at_ct = next.last_seen_at_ct || prev.last_seen_at_ct;
+      prev.reconciled = true;
+      state.orderIdsByStore[sid] = nextIds;
+    });
+    return { flown: totalFlown };
+  }
+
+  function isSnapshotActive_(){
+    var scr = document.getElementById('wwd-snapshot-screen');
+    return !!(scr && !scr.hidden && document.visibilityState === 'visible');
+  }
+
+  function pollOnce_(){
+    if (!isSnapshotActive_() || state.pollInFlight) return;
+    state.pollInFlight = true;
+    state.lastPollAt = Date.now();
+    state.pollCount++;
+    var tok = (typeof wwdToken === 'string' && wwdToken) ? wwdToken : '';
+    var dStr = state.date || (document.getElementById('wwd-rs259-date') && document.getElementById('wwd-rs259-date').value) || '';
+    var done = function(res){ state.pollInFlight = false; applyOpenOrdersPoll_(res); };
+    var fail = function(){ state.pollInFlight = false; };
+    if (typeof runServer_ === 'function') {
+      runServer_('getRestaurantOpenOrdersV271', [tok, dStr], done, fail);
+    } else if (window.google && google.script && google.script.run) {
+      google.script.run.withSuccessHandler(done).withFailureHandler(fail).getRestaurantOpenOrdersV271(tok, dStr);
+    } else {
+      state.pollInFlight = false;
+    }
+  }
+
+  function stopPolling_(){
+    if (state.timerId !== null) {
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+  }
+
+  function syncPolling_(){
+    if (isSnapshotActive_()) {
+      if (state.timerId === null) {
+        state.timerId = setInterval(pollOnce_, POLL_MS);
+      }
+      if (state.lastPollAt > 0 && (Date.now() - state.lastPollAt) >= POLL_MS) {
+        pollOnce_();
+      }
+    } else {
+      stopPolling_();
+    }
+  }
+
+  function init_(){
+    document.addEventListener('visibilitychange', syncPolling_);
+    var scr = document.getElementById('wwd-snapshot-screen');
+    if (scr && typeof MutationObserver === 'function') {
+      new MutationObserver(syncPolling_).observe(scr, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    var body = document.getElementById('wwd-rs259-body');
+    if (body && !body.dataset.wwdBound271) {
+      body.dataset.wwdBound271 = '1';
+      body.addEventListener('click', function(ev){
+        var btn = ev.target && ev.target.closest ? ev.target.closest('[data-rs271-refresh]') : null;
+        if (!btn) return;
+        ev.preventDefault();
+        pollOnce_();
+      });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init_); else init_();
+
+  window.WWD_SNAP271_ = {
+    POLL_MS: POLL_MS,
+    calcStacks: calcStacks_,
+    fmtPlus: fmtPlus_,
+    renderTopCards: renderTopCards_,
+    applyOpenOrdersPoll: applyOpenOrdersPoll_,
+    launchFlyTickets: function(storeId, count, opts){
+      var card = document.querySelector('#wwd-rs271-top [data-rs271-store="' + storeId + '"]');
+      return launchFlyTickets_(card, count, opts);
+    },
+    syncPolling: syncPolling_,
+    pollOnce: pollOnce_,
+    getPollState: function(){
+      return {
+        running: state.timerId !== null,
+        pollCount: state.pollCount,
+        lastPollAt: state.lastPollAt,
+        active: isSnapshotActive_()
+      };
+    }
+  };
+})();
+</script>
+
 
 
 <style id="wwd-v266-fullscreen-schedule-style">

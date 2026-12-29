@@ -146,10 +146,10 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v270';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
+var APP_VERSION = 'v271';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
    // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-28';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '21:56';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '23:23';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -697,6 +697,7 @@ function dcApiMethods_() {
     getPosLiveSnapshotsV220: getPosLiveSnapshotsV220,   // v220：餐館營收資訊 Snapshot（唯讀，今日 pos_live_snapshots）
     getPosAnalyticsV226: getPosAnalyticsV226,   // v226：餐館營收資訊「分析」日／週／月對比（唯讀）
   getRestaurantSnapshot: getRestaurantSnapshot,   // v259-draft：今日總覽 / Restaurant Snapshot（唯讀）
+    getRestaurantOpenOrdersV271: getRestaurantOpenOrdersV271,   // v271：今日總覽 60s 輕量未結輪詢（唯讀）
     getScheduleActualAttendanceV222: getScheduleActualAttendanceV222,   // v222：排班系統實際出勤（唯讀，讀既有打卡紀錄）
     getAttendanceWeekCompareV233: getAttendanceWeekCompareV233,   // v233：員工出勤週對照表（唯讀，班表 vs 實際打卡）
     getXlbDeptNightAuditList: getXlbDeptNightAuditList, sendXlbDeptNightAuditRequest: sendXlbDeptNightAuditRequest   // v170：排班系統：公開唯讀，open 店清單（Daily Check 與 Check-in 2 共用）
@@ -27240,6 +27241,8 @@ function getRestaurantSnapshot(token, dateStr) {
     var punchRes = dailyMacCall_('/checkin/punches', { date: ymd, start_date: ymd, end_date: ymd });
     var preopenListRes = dailyMacCall_('/preopen/list', { date: ymd, limit: 30 });
     var posLiveRes = dailyMacCall_('/pos/live_sales', { date: ymd, business_date: ymd });
+    var openSnapRes = null;
+    try { openSnapRes = dailyMacCall_('/pos/open_orders_snapshot', { date: ymd, business_date: ymd }); } catch (eSnap271) { openSnapRes = null; }
     var closingListRes = dailyMacCall_('/daily/list', { kind: 'closing', format: 'objects', limit: 60, order: 'desc' });
     var cashAuditRes = dailyMacCall_('/audit/cash_list', { limit: 400, order: 'desc' });
     var precloseAuditRes = dailyMacCall_('/preclose/audit_list', { limit: 300, exclude_test: true });
@@ -27249,6 +27252,8 @@ function getRestaurantSnapshot(token, dateStr) {
 
     // Index employees by store
     var activeRosterByStore = {};
+    var empMetaById271 = {};
+    var empMetaByName271 = {};
     if (empRes && empRes.ok && empRes.body && Array.isArray(empRes.body.rows)) {
       var eh = empRes.body.headers || [];
       empRes.body.rows.forEach(function (row) {
@@ -27259,6 +27264,17 @@ function getRestaurantSnapshot(token, dateStr) {
         if (st !== 'inactive' && st !== '停用' && st !== 'disabled') {
           activeRosterByStore[sid] = (activeRosterByStore[sid] || 0) + 1;
         }
+        var eid271 = String(rec['Employee ID'] || '').trim();
+        var fn271 = String(rec['First Name'] || '').trim();
+        var ln271 = String(rec['Last Name'] || '').trim();
+        var fullNm271 = (fn271 + ' ' + ln271).trim();
+        var meta271 = {
+          title: String(rec['Job Title'] || rec['Title'] || rec['職稱'] || '').trim(),
+          section: String(rec['Location'] || rec['Section'] || rec['部門'] || '').trim(),
+          store_id: sid
+        };
+        if (eid271) empMetaById271[eid271] = meta271;
+        if (fullNm271) empMetaByName271[fullNm271.toLowerCase()] = meta271;
       });
     }
 
@@ -27492,11 +27508,82 @@ function getRestaurantSnapshot(token, dateStr) {
         xlbSummary = { inspector: String(xlbSub.inspector || ''), overall_result: xf > 0 ? '失敗' : '通過', pass_count: xp, fail_count: xf };
       }
 
+      // v271: Top-level Restaurant Snapshot (FOH server/manager day+evening, XLB/Noodle, back kitchen absent, open_orders_snapshot)
+      var srvDay271 = 0, srvEve271 = 0, mgrDay271 = 0, mgrEve271 = 0, xlbOn271 = 0, noodleOn271 = 0;
+      var clockedEids271 = {}, clockedNames271 = {};
+      Object.keys(byEmp).forEach(function (k) {
+        var emp = byEmp[k];
+        if (emp.eid) clockedEids271[emp.eid] = 1;
+        if (emp.name) clockedNames271[emp.name.toLowerCase()] = 1;
+        var meta = (emp.eid && empMetaById271[emp.eid]) || (emp.name && empMetaByName271[emp.name.toLowerCase()]) || {};
+        var firstTm = '';
+        for (var ri = 0; ri < emp.recs.length; ri++) {
+          var tp = String(emp.recs[ri]['Check-in/Check-out type'] || '').toLowerCase();
+          var tm = String(emp.recs[ri]['Time'] || '').trim();
+          var m = tm.match(/(\d{2}:\d{2})/);
+          var hhmm = m ? m[1] : '';
+          if (tp.indexOf('in') >= 0 || tp.indexOf('上班') >= 0) {
+            if (hhmm && (!firstTm || hhmm < firstTm)) firstTm = hhmm;
+          }
+        }
+        if (!firstTm && emp.recs.length) {
+          var m0 = String(emp.recs[0]['Time'] || '').match(/(\d{2}:\d{2})/);
+          firstTm = m0 ? m0[1] : '';
+        }
+        var isEve = !!(firstTm && firstTm >= SNAP271_EVENING_CUTOFF_);
+        if (snap271IsServerTitle_(meta.title)) { if (isEve) srvEve271++; else srvDay271++; }
+        if (snap271IsManagerTitle_(meta.title)) { if (isEve) mgrEve271++; else mgrDay271++; }
+        if (snap271IsXlb_(meta.title, meta.section)) xlbOn271++;
+        if (snap271IsNoodle_(meta.title, meta.section)) noodleOn271++;
+      });
+      var bkSchedAvail271 = false, bkAbsent271 = [];
+      try {
+        var wkStart271 = (typeof sch222MondayOf_ === 'function') ? sch222MondayOf_(ymd) : ymd;
+        var bkRes271 = dailyMacCall_('/schedule/week', { store_id: sid, week_start: wkStart271, department: 'back_kitchen' });
+        var bkSchedRows = (bkRes271 && bkRes271.ok && bkRes271.body && Array.isArray(bkRes271.body.schedules)) ? bkRes271.body.schedules : [];
+        var bkDayRows = bkSchedRows.filter(function (sr) {
+          var d = String(sr.shift_date || sr.work_date || sr.date || '').slice(0, 10);
+          var stVal = String(sr.shift_type || sr.shift || sr.status || '').trim().toLowerCase();
+          return d === ymd && stVal && stVal !== 'off' && stVal !== '休' && stVal !== 'none';
+        });
+        if (bkDayRows.length > 0) {
+          bkSchedAvail271 = true;
+          var seenAbs271 = {};
+          bkDayRows.forEach(function (sr) {
+            var eId = String(sr.employee_id || sr.eid || '').trim();
+            var eNm = String(sr.employee_name || sr.name || '').trim();
+            if ((eId && clockedEids271[eId]) || (eNm && clockedNames271[eNm.toLowerCase()])) return;
+            var disp = eNm || eId;
+            if (disp && !seenAbs271[disp]) { seenAbs271[disp] = 1; bkAbsent271.push(disp); }
+          });
+        }
+      } catch (eBk271) { bkSchedAvail271 = false; bkAbsent271 = []; }
+      var openSnap271 = snap271NormalizeOpenSnap_(openSnapRes, pos, sid);
+      var topV271Obj = {
+        last_seen_at_ct: openSnap271.last_seen_at_ct,
+        sales_updated_at_ct: openSnap271.sales_updated_at_ct,
+        reconciled: openSnap271.reconciled,
+        data_complete: openSnap271.data_complete,
+        server_day: srvDay271,
+        server_evening: srvEve271,
+        manager_day: mgrDay271,
+        manager_evening: mgrEve271,
+        total: openSnap271.total,
+        closed: openSnap271.closed,
+        open: openSnap271.open,
+        open_order_ids: openSnap271.open_order_ids,
+        kitchen_xlb_on_duty: xlbOn271,
+        kitchen_noodle_on_duty: noodleOn271,
+        back_kitchen_schedule_available: bkSchedAvail271,
+        back_kitchen_absent: bkAbsent271
+      };
+
       return {
         store_id: st.store_id,
         store_code: st.store_code,
         store_name: st.short_name,
         full_name: st.full_name,
+        top_v271: topV271Obj,
         attendance: {
           active_roster: activeRosterByStore[sid] || null,
           clocked_in: clockedIn,
@@ -27554,3 +27641,170 @@ function getRestaurantSnapshot(token, dateStr) {
   }
 }
 // ===== end v259-draft =====
+
+// ===================== v271：今日總覽最上層（Restaurant Snapshot Top-Level + 60s 輕量未結輪詢）=====================
+var SNAP271_EVENING_CUTOFF_ = '15:00';
+
+function snap271NormTitle_(s) {
+  return String(s || '').trim().toLowerCase();
+}
+
+function snap271IsServerTitle_(title) {
+  var t = snap271NormTitle_(title);
+  return t === 'waiter' || t === 'waitress' || t.indexOf('服務生') >= 0 || t.indexOf('server') >= 0;
+}
+
+function snap271IsManagerTitle_(title) {
+  var t = snap271NormTitle_(title);
+  return t === '經理' || t === '前台經理' || t === '前台 supervisor' || t === 'manager' || t === 'front manager' || t === 'front supervisor';
+}
+
+function snap271IsXlb_(title, section) {
+  var s = snap271NormTitle_(section), t = snap271NormTitle_(title);
+  return s === '小籠包' || t === '小籠包' || t === '小籠包主管' || s.indexOf('xlb') >= 0;
+}
+
+function snap271IsNoodle_(title, section) {
+  var s = snap271NormTitle_(section), t = snap271NormTitle_(title);
+  return s === 'noodle' || s === '麵點' || t === 'noodle' || t === '麵點主管' || t === '麵點';
+}
+
+function snap271IsBackKitchen_(title, section) {
+  var s = snap271NormTitle_(section), t = snap271NormTitle_(title);
+  if (s === 'back kitchen' || s === '後廚') return true;
+  return t === 'back kitchen' || t === 'cook' || t === 'deep fry' || t === 'dishwash' || t === 'preparation' || t === 'salad bar' || t === '後廚主管' || t === '後廚經理';
+}
+
+function snap271NormalizeOpenSnap_(openSnapRes, posRow, storeId) {
+  var openByStore = {};
+  if (openSnapRes && openSnapRes.ok && openSnapRes.body) {
+    var storesObj = openSnapRes.body.stores;
+    if (storesObj && !Array.isArray(storesObj) && typeof storesObj === 'object') {
+      Object.keys(storesObj).forEach(function (k) {
+        var code = String(k || '').toLowerCase();
+        var sid = code.indexOf('plano') >= 0 ? 'plano' : (code.indexOf('lewisville') >= 0 ? 'lewisville' : code);
+        if (sid) openByStore[sid] = storesObj[k];
+      });
+    } else {
+      var rows = storesObj || openSnapRes.body.rows || [];
+      if (Array.isArray(rows)) {
+        rows.forEach(function (r) {
+          var code = String(r.store_code || r.store_id || r.store || '').toLowerCase();
+          var sid = code.indexOf('plano') >= 0 ? 'plano' : (code.indexOf('lewisville') >= 0 ? 'lewisville' : code);
+          if (sid) openByStore[sid] = r;
+        });
+      }
+    }
+  }
+  var o = openByStore[storeId] || null;
+
+  var oTot = (o && o.total && typeof o.total === 'object') ? o.total : null;
+  var oOpen = (o && o.open && typeof o.open === 'object') ? o.open : null;
+  var oClosed = (o && o.closed && typeof o.closed === 'object') ? o.closed : null;
+
+  var totalTickets = (oTot && oTot.tickets != null) ? Number(oTot.tickets) : (posRow ? snapNumOrNullV259_(posRow.num_orders) : null);
+  var totalGuests = (oTot && oTot.guests != null) ? Number(oTot.guests) : (posRow ? snapNumOrNullV259_(posRow.num_guests) : null);
+  var totalAmount = (oTot && oTot.amount != null) ? Number(oTot.amount) : (posRow ? snapNumOrNullV259_(posRow.gross_sales != null ? posRow.gross_sales : posRow.net_sales) : null);
+
+  var openTickets = (oOpen && oOpen.tickets != null) ? Number(oOpen.tickets) : (o && o.open_count != null ? Number(o.open_count) : (posRow && posRow.unpaid_orders_count != null ? Number(posRow.unpaid_orders_count) : null));
+  var openGuests = (oOpen && oOpen.guests != null) ? Number(oOpen.guests) : (o && o.open_guests != null ? Number(o.open_guests) : (openTickets === 0 ? 0 : null));
+  var openAmount = (oOpen && oOpen.amount != null) ? Number(oOpen.amount) : (o && o.open_total != null ? Number(o.open_total) : (posRow && posRow.unpaid_orders_sum != null ? Number(posRow.unpaid_orders_sum) : (posRow && posRow.unpaid_total != null ? Number(posRow.unpaid_total) : null)));
+  var openIds = (oOpen && Array.isArray(oOpen.order_numbers)) ? oOpen.order_numbers.map(String) : ((o && Array.isArray(o.open_order_ids)) ? o.open_order_ids.map(String) : []);
+  var lastSeenAt = (o && o.last_seen_at_ct) ? String(o.last_seen_at_ct) : (posRow && posRow.updated_at_ct ? String(posRow.updated_at_ct) : '');
+  var salesUpdatedAt = (o && o.sales_updated_at_ct) ? String(o.sales_updated_at_ct) : (posRow && posRow.updated_at_ct ? String(posRow.updated_at_ct) : '');
+
+  var dataComplete = null;
+  if (o && typeof o.data_complete === 'boolean') {
+    dataComplete = o.data_complete;
+  } else if (o && typeof o.reconciled === 'boolean') {
+    dataComplete = o.reconciled;
+  } else if (posRow && typeof posRow.unpaid_reconciled === 'boolean') {
+    dataComplete = posRow.unpaid_reconciled;
+  }
+  if (o && posRow && posRow.unpaid_orders_count != null && openTickets != null && Number(openTickets) !== Number(posRow.unpaid_orders_count)) {
+    dataComplete = false;
+  }
+
+  var closedTickets = (oClosed && oClosed.tickets != null) ? Number(oClosed.tickets) : ((totalTickets != null && openTickets != null) ? Math.max(0, totalTickets - openTickets) : null);
+  var closedGuests = (oClosed && oClosed.guests != null) ? Number(oClosed.guests) : ((totalGuests != null && openGuests != null) ? Math.max(0, totalGuests - openGuests) : null);
+  var closedAmount = (oClosed && oClosed.amount != null) ? Number(oClosed.amount) : ((totalAmount != null && openAmount != null) ? Math.max(0, Math.round((totalAmount - openAmount) * 100) / 100) : null);
+
+  return {
+    last_seen_at_ct: lastSeenAt,
+    sales_updated_at_ct: salesUpdatedAt,
+    reconciled: dataComplete,
+    data_complete: dataComplete,
+    counts_match: (o && typeof o.counts_match === 'boolean') ? o.counts_match : null,
+    unpaid_reconciled: (o && typeof o.unpaid_reconciled === 'boolean') ? o.unpaid_reconciled : null,
+    total: { tickets: totalTickets, guests: totalGuests, amount: totalAmount },
+    closed: { tickets: closedTickets, guests: closedGuests, amount: closedAmount },
+    open: { tickets: openTickets, guests: openGuests, amount: openAmount },
+    open_order_ids: openIds
+  };
+}
+
+/**
+ * v271：輕量唯讀端點（僅查詢 Mac /pos/open_orders_snapshot 開桌未結訂單 + 營收核對 + last_seen_at_ct，不重拉打卡／稽核／打烊）
+ * 權限：嚴格依 function_permissions 002-22（permCodeAllowsV110_ ＋ permHiddenV146_）
+ */
+function getRestaurantOpenOrdersV271(token, dateStr) {
+  try {
+    var session = loadSession_(token);
+    if (!session) return fail_('UNAUTHORIZED', '請先登入');
+    try { permEnsureV110_(token, session); } catch (e0) {}
+    var code = PAGE_PERM_CODES_V110.restaurant_snapshot || '002-22';
+    var allowed = false;
+    try {
+      allowed = permCodeAllowsV110_(session.role_weight, code) && !permHiddenV146_(session.role_weight, code);
+    } catch (e1) { allowed = false; }
+    if (!allowed) return fail_('FORBIDDEN', '無權限查看今日總覽');
+
+    var ymd = String(dateStr || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) {
+      ymd = Utilities.formatDate(new Date(), 'America/Chicago', 'yyyy-MM-dd');
+    }
+
+    var openStores = snapLoadOpenStoresV259_();
+    var boundStore = (typeof v158BoundStoreId_ === 'function') ? v158BoundStoreId_(session) : '';
+    if (boundStore) {
+      openStores = openStores.filter(function (s) { return s.store_id === boundStore; });
+    }
+
+    var openSnapRes = null;
+    try { openSnapRes = dailyMacCall_('/pos/open_orders_snapshot', { date: ymd, business_date: ymd }); } catch (eO) { openSnapRes = null; }
+
+    var posByStore = {};
+    if (!openSnapRes || !openSnapRes.ok || !openSnapRes.body || !openSnapRes.body.stores) {
+      var posLiveRes = dailyMacCall_('/pos/live_sales', { date: ymd, business_date: ymd });
+      if (posLiveRes && posLiveRes.ok && posLiveRes.body) {
+        var pRows = posLiveRes.body.rows || posLiveRes.body.stores || [];
+        if (Array.isArray(pRows)) {
+          pRows.forEach(function (r) {
+            var sid = snapNormStoreIdV259_(r.store_code || r.store, openStores);
+            if (sid) posByStore[sid] = r;
+          });
+        }
+      }
+    }
+
+    var stores = openStores.map(function (st) {
+      var snap = snap271NormalizeOpenSnap_(openSnapRes, posByStore[st.store_id] || null, st.store_id);
+      snap.store_id = st.store_id;
+      snap.store_name = st.store_name;
+      return snap;
+    });
+
+    return {
+      ok: true,
+      version: APP_VERSION,
+      date: ymd,
+      polled_at_ct: Utilities.formatDate(new Date(), 'America/Chicago', 'yyyy-MM-dd HH:mm:ss') + ' CST',
+      stores: stores
+    };
+  } catch (err) {
+    Logger.log('getRestaurantOpenOrdersV271 error: %s', errMsg_(err));
+    return fail_('SERVER_ERROR', errMsg_(err));
+  }
+}
+// ===================== end v271 =====================
+
