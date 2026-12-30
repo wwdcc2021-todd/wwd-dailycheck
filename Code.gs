@@ -146,10 +146,10 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v281';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
+var APP_VERSION = 'v282';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
    // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-29';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '18:00';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '23:10';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -15982,6 +15982,7 @@ function getAttendanceRoster(token) {
     var master = attendanceEmployeesFromMaster_();
     var roster = attendanceRoster_(master, ckrReadPunches_(ckrOpen_()));   // v91：兩者都讀 Mac；任一讀不到 → 錯誤（不顯示少一半的名單）
     roster = v167FilterRosterByRank_(session, roster, master);   // v167：補刷卡名單只留位階 <= 登入者 role_weight 的員工
+    roster = v282FilterList_(v282IndexForSession_(session), roster);   // v282：非老闆的補打卡名單不含經理層員工
     roster = v187FilterRosterDept_(session, roster, master);   // v187：部門限定帳號只回自己部門員工
     roster = v189AnnotateRosterSection_(roster, master);   // v189：每位員工帶精細部門，前端再過濾一次
     var dept189 = v189ManualDeptScope_(session);   // v189：'' 不限；否則允許部門（認不得 → '__none__'）
@@ -16345,6 +16346,8 @@ function submitManualPunch(token, payload) {
     var roster = attendanceRoster_(master, punches);
     var rankDenied = v167DenyHigherRank_(session, payload, master);   // v167：位階高於登入者的員工不能補刷卡
     if (rankDenied) return rankDenied;
+    var mgr282 = v282DenyManagerTarget_(session, (payload || {}).storeId || (payload || {}).store, (payload || {}).employeeId);   // v282：非老闆不能為經理層員工補打卡
+    if (mgr282) return mgr282;
     var built = buildManualPunchValues_(payload, session, Utilities.formatDate(now, TZ, 'yyyy-MM-dd'), Utilities.formatDate(now, TZ, 'yyyy-MM-dd HH:mm:ss'), roster);
     if (built.error) return fail_('BAD_REQUEST', built.error);
     var v = built.values;
@@ -16524,6 +16527,7 @@ function getHalfMonthHours(token, q) {
     var punches = attendancePunchesSafe_();
     if (punches === null) return fail_('MAC_DB_READ_UNAVAILABLE');   // v91：Mac checkin_punches 讀不到
     var rows = computeHalfMonthHours_(attendanceEmployeesFromMaster_(), punches, range, storeFilter);
+    rows = v282FilterList_(v282IndexForSession_(session), rows);   // v282：非老闆的半月結算不含經理層員工（前端 CSV 也用這份）
     var pend = 0;
     rows.forEach(function (r) { pend += r.pendingCount; });
     return { ok: true, store: storeFilter, from: range.from, to: range.to, label: range.label, tz: TZ, pendingTotal: pend, employees: rows };
@@ -21023,6 +21027,73 @@ function v167DenyHigherRank_(session, p, master) {
 }
 // ===== end v167b =====
 
+// ===== v282（Todd 2026-12-29 23:07–23:08 CST 電話）：經理層員工的打卡／出勤紀錄、半月結算、補打卡，只有老闆看得到 =====
+//   老闆＝伺服器工作階段裡的 dc_accounts.role_weight（session.acctWeight）>= 999（沿用 v234OwnerWeight_）。不看角色名稱、不看帳號名稱。
+//   經理層員工＝checkin_employees.title（員工名單的「職稱」）含「經理／经理」、或含 manager（不分大小寫）、或 v167 職稱對應為 manager／fo_manager／bo_manager（含「店長」）。
+//   「主管」／supervisor（前台 supervisor、後廚主管、小籠包主管、麵點主管）不是經理層，照常顯示。
+//   涵蓋：getAttendanceRoster（補打卡員工下拉／搜尋）、submitManualPunch、getEmployeePunchesV113、correctEmployeePunchV113、
+//         getHalfMonthHours（含前端 CSV）、listAttendanceRecordsV121（含部門限定、只看總覽的帳號）、updateAttendanceRecordV154、clearAttendancePunchV154。
+//   非老闆且讀不到員工職稱 → 不回傳資料（fail closed），避免漏出經理紀錄。員工名單管理、排班系統不在範圍內。
+var V282_MANAGER_TITLE_RE_ = /經理|经理|manager/;
+var V282_MANAGER_MSG_ = '經理的出勤紀錄與補打卡只有老闆可以使用';
+function v282IsOwner_(session) {
+  return v234OwnerWeight_(session);
+}
+function v282TitleIsManager_(title) {
+  var s = String(title == null ? '' : title).trim().toLowerCase();
+  if (!s) return false;
+  if (V282_MANAGER_TITLE_RE_.test(s)) return true;
+  var role = v167EmployeeRoleFromTitle_(s);
+  return role === 'manager' || role === 'fo_manager' || role === 'bo_manager';
+}
+/** 全部員工（含已停用／已調店，半月工時保留歷史）的經理層索引。讀不到 → throw。 */
+function v282ManagerIndex_() {
+  var data = empMasterReadAll_();
+  var res = empMasterToRosterRows_(data.values);
+  if (!res.ok) throw new Error('MAC_DB_READ_UNAVAILABLE (checkin_employees header: ' + res.error + ')');
+  var byKey = {}, byId = {};
+  (res.rows || []).forEach(function (e) {
+    var id = punchSanitizeText_(e['工號'], 40);
+    if (!id) return;
+    var sid = punchStoreId_(e['店別']);
+    var t = String(e._ptitle == null ? '' : e._ptitle).trim() || String(e._title == null ? '' : e._title).trim();
+    var m = v282TitleIsManager_(t);
+    if (sid) byKey[sid + '|' + id] = (byKey[sid + '|' + id] === true) || m;
+    byId[id] = (byId[id] === true) || m;
+  });
+  return { byKey: byKey, byId: byId };
+}
+function v282IsManagerEmp_(idx, store, empId) {
+  var id = punchSanitizeText_(empId, 40);
+  if (!id || !idx) return false;
+  var sid = punchStoreId_(store);
+  if (sid && ((sid + '|' + id) in idx.byKey)) return idx.byKey[sid + '|' + id] === true;
+  return idx.byId[id] === true;
+}
+/** 老闆 → null（不過濾）。非老闆 → 經理索引；讀不到 → throw。 */
+function v282IndexForSession_(session) {
+  if (v282IsOwner_(session)) return null;
+  return v282ManagerIndex_();
+}
+function v282FilterList_(idx, list, storeOf) {
+  if (!idx) return list || [];
+  return (list || []).filter(function (r) { return !v282IsManagerEmp_(idx, storeOf ? storeOf(r) : (r.store || r.storeId || ''), r.employeeId); });
+}
+/** 非老闆對經理層員工讀寫打卡 → FORBIDDEN；否則 null。 */
+function v282DenyManagerTarget_(session, store, empId) {
+  var idx = v282IndexForSession_(session);
+  if (!idx) return null;
+  return v282IsManagerEmp_(idx, store, empId) ? fail_('FORBIDDEN', V282_MANAGER_MSG_) : null;
+}
+/** 出勤記錄查詢：拿掉經理層員工的列與未打卡名單，並重算人數。 */
+function v282FilterAttendanceDay_(idx, rows, unpunched) {
+  var r2 = v282FilterList_(idx, rows), u2 = v282FilterList_(idx, unpunched);
+  var lateIds = {}, empIds = {};
+  r2.forEach(function (r) { empIds[r.employeeId] = 1; if (r.late) lateIds[r.employeeId] = 1; });
+  return { rows: r2, unpunched: u2, shiftCount: r2.length, employeeCount: Object.keys(empIds).length, lateCount: Object.keys(lateIds).length, unpunchedCount: u2.length };
+}
+// ===== end v282 =====
+
 
 /** 權重表讀得到時的判斷。 */
 function permCodeAllowsV110_(session, id) {
@@ -21177,6 +21248,8 @@ function getEmployeePunchesV113(token, p) {
     if (!empId) return fail_('BAD_REQUEST', '請選擇員工');
     var rankDenied = v167DenyHigherRank_(session, { storeId: store.id, employeeId: empId }, attendanceEmployeesFromMaster_());   // v167
     if (rankDenied) return rankDenied;
+    var mgr282 = v282DenyManagerTarget_(session, store.id, empId);   // v282
+    if (mgr282) return mgr282;
     var rows = v113ReadRecords_(empId);
     if (rows === null) return fail_('MAC_DB_READ_UNAVAILABLE');
     return { ok: true, storeId: store.id, employeeId: empId, records: v113PunchRecords_(rows, store.id), history: v115PunchHistory_(rows, store.id), halfStart: v115HalfStart_(Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd')), today: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd') };
@@ -21217,6 +21290,8 @@ function correctEmployeePunchV113(token, p) {
     var master = attendanceEmployeesFromMaster_();
     var rankDenied = v167DenyHigherRank_(session, { storeId: store.id, employeeId: empId }, master);   // v167：位階高於登入者的員工不能修改打卡
     if (rankDenied) return rankDenied;
+    var mgr282 = v282DenyManagerTarget_(session, store.id, empId);   // v282：非老闆不能修改經理層員工的打卡
+    if (mgr282) return mgr282;
     var roster = attendanceRoster_(master, []);
     var emp = null;
     roster.forEach(function (r) { if (r.store === store.id && r.employeeId === empId) emp = r; });
@@ -22070,6 +22145,8 @@ function listAttendanceRecordsV121(token, p) {
     v129AttachStore_(unpunched, emps, punches, store);
     try { v154AttachClears_(res.rows, unpunched, store.id, date, emps); } catch (e154) { Logger.log('v154 clears skipped: %s', errMsg_(e154)); }   // v154 #5：讀不到就照舊，不影響查詢
     var ex225 = v225DropClockExempt_(res, unpunched, emps); res.rows = ex225.rows; unpunched = ex225.unpunched;   // v225：需要打卡＝否 的員工不列出勤記錄查詢
+    var idx282 = v282IndexForSession_(session);   // v282：非老闆不回經理層員工的出勤紀錄（含人數、未打卡名單、總覽數字）
+    if (idx282) { var f282 = v282FilterAttendanceDay_(idx282, res.rows, unpunched); res.rows = f282.rows; unpunched = f282.unpunched; res.shiftCount = f282.shiftCount; res.employeeCount = f282.employeeCount; res.lateCount = f282.lateCount; }
     var ts147 = v147ReadTitleShifts_(session);   // v147：職位班表（讀不到 → null → 沿用 10:05:00）
     v148ApplyTitleShifts_(res, ts147 ? v148TitleShiftIndex_(ts147) : null, date);   // v148：依當天是週日～週四或週五～週六選班表
     var deptOnly186 = attendanceDeptOnlyV186_(session);   // v186：例外開通＋綁定部門 → 只回自己部門
@@ -22505,6 +22582,7 @@ function updateAttendanceRecordV154(token, p) {
     if (!store) return fail_('STORE_REQUIRED');
     var empId = punchSanitizeText_(p.employeeId, 40);
     if (!empId) return fail_('BAD_REQUEST', '缺少工號');
+    { var mgr282 = v282DenyManagerTarget_(session, store.id, empId); if (mgr282) return mgr282; }   // v282：非老闆不能修改／清除經理層員工的打卡
     var date = sanitizeDate_(p.date);
     if (!date) return fail_('BAD_REQUEST', '日期不對');
     var now = new Date();
@@ -22598,6 +22676,7 @@ function clearAttendancePunchV154(token, p) {
     if (!store) return fail_('STORE_REQUIRED');
     var empId = punchSanitizeText_(p.employeeId, 40);
     if (!empId) return fail_('BAD_REQUEST', '缺少工號');
+    { var mgr282 = v282DenyManagerTarget_(session, store.id, empId); if (mgr282) return mgr282; }   // v282：非老闆不能修改／清除經理層員工的打卡
     if (p.side !== 'in' && p.side !== 'out') return fail_('BAD_REQUEST', '清除的項目不對');
     var rowNo = Number(p.rowNo);
     if (!(rowNo >= 2) || Math.floor(rowNo) !== rowNo) return fail_('BAD_REQUEST', '打卡編號不對');
