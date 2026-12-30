@@ -2673,7 +2673,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v285 · 2026-12-30 01:48 CST</p>
+<p id="wwd-app-version">版本 v286 · 2026-12-30 08:52 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2723,7 +2723,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v285 · 2026-12-30 01:48 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v286 · 2026-12-30 08:52 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -46767,6 +46767,50 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     lb.hidden = false;
   }
 
+  // ===== v286：短效簽章 image_url 直接平行載入二進位 JPEG；失敗一次才退回 getIdentifyImagesV283 =====
+  function v286SafeUrl(u){
+    u = (typeof u === 'string') ? u : '';
+    if (!/^https:\/\//i.test(u) && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//i.test(u)) return '';
+    if (u.indexOf('/checkin/identify/crop/') < 0) return '';
+    if (/\b\d{1,3}(?:\.\d{1,3}){3}\b/.test(u)) return '';
+    return u;
+  }
+  function v286ClearImgCache(){ for (var k in imgCache) delete imgCache[k]; }
+  function v286MakeImg(store, tid, src, direct){
+    var im = document.createElement('img');
+    im.alt = tid;
+    im.loading = 'lazy';
+    im.decoding = 'async';
+    im.referrerPolicy = 'no-referrer';
+    im.setAttribute('referrerpolicy', 'no-referrer');
+    if (direct) {
+      im.setAttribute('data-v286-direct', '1');
+      im.onerror = function(){
+        if (im.getAttribute('data-fb') === '1') return;   // 只退回一次，避免無限迴圈
+        im.setAttribute('data-fb', '1');
+        im.onerror = null;
+        var ck = store + ':' + tid;
+        if (imgCache[ck] === src) delete imgCache[ck];
+        fetchImagesBatch(store, [tid], function(got, dataUrl){
+          if (got !== tid || !dataUrl) return;
+          im.removeAttribute('data-v286-direct');
+          im.src = dataUrl;
+          var box = im.parentNode;
+          if (box && typeof box._v286Cap === 'string') box.onclick = function(){ openLightbox(dataUrl, box._v286Cap); };
+        });
+      };
+    }
+    im.src = src;
+    return im;
+  }
+  function v286FillBox(box, store, tid, src, direct, cap){
+    if (!box || !src) return;
+    box.innerHTML = '';
+    box._v286Cap = cap || '';
+    box.appendChild(v286MakeImg(store, tid, src, direct));
+    box.onclick = function(){ openLightbox(src, box._v286Cap); };
+  }
+
   function fetchImagesBatch(store, tempIds, onImage){
     var need = [];
     for (var i = 0; i < tempIds.length; i++) {
@@ -46963,31 +47007,47 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
       if (nextBtn) nextBtn.disabled = (res.page || 1) >= tp;
     }
 
-    fetchImagesBatch(idState.store, tempIds, function(tid, dataUrl){
+    var needBatch = [];
+    items.forEach(function(it){
+      var tid = it.temp_id;
+      var box = grid.querySelector('[data-v283-imgbox="' + tid + '"]');
+      if (!box) return;
+      var cap = tid + ' · ' + (it.camera_name || '') + ' · ' + (it.captured_at_ct || '');
+      var ck = idState.store + ':' + tid;
+      var directUrl = v286SafeUrl(it.image_url);
+      if (directUrl) imgCache[ck] = directUrl;
+      var cached = imgCache[ck];
+      if (cached) {
+        v286FillBox(box, idState.store, tid, cached, !!v286SafeUrl(cached), cap);
+      } else if (directUrl) {
+        imgCache[ck] = directUrl;
+        v286FillBox(box, idState.store, tid, directUrl, true, cap);
+      } else {
+        needBatch.push(tid);
+      }
+    });
+    if (needBatch.length) fetchImagesBatch(idState.store, needBatch, function(tid, dataUrl){
       var box = grid.querySelector('[data-v283-imgbox="' + tid + '"]');
       if (!box) return;
       var item = items.filter(function(x){ return x.temp_id === tid; })[0] || {};
-      box.innerHTML = '';
-      var im = document.createElement('img');
-      im.src = dataUrl;
-      im.alt = tid;
-      box.appendChild(im);
-      box.onclick = function(){ openLightbox(dataUrl, tid + ' · ' + (item.camera_name || '') + ' · ' + (item.captured_at_ct || '')); };
+      v286FillBox(box, idState.store, tid, dataUrl, false, tid + ' · ' + (item.camera_name || '') + ' · ' + (item.captured_at_ct || ''));
     });
   }
 
-  window.wwdV283LoadIdentify_ = function(){
+  window.wwdV283LoadIdentify_ = function(forceRefresh){
     if (!window.wwdV283IdentifyAllowed_()) return;
     setStatus('wwd-v283-id-status', '讀取中…');
     var unavail = document.getElementById('wwd-v283-id-unavail');
     var body = document.getElementById('wwd-v283-id-body');
     var capBtn = document.getElementById('wwd-v283-capture-btn');
-    runServer_('getIdentifyListV283', [wwdToken, {
+    var idPayload = {
       store: idState.store,
       filter: idState.filter,
       page: idState.page,
       page_size: idState.pageSize
-    }], function(res){
+    };
+    if (forceRefresh === true) { idPayload.force_refresh = true; v286ClearImgCache(); }
+    runServer_('getIdentifyListV283', [wwdToken, idPayload], function(res){
       if (!res || !res.ok) {
         setStatus('wwd-v283-id-status', (res && res.error) || '讀取失敗');
         return;
@@ -47075,14 +47135,27 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
               cell.innerHTML = '<div style="width:88px;height:88px;border-radius:8px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#64748b">載入中</div><span>' + esc(c.temp_id) + '</span>';
               thumbs.appendChild(cell);
             });
-            fetchImagesBatch(ovState.store, tids, function(tid, dataUrl){
+            function ovPut(tid, src, direct){
               var cell = thumbs.querySelector('[data-v283-ovimg="' + tid + '"]');
-              if (!cell) return;
+              if (!cell || !src) return;
               var c = (e.crops || []).filter(function(x){ return x.temp_id === tid; })[0] || {};
-              cell.innerHTML = '<img alt="' + esc(tid) + '"><span>' + esc(tid) + '</span>';
-              cell.querySelector('img').src = dataUrl;
-              cell.onclick = function(){ openLightbox(dataUrl, e.employee_id + ' ' + e.full_name + ' · ' + tid + ' · ' + (c.captured_at_ct || '')); };
+              cell.innerHTML = '<span>' + esc(tid) + '</span>';
+              var cap = e.employee_id + ' ' + e.full_name + ' · ' + tid + ' · ' + (c.captured_at_ct || '');
+              cell._v286Cap = cap;
+              cell.insertBefore(v286MakeImg(ovState.store, tid, src, direct), cell.firstChild);
+              cell.onclick = function(){ var ci = cell.querySelector('img'); openLightbox(ci ? ci.src : src, cap); };
+            }
+            var ovNeed = [];
+            (e.crops || []).forEach(function(c){
+              var tid = c.temp_id;
+              var ck = ovState.store + ':' + tid;
+              var directUrl = v286SafeUrl(c.image_url);
+              if (directUrl) imgCache[ck] = directUrl;
+              var cached = imgCache[ck];
+              if (cached) ovPut(tid, cached, !!v286SafeUrl(cached));
+              else if (ovNeed.indexOf(tid) < 0) ovNeed.push(tid);
             });
+            if (ovNeed.length) fetchImagesBatch(ovState.store, ovNeed, function(tid, dataUrl){ ovPut(tid, dataUrl, false); });
           }
         });
       }
@@ -47090,12 +47163,13 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     });
   }
 
-  window.wwdV283LoadOverview_ = function(){
+  window.wwdV283LoadOverview_ = function(forceRefresh){
     if (!window.wwdV283OverviewAllowed_()) return;
     setStatus('wwd-v283-ov-status', '讀取中…');
     var unavail = document.getElementById('wwd-v283-ov-unavail');
     var body = document.getElementById('wwd-v283-ov-body');
-    runServer_('getIdentifyOverviewV283', [wwdToken, { store: ovState.store }], function(res){
+    if (forceRefresh === true) v286ClearImgCache();
+    runServer_('getIdentifyOverviewV283', [wwdToken, forceRefresh === true ? { store: ovState.store, force_refresh: true } : { store: ovState.store }], function(res){
       if (!res || !res.ok) {
         setStatus('wwd-v283-ov-status', (res && res.error) || '讀取失敗');
         return;
@@ -47123,7 +47197,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     var idStore = document.getElementById('wwd-v283-id-store');
     if (idStore) idStore.addEventListener('change', function(){ idState.store = idStore.value; idState.page = 1; stopPoll(); window.wwdV283LoadIdentify_(); });
     var idRef = document.getElementById('wwd-v283-id-refresh');
-    if (idRef) idRef.addEventListener('click', function(){ window.wwdV283LoadIdentify_(); });
+    if (idRef) idRef.addEventListener('click', function(){ window.wwdV283LoadIdentify_(true); });
     var capBtn = document.getElementById('wwd-v283-capture-btn');
     if (capBtn) capBtn.addEventListener('click', function(){
       capBtn.disabled = true;
@@ -47163,7 +47237,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     var ovStore = document.getElementById('wwd-v283-ov-store');
     if (ovStore) ovStore.addEventListener('change', function(){ ovState.store = ovStore.value; window.wwdV283LoadOverview_(); });
     var ovRef = document.getElementById('wwd-v283-ov-refresh');
-    if (ovRef) ovRef.addEventListener('click', function(){ window.wwdV283LoadOverview_(); });
+    if (ovRef) ovRef.addEventListener('click', function(){ window.wwdV283LoadOverview_(true); });
     var ovPills = document.querySelectorAll('#wwd-v283-ov-filters [data-v283-ovf]');
     for (var j = 0; j < ovPills.length; j++) {
       ovPills[j].addEventListener('click', function(){
