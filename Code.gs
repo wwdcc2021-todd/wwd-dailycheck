@@ -146,10 +146,10 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v282';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
+var APP_VERSION = 'v283';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
    // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-29';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '23:10';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '23:38';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -701,7 +701,11 @@ function dcApiMethods_() {
     controlRestaurantTestSimV272: controlRestaurantTestSimV272, // v272：僅老闆啟停 wuweidin_test 30 分鐘模擬器
     getScheduleActualAttendanceV222: getScheduleActualAttendanceV222,   // v222：排班系統實際出勤（唯讀，讀既有打卡紀錄）
     getAttendanceWeekCompareV233: getAttendanceWeekCompareV233,   // v233：員工出勤週對照表（唯讀，班表 vs 實際打卡）
-    getXlbDeptNightAuditList: getXlbDeptNightAuditList, sendXlbDeptNightAuditRequest: sendXlbDeptNightAuditRequest   // v170：排班系統：公開唯讀，open 店清單（Daily Check 與 Check-in 2 共用）
+    getXlbDeptNightAuditList: getXlbDeptNightAuditList, sendXlbDeptNightAuditRequest: sendXlbDeptNightAuditRequest,
+    // v283：員工辨識與員工辨識總覽（僅老闆 role_weight >= 999）
+    getIdentifyListV283: getIdentifyListV283, startIdentifyCaptureV283: startIdentifyCaptureV283,
+    getIdentifyCaptureStatusV283: getIdentifyCaptureStatusV283, assignIdentifyCropV283: assignIdentifyCropV283,
+    getIdentifyOverviewV283: getIdentifyOverviewV283, getIdentifyImagesV283: getIdentifyImagesV283   // v170：排班系統：公開唯讀，open 店清單（Daily Check 與 Check-in 2 共用）
   };
 }
 
@@ -20405,6 +20409,8 @@ var PERM_PAGE_CODES_V110 = {
   closing_tips_group: '002-20',   // v208：主畫面收合群組「收銀與小費」
   pos_live_sales: '002-21',   // v214：餐館營收資訊（function_permissions 002-21，預設 weight 999）
   restaurant_snapshot: '002-22',   // v259-draft：今日總覽 / Restaurant Snapshot（function_permissions 002-22，預設 weight 999）
+  checkin_employee_identify: '002-23',   // v283：出勤系統「員工辨識」分頁（僅老闆 role_weight >= 999）
+  checkin_employee_identify_overview: '002-24',   // v283：出勤系統「員工辨識總覽」分頁（僅老闆 role_weight >= 999）
   dash_weekly: '002-13', dash_daily: '002-13', dash_store: '002-13', dash_compare: '002-13',   // 子分頁沿用 002-13（Todd 12/15：只有主畫面頁面有列）
   xlb_recent: '002-4', meeting_records: '002-8'   // 頁內子功能跟著所在頁面（推論：Todd 未另給編號）
 };
@@ -20417,7 +20423,9 @@ var PERM_ALL_FUNCTIONS_V110 = ['morning', 'pre_open', 'evening', 'restaurant_aud
   'shift_scheduling',   // v170：排班系統（主畫面項目另外加）：只放進 permAllowed 清單給前端判斷，不是主畫面項目
   'xlb_dept_night',   // v190
   'pos_live_sales',   // v214：餐館營收資訊
-  'restaurant_snapshot'];   // v259-draft：今日總覽 / Restaurant Snapshot
+  'restaurant_snapshot',   // v259-draft：今日總覽 / Restaurant Snapshot
+  'checkin_employee_identify',   // v283：員工辨識（僅老闆）
+  'checkin_employee_identify_overview'];   // v283：員工辨識總覽（僅老闆）
 
 function permReadTableV110_() {
   try {
@@ -21094,11 +21102,104 @@ function v282FilterAttendanceDay_(idx, rows, unpunched) {
 }
 // ===== end v282 =====
 
+// ===== v283（Todd 2026-12-29 電話）：出勤系統老闆限定「員工辨識」（002-23）與「員工辨識總覽」（002-24） =====
+var V283_IDENTIFY_FORBIDDEN_MSG_ = '僅老闆帳號可使用此功能';
+
+function v283StripIp_(msg) {
+  return String(msg || '').replace(/\b\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?\b/g, '[internal-host]');
+}
+
+/** 驗證 session 為老闆（role_weight >= 999）、權重表已載入、且至少一個指定功能未設為 is_visible = 0。 */
+function v283CheckOwnerIdentify_(session, funcKeys) {
+  if (!session || !v282IsOwner_(session)) return fail_('FORBIDDEN', V283_IDENTIFY_FORBIDDEN_MSG_);
+  if (!permLoadedV110_(session)) return fail_('FORBIDDEN', V283_IDENTIFY_FORBIDDEN_MSG_);
+  var keys = Array.isArray(funcKeys) ? funcKeys : [funcKeys];
+  var anyVisible = false;
+  for (var i = 0; i < keys.length; i++) {
+    if (!permHiddenV146_(session, keys[i])) { anyVisible = true; break; }
+  }
+  if (!anyVisible) return fail_('FORBIDDEN', V283_IDENTIFY_FORBIDDEN_MSG_);
+  return null;
+}
+
+function v283MacCall_(path, body) {
+  var cfg = xlbMacConfig_();
+  if (!cfg) return fail_('DAILY_DB_NOT_CONFIGURED', '系統尚未設定後端連線');
+  try {
+    var headers = {};
+    if (cfg.token) headers['X-Receiver-Token'] = cfg.token;
+    var resp = UrlFetchApp.fetch(cfg.base + path, {
+      method: 'post',
+      contentType: 'application/json',
+      headers: headers,
+      payload: JSON.stringify(body || {}),
+      muteHttpExceptions: true,
+      followRedirects: true
+    });
+    var http = resp.getResponseCode();
+    var out = null;
+    try { out = JSON.parse(resp.getContentText()); } catch (eJ) { out = null; }
+    if (http === 200 && out && out.ok === true) return out;
+    var errCode = (out && out.error) ? v283StripIp_(out.error).slice(0, 120) : ('HTTP_' + http);
+    if (http === 403) return fail_('FORBIDDEN', V283_IDENTIFY_FORBIDDEN_MSG_);
+    if (http === 409) return fail_('CONFLICT', errCode);
+    if (http === 400) return fail_('BAD_REQUEST', errCode);
+    return fail_('IDENTIFY_UNAVAILABLE', '辨識服務暫時無法使用：' + errCode);
+  } catch (err) {
+    var clean = v283StripIp_(meetingMacRedact_(errMsg_(err))).slice(0, 120);
+    return fail_('IDENTIFY_UNAVAILABLE', '無法連線至辨識服務：' + clean);
+  }
+}
+
+function v283Dispatch_(token, funcKeys, path, payload) {
+  var session = requireSession_(token);
+  if (!session) return fail_('UNAUTHORIZED', '請重新登入');
+  var denied = v283CheckOwnerIdentify_(session, funcKeys);
+  if (denied) return denied;
+  var req = {};
+  if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
+    for (var k in payload) {
+      if (Object.prototype.hasOwnProperty.call(payload, k) && k !== 'account_id' && k !== 'accountId') {
+        req[k] = payload[k];
+      }
+    }
+  }
+  // 永遠使用已驗證 session 的 account_id，不信任前端傳入值
+  req.account_id = String(session.account_id || '');
+  return v283MacCall_(path, req);
+}
+
+function getIdentifyListV283(token, payload) {
+  return v283Dispatch_(token, 'checkin_employee_identify', '/checkin/identify/list', payload);
+}
+
+function startIdentifyCaptureV283(token, payload) {
+  return v283Dispatch_(token, 'checkin_employee_identify', '/checkin/identify/capture', payload);
+}
+
+function getIdentifyCaptureStatusV283(token, payload) {
+  return v283Dispatch_(token, 'checkin_employee_identify', '/checkin/identify/capture_status', payload);
+}
+
+function assignIdentifyCropV283(token, payload) {
+  return v283Dispatch_(token, 'checkin_employee_identify', '/checkin/identify/assign', payload);
+}
+
+function getIdentifyOverviewV283(token, payload) {
+  return v283Dispatch_(token, 'checkin_employee_identify_overview', '/checkin/identify/overview', payload);
+}
+
+function getIdentifyImagesV283(token, payload) {
+  return v283Dispatch_(token, ['checkin_employee_identify', 'checkin_employee_identify_overview'], '/checkin/identify/images', payload);
+}
+// ===== end v283 =====
+
 
 /** 權重表讀得到時的判斷。 */
 function permCodeAllowsV110_(session, id) {
   if (!session) return false;
-  if (permHiddenV146_(session, id)) return false;   // v146：is_visible = 0 → 含 owner 都不允許（在 owner 一律允許之前檢查）
+  if (permHiddenV146_(session, id)) return false;
+  if (id === 'checkin_employee_identify' || id === 'checkin_employee_identify_overview') return v282IsOwner_(session);   // v146：is_visible = 0 → 含 owner 都不允許（在 owner 一律允許之前檢查）
   if (permExceptionAllowsV166_(session, id)) return true;   // v166：dc_accounts.exception_pages 有這一頁 → 允許
   if (permIsSupervisorV156_(session)) return permSupervisorRangeAllowsV156_(session, id);   // v156：主管只看 supervisor_range
   if (sessionRoleV54_(session) === 'owner') return true;   // v110b：老闆一律允許

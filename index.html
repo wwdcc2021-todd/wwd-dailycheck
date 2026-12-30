@@ -2622,9 +2622,68 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late td{bac
 html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late td.v121-in{color:#222;font-weight:400}
 html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-late-tag{display:none!important}
 </style>
+<style>
+/* ===== v283：員工辨識與員工辨識總覽（僅老闆） ===== */
+.wwd-v283-owner-strip{display:flex;gap:8px;padding:6px 14px 10px;background:#f8fafc;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}
+.wwd-v283-owner-strip[hidden]{display:none!important}
+.wwd-v283-owner-strip button{flex:1 1 140px;min-height:38px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#1e293b;font-size:14px;font-weight:600;padding:6px 12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}
+.wwd-v283-owner-strip button.is-active{background:#1f4e79;border-color:#1f4e79;color:#fff}
+.wwd-v283-owner-strip button[hidden]{display:none!important}
+.wwd-v283-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.wwd-v283-store-sel{min-height:40px;padding:6px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;font-weight:600;background:#fff;color:#0f172a}
+.wwd-v283-capture-btn{min-height:42px;padding:8px 16px;border:none;border-radius:10px;background:#1f4e79;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.wwd-v283-capture-btn:disabled{opacity:.6;cursor:not-allowed}
+.wwd-v283-pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.wwd-v283-pill{border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#334155;font-size:13px;font-weight:600;padding:6px 12px;cursor:pointer}
+.wwd-v283-pill.is-active{background:#0f4c81;border-color:#0f4c81;color:#fff}
+.wwd-v283-meta{font-size:13px;color:#475569;margin:4px 0 10px}
+.wwd-v283-notice{padding:24px 16px;text-align:center;background:#f8fafc;border:1px dashed #94a3b8;border-radius:12px;color:#334155;font-size:15px;font-weight:600;margin:12px 0}
+.wwd-v283-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.wwd-v283-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.wwd-v283-photo-box{width:100%;height:200px;background:#0f172a;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.wwd-v283-photo-box img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.wwd-v283-photo-ph{color:#94a3b8;font-size:13px}
+.wwd-v283-card-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px}
+.wwd-v283-tid{font-weight:700;color:#0f172a}
+.wwd-v283-badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.wwd-v283-badge.is-pending{background:#fef3c7;color:#92400e}
+.wwd-v283-badge.is-identified{background:#dcfce7;color:#166534}
+.wwd-v283-badge.is-skipped{background:#e2e8f0;color:#475569}
+.wwd-v283-info{font-size:12px;color:#475569;line-height:1.45}
+.wwd-v283-search{width:100%;box-sizing:border-box;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px}
+.wwd-v283-select{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff}
+.wwd-v283-actions{display:flex;gap:8px;margin-top:2px}
+.wwd-v283-btn-ok{flex:1;min-height:38px;border:none;border-radius:8px;background:#15803d;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.wwd-v283-btn-skip{flex:1;min-height:38px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#475569;font-size:13px;font-weight:600;cursor:pointer}
+.wwd-v283-btn-ok:disabled,.wwd-v283-btn-skip:disabled{opacity:.55;cursor:not-allowed}
+.wwd-v283-card-msg{font-size:12px;min-height:16px;color:#0f172a}
+.wwd-v283-card-msg.is-err{color:#b91c1c}
+.wwd-v283-card-msg.is-ok{color:#15803d;font-weight:600}
+.wwd-v283-pager{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 6px}
+.wwd-v283-pager button{min-height:36px;padding:6px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.wwd-v283-pager button:disabled{opacity:.45;cursor:not-allowed}
+.wwd-v283-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px}
+.wwd-v283-kpi{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;text-align:center}
+.wwd-v283-kpi-val{font-size:22px;font-weight:800;color:#0f4c81;line-height:1.2}
+.wwd-v283-kpi-lbl{font-size:12px;color:#475569;margin-top:4px}
+.wwd-v283-ov-list{display:flex;flex-direction:column;gap:8px}
+.wwd-v283-ov-row{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px}
+.wwd-v283-ov-head{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.wwd-v283-ov-name{font-size:15px;font-weight:700;color:#0f172a}
+.wwd-v283-ov-sub{font-size:12px;color:#64748b;margin-top:2px}
+.wwd-v283-ov-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #f1f5f9}
+.wwd-v283-ov-thumb{width:88px;text-align:center;cursor:pointer}
+.wwd-v283-ov-thumb img{width:88px;height:88px;object-fit:cover;border-radius:8px;background:#0f172a;display:block}
+.wwd-v283-ov-thumb span{display:block;font-size:11px;color:#475569;margin-top:3px}
+.wwd-v283-lightbox{position:fixed;inset:0;background:rgba(15,23,42,.86);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.wwd-v283-lightbox[hidden]{display:none!important}
+.wwd-v283-lightbox img{max-width:94vw;max-height:78vh;border-radius:10px;background:#000}
+.wwd-v283-lightbox-cap{color:#f8fafc;font-size:14px;margin-top:10px;text-align:center}
+.wwd-v283-lightbox-close{margin-top:12px;padding:8px 20px;border:none;border-radius:999px;background:#fff;color:#0f172a;font-size:14px;font-weight:700;cursor:pointer}
+</style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v282 · 2026-12-29 23:10 CST</p>
+<p id="wwd-app-version">版本 v283 · 2026-12-29 23:38 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2674,7 +2733,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v282 · 2026-12-29 23:10 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v283 · 2026-12-29 23:38 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -3036,6 +3095,10 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
       <button type="button" class="pbtn wwd-btn-back" data-i18n-en="Back to home" data-i18n-es="Volver al inicio">返回主畫面</button>
     </div>
     </header>
+    <div id="wwd-v283-owner-strip" class="wwd-v283-owner-strip" role="tablist" aria-label="老闆限定辨識功能" hidden>
+      <button type="button" role="tab" id="wwd-ci-tab-identify" data-ci-tab="identify" aria-selected="false" hidden>員工辨識</button>
+      <button type="button" role="tab" id="wwd-ci-tab-identify-overview" data-ci-tab="identify_overview" aria-selected="false" hidden>員工辨識總覽</button>
+    </div>
   </div>
   <div class="wwd-check-wrap">
     <section id="wwd-ci-manual" hidden>
@@ -3234,6 +3297,69 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
           <tbody id="wwd-v119-tbody"></tbody>
         </table></div>
         <p class="wwd-ci-note" id="wwd-v119-count"></p>
+      </div>
+    </section>
+
+    <section id="wwd-ci-identify" hidden>
+      <div class="wwd-ci-card">
+        <div class="wwd-v283-toolbar">
+          <div>
+            <label for="wwd-v283-id-store" style="font-size:13px;font-weight:700;color:#334155;display:block;margin-bottom:4px">門市</label>
+            <select id="wwd-v283-id-store" class="wwd-v283-store-sel">
+              <option value="plano_1505">Plano 1505</option>
+              <option value="lewisville_2505">Lewisville 2505</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="button" id="wwd-v283-capture-btn" class="wwd-v283-capture-btn">抓取最新截圖</button>
+            <button type="button" id="wwd-v283-id-refresh" class="wwd-ci-btn is-secondary" style="min-height:42px">重新整理</button>
+          </div>
+        </div>
+        <p class="wwd-ci-status" id="wwd-v283-id-status" role="status"></p>
+        <div id="wwd-v283-id-unavail" class="wwd-v283-notice" hidden></div>
+        <div id="wwd-v283-id-body">
+          <div class="wwd-v283-pills" id="wwd-v283-id-filters">
+            <button type="button" class="wwd-v283-pill is-active" data-v283-filter="pending">待辨識 (<span data-v283-cnt="pending">0</span>)</button>
+            <button type="button" class="wwd-v283-pill" data-v283-filter="identified">已辨識 (<span data-v283-cnt="identified">0</span>)</button>
+            <button type="button" class="wwd-v283-pill" data-v283-filter="skipped">已略過 (<span data-v283-cnt="skipped">0</span>)</button>
+            <button type="button" class="wwd-v283-pill" data-v283-filter="all">全部 (<span data-v283-cnt="all">0</span>)</button>
+          </div>
+          <p class="wwd-v283-meta" id="wwd-v283-id-meta"></p>
+          <div id="wwd-v283-id-grid" class="wwd-v283-grid"></div>
+          <div id="wwd-v283-id-pager" class="wwd-v283-pager" hidden>
+            <button type="button" id="wwd-v283-id-prev">上一頁</button>
+            <span id="wwd-v283-id-pageinfo" style="font-size:14px;font-weight:600;color:#334155"></span>
+            <button type="button" id="wwd-v283-id-next">下一頁</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="wwd-ci-identify-overview" hidden>
+      <div class="wwd-ci-card">
+        <div class="wwd-v283-toolbar">
+          <div>
+            <label for="wwd-v283-ov-store" style="font-size:13px;font-weight:700;color:#334155;display:block;margin-bottom:4px">門市</label>
+            <select id="wwd-v283-ov-store" class="wwd-v283-store-sel">
+              <option value="plano_1505">Plano 1505</option>
+              <option value="lewisville_2505">Lewisville 2505</option>
+            </select>
+          </div>
+          <button type="button" id="wwd-v283-ov-refresh" class="wwd-ci-btn is-secondary" style="min-height:40px">重新整理</button>
+        </div>
+        <p class="wwd-ci-status" id="wwd-v283-ov-status" role="status"></p>
+        <div id="wwd-v283-ov-unavail" class="wwd-v283-notice" hidden></div>
+        <div id="wwd-v283-ov-body">
+          <div class="wwd-v283-kpi-grid" id="wwd-v283-ov-kpis"></div>
+          <div class="wwd-v283-pills" id="wwd-v283-ov-filters">
+            <button type="button" class="wwd-v283-pill is-active" data-v283-ovf="all">全部</button>
+            <button type="button" class="wwd-v283-pill" data-v283-ovf="with">已有照片</button>
+            <button type="button" class="wwd-v283-pill" data-v283-ovf="without">尚無照片</button>
+          </div>
+          <input type="search" id="wwd-v283-ov-search" class="wwd-v283-search" placeholder="搜尋工號、姓名或職稱…" style="margin-bottom:10px">
+          <p class="wwd-v283-meta" id="wwd-v283-ov-meta"></p>
+          <div id="wwd-v283-ov-list" class="wwd-v283-ov-list"></div>
+        </div>
       </div>
     </section>
   </div>
@@ -23206,9 +23332,10 @@ function wwdCiShowTab_(tab){
   if (tab === 'employee') tab = wwdV119Allowed_() ? 'emplist' : 'manual';   // v131：新增員工已搬進員工名單管理
   if (tab === 'hours' && wwdV167HoursHiddenNow_()) tab = 'manual';   // v167：例外開通的 002-12 不能開半月工時 → 回補刷卡
   if (wwdV187ManualBlockedNow_() && tab !== 'attlog' && wwdV121Allowed_()) tab = 'attlog';   // v186：唯讀帳號只能用出勤記錄查詢；v187：綁定部門 → 可用補刷卡
-  tab = (tab === 'hours' || tab === 'employee' || (tab === 'emplist' && wwdV119Allowed_()) || (tab === 'attlog' && wwdV121Allowed_())) ? tab : 'manual';   // v119；v121
-  ['manual', 'hours', 'employee', 'attlog', 'emplist'].forEach(function(t){
-    var sec = document.getElementById('wwd-ci-' + t);
+  tab = (tab === 'hours' || tab === 'employee' || (tab === 'emplist' && wwdV119Allowed_()) || (tab === 'attlog' && wwdV121Allowed_()) || (tab === 'identify' && typeof wwdV283IdentifyAllowed_ === 'function' && wwdV283IdentifyAllowed_()) || (tab === 'identify_overview' && typeof wwdV283OverviewAllowed_ === 'function' && wwdV283OverviewAllowed_())) ? tab : 'manual';   // v119；v121；v283
+  ['manual', 'hours', 'employee', 'attlog', 'emplist', 'identify', 'identify_overview'].forEach(function(t){
+    var secId = (t === 'identify_overview') ? 'wwd-ci-identify-overview' : ('wwd-ci-' + t);
+    var sec = document.getElementById(secId);
     if (sec) sec.hidden = t !== tab;
   });
   var btns = document.querySelectorAll('[data-ci-tab]');
@@ -23217,6 +23344,8 @@ function wwdCiShowTab_(tab){
   if (tab === 'emplist') { if (typeof wwdV141ResetFilters_ === 'function') wwdV141ResetFilters_(); wwdV119Load_(); }   // v119；v142：進入員工名單管理 → 篩選重設為全部
   if (tab === 'attlog') wwdV121Load_();   // v121
   if (tab === 'hours' && !wwdCiHours_) wwdCiQuery_();
+  if (tab === 'identify' && typeof wwdV283LoadIdentify_ === 'function') wwdV283LoadIdentify_();
+  if (tab === 'identify_overview' && typeof wwdV283LoadOverview_ === 'function') wwdV283LoadOverview_();
 }
 
 function wwdCiToday_(){ return (wwdCiRoster_ && wwdCiRoster_.today) || todayISO(); }
@@ -23306,6 +23435,7 @@ function showCheckin_(tab){
   wwdV119SyncTab_();   // v119：每次打開出勤系統依權重決定是否顯示「員工名單管理」
   if (typeof wwdV141ResetFilters_ === 'function') wwdV141ResetFilters_();   // v142：從主畫面進來 → 篩選重設為全部
   wwdV121SyncTab_();   // v121：出勤記錄查詢
+  if (typeof wwdV283SyncTabs_ === 'function') wwdV283SyncTabs_();   // v283：員工辨識與員工辨識總覽（僅老闆）
   wwdV167SyncHoursTab_();   // v167：例外開通的 002-12 → 隱藏半月工時分頁
   wwdV186SyncManualTab_();   // v186：唯讀帳號 → 隱藏補刷卡分頁
   if (wwdV187ManualBlockedNow_() && wwdV121Allowed_()) tab = 'attlog';   // v186：唯讀帳號打開出勤系統 → 直接進出勤記錄查詢；v187：綁定部門 → 照一般從補刷卡開始
@@ -46497,6 +46627,477 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
 #wwd-snapshot-screen .wwd-snap-badge.wwd-rs278-ts.is-stale{background:#fef2f2!important}
 #wwd-snapshot-screen .wwd-rs271-sync>.wwd-rs271-dot+span.wwd-rs278-ts{font-size:12px}
 </style>
+<div id="wwd-v283-lightbox" class="wwd-v283-lightbox" hidden>
+  <img id="wwd-v283-lb-img" alt="員工截圖">
+  <p id="wwd-v283-lb-cap" class="wwd-v283-lightbox-cap"></p>
+  <button type="button" id="wwd-v283-lb-close" class="wwd-v283-lightbox-close">關閉</button>
+</div>
+<script>
+// ===== v283：出勤系統老闆限定「員工辨識」（002-23）與「員工辨識總覽」（002-24） =====
+(function(){
+  var idState = { store: 'plano_1505', filter: 'pending', page: 1, pageSize: 10, employees: [], items: [], pollTimer: null, loading: false };
+  var ovState = { store: 'plano_1505', filter: 'all', search: '', data: null, loading: false };
+  var imgCache = {};
+
+  function hasPerm(key){
+    return !!(typeof wwdPermAllowed_ !== 'undefined' && Array.isArray(wwdPermAllowed_) && wwdPermAllowed_.indexOf(key) >= 0);
+  }
+  window.wwdV283IdentifyAllowed_ = function(){ return hasPerm('checkin_employee_identify'); };
+  window.wwdV283OverviewAllowed_ = function(){ return hasPerm('checkin_employee_identify_overview'); };
+
+  window.wwdV283SyncTabs_ = function(){
+    var okId = window.wwdV283IdentifyAllowed_();
+    var okOv = window.wwdV283OverviewAllowed_();
+    var strip = document.getElementById('wwd-v283-owner-strip');
+    var bId = document.getElementById('wwd-ci-tab-identify');
+    var bOv = document.getElementById('wwd-ci-tab-identify-overview');
+    if (bId) bId.hidden = !okId;
+    if (bOv) bOv.hidden = !okOv;
+    if (strip) strip.hidden = !(okId || okOv);
+    if (!okId) {
+      var s1 = document.getElementById('wwd-ci-identify');
+      if (s1 && !s1.hidden) wwdCiShowTab_(typeof wwdV121Allowed_ === 'function' && wwdV121Allowed_() ? 'attlog' : 'manual');
+    }
+    if (!okOv) {
+      var s2 = document.getElementById('wwd-ci-identify-overview');
+      if (s2 && !s2.hidden) wwdCiShowTab_(typeof wwdV121Allowed_ === 'function' && wwdV121Allowed_() ? 'attlog' : 'manual');
+    }
+  };
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function setStatus(id, msg, isOk){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = msg || '';
+    el.classList.toggle('is-ok', !!isOk);
+  }
+  function openLightbox(src, cap){
+    var lb = document.getElementById('wwd-v283-lightbox');
+    var im = document.getElementById('wwd-v283-lb-img');
+    var cp = document.getElementById('wwd-v283-lb-cap');
+    if (!lb || !im) return;
+    im.src = src;
+    if (cp) cp.textContent = cap || '';
+    lb.hidden = false;
+  }
+
+  function fetchImagesBatch(store, tempIds, onImage){
+    var need = [];
+    for (var i = 0; i < tempIds.length; i++) {
+      var tid = tempIds[i];
+      var ck = store + ':' + tid;
+      if (imgCache[ck]) {
+        onImage(tid, imgCache[ck]);
+      } else if (need.indexOf(tid) < 0) {
+        need.push(tid);
+      }
+    }
+    if (!need.length) return;
+    function nextChunk(offset){
+      if (offset >= need.length) return;
+      var chunk = need.slice(offset, offset + 12);
+      runServer_('getIdentifyImagesV283', [wwdToken, { store: store, temp_ids: chunk }], function(res){
+        if (res && res.ok && res.images) {
+          for (var k in res.images) {
+            if (Object.prototype.hasOwnProperty.call(res.images, k) && res.images[k]) {
+              imgCache[store + ':' + k] = res.images[k];
+              onImage(k, res.images[k]);
+            }
+          }
+        }
+        nextChunk(offset + 12);
+      }, function(){ nextChunk(offset + 12); });
+    }
+    nextChunk(0);
+  }
+
+  function stopPoll(){
+    if (idState.pollTimer) { clearInterval(idState.pollTimer); idState.pollTimer = null; }
+  }
+
+  function updateCaptureBtn(capSt){
+    var btn = document.getElementById('wwd-v283-capture-btn');
+    if (!btn) return;
+    var running = !!(capSt && capSt.running);
+    btn.disabled = running;
+    btn.textContent = running ? '抓取截圖中…' : '抓取最新截圖';
+  }
+
+  function startPollCapture(){
+    stopPoll();
+    idState.pollTimer = setInterval(function(){
+      runServer_('getIdentifyCaptureStatusV283', [wwdToken, { store: idState.store }], function(res){
+        if (!res || !res.ok || !res.available) { stopPoll(); updateCaptureBtn(null); return; }
+        var st = res.status || {};
+        updateCaptureBtn(st);
+        if (!st.running) {
+          stopPoll();
+          if (st.error) {
+            setStatus('wwd-v283-id-status', '抓取截圖失敗：' + st.error);
+          } else {
+            var added = (st.result && typeof st.result.added === 'number') ? ('（新增 ' + st.result.added + ' 張）') : '';
+            setStatus('wwd-v283-id-status', '已抓回最新截圖' + added + '，正在更新待辨識清單…', true);
+            idState.filter = 'pending';
+            idState.page = 1;
+            syncFilterPills();
+            window.wwdV283LoadIdentify_();
+          }
+        }
+      }, function(){ stopPoll(); updateCaptureBtn(null); });
+    }, 2500);
+  }
+
+  function syncFilterPills(){
+    var pills = document.querySelectorAll('#wwd-v283-id-filters [data-v283-filter]');
+    for (var i = 0; i < pills.length; i++) {
+      pills[i].classList.toggle('is-active', pills[i].getAttribute('data-v283-filter') === idState.filter);
+    }
+  }
+
+  function fillEmpSelect(sel, emps, query, selectedId){
+    var q = String(query || '').trim().toLowerCase();
+    sel.innerHTML = '';
+    var opt0 = document.createElement('option');
+    opt0.value = '';
+    opt0.textContent = '請選擇員工…';
+    sel.appendChild(opt0);
+    for (var i = 0; i < emps.length; i++) {
+      var e = emps[i];
+      var hay = (e.employee_id + ' ' + e.full_name + ' ' + (e.title || '') + ' ' + (e.nickname || '')).toLowerCase();
+      if (q && hay.indexOf(q) < 0) continue;
+      var o = document.createElement('option');
+      o.value = e.employee_id;
+      o.textContent = e.display_label + (e.title ? '（' + e.title + '）' : '');
+      if (selectedId && e.employee_id === selectedId) o.selected = true;
+      sel.appendChild(o);
+    }
+  }
+
+  function renderIdentifyCards(res){
+    var grid = document.getElementById('wwd-v283-id-grid');
+    var pager = document.getElementById('wwd-v283-id-pager');
+    var pageInfo = document.getElementById('wwd-v283-id-pageinfo');
+    var prevBtn = document.getElementById('wwd-v283-id-prev');
+    var nextBtn = document.getElementById('wwd-v283-id-next');
+    var meta = document.getElementById('wwd-v283-id-meta');
+    if (!grid) return;
+
+    var counts = res.counts || {};
+    ['pending','identified','skipped','all'].forEach(function(k){
+      var sp = document.querySelector('#wwd-v283-id-filters [data-v283-cnt="' + k + '"]');
+      if (sp) sp.textContent = String(counts[k] || 0);
+    });
+    if (meta) {
+      meta.textContent = '目前輪次：第 ' + (res.round || '-') + ' 輪 · 最後更新：' + (res.built_at_ct || '尚無紀錄') + ' · 本頁 ' + (res.items || []).length + ' / 共 ' + (res.total_filtered || 0) + ' 筆';
+    }
+
+    var items = res.items || [];
+    idState.items = items;
+    idState.employees = res.employees || [];
+    grid.innerHTML = '';
+
+    if (!items.length) {
+      grid.innerHTML = '<div class="wwd-v283-notice" style="grid-column:1/-1">此分類目前沒有截圖</div>';
+      if (pager) pager.hidden = true;
+      return;
+    }
+
+    var tempIds = [];
+    items.forEach(function(it){
+      tempIds.push(it.temp_id);
+      var card = document.createElement('div');
+      card.className = 'wwd-v283-card';
+      card.setAttribute('data-v283-tid', it.temp_id);
+
+      var badgeCls = it.status === 'identified' ? 'is-identified' : (it.status === 'skipped' ? 'is-skipped' : 'is-pending');
+      var badgeTxt = it.status === 'identified' ? ('已辨識：' + (it.label || it.employee_id)) : (it.status === 'skipped' ? '已略過（非員工）' : '待辨識');
+
+      card.innerHTML =
+        '<div class="wwd-v283-photo-box" data-v283-imgbox="' + esc(it.temp_id) + '"><span class="wwd-v283-photo-ph">載入圖片中…</span></div>' +
+        '<div class="wwd-v283-card-head"><span class="wwd-v283-tid">' + esc(it.temp_id) + '</span><span class="wwd-v283-badge ' + badgeCls + '">' + esc(badgeTxt) + '</span></div>' +
+        '<div class="wwd-v283-info">鏡頭：' + esc(it.camera_name || '-') + (it.zone ? '（' + esc(it.zone) + '）' : '') + '<br>時間：' + esc(it.captured_at_ct || '-') + '</div>' +
+        '<input type="search" class="wwd-v283-search" placeholder="快篩員工姓名或工號…">' +
+        '<select class="wwd-v283-select"></select>' +
+        '<div class="wwd-v283-actions">' +
+          '<button type="button" class="wwd-v283-btn-ok">確認配對</button>' +
+          '<button type="button" class="wwd-v283-btn-skip">略過（非員工）</button>' +
+        '</div>' +
+        '<div class="wwd-v283-card-msg"></div>';
+
+      var srch = card.querySelector('.wwd-v283-search');
+      var sel = card.querySelector('.wwd-v283-select');
+      var btnOk = card.querySelector('.wwd-v283-btn-ok');
+      var btnSkip = card.querySelector('.wwd-v283-btn-skip');
+      var msgEl = card.querySelector('.wwd-v283-card-msg');
+      fillEmpSelect(sel, idState.employees, '', it.employee_id || '');
+      srch.addEventListener('input', function(){ fillEmpSelect(sel, idState.employees, srch.value, sel.value); });
+
+      function doSave(action){
+        var empId = sel.value;
+        if (action === 'assign' && !empId) {
+          msgEl.textContent = '請先選擇員工';
+          msgEl.className = 'wwd-v283-card-msg is-err';
+          return;
+        }
+        btnOk.disabled = true; btnSkip.disabled = true;
+        msgEl.textContent = '儲存中…';
+        msgEl.className = 'wwd-v283-card-msg';
+        runServer_('assignIdentifyCropV283', [wwdToken, {
+          store: idState.store,
+          temp_id: it.temp_id,
+          action: action,
+          employee_id: action === 'assign' ? empId : ''
+        }], function(r){
+          btnOk.disabled = false; btnSkip.disabled = false;
+          if (!r || !r.ok) {
+            msgEl.textContent = (r && r.error) || '儲存失敗，請再試一次';
+            msgEl.className = 'wwd-v283-card-msg is-err';
+            return;
+          }
+          msgEl.textContent = action === 'assign' ? ('已配對：' + ((r.entry && r.entry.label) || empId)) : '已標記略過（非員工）';
+          msgEl.className = 'wwd-v283-card-msg is-ok';
+          setTimeout(function(){ window.wwdV283LoadIdentify_(); }, 450);
+        }, function(err){
+          btnOk.disabled = false; btnSkip.disabled = false;
+          msgEl.textContent = '儲存失敗：' + ((err && err.message) || '');
+          msgEl.className = 'wwd-v283-card-msg is-err';
+        });
+      }
+
+      btnOk.addEventListener('click', function(){ doSave('assign'); });
+      btnSkip.addEventListener('click', function(){ doSave('skip'); });
+      grid.appendChild(card);
+    });
+
+    if (pager) {
+      var tp = res.total_pages || 1;
+      pager.hidden = tp <= 1;
+      if (pageInfo) pageInfo.textContent = '第 ' + (res.page || 1) + ' / ' + tp + ' 頁';
+      if (prevBtn) prevBtn.disabled = (res.page || 1) <= 1;
+      if (nextBtn) nextBtn.disabled = (res.page || 1) >= tp;
+    }
+
+    fetchImagesBatch(idState.store, tempIds, function(tid, dataUrl){
+      var box = grid.querySelector('[data-v283-imgbox="' + tid + '"]');
+      if (!box) return;
+      var item = items.filter(function(x){ return x.temp_id === tid; })[0] || {};
+      box.innerHTML = '';
+      var im = document.createElement('img');
+      im.src = dataUrl;
+      im.alt = tid;
+      box.appendChild(im);
+      box.onclick = function(){ openLightbox(dataUrl, tid + ' · ' + (item.camera_name || '') + ' · ' + (item.captured_at_ct || '')); };
+    });
+  }
+
+  window.wwdV283LoadIdentify_ = function(){
+    if (!window.wwdV283IdentifyAllowed_()) return;
+    setStatus('wwd-v283-id-status', '讀取中…');
+    var unavail = document.getElementById('wwd-v283-id-unavail');
+    var body = document.getElementById('wwd-v283-id-body');
+    var capBtn = document.getElementById('wwd-v283-capture-btn');
+    runServer_('getIdentifyListV283', [wwdToken, {
+      store: idState.store,
+      filter: idState.filter,
+      page: idState.page,
+      page_size: idState.pageSize
+    }], function(res){
+      if (!res || !res.ok) {
+        setStatus('wwd-v283-id-status', (res && res.error) || '讀取失敗');
+        return;
+      }
+      setStatus('wwd-v283-id-status', '');
+      if (res.available === false) {
+        stopPoll();
+        if (unavail) { unavail.textContent = res.message || '此門市攝影機服務尚未上線'; unavail.hidden = false; }
+        if (body) body.hidden = true;
+        if (capBtn) capBtn.disabled = true;
+        return;
+      }
+      if (unavail) unavail.hidden = true;
+      if (body) body.hidden = false;
+      updateCaptureBtn(res.capture_status);
+      if (res.capture_status && res.capture_status.running) startPollCapture();
+      renderIdentifyCards(res);
+    }, function(err){
+      setStatus('wwd-v283-id-status', '讀取失敗：' + ((err && err.message) || ''));
+    });
+  };
+
+  function renderOverview(){
+    var d = ovState.data;
+    if (!d) return;
+    var kpis = document.getElementById('wwd-v283-ov-kpis');
+    var listEl = document.getElementById('wwd-v283-ov-list');
+    var meta = document.getElementById('wwd-v283-ov-meta');
+    var s = d.summary || {};
+    if (kpis) {
+      kpis.innerHTML =
+        '<div class="wwd-v283-kpi"><div class="wwd-v283-kpi-val">' + esc(s.total_active_employees || 0) + '</div><div class="wwd-v283-kpi-lbl">在職員工總數</div></div>' +
+        '<div class="wwd-v283-kpi"><div class="wwd-v283-kpi-val">' + esc(s.employees_with_photos || 0) + '</div><div class="wwd-v283-kpi-lbl">已建檔照片員工</div></div>' +
+        '<div class="wwd-v283-kpi"><div class="wwd-v283-kpi-val">' + esc(s.employees_without_photos || 0) + '</div><div class="wwd-v283-kpi-lbl">尚未配對照片</div></div>' +
+        '<div class="wwd-v283-kpi"><div class="wwd-v283-kpi-val">' + esc(s.pending_crops || 0) + '</div><div class="wwd-v283-kpi-lbl">待辨識截圖</div></div>' +
+        '<div class="wwd-v283-kpi"><div class="wwd-v283-kpi-val">' + esc(s.skipped_crops || 0) + '</div><div class="wwd-v283-kpi-lbl">已略過截圖</div></div>';
+    }
+    var q = String(ovState.search || '').trim().toLowerCase();
+    var emps = (d.employees || []).filter(function(e){
+      if (ovState.filter === 'with' && !(e.photo_count > 0)) return false;
+      if (ovState.filter === 'without' && e.photo_count > 0) return false;
+      if (q) {
+        var hay = (e.employee_id + ' ' + e.full_name + ' ' + (e.title || '') + ' ' + (e.section || '')).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    if (meta) {
+      meta.textContent = '顯示 ' + emps.length + ' 位在職員工 · 目前輪次：第 ' + (d.round || '-') + ' 輪 · 最後更新：' + (d.built_at_ct || '尚無紀錄');
+    }
+    if (!listEl) return;
+    listEl.innerHTML = '';
+    if (!emps.length) {
+      listEl.innerHTML = '<div class="wwd-v283-notice">沒有符合條件的員工</div>';
+      return;
+    }
+    emps.forEach(function(e){
+      var row = document.createElement('div');
+      row.className = 'wwd-v283-ov-row';
+      var badgeCls = e.photo_count > 0 ? 'is-identified' : 'is-pending';
+      var badgeTxt = e.photo_count > 0 ? (e.photo_count + ' 張照片') : '尚無照片';
+      row.innerHTML =
+        '<div class="wwd-v283-ov-head">' +
+          '<div>' +
+            '<div class="wwd-v283-ov-name">' + esc(e.employee_id + ' ' + e.full_name) + '</div>' +
+            '<div class="wwd-v283-ov-sub">' + esc((e.title || '未填職稱') + (e.latest_captured_at_ct ? ' · 最新截圖：' + e.latest_captured_at_ct : '')) + '</div>' +
+          '</div>' +
+          '<span class="wwd-v283-badge ' + badgeCls + '">' + esc(badgeTxt) + '</span>' +
+        '</div>' +
+        '<div class="wwd-v283-ov-thumbs" hidden></div>';
+      var head = row.querySelector('.wwd-v283-ov-head');
+      var thumbs = row.querySelector('.wwd-v283-ov-thumbs');
+      if (e.photo_count > 0) {
+        head.addEventListener('click', function(){
+          var opening = thumbs.hidden;
+          thumbs.hidden = !opening;
+          if (opening && !thumbs.dataset.loaded) {
+            thumbs.dataset.loaded = '1';
+            var tids = [];
+            (e.crops || []).forEach(function(c){
+              tids.push(c.temp_id);
+              var cell = document.createElement('div');
+              cell.className = 'wwd-v283-ov-thumb';
+              cell.setAttribute('data-v283-ovimg', c.temp_id);
+              cell.innerHTML = '<div style="width:88px;height:88px;border-radius:8px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#64748b">載入中</div><span>' + esc(c.temp_id) + '</span>';
+              thumbs.appendChild(cell);
+            });
+            fetchImagesBatch(ovState.store, tids, function(tid, dataUrl){
+              var cell = thumbs.querySelector('[data-v283-ovimg="' + tid + '"]');
+              if (!cell) return;
+              var c = (e.crops || []).filter(function(x){ return x.temp_id === tid; })[0] || {};
+              cell.innerHTML = '<img alt="' + esc(tid) + '"><span>' + esc(tid) + '</span>';
+              cell.querySelector('img').src = dataUrl;
+              cell.onclick = function(){ openLightbox(dataUrl, e.employee_id + ' ' + e.full_name + ' · ' + tid + ' · ' + (c.captured_at_ct || '')); };
+            });
+          }
+        });
+      }
+      listEl.appendChild(row);
+    });
+  }
+
+  window.wwdV283LoadOverview_ = function(){
+    if (!window.wwdV283OverviewAllowed_()) return;
+    setStatus('wwd-v283-ov-status', '讀取中…');
+    var unavail = document.getElementById('wwd-v283-ov-unavail');
+    var body = document.getElementById('wwd-v283-ov-body');
+    runServer_('getIdentifyOverviewV283', [wwdToken, { store: ovState.store }], function(res){
+      if (!res || !res.ok) {
+        setStatus('wwd-v283-ov-status', (res && res.error) || '讀取失敗');
+        return;
+      }
+      setStatus('wwd-v283-ov-status', '');
+      if (res.available === false) {
+        if (unavail) { unavail.textContent = res.message || '此門市攝影機服務尚未上線'; unavail.hidden = false; }
+        if (body) body.hidden = true;
+        return;
+      }
+      if (unavail) unavail.hidden = true;
+      if (body) body.hidden = false;
+      ovState.data = res;
+      renderOverview();
+    }, function(err){
+      setStatus('wwd-v283-ov-status', '讀取失敗：' + ((err && err.message) || ''));
+    });
+  };
+
+  function bindV283(){
+    var idStore = document.getElementById('wwd-v283-id-store');
+    if (idStore) idStore.addEventListener('change', function(){ idState.store = idStore.value; idState.page = 1; stopPoll(); window.wwdV283LoadIdentify_(); });
+    var idRef = document.getElementById('wwd-v283-id-refresh');
+    if (idRef) idRef.addEventListener('click', function(){ window.wwdV283LoadIdentify_(); });
+    var capBtn = document.getElementById('wwd-v283-capture-btn');
+    if (capBtn) capBtn.addEventListener('click', function(){
+      capBtn.disabled = true;
+      capBtn.textContent = '抓取截圖中…';
+      setStatus('wwd-v283-id-status', '正在通知門市攝影機抓取最新截圖，請稍候…');
+      runServer_('startIdentifyCaptureV283', [wwdToken, { store: idState.store }], function(res){
+        if (!res || !res.ok) {
+          capBtn.disabled = false; capBtn.textContent = '抓取最新截圖';
+          setStatus('wwd-v283-id-status', (res && res.error) || '無法啟動抓取');
+          return;
+        }
+        if (res.available === false) {
+          setStatus('wwd-v283-id-status', res.message || '攝影機服務尚未上線');
+          return;
+        }
+        if (res.already_running) setStatus('wwd-v283-id-status', '已有截圖任務進行中，正在追蹤進度…');
+        startPollCapture();
+      }, function(err){
+        capBtn.disabled = false; capBtn.textContent = '抓取最新截圖';
+        setStatus('wwd-v283-id-status', '啟動失敗：' + ((err && err.message) || ''));
+      });
+    });
+    var pills = document.querySelectorAll('#wwd-v283-id-filters [data-v283-filter]');
+    for (var i = 0; i < pills.length; i++) {
+      pills[i].addEventListener('click', function(){
+        idState.filter = this.getAttribute('data-v283-filter');
+        idState.page = 1;
+        syncFilterPills();
+        window.wwdV283LoadIdentify_();
+      });
+    }
+    var prevBtn = document.getElementById('wwd-v283-id-prev');
+    var nextBtn = document.getElementById('wwd-v283-id-next');
+    if (prevBtn) prevBtn.addEventListener('click', function(){ if (idState.page > 1) { idState.page--; window.wwdV283LoadIdentify_(); } });
+    if (nextBtn) nextBtn.addEventListener('click', function(){ idState.page++; window.wwdV283LoadIdentify_(); });
+
+    var ovStore = document.getElementById('wwd-v283-ov-store');
+    if (ovStore) ovStore.addEventListener('change', function(){ ovState.store = ovStore.value; window.wwdV283LoadOverview_(); });
+    var ovRef = document.getElementById('wwd-v283-ov-refresh');
+    if (ovRef) ovRef.addEventListener('click', function(){ window.wwdV283LoadOverview_(); });
+    var ovPills = document.querySelectorAll('#wwd-v283-ov-filters [data-v283-ovf]');
+    for (var j = 0; j < ovPills.length; j++) {
+      ovPills[j].addEventListener('click', function(){
+        ovState.filter = this.getAttribute('data-v283-ovf');
+        for (var k = 0; k < ovPills.length; k++) ovPills[k].classList.toggle('is-active', ovPills[k] === this);
+        renderOverview();
+      });
+    }
+    var ovSrch = document.getElementById('wwd-v283-ov-search');
+    if (ovSrch) ovSrch.addEventListener('input', function(){ ovState.search = ovSrch.value; renderOverview(); });
+
+    var lb = document.getElementById('wwd-v283-lightbox');
+    var lbClose = document.getElementById('wwd-v283-lb-close');
+    if (lbClose && lb) lbClose.addEventListener('click', function(){ lb.hidden = true; });
+    if (lb) lb.addEventListener('click', function(ev){ if (ev.target === lb) lb.hidden = true; });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindV283);
+  else bindV283();
+})();
+<\/script>
+
 </body>
 </html>
 
