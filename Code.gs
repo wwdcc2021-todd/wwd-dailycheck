@@ -146,10 +146,10 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v283';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
+var APP_VERSION = 'v284';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
    // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
-var APP_BUILD_DATE = '2026-12-29';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '23:38';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_DATE = '2026-12-30';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
+var APP_BUILD_TIME = '01:25';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -184,6 +184,8 @@ var HOME_MENU_ITEMS = [
   'server_tips',
   'audit_results',
   'checkin',
+  'checkin_employee_identify',   // v284：主畫面 AI Analysis
+  'checkin_employee_identify_overview',   // v284：主畫面 AI Analysis
   'dashboard',
   'shift_scheduling',   // v170：排班系統（002-17）
   'pos_live_sales',   // v214：餐館營收資訊（002-21，預設 weight 999）
@@ -350,6 +352,7 @@ function homeMenuItemsForSession_(session) {
 
 function canOpenHomeItem_(session, itemId) {
   var id = String(itemId || '').trim();
+  if (v284IsAiFunction_(id)) return v284AiAllowed_(session, id);
   if (session && permHiddenV146_(session, id)) return false;   // v146：is_visible = 0 → 所有角色（含 owner）都不能開啟
   if (id === 'weekly_meeting' || id === 'meeting_records') return permMeetingAllowedV110_(session, id);   // v110：會議秘書只看權重（002-8 = 0），不看角色
   if (permLoadedV110_(session)) return !!session && permCodeAllowsV110_(session, id);   // v110：只看權重
@@ -922,6 +925,7 @@ function checkSession(token) {
   // v54：員工或認不得的角色（例如 v53 時發出、尚未過期的 user 工作階段）一律請重新登入。
   if (!roleMayLoginV54_(session.role)) return fail_('ROLE_LOGIN_DISABLED');
   permEnsureV110_(token, session);   // v110：舊工作階段或登入時讀不到權重表 → 補讀一次
+  v284RefreshAiPerms_(token, session);   // v284
   try { v211RefreshOnsite_(token, session); } catch (e211) {}   // v211：重新讀 requires_onsite／gps_settings／offsite_exempt
   return {
     ok: true,
@@ -20409,7 +20413,8 @@ var PERM_PAGE_CODES_V110 = {
   closing_tips_group: '002-20',   // v208：主畫面收合群組「收銀與小費」
   pos_live_sales: '002-21',   // v214：餐館營收資訊（function_permissions 002-21，預設 weight 999）
   restaurant_snapshot: '002-22',   // v259-draft：今日總覽 / Restaurant Snapshot（function_permissions 002-22，預設 weight 999）
-  checkin_employee_identify: '002-23',   // v283：出勤系統「員工辨識」分頁（僅老闆 role_weight >= 999）
+  ai_analysis: '002-25',   // v284：主畫面 AI Analysis（僅老闆 role_weight >= 999）
+  checkin_employee_identify: '002-23',   // v284：AI Analysis「員工辨識」（僅老闆 role_weight >= 999）
   checkin_employee_identify_overview: '002-24',   // v283：出勤系統「員工辨識總覽」分頁（僅老闆 role_weight >= 999）
   dash_weekly: '002-13', dash_daily: '002-13', dash_store: '002-13', dash_compare: '002-13',   // 子分頁沿用 002-13（Todd 12/15：只有主畫面頁面有列）
   xlb_recent: '002-4', meeting_records: '002-8'   // 頁內子功能跟著所在頁面（推論：Todd 未另給編號）
@@ -20425,7 +20430,8 @@ var PERM_ALL_FUNCTIONS_V110 = ['morning', 'pre_open', 'evening', 'restaurant_aud
   'pos_live_sales',   // v214：餐館營收資訊
   'restaurant_snapshot',   // v259-draft：今日總覽 / Restaurant Snapshot
   'checkin_employee_identify',   // v283：員工辨識（僅老闆）
-  'checkin_employee_identify_overview'];   // v283：員工辨識總覽（僅老闆）
+  'checkin_employee_identify_overview',   // v283：員工辨識總覽（僅老闆）
+  'ai_analysis'];   // v284：AI Analysis（僅老闆）
 
 function permReadTableV110_() {
   try {
@@ -20540,12 +20546,14 @@ function permHiddenV146_(session, id) {
 // ===== v208（Todd 2026-12-23 電話）：主畫面收合群組（優先讀 function_permissions.parent_page_code；尚未遷移時使用安全預設）=====
 var PERM_DEFAULT_GROUPS_V208 = [
   { code: '002-19', id: 'restaurant_checks_group', label: '餐館測試項目' },
-  { code: '002-20', id: 'closing_tips_group',      label: '收銀與小費' }
+  { code: '002-20', id: 'closing_tips_group',      label: '收銀與小費' },
+  { code: '002-25', id: 'ai_analysis',            label: 'AI Analysis' }
 ];
 var PERM_DEFAULT_PARENT_BY_CODE_V208 = {
   '002-1': '002-19', '002-2': '002-19', '002-3': '002-19',
   '002-4': '002-19', '002-5': '002-19', '002-18': '002-19',
-  '002-9': '002-20', '002-10': '002-20'
+  '002-9': '002-20', '002-10': '002-20',
+  '002-23': '002-25', '002-24': '002-25'
 };
 
 function permGroupVisibleV208_(v, gcode) {
@@ -20601,6 +20609,11 @@ function permHomeGroupsV208_(session) {
     extra.sort();
     for (var ei = 0; ei < extra.length; ei++) groupCodes.push(extra[ei]);
   }
+  parentByCode['002-23'] = '002-25';
+  parentByCode['002-24'] = '002-25';
+  if (groupCodes.indexOf('002-25') < 0) groupCodes.push('002-25');
+  var aiAllowed = v284AiAllowed_(session, 'ai_analysis');
+  if (!aiAllowed) groupCodes = groupCodes.filter(function (gc0) { return gc0 !== '002-25'; });
   var groups = [];
   for (var gi = 0; gi < groupCodes.length; gi++) {
     var gc = groupCodes[gi];
@@ -20609,7 +20622,7 @@ function permHomeGroupsV208_(session) {
     groups.push({
       code: gc,
       id: (dm && dm.fn) ? dm.fn : (df ? df.id : ('group_' + gc)),
-      label: (dm && dm.desc) ? dm.desc : (df ? df.label : gc),
+      label: gc === '002-25' ? 'AI Analysis' : ((dm && dm.desc) ? dm.desc : (df ? df.label : gc)),
       visible: permGroupVisibleV208_(v, gc)
     });
   }
@@ -20618,6 +20631,13 @@ function permHomeGroupsV208_(session) {
     if (!Object.prototype.hasOwnProperty.call(PERM_PAGE_CODES_V110, itemId)) continue;
     var ic = PERM_PAGE_CODES_V110[itemId];
     if (parentByCode[ic]) parentByItem[itemId] = parentByCode[ic];
+  }
+  if (!aiAllowed) {
+    delete parentByCode['002-23'];
+    delete parentByCode['002-24'];
+    delete parentByItem['checkin_employee_identify'];
+    delete parentByItem['checkin_employee_identify_overview'];
+    delete parentByItem['ai_analysis'];
   }
   return {
     fromDb: hasDbParents,
@@ -20674,6 +20694,7 @@ function permExceptionPagesV166_(session) {
   return permParseExceptionPagesV166_(session && session.exceptionPages);
 }
 function permExceptionAllowsV166_(session, id) {
+  if (v284IsAiFunction_(id)) return false;
   var list = permExceptionPagesV166_(session);
   if (!list.length) return false;
   var code = PERM_PAGE_CODES_V110[id];
@@ -21109,17 +21130,56 @@ function v283StripIp_(msg) {
   return String(msg || '').replace(/\b\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?\b/g, '[internal-host]');
 }
 
-/** 驗證 session 為老闆（role_weight >= 999）、權重表已載入、且至少一個指定功能未設為 is_visible = 0。 */
+function v284IsAiFunction_(id) {
+  return id === 'ai_analysis' || id === 'checkin_employee_identify' || id === 'checkin_employee_identify_overview';
+}
+
+// v284：父群組與兩個子功能一律只限 role_weight >= 999；不接受 exception_pages。
+function v284AiAllowed_(session, id) {
+  if (!v284IsAiFunction_(id) || !session || !v282IsOwner_(session) || !permLoadedV110_(session)) return false;
+  var p = session.permV110;
+  var v = p.v, w = p.w;
+  if (!v || !w) return false;
+  var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  var code = PERM_PAGE_CODES_V110[id];
+  var required = code === '002-25' ? ['002-25'] : ['002-25', code];
+  for (var i = 0; i < required.length; i++) {
+    var k = required[i];
+    if (!has(v, k) || Number(v[k]) !== 1) return false;
+    if (!has(w, k) || w[k] === null || !isFinite(Number(w[k])) || Number(session.acctWeight) < Number(w[k])) return false;
+  }
+  if (has(v, '002') && Number(v['002']) !== 1) return false;
+  return true;
+}
+
+// 既有老闆工作階段若在 v284 遷移前登入，補讀權限表，讓主畫面取得 AI Analysis。
+function v284RefreshAiPerms_(token, session) {
+  if (!session || !v282IsOwner_(session)) return;
+  var p = session.permV110;
+  if (p && p.loaded && p.v && Object.prototype.hasOwnProperty.call(p.v, '002-25')) return;
+  var t = permReadTableV110_();
+  if (!t) return;
+  if (!session.permV110) session.permV110 = {};
+  var dst = session.permV110;
+  dst.loaded = true;
+  dst.w = t.w; dst.v = t.v || {}; dst.r = t.r || {}; dst.p = t.p || {}; dst.m = t.m || {};
+  try {
+    var cache = CacheService.getScriptCache();
+    var key = sessionCacheKey_(token);
+    var raw = cache.get(key);
+    if (raw) { var st = JSON.parse(raw); st.permV110 = dst; cache.put(key, JSON.stringify(st), sessionTtlV109_(st)); }
+  } catch (e) {}
+}
+
+/** 驗證 session 為老闆、父群組 002-25 與至少一個指定功能皆可顯示。 */
 function v283CheckOwnerIdentify_(session, funcKeys) {
   if (!session || !v282IsOwner_(session)) return fail_('FORBIDDEN', V283_IDENTIFY_FORBIDDEN_MSG_);
   if (!permLoadedV110_(session)) return fail_('FORBIDDEN', V283_IDENTIFY_FORBIDDEN_MSG_);
   var keys = Array.isArray(funcKeys) ? funcKeys : [funcKeys];
-  var anyVisible = false;
   for (var i = 0; i < keys.length; i++) {
-    if (!permHiddenV146_(session, keys[i])) { anyVisible = true; break; }
+    if (v284AiAllowed_(session, keys[i])) return null;
   }
-  if (!anyVisible) return fail_('FORBIDDEN', V283_IDENTIFY_FORBIDDEN_MSG_);
-  return null;
+  return fail_('FORBIDDEN', V283_IDENTIFY_FORBIDDEN_MSG_);
 }
 
 function v283MacCall_(path, body) {
@@ -21154,6 +21214,7 @@ function v283MacCall_(path, body) {
 function v283Dispatch_(token, funcKeys, path, payload) {
   var session = requireSession_(token);
   if (!session) return fail_('UNAUTHORIZED', '請重新登入');
+  v284RefreshAiPerms_(token, session);
   var denied = v283CheckOwnerIdentify_(session, funcKeys);
   if (denied) return denied;
   var req = {};
@@ -21198,8 +21259,8 @@ function getIdentifyImagesV283(token, payload) {
 /** 權重表讀得到時的判斷。 */
 function permCodeAllowsV110_(session, id) {
   if (!session) return false;
+  if (v284IsAiFunction_(id)) return v284AiAllowed_(session, id);
   if (permHiddenV146_(session, id)) return false;
-  if (id === 'checkin_employee_identify' || id === 'checkin_employee_identify_overview') return v282IsOwner_(session);   // v146：is_visible = 0 → 含 owner 都不允許（在 owner 一律允許之前檢查）
   if (permExceptionAllowsV166_(session, id)) return true;   // v166：dc_accounts.exception_pages 有這一頁 → 允許
   if (permIsSupervisorV156_(session)) return permSupervisorRangeAllowsV156_(session, id);   // v156：主管只看 supervisor_range
   if (sessionRoleV54_(session) === 'owner') return true;   // v110b：老闆一律允許
@@ -21236,6 +21297,7 @@ function permCodeAllowsV110_(session, id) {
 
 function permWeightAllowsV110_(session, id) {
   if (!session) return false;
+  if (v284IsAiFunction_(id)) return v284AiAllowed_(session, id);
   if (permHiddenV146_(session, id)) return false;   // v146
   if (!permLoadedV110_(session)) return permIsSupervisorV156_(session) ? false : permLegacyAllowsV110_(session, id);   // v156
   return permCodeAllowsV110_(session, id);
