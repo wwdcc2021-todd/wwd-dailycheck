@@ -146,10 +146,10 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v280';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
+var APP_VERSION = 'v281';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
    // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-29';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '16:39';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '18:00';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -27521,6 +27521,8 @@ function getRestaurantSnapshot(token, dateStr, opts) {
       // v271: Top-level Restaurant Snapshot (FOH server/manager day+evening, XLB/Noodle, back kitchen attendance, open_orders_snapshot)
       var srvDay271 = 0, srvEve271 = 0, mgrDay271 = 0, mgrEve271 = 0, xlbOn271 = 0, noodleOn271 = 0;
       var bkOn276 = 0;
+      var frOn281 = 0, busOn281 = 0;
+      var bkRoles281 = { cook: 0, supervisor: 0, prep: 0, dish: 0 };
       var clockedEids271 = {}, clockedNames271 = {};
       // v276: fetch all departments once per store. Job titles come from the roster; presence comes from punches.
       var wkRes276 = null;
@@ -27568,7 +27570,12 @@ function getRestaurantSnapshot(token, dateStr, opts) {
         if (snap271IsManagerTitle_(meta.title)) { if (isEve) mgrEve271++; else mgrDay271++; }
         if (snap271IsXlb_(meta.title, meta.section)) xlbOn271++;
         if (snap271IsNoodle_(meta.title, meta.section)) noodleOn271++;
-        if (snap276IsBackKitchen_(meta.title, meta.section)) bkOn276++;
+        if (snap281IsFoodRunner_(meta.title, meta.section)) frOn281++;
+        else if (snap281IsBus_(meta.title, meta.section)) busOn281++;
+        if (snap276IsBackKitchen_(meta.title, meta.section)) {
+          bkOn276++;
+          bkRoles281[snap281BackKitchenRole_(meta.title, meta.section)]++;
+        }
       });
       var bkSchedAvail271 = false, bkAbsent271 = [];
       try {
@@ -27611,7 +27618,10 @@ function getRestaurantSnapshot(token, dateStr, opts) {
         open_order_ids: openSnap271.open_order_ids,
         kitchen_xlb_on_duty: simStaff272 ? simStaff272.kitchen_xlb_on_duty : xlbOn271,
         kitchen_noodle_on_duty: simStaff272 ? simStaff272.kitchen_noodle_on_duty : noodleOn271,
+        food_runner_on_duty: simStaff272 ? simStaff272.food_runner_on_duty : frOn281,
+        bus_on_duty: simStaff272 ? simStaff272.bus_on_duty : busOn281,
         back_kitchen_on: simStaff272 ? simStaff272.back_kitchen_on : bkOn276,
+        back_kitchen_roles: simStaff272 ? simStaff272.back_kitchen_roles : bkRoles281,
         back_kitchen_schedule_available: simStaff272 ? true : bkSchedAvail271,
         back_kitchen_absent: simStaff272 ? simStaff272.back_kitchen_absent : bkAbsent271
       };
@@ -27723,15 +27733,67 @@ function snap276NormName_(s) {
   return snap276Text_(s).replace(/\s+/g, ' ').toLowerCase();
 }
 
+// v281：傳菜、收桌與後廚細分。實際職稱優先，沒有職稱時才看區段。
+function snap281Norm_(v) {
+  return snap271NormTitle_(String(v == null ? '' : v)).replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function snap281SupportRole_(v) {
+  var x = snap281Norm_(v);
+  if (/\b(?:food )?runners?\b|傳菜|传菜|跑菜/.test(x)) return 'runner';
+  if (/\bbus ?(?:girls?|boys?|sers?|sing)\b|收桌/.test(x)) return 'bus';
+  return '';
+}
+
+function snap281Support_(title, section) {
+  var direct = snap281SupportRole_(title);
+  if (direct) return direct;
+  if (!snap281Norm_(title)) return snap281SupportRole_(section);
+  var st = snap281Norm_(section);
+  // An explicit dedicated kitchen title remains in its own station.
+  if (/小籠包|小笼包|xiaolongbao|xlb|noodle|麵點|面点|\bcook\b|\b(?:deep )?fry\b|\bprep/.test(snap281Norm_(title))) return '';
+  return snap281SupportRole_(st);
+}
+
+function snap281IsFoodRunner_(title, section) {
+  return snap281Support_(title, section) === 'runner';
+}
+
+function snap281IsBus_(title, section) {
+  return snap281Support_(title, section) === 'bus';
+}
+
+var SNAP281_SUPERVISOR_ = /後廚主管|后厨主管|後廚經理|后厨经理|\b(?:back )?kitchen (?:supervisor|manager)\b|\bbo (?:supervisor|manager)\b/;
+var SNAP281_DISH_ = /\bdish ?wash(?:er|ers|ing)?\b|洗碗/;
+var SNAP281_PREP_ = /\bprep(?:aration|s)?\b|\bsalad ?bar\b|備料|备料/;
+var SNAP281_COOK_ = /\bcooks?\b|\b(?:deep )?fry(?:er|ing)?\b|廚師|厨师|油炸|後廚|后厨|後厨|內廚|\bback kitchen\b/;
+
+function snap281BackKitchenRole_(title, section) {
+  if (!snap276IsBackKitchen_(title, section)) return null;
+  var t = snap281Norm_(title);
+  if (SNAP281_SUPERVISOR_.test(t) || t === 'supervisor' || t === 'manager') return 'supervisor';
+  if (SNAP281_DISH_.test(t)) return 'dish';
+  if (SNAP281_PREP_.test(t)) return 'prep';
+  if (SNAP281_COOK_.test(t) && !/^(?:back kitchen|後廚|后厨|後廚區|內廚)$/.test(t)) return 'cook';
+  var s = snap281Norm_(section);
+  if (!t || /^(?:back kitchen|後廚|后厨|後廚區|內廚)$/.test(t)) {
+    if (SNAP281_SUPERVISOR_.test(s)) return 'supervisor';
+    if (SNAP281_DISH_.test(s)) return 'dish';
+    if (SNAP281_PREP_.test(s)) return 'prep';
+  }
+  return 'cook';
+}
+
 function snap276IsBackKitchen_(title, section) {
-  var t = snap271NormTitle_(title).replace(/_/g, ' ');
-  var s = snap271NormTitle_(section).replace(/_/g, ' ');
-  // 小籠包與麵點各有統計區塊，不重複計入後廚區
+  var t = snap281Norm_(title);
+  var s = snap281Norm_(section);
+  // 小籠包、麵點、傳菜、收桌各有統計區塊，不重複計入後廚區
   if (snap271IsXlb_(title, section) || snap271IsNoodle_(title, section)) return false;
+  if (snap281IsFoodRunner_(title, section) || snap281IsBus_(title, section)) return false;
   var dedicated = /小籠包|小笼包|xiaolongbao|xlb|noodle|麵點|面点/;
   if (dedicated.test(t) || dedicated.test(s)) return false;
-  if (s === 'back kitchen' || s === 'back' || s === '後廚' || s === '後廚區' || s === '內廚') return true;
-  return /\bcook\b|\bdish\s*wash(?:er|ing)?\b|\bdeep[ -]?fry|\bprep(?:aration)?\b|\bsalad[ -]?bar\b|\bback kitchen\b|後廚|內廚/.test(t);
+  if (s === 'back kitchen' || s === 'back' || s === '後廚' || s === '后厨' || s === '後廚區' || s === '內廚') return true;
+  return SNAP281_SUPERVISOR_.test(t) || SNAP281_DISH_.test(t) || SNAP281_PREP_.test(t) || SNAP281_COOK_.test(t);
 }
 
 function snap276BuildRoster_(wkRes, sid) {
@@ -27906,7 +27968,9 @@ function snap272SimulatedStaffing_(storeId) {
       server_day: 4, server_evening: 2,
       manager_day: 1, manager_evening: 0,
       kitchen_xlb_on_duty: 3, kitchen_noodle_on_duty: 3,
+      food_runner_on_duty: 1, bus_on_duty: 0,
       back_kitchen_on: 4,
+      back_kitchen_roles: { cook: 2, supervisor: 1, prep: 0, dish: 1 },
       back_kitchen_absent: []
     };
   }
@@ -27914,7 +27978,9 @@ function snap272SimulatedStaffing_(storeId) {
     server_day: 7, server_evening: 1,
     manager_day: 0, manager_evening: 1,
     kitchen_xlb_on_duty: 3, kitchen_noodle_on_duty: 3,
+    food_runner_on_duty: 2, bus_on_duty: 1,
     back_kitchen_on: 5,
+    back_kitchen_roles: { cook: 2, supervisor: 1, prep: 1, dish: 1 },
     back_kitchen_absent: ['Oscar Hernandez']
   };
 }
