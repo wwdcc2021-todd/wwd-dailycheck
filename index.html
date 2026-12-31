@@ -2708,7 +2708,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v296 · 2026-12-31 17:05 CST</p>
+<p id="wwd-app-version">版本 v297 · 2026-12-31 17:32 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2758,7 +2758,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v296 · 2026-12-31 17:05 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v297 · 2026-12-31 17:32 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -45137,6 +45137,31 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
 #wwd-rs288-closed-modal .wwd-rs287-head,#wwd-rs288-closed-modal .wwd-rs288-search-bar{flex:0 0 auto}
 #wwd-rs288-closed-modal .wwd-rs287-list{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-top:12px}
 #wwd-rs288-closed-modal .wwd-rs288-search-input{font-size:16px}
+
+/* ===== v297：今日總覽已結帳訂單清單（同開啟中列表＋頂部單號搜尋＋底部分頁） ===== */
+#wwd-rs288-closed-modal.wwd-rs287-modal{align-items:flex-start;justify-content:center;padding:max(8vh,56px,calc(env(safe-area-inset-top,0px) + 12px)) 12px 12px}
+#wwd-rs288-closed-modal .wwd-rs287-sheet{width:100%;min-height:0;flex:0 1 auto;max-width:420px;border-radius:18px;overflow:hidden;padding-bottom:0;display:flex;flex-direction:column;height:min(640px,calc(100dvh - max(8vh,56px) - 16px));max-height:min(640px,calc(100dvh - max(8vh,56px) - 16px))}
+#wwd-rs288-closed-modal .wwd-rs287-head{flex:0 0 auto}
+#wwd-rs288-closed-modal .wwd-rs288-search-bar{flex:0 0 auto;align-items:center;padding:10px 12px 8px}
+#wwd-rs288-closed-modal .wwd-v297-input-wrap{position:relative;flex:1 1 auto;min-width:0;display:flex}
+#wwd-rs288-closed-modal .wwd-rs288-search-input{width:100%;padding-right:38px;font-size:16px}
+#wwd-rs288-closed-modal .wwd-v297-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;min-width:0;margin:0;padding:0;border:0;border-radius:50%;background:#e2e8f0;color:#334155;font-size:17px;line-height:28px;text-align:center;cursor:pointer;touch-action:manipulation}
+#wwd-rs288-closed-modal .wwd-v297-clear[hidden]{display:none!important}
+#wwd-rs288-closed-modal .wwd-rs287-list{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:10px 12px 12px;-webkit-overflow-scrolling:touch;transition:opacity .15s ease}
+#wwd-rs288-closed-modal .wwd-rs287-list[aria-busy="true"]{opacity:.55}
+#wwd-rs288-closed-modal .wwd-rs288-order-row{margin-bottom:8px}
+#wwd-rs288-closed-modal .wwd-v297-tips{font-size:11px;color:#64748b;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;margin-top:2px}
+#wwd-rs288-closed-modal .wwd-v297-void{font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:#fee2e2;color:#b91c1c}
+#wwd-rs288-closed-modal .wwd-v297-pager{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid #e2e8f0;background:#fff}
+#wwd-rs288-closed-modal .wwd-v297-page-btn{flex:0 0 auto;width:auto;min-width:84px;height:38px;margin:0;padding:0 10px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#1f4e79;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+#wwd-rs288-closed-modal .wwd-v297-page-btn:disabled{opacity:.4;cursor:not-allowed;color:#64748b}
+#wwd-rs288-closed-modal .wwd-v297-page-info{flex:1 1 auto;min-width:0;text-align:center;font-size:12px;line-height:1.35;color:#334155;font-variant-numeric:tabular-nums}
+#wwd-rs288-closed-modal .wwd-v297-page-info b{display:block;font-size:12.5px;color:#0f172a}
+#wwd-rs288-closed-modal .wwd-v297-page-info span{display:block;font-size:11px;color:#64748b}
+@media(max-width:350px){
+ #wwd-rs288-closed-modal .wwd-v297-page-btn{min-width:70px;padding:0 6px;font-size:12px}
+}
+/* ===== end v297 css ===== */
 /* ===== end v287 ===== */
 
 #wwd-snapshot-screen .wwd-rs281-sep{color:#64748b;font-weight:600}
@@ -45999,7 +46024,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
   function v288TapAttrs_(kind){
     var lbl = kind === 'open'
       ? tr_('查看開啟中訂單列表', 'View open orders list', 'Ver órdenes abiertas')
-      : tr_('輸入單號查詢已結帳訂單', 'Search closed order by number', 'Buscar orden cerrada por número');
+      : tr_('查看已結帳訂單列表', 'View closed orders list', 'Ver órdenes cerradas');
     return ' data-rs288-orders="' + kind + '" role="button" tabindex="0" aria-haspopup="dialog" aria-label="' + esc_(lbl) + '" title="' + esc_(lbl) + '"';
   }
   function v288FmtMoney_(v){
@@ -46133,11 +46158,19 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
           '<div><h2 class="wwd-rs287-title" id="wwd-rs288-closed-title"></h2><p class="wwd-rs287-sub" id="wwd-rs288-closed-sub"></p></div>' +
           '<button type="button" class="wwd-rs287-close" data-rs288-close="1" aria-label="' + esc_(tr_('關閉', 'Close', 'Cerrar')) + '">×</button>' +
         '</div>' +
-        '<form class="wwd-rs288-search-bar" id="wwd-rs288-closed-form">' +
-          '<input type="text" class="wwd-rs288-search-input" id="wwd-rs288-closed-input" inputmode="search" autocomplete="off" placeholder="' + esc_(tr_('輸入單號（例如 252 或 #252）', 'Enter order # (e.g. 252)', 'Ingrese # de orden')) + '" aria-label="' + esc_(tr_('單號', 'Order Number', 'Número de orden')) + '">' +
+        '<form class="wwd-rs288-search-bar" id="wwd-rs288-closed-form" autocomplete="off">' +
+          '<div class="wwd-v297-input-wrap">' +
+            '<input type="text" class="wwd-rs288-search-input" id="wwd-rs288-closed-input" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="' + esc_(tr_('輸入單號搜尋（例如 106）', 'Search order # (e.g. 106)', 'Buscar # de orden')) + '" aria-label="' + esc_(tr_('單號搜尋', 'Order number search', 'Buscar número')) + '">' +
+            '<button type="button" class="wwd-v297-clear" id="wwd-v297-clear" hidden aria-label="' + esc_(tr_('清除搜尋', 'Clear search', 'Borrar')) + '">×</button>' +
+          '</div>' +
           '<button type="submit" class="wwd-rs288-search-btn" id="wwd-rs288-closed-btn">' + esc_(tr_('查詢', 'Search', 'Buscar')) + '</button>' +
         '</form>' +
-        '<div class="wwd-rs287-list" id="wwd-rs288-closed-result"></div>' +
+        '<div class="wwd-rs287-list" id="wwd-rs288-closed-result" aria-live="polite"></div>' +
+        '<div class="wwd-v297-pager" id="wwd-v297-pager">' +
+          '<button type="button" class="wwd-v297-page-btn" id="wwd-v297-prev" disabled>‹ ' + esc_(tr_('上一頁', 'Prev', 'Anterior')) + '</button>' +
+          '<div class="wwd-v297-page-info" aria-live="polite"><b id="wwd-v297-range">0 / 0</b><span id="wwd-v297-page"></span></div>' +
+          '<button type="button" class="wwd-v297-page-btn" id="wwd-v297-next" disabled>' + esc_(tr_('下一頁', 'Next', 'Siguiente')) + ' ›</button>' +
+        '</div>' +
       '</div>';
     m.addEventListener('click', function(ev){
       var c = ev.target && ev.target.closest ? ev.target.closest('[data-rs288-close]') : null;
@@ -46147,9 +46180,21 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     if (form) {
       form.addEventListener('submit', function(ev){
         ev.preventDefault();
-        v288RunClosedSearch_();
+        v297Search_(true);
+        var inp0 = m.querySelector('#wwd-rs288-closed-input');
+        if (inp0) { try { inp0.blur(); } catch (e0) {} }
       });
     }
+    var inp297 = m.querySelector('#wwd-rs288-closed-input');
+    if (inp297) {
+      inp297.addEventListener('input', function(){ v297SyncClear_(m); v297Search_(false); });
+    }
+    var clr297 = m.querySelector('#wwd-v297-clear');
+    if (clr297) clr297.addEventListener('click', function(ev){ ev.preventDefault(); v297Clear_(); });
+    var prev297 = m.querySelector('#wwd-v297-prev');
+    if (prev297) prev297.addEventListener('click', function(ev){ ev.preventDefault(); v297Go_(-1); });
+    var next297 = m.querySelector('#wwd-v297-next');
+    if (next297) next297.addEventListener('click', function(ev){ ev.preventDefault(); v297Go_(1); });
     document.body.appendChild(m);
     v295Bind_(m);
     v288ClosedModal_ = m;
@@ -46163,17 +46208,18 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     var m = v288EnsureClosedModal_();
     v288LastFocus_ = document.activeElement;
     v288ClosedStore_ = sid;
-    var dateInput = document.getElementById('wwd-rs259-date');
-    var dStr = state.date || (dateInput && dateInput.value) || '';
-    m.querySelector('#wwd-rs288-closed-title').textContent = (d.store_name || sid) + ' · ' + tr_('查詢已結帳訂單', 'Lookup Closed Order', 'Buscar orden cerrada');
-    m.querySelector('#wwd-rs288-closed-sub').textContent = (dStr ? (dStr + ' · ') : '') + tr_('手動輸入單號查詢', 'Enter order number to search', 'Ingrese el número de orden');
+    if (v297_.timer) { clearTimeout(v297_.timer); v297_.timer = null; }
+    v297_.sid = sid; v297_.page = 1; v297_.query = ''; v297_.total = 0; v297_.pages = 0; v297_.loaded = false; v297_.loading = false;
     var inp = m.querySelector('#wwd-rs288-closed-input');
     if (inp) inp.value = '';
+    v297SyncClear_(m);
     var resEl = m.querySelector('#wwd-rs288-closed-result');
-    if (resEl) resEl.innerHTML = '<div class="wwd-rs287-empty">' + esc_(tr_('請輸入單號後按「查詢」或 Enter', 'Enter an order number and tap Search', 'Ingrese un número de orden y pulse Buscar')) + '</div>';
+    if (resEl) resEl.innerHTML = '';
     m.setAttribute('data-rs288-store', sid);
     m.hidden = false;
-    if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
+    v297Header_(m);
+    v297Pager_(m);
+    v297Load_(1);
   }
 
   var v288SearchSeq_ = 0;
@@ -46571,6 +46617,182 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     }
   }, true);
   // ===== end v295 =====
+
+  // ===== v297：今日總覽已結帳訂單清單（同開啟中列表＋頂部單號搜尋＋底部分頁，每頁 20 單） =====
+  var v297_ = { sid: '', page: 1, pageSize: 20, query: '', total: 0, pages: 0, seq: 0, timer: null, loaded: false, date: '', env: 'prod' };
+
+  function v297NormQuery_(v){
+    return String(v == null ? '' : v).trim().replace(/^#+/, '').trim();
+  }
+  function v297StatusTag_(st){
+    var up = String(st || '').toUpperCase();
+    if (up.indexOf('VOID') >= 0) return tr_('作廢', 'VOID', 'ANULADA');
+    if (up.indexOf('CANCEL') >= 0) return tr_('已取消', 'CANCELED', 'CANCELADA');
+    return '';
+  }
+  function v297TypeLabel_(o){
+    if (o.table_name) return tr_('桌號 ', 'Table ', 'Mesa ') + o.table_name;
+    var s = String(o.order_type || '').trim();
+    if (!s) return '';
+    var k = s.toUpperCase().replace(/[\s-]+/g, '_');
+    var map = { DINE_IN:'內用', DINEIN:'內用', TO_GO:'外帶', TOGO:'外帶', TAKE_OUT:'外帶', TAKEOUT:'外帶', TAKE_AWAY:'外帶', TAKEAWAY:'外帶', PICKUP:'外帶', PICK_UP:'外帶', DELIVERY:'外送', BAR:'吧台' };
+    return map[k] || s;
+  }
+  function v297RowHtml_(o, sid, ctx){
+    var ordNo = o.order_number ? ('#' + o.order_number) : tr_('待補', 'N/A', 'Pend.');
+    var srv = o.server_name ? String(o.server_name) : tr_('待補', 'N/A', 'Pend.');
+    var extra = [];
+    var tl = v297TypeLabel_(o);
+    if (tl) extra.push(tl);
+    if (o.table_name && o.order_type && String(o.order_type).toUpperCase().replace(/[\s-]+/g, '_') !== 'DINE_IN') extra.push(v297TypeLabel_({ order_type: o.order_type }));
+    if (o.num_guests != null) extra.push(String(o.num_guests) + tr_(' 人', ' guests', ' pers.'));
+    var metaTxt = 'Server：' + srv + (extra.length ? (' · ' + extra.join(' · ')) : '');
+    var when = o.closed_seen_at_ct || o.last_seen_at_ct || o.order_time_ct;
+    var tag = v297StatusTag_(o.status);
+    var tipsHtml = (o.tips != null && Number(o.tips) !== 0) ? ('<div class="wwd-v297-tips">' + esc_(tr_('小費 ', 'Tips ', 'Propina ') + v288FmtMoney_(o.tips)) + '</div>') : '';
+    return '<div class="wwd-rs288-order-row" data-rs288-ordno="' + esc_(o.order_number || '') + '" data-v297-closed-row="1"' + v295Attrs_(o, sid, ctx, 'closed') + '>' +
+        '<div class="wwd-rs288-order-left">' +
+          '<div class="wwd-rs288-order-top">' +
+            '<span class="wwd-rs288-ordno">' + esc_(ordNo) + '</span>' +
+            '<span class="wwd-rs288-ordtime">' + esc_(v288FmtTime_(when)) + '</span>' +
+            (tag ? '<span class="wwd-v297-void">' + esc_(tag) + '</span>' : '') +
+          '</div>' +
+          '<div class="wwd-rs288-ordmeta">' + esc_(metaTxt) + '</div>' +
+        '</div>' +
+        '<div class="wwd-v295-list-right"><div><div class="wwd-rs288-ordprice">' + esc_(v288FmtMoney_(o.total)) + '</div>' + tipsHtml + '</div>' + (o.order_number ? v295Hint_() : '') + '</div>' +
+      '</div>';
+  }
+  function v297Pager_(m){
+    var prev = m.querySelector('#wwd-v297-prev'), next = m.querySelector('#wwd-v297-next');
+    var range = m.querySelector('#wwd-v297-range'), pg = m.querySelector('#wwd-v297-page');
+    var size = v297_.pageSize, total = v297_.total, pages = v297_.pages;
+    var start = total ? ((v297_.page - 1) * size + 1) : 0;
+    var end = total ? Math.min(total, (v297_.page - 1) * size + size) : 0;
+    if (range) range.textContent = total ? (start + '–' + end + ' / ' + total) : '0 / 0';
+    if (pg) pg.textContent = tr_('第 ', 'Page ', 'Pág. ') + (pages ? v297_.page : 0) + ' / ' + pages + (pages ? tr_(' 頁', '', '') : tr_(' 頁', '', ''));
+    if (prev) prev.disabled = !(v297_.loaded && v297_.page > 1) || v297_.loading;
+    if (next) next.disabled = !(v297_.loaded && pages && v297_.page < pages) || v297_.loading;
+  }
+  function v297Header_(m){
+    var d = state.storesById[v297_.sid] || {};
+    var title = m.querySelector('#wwd-rs288-closed-title');
+    var sub = m.querySelector('#wwd-rs288-closed-sub');
+    if (title) title.textContent = (d.store_name || v297_.sid) + ' · ' + tr_('已結帳訂單', 'Closed Orders', 'Órdenes cerradas') + (v297_.loaded ? ('（' + v297_.total + tr_(' 單', ' tickets', ' órdenes') + '）') : '');
+    if (sub) sub.textContent = (v297_.date ? (v297_.date + ' · ') : '') + (v297_.query ? tr_('單號包含「' + v297_.query + '」', 'Order # contains "' + v297_.query + '"', 'Número contiene "' + v297_.query + '"') : tr_('依單號由大到小排序，點任一單看明細', 'Newest order number first · tap an order for details', 'Más reciente primero'));
+  }
+  function v297SyncClear_(m){
+    var inp = m.querySelector('#wwd-rs288-closed-input');
+    var clr = m.querySelector('#wwd-v297-clear');
+    if (clr) clr.hidden = !(inp && String(inp.value || '').length);
+  }
+  function v297Load_(page){
+    var m = v288ClosedModal_;
+    if (!m) return;
+    var list = m.querySelector('#wwd-rs288-closed-result');
+    if (!list) return;
+    var seq = ++v297_.seq;
+    v297_.page = Math.max(1, page || 1);
+    v297_.loading = true;
+    v297Pager_(m);
+    list.setAttribute('aria-busy', 'true');
+    if (!list.querySelector('[data-v297-closed-row]')) {
+      list.innerHTML = '<div class="wwd-rs287-empty">' + esc_(tr_('載入中…', 'Loading…', 'Cargando…')) + '</div>';
+    }
+    var tok = (typeof wwdToken === 'string' && wwdToken) ? wwdToken : '';
+    var ctx = v295Context_();
+    v297_.date = ctx.date || '';
+    v297_.env = ctx.env || 'prod';
+    var sid = v297_.sid;
+    var args = [tok, sid, v297_.date, v297_.page, v297_.pageSize, v297_.query, { env: v297_.env }];
+    function finish(){
+      v297_.loading = false;
+      list.removeAttribute('aria-busy');
+    }
+    function done(res){
+      if (seq !== v297_.seq || !v288ClosedModal_ || v288ClosedModal_.hidden) return;
+      finish();
+      if (!res || !res.ok) {
+        v297_.loaded = false;
+        var msg = (res && (res.message || res.error)) ? String(res.message || res.error) : tr_('目前無法取得已結帳訂單清單，請稍後再試', 'Closed orders unavailable, please try again', 'No disponible');
+        list.innerHTML = '<div class="wwd-rs287-empty">' + esc_(msg) + '</div>';
+        v297Header_(m); v297Pager_(m);
+        return;
+      }
+      var orders = Array.isArray(res.orders) ? res.orders : [];
+      v297_.loaded = true;
+      v297_.total = Number(res.total_count) || 0;
+      v297_.pages = Number(res.total_pages) || 0;
+      v297_.page = Number(res.page) || v297_.page;
+      var html = '';
+      if (!orders.length) {
+        html = '<div class="wwd-rs287-empty">' + esc_(v297_.query
+          ? tr_('找不到單號包含「' + v297_.query + '」的已結帳訂單', 'No closed orders match "' + v297_.query + '"', 'Sin resultados')
+          : (v297_.page > 1 ? tr_('這一頁沒有已結帳訂單', 'No closed orders on this page', 'Sin órdenes') : tr_('目前沒有已結帳的訂單', 'No closed orders yet', 'No hay órdenes cerradas'))) + '</div>';
+      } else {
+        var c = { date: res.date || res.business_date || v297_.date, env: res.env || v297_.env };
+        orders.forEach(function(o){ html += v297RowHtml_(o || {}, sid, c); });
+      }
+      list.innerHTML = html;
+      list.scrollTop = 0;
+      v297Header_(m); v297Pager_(m);
+    }
+    function failed(err){
+      if (seq !== v297_.seq) return;
+      finish();
+      v297_.loaded = false;
+      var emsg = (err && err.message) ? String(err.message) : tr_('目前無法取得已結帳訂單清單，請稍後再試', 'Closed orders unavailable, please try again', 'No disponible');
+      list.innerHTML = '<div class="wwd-rs287-empty">' + esc_(emsg) + '</div>';
+      v297Header_(m); v297Pager_(m);
+    }
+    try {
+      if (typeof runServer_ === 'function') {
+        runServer_('getPosClosedOrdersV297', args, done, failed);
+      } else if (window.google && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(done).withFailureHandler(failed).getPosClosedOrdersV297.apply(null, args);
+      } else {
+        failed({ message: tr_('找不到伺服器呼叫介面', 'Server API unavailable', 'API no disponible') });
+      }
+    } catch (eCall) { failed(eCall); }
+  }
+  function v297Search_(immediate){
+    var m = v288ClosedModal_;
+    if (!m || m.hidden) return;
+    if (v297_.timer) { clearTimeout(v297_.timer); v297_.timer = null; }
+    var run = function(){
+      v297_.timer = null;
+      var inp = m.querySelector('#wwd-rs288-closed-input');
+      var q = v297NormQuery_(inp ? inp.value : '');
+      var list = m.querySelector('#wwd-rs288-closed-result');
+      if (q && !/^[A-Za-z0-9_-]{1,40}$/.test(q)) {
+        v297_.seq++;
+        v297_.loading = false;
+        if (list) { list.removeAttribute('aria-busy'); list.innerHTML = '<div class="wwd-rs287-empty">' + esc_(tr_('單號僅限英數字、- 或 _', 'Order # may only contain letters, digits, - or _', 'Número inválido')) + '</div>'; }
+        return;
+      }
+      if (q === v297_.query && v297_.loaded && !immediate) return;
+      v297_.query = q;
+      v297Load_(1);
+    };
+    if (immediate) run(); else v297_.timer = setTimeout(run, 300);
+  }
+  function v297Clear_(){
+    var m = v288ClosedModal_;
+    if (!m) return;
+    var inp = m.querySelector('#wwd-rs288-closed-input');
+    if (inp) inp.value = '';
+    v297SyncClear_(m);
+    if (v297_.timer) { clearTimeout(v297_.timer); v297_.timer = null; }
+    v297_.query = '';
+    v297Load_(1);
+    if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function v297Go_(delta){
+    if (v297_.loading || !v297_.loaded) return;
+    var target = v297_.page + delta;
+    if (target < 1 || (v297_.pages && target > v297_.pages)) return;
+    v297Load_(target);
+  }
+  // ===== end v297 =====
 
   // ===== end v288 =====
 
