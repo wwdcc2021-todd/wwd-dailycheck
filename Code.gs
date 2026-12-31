@@ -146,7 +146,7 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v286';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
+var APP_VERSION = 'v287';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
    // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-30';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
 var APP_BUILD_TIME = '08:52';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
@@ -27543,6 +27543,7 @@ function getRestaurantSnapshot(token, dateStr, opts) {
         var meta271 = {
           title: String(rec['Job Title'] || rec['Title'] || rec['職稱'] || '').trim(),
           section: String(rec['Location'] || rec['Section'] || rec['部門'] || '').trim(),
+          nickname: String(rec['Nickname'] || rec['暱稱'] || '').trim(),   // v287
           store_id: sid
         };
         if (eid271) {
@@ -27651,6 +27652,13 @@ function getRestaurantSnapshot(token, dateStr, opts) {
         fail_count: fail,
         fail_items: failNames.slice(0, 8)
       };
+    }
+
+    // v287：今日總覽上班名單。非老闆（role_weight < 999，依 v282IsOwner_）不回傳經理層員工；讀不到員工職稱時一律不回傳名單（fail closed）。
+    var v287Owner = v282IsOwner_(session);
+    var v287MgrIdx = null, v287MgrIdxFailed = false;
+    if (!v287Owner) {
+      try { v287MgrIdx = v282IndexForSession_(session); } catch (eV287) { v287MgrIdx = null; v287MgrIdxFailed = true; }
     }
 
     var storeItems = openStores.map(function (st) {
@@ -27791,6 +27799,7 @@ function getRestaurantSnapshot(token, dateStr, opts) {
       var bkOn276 = 0;
       var frOn281 = 0, busOn281 = 0;
       var bkRoles281 = { cook: 0, supervisor: 0, prep: 0, dish: 0 };
+      var lists287 = snap287EmptyLists_();   // v287：與上面各人數同一迴圈、同一判斷收集名單
       var clockedEids271 = {}, clockedNames271 = {};
       // v276: fetch all departments once per store. Job titles come from the roster; presence comes from punches.
       var wkRes276 = null;
@@ -27840,11 +27849,23 @@ function getRestaurantSnapshot(token, dateStr, opts) {
         if (snap271IsNoodle_(meta.title, meta.section)) noodleOn271++;
         if (snap281IsFoodRunner_(meta.title, meta.section)) frOn281++;
         else if (snap281IsBus_(meta.title, meta.section)) busOn281++;
+        var bkRole287 = null;
         if (snap276IsBackKitchen_(meta.title, meta.section)) {
           bkOn276++;
-          bkRoles281[snap281BackKitchenRole_(meta.title, meta.section)]++;
+          bkRole287 = snap281BackKitchenRole_(meta.title, meta.section);
+          bkRoles281[bkRole287]++;
         }
+        // v287：名單（同一位員工、同一組判斷）
+        var p287 = snap287Person_(emp, meta, eid276, firstTm, isEve, bkRole287, checkinMetaById276);
+        if (snap271IsServerTitle_(meta.title)) lists287.server.push(p287);
+        if (snap271IsManagerTitle_(meta.title)) lists287.manager.push(p287);
+        if (snap271IsXlb_(meta.title, meta.section)) lists287.xlb.push(p287);
+        if (snap271IsNoodle_(meta.title, meta.section)) lists287.noodle.push(p287);
+        if (snap281IsFoodRunner_(meta.title, meta.section)) lists287.food_runner.push(p287);
+        else if (snap281IsBus_(meta.title, meta.section)) lists287.bus.push(p287);
+        if (bkRole287) { lists287.back_kitchen.push(p287); if (lists287['back_' + bkRole287]) lists287['back_' + bkRole287].push(p287); }
       });
+      var staff287 = snap287FilterLists_(lists287, v287Owner, v287MgrIdx, v287MgrIdxFailed, sid, checkinMetaById276);
       var bkSchedAvail271 = false, bkAbsent271 = [];
       try {
         var bkSchedRows = (wkRes276 && wkRes276.ok && wkRes276.body && Array.isArray(wkRes276.body.schedules)) ? wkRes276.body.schedules : [];
@@ -27891,7 +27912,11 @@ function getRestaurantSnapshot(token, dateStr, opts) {
         back_kitchen_on: simStaff272 ? simStaff272.back_kitchen_on : bkOn276,
         back_kitchen_roles: simStaff272 ? simStaff272.back_kitchen_roles : bkRoles281,
         back_kitchen_schedule_available: simStaff272 ? true : bkSchedAvail271,
-        back_kitchen_absent: simStaff272 ? simStaff272.back_kitchen_absent : bkAbsent271
+        back_kitchen_absent: simStaff272 ? simStaff272.back_kitchen_absent : bkAbsent271,
+        staff_lists_v287: staff287.lists,   // v287：各職務上班名單（與人數同一判斷）
+        staff_hidden_v287: staff287.hidden,   // v287：非老闆時被隱藏的經理層人數（不含姓名）
+        staff_lists_available_v287: staff287.available,
+        staff_lists_simulated_v287: !!simStaff272
       };
 
       return {
@@ -28252,6 +28277,71 @@ function snap272SimulatedStaffing_(storeId) {
     back_kitchen_absent: ['Oscar Hernandez']
   };
 }
+
+// ===== v287（Todd 2026-12-30 電話）：今日總覽各職務人數 → 小視窗顯示誰在上班 =====
+var SNAP287_CATS_ = ['server', 'manager', 'food_runner', 'bus', 'xlb', 'noodle', 'back_kitchen', 'back_cook', 'back_supervisor', 'back_prep', 'back_dish'];
+function snap287EmptyLists_() {
+  var o = {};
+  SNAP287_CATS_.forEach(function (c) { o[c] = []; });
+  return o;
+}
+function snap287Time_(tm) {
+  var m = String(tm || '').match(/(\d{1,2}:\d{2})(?::\d{2})?/);
+  if (!m) return '';
+  var t = m[0];
+  return t.length === 4 ? '0' + t : t;
+}
+/** 一位今日有打卡的員工（與人數計算用的是同一個 emp／meta）。只回最少欄位。 */
+function snap287Person_(emp, meta, eid, firstTm, isEve, bkRole, checkinById) {
+  var inT = '', outT = '', lastKind = '';
+  (emp.recs || []).forEach(function (r) {
+    var tp = String(r['Check-in/Check-out type'] || '').toLowerCase();
+    var t = snap287Time_(r['Time']);
+    if (tp.indexOf('out') >= 0 || tp.indexOf('下班') >= 0) { if (t && (!outT || t > outT)) outT = t; lastKind = 'out'; }
+    else if (tp.indexOf('in') >= 0 || tp.indexOf('上班') >= 0) { if (t && (!inT || t < inT)) inT = t; lastKind = 'in'; }
+  });
+  var cm = (eid && checkinById && checkinById[eid]) || null;
+  var nick = (cm && cm.nickname) || (meta && meta.nickname) || '';
+  var name = String(emp.name || '').trim();
+  if (nick && nick.toLowerCase() === name.toLowerCase()) nick = '';
+  return {
+    employeeId: String(eid || emp.eid || '').trim(),
+    name: name,
+    nickname: String(nick || '').trim(),
+    title: String((meta && meta.title) || '').trim(),
+    section: String((meta && meta.section) || '').trim(),
+    inTime: inT || String(firstTm || ''),
+    outTime: outT,
+    shift: isEve ? 'evening' : 'day',
+    status: lastKind === 'out' ? 'out' : 'on',
+    backRole: bkRole || ''
+  };
+}
+function snap287IsManagerTier_(p, sid, idx, checkinById) {
+  if (v282TitleIsManager_(p.title)) return true;
+  var cm = (p.employeeId && checkinById && checkinById[p.employeeId]) || null;
+  if (cm && v282TitleIsManager_(cm.title)) return true;
+  if (idx && p.employeeId && v282IsManagerEmp_(idx, sid, p.employeeId)) return true;
+  return false;
+}
+/** 老闆：原樣回傳。非老闆：拿掉經理層員工，只記隱藏人數。讀不到經理索引：不回傳任何名單。 */
+function snap287FilterLists_(lists, owner, idx, idxFailed, sid, checkinById) {
+  var out = snap287EmptyLists_(), hidden = {};
+  SNAP287_CATS_.forEach(function (c) { hidden[c] = 0; });
+  var byTime = function (a, b) { return String(a.inTime || '99').localeCompare(String(b.inTime || '99')) || String(a.employeeId).localeCompare(String(b.employeeId)); };
+  if (!owner && (idxFailed || !idx)) return { lists: out, hidden: hidden, available: false };
+  SNAP287_CATS_.forEach(function (c) {
+    var arr = (lists[c] || []).slice().sort(byTime);
+    if (!owner) {
+      var keep = arr.filter(function (p) { return !snap287IsManagerTier_(p, sid, idx, checkinById); });
+      hidden[c] = arr.length - keep.length;
+      arr = keep;
+    }
+    out[c] = arr;
+  });
+  return { lists: out, hidden: hidden, available: true };
+}
+// ===== end v287 =====
 
 function getRestaurantOpenOrdersV271(token, dateStr, opts) {
   try {

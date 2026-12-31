@@ -2673,7 +2673,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v286 · 2026-12-30 08:52 CST</p>
+<p id="wwd-app-version">版本 v287 · 2026-12-30 19:27 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2723,7 +2723,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v286 · 2026-12-30 08:52 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v287 · 2026-12-30 19:27 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -44651,6 +44651,41 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
 #wwd-snapshot-screen .wwd-rs281-back .wwd-rs271-kval{display:inline;min-width:0;font-size:12.5px;line-height:1.55;white-space:normal;overflow-wrap:normal}
 #wwd-snapshot-screen .wwd-rs281-role{display:inline-block;white-space:nowrap;font-weight:600;color:#475569}
 #wwd-snapshot-screen .wwd-rs281-role b{font-weight:800;color:#0f172a}
+
+/* ===== v287：今日總覽各職務人數可點，跳出上班名單小視窗 ===== */
+#wwd-snapshot-screen .wwd-rs287-tap{cursor:pointer;-webkit-tap-highlight-color:rgba(31,78,121,.12);touch-action:manipulation}
+#wwd-snapshot-screen button.wwd-rs287-tap{font:inherit;color:inherit;text-align:left;margin:0;appearance:none;-webkit-appearance:none}
+#wwd-snapshot-screen button.wwd-rs271-foh-item.wwd-rs287-tap{border:0;background:transparent;padding:3px 4px;border-radius:8px}
+#wwd-snapshot-screen button.wwd-rs271-kbox.wwd-rs287-tap{width:auto}
+#wwd-snapshot-screen .wwd-rs287-tap .wwd-rs271-foh-lbl,#wwd-snapshot-screen .wwd-rs287-tap .wwd-rs271-klbl{text-decoration:underline dotted #94a3b8;text-underline-offset:3px}
+#wwd-snapshot-screen button.wwd-rs281-role.wwd-rs287-tap{border:0;background:transparent;padding:1px 4px;border-radius:6px;text-decoration:underline dotted #94a3b8;text-underline-offset:3px}
+#wwd-snapshot-screen .wwd-rs287-tap:hover,#wwd-snapshot-screen .wwd-rs287-backlbl:hover{background:#eef4fb}
+#wwd-snapshot-screen .wwd-rs287-tap:active,#wwd-snapshot-screen .wwd-rs287-backlbl:active{background:#e2e8f0}
+#wwd-snapshot-screen .wwd-rs287-tap:focus-visible,#wwd-snapshot-screen .wwd-rs287-backlbl:focus-visible{outline:2px solid #1f4e79;outline-offset:1px}
+#wwd-snapshot-screen .wwd-rs287-backlbl{cursor:pointer;border-radius:6px;padding:0 3px;text-decoration:underline dotted #94a3b8;text-underline-offset:3px}
+.wwd-rs287-modal{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.wwd-rs287-modal[hidden]{display:none}
+.wwd-rs287-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.45)}
+.wwd-rs287-sheet{position:relative;background:#fff;border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.28);width:100%;max-width:380px;max-height:80vh;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
+.wwd-rs287-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px 12px 10px 16px;border-bottom:1px solid #e2e8f0}
+.wwd-rs287-title{margin:0;font-size:16px;font-weight:800;color:#0f172a;line-height:1.35;overflow-wrap:anywhere}
+.wwd-rs287-sub{margin:2px 0 0;font-size:12px;color:#64748b}
+.wwd-rs287-close{flex:0 0 auto;width:36px;height:36px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#334155;font-size:20px;line-height:1;cursor:pointer;padding:0}
+.wwd-rs287-list{overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 16px 14px}
+.wwd-rs287-person{padding:9px 0;border-bottom:1px solid #f1f5f9}
+.wwd-rs287-person:last-child{border-bottom:0}
+.wwd-rs287-pname{font-size:15px;font-weight:700;color:#0f172a;overflow-wrap:anywhere}
+.wwd-rs287-pmeta{font-size:12.5px;color:#64748b;margin-top:2px;overflow-wrap:anywhere}
+.wwd-rs287-ptime{font-size:13px;color:#334155;margin-top:3px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.wwd-rs287-badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px}
+.wwd-rs287-badge.is-on{background:#dcfce7;color:#166534}
+.wwd-rs287-badge.is-out{background:#e2e8f0;color:#475569}
+.wwd-rs287-shift{font-size:11.5px;color:#b45309;font-weight:700}
+.wwd-rs287-empty,.wwd-rs287-note{font-size:14px;color:#64748b;padding:16px 0;text-align:center}
+.wwd-rs287-note{font-size:12.5px;padding:8px 0 0;text-align:left}
+@media (max-width:480px){.wwd-rs287-modal{align-items:flex-end;padding:0}.wwd-rs287-sheet{max-width:none;border-radius:16px 16px 0 0;max-height:78vh;padding-bottom:env(safe-area-inset-bottom,0px)}}
+/* ===== end v287 ===== */
+
 #wwd-snapshot-screen .wwd-rs281-sep{color:#64748b;font-weight:600}
 #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs281-support .wwd-rs271-kbox{padding:3px 6px}
 
@@ -45195,6 +45230,118 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     return isFinite(n) && n > 0 ? Math.floor(n) : 0;
   }
 
+
+  // ===== v287：今日總覽各職務上班名單小視窗 =====
+  var V287_CATS_ = {
+    server: function(){ return 'Server'; },
+    manager: function(){ return 'Manager'; },
+    food_runner: function(){ return 'Food Runner'; },
+    bus: function(){ return 'Busboy / Busgirl'; },
+    xlb: function(){ return tr_('小籠包廚房', 'XLB Kitchen', 'Cocina XLB'); },
+    noodle: function(){ return tr_('麵點', 'Noodle', 'Fideos'); },
+    back_kitchen: function(){ return tr_('後廚區', 'Back Kitchen', 'Cocina'); },
+    back_cook: function(){ return tr_('後廚區', 'Back Kitchen', 'Cocina') + ' · ' + tr_('廚師', 'Cook', 'Cocina'); },
+    back_supervisor: function(){ return tr_('後廚區', 'Back Kitchen', 'Cocina') + ' · ' + tr_('主管', 'Supervisor', 'Supervisor'); },
+    back_prep: function(){ return tr_('後廚區', 'Back Kitchen', 'Cocina') + ' · ' + tr_('Preparation', 'Prep', 'Prep'); },
+    back_dish: function(){ return tr_('後廚區', 'Back Kitchen', 'Cocina') + ' · ' + tr_('洗碗', 'Dish', 'Lavaplatos'); }
+  };
+  function v287Count_(d, cat){
+    function n(v){ return v == null ? 0 : Math.max(0, Math.round(Number(v) || 0)); }
+    if (cat === 'server') return (d.server_day == null && d.server_evening == null) ? null : n(d.server_day) + n(d.server_evening);
+    if (cat === 'manager') return (d.manager_day == null && d.manager_evening == null) ? null : n(d.manager_day) + n(d.manager_evening);
+    if (cat === 'food_runner') return count281_(d.food_runner_on_duty);
+    if (cat === 'bus') return count281_(d.bus_on_duty);
+    if (cat === 'xlb') return d.kitchen_xlb_on_duty == null ? null : n(d.kitchen_xlb_on_duty);
+    if (cat === 'noodle') return d.kitchen_noodle_on_duty == null ? null : n(d.kitchen_noodle_on_duty);
+    if (cat === 'back_kitchen') return count281_(d.back_kitchen_on);
+    if (cat.indexOf('back_') === 0) return count281_((d.back_kitchen_roles || {})[cat.slice(5)]);
+    return null;
+  }
+  function v287TapAttrs_(cat, label){
+    var a = tr_('查看上班名單', 'View who is on duty', 'Ver quién está en turno');
+    return ' data-rs287-cat="' + cat + '" aria-haspopup="dialog" aria-label="' + esc_(label + ' · ' + a) + '" title="' + esc_(a) + '"';
+  }
+  var v287Modal_ = null, v287LastFocus_ = null;
+  function v287EnsureModal_(){
+    if (v287Modal_ && document.body.contains(v287Modal_)) return v287Modal_;
+    var m = document.createElement('div');
+    m.id = 'wwd-rs287-modal';
+    m.className = 'wwd-rs287-modal';
+    m.hidden = true;
+    m.innerHTML = '<div class="wwd-rs287-backdrop" data-rs287-close="1"></div>' +
+      '<div class="wwd-rs287-sheet" role="dialog" aria-modal="true" aria-labelledby="wwd-rs287-title">' +
+        '<div class="wwd-rs287-head"><div><h2 class="wwd-rs287-title" id="wwd-rs287-title"></h2><p class="wwd-rs287-sub" id="wwd-rs287-sub"></p></div>' +
+        '<button type="button" class="wwd-rs287-close" data-rs287-close="1" aria-label="' + esc_(tr_('關閉', 'Close', 'Cerrar')) + '">×</button></div>' +
+        '<div class="wwd-rs287-list" id="wwd-rs287-list"></div>' +
+      '</div>';
+    m.addEventListener('click', function(ev){
+      var c = ev.target && ev.target.closest ? ev.target.closest('[data-rs287-close]') : null;
+      if (c) { ev.preventDefault(); v287Close_(); }
+    });
+    document.body.appendChild(m);
+    v287Modal_ = m;
+    return m;
+  }
+  function v287Close_(){
+    if (!v287Modal_ || v287Modal_.hidden) return;
+    v287Modal_.hidden = true;
+    if (v287LastFocus_ && typeof v287LastFocus_.focus === 'function') { try { v287LastFocus_.focus({preventScroll:true}); } catch (e) {} }
+    v287LastFocus_ = null;
+  }
+  function v287Open_(sid, cat){
+    var d = state.storesById[sid];
+    if (!d || !V287_CATS_[cat]) return;
+    var m = v287EnsureModal_();
+    v287LastFocus_ = document.activeElement;
+    var catName = V287_CATS_[cat]();
+    var cnt = v287Count_(d, cat);
+    var lists = d.staff_lists_v287 || null;
+    var list = lists && Array.isArray(lists[cat]) ? lists[cat] : null;
+    var hidden = d.staff_hidden_v287 ? Number(d.staff_hidden_v287[cat] || 0) : 0;
+    var cntTxt = cnt == null ? tr_('待補', 'N/A', 'Pend.') : (String(cnt) + tr_(' 人上班', ' on duty', ' en turno'));
+    m.querySelector('#wwd-rs287-title').textContent = (d.store_name || sid) + ' · ' + catName + '（' + cntTxt + '）';
+    var sub = m.querySelector('#wwd-rs287-sub');
+    sub.textContent = tr_('今日有打卡的人員（與上方人數相同）', 'Staff clocked in today (same as the count above)', 'Personal que marcó hoy (igual al conteo)');
+    var html = '';
+    if (d.staff_lists_simulated_v287 || d.simulated) {
+      html = '<div class="wwd-rs287-empty">' + esc_(tr_('模擬營業中預覽，沒有實際上班名單', 'Simulated preview: no real staff list', 'Vista simulada: sin lista real')) + '</div>';
+    } else if (d.staff_lists_available_v287 === false || !list) {
+      html = '<div class="wwd-rs287-empty">' + esc_(tr_('名單待補', 'List N/A', 'Lista pendiente')) + '</div>';
+    } else if (!list.length && !hidden) {
+      html = '<div class="wwd-rs287-empty">' + esc_(tr_('目前無人上班', 'No one on duty', 'Nadie en turno')) + '</div>';
+    } else {
+      var showShift = (cat === 'server' || cat === 'manager');
+      list.forEach(function(p){
+        var nm = String(p.name || '') || String(p.employeeId || '');
+        if (p.nickname) nm += '（' + p.nickname + '）';
+        var meta = [p.employeeId, p.title].filter(function(x){ return !!x; }).join(' · ');
+        var times = '';
+        if (p.inTime) times += '<span>' + esc_(p.inTime + tr_(' 上班', ' in', ' entrada')) + '</span>';
+        if (p.outTime) times += '<span>' + esc_(p.outTime + tr_(' 下班', ' out', ' salida')) + '</span>';
+        var st = p.status === 'out' ? tr_('已下班', 'Clocked out', 'Salió') : tr_('上班中', 'On shift', 'En turno');
+        times += '<span class="wwd-rs287-badge ' + (p.status === 'out' ? 'is-out' : 'is-on') + '">' + esc_(st) + '</span>';
+        if (showShift && p.shift === 'evening') times += '<span class="wwd-rs287-shift">' + esc_(tr_('晚班', 'Evening', 'Tarde')) + '</span>';
+        else if (showShift && p.shift === 'day') times += '<span class="wwd-rs287-shift">' + esc_(tr_('早班', 'Day', 'Día')) + '</span>';
+        html += '<div class="wwd-rs287-person" data-rs287-emp="' + esc_(p.employeeId || '') + '">' +
+          '<div class="wwd-rs287-pname">' + esc_(nm) + '</div>' +
+          (meta ? '<div class="wwd-rs287-pmeta">' + esc_(meta) + '</div>' : '') +
+          '<div class="wwd-rs287-ptime">' + times + '</div></div>';
+      });
+      if (hidden > 0) html += '<div class="wwd-rs287-note">' + esc_(tr_('另有 ' + hidden + ' 位經理層員工僅老闆可見', hidden + ' manager-level staff visible to owner only', hidden + ' gerentes solo visibles para el dueño')) + '</div>';
+      if (!list.length && hidden > 0) html = '<div class="wwd-rs287-empty">' + esc_(tr_('經理層員工僅老闆可見', 'Manager-level staff visible to owner only', 'Gerentes solo visibles para el dueño')) + '</div>' + html;
+    }
+    m.querySelector('#wwd-rs287-list').innerHTML = html;
+    m.setAttribute('data-rs287-store', sid);
+    m.setAttribute('data-rs287-open-cat', cat);
+    m.hidden = false;
+    var cb = m.querySelector('.wwd-rs287-close');
+    if (cb) { try { cb.focus({preventScroll:true}); } catch (e) {} }
+  }
+  document.addEventListener('keydown', function(ev){
+    if ((ev.key === 'Escape' || ev.key === 'Esc') && v287Modal_ && !v287Modal_.hidden) { ev.preventDefault(); v287Close_(); }
+  });
+  // ===== end v287 =====
+
   function backRoles281_(roles) {
     roles = roles || {};
     var defs = [
@@ -45204,7 +45351,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
       ['dish', tr_('洗碗', 'Dish', 'Lavaplatos')]
     ];
     return defs.map(function (x) {
-      return '<span class="wwd-rs281-role" data-rs281-role="' + x[0] + '">' + esc_(x[1]) + ' <b>' + esc_(String(count281_(roles[x[0]]))) + '</b></span>';
+      return '<button type="button" class="wwd-rs281-role wwd-rs287-tap" data-rs281-role="' + x[0] + '"' + v287TapAttrs_('back_' + x[0], tr_('後廚區', 'Back Kitchen', 'Cocina') + ' ' + x[1]) + '>' + esc_(x[1]) + ' <b>' + esc_(String(count281_(roles[x[0]]))) + '</b></button>';
     }).join(' <span class="wwd-rs281-sep">/</span> ');
   }
 
@@ -45233,7 +45380,11 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
         back_kitchen_on: t.back_kitchen_on == null ? 0 : t.back_kitchen_on,
         back_kitchen_roles: t.back_kitchen_roles || {},
         back_kitchen_schedule_available: !!t.back_kitchen_schedule_available,
-        back_kitchen_absent: Array.isArray(t.back_kitchen_absent) ? t.back_kitchen_absent.slice() : []
+        back_kitchen_absent: Array.isArray(t.back_kitchen_absent) ? t.back_kitchen_absent.slice() : [],
+        staff_lists_v287: (t.staff_lists_v287 && typeof t.staff_lists_v287 === 'object') ? t.staff_lists_v287 : null,
+        staff_hidden_v287: (t.staff_hidden_v287 && typeof t.staff_hidden_v287 === 'object') ? t.staff_hidden_v287 : null,
+        staff_lists_available_v287: t.staff_lists_available_v287 !== false,
+        staff_lists_simulated_v287: !!t.staff_lists_simulated_v287
       };
     }
     var o = s && s.live_ops ? s.live_ops : null;
@@ -45261,7 +45412,11 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
       back_kitchen_on: 0,
       back_kitchen_roles: {},
       back_kitchen_schedule_available: false,
-      back_kitchen_absent: []
+      back_kitchen_absent: [],
+      staff_lists_v287: null,
+      staff_hidden_v287: null,
+      staff_lists_available_v287: false,
+      staff_lists_simulated_v287: false
     };
   }
 
@@ -45284,15 +45439,15 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
           '</div>' +
         '</div>' +
         '<div class="wwd-rs271-foh">' +
-          '<div class="wwd-rs271-foh-item">' +
+          '<button type="button" class="wwd-rs271-foh-item wwd-rs287-tap"' + v287TapAttrs_('server', 'Server') + '>' +
             '<span class="wwd-rs271-foh-lbl">Server</span>' +
             '<span class="wwd-rs271-foh-val" data-rs271-field="server">' + fmtPlusHtml_(d.server_day, d.server_evening) + '</span>' +
-          '</div>' +
+          '</button>' +
           '<span class="wwd-rs271-foh-div" aria-hidden="true"></span>' +
-          '<div class="wwd-rs271-foh-item">' +
+          '<button type="button" class="wwd-rs271-foh-item wwd-rs287-tap"' + v287TapAttrs_('manager', 'Manager') + '>' +
             '<span class="wwd-rs271-foh-lbl">Manager</span>' +
             '<span class="wwd-rs271-foh-val" data-rs271-field="manager">' + fmtPlusHtml_(d.manager_day, d.manager_evening) + '</span>' +
-          '</div>' +
+          '</button>' +
         '</div>' +
         '<div class="wwd-rs271-rows">' +
           '<div class="wwd-rs271-mrow is-total">' +
@@ -45332,27 +45487,27 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
           '</div>' +
         '</div>' +
         '<div class="wwd-rs271-kitchen wwd-rs281-support" data-rs281-row="support">' +
-          '<div class="wwd-rs271-kbox">' +
+          '<button type="button" class="wwd-rs271-kbox wwd-rs287-tap"' + v287TapAttrs_('food_runner', 'Food Runner') + '>' +
             '<span class="wwd-rs271-klbl">Food Runner</span>' +
             '<span class="wwd-rs271-kval" data-rs271-field="food-runner">' + esc_(String(count281_(d.food_runner_on_duty)) + tr_(' 人上班', ' on duty', ' en turno')) + '</span>' +
-          '</div>' +
-          '<div class="wwd-rs271-kbox">' +
+          '</button>' +
+          '<button type="button" class="wwd-rs271-kbox wwd-rs287-tap"' + v287TapAttrs_('bus', 'Busboy / Busgirl') + '>' +
             '<span class="wwd-rs271-klbl">Busboy / Busgirl</span>' +
             '<span class="wwd-rs271-kval" data-rs271-field="bus">' + esc_(String(count281_(d.bus_on_duty)) + tr_(' 人上班', ' on duty', ' en turno')) + '</span>' +
-          '</div>' +
+          '</button>' +
         '</div>' +
         '<div class="wwd-rs271-kitchen" data-rs281-row="kitchen">' +
-          '<div class="wwd-rs271-kbox">' +
+          '<button type="button" class="wwd-rs271-kbox wwd-rs287-tap"' + v287TapAttrs_('xlb', tr_('小籠包廚房', 'XLB Kitchen', 'Cocina XLB')) + '>' +
             '<span class="wwd-rs271-klbl">' + esc_(tr_('小籠包廚房', 'XLB Kitchen', 'Cocina XLB')) + '</span>' +
             '<span class="wwd-rs271-kval" data-rs271-field="kitchen-xlb">' + (d.kitchen_xlb_on_duty == null ? esc_(tr_('待補', 'N/A', 'Pend.')) : esc_(String(d.kitchen_xlb_on_duty) + tr_(' 人上班', ' on duty', ' en turno'))) + '</span>' +
-          '</div>' +
-          '<div class="wwd-rs271-kbox">' +
+          '</button>' +
+          '<button type="button" class="wwd-rs271-kbox wwd-rs287-tap"' + v287TapAttrs_('noodle', tr_('麵點', 'Noodle', 'Fideos')) + '>' +
             '<span class="wwd-rs271-klbl">' + esc_(tr_('麵點', 'Noodle', 'Fideos')) + '</span>' +
             '<span class="wwd-rs271-kval" data-rs271-field="kitchen-noodle">' + (d.kitchen_noodle_on_duty == null ? esc_(tr_('待補', 'N/A', 'Pend.')) : esc_(String(d.kitchen_noodle_on_duty) + tr_(' 人上班', ' on duty', ' en turno'))) + '</span>' +
-          '</div>' +
+          '</button>' +
         '</div>' +
         '<div class="wwd-rs271-kbox wwd-rs281-back">' +
-          '<span class="wwd-rs271-klbl">' + esc_(tr_('後廚區', 'Back Kitchen', 'Cocina')) + '</span>' +
+          '<span class="wwd-rs271-klbl wwd-rs287-backlbl" role="button" tabindex="0"' + v287TapAttrs_('back_kitchen', tr_('後廚區', 'Back Kitchen', 'Cocina')) + '>' + esc_(tr_('後廚區', 'Back Kitchen', 'Cocina')) + '</span>' +
           '<span class="wwd-rs271-kval" data-rs271-field="kitchen-back" data-total="' + esc_(String(count281_(d.back_kitchen_on))) + '">' + backRoles281_(d.back_kitchen_roles) + '</span>' +
         '</div>' +
       '</article>'
@@ -46035,7 +46190,20 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     var body = document.getElementById('wwd-rs259-body');
     if (body && !body.dataset.wwdBound271) {
       body.dataset.wwdBound271 = '1';
+      body.addEventListener('keydown', function(ev){
+        if (ev.key !== 'Enter' && ev.key !== ' ' && ev.key !== 'Spacebar') return;
+        var tap287 = ev.target && ev.target.closest ? ev.target.closest('[data-rs287-cat][role="button"]') : null;
+        if (!tap287) return;
+        var card287 = tap287.closest('[data-rs271-store]');
+        if (card287) { ev.preventDefault(); v287Open_(card287.getAttribute('data-rs271-store'), tap287.getAttribute('data-rs287-cat')); }
+      });
       body.addEventListener('click', function(ev){
+        var tap287 = ev.target && ev.target.closest ? ev.target.closest('[data-rs287-cat]') : null;
+        if (tap287 && body.contains(tap287)) {
+          var card287 = tap287.closest('[data-rs271-store]');
+          if (card287) { ev.preventDefault(); v287Open_(card287.getAttribute('data-rs271-store'), tap287.getAttribute('data-rs287-cat')); }
+          return;
+        }
         var btn = ev.target && ev.target.closest ? ev.target.closest('[data-rs271-refresh]') : null;
         if (!btn) return;
         ev.preventDefault();
