@@ -2708,7 +2708,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v294 · 2026-12-31 12:28 CST</p>
+<p id="wwd-app-version">版本 v295 · 2026-12-31 16:27 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2758,7 +2758,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v294 · 2026-12-31 12:28 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v295 · 2026-12-31 16:27 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -45045,6 +45045,76 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
 .wwd-rs288-kv-val{font-size:13px;font-weight:600;color:#0f172a;font-variant-numeric:tabular-nums}
 .wwd-rs288-status-badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#dbeafe;color:#1e40af}
 
+/* ===== v295：今日總覽訂單明細 ===== */
+#wwd-rs288-open-modal [data-v295-order],#wwd-rs288-closed-modal [data-v295-order]{cursor:pointer!important;-webkit-tap-highlight-color:rgba(31,78,121,.12);touch-action:manipulation}
+#wwd-rs288-open-modal [data-v295-order]:active,#wwd-rs288-closed-modal [data-v295-order]:active{background:#e8f0f8}
+#wwd-rs288-open-modal [data-v295-order]:focus-visible,#wwd-rs288-closed-modal [data-v295-order]:focus-visible{outline:2px solid #1f4e79;outline-offset:-2px}
+.wwd-v295-list-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.wwd-v295-list-right .wwd-v295-hint{border-left:1px solid #e2e8f0;padding-left:8px}
+.wwd-v295-hint{display:inline-flex;align-items:center;gap:2px;color:#416582;font-size:11px;font-weight:600;white-space:nowrap;line-height:1.3}
+.wwd-v295-chevron{font-size:20px;line-height:16px;font-weight:400}
+#wwd-rs288-closed-modal .wwd-rs288-result-hdr .wwd-v295-list-right{gap:6px}
+#wwd-v295-detail-modal{position:fixed;inset:0;z-index:2147483001;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;color:#0f172a;text-align:left;font-family:inherit}
+#wwd-v295-detail-modal[hidden]{display:none!important}
+#wwd-v295-detail-modal *,#wwd-v295-detail-modal *::before,#wwd-v295-detail-modal *::after{box-sizing:border-box}
+#wwd-v295-detail-modal .wwd-v295-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.48)}
+#wwd-v295-detail-modal .wwd-v295-sheet{position:relative;display:flex;flex-direction:column;width:100%;max-width:480px;max-height:90vh;overflow:hidden;background:#f1f5f9;border-radius:16px;box-shadow:0 16px 48px rgba(15,23,42,.3)}
+#wwd-v295-detail-modal .wwd-v295-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:0 0 auto;padding:10px 12px;background:#fff;border-bottom:1px solid #e2e8f0}
+#wwd-v295-detail-modal button.wwd-v295-back{flex:0 0 auto;width:auto;min-width:0;height:auto;min-height:36px;margin:0;padding:5px 8px;border:1px solid #dbe3ed;border-radius:9px;background:#f8fafc;color:#1f4e79;font:inherit;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap;cursor:pointer}
+#wwd-v295-detail-modal h2{flex:1;min-width:0;margin:0;font-size:17px;font-weight:800;line-height:1.25;color:#0f172a;text-align:center;overflow-wrap:anywhere}
+#wwd-v295-detail-modal .wwd-v295-status{flex:0 0 auto;max-width:42%;padding:4px 8px;border-radius:999px;font-size:11px;line-height:1.35;font-weight:750;overflow-wrap:anywhere}
+#wwd-v295-detail-modal .wwd-v295-status[hidden]{display:none}
+#wwd-v295-detail-modal .wwd-v295-status-open{background:#fef3c7;color:#92400e}
+#wwd-v295-detail-modal .wwd-v295-status-closed{background:#dcfce7;color:#166534}
+#wwd-v295-detail-modal .wwd-v295-status-void{background:#fee2e2;color:#b91c1c}
+#wwd-v295-detail-modal #wwd-v295-body{min-height:0;flex:1;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:10px 12px calc(14px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:auto}
+#wwd-v295-detail-modal .wwd-v295-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 8px;padding:10px 12px;margin-bottom:10px;background:#fff;border:1px solid #e2e8f0;border-radius:12px}
+#wwd-v295-detail-modal .wwd-v295-meta-item{min-width:0}
+#wwd-v295-detail-modal .wwd-v295-meta-item>span{display:block;font-size:10.5px;color:#64748b;line-height:1.3;margin-bottom:1px}
+#wwd-v295-detail-modal .wwd-v295-meta-item>strong{display:block;font-size:12.5px;font-weight:700;line-height:1.35;color:#0f172a;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#wwd-v295-detail-modal .wwd-v295-meta-item:nth-child(1),#wwd-v295-detail-modal .wwd-v295-meta-item:nth-child(2){grid-column:span 2}
+#wwd-v295-detail-modal .wwd-v295-meta-item:nth-child(n+5){grid-column:span 2}
+#wwd-v295-detail-modal .wwd-v295-meta-item:nth-child(3){ }
+#wwd-v295-detail-modal .wwd-v295-receipt{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:0 12px;overflow:hidden}
+#wwd-v295-detail-modal .wwd-v295-section{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0 8px;border-bottom:1px solid #e2e8f0;color:#0f172a;font-size:13px}
+#wwd-v295-detail-modal .wwd-v295-section>span{font-size:11px;color:#64748b;font-variant-numeric:tabular-nums}
+#wwd-v295-detail-modal .wwd-v295-item{padding:7px 0;border-bottom:1px solid #f1f5f9;overflow-wrap:anywhere}
+#wwd-v295-detail-modal .wwd-v295-item:last-child{border-bottom:0}
+#wwd-v295-detail-modal .wwd-v295-item-main{display:flex;align-items:flex-start;gap:7px;font-size:13.5px;line-height:1.4}
+#wwd-v295-detail-modal .wwd-v295-item-name{flex:1;min-width:0;font-weight:600;color:#1e293b;overflow-wrap:anywhere}
+#wwd-v295-detail-modal .wwd-v295-chip{display:inline-block;margin-right:5px;padding:0 4px;border-radius:4px;background:#eaf0f6;color:#365b7b;font-size:10.5px;line-height:17px;font-weight:700;vertical-align:1px}
+#wwd-v295-detail-modal .wwd-v295-qty{flex:0 0 auto;min-width:25px;text-align:right;color:#64748b;font-size:12px;line-height:19px;font-variant-numeric:tabular-nums}
+#wwd-v295-detail-modal .wwd-v295-qty small{display:block;font-size:10.5px;color:#64748b}
+#wwd-v295-detail-modal .wwd-v295-amount{flex:0 0 58px;text-align:right;font-weight:650;color:#0f172a;font-variant-numeric:tabular-nums;white-space:nowrap}
+#wwd-v295-detail-modal .wwd-v295-pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+#wwd-v295-detail-modal .wwd-v295-pill{display:inline-block;max-width:100%;padding:1px 6px;border-radius:5px;background:#f1f5f9;color:#475569;font-size:11px;line-height:16px;overflow-wrap:anywhere}
+#wwd-v295-detail-modal .wwd-v295-combos,#wwd-v295-detail-modal .wwd-v295-note{margin-top:3px;padding-left:3px;color:#475569;font-size:12px;line-height:1.45}
+#wwd-v295-detail-modal .wwd-v295-voidrow{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px;margin-top:4px;color:#b91c1c;font-size:12px;line-height:1.4}
+#wwd-v295-detail-modal .wwd-v295-void{display:inline-block;padding:1px 6px;border-radius:5px;background:#fee2e2;color:#b91c1c;font-weight:700;font-size:11px}
+#wwd-v295-detail-modal .wwd-v295-totals{border-top:1px dashed #cbd5e1;padding:8px 0 0;font-variant-numeric:tabular-nums}
+#wwd-v295-detail-modal .wwd-v295-total-line{display:flex;justify-content:space-between;gap:12px;padding:2px 0;font-size:12.5px;line-height:1.4;color:#475569}
+#wwd-v295-detail-modal .wwd-v295-grand{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:7px;padding:10px 0 11px;border-top:1px solid #cbd5e1;color:#0f172a;font-size:16px;font-weight:800}
+#wwd-v295-detail-modal .wwd-v295-grand strong{font-size:22px;line-height:1.15;color:#1f4e79;font-weight:800;text-align:right}
+#wwd-v295-detail-modal .wwd-v295-loading,#wwd-v295-detail-modal .wwd-v295-empty,#wwd-v295-detail-modal .wwd-v295-error{padding:28px 12px;text-align:center;color:#64748b;font-size:13px;line-height:1.6}
+#wwd-v295-detail-modal .wwd-v295-loading{display:flex;align-items:center;justify-content:center;gap:10px;min-height:180px}
+#wwd-v295-detail-modal .wwd-v295-spinner{width:18px;height:18px;border:2px solid #cbd5e1;border-top-color:#1f4e79;border-radius:50%;animation:wwdV295Spin .8s linear infinite}
+#wwd-v295-detail-modal .wwd-v295-error{background:#fff;border-radius:12px;color:#b91c1c}
+#wwd-v295-detail-modal .wwd-v295-error button{width:auto;margin:8px auto 0;padding:8px 18px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#1f4e79;cursor:pointer}
+@keyframes wwdV295Spin{to{transform:rotate(360deg)}}
+@media(max-width:480px){
+ #wwd-v295-detail-modal{align-items:flex-end;padding:12px 0 0}
+ #wwd-v295-detail-modal .wwd-v295-sheet{max-width:none;max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);border-radius:16px 16px 0 0}
+ #wwd-rs288-open-modal .wwd-rs288-order-row{gap:7px;padding:10px 10px}
+ #wwd-rs288-open-modal .wwd-v295-list-right{display:flex;flex-direction:row;align-items:center;gap:6px}
+ #wwd-rs288-open-modal .wwd-v295-list-right .wwd-v295-hint{padding-left:6px}
+}
+@media(prefers-reduced-motion:reduce){#wwd-v295-detail-modal .wwd-v295-spinner{animation:none}}
+/* v295：已結帳單查詢置於畫面中上方，避免 iPhone 鍵盤遮住輸入框 */
+#wwd-rs288-closed-modal.wwd-rs287-modal{align-items:flex-start;justify-content:center;padding:max(15vh,72px,calc(env(safe-area-inset-top,0px) + 12px)) 16px 16px}
+#wwd-rs288-closed-modal .wwd-rs287-sheet{width:100%;min-height:0;flex:0 1 auto;max-width:380px;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);max-height:min(calc(100dvh - 110px),calc(100dvh - 15vh - 16px),calc(100dvh - 88px));border-radius:18px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding-bottom:0}
+#wwd-rs288-closed-modal .wwd-rs287-head,#wwd-rs288-closed-modal .wwd-rs288-search-bar{flex:0 0 auto}
+#wwd-rs288-closed-modal .wwd-rs287-list{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-top:12px}
+#wwd-rs288-closed-modal .wwd-rs288-search-input{font-size:16px}
 /* ===== end v287 ===== */
 
 #wwd-snapshot-screen .wwd-rs281-sep{color:#64748b;font-weight:600}
@@ -45740,6 +45810,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
   var v288OpenModal_ = null, v288ClosedModal_ = null, v288LastFocus_ = null, v288ClosedStore_ = '';
 
   function v288CloseAll_(){
+    v295Reset_();
     var closedAny = false;
     if (v288OpenModal_ && !v288OpenModal_.hidden) { v288OpenModal_.hidden = true; closedAny = true; }
     if (v288ClosedModal_ && !v288ClosedModal_.hidden) { v288ClosedModal_.hidden = true; closedAny = true; }
@@ -45769,6 +45840,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
       if (c) { ev.preventDefault(); v288CloseAll_(); }
     });
     document.body.appendChild(m);
+    v295Bind_(m);
     v288OpenModal_ = m;
     return m;
   }
@@ -45796,6 +45868,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
       if (missingDetail) {
         html += '<div class="wwd-rs288-banner">' + esc_(tr_('目前後端尚未回傳 Server 與總價錢欄位（待 Mac Air server.py 更新後自動顯示）。', 'Server and total price will appear once Mac Air server.py is updated.', 'Server y total aparecerán tras actualizar el servidor.')) + '</div>';
       }
+      var ctx295 = v295Context_();
       items.forEach(function(it){
         var ordNo = it.order_number ? ('#' + it.order_number) : tr_('待補', 'N/A', 'Pend.');
         var srv = it.server_name ? String(it.server_name) : tr_('待補', 'N/A', 'Pend.');
@@ -45804,7 +45877,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
         if (it.num_guests != null) extra.push(String(it.num_guests) + tr_(' 人', ' guests', ' pers.'));
         var metaTxt = 'Server：' + srv + (extra.length ? (' · ' + extra.join(' · ')) : '');
         html +=
-          '<div class="wwd-rs288-order-row" data-rs288-ordno="' + esc_(it.order_number || '') + '">' +
+          '<div class="wwd-rs288-order-row" data-rs288-ordno="' + esc_(it.order_number || '') + '"' + v295Attrs_(it, sid, ctx295, 'open') + '>' +
             '<div class="wwd-rs288-order-left">' +
               '<div class="wwd-rs288-order-top">' +
                 '<span class="wwd-rs288-ordno">' + esc_(ordNo) + '</span>' +
@@ -45813,7 +45886,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
               '</div>' +
               '<div class="wwd-rs288-ordmeta">' + esc_(metaTxt) + '</div>' +
             '</div>' +
-            '<div class="wwd-rs288-ordprice">' + esc_(v288FmtMoney_(it.total)) + '</div>' +
+            '<div class="wwd-v295-list-right"><div class="wwd-rs288-ordprice">' + esc_(v288FmtMoney_(it.total)) + '</div>' + (it.order_number ? v295Hint_() : '') + '</div>' +
           '</div>';
       });
     }
@@ -45855,6 +45928,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
       });
     }
     document.body.appendChild(m);
+    v295Bind_(m);
     v288ClosedModal_ = m;
     return m;
   }
@@ -45918,7 +45992,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
       if (!list.length) {
         var nfHtml = '<div class="wwd-rs287-empty">' + esc_(tr_('查無此單號', 'Order not found', 'Orden no encontrada')) + '（#' + esc_(cleaned) + '）</div>';
         if (res.open_match && res.open_match.order_number) {
-          nfHtml += '<div class="wwd-rs288-banner">' + esc_(tr_('提示：單號 #' + res.open_match.order_number + ' 目前仍為「開啟中」訂單（Server：' + (res.open_match.server_name || '待補') + '，總價錢：' + v288FmtMoney_(res.open_match.total) + '）。', 'Note: Order #' + res.open_match.order_number + ' is currently still OPEN.', 'Nota: La orden #' + res.open_match.order_number + ' sigue abierta.')) + '</div>';
+          nfHtml += '<div class="wwd-rs288-banner"' + v295Attrs_(res.open_match, sid, {date:res.date || dStr, env:res.env || opts.env}, 'open') + '>' + esc_(tr_('提示：單號 #' + res.open_match.order_number + ' 目前仍為「開啟中」訂單（Server：' + (res.open_match.server_name || '待補') + '，總價錢：' + v288FmtMoney_(res.open_match.total) + '）。', 'Note: Order #' + res.open_match.order_number + ' is currently still OPEN.', 'Nota: La orden #' + res.open_match.order_number + ' sigue abierta.')) + '</div>';
         }
         resEl.innerHTML = nfHtml;
         return;
@@ -45929,10 +46003,10 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
         var stLbl = o.status ? String(o.status) : tr_('已結帳', 'Closed', 'Cerrada');
         var tblType = [o.table_name ? (tr_('桌號 ', 'Table ', 'Mesa ') + o.table_name) : '', o.order_type || ''].filter(Boolean).join(' · ');
         html +=
-          '<div class="wwd-rs288-result-card" data-rs288-closed-ordno="' + esc_(o.order_number || '') + '">' +
+          '<div class="wwd-rs288-result-card" data-rs288-closed-ordno="' + esc_(o.order_number || '') + '"' + v295Attrs_(o, sid, {date:res.date || dStr, env:res.env || opts.env}, 'closed') + '>' +
             '<div class="wwd-rs288-result-hdr">' +
               '<div><span class="wwd-rs288-ordno">' + esc_(ordNo) + '</span> <span class="wwd-rs288-status-badge">' + esc_(stLbl) + '</span></div>' +
-              '<div class="wwd-rs288-ordprice">' + esc_(v288FmtMoney_(o.total)) + '</div>' +
+              '<div class="wwd-v295-list-right"><div class="wwd-rs288-ordprice">' + esc_(v288FmtMoney_(o.total)) + '</div>' + (o.order_number ? v295Hint_() : '') + '</div>' +
             '</div>' +
             '<div class="wwd-rs288-result-grid">' +
               '<div><span class="wwd-rs288-kv-lbl">Server</span><span class="wwd-rs288-kv-val">' + esc_(o.server_name || tr_('待補', 'N/A', 'Pend.')) + '</span></div>' +
@@ -45973,6 +46047,308 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
       v288CloseAll_();
     }
   });
+  // ===== v295：今日總覽收據式訂單明細 =====
+  var v295Modal_ = null, v295Seq_ = 0, v295Origin_ = null, v295Scroll_ = [], v295Payload_ = null;
+
+  function v295Context_(){
+    var dateInput = document.getElementById('wwd-rs259-date');
+    return { date: state.date || (dateInput && dateInput.value) || '', env: state.envMode || 'prod' };
+  }
+  function v295Attrs_(o, sid, ctx, source){
+    var c = ctx || v295Context_();
+    var d = state.storesById[sid] || {};
+    var store = String(sid || '');
+    var candidates = [sid, d.store_code, d.store_name];
+    for (var i = 0; i < candidates.length; i++) {
+      var sl = String(candidates[i] || '').toLowerCase();
+      if (sl === 'plano' || sl === 'plano_1505' || sl.indexOf('plano') >= 0) { store = 'plano_1505'; break; }
+      if (sl === 'lewisville' || sl === 'lewisville_2505' || sl.indexOf('lewisville') >= 0) { store = 'lewisville_2505'; break; }
+    }
+    var no = o && o.order_number != null ? String(o.order_number) : '';
+    if (!no) return '';
+    return ' role="button" tabindex="0" data-v295-order="' + esc_(no) + '"' +
+      ' data-v295-store="' + esc_(store) + '" data-v295-date="' + esc_(c.date) + '"' +
+      ' data-v295-env="' + esc_(c.env) + '" data-v295-source="' + esc_(source) + '"' +
+      (o.local_order_id != null && o.local_order_id !== '' ? ' data-v295-local="' + esc_(o.local_order_id) + '"' : '') +
+      ' aria-haspopup="dialog" aria-label="' + esc_(tr_('查看訂單 #' + no + ' 明細', 'View order #' + no + ' details', 'Ver detalles de la orden #' + no)) + '"';
+  }
+  function v295Hint_(){
+    return '<span class="wwd-v295-hint">' + esc_(tr_('看明細', 'Details', 'Detalles')) + '<span class="wwd-v295-chevron" aria-hidden="true">›</span></span>';
+  }
+  function v295Num_(v){
+    if (v == null || v === '') return null;
+    var n = Number(v);
+    return isFinite(n) ? n : null;
+  }
+  function v295Money_(v){
+    var n = v295Num_(v);
+    if (n == null) return '待補';
+    var a = Math.abs(n).toFixed(2).split('.');
+    return (n < 0 ? '-' : '') + '$' + a[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + a[1];
+  }
+  function v295Time_(v){
+    if (!v) return '待補';
+    var s = String(v);
+    var m = s.match(/(?:\d{4}-\d{2}-\d{2}[T ])(\d{2}:\d{2}(?::\d{2})?)/);
+    if (m) return m[1] + ' CST';
+    if (/^\d{2}:\d{2}/.test(s)) return s.slice(0, 8) + ' CST';
+    return s;
+  }
+  function v295Type_(v){
+    var s = String(v || '').trim();
+    if (!s) return '待補';
+    var k = s.toUpperCase().replace(/[\s-]+/g, '_');
+    var map = {
+      DINE_IN:'內用', DINEIN:'內用', TO_GO:'外帶', TOGO:'外帶', TAKE_OUT:'外帶', TAKEOUT:'外帶',
+      TAKE_AWAY:'外帶', TAKEAWAY:'外帶', PICKUP:'外帶', PICK_UP:'外帶', DELIVERY:'外送', BAR:'吧台'
+    };
+    if (map[k]) return map[k] + (s === map[k] ? '' : ' ' + s);
+    return s;
+  }
+  function v295Status_(o){
+    var st = String(o.status || '').trim();
+    var up = st.toUpperCase();
+    var el = v295Modal_.querySelector('#wwd-v295-status');
+    el.hidden = false;
+    var cls = 'closed', label = '已結';
+    if (up.indexOf('VOID') >= 0 || up.indexOf('CANCEL') >= 0) {
+      cls = 'void'; label = up.indexOf('VOID') >= 0 ? '作廢' : '已取消';
+    } else if (o.is_currently_open === true) {
+      cls = 'open'; label = '未結';
+    }
+    el.className = 'wwd-v295-status wwd-v295-status-' + cls;
+    el.textContent = label + (st ? ' ' + st : '');
+  }
+  function v295ExtraLines_(it){
+    var h = '';
+    var pills = [];
+    if (it.size) pills.push('<span class="wwd-v295-pill">份量：' + esc_(it.size) + '</span>');
+    (Array.isArray(it.modifiers) ? it.modifiers : []).forEach(function(m){
+      var obj = m && typeof m === 'object' ? m : { name: m };
+      var name = obj.name || obj.displayText || obj.optionName || '';
+      if (!name) return;
+      var txt = '+ ' + String(name);
+      if (v295Num_(obj.quantity) > 1) txt += ' ×' + obj.quantity;
+      if (v295Num_(obj.price) > 0) txt += ' (+' + v295Money_(obj.price) + ')';
+      pills.push('<span class="wwd-v295-pill">' + esc_(txt) + '</span>');
+    });
+    if (pills.length) h += '<div class="wwd-v295-pills">' + pills.join('') + '</div>';
+    if (Array.isArray(it.combo_items) && it.combo_items.length) {
+      h += '<div class="wwd-v295-combos">';
+      it.combo_items.forEach(function(c){
+        var obj = c && typeof c === 'object' ? c : { name:c, quantity:1 };
+        var txt = '↳ ' + (obj.item_number ? obj.item_number + ' ' : '') + String(obj.name || '待補');
+        if (obj.quantity != null) txt += ' ×' + obj.quantity;
+        if (v295Num_(obj.price) > 0) txt += ' (+' + v295Money_(obj.price) + ')';
+        var mods = (Array.isArray(obj.modifiers) ? obj.modifiers : []).map(function(m){
+          if (!m || typeof m !== 'object') return String(m || '');
+          return String(m.name || '') + (v295Num_(m.price) > 0 ? ' (+' + v295Money_(m.price) + ')' : '');
+        }).filter(Boolean);
+        if (mods.length) txt += ' · ' + mods.join('、');
+        if (obj.notes) txt += ' · 備註：' + obj.notes;
+        if (v295Num_(obj.qty_void) > 0) txt += ' · 作廢 ' + obj.qty_void;
+        h += '<div>' + esc_(txt) + '</div>';
+      });
+      h += '</div>';
+    }
+    if (it.notes) h += '<div class="wwd-v295-note">備註：' + esc_(it.notes) + '</div>';
+    if (v295Num_(it.qty_void) > 0) {
+      h += '<div class="wwd-v295-voidrow"><span class="wwd-v295-void">作廢 ' + esc_(it.qty_void) + '</span>' +
+        (it.void_reason ? '<span>' + esc_(it.void_reason) + '</span>' : '') + '</div>';
+    }
+    return h;
+  }
+  function v295Render_(o){
+    v295Status_(o);
+    var store = o.store_code === 'plano_1505' ? 'Plano 1505' : (o.store_code === 'lewisville_2505' ? 'Lewisville 2505' : (o.store || '待補'));
+    function meta(label, value, full){
+      var val = value == null || value === '' ? '待補' : String(value);
+      return '<div class="wwd-v295-meta-item"><span>' + esc_(label) + '</span><strong' +
+        (full ? ' title="' + esc_(full) + '"' : '') + '>' + esc_(val) + '</strong></div>';
+    }
+    var h = '<div class="wwd-v295-meta">' +
+      meta('分店', store) + meta('類型', v295Type_(o.order_type)) +
+      meta('桌號', o.table_name) + meta('人數', o.num_guests != null ? String(o.num_guests) + ' 位' : '') +
+      meta('服務生', o.server_name);
+    if (o.last_updated_by && String(o.last_updated_by).trim() !== String(o.server_name || '').trim()) {
+      h += meta('最後更新', o.last_updated_by);
+    }
+    h += meta('下單時間', v295Time_(o.order_time_ct), o.order_time_ct) +
+      meta('同步時間', v295Time_(o.last_seen_at_ct), o.last_seen_at_ct) + '</div>';
+
+    var items = Array.isArray(o.items) ? o.items : [];
+    h += '<div class="wwd-v295-receipt"><div class="wwd-v295-section"><strong>點餐明細 · 共 ' + items.length + ' 項</strong>' +
+      '<span>' + esc_(o.business_date || '') + '</span></div>';
+    if (!items.length) {
+      h += '<div class="wwd-v295-empty">此筆訂單尚未同步品項明細</div>';
+    } else {
+      h += '<div class="wwd-v295-items">';
+      items.forEach(function(it){
+        it = it || {};
+        var q = v295Num_(it.quantity), unit = v295Num_(it.unit_price), amount = v295Num_(it.amount);
+        var showUnit = unit != null && (q > 1 || (amount != null && Math.abs(amount - unit) > 0.001));
+        h += '<div class="wwd-v295-item"><div class="wwd-v295-item-main"><div class="wwd-v295-item-name">' +
+          (it.item_number ? '<span class="wwd-v295-chip">' + esc_(it.item_number) + '</span>' : '') +
+          '<span>' + esc_(it.name || '待補') + '</span></div>' +
+          '<div class="wwd-v295-qty">×' + esc_(q == null ? '待補' : q) +
+          (showUnit ? '<small>' + esc_(v295Money_(unit)) + '</small>' : '') + '</div>' +
+          '<div class="wwd-v295-amount">' + esc_(v295Money_(amount)) + '</div></div>' +
+          v295ExtraLines_(it) + '</div>';
+      });
+      h += '</div>';
+    }
+
+    function sum(keys){
+      var total = 0;
+      keys.forEach(function(k){ var n = v295Num_(o[k]); if (n != null) total += n; });
+      return Math.round(total * 100) / 100;
+    }
+    function line(label, value, key){
+      return '<div class="wwd-v295-total-line" data-v295-total="' + key + '"><span>' + esc_(label) + '</span><span>' + esc_(value) + '</span></div>';
+    }
+    var discount = sum(['item_discount','order_discount']);
+    var charge = sum(['item_charge','order_charge','extra_amount']);
+    var tips = v295Num_(o.tips);
+    h += '<div class="wwd-v295-totals">' + line('小計', v295Money_(o.subtotal), 'subtotal');
+    if (discount !== 0) h += line('折扣', discount > 0 ? '-' + v295Money_(discount) : v295Money_(discount), 'discount');
+    if (charge !== 0) h += line('加收', v295Money_(charge), 'charge');
+    h += line('稅金', v295Money_(o.tax), 'tax');
+    if (tips != null && tips !== 0) h += line('小費', v295Money_(tips), 'tips');
+    h += '<div class="wwd-v295-grand"><span>總計</span><strong>' + esc_(v295Money_(o.total)) + '</strong></div></div></div>';
+    v295Modal_.querySelector('#wwd-v295-body').innerHTML = h;
+  }
+
+  function v295Reset_(){
+    v295Seq_++;
+    if (v295Modal_) v295Modal_.hidden = true;
+    if (v295Origin_ && v295Origin_.parent) {
+      v295Origin_.parent.removeAttribute('aria-hidden');
+      v295Origin_.parent.removeAttribute('inert');
+    }
+    v295Origin_ = null;
+    v295Payload_ = null;
+  }
+  function v295Back_(){
+    var origin = v295Origin_;
+    var saved = v295Scroll_;
+    v295Reset_();
+    saved.forEach(function(x){ x.el.scrollTop = x.top; });
+    if (origin && origin.row && document.body.contains(origin.row)) {
+      try { origin.row.focus({ preventScroll:true }); } catch (e) {}
+    }
+    saved.forEach(function(x){ x.el.scrollTop = x.top; });
+  }
+  function v295Ensure_(){
+    if (v295Modal_ && document.body.contains(v295Modal_)) return v295Modal_;
+    var m = document.createElement('div');
+    m.id = 'wwd-v295-detail-modal';
+    m.hidden = true;
+    m.innerHTML = '<div class="wwd-v295-backdrop" data-v295-back="1"></div>' +
+      '<section class="wwd-v295-sheet" role="dialog" aria-modal="true" aria-labelledby="wwd-v295-title">' +
+      '<div class="wwd-v295-head"><button type="button" class="wwd-v295-back" data-v295-back="1">‹ 返回清單</button>' +
+      '<h2 id="wwd-v295-title"></h2><span id="wwd-v295-status" class="wwd-v295-status" hidden></span></div>' +
+      '<div id="wwd-v295-body" aria-live="polite"></div></section>';
+    m.addEventListener('click', function(ev){
+      if (ev.target.closest && ev.target.closest('[data-v295-back]')) { ev.preventDefault(); v295Back_(); return; }
+      if (ev.target.closest && ev.target.closest('[data-v295-retry]')) { ev.preventDefault(); v295Load_(); }
+    });
+    document.body.appendChild(m);
+    v295Modal_ = m;
+    return m;
+  }
+  function v295Load_(){
+    if (!v295Payload_ || !v295Modal_) return;
+    var seq = ++v295Seq_;
+    var body = v295Modal_.querySelector('#wwd-v295-body');
+    body.innerHTML = '<div class="wwd-v295-loading" role="status"><span class="wwd-v295-spinner" aria-hidden="true"></span>正在載入訂單明細…</div>';
+    var tok = (typeof wwdToken === 'string' && wwdToken) ? wwdToken : '';
+    var payload = v295Payload_;
+    function error(msg){
+      if (seq !== v295Seq_) return;
+      body.innerHTML = '<div class="wwd-v295-error" role="alert"><p>' + esc_(msg || '目前無法取得訂單明細，請稍後再試。') + '</p>' +
+        '<button type="button" data-v295-retry="1">重試</button></div>';
+    }
+    function done(res){
+      if (seq !== v295Seq_) return;
+      if (!res || !res.ok) { error(res && (res.error || res.message)); return; }
+      if (!res.found || !res.order) {
+        body.innerHTML = '<div class="wwd-v295-empty">查無此筆訂單，請返回清單後重新查詢。</div>';
+        return;
+      }
+      v295Render_(res.order);
+    }
+    function failed(err){ error(err && err.message ? String(err.message) : ''); }
+    try {
+      if (typeof runServer_ === 'function') {
+        runServer_('getPosOrderDetailV295', [tok, payload], done, failed);
+      } else if (window.google && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(done).withFailureHandler(failed).getPosOrderDetailV295(tok, payload);
+      } else {
+        error('找不到伺服器呼叫介面');
+      }
+    } catch (e) { failed(e); }
+  }
+  function v295Open_(row, parent){
+    var m = v295Ensure_();
+    var no = row.getAttribute('data-v295-order') || '';
+    v295Origin_ = { row:row, parent:parent };
+    v295Scroll_ = [];
+    parent.querySelectorAll('.wwd-rs287-sheet,.wwd-rs287-list').forEach(function(el){
+      v295Scroll_.push({el:el, top:el.scrollTop});
+    });
+    v295Payload_ = {
+      store_code: row.getAttribute('data-v295-store'),
+      order_number: no,
+      env: row.getAttribute('data-v295-env') || 'prod',
+      list_status: row.getAttribute('data-v295-source') || ''
+    };
+    var dt = row.getAttribute('data-v295-date');
+    if (dt) v295Payload_.date = dt;
+    var local = row.getAttribute('data-v295-local');
+    if (local) v295Payload_.local_order_id = local;
+    m.querySelector('#wwd-v295-title').textContent = '訂單 #' + no.replace(/^#+/, '');
+    m.querySelector('#wwd-v295-status').hidden = true;
+    m.querySelector('#wwd-v295-status').textContent = '';
+    m.hidden = false;
+    m.querySelector('#wwd-v295-body').scrollTop = 0;
+    parent.setAttribute('aria-hidden', 'true');
+    parent.setAttribute('inert', '');
+    try { m.querySelector('.wwd-v295-back').focus({preventScroll:true}); } catch (e) {}
+    v295Load_();
+  }
+  function v295Bind_(m){
+    m.addEventListener('click', function(ev){
+      var row = ev.target && ev.target.closest ? ev.target.closest('[data-v295-order]') : null;
+      if (row && m.contains(row)) { ev.preventDefault(); v295Open_(row, m); }
+    });
+    m.addEventListener('keydown', function(ev){
+      var row = ev.target;
+      if (row && row.hasAttribute && row.hasAttribute('data-v295-order') && (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar')) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        v295Open_(row, m);
+      }
+    });
+  }
+  document.addEventListener('keydown', function(ev){
+    if (!v295Modal_ || v295Modal_.hidden) return;
+    if (ev.key === 'Escape' || ev.key === 'Esc') {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      v295Back_();
+    } else if (ev.key === 'Tab') {
+      var focusable = Array.prototype.slice.call(v295Modal_.querySelectorAll('button:not([disabled]), [href], [tabindex="0"]'));
+      if (!focusable.length) return;
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (ev.shiftKey && (document.activeElement === first || !v295Modal_.contains(document.activeElement))) {
+        ev.preventDefault(); last.focus();
+      } else if (!ev.shiftKey && (document.activeElement === last || !v295Modal_.contains(document.activeElement))) {
+        ev.preventDefault(); first.focus();
+      }
+    }
+  }, true);
+  // ===== end v295 =====
+
   // ===== end v288 =====
 
 
