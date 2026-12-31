@@ -2693,7 +2693,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v293 · 2026-12-31 10:17 CST</p>
+<p id="wwd-app-version">版本 v294 · 2026-12-31 12:28 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2743,7 +2743,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v293 · 2026-12-31 10:17 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v294 · 2026-12-31 12:28 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -47496,7 +47496,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
 #wwd-snapshot-screen .wwd-snap-badge.wwd-rs278-ts.is-stale{background:#fef2f2!important}
 #wwd-snapshot-screen .wwd-rs271-sync>.wwd-rs271-dot+span.wwd-rs278-ts{font-size:12px}
 
-/* v293：圖片檢視器多張切換；員工行為分析 1:1 觸控捲動 */
+/* v293：圖片檢視器多張切換 */
 #wwd-v283-lightbox .wwd-v293-lb-counter{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px;margin:0;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.48);color:#fff;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
 #wwd-v283-lightbox .wwd-v293-lb-nav{position:absolute;top:50%;z-index:4;transform:translateY(-50%);width:44px;min-width:44px;height:44px;min-height:44px;box-sizing:border-box;margin:0;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.55);color:#fff;font-size:32px;line-height:1;font-weight:400;cursor:pointer;touch-action:manipulation;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none;-webkit-user-select:none;user-select:none}
 #wwd-v283-lightbox .wwd-v293-lb-nav.is-prev{left:calc(8px + var(--wwd-sal,0px))}
@@ -47506,10 +47506,26 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
 #wwd-v283-lightbox.is-chrome-hidden .wwd-v293-lb-nav,#wwd-v283-lightbox.is-chrome-hidden .wwd-v293-lb-counter{display:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 #wwd-v283-lightbox.wwd-v293-has-gallery .wwd-v292-lb-bar{gap:4px;flex-wrap:wrap}
 #wwd-v283-lightbox.wwd-v293-has-gallery .wwd-v292-lb-bar button{min-width:40px;padding-left:8px;padding-right:8px}
-#wwd-ai-behavior-screen,#wwd-ai-behavior-screen *,#wwd-v291-behavior-screen,#wwd-v291-behavior-screen *,
-#wwd-ai-behavior-screen .wwd-v292-thumbs,#wwd-ai-behavior-screen .wwd-v292-cluster-thumbs{
--webkit-overflow-scrolling:auto!important;overscroll-behavior:none!important;overscroll-behavior-x:none!important;overscroll-behavior-y:none!important;scroll-behavior:auto!important;scroll-snap-type:none!important;scroll-snap-align:none!important;touch-action:none!important}
-#wwd-ai-behavior-screen textarea,#wwd-ai-behavior-screen input[type=range]{touch-action:auto!important}
+/* v294：恢復瀏覽器原生捲動，只保留禁止回彈 */
+#wwd-ai-behavior-screen,#wwd-ai-behavior-screen .wwd-check-wrap,.wwd-v292-thumbs,
+#wwd-v291-behavior-screen,#wwd-v291-behavior-screen .wwd-check-wrap,
+body.wwd-beh-no-bounce{
+overscroll-behavior:none!important;overscroll-behavior-y:none!important;overscroll-behavior-x:none!important}
+html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:none!important;overscroll-behavior-x:none!important}
+#wwd-ai-behavior-screen .wwd-v292-thumb-wrap{position:relative}
+#wwd-ai-behavior-screen .wwd-v292-cluster-thumbs{gap:6px}
+#wwd-ai-behavior-screen .wwd-v292-thumbs{overflow-x:auto;overflow-y:clip}
+#wwd-ai-behavior-screen .wwd-v292-cluster-thumbs .wwd-v292-thumb-cap{width:100%;max-width:100%;text-align:center}
+#wwd-ai-behavior-screen .wwd-v292-cluster-thumbs>.wwd-v292-thumb-wrap{flex:0 0 calc((100% - 12px)/3);max-width:96px;min-width:0}
+#wwd-ai-behavior-screen .wwd-v292-cluster-thumbs .wwd-v294-photo{width:100%}
+#wwd-ai-behavior-screen .wwd-v292-cluster-thumbs .wwd-v294-photo>.wwd-v292-thumb{width:100%;height:auto;aspect-ratio:1/1}
+#wwd-ai-behavior-screen .wwd-v294-photo{position:relative;display:block;flex:0 0 auto;line-height:0}
+#wwd-ai-behavior-screen .wwd-v294-photo>.wwd-v292-thumb{display:block;box-sizing:border-box}
+#wwd-ai-behavior-screen .wwd-v294-photo>button.wwd-v294-remove{position:absolute!important;top:3px!important;right:3px!important;left:auto!important;bottom:auto!important;z-index:2;display:flex!important;align-items:center;justify-content:center;box-sizing:border-box!important;width:32px!important;min-width:32px!important;max-width:32px!important;height:32px!important;min-height:32px!important;margin:0!important;padding:0!important;border:1.5px solid #fff!important;border-radius:50%!important;background:rgba(15,23,42,.88)!important;color:#fff!important;font-size:21px!important;font-weight:700!important;line-height:1!important;text-align:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.4)!important;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#wwd-ai-behavior-screen .wwd-v294-photo>button.wwd-v294-remove:active{background:#b91c1c!important}
+#wwd-ai-behavior-screen .wwd-v294-removed{display:block;margin:0 0 8px;color:#64748b;font-size:12px;line-height:1.5}
+#wwd-ai-behavior-screen button.wwd-v294-undo{display:inline-block!important;width:auto!important;min-width:0!important;height:auto!important;min-height:28px!important;margin:0!important;padding:2px 4px!important;border:0!important;background:transparent!important;color:#1f4e79!important;font-size:12px!important;font-weight:600!important;text-decoration:underline;cursor:pointer;box-shadow:none!important}
+#wwd-ai-behavior-screen .wwd-v294-empty{margin:0 0 8px;color:#b45309;font-size:12px;line-height:1.5}
 </style>
 <div id="wwd-v283-lightbox" class="wwd-v283-lightbox" hidden>
   <div class="wwd-v292-lb-bar" role="toolbar" aria-label="圖片縮放">
@@ -48840,6 +48856,58 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
   behState.uncCollapsed = false;
   behState.uncBusy = {};
   behState.uncChoice = {};
+  behState.uncRemoved = Object.create(null);
+
+  function v294ClusterKey(cl) {
+    var data = behState.revData || {};
+    return JSON.stringify([String(behState.revStore || data.store_code || ''), String((cl && cl.business_date) || data.business_date || behState.revDate || ''), String((cl && cl.cluster_id) || '')]);
+  }
+  function v294ThumbKey(th) {
+    if (th && typeof th.rel_path === 'string' && th.rel_path) return th.rel_path;
+    return th && th.thumb_url ? String(th.thumb_url) : '';
+  }
+  function v294PhotoState(cl) {
+    var all = Array.isArray(cl.thumbs) ? cl.thumbs : [];
+    var st = cl.resolution_status || 'pending';
+    var draft = behState.uncRemoved[v294ClusterKey(cl)];
+    var removed = st === 'assigned' ? (Array.isArray(cl.excluded_thumbs) ? cl.excluded_thumbs : []) :
+      (st === 'pending' && Array.isArray(draft) ? draft : []);
+    var kept = [], excluded = [], missing = false;
+    all.forEach(function (th) {
+      var key = v294ThumbKey(th);
+      if (th && typeof th.rel_path === 'string' && th.rel_path) {
+        var dest = removed.indexOf(key) >= 0 ? excluded : kept;
+        if (dest.indexOf(th.rel_path) < 0) dest.push(th.rel_path);
+      } else {
+        missing = true;
+      }
+    });
+    var remaining = all.filter(function (th) { return removed.indexOf(v294ThumbKey(th)) < 0; });
+    var removedCount = all.length - remaining.length;
+    return { all: all, removed: removed.slice(), kept: kept, excluded: excluded, remaining: remaining,
+      removedCount: removedCount, missing: missing };
+  }
+  function v294RerenderKeepingScroll() {
+    var listEl = document.getElementById('wwd-v292-unc-list');
+    var positions = Object.create(null);
+    if (listEl) {
+      Array.prototype.forEach.call(listEl.querySelectorAll('[data-v292-cluster]'), function (card) {
+        var strip = card.querySelector('.wwd-v292-cluster-thumbs');
+        if (strip) positions[card.getAttribute('data-v292-cluster')] = strip.scrollLeft;
+      });
+    }
+    var wrap = document.querySelector('#wwd-ai-behavior-screen > .wwd-check-wrap');
+    var top = wrap ? wrap.scrollTop : 0;
+    renderV292Uncertain();
+    if (listEl) {
+      Array.prototype.forEach.call(listEl.querySelectorAll('[data-v292-cluster]'), function (card) {
+        var strip = card.querySelector('.wwd-v292-cluster-thumbs');
+        var cid = card.getAttribute('data-v292-cluster');
+        if (strip && positions[cid]) strip.scrollLeft = positions[cid];
+      });
+    }
+    if (wrap && wrap.scrollTop !== top) wrap.scrollTop = top;
+  }
 
   function v292StatusText(cl) {
     if (cl.resolution_status === 'assigned') return '已指認：' + (cl.assigned_employee_name || cl.assigned_employee_id || '');
@@ -48870,6 +48938,18 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     if (!hasPerm('staff_behavior_analysis')) { showHome(); return; }
     if (behState.uncBusy[clusterId]) return;
     var data = behState.revData || {};
+    var currentCluster = (Array.isArray(data.uncertain_clusters) ? data.uncertain_clusters : []).filter(function (c) {
+      return c && String(c.cluster_id) === String(clusterId);
+    })[0] || null;
+    var photoState = action === 'assign' && currentCluster ? v294PhotoState(currentCluster) : null;
+    var draftKey = currentCluster ? v294ClusterKey(currentCluster) : '';
+    if (photoState && (photoState.remaining.length === 0 || (photoState.removedCount > 0 && photoState.missing))) {
+      var blockedMsg = document.querySelector('[data-v292-msg="' + clusterId.replace(/"/g, '') + '"]');
+      if (blockedMsg) blockedMsg.textContent = photoState.remaining.length === 0
+        ? '所有照片皆已移除，請點「復原」或改選「非員工略過」'
+        : '無法確認照片資料，請重新整理後再試。';
+      return;
+    }
     behState.uncBusy[clusterId] = true;
     renderV292Uncertain();
     var payload = {
@@ -48878,7 +48958,14 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
       cluster_id: clusterId,
       action: action
     };
-    if (action === 'assign') { payload.employee_id = employeeId; if (employeeName) payload.employee_name = employeeName; }
+    if (action === 'assign') {
+      payload.employee_id = employeeId;
+      if (employeeName) payload.employee_name = employeeName;
+      if (photoState) {
+        payload.kept_thumbs = photoState.kept.slice();
+        payload.excluded_thumbs = photoState.excluded.slice();
+      }
+    }
     runServer_('resolveBehaviorClusterV292', [wwdToken, payload], function (res) {
       behState.uncBusy[clusterId] = false;
       if (!res || !res.ok || !res.cluster) {
@@ -48900,6 +48987,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
       });
       behState.revData.uncertain_clusters = list;
       delete behState.uncChoice[clusterId];
+      if (draftKey) delete behState.uncRemoved[draftKey];
       renderV292Uncertain();
     }, function (err) {
       behState.uncBusy[clusterId] = false;
@@ -48952,17 +49040,23 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
         card.appendChild(g);
       }
 
-      var thumbs = Array.isArray(cl.thumbs) ? cl.thumbs : [];
+      var photos = v294PhotoState(cl);
+      var photoKey = v294ClusterKey(cl);
+      var thumbs = photos.all;
       var strip = document.createElement('div');
       strip.className = 'wwd-v292-thumbs wwd-v292-cluster-thumbs';
       var shown = 0;
-      var clusterGallery = [];
       thumbs.forEach(function (th, idx) {
         var u = v291SafeThumbUrl(th && th.thumb_url);
         if (!u) return;
+        var thumbKey = v294ThumbKey(th);
+        if (photos.removed.indexOf(thumbKey) >= 0) return;
         shown++;
         var w = document.createElement('div');
         w.className = 'wwd-v292-thumb-wrap';
+        w.style.position = 'relative';
+        var photo = document.createElement('div');
+        photo.className = 'wwd-v294-photo';
         var im = document.createElement('img');
         im.className = 'wwd-v292-thumb';
         im.src = u;
@@ -48971,13 +49065,44 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
         im.decoding = 'async';
         im.referrerPolicy = 'no-referrer';
         im.setAttribute('referrerpolicy', 'no-referrer');
+        if (th.rel_path) im.setAttribute('data-v294-rel', th.rel_path);
         var clusterCaption = (cl.display_label || cid) + (th.time_ct ? ' · ' + th.time_ct + ' CST' : '') + (th.camera ? ' · ' + th.camera : '');
-        var clusterGalleryIndex = clusterGallery.length;
-        clusterGallery.push({ url: u, caption: clusterCaption });
         im.addEventListener('click', function () {
-          openLightbox(u, clusterCaption, clusterGallery, clusterGalleryIndex);
+          var currentPhotos = v294PhotoState(cl);
+          var gallery = [];
+          var startIndex = -1;
+          currentPhotos.remaining.forEach(function (item) {
+            var url = v291SafeThumbUrl(item && item.thumb_url);
+            if (!url) return;
+            var caption = (cl.display_label || cid) + (item.time_ct ? ' · ' + item.time_ct + ' CST' : '') + (item.camera ? ' · ' + item.camera : '');
+            if (item === th) startIndex = gallery.length;
+            gallery.push({ url: url, caption: caption });
+          });
+          if (startIndex >= 0) openLightbox(u, clusterCaption, gallery, startIndex);
         });
-        w.appendChild(im);
+        photo.appendChild(im);
+        if (st === 'pending') {
+          var rm = document.createElement('button');
+          rm.type = 'button';
+          rm.className = 'wwd-v294-remove';
+          rm.textContent = '×';
+          rm.setAttribute('aria-label', '移除這張照片');
+          rm.title = '移除這張照片';
+          rm.disabled = busy;
+          rm.addEventListener('click', function (e) {
+            e.stopPropagation();
+            e.preventDefault();
+            if (!hasPerm('staff_behavior_analysis')) { showHome(); return; }
+            if (behState.uncBusy[cid]) return;
+            var current = v294PhotoState(cl);
+            var removed = current.removed.slice();
+            if (removed.indexOf(thumbKey) < 0) removed.push(thumbKey);
+            behState.uncRemoved[photoKey] = removed;
+            v294RerenderKeepingScroll();
+          });
+          photo.appendChild(rm);
+        }
+        w.appendChild(photo);
         if (th.time_ct || th.camera) {
           var cap = document.createElement('div');
           cap.className = 'wwd-v292-thumb-cap';
@@ -48990,7 +49115,33 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
         strip.className = 'wwd-v292-noimg';
         strip.textContent = '尚無可顯示的縮圖。';
       }
-      card.appendChild(strip);
+      if (shown || !(st === 'pending' && photos.removedCount > 0)) card.appendChild(strip);
+      if (st === 'pending' && photos.removedCount > 0) {
+        var notice = document.createElement('div');
+        notice.className = 'wwd-v294-removed';
+        notice.setAttribute('role', 'status');
+        notice.appendChild(document.createTextNode('已移除 ' + photos.removedCount + ' 張照片 · '));
+        var undo = document.createElement('button');
+        undo.type = 'button';
+        undo.className = 'wwd-v294-undo';
+        undo.textContent = '復原';
+        undo.disabled = busy;
+        undo.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (!hasPerm('staff_behavior_analysis')) { showHome(); return; }
+          if (behState.uncBusy[cid]) return;
+          delete behState.uncRemoved[photoKey];
+          v294RerenderKeepingScroll();
+        });
+        notice.appendChild(undo);
+        card.appendChild(notice);
+      }
+      if (st === 'pending' && photos.remaining.length === 0 && photos.removedCount > 0) {
+        var emptyHint = document.createElement('div');
+        emptyHint.className = 'wwd-v294-empty';
+        emptyHint.textContent = '所有照片皆已移除，請點「復原」或改選「非員工略過」';
+        card.appendChild(emptyHint);
+      }
 
       var cUrl = (typeof cl.clip_url === 'string' && /^https?:\/\//i.test(cl.clip_url)) ? cl.clip_url : '';
       if (cUrl) {
@@ -49023,7 +49174,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
         ok.type = 'button';
         ok.className = 'wwd-v292-btn is-primary';
         ok.textContent = busy ? '儲存中…' : '確認指認';
-        ok.disabled = busy;
+        ok.disabled = busy || (photos.remaining.length === 0 && photos.removedCount > 0);
         ok.setAttribute('data-v292-assign', cid);
         ok.addEventListener('click', function () {
           if (!sel.value) {
@@ -49063,6 +49214,11 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
         fb.textContent = cl.mac_feedback_synced
           ? ('已回饋至 Mac Studio 特徵庫' + (cl.mac_feedback_synced_at ? '（' + cl.mac_feedback_synced_at + ' CST）' : ''))
           : '已排入特徵庫回饋，等待分店 Mac Studio 同步';
+        if (st === 'assigned') {
+          var counts = '（保留 ' + photos.kept.length + ' 張，已排除 ' + photos.excluded.length + ' 張）';
+          if (!cl.mac_feedback_synced) fb.textContent = '已排入特徵庫回饋' + counts + '，等待分店 Mac Studio 同步';
+          else fb.textContent = '已回饋至 Mac Studio 特徵庫' + counts + (cl.mac_feedback_synced_at ? '（' + cl.mac_feedback_synced_at + ' CST）' : '');
+        }
         if (cl.resolved_at) fb.textContent += ' · 處理時間 ' + cl.resolved_at + ' CST';
         card.appendChild(fb);
       }
@@ -49195,138 +49351,57 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
 })();
 </script>
 
-<script id="wwd-v293-scroll-script">
-// ===== v293：僅員工行為分析頁使用 1:1 觸控捲動，手指離開立即停止 =====
+<script id="wwd-v294-scroll-script">
+// ===== v294：員工行為分析使用原生捲動；只在上下邊界阻止 iPhone 回彈 =====
 (function(){
-  var screens = [document.getElementById('wwd-ai-behavior-screen'), document.getElementById('wwd-v291-behavior-screen')];
-  screens.forEach(function(screen, idx){
-    if (!screen || screens.indexOf(screen) !== idx) return;
+  var screens = [document.getElementById('wwd-ai-behavior-screen'), document.getElementById('wwd-v291-behavior-screen')]
+    .filter(function(el, i, arr){ return el && arr.indexOf(el) === i; });
+  function visible(screen){
+    return !!screen && !screen.hidden && getComputedStyle(screen).display !== 'none' && getComputedStyle(screen).visibility !== 'hidden';
+  }
+  function sync(){
+    var on = screens.some(visible);
+    document.body.classList.toggle('wwd-beh-no-bounce', on);
+    document.documentElement.classList.toggle('wwd-beh-no-bounce', on);
+  }
+  screens.forEach(function(screen){
+    new MutationObserver(sync).observe(screen, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
+    var wrap = screen.querySelector(':scope > .wwd-check-wrap') || screen.querySelector('.wwd-check-wrap');
+    if (!wrap) return;
     var g = null;
-    var suppressClick = false;
-    function overflowScroll(v){ return v === 'auto' || v === 'scroll' || v === 'overlay'; }
-    function isDoc(el){ return el === document.scrollingElement || el === document.documentElement || el === document.body; }
-    function zoom(el){
-      if (!el || isDoc(el)) return 1;
-      var rect = el.getBoundingClientRect();
-      var w = el.offsetWidth;
-      if (!w || !rect.width) return 1;
-      var r = rect.width / w;
-      return Math.abs(r - 1) < 0.005 ? 1 : r;
-    }
     function active(){
       var lb = document.getElementById('wwd-v283-lightbox');
-      return !screen.hidden && !(lb && !lb.hidden) && !document.body.classList.contains('wwd-v292-lb-lock');
+      return !screen.hidden && !(lb && !lb.hidden);
     }
-    function mainScroller(){
-      for (var i = 0; i < screen.children.length; i++) {
-        if (screen.children[i].classList.contains('wwd-check-wrap')) return screen.children[i];
-      }
-      return null;
-    }
-    function vertical(target){
-      var n = target;
-      while (n && n.nodeType === 1) {
-        var cs = getComputedStyle(n);
-        if (overflowScroll(cs.overflowY) && n.scrollHeight - n.clientHeight > 1) return n;
-        if (n === screen) break;
-        n = n.parentElement;
-      }
-      var main = mainScroller();
-      if (main) {
-        var ms = getComputedStyle(main);
-        if (overflowScroll(ms.overflowY) && main.scrollHeight - main.clientHeight > 1) return main;
-      }
-      n = screen.parentElement;
-      while (n && n !== document.body && n !== document.documentElement) {
-        var pc = getComputedStyle(n);
-        if (overflowScroll(pc.overflowY) && n.scrollHeight - n.clientHeight > 1) return n;
-        n = n.parentElement;
-      }
-      return document.scrollingElement || document.documentElement;
-    }
-    function horizontal(target){
-      var n = target;
-      while (n && n.nodeType === 1 && n !== screen) {
-        if (n.matches('.wwd-v292-thumbs,.wwd-v292-cluster-thumbs')) return n;
-        var cs = getComputedStyle(n);
-        if (overflowScroll(cs.overflowX) && n.scrollWidth - n.clientWidth > 1 && !n.classList.contains('wwd-check-wrap')) return n;
-        n = n.parentElement;
-      }
-      return null;
-    }
-    screen.addEventListener('touchstart', function(e){
-      if (e.touches.length === 1) suppressClick = false;
-      if (!active() || e.touches.length !== 1) {
-        if (g && g.axis) suppressClick = true;
-        g = null;
-        return;
-      }
-      var target = e.target;
-      if (target && target.nodeType !== 1) target = target.parentElement;
-      if (!target || !screen.contains(target)) { g = null; return; }
-      var control = target.closest('select,input,textarea,[contenteditable="true"]');
+    wrap.addEventListener('touchstart', function(e){
+      if (!active() || e.touches.length !== 1) { g = null; return; }
       var t = e.touches[0];
-      var h = horizontal(target), v = vertical(target);
-      g = {
-        id: t.identifier, x: t.clientX, y: t.clientY, axis: '', el: null,
-        start: 0, zoom: 1, h: h, v: v,
-        left: h ? h.scrollLeft : 0,
-        top: isDoc(v) ? (window.scrollY || window.pageYOffset || v.scrollTop || 0) : v.scrollTop,
-        hzoom: h ? zoom(h) : 1, vzoom: zoom(v),
-        deadzone: control ? 6 : 5
-      };
-      // Native editing controls that need their own gestures remain native for long scrolled text.
-      if (control && control.tagName === 'TEXTAREA' && control.scrollHeight - control.clientHeight > 1) g = null;
-      if (control && control.tagName === 'INPUT' && String(control.type).toLowerCase() === 'range') g = null;
+      g = { id: t.identifier, x: t.clientX, y: t.clientY };
     }, { passive: true });
-
-    screen.addEventListener('touchmove', function(e){
+    wrap.addEventListener('touchmove', function(e){
       if (!g || !active()) return;
       if (e.touches.length !== 1) { g = null; return; }
       var t = e.touches[0];
-      if (t.identifier !== g.id) return;
+      if (t.identifier !== g.id) { g = null; return; }
       var dx = t.clientX - g.x, dy = t.clientY - g.y;
-      if (!g.axis) {
-        if (Math.sqrt(dx * dx + dy * dy) <= g.deadzone) return;
-        if (g.h && Math.abs(dx) > Math.abs(dy)) {
-          g.axis = 'x'; g.el = g.h; g.start = g.left; g.zoom = g.hzoom;
-        } else {
-          g.axis = 'y'; g.el = g.v; g.start = g.top; g.zoom = g.vzoom;
-        }
+      g.x = t.clientX; g.y = t.clientY;
+      if (!e.cancelable || Math.abs(dx) > Math.abs(dy)) return;
+      var top = wrap.scrollTop;
+      var maxScroll = Math.max(0, wrap.scrollHeight - wrap.clientHeight);
+      var atBoundary = (top <= 0 && dy > 0) || (top >= maxScroll && dy < 0);
+      if (!atBoundary) return;
+      var target = e.target;
+      var area = target && target.closest ? target.closest('textarea') : null;
+      if (area && area.scrollHeight > area.clientHeight) {
+        if ((dy > 0 && area.scrollTop > 0) || (dy < 0 && area.scrollTop < area.scrollHeight - area.clientHeight)) return;
       }
-      if (e.cancelable) e.preventDefault();
-      suppressClick = true;
-      var el = g.el;
-      if (g.axis === 'x') {
-        var maxX = Math.max(0, el.scrollWidth - el.clientWidth);
-        el.scrollLeft = Math.max(0, Math.min(maxX, g.start - dx / g.zoom));
-      } else {
-        var doc = isDoc(el);
-        var maxY = Math.max(0, doc ? Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - window.innerHeight : el.scrollHeight - el.clientHeight);
-        var y = Math.max(0, Math.min(maxY, g.start - dy / g.zoom));
-        if (doc) window.scrollTo(window.scrollX || 0, y);
-        else el.scrollTop = y;
-      }
+      e.preventDefault();
     }, { passive: false });
-
-    function end(e){
-      if (!e.touches || e.touches.length === 0) g = null;
-      else if (g) g = null;
-      // No velocity, animation, or rebound: keep the exact scroll position.
-    }
-    screen.addEventListener('touchend', end, { passive: true });
-    screen.addEventListener('touchcancel', end, { passive: true });
-    screen.addEventListener('pointerdown', function(e){
-      if (e.pointerType !== 'touch') suppressClick = false;
-    }, true);
-    screen.addEventListener('click', function(e){
-      if (suppressClick && e.detail !== 0) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-      }
-      suppressClick = false;
-    }, true);
+    function end(){ g = null; }
+    wrap.addEventListener('touchend', end, { passive: true });
+    wrap.addEventListener('touchcancel', end, { passive: true });
   });
+  sync();
 })();
 </script>
 </body>
