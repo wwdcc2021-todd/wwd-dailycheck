@@ -2688,7 +2688,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v288 · 2026-12-30 19:55 CST</p>
+<p id="wwd-app-version">版本 v289 · 2026-12-30 20:21 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2738,7 +2738,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v288 · 2026-12-30 19:55 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v289 · 2026-12-30 20:21 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2765,6 +2765,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <div class="wwd-home-actions">
       <button type="button" class="wwd-home-btn" id="wwd-btn-ai-identify" data-home-item="checkin_employee_identify" hidden data-i18n-en="Employee identification" data-i18n-es="Identificación de empleados">員工辨識</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-ai-identify-overview" data-home-item="checkin_employee_identify_overview" hidden data-i18n-en="Employee identification overview" data-i18n-es="Resumen de identificación de empleados">員工辨識總覽</button>
+      <button type="button" class="wwd-home-btn" id="wwd-btn-ai-camera-live" data-home-item="camera_live_view" hidden data-i18n-en="Live camera view" data-i18n-es="Cámaras en vivo">鏡頭即時畫面</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-morning" data-home-item="morning" data-i18n-en="Front-of-house morning routine check" data-i18n-es="Revisión matutina de rutina del área de servicio">前台早上例行檢查</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-pre-open" data-home-item="pre_open" data-i18n-en="Pre-Opening Check" data-i18n-es="Revisión antes de abrir">開店前檢查</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-evening" data-home-item="evening" data-i18n-en="Pre-Closing Check" data-i18n-es="Revisión antes de cerrar">關店前檢查</button>
@@ -3401,6 +3402,38 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
           <p class="wwd-v283-meta" id="wwd-v283-ov-meta"></p>
           <div id="wwd-v283-ov-list" class="wwd-v283-ov-list"></div>
         </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="wwd-ai-camera-live-screen" class="wwd-gate-screen wwd-sticky-page wwd-v284-ai-screen" hidden>
+  <div class="wwd-sticky-head">
+    <header class="wwd-check-header">
+      <div class="wwd-check-header-top">
+        <div>
+          <p class="wwd-check-kicker">AI Analysis</p>
+          <h1 data-i18n-en="Live camera view" data-i18n-es="Cámaras en vivo">鏡頭即時畫面</h1>
+        </div>
+        <button type="button" class="pbtn wwd-btn-back" id="wwd-ai-camera-live-back" data-i18n-en="Back to home" data-i18n-es="Volver al inicio">返回主畫面</button>
+      </div>
+    </header>
+  </div>
+  <div class="wwd-check-wrap">
+    <section id="wwd-v289-camera-section">
+      <div class="wwd-ci-card">
+        <div class="wwd-v289-toprow">
+          <div>
+            <h2 class="wwd-v289-title">分店鏡頭即時入口</h2>
+            <p class="wwd-v289-sub">僅限老闆帳號存取 · 直連店內 Mac Studio 本機快取</p>
+          </div>
+          <button type="button" id="wwd-v289-cam-refresh" class="wwd-ci-btn is-secondary" style="min-height:40px">重新整理</button>
+        </div>
+        <div class="wwd-v289-tailscale-note" role="note">
+          <strong>連線提醒：</strong>點擊「開啟鏡頭」會用瀏覽器另開新分頁直連店內 Mac Studio（零延遲、不經雲端中轉），開啟前請確認手機或電腦已連線 <strong>Tailscale</strong>。
+        </div>
+        <p class="wwd-ci-status" id="wwd-v289-cam-status" role="status"></p>
+        <div id="wwd-v289-cam-list" class="wwd-v289-store-list"></div>
       </div>
     </section>
   </div>
@@ -4284,7 +4317,7 @@ var HOME_MENU_ITEMS = [
   'checkin',
   'dashboard'
 ,
-  'checkin_employee_identify', 'checkin_employee_identify_overview'
+  'checkin_employee_identify', 'checkin_employee_identify_overview', 'camera_live_view'
 ];
 
 /** v54：與 Code.gs FEATURE_ROLES_V54 必須完全一致（功能 × 角色明列名單）。畫面只顯示職稱，不顯示角色代碼。 */
@@ -4332,7 +4365,7 @@ function wwdSessionRole_(){
 
 function wwdFeatureAllowed_(feature){
   var fid = String(feature || '').trim();
-  if (fid === 'ai_analysis' || fid === 'checkin_employee_identify' || fid === 'checkin_employee_identify_overview')
+  if (fid === 'ai_analysis' || fid === 'checkin_employee_identify' || fid === 'checkin_employee_identify_overview' || fid === 'camera_live_view')
     return typeof window.wwdV284AiAllowed_ === 'function' && window.wwdV284AiAllowed_(fid);
   if (wwdPermAllowed_) return wwdPermAllowed_.indexOf(fid) >= 0;   // v110：權重表讀得到 → 只看伺服器依權重算出的清單（取代角色名單）
   var list = WWD_FEATURE_ROLES_V54[String(feature || '').trim()];
@@ -4393,7 +4426,7 @@ function allowedHomeItems_(){
 
 function canOpenHomeItem_(itemId){
   var id = String(itemId || '').trim();
-  if (id === 'ai_analysis' || id === 'checkin_employee_identify' || id === 'checkin_employee_identify_overview')
+  if (id === 'ai_analysis' || id === 'checkin_employee_identify' || id === 'checkin_employee_identify_overview' || id === 'camera_live_view')
     return typeof window.wwdV284AiAllowed_ === 'function' && window.wwdV284AiAllowed_(id);
   var allowed = allowedHomeItems_();
   for (var i = 0; i < allowed.length; i++) {
@@ -5400,8 +5433,8 @@ function wwdV254ClearHomeFocus_(){
 }
 
 function setView_(name){
-  if ((name === 'ai-identify' || name === 'ai-identify-overview') &&
-      (typeof window.wwdV284AiAllowed_ !== 'function' || !window.wwdV284AiAllowed_(name === 'ai-identify' ? 'checkin_employee_identify' : 'checkin_employee_identify_overview'))) return;
+  if ((name === 'ai-identify' || name === 'ai-identify-overview' || name === 'ai-camera-live') &&
+      (typeof window.wwdV284AiAllowed_ !== 'function' || !window.wwdV284AiAllowed_(name === 'ai-identify' ? 'checkin_employee_identify' : (name === 'ai-identify-overview' ? 'checkin_employee_identify_overview' : 'camera_live_view')))) return;
   if (typeof wwdV237Sync_ === 'function') wwdV237Sync_();
   if (wwdV211ViewBlocked_(name)) { if (name !== 'home') { wwdV211Notice_(wwdV211ViewItem_(name)); try { showHome(); } catch (e211v) {} } return; }   // v211：離店時不能進入 requires_onsite 頁面
   if (name !== 'nightly-closing' && !wwdNcLeavePass_ && typeof wwdNcIsOnPage_ === 'function' && wwdNcIsOnPage_() && typeof wwdNcHasProgress_ === 'function' && wwdNcHasProgress_()) {
@@ -5417,7 +5450,7 @@ function setView_(name){
   }
   var wwdNcWasOn_ = (name !== 'nightly-closing') && typeof wwdNcIsOnPage_ === 'function' && wwdNcIsOnPage_();   // v69：這次換頁是不是「離開 Totals Report 頁」
   if (name !== 'check' && wwdXlbActive_) wwdLeaveXlbStore_();
-  document.body.classList.remove('wwd-view-schedule','wwd-view-home','wwd-view-check','wwd-view-evening','wwd-view-placeholder','wwd-view-nightly-closing','wwd-view-audit','wwd-view-restaurant-audit','wwd-view-dashboard','wwd-view-server-tips','wwd-view-checkin','wwd-view-records','wwd-view-meeting','wwd-view-revenue','wwd-view-snapshot','wwd-view-ai-identify','wwd-view-ai-identify-overview');   /* v214 */
+  document.body.classList.remove('wwd-view-schedule','wwd-view-home','wwd-view-check','wwd-view-evening','wwd-view-placeholder','wwd-view-nightly-closing','wwd-view-audit','wwd-view-restaurant-audit','wwd-view-dashboard','wwd-view-server-tips','wwd-view-checkin','wwd-view-records','wwd-view-meeting','wwd-view-revenue','wwd-view-snapshot','wwd-view-ai-identify','wwd-view-ai-identify-overview','wwd-view-ai-camera-live');   /* v214 */
   document.body.classList.add('wwd-view-' + name);
   if (typeof meetingPrefetchSync_ === 'function') meetingPrefetchSync_(name);
   if (typeof placeLangToggle_ === 'function') placeLangToggle_(name);
@@ -5457,6 +5490,8 @@ function setView_(name){
   if (aiIdentifyScreen) aiIdentifyScreen.hidden = name !== 'ai-identify';
   var aiOverviewScreen = document.getElementById('wwd-ai-identify-overview-screen');
   if (aiOverviewScreen) aiOverviewScreen.hidden = name !== 'ai-identify-overview';
+  var aiCameraScreen = document.getElementById('wwd-ai-camera-live-screen');
+  if (aiCameraScreen) aiCameraScreen.hidden = name !== 'ai-camera-live';
   if (name === 'login' && typeof window.wwdV284ClearAi_ === 'function') window.wwdV284ClearAi_();
   if (name !== 'ai-identify' && typeof window.wwdV284StopAiPoll_ === 'function') window.wwdV284StopAiPoll_();
   if (window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.syncUiV277 === 'function') window.WWD_SNAP271_.syncUiV277();
@@ -25187,7 +25222,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
    The Aa button opens one shared sheet holding the existing language toggle (#wwd-lang-toggle) and the existing
    font-size group (#wwd-font-size). Store / date / time / inspector and filter rows stay in the blue area under the nav,
    restyled as one compact white card. Elements are moved, never copied: same IDs, same listeners. */
-var WWD47_SHEET_PAGES_ = ['ai-identify', 'ai-identify-overview', 'check', 'evening', 'placeholder', 'nightly-closing', 'restaurant-audit', 'audit', 'dashboard', 'records', 'server-tips', 'meeting', 'checkin'];
+var WWD47_SHEET_PAGES_ = ['ai-identify', 'ai-identify-overview', 'ai-camera-live', 'check', 'evening', 'placeholder', 'nightly-closing', 'restaurant-audit', 'audit', 'dashboard', 'records', 'server-tips', 'meeting', 'checkin'];
 var wwd47SheetOpen_ = false;
 
 function wwd47Mk_(tag, cls){ var e = document.createElement(tag); if (cls) e.className = cls; return e; }
@@ -32876,7 +32911,26 @@ function wwdV207Request_(row){
 /* ---- v208：主畫面收合群組（iOS 分組卡片風格）---- */
 #wwd-home-screen .wwd-home-group{position:relative;margin:-1px 0 0;background:#fff}
 #wwd-home-screen .wwd-home-group[hidden]{display:none!important}
-#wwd-home-screen .wwd-home-btn[data-home-item="checkin_employee_identify"][hidden],#wwd-home-screen .wwd-home-btn[data-home-item="checkin_employee_identify_overview"][hidden]{display:none!important}
+#wwd-home-screen .wwd-home-btn[data-home-item="checkin_employee_identify"][hidden],#wwd-home-screen .wwd-home-btn[data-home-item="checkin_employee_identify_overview"][hidden],#wwd-home-screen .wwd-home-btn[data-home-item="camera_live_view"][hidden]{display:none!important}
+/* v289：AI Analysis 鏡頭即時畫面分店卡片（手機版 390px 最佳化） */
+#wwd-home-screen .wwd-home-group-body .wwd-home-btn[data-home-item="camera_live_view"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%2214%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M16%2010l6-3v10l-6-3z%22%2F%3E%3C%2Fsvg%3E")}
+.wwd-v289-toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.wwd-v289-toprow button{flex:0 0 auto;width:auto!important;white-space:nowrap;padding:8px 14px}
+.wwd-v289-title{margin:0;font-size:18px;font-weight:800;color:#0f172a;line-height:1.3}
+.wwd-v289-sub{margin:4px 0 0;font-size:13px;color:#475569;line-height:1.4}
+.wwd-v289-tailscale-note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.5;color:#1e3a8a;margin-bottom:12px}
+.wwd-v289-store-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.wwd-v289-store-card{border:1px solid #dbe4ef;border-radius:14px;padding:14px;background:#ffffff;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.wwd-v289-store-card.is-disabled{background:#f8fafc;border-color:#e2e8f0}
+.wwd-v289-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.wwd-v289-store-name{margin:0;font-size:17px;font-weight:800;color:#0f172a}
+.wwd-v289-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.2}
+.wwd-v289-badge.is-on{background:#dcfce7;color:#166534}
+.wwd-v289-badge.is-off{background:#e2e8f0;color:#475569}
+.wwd-v289-summary{margin:0 0 12px;font-size:13.5px;line-height:1.5;color:#334155}
+.wwd-v289-open-btn{width:100%;min-height:46px;border:none;border-radius:11px;font-size:15px;font-weight:800;cursor:pointer;background:#1f4e79;color:#ffffff;padding:11px 16px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px}
+.wwd-v289-open-btn:active{opacity:.9}
+.wwd-v289-open-btn:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}
 #wwd-home-screen .wwd-home-group-body .wwd-home-btn[data-home-item="checkin_employee_identify"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%231f4e79%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2211%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M8%2023c0-7%2014-7%2014%200%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
 #wwd-home-screen .wwd-home-group-body .wwd-home-btn[data-home-item="checkin_employee_identify_overview"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%231f4e79%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%209h13M9%2015h13M9%2021h13M5%209h.1M5%2015h.1M5%2021h.1%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
 #wwd-home-screen .wwd-home-group-hdr{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:60px;margin:0;padding:10px 16px 10px 62px;border:0;border-radius:0;background:linear-gradient(#e0e0e5,#e0e0e5) no-repeat right top/calc(100% - 62px) 1px,#fff;color:#111827;font:inherit;text-align:left;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -32912,7 +32966,7 @@ var WWD_V208_ITEM_TO_CODE_ = {
   restaurant_snapshot: '002-22',   // v259-draft
   xlb_dept_night: '002-18',
   restaurant_checks_group: '002-19', closing_tips_group: '002-20',
-  ai_analysis: '002-25', checkin_employee_identify: '002-23', checkin_employee_identify_overview: '002-24'
+  ai_analysis: '002-25', checkin_employee_identify: '002-23', checkin_employee_identify_overview: '002-24', camera_live_view: '002-26'
 };
 var WWD_V208_DEFAULT_GROUPS_ = [
   { code: '002-19', id: 'restaurant_checks_group', zh: '餐館測試項目', en: 'Restaurant Checks', es: 'Inspecciones del restaurante' },
@@ -32923,7 +32977,7 @@ var WWD_V208_DEFAULT_PARENT_BY_CODE_ = {
   '002-1': '002-19', '002-2': '002-19', '002-3': '002-19',
   '002-4': '002-19', '002-5': '002-19', '002-18': '002-19',
   '002-9': '002-20', '002-10': '002-20',
-  '002-23': '002-25', '002-24': '002-25'
+  '002-23': '002-25', '002-24': '002-25', '002-26': '002-25'
 };
 var wwdV208HomeGroupsRaw_ = null;
 var wwdV208OpenState_ = {};
@@ -33037,8 +33091,10 @@ function wwdV208ResolveHierarchy_(raw, permHidden) {
     hier.groups.push({ code: '002-25', id: 'ai_analysis', label: 'AI Analysis', visible: !existing || existing.visible !== false });
     hier.parentByCode['002-23'] = '002-25';
     hier.parentByCode['002-24'] = '002-25';
+    hier.parentByCode['002-26'] = '002-25';
     hier.parentByItem.checkin_employee_identify = '002-25';
     hier.parentByItem.checkin_employee_identify_overview = '002-25';
+    hier.parentByItem.camera_live_view = '002-25';
   }
   return hier;
 }
@@ -47216,15 +47272,17 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     return !hidden.some(function (x) { return x === 'app' || x === '002' || x === 'ai_analysis' || x === '002-25' || x === key; });
   }
   window.wwdV284AiAllowed_ = function(key){
-    if (key !== 'ai_analysis' && key !== 'checkin_employee_identify' && key !== 'checkin_employee_identify_overview') return false;
+    if (key !== 'ai_analysis' && key !== 'checkin_employee_identify' && key !== 'checkin_employee_identify_overview' && key !== 'camera_live_view') return false;
     return hasPerm(key);
   };
   window.wwdV283IdentifyAllowed_ = function(){ return hasPerm('checkin_employee_identify'); };
   window.wwdV283OverviewAllowed_ = function(){ return hasPerm('checkin_employee_identify_overview'); };
+  window.wwdV289CameraLiveAllowed_ = function(){ return hasPerm('camera_live_view'); };
 
   var aiPages = [
     { key:'checkin_employee_identify', view:'ai-identify', home:'wwd-btn-ai-identify', grid:'wwd-v283-id-grid', load:function(){ window.wwdV283LoadIdentify_(); } },
-    { key:'checkin_employee_identify_overview', view:'ai-identify-overview', home:'wwd-btn-ai-identify-overview', grid:'wwd-v283-ov-list', load:function(){ window.wwdV283LoadOverview_(); } }
+    { key:'checkin_employee_identify_overview', view:'ai-identify-overview', home:'wwd-btn-ai-identify-overview', grid:'wwd-v283-ov-list', load:function(){ window.wwdV283LoadOverview_(); } },
+    { key:'camera_live_view', view:'ai-camera-live', home:'wwd-btn-ai-camera-live', grid:'wwd-v289-cam-list', load:function(){ window.wwdV289LoadCameraLive_(); } }
   ];
   window.wwdV284OpenAi_ = function(key){
     for (var i=0;i<aiPages.length;i++){
@@ -47244,7 +47302,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
   window.wwdV284StopAiPoll_ = function(){ stopPoll(); };
   window.wwdV284ClearAi_ = function(){
     stopPoll();
-    ['wwd-v283-id-grid','wwd-v283-ov-list','wwd-v283-ov-kpis'].forEach(function(id){
+    ['wwd-v283-id-grid','wwd-v283-ov-list','wwd-v283-ov-kpis','wwd-v289-cam-list'].forEach(function(id){
       var el=document.getElementById(id); if(el) el.innerHTML='';
     });
     var lb=document.getElementById('wwd-v283-lightbox');
@@ -47700,6 +47758,79 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     });
   };
 
+
+  // ===== v289：AI Analysis「鏡頭即時畫面」（002-26；僅老闆；一鍵另開分頁直連店內 Mac Studio） =====
+  var camState = { stores: [], loading: false };
+
+  function renderCameraLiveStores(){
+    var list = document.getElementById('wwd-v289-cam-list');
+    if (!list) return;
+    list.innerHTML = '';
+    if (!hasPerm('camera_live_view')) return;
+    var stores = Array.isArray(camState.stores) ? camState.stores : [];
+    if (!stores.length) {
+      list.innerHTML = '<div class="wwd-v283-notice">目前尚無可顯示的分店鏡頭設定。</div>';
+      return;
+    }
+    stores.forEach(function(st){
+      var enabled = !!(st && st.enabled && typeof st.url === 'string' && /^https?:\/\//i.test(st.url));
+      var card = document.createElement('div');
+      card.className = 'wwd-v289-store-card' + (enabled ? '' : ' is-disabled');
+      card.setAttribute('data-store-key', String(st.store_key || ''));
+      var badgeCls = enabled ? 'wwd-v289-badge is-on' : 'wwd-v289-badge is-off';
+      var statusText = String(st.status_label || (enabled ? '已啟用 · 本機快取' : '待啟用 · 接上 NVR 後開啟'));
+      var summaryText = String(st.summary || '');
+      card.innerHTML =
+        '<div class="wwd-v289-card-head">' +
+          '<h3 class="wwd-v289-store-name">' + esc(st.store_name || st.store_key || '分店') + '</h3>' +
+          '<span class="' + badgeCls + '">' + esc(statusText) + '</span>' +
+        '</div>' +
+        (summaryText ? '<p class="wwd-v289-summary">' + esc(summaryText) + '</p>' : '');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wwd-v289-open-btn';
+      if (enabled) {
+        btn.textContent = '開啟鏡頭（另開新分頁）';
+        btn.setAttribute('data-v289-open-store', String(st.store_key || ''));
+        btn.addEventListener('click', function(){
+          if (!hasPerm('camera_live_view')) { showHome(); return; }
+          var u = String(st.url || '').trim();
+          if (!/^https?:\/\//i.test(u)) return;
+          window.open(u, '_blank', 'noopener,noreferrer');
+        });
+      } else {
+        btn.textContent = '即將啟用';
+        btn.disabled = true;
+        btn.setAttribute('aria-disabled', 'true');
+      }
+      card.appendChild(btn);
+      list.appendChild(card);
+    });
+  }
+
+  window.wwdV289LoadCameraLive_ = function(force){
+    if (!hasPerm('camera_live_view')) { showHome(); return; }
+    if (camState.loading && !force) return;
+    camState.loading = true;
+    setStatus('wwd-v289-cam-status', '載入分店鏡頭入口中…');
+    runServer_('getCameraLiveStoresV289', [wwdToken, {}], function(res){
+      camState.loading = false;
+      if (!res || !res.ok) {
+        camState.stores = [];
+        renderCameraLiveStores();
+        setStatus('wwd-v289-cam-status', (res && res.error) || '無法載入分店鏡頭清單');
+        return;
+      }
+      camState.stores = Array.isArray(res.stores) ? res.stores : [];
+      renderCameraLiveStores();
+      var onCount = camState.stores.filter(function(s){ return s && s.enabled; }).length;
+      setStatus('wwd-v289-cam-status', '已載入 ' + camState.stores.length + ' 間分店（' + onCount + ' 間已啟用）', true);
+    }, function(err){
+      camState.loading = false;
+      setStatus('wwd-v289-cam-status', '載入失敗：' + ((err && err.message) || ''));
+    });
+  };
+
   function bindV283(){
     aiPages.forEach(function(pg){
       document.getElementById(pg.home).addEventListener('click',function(){ window.wwdV284OpenAi_(pg.key); });
@@ -47749,6 +47880,8 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     if (ovStore) ovStore.addEventListener('change', function(){ ovState.store = ovStore.value; window.wwdV283LoadOverview_(); });
     var ovRef = document.getElementById('wwd-v283-ov-refresh');
     if (ovRef) ovRef.addEventListener('click', function(){ window.wwdV283LoadOverview_(true); });
+    var camRef = document.getElementById('wwd-v289-cam-refresh');
+    if (camRef) camRef.addEventListener('click', function(){ window.wwdV289LoadCameraLive_(true); });
     var ovPills = document.querySelectorAll('#wwd-v283-ov-filters [data-v283-ovf]');
     for (var j = 0; j < ovPills.length; j++) {
       ovPills[j].addEventListener('click', function(){

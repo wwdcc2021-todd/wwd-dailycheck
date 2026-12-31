@@ -146,10 +146,10 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v288';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
+var APP_VERSION = 'v289';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
    // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-30';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
-var APP_BUILD_TIME = '08:52';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
+var APP_BUILD_TIME = '20:21';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
 /** Nightly Closing 測試用相簿選圖。官方上線前改為 false，即可關閉按鈕與測試標記。 */
 var ENABLE_TEST_PHOTO_PICKER = true;
 
@@ -186,6 +186,7 @@ var HOME_MENU_ITEMS = [
   'checkin',
   'checkin_employee_identify',   // v284：主畫面 AI Analysis
   'checkin_employee_identify_overview',   // v284：主畫面 AI Analysis
+  'camera_live_view',   // v289：主畫面 AI Analysis 鏡頭即時畫面
   'dashboard',
   'shift_scheduling',   // v170：排班系統（002-17）
   'pos_live_sales',   // v214：餐館營收資訊（002-21，預設 weight 999）
@@ -709,7 +710,8 @@ function dcApiMethods_() {
     // v283：員工辨識與員工辨識總覽（僅老闆 role_weight >= 999）
     getIdentifyListV283: getIdentifyListV283, startIdentifyCaptureV283: startIdentifyCaptureV283,
     getIdentifyCaptureStatusV283: getIdentifyCaptureStatusV283, assignIdentifyCropV283: assignIdentifyCropV283,
-    getIdentifyOverviewV283: getIdentifyOverviewV283, getIdentifyImagesV283: getIdentifyImagesV283   // v170：排班系統：公開唯讀，open 店清單（Daily Check 與 Check-in 2 共用）
+    getIdentifyOverviewV283: getIdentifyOverviewV283, getIdentifyImagesV283: getIdentifyImagesV283,
+    getCameraLiveStoresV289: getCameraLiveStoresV289   // v170：排班系統：公開唯讀，open 店清單（Daily Check 與 Check-in 2 共用）
   };
 }
 
@@ -20417,6 +20419,7 @@ var PERM_PAGE_CODES_V110 = {
   ai_analysis: '002-25',   // v284：主畫面 AI Analysis（僅老闆 role_weight >= 999）
   checkin_employee_identify: '002-23',   // v284：AI Analysis「員工辨識」（僅老闆 role_weight >= 999）
   checkin_employee_identify_overview: '002-24',   // v283：出勤系統「員工辨識總覽」分頁（僅老闆 role_weight >= 999）
+  camera_live_view: '002-26',   // v289：AI Analysis「鏡頭即時畫面」（僅老闆 role_weight >= 999）
   dash_weekly: '002-13', dash_daily: '002-13', dash_store: '002-13', dash_compare: '002-13',   // 子分頁沿用 002-13（Todd 12/15：只有主畫面頁面有列）
   xlb_recent: '002-4', meeting_records: '002-8'   // 頁內子功能跟著所在頁面（推論：Todd 未另給編號）
 };
@@ -20432,6 +20435,7 @@ var PERM_ALL_FUNCTIONS_V110 = ['morning', 'pre_open', 'evening', 'restaurant_aud
   'restaurant_snapshot',   // v259-draft：今日總覽 / Restaurant Snapshot
   'checkin_employee_identify',   // v283：員工辨識（僅老闆）
   'checkin_employee_identify_overview',   // v283：員工辨識總覽（僅老闆）
+  'camera_live_view',   // v289：鏡頭即時畫面（僅老闆）
   'ai_analysis'];   // v284：AI Analysis（僅老闆）
 
 function permReadTableV110_() {
@@ -20554,7 +20558,7 @@ var PERM_DEFAULT_PARENT_BY_CODE_V208 = {
   '002-1': '002-19', '002-2': '002-19', '002-3': '002-19',
   '002-4': '002-19', '002-5': '002-19', '002-18': '002-19',
   '002-9': '002-20', '002-10': '002-20',
-  '002-23': '002-25', '002-24': '002-25'
+  '002-23': '002-25', '002-24': '002-25', '002-26': '002-25'
 };
 
 function permGroupVisibleV208_(v, gcode) {
@@ -20612,6 +20616,7 @@ function permHomeGroupsV208_(session) {
   }
   parentByCode['002-23'] = '002-25';
   parentByCode['002-24'] = '002-25';
+  parentByCode['002-26'] = '002-25';
   if (groupCodes.indexOf('002-25') < 0) groupCodes.push('002-25');
   var aiAllowed = v284AiAllowed_(session, 'ai_analysis');
   if (!aiAllowed) groupCodes = groupCodes.filter(function (gc0) { return gc0 !== '002-25'; });
@@ -20636,8 +20641,10 @@ function permHomeGroupsV208_(session) {
   if (!aiAllowed) {
     delete parentByCode['002-23'];
     delete parentByCode['002-24'];
+    delete parentByCode['002-26'];
     delete parentByItem['checkin_employee_identify'];
     delete parentByItem['checkin_employee_identify_overview'];
+    delete parentByItem['camera_live_view'];
     delete parentByItem['ai_analysis'];
   }
   return {
@@ -21132,7 +21139,7 @@ function v283StripIp_(msg) {
 }
 
 function v284IsAiFunction_(id) {
-  return id === 'ai_analysis' || id === 'checkin_employee_identify' || id === 'checkin_employee_identify_overview';
+  return id === 'ai_analysis' || id === 'checkin_employee_identify' || id === 'checkin_employee_identify_overview' || id === 'camera_live_view';
 }
 
 // v284：父群組與兩個子功能一律只限 role_weight >= 999；不接受 exception_pages。
@@ -21154,10 +21161,10 @@ function v284AiAllowed_(session, id) {
 }
 
 // 既有老闆工作階段若在 v284 遷移前登入，補讀權限表，讓主畫面取得 AI Analysis。
-function v284RefreshAiPerms_(token, session) {
+function v284RefreshAiPerms_(token, session, needCode) {
   if (!session || !v282IsOwner_(session)) return;
   var p = session.permV110;
-  if (p && p.loaded && p.v && Object.prototype.hasOwnProperty.call(p.v, '002-25')) return;
+  if (p && p.loaded && p.v && Object.prototype.hasOwnProperty.call(p.v, '002-25') && (!needCode || Object.prototype.hasOwnProperty.call(p.v, needCode))) return;
   var t = permReadTableV110_();
   if (!t) return;
   if (!session.permV110) session.permV110 = {};
@@ -21281,6 +21288,68 @@ function getIdentifyImagesV283(token, payload) {
   return v283Dispatch_(token, ['checkin_employee_identify', 'checkin_employee_identify_overview'], '/checkin/identify/images', payload);
 }
 // ===== end v283 =====
+
+// ===== v289（Todd 2026-12-30 確認）：AI Analysis「鏡頭即時畫面」（002-26；僅老闆 role_weight >= 999） =====
+// 不在公開原始碼內寫任何店內 Tailscale 位址；驗證為老闆且 002-25 / 002-26 皆可見後，
+// 優先讀可選 Script Property（CAMERA_LIVE_STORES_JSON），否則向 Mac Air 後端 /camera/live/stores 載入分店清單。
+function v289NormalizeCameraStore_(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  var enabled = raw.enabled === true;
+  var url = enabled && typeof raw.url === 'string' ? raw.url.trim() : '';
+  if (url && !/^https?:\/\//i.test(url)) url = '';
+  return {
+    store_key: String(raw.store_key || '').trim(),
+    store_name: String(raw.store_name || '').trim(),
+    enabled: enabled && !!url,
+    camera_count: isFinite(Number(raw.camera_count)) ? Math.max(0, Math.floor(Number(raw.camera_count))) : 0,
+    status_label: String(raw.status_label || (enabled ? '已啟用 · 本機快取' : '待啟用 · 接上 NVR 後開啟')).trim(),
+    summary: String(raw.summary || '').trim(),
+    url: (enabled && url) ? url : ''
+  };
+}
+
+function getCameraLiveStoresV289(token, payload) {
+  var session = loadSession_(token);
+  if (!session) return fail_('NO_SESSION');
+  v284RefreshAiPerms_(token, session, '002-26');
+  var denied = v283CheckOwnerIdentify_(session, 'camera_live_view');
+  if (denied) return denied;
+  // 可選覆蓋：若在 Apps Script Script Properties 設定 CAMERA_LIVE_STORES_JSON，則直接使用該清單
+  try {
+    var propRaw = String(getProp_('CAMERA_LIVE_STORES_JSON') || '').trim();
+    if (propRaw) {
+      var parsed = JSON.parse(propRaw);
+      if (Array.isArray(parsed) && parsed.length) {
+        var norm = [];
+        for (var i = 0; i < parsed.length; i++) {
+          var st = v289NormalizeCameraStore_(parsed[i]);
+          if (st && st.store_name) norm.push(st);
+        }
+        if (norm.length) {
+          return { ok: true, version: APP_VERSION, source: 'script_property', stores: norm };
+        }
+      }
+    }
+  } catch (eProp) {}
+  var res = v283MacCall_('/camera/live/stores', { account_id: String(session.account_id || '') });
+  if (!res || !res.ok) return res;
+  var outStores = [];
+  if (Array.isArray(res.stores)) {
+    for (var j = 0; j < res.stores.length; j++) {
+      var st2 = v289NormalizeCameraStore_(res.stores[j]);
+      if (st2 && st2.store_name) outStores.push(st2);
+    }
+  }
+  return {
+    ok: true,
+    version: APP_VERSION,
+    source: 'mac_backend',
+    fetched_at_ct: res.fetched_at_ct || '',
+    stores: outStores
+  };
+}
+// ===== end v289 =====
+
 
 
 /** 權重表讀得到時的判斷。 */
