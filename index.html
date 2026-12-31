@@ -2688,7 +2688,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v289 · 2026-12-30 20:21 CST</p>
+<p id="wwd-app-version">版本 v290 · 2026-12-30 21:26 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2738,7 +2738,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v289 · 2026-12-30 20:21 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v290 · 2026-12-30 21:26 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -3344,6 +3344,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
         </div>
         <p class="wwd-ci-status" id="wwd-v283-id-status" role="status"></p>
         <div id="wwd-v283-id-unavail" class="wwd-v283-notice" hidden></div>
+        <div id="wwd-v290-id-store-note" class="wwd-v290-store-note" role="note" hidden></div>
         <div id="wwd-v283-id-body">
           <div class="wwd-v283-pills" id="wwd-v283-id-filters">
             <button type="button" class="wwd-v283-pill is-active" data-v283-filter="pending">待辨識 (<span data-v283-cnt="pending">0</span>)</button>
@@ -3391,6 +3392,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
         </div>
         <p class="wwd-ci-status" id="wwd-v283-ov-status" role="status"></p>
         <div id="wwd-v283-ov-unavail" class="wwd-v283-notice" hidden></div>
+        <div id="wwd-v290-ov-store-note" class="wwd-v290-store-note" role="note" hidden></div>
         <div id="wwd-v283-ov-body">
           <div class="wwd-v283-kpi-grid" id="wwd-v283-ov-kpis"></div>
           <div class="wwd-v283-pills" id="wwd-v283-ov-filters">
@@ -32920,6 +32922,9 @@ function wwdV207Request_(row){
 .wwd-v289-sub{margin:4px 0 0;font-size:13px;color:#475569;line-height:1.4}
 .wwd-v289-tailscale-note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.5;color:#1e3a8a;margin-bottom:12px}
 .wwd-v289-store-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.wwd-v290-store-note{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.5;color:#334155;margin:0 0 12px}
+.wwd-v290-store-note strong{color:#0f172a}
+.wwd-v290-store-note-line{display:block;margin-top:2px}
 .wwd-v289-store-card{border:1px solid #dbe4ef;border-radius:14px;padding:14px;background:#ffffff;box-shadow:0 1px 3px rgba(15,23,42,.05)}
 .wwd-v289-store-card.is-disabled{background:#f8fafc;border-color:#e2e8f0}
 .wwd-v289-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
@@ -47260,6 +47265,29 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
 // ===== v284：主畫面 AI Analysis（002-25），老闆限定「員工辨識」（002-23）與「員工辨識總覽」（002-24） =====
 (function(){
   var idState = { store: 'plano_1505', filter: 'pending', page: 1, pageSize: 10, employees: [], items: [], pollTimer: null, loading: false };
+  var V290_STORE_NOTES = {
+    plano_1505: {
+      camera_summary: '26 支鏡頭（室內鏡頭掃描）',
+      schedule_note: 'Camera AI 排程：09:45 起開始掃描；中午 12:00 後停掃前場 Dining，僅留廚房後場；支援 AI 打卡比對'
+    },
+    lewisville_2505: {
+      camera_summary: '第一台 DVR 16 支＋第二台 DVR 19 支（8 支室外不掃、8 支室內含備料／飲料吧／三個廚房區）',
+      schedule_note: 'Camera AI 排程：09:45 起開始掃描；中午 12:00 後停掃前場 Dining，僅留廚房後場；以過去一週廚房錄影補參考照片後啟用 AI 打卡比對'
+    }
+  };
+  function v290RenderStoreNote(elId, storeKey, res){
+    var el = document.getElementById(elId);
+    if (!el) return;
+    var fb = V290_STORE_NOTES[storeKey] || null;
+    var cam = (res && res.camera_summary) ? String(res.camera_summary) : (fb ? fb.camera_summary : '');
+    var sch = (res && res.schedule_note) ? String(res.schedule_note) : (fb ? fb.schedule_note : '');
+    if (!cam && !sch) { el.hidden = true; el.innerHTML = ''; return; }
+    var html = '';
+    if (cam) html += '<span class="wwd-v290-store-note-line"><strong>鏡頭範圍：</strong>' + esc(cam) + '</span>';
+    if (sch) html += '<span class="wwd-v290-store-note-line"><strong>排程與比對：</strong>' + esc(sch) + '</span>';
+    el.innerHTML = html;
+    el.hidden = false;
+  }
   var ovState = { store: 'plano_1505', filter: 'all', search: '', data: null, loading: false };
   var imgCache = {};
 
@@ -47625,11 +47653,13 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
       if (res.available === false) {
         stopPoll();
         if (unavail) { unavail.textContent = res.message || '此門市攝影機服務尚未上線'; unavail.hidden = false; }
+        var snOff = document.getElementById('wwd-v290-id-store-note'); if (snOff) snOff.hidden = true;
         if (body) body.hidden = true;
         if (capBtn) capBtn.disabled = true;
         return;
       }
       if (unavail) unavail.hidden = true;
+      v290RenderStoreNote('wwd-v290-id-store-note', idState.store, res);
       if (body) body.hidden = false;
       updateCaptureBtn(res.capture_status);
       if (res.capture_status && res.capture_status.running) startPollCapture();
@@ -47746,10 +47776,12 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
       setStatus('wwd-v283-ov-status', '');
       if (res.available === false) {
         if (unavail) { unavail.textContent = res.message || '此門市攝影機服務尚未上線'; unavail.hidden = false; }
+        var ovOff = document.getElementById('wwd-v290-ov-store-note'); if (ovOff) ovOff.hidden = true;
         if (body) body.hidden = true;
         return;
       }
       if (unavail) unavail.hidden = true;
+      v290RenderStoreNote('wwd-v290-ov-store-note', ovState.store, res);
       if (body) body.hidden = false;
       ovState.data = res;
       renderOverview();
