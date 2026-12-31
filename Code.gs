@@ -146,7 +146,7 @@ function wallClockMergeValues_(values, displays) {
 }
 
 /** 畫面右下／底部版本標籤用。之後升版只改這兩行，doGet 會注入 Login.html。 */
-var APP_VERSION = 'v287';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
+var APP_VERSION = 'v288';   // v235：老闆出勤查詢頂部直接顯示 日｜週｜月（role_weight >= 999）；移除底部切換與重複的 週｜月
    // v233：員工出勤週對照表（班表 vs 實際打卡）＋長按橫向＋傳送 PDF；PDF 預覽與匯出改回直式、三顆按鈕回底部橫排   // v232：班表 PDF 預覽橫向時簡訊／Email／離開移到右手邊由上到下＋排班表／員工出勤一鍵切換   // v231：排班表長按固定橫向全螢幕檢視＋部門旁「傳送 PDF」預覽與簡訊／Email／離開   // v230：分析頁全圖表橫向鎖定全螢幕彈窗＋每日／每小時趨勢圖觸控追蹤十字線與明細氣泡   // v229：分析頁日模式「去年」對比，去年對應日休店（含 12-25 聖誕節公休）時改比前一個營業日   // v227：餐館營收資訊「分析」未滿週／月同期對齊、趨勢圖虛線延伸整週／整月、星期幾／通路／付款四列對比   //   // v226：餐館營收資訊「分析」分頁改版（日／週／月＋日期選擇器＋單店前後期對比＋兩店並排對比＋橫向長條圖共用金額比例尺）     // v225：出勤記錄查詢移到出勤系統第一個分頁並作為預設；店名框框加大；每店前 5% 未打卡／常遲到；排除需要打卡＝否   // v224：Snapshot 加上週同日每小時對比（色條＋累計虛線）   // v223：餐館營收資訊分頁改為 Snapshot｜Overview｜分析，預設 Snapshot   // v222：排班系統 ◀ ▶ 切週、本週及過去週唯讀、實際出勤（Record）   // v221：Snapshot 堆疊柱補上 Online Order、TOGO、Grubhub、其他   // v220：餐館營收資訊新增 Snapshot 分頁（今日每 5 分鐘快照）   // v218：餐館營收資訊拿掉 v217 自訂捲動干涉，回到原生捲動   // v217：餐館營收資訊捲動拿掉 iPhone 式回彈   // v216：餐館營收資訊底部固定分頁列＋捲動／寬度／KPI 修正   // v215：餐館營收資訊 iPhone 風格雙分頁（Overview｜分析）   // v214：新增「餐館營收資訊」頁面（002-21 pos_live_sales，預設 weight 999）   // v213：工時扣除 15:00–16:00 吃飯休息   // v211：離店 GPS 鎖定（dc_accounts.offsite_exempt＋function_permissions.requires_onsite＋dc_gps_settings）
 var APP_BUILD_DATE = '2026-12-30';   // v207：餐館 Audit「Audit Bot 稽核」分頁長按一筆 → 「重新稽核」／「離開」（只有老闆 role_weight >= 999）；v206：修正口述稽核標準筆記掛到錯的照片（稽核明細 v197 排序後，筆記按鈕仍依原始順序對應）；照片列加上 photoField；v205：餐館 Audit「Audit Bot 稽核」分頁改版（篩選列同 Overview、依分店→檢查類型分組攤開、一行一筆、老闆每列刪除）；v204：修正 v203 餐館 Audit「關店前檢查」載入失敗（readPreCloseAuditList_ 呼叫不存在的 xlbStoreNamesForKey_），改用開店前檢查相同的店別過濾與欄位；getPreCloseAuditList 加入綁店帳號店別限制；v203：新增「關店前檢查」（pre_closing，3 區 18 張照片，接 Mac /preclose/*＋Audit Bot webhook＋餐館 Audit 總覽／單店燈號與 10 秒自動刷新）；v202：餐館 Audit 總覽與 Audit Bot 稽核清單每 10 秒比對 Mac 稽核寫入時間戳，有新稽核就自動更新燈號（v201：開店前檢查／小籠包廚房夜間衛生檢查整體分只讀資料庫「整體」列（v200：v199 週／月平均色階燈號＋週／月 ‹ › 導覽修正＋下拉選單焦點不重設
 var APP_BUILD_TIME = '08:52';   // v111：最終建置的 CST 時間（寫死，執行時不讀系統時間）
@@ -701,6 +701,7 @@ function dcApiMethods_() {
     getPosAnalyticsV226: getPosAnalyticsV226,   // v226：餐館營收資訊「分析」日／週／月對比（唯讀）
   getRestaurantSnapshot: getRestaurantSnapshot,   // v259-draft：今日總覽 / Restaurant Snapshot（唯讀）
     getRestaurantOpenOrdersV271: getRestaurantOpenOrdersV271,   // v271：今日總覽 60s 輕量未結輪詢（唯讀）
+    lookupRestaurantClosedOrderV288: lookupRestaurantClosedOrderV288,   // v288：今日總覽已結帳單號查詢（唯讀）
     controlRestaurantTestSimV272: controlRestaurantTestSimV272, // v272：僅老闆啟停 wuweidin_test 30 分鐘模擬器
     getScheduleActualAttendanceV222: getScheduleActualAttendanceV222,   // v222：排班系統實際出勤（唯讀，讀既有打卡紀錄）
     getAttendanceWeekCompareV233: getAttendanceWeekCompareV233,   // v233：員工出勤週對照表（唯讀，班表 vs 實際打卡）
@@ -28219,17 +28220,31 @@ function snap280AttachNewOpen_(snap, openSnapRes, storeId) {
     snap.open.order_numbers = src.order_numbers.map(String);
   }
   if (src && Array.isArray(src.order_items)) {
-    snap.open.order_items = src.order_items.map(function (it) {
+    var mapped288 = src.order_items.map(function (it) {
       it = (it && typeof it === 'object') ? it : {};
       var age = (it.age_min == null || it.age_min === '') ? null : Number(it.age_min);
       if (age != null && !isFinite(age)) age = null;
       if (age != null && age < 0) age = 0;
+      var tot288 = (it.total == null || it.total === '') ? null : Number(it.total);
+      if (tot288 != null && !isFinite(tot288)) tot288 = null;
+      if (tot288 != null) tot288 = Math.round(tot288 * 100) / 100;
+      var ng288 = (it.num_guests == null || it.num_guests === '') ? null : Number(it.num_guests);
+      if (ng288 != null && !isFinite(ng288)) ng288 = null;
       return {
         order_number: it.order_number == null ? '' : String(it.order_number),
         opened_at_ct: it.opened_at_ct == null || it.opened_at_ct === '' ? null : String(it.opened_at_ct),
+        server_name: it.server_name == null ? '' : String(it.server_name).trim(),
+        total: tot288,
+        num_guests: ng288,
+        table_name: it.table_name == null ? '' : String(it.table_name).trim(),
+        order_type: it.order_type == null ? '' : String(it.order_type).trim(),
         age_min: age,
         is_new_10m: it.is_new_10m === true || (age != null && age <= 10)
       };
+    });
+    snap.open.order_items = snap288SortOpenOrders_(mapped288);
+    snap.open.has_order_details_v288 = snap.open.order_items.length === 0 || snap.open.order_items.some(function (x) {
+      return !!(x.server_name || x.total != null);
     });
   }
   if (src && Array.isArray(src.new_10m_order_numbers)) {
@@ -28405,6 +28420,185 @@ function getRestaurantOpenOrdersV271(token, dateStr, opts) {
     return fail_('SERVER_ERROR', errMsg_(err));
   }
 }
+
+// ===== v288（Todd 2026-12-30 電話）：今日總覽開啟中訂單依時間排序 + 已結帳單號查詢 =====
+function snap288SortOpenOrders_(items) {
+  if (!Array.isArray(items)) return [];
+  return items.slice().sort(function (a, b) {
+    var ta = (a && a.opened_at_ct) ? String(a.opened_at_ct) : '';
+    var tb = (b && b.opened_at_ct) ? String(b.opened_at_ct) : '';
+    if (ta && tb && ta !== tb) return ta < tb ? -1 : 1;
+    if (ta && !tb) return -1;
+    if (!ta && tb) return 1;
+    var oa = String((a && a.order_number) || '').trim();
+    var ob = String((b && b.order_number) || '').trim();
+    var na = Number(oa), nb = Number(ob);
+    if (oa !== '' && ob !== '' && isFinite(na) && isFinite(nb) && na !== nb) return na - nb;
+    return oa < ob ? -1 : (oa > ob ? 1 : 0);
+  });
+}
+
+function snap288NormOrderQuery_(raw) {
+  var q = raw == null ? '' : String(raw).trim();
+  q = q.replace(/^#+/, '').trim();
+  if (!q || q.length > 40) return '';
+  if (!/^[A-Za-z0-9_-]+$/.test(q)) return '';
+  return q;
+}
+
+function snap288StoreCode_(storeId) {
+  var s = String(storeId || '').trim().toLowerCase();
+  if (s === 'plano' || s === 'plano_1505' || s.indexOf('plano') >= 0) return 'plano_1505';
+  if (s === 'lewisville' || s === 'lewisville_2505' || s.indexOf('lewisville') >= 0) return 'lewisville_2505';
+  return '';
+}
+
+function snap288NormalizeClosedOrder_(r) {
+  r = (r && typeof r === 'object') ? r : {};
+  function num2(v) {
+    if (v == null || v === '') return null;
+    var n = Number(v);
+    return isFinite(n) ? Math.round(n * 100) / 100 : null;
+  }
+  function intOrNull(v) {
+    if (v == null || v === '') return null;
+    var n = Number(v);
+    return isFinite(n) ? Math.round(n) : null;
+  }
+  return {
+    order_number: r.order_number == null ? '' : String(r.order_number).trim(),
+    server_name: r.server_name == null ? '' : String(r.server_name).trim(),
+    status: r.status == null ? '' : String(r.status).trim(),
+    table_name: r.table_name == null ? '' : String(r.table_name).trim(),
+    order_type: r.order_type == null ? '' : String(r.order_type).trim(),
+    num_guests: intOrNull(r.num_guests),
+    subtotal: num2(r.subtotal),
+    tax: num2(r.tax),
+    total: num2(r.total),
+    tips: num2(r.tips),
+    order_time_ct: r.order_time_ct ? String(r.order_time_ct) : null,
+    closed_seen_at_ct: r.closed_seen_at_ct ? String(r.closed_seen_at_ct) : null,
+    last_seen_at_ct: r.last_seen_at_ct ? String(r.last_seen_at_ct) : null
+  };
+}
+
+function snap288FilterClosedOrdersLocal_(rows, storeCode, ymd, rawQuery) {
+  var q = snap288NormOrderQuery_(rawQuery);
+  if (!q || !Array.isArray(rows)) return [];
+  var ql = q.toLowerCase();
+  var sc = snap288StoreCode_(storeCode);
+  var matched = rows.filter(function (r) {
+    if (!r || typeof r !== 'object') return false;
+    if (r.is_currently_open === true) return false;
+    if (sc && r.store_code && snap288StoreCode_(r.store_code) !== sc) return false;
+    if (ymd && r.business_date && String(r.business_date).slice(0, 10) !== ymd) return false;
+    var on = String(r.order_number == null ? '' : r.order_number).trim().toLowerCase();
+    return on === ql || on.indexOf(ql) >= 0;
+  });
+  matched.sort(function (a, b) {
+    var ea = String(a.order_number || '').trim().toLowerCase() === ql ? 1 : 0;
+    var eb = String(b.order_number || '').trim().toLowerCase() === ql ? 1 : 0;
+    if (ea !== eb) return eb - ea;
+    var ca = String(a.closed_seen_at_ct || a.order_time_ct || '');
+    var cb = String(b.closed_seen_at_ct || b.order_time_ct || '');
+    if (ca !== cb) return ca < cb ? 1 : -1;
+    var oa = String(a.order_number || ''), ob = String(b.order_number || '');
+    return oa < ob ? -1 : (oa > ob ? 1 : 0);
+  });
+  return matched.slice(0, 20).map(snap288NormalizeClosedOrder_);
+}
+
+function lookupRestaurantClosedOrderV288(token, storeId, dateStr, orderQuery, opts) {
+  try {
+    var session = authCheck_(token);
+    if (!session) return fail_('AUTH_REQUIRED', '請先登入');
+    if (typeof permHiddenV146_ === 'function' && permHiddenV146_(session, '002-22')) {
+      return fail_('FORBIDDEN', '無權限查詢今日總覽');
+    }
+    if (typeof permCodeAllowsV110_ === 'function' && !permCodeAllowsV110_(session, '002-22')) {
+      return fail_('FORBIDDEN', '無權限查詢今日總覽');
+    }
+
+    var envInfo = snap272ResolveEnv_(session, opts);
+    var ymd = (dateStr && typeof dateStr === 'string') ? dateStr.trim() : '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) {
+      ymd = Utilities.formatDate(new Date(), 'America/Chicago', 'yyyy-MM-dd');
+    }
+
+    var storeCode = snap288StoreCode_(storeId);
+    if (!storeCode) return fail_('BAD_STORE', '分店代碼無效');
+
+    var boundStore = (typeof v158BoundStoreId_ === 'function') ? v158BoundStoreId_(session) : '';
+    if (boundStore && snap288StoreCode_(boundStore) !== storeCode) {
+      return fail_('FORBIDDEN', '無權限查詢此分店訂單');
+    }
+
+    var q = snap288NormOrderQuery_(orderQuery);
+    if (!q) return fail_('BAD_INPUT', '請輸入有效的單號（僅限英數字、- 或 _）');
+
+    var macRes = null;
+    try {
+      macRes = dailyMacCall_('/pos/closed_order_lookup', {
+        date: ymd,
+        business_date: ymd,
+        store_code: storeCode,
+        order_number: q,
+        env: envInfo.env
+      });
+    } catch (eMac) {
+      macRes = null;
+    }
+
+    if (!macRes || !macRes.ok || !macRes.body) {
+      var errCode = (macRes && (macRes.status === 404 || (macRes.body && (macRes.body.error === 'NOT_FOUND' || macRes.body.error === 'UNKNOWN_PATH')))) ? 'ENDPOINT_NOT_DEPLOYED' : 'MAC_UNAVAILABLE';
+      return {
+        ok: true,
+        version: APP_VERSION,
+        backend_ready: false,
+        reason: errCode,
+        env: envInfo.env,
+        date: ymd,
+        store_code: storeCode,
+        query: q,
+        found: false,
+        count: 0,
+        orders: [],
+        open_match: null,
+        message: errCode === 'ENDPOINT_NOT_DEPLOYED'
+          ? '已結帳單號查詢端點（/pos/closed_order_lookup）尚未部署至 Mac Air，部署後即可即時查詢。'
+          : '目前無法連線至 Mac Air POS 資料庫，請稍後再試。'
+      };
+    }
+
+    var body = macRes.body;
+    var rawOrders = Array.isArray(body.orders) ? body.orders : [];
+    var orders = rawOrders.map(snap288NormalizeClosedOrder_);
+    var openMatch = (body.open_match && typeof body.open_match === 'object') ? {
+      order_number: String(body.open_match.order_number || ''),
+      server_name: String(body.open_match.server_name || '').trim(),
+      total: body.open_match.total != null && isFinite(Number(body.open_match.total)) ? Math.round(Number(body.open_match.total) * 100) / 100 : null,
+      opened_at_ct: body.open_match.opened_at_ct ? String(body.open_match.opened_at_ct) : null
+    } : null;
+
+    return {
+      ok: true,
+      version: APP_VERSION,
+      backend_ready: true,
+      env: envInfo.env,
+      date: ymd,
+      store_code: storeCode,
+      query: q,
+      found: orders.length > 0,
+      count: orders.length,
+      orders: orders,
+      open_match: openMatch
+    };
+  } catch (err) {
+    Logger.log('lookupRestaurantClosedOrderV288 error: %s', errMsg_(err));
+    return fail_('SERVER_ERROR', errMsg_(err));
+  }
+}
+// ===== end v288 =====
 
 /**
  * v272：僅老闆（role_weight >= 999）可啟停隔離測試資料庫 wuweidin_test 的 30 分鐘有快有慢模擬器

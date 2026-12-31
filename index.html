@@ -2688,7 +2688,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v287 · 2026-12-30 19:27 CST</p>
+<p id="wwd-app-version">版本 v288 · 2026-12-30 19:55 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2738,7 +2738,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v287 · 2026-12-30 19:27 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v288 · 2026-12-30 19:55 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -44699,6 +44699,36 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
 .wwd-rs287-empty,.wwd-rs287-note{font-size:14px;color:#64748b;padding:16px 0;text-align:center}
 .wwd-rs287-note{font-size:12.5px;padding:8px 0 0;text-align:left}
 @media (max-width:480px){.wwd-rs287-modal{align-items:flex-end;padding:0}.wwd-rs287-sheet{max-width:none;border-radius:16px 16px 0 0;max-height:78vh;padding-bottom:env(safe-area-inset-bottom,0px)}}
+/* v288：今日總覽 Open（開啟中）與 Closed（已結帳）點擊彈窗 */
+#wwd-snapshot-screen .wwd-rs288-tap{cursor:pointer;-webkit-tap-highlight-color:rgba(31,78,121,.12);touch-action:manipulation;transition:background .15s ease,box-shadow .15s ease}
+#wwd-snapshot-screen .wwd-rs271-mrow.wwd-rs288-tap:hover,#wwd-snapshot-screen .wwd-rs271-zone.wwd-rs288-tap:hover{box-shadow:0 0 0 1.5px rgba(31,78,121,.35);filter:brightness(.98)}
+#wwd-snapshot-screen .wwd-rs271-mrow.wwd-rs288-tap:active,#wwd-snapshot-screen .wwd-rs271-zone.wwd-rs288-tap:active{transform:scale(.995)}
+#wwd-snapshot-screen .wwd-rs271-mrow.wwd-rs288-tap:focus-visible,#wwd-snapshot-screen .wwd-rs271-zone.wwd-rs288-tap:focus-visible{outline:2px solid #1f4e79;outline-offset:1px}
+#wwd-snapshot-screen .wwd-rs288-tap .wwd-rs271-mtag,#wwd-snapshot-screen .wwd-rs288-tap .wwd-rs271-zone-hdr > span:first-child{text-decoration:underline dotted currentColor;text-underline-offset:3px}
+.wwd-rs288-order-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;margin-bottom:8px}
+.wwd-rs288-order-row:last-child{margin-bottom:0}
+.wwd-rs288-order-left{min-width:0;flex:1}
+.wwd-rs288-order-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wwd-rs288-ordno{font-size:15px;font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums}
+.wwd-rs288-ordtime{font-size:12px;color:#475569;font-variant-numeric:tabular-nums}
+.wwd-rs288-newtag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:#dcfce7;color:#166534}
+.wwd-rs288-ordmeta{font-size:12px;color:#475569;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wwd-rs288-ordprice{font-size:15px;font-weight:800;color:#1f4e79;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wwd-rs288-banner{font-size:12px;color:#92400e;background:#fef3c7;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.45}
+.wwd-rs288-search-bar{display:flex;gap:8px;padding:12px 16px 8px;border-bottom:1px solid #f1f5f9;background:#fff}
+.wwd-rs288-search-input{flex:1;min-width:0;height:40px;padding:0 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:15px;color:#0f172a;background:#f8fafc;box-sizing:border-box;outline:none}
+.wwd-rs288-search-input:focus{border-color:#1f4e79;background:#fff;box-shadow:0 0 0 3px rgba(31,78,121,.12)}
+.wwd-rs288-search-btn{height:40px;padding:0 16px;border:0;border-radius:10px;background:#1f4e79;color:#fff;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+.wwd-rs288-search-btn:hover{background:#163a5c}
+.wwd-rs288-search-btn:disabled{opacity:.55;cursor:not-allowed}
+.wwd-rs288-result-card{border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;background:#f8fafc;margin-bottom:10px}
+.wwd-rs288-result-card:last-child{margin-bottom:0}
+.wwd-rs288-result-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed #cbd5e1}
+.wwd-rs288-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13px}
+.wwd-rs288-kv-lbl{font-size:11px;color:#64748b;display:block}
+.wwd-rs288-kv-val{font-size:13px;font-weight:600;color:#0f172a;font-variant-numeric:tabular-nums}
+.wwd-rs288-status-badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#dbeafe;color:#1e40af}
+
 /* ===== end v287 ===== */
 
 #wwd-snapshot-screen .wwd-rs281-sep{color:#64748b;font-weight:600}
@@ -45356,6 +45386,279 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     if ((ev.key === 'Escape' || ev.key === 'Esc') && v287Modal_ && !v287Modal_.hidden) { ev.preventDefault(); v287Close_(); }
   });
   // ===== end v287 =====
+  // ===== v288（Todd 2026-12-30 電話）：今日總覽 Open（開啟中）訂單列表 + Closed（已結帳）單號查詢 =====
+  function v288TapAttrs_(kind){
+    var lbl = kind === 'open'
+      ? tr_('查看開啟中訂單列表', 'View open orders list', 'Ver órdenes abiertas')
+      : tr_('輸入單號查詢已結帳訂單', 'Search closed order by number', 'Buscar orden cerrada por número');
+    return ' data-rs288-orders="' + kind + '" role="button" tabindex="0" aria-haspopup="dialog" aria-label="' + esc_(lbl) + '" title="' + esc_(lbl) + '"';
+  }
+  function v288FmtMoney_(v){
+    if (v == null || v === '' || !isFinite(Number(v))) return tr_('待補', 'N/A', 'Pend.');
+    var n = Number(v);
+    var neg = n < 0 ? '-' : '';
+    return neg + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function v288FmtTime_(ts){
+    if (!ts) return tr_('待補', 'N/A', 'Pend.');
+    var s = String(ts).trim();
+    var m = s.match(/(\d{2}:\d{2})(?::\d{2})?/);
+    return m ? (m[1] + ' CST') : s;
+  }
+  function v288SortOpenItems_(items){
+    if (!Array.isArray(items)) return [];
+    return items.slice().sort(function(a, b){
+      var ta = (a && a.opened_at_ct) ? String(a.opened_at_ct) : '';
+      var tb = (b && b.opened_at_ct) ? String(b.opened_at_ct) : '';
+      if (ta && tb && ta !== tb) return ta < tb ? -1 : 1;
+      if (ta && !tb) return -1;
+      if (!ta && tb) return 1;
+      var oa = String((a && a.order_number) || '').trim();
+      var ob = String((b && b.order_number) || '').trim();
+      var na = Number(oa), nb = Number(ob);
+      if (oa !== '' && ob !== '' && isFinite(na) && isFinite(nb) && na !== nb) return na - nb;
+      return oa < ob ? -1 : (oa > ob ? 1 : 0);
+    });
+  }
+
+  var v288OpenModal_ = null, v288ClosedModal_ = null, v288LastFocus_ = null, v288ClosedStore_ = '';
+
+  function v288CloseAll_(){
+    var closedAny = false;
+    if (v288OpenModal_ && !v288OpenModal_.hidden) { v288OpenModal_.hidden = true; closedAny = true; }
+    if (v288ClosedModal_ && !v288ClosedModal_.hidden) { v288ClosedModal_.hidden = true; closedAny = true; }
+    if (closedAny && v288LastFocus_ && typeof v288LastFocus_.focus === 'function') {
+      try { v288LastFocus_.focus({ preventScroll: true }); } catch (e) {}
+    }
+    if (closedAny) v288LastFocus_ = null;
+  }
+
+  function v288EnsureOpenModal_(){
+    if (v288OpenModal_ && document.body.contains(v288OpenModal_)) return v288OpenModal_;
+    var m = document.createElement('div');
+    m.id = 'wwd-rs288-open-modal';
+    m.className = 'wwd-rs287-modal';
+    m.hidden = true;
+    m.innerHTML =
+      '<div class="wwd-rs287-backdrop" data-rs288-close="1"></div>' +
+      '<div class="wwd-rs287-sheet" role="dialog" aria-modal="true" aria-labelledby="wwd-rs288-open-title">' +
+        '<div class="wwd-rs287-head">' +
+          '<div><h2 class="wwd-rs287-title" id="wwd-rs288-open-title"></h2><p class="wwd-rs287-sub" id="wwd-rs288-open-sub"></p></div>' +
+          '<button type="button" class="wwd-rs287-close" data-rs288-close="1" aria-label="' + esc_(tr_('關閉', 'Close', 'Cerrar')) + '">×</button>' +
+        '</div>' +
+        '<div class="wwd-rs287-list" id="wwd-rs288-open-list"></div>' +
+      '</div>';
+    m.addEventListener('click', function(ev){
+      var c = ev.target && ev.target.closest ? ev.target.closest('[data-rs288-close]') : null;
+      if (c) { ev.preventDefault(); v288CloseAll_(); }
+    });
+    document.body.appendChild(m);
+    v288OpenModal_ = m;
+    return m;
+  }
+
+  function v288OpenOrders_(sid){
+    var d = state.storesById[sid];
+    if (!d) return;
+    v288CloseAll_();
+    var m = v288EnsureOpenModal_();
+    v288LastFocus_ = document.activeElement;
+    var openObj = d.open || {};
+    var items = Array.isArray(openObj.order_items) ? v288SortOpenItems_(openObj.order_items) : [];
+    var cnt = items.length || (openObj.tickets != null ? zeroNum_(openObj.tickets) : 0);
+    m.querySelector('#wwd-rs288-open-title').textContent = (d.store_name || sid) + ' · ' + tr_('開啟中訂單', 'Open Orders', 'Órdenes abiertas') + '（' + cnt + tr_(' 單', ' tickets', ' órdenes') + '）';
+    m.querySelector('#wwd-rs288-open-sub').textContent = tr_('依開單時間由早到晚排序（CST）', 'Sorted chronologically by order time (CST)', 'Ordenadas por hora (CST)');
+    var html = '';
+    if (!items.length) {
+      if (openObj.tickets != null && zeroNum_(openObj.tickets) > 0) {
+        html = '<div class="wwd-rs287-empty">' + esc_(tr_('目前無法取得未結訂單明細，請點「重新整理」重試', 'Open order details unavailable. Tap Refresh to retry.', 'Detalles no disponibles.')) + '</div>';
+      } else {
+        html = '<div class="wwd-rs287-empty">' + esc_(tr_('目前沒有開啟中的訂單', 'No open orders right now', 'No hay órdenes abiertas')) + '</div>';
+      }
+    } else {
+      var missingDetail = items.every(function(x){ return !x.server_name && x.total == null; });
+      if (missingDetail) {
+        html += '<div class="wwd-rs288-banner">' + esc_(tr_('目前後端尚未回傳 Server 與總價錢欄位（待 Mac Air server.py 更新後自動顯示）。', 'Server and total price will appear once Mac Air server.py is updated.', 'Server y total aparecerán tras actualizar el servidor.')) + '</div>';
+      }
+      items.forEach(function(it){
+        var ordNo = it.order_number ? ('#' + it.order_number) : tr_('待補', 'N/A', 'Pend.');
+        var srv = it.server_name ? String(it.server_name) : tr_('待補', 'N/A', 'Pend.');
+        var extra = [];
+        if (it.table_name) extra.push(tr_('桌號 ', 'Table ', 'Mesa ') + it.table_name);
+        if (it.num_guests != null) extra.push(String(it.num_guests) + tr_(' 人', ' guests', ' pers.'));
+        var metaTxt = 'Server：' + srv + (extra.length ? (' · ' + extra.join(' · ')) : '');
+        html +=
+          '<div class="wwd-rs288-order-row" data-rs288-ordno="' + esc_(it.order_number || '') + '">' +
+            '<div class="wwd-rs288-order-left">' +
+              '<div class="wwd-rs288-order-top">' +
+                '<span class="wwd-rs288-ordno">' + esc_(ordNo) + '</span>' +
+                '<span class="wwd-rs288-ordtime">' + esc_(v288FmtTime_(it.opened_at_ct)) + '</span>' +
+                (it.is_new_10m ? '<span class="wwd-rs288-newtag">' + esc_(tr_('新單', 'NEW', 'NUEVA')) + '</span>' : '') +
+              '</div>' +
+              '<div class="wwd-rs288-ordmeta">' + esc_(metaTxt) + '</div>' +
+            '</div>' +
+            '<div class="wwd-rs288-ordprice">' + esc_(v288FmtMoney_(it.total)) + '</div>' +
+          '</div>';
+      });
+    }
+    m.querySelector('#wwd-rs288-open-list').innerHTML = html;
+    m.setAttribute('data-rs288-store', sid);
+    m.hidden = false;
+    var cb = m.querySelector('.wwd-rs287-close');
+    if (cb) { try { cb.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function v288EnsureClosedModal_(){
+    if (v288ClosedModal_ && document.body.contains(v288ClosedModal_)) return v288ClosedModal_;
+    var m = document.createElement('div');
+    m.id = 'wwd-rs288-closed-modal';
+    m.className = 'wwd-rs287-modal';
+    m.hidden = true;
+    m.innerHTML =
+      '<div class="wwd-rs287-backdrop" data-rs288-close="1"></div>' +
+      '<div class="wwd-rs287-sheet" role="dialog" aria-modal="true" aria-labelledby="wwd-rs288-closed-title">' +
+        '<div class="wwd-rs287-head">' +
+          '<div><h2 class="wwd-rs287-title" id="wwd-rs288-closed-title"></h2><p class="wwd-rs287-sub" id="wwd-rs288-closed-sub"></p></div>' +
+          '<button type="button" class="wwd-rs287-close" data-rs288-close="1" aria-label="' + esc_(tr_('關閉', 'Close', 'Cerrar')) + '">×</button>' +
+        '</div>' +
+        '<form class="wwd-rs288-search-bar" id="wwd-rs288-closed-form">' +
+          '<input type="text" class="wwd-rs288-search-input" id="wwd-rs288-closed-input" inputmode="search" autocomplete="off" placeholder="' + esc_(tr_('輸入單號（例如 252 或 #252）', 'Enter order # (e.g. 252)', 'Ingrese # de orden')) + '" aria-label="' + esc_(tr_('單號', 'Order Number', 'Número de orden')) + '">' +
+          '<button type="submit" class="wwd-rs288-search-btn" id="wwd-rs288-closed-btn">' + esc_(tr_('查詢', 'Search', 'Buscar')) + '</button>' +
+        '</form>' +
+        '<div class="wwd-rs287-list" id="wwd-rs288-closed-result"></div>' +
+      '</div>';
+    m.addEventListener('click', function(ev){
+      var c = ev.target && ev.target.closest ? ev.target.closest('[data-rs288-close]') : null;
+      if (c) { ev.preventDefault(); v288CloseAll_(); }
+    });
+    var form = m.querySelector('#wwd-rs288-closed-form');
+    if (form) {
+      form.addEventListener('submit', function(ev){
+        ev.preventDefault();
+        v288RunClosedSearch_();
+      });
+    }
+    document.body.appendChild(m);
+    v288ClosedModal_ = m;
+    return m;
+  }
+
+  function v288OpenClosed_(sid){
+    var d = state.storesById[sid];
+    if (!d) return;
+    v288CloseAll_();
+    var m = v288EnsureClosedModal_();
+    v288LastFocus_ = document.activeElement;
+    v288ClosedStore_ = sid;
+    var dateInput = document.getElementById('wwd-rs259-date');
+    var dStr = state.date || (dateInput && dateInput.value) || '';
+    m.querySelector('#wwd-rs288-closed-title').textContent = (d.store_name || sid) + ' · ' + tr_('查詢已結帳訂單', 'Lookup Closed Order', 'Buscar orden cerrada');
+    m.querySelector('#wwd-rs288-closed-sub').textContent = (dStr ? (dStr + ' · ') : '') + tr_('手動輸入單號查詢', 'Enter order number to search', 'Ingrese el número de orden');
+    var inp = m.querySelector('#wwd-rs288-closed-input');
+    if (inp) inp.value = '';
+    var resEl = m.querySelector('#wwd-rs288-closed-result');
+    if (resEl) resEl.innerHTML = '<div class="wwd-rs287-empty">' + esc_(tr_('請輸入單號後按「查詢」或 Enter', 'Enter an order number and tap Search', 'Ingrese un número de orden y pulse Buscar')) + '</div>';
+    m.setAttribute('data-rs288-store', sid);
+    m.hidden = false;
+    if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  var v288SearchSeq_ = 0;
+  function v288RunClosedSearch_(){
+    if (!v288ClosedModal_ || v288ClosedModal_.hidden) return;
+    var inp = v288ClosedModal_.querySelector('#wwd-rs288-closed-input');
+    var btn = v288ClosedModal_.querySelector('#wwd-rs288-closed-btn');
+    var resEl = v288ClosedModal_.querySelector('#wwd-rs288-closed-result');
+    if (!inp || !resEl) return;
+    var raw = String(inp.value || '').trim();
+    var cleaned = raw.replace(/^#+/, '').trim();
+    if (!cleaned) {
+      resEl.innerHTML = '<div class="wwd-rs287-empty">' + esc_(tr_('請輸入單號', 'Please enter an order number', 'Por favor ingrese un número de orden')) + '</div>';
+      try { inp.focus(); } catch (e) {}
+      return;
+    }
+    var seq = ++v288SearchSeq_;
+    if (btn) btn.disabled = true;
+    resEl.innerHTML = '<div class="wwd-rs287-empty">' + esc_(tr_('查詢中…', 'Searching…', 'Buscando…')) + '</div>';
+    var tok = (typeof wwdToken === 'string' && wwdToken) ? wwdToken : '';
+    var dateInput = document.getElementById('wwd-rs259-date');
+    var dStr = state.date || (dateInput && dateInput.value) || '';
+    var opts = { env: state.envMode || 'prod' };
+    var sid = v288ClosedStore_;
+
+    var onDone = function(res){
+      if (seq !== v288SearchSeq_) return;
+      if (btn) btn.disabled = false;
+      if (!res || !res.ok) {
+        var emsg = (res && res.message) ? String(res.message) : tr_('查詢失敗，請稍後再試', 'Search failed, please try again', 'Error al buscar');
+        resEl.innerHTML = '<div class="wwd-rs287-empty">' + esc_(emsg) + '</div>';
+        return;
+      }
+      if (res.backend_ready === false) {
+        resEl.innerHTML = '<div class="wwd-rs288-banner">' + esc_(res.message || tr_('後端尚未部署已結帳查詢端點', 'Closed order lookup endpoint not deployed yet', 'Endpoint no disponible aún')) + '</div>';
+        return;
+      }
+      var list = Array.isArray(res.orders) ? res.orders : [];
+      if (!list.length) {
+        var nfHtml = '<div class="wwd-rs287-empty">' + esc_(tr_('查無此單號', 'Order not found', 'Orden no encontrada')) + '（#' + esc_(cleaned) + '）</div>';
+        if (res.open_match && res.open_match.order_number) {
+          nfHtml += '<div class="wwd-rs288-banner">' + esc_(tr_('提示：單號 #' + res.open_match.order_number + ' 目前仍為「開啟中」訂單（Server：' + (res.open_match.server_name || '待補') + '，總價錢：' + v288FmtMoney_(res.open_match.total) + '）。', 'Note: Order #' + res.open_match.order_number + ' is currently still OPEN.', 'Nota: La orden #' + res.open_match.order_number + ' sigue abierta.')) + '</div>';
+        }
+        resEl.innerHTML = nfHtml;
+        return;
+      }
+      var html = '';
+      list.forEach(function(o){
+        var ordNo = o.order_number ? ('#' + o.order_number) : tr_('待補', 'N/A', 'Pend.');
+        var stLbl = o.status ? String(o.status) : tr_('已結帳', 'Closed', 'Cerrada');
+        var tblType = [o.table_name ? (tr_('桌號 ', 'Table ', 'Mesa ') + o.table_name) : '', o.order_type || ''].filter(Boolean).join(' · ');
+        html +=
+          '<div class="wwd-rs288-result-card" data-rs288-closed-ordno="' + esc_(o.order_number || '') + '">' +
+            '<div class="wwd-rs288-result-hdr">' +
+              '<div><span class="wwd-rs288-ordno">' + esc_(ordNo) + '</span> <span class="wwd-rs288-status-badge">' + esc_(stLbl) + '</span></div>' +
+              '<div class="wwd-rs288-ordprice">' + esc_(v288FmtMoney_(o.total)) + '</div>' +
+            '</div>' +
+            '<div class="wwd-rs288-result-grid">' +
+              '<div><span class="wwd-rs288-kv-lbl">Server</span><span class="wwd-rs288-kv-val">' + esc_(o.server_name || tr_('待補', 'N/A', 'Pend.')) + '</span></div>' +
+              '<div><span class="wwd-rs288-kv-lbl">' + esc_(tr_('開單時間', 'Order Time', 'Hora')) + '</span><span class="wwd-rs288-kv-val">' + esc_(v288FmtTime_(o.order_time_ct)) + '</span></div>' +
+              '<div><span class="wwd-rs288-kv-lbl">' + esc_(tr_('結帳時間', 'Closed Time', 'Cierre')) + '</span><span class="wwd-rs288-kv-val">' + esc_(v288FmtTime_(o.closed_seen_at_ct || o.last_seen_at_ct)) + '</span></div>' +
+              '<div><span class="wwd-rs288-kv-lbl">' + esc_(tr_('小費', 'Tips', 'Propina')) + '</span><span class="wwd-rs288-kv-val">' + esc_(o.tips != null ? v288FmtMoney_(o.tips) : tr_('待補', 'N/A', 'Pend.')) + '</span></div>' +
+              (o.num_guests != null ? ('<div><span class="wwd-rs288-kv-lbl">' + esc_(tr_('人數', 'Guests', 'Personas')) + '</span><span class="wwd-rs288-kv-val">' + esc_(String(o.num_guests) + tr_(' 人', ' guests', ' pers.')) + '</span></div>') : '') +
+              (tblType ? ('<div><span class="wwd-rs288-kv-lbl">' + esc_(tr_('桌號／類型', 'Table / Type', 'Mesa / Tipo')) + '</span><span class="wwd-rs288-kv-val">' + esc_(tblType) + '</span></div>') : '') +
+            '</div>' +
+          '</div>';
+      });
+      resEl.innerHTML = html;
+    };
+
+    var onFail = function(err){
+      if (seq !== v288SearchSeq_) return;
+      if (btn) btn.disabled = false;
+      var emsg = (err && err.message) ? String(err.message) : tr_('查詢失敗，請稍後再試', 'Search failed, please try again', 'Error al buscar');
+      resEl.innerHTML = '<div class="wwd-rs287-empty">' + esc_(emsg) + '</div>';
+    };
+
+    try {
+      if (typeof runServer_ === 'function') {
+        runServer_('lookupRestaurantClosedOrderV288', [tok, sid, dStr, cleaned, opts], onDone, onFail);
+      } else if (window.google && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(onDone).withFailureHandler(onFail).lookupRestaurantClosedOrderV288(tok, sid, dStr, cleaned, opts);
+      } else {
+        onFail({ message: tr_('找不到伺服器呼叫介面', 'Server API unavailable', 'API no disponible') });
+      }
+    } catch (eCall) {
+      onFail(eCall);
+    }
+  }
+
+  document.addEventListener('keydown', function(ev){
+    if ((ev.key === 'Escape' || ev.key === 'Esc') && ((v288OpenModal_ && !v288OpenModal_.hidden) || (v288ClosedModal_ && !v288ClosedModal_.hidden))) {
+      ev.preventDefault();
+      v288CloseAll_();
+    }
+  });
+  // ===== end v288 =====
+
 
   function backRoles281_(roles) {
     roles = roles || {};
@@ -45471,13 +45774,13 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
             '<div class="wwd-rs271-mcell" role="group" aria-label="' + esc_(tr_('人數', 'Guests', 'Comensales')) + '"><span class="wwd-rs271-mv" data-rs271-field="total-guests">' + metricHtml_(d.total.guests, false, 'total-guests') + '</span></div>' +
             '<div class="wwd-rs271-mcell" role="group" aria-label="' + esc_(tr_('金額', 'Sales', 'Ventas')) + '"><span class="wwd-rs271-mv" data-rs271-field="total-amount">' + metricHtml_(d.total.amount, true, 'total-amount') + '</span></div>' +
           '</div>' +
-          '<div class="wwd-rs271-mrow is-closed">' +
+          '<div class="wwd-rs271-mrow is-closed wwd-rs288-tap"' + v288TapAttrs_('closed') + '>' +
             '<span class="wwd-rs271-mtag">' + esc_(tr_('已結帳', 'Closed', 'Cerradas')) + '</span>' +
             '<div class="wwd-rs271-mcell" role="group" aria-label="' + esc_(tr_('單數', 'Tickets', 'Órdenes')) + '"><span class="wwd-rs271-mv" data-rs271-field="closed-tickets">' + metricHtml_(d.closed.tickets, false, 'closed-tickets') + '</span></div>' +
             '<div class="wwd-rs271-mcell" role="group" aria-label="' + esc_(tr_('人數', 'Guests', 'Comensales')) + '"><span class="wwd-rs271-mv" data-rs271-field="closed-guests">' + metricHtml_(d.closed.guests, false, 'closed-guests') + '</span></div>' +
             '<div class="wwd-rs271-mcell" role="group" aria-label="' + esc_(tr_('金額', 'Sales', 'Ventas')) + '"><span class="wwd-rs271-mv" data-rs271-field="closed-amount">' + metricHtml_(d.closed.amount, true, 'closed-amount') + '</span></div>' +
           '</div>' +
-          '<div class="wwd-rs271-mrow is-open">' +
+          '<div class="wwd-rs271-mrow is-open wwd-rs288-tap"' + v288TapAttrs_('open') + '>' +
             '<span class="wwd-rs271-mtag">' + esc_(tr_('未結', 'Open', 'Abiertas')) + '</span>' +
             '<div class="wwd-rs271-mcell" role="group" aria-label="' + esc_(tr_('單數', 'Tickets', 'Órdenes')) + '"><span class="wwd-rs271-mv" data-rs271-field="open-tickets">' + metricHtml_(d.open.tickets, false, 'open-tickets') + '</span></div>' +
             '<div class="wwd-rs271-mcell" role="group" aria-label="' + esc_(tr_('人數', 'Guests', 'Comensales')) + '"><span class="wwd-rs271-mv" data-rs271-field="open-guests">' + metricHtml_(d.open.guests, false, 'open-guests') + '</span></div>' +
@@ -45490,12 +45793,12 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
             '<span class="wwd-rs271-chart-legend">' + esc_(tr_('1 張＝1 單 ｜ 20 張一疊', '1 slip = 1 ticket | 20/stack', '1 papel = 1 orden | 20/pila')) + '</span>' +
           '</div>' +
           '<div class="wwd-rs271-zones">' +
-            '<div class="wwd-rs271-zone is-open" data-rs271-zone="open">' +
+            '<div class="wwd-rs271-zone is-open wwd-rs288-tap" data-rs271-zone="open"' + v288TapAttrs_('open') + '>' +
               '<div class="wwd-rs271-zone-hdr"><span>' + esc_(tr_('未結 Open', 'Open', 'Abiertas')) + '</span><span class="wwd-rs280-hdr-right">' + newPillHtml280_(d) + '<span data-rs271-field="zone-open-cnt">' + esc_(intStr_(d.open.tickets)) + '</span></span></div>' +
               '<div class="wwd-rs271-chips" data-rs271-chips="open">' + renderChipsHtml_(d.open.tickets, 'open', undefined, openNewFlags280_(d)) + '</div>' +
             '</div>' +
             '<div class="wwd-rs271-zone-arrow" aria-hidden="true">→</div>' +
-            '<div class="wwd-rs271-zone is-closed" data-rs271-zone="closed">' +
+            '<div class="wwd-rs271-zone is-closed wwd-rs288-tap" data-rs271-zone="closed"' + v288TapAttrs_('closed') + '>' +
               '<div class="wwd-rs271-zone-hdr"><span>' + esc_(tr_('已結帳 Closed', 'Closed', 'Cerradas')) + '</span><span data-rs271-field="zone-closed-cnt">' + esc_(intStr_(d.closed.tickets)) + '</span></div>' +
               '<div class="wwd-rs271-chips" data-rs271-chips="closed">' + renderChipsHtml_(d.closed.tickets, 'closed') + '</div>' +
             '</div>' +
@@ -46208,7 +46511,18 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
       body.addEventListener('keydown', function(ev){
         if (ev.key !== 'Enter' && ev.key !== ' ' && ev.key !== 'Spacebar') return;
         var tap287 = ev.target && ev.target.closest ? ev.target.closest('[data-rs287-cat][role="button"]') : null;
-        if (!tap287) return;
+        if (!tap287) {
+          var tap288k = ev.target && ev.target.closest ? ev.target.closest('[data-rs288-orders][role="button"]') : null;
+          if (!tap288k) return;
+          var card288k = tap288k.closest('[data-rs271-store]');
+          if (card288k) {
+            ev.preventDefault();
+            var k288 = tap288k.getAttribute('data-rs288-orders');
+            if (k288 === 'open') v288OpenOrders_(card288k.getAttribute('data-rs271-store'));
+            else if (k288 === 'closed') v288OpenClosed_(card288k.getAttribute('data-rs271-store'));
+          }
+          return;
+        }
         var card287 = tap287.closest('[data-rs271-store]');
         if (card287) { ev.preventDefault(); v287Open_(card287.getAttribute('data-rs271-store'), tap287.getAttribute('data-rs287-cat')); }
       });
@@ -46217,6 +46531,17 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
         if (tap287 && body.contains(tap287)) {
           var card287 = tap287.closest('[data-rs271-store]');
           if (card287) { ev.preventDefault(); v287Open_(card287.getAttribute('data-rs271-store'), tap287.getAttribute('data-rs287-cat')); }
+          return;
+        }
+        var tap288 = ev.target && ev.target.closest ? ev.target.closest('[data-rs288-orders]') : null;
+        if (tap288 && body.contains(tap288)) {
+          var card288 = tap288.closest('[data-rs271-store]');
+          if (card288) {
+            ev.preventDefault();
+            var k288c = tap288.getAttribute('data-rs288-orders');
+            if (k288c === 'open') v288OpenOrders_(card288.getAttribute('data-rs271-store'));
+            else if (k288c === 'closed') v288OpenClosed_(card288.getAttribute('data-rs271-store'));
+          }
           return;
         }
         var btn = ev.target && ev.target.closest ? ev.target.closest('[data-rs271-refresh]') : null;
@@ -46247,6 +46572,9 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     renderTopCards: renderTopCards_,
     fallbackStores: fallbackStores_,
     applyOpenOrdersPoll: applyOpenOrdersPoll_,
+    openOrdersModalV288: v288OpenOrders_,
+    openClosedSearchModalV288: v288OpenClosed_,
+    closeOrdersModalsV288: v288CloseAll_,
     beginTimestampReadV278: beginTsRead278_,
     isOldDbReadV278: oldDbRead278_,
     recordFullTimestampV278: function(res, req, env){
