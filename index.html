@@ -2688,7 +2688,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v290 · 2026-12-30 21:26 CST</p>
+<p id="wwd-app-version">版本 v291 · 2026-12-31 00:55 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2738,7 +2738,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v290 · 2026-12-30 21:26 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v291 · 2026-12-31 00:55 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2766,6 +2766,7 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
       <button type="button" class="wwd-home-btn" id="wwd-btn-ai-identify" data-home-item="checkin_employee_identify" hidden data-i18n-en="Employee identification" data-i18n-es="Identificación de empleados">員工辨識</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-ai-identify-overview" data-home-item="checkin_employee_identify_overview" hidden data-i18n-en="Employee identification overview" data-i18n-es="Resumen de identificación de empleados">員工辨識總覽</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-ai-camera-live" data-home-item="camera_live_view" hidden data-i18n-en="Live camera view" data-i18n-es="Cámaras en vivo">鏡頭即時畫面</button>
+    <button type="button" class="wwd-home-btn" id="wwd-btn-ai-behavior" data-home-item="staff_behavior_analysis" hidden data-i18n-en="Staff behavior analysis" data-i18n-es="Análisis de comportamiento">員工行為分析</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-morning" data-home-item="morning" data-i18n-en="Front-of-house morning routine check" data-i18n-es="Revisión matutina de rutina del área de servicio">前台早上例行檢查</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-pre-open" data-home-item="pre_open" data-i18n-en="Pre-Opening Check" data-i18n-es="Revisión antes de abrir">開店前檢查</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-evening" data-home-item="evening" data-i18n-en="Pre-Closing Check" data-i18n-es="Revisión antes de cerrar">關店前檢查</button>
@@ -3436,6 +3437,108 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
         </div>
         <p class="wwd-ci-status" id="wwd-v289-cam-status" role="status"></p>
         <div id="wwd-v289-cam-list" class="wwd-v289-store-list"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+
+<div id="wwd-ai-behavior-screen" class="wwd-gate-screen wwd-sticky-page wwd-v284-ai-screen" hidden>
+  <div class="wwd-sticky-head">
+    <header class="wwd-check-header">
+      <div class="wwd-check-header-top">
+        <div>
+          <p class="wwd-check-kicker">AI Analysis</p>
+          <h1 data-i18n-en="Staff behavior analysis" data-i18n-es="Análisis de comportamiento">員工行為分析</h1>
+        </div>
+        <button type="button" class="pbtn wwd-btn-back" id="wwd-ai-behavior-back" data-i18n-en="Back to home" data-i18n-es="Volver al inicio">返回主畫面</button>
+      </div>
+    </header>
+  </div>
+  <div class="wwd-check-wrap">
+    <section id="wwd-v291-behavior-section">
+      <div class="wwd-v291-tabs" role="tablist" aria-label="員工行為分析分頁">
+        <button type="button" role="tab" id="wwd-v291-tab-review" class="wwd-v291-tab is-active" aria-selected="true" aria-controls="wwd-v291-panel-review">分析結果（Review）</button>
+        <button type="button" role="tab" id="wwd-v291-tab-settings" class="wwd-v291-tab" aria-selected="false" aria-controls="wwd-v291-panel-settings">名單與重點設定</button>
+      </div>
+
+      <div id="wwd-v291-panel-review" role="tabpanel" aria-labelledby="wwd-v291-tab-review">
+        <div class="wwd-ci-card">
+          <div class="wwd-v291-store-row">
+            <select id="wwd-v291-rev-store" class="wwd-ci-select" aria-label="選擇分店">
+              <option value="plano_1505">Plano 1505</option>
+              <option value="lewisville_2505">Lewisville 2505</option>
+            </select>
+            <span id="wwd-v291-rev-badge" class="wwd-v291-sched-badge is-on">排程已啟用 · 每日 02:00 CST</span>
+          </div>
+          <div class="wwd-v291-rule-note" role="note">
+            15:00–16:00 CST 吃飯時段不掃行為細節，僅記錄離崗／返回時間與提早離開／晚歸頻率；截圖與影片留在各分店 Mac Studio（預設 30 gigabyte FIFO 上限）。
+          </div>
+          <div class="wwd-v291-controls">
+            <input type="date" id="wwd-v291-rev-date" class="wwd-ci-input wwd-v291-date" aria-label="分析日期">
+            <button type="button" id="wwd-v291-rev-refresh" class="wwd-ci-btn is-secondary wwd-v291-ref-btn">重新整理</button>
+          </div>
+          <div class="wwd-v291-filters">
+            <select id="wwd-v291-rev-emp" class="wwd-ci-select" aria-label="依員工篩選">
+              <option value="">全部員工</option>
+            </select>
+            <select id="wwd-v291-rev-cat" class="wwd-ci-select" aria-label="依行為類別篩選">
+              <option value="">全部類別</option>
+              <option value="phone_use">看手機</option>
+              <option value="chatting">聊天</option>
+              <option value="left_post">不在崗位</option>
+              <option value="restroom">上廁所</option>
+              <option value="early_leave">吃飯提早出去</option>
+              <option value="late_return">吃飯晚回來</option>
+              <option value="not_helping_team">團隊在忙時不幫忙</option>
+              <option value="idle">閒置／發呆</option>
+              <option value="safety">安全／衛生異常</option>
+              <option value="other">其他</option>
+            </select>
+          </div>
+          <div id="wwd-v291-rev-kpis" class="wwd-v291-kpis"></div>
+          <p class="wwd-ci-status" id="wwd-v291-rev-status" role="status"></p>
+          <div id="wwd-v291-rev-list" class="wwd-v291-report-list"></div>
+        </div>
+      </div>
+
+      <div id="wwd-v291-panel-settings" role="tabpanel" aria-labelledby="wwd-v291-tab-settings" hidden>
+        <div class="wwd-ci-card">
+          <div class="wwd-v291-store-row">
+            <select id="wwd-v291-set-store" class="wwd-ci-select" aria-label="選擇分店設定">
+              <option value="plano_1505">Plano 1505</option>
+              <option value="lewisville_2505">Lewisville 2505</option>
+            </select>
+            <span id="wwd-v291-set-badge" class="wwd-v291-sched-badge is-on">排程已啟用 · 每日 02:00 CST</span>
+          </div>
+          <div class="wwd-v291-sched-card">
+            <label class="wwd-v291-switch-row" for="wwd-v291-set-sched-toggle">
+              <div>
+                <div class="wwd-v291-switch-title">每日 02:00 CST 自動行為分析排程</div>
+                <div id="wwd-v291-set-sched-sub" class="wwd-v291-switch-sub">15:00–16:00 CST 吃飯時段不掃行為細節，僅記錄離崗／返回時間與頻率</div>
+              </div>
+              <input type="checkbox" id="wwd-v291-set-sched-toggle" class="wwd-v291-checkbox">
+            </label>
+            <div class="wwd-v291-cap-row">
+              <span>媒體容量上限（分店 Mac Studio FIFO）</span>
+              <strong id="wwd-v291-set-cap-label">30 gigabyte</strong>
+            </div>
+          </div>
+          <div class="wwd-v291-set-tools">
+            <input type="search" id="wwd-v291-set-search" class="wwd-ci-input" placeholder="搜尋員工姓名或工號…">
+            <div class="wwd-v291-quick-btns">
+              <button type="button" id="wwd-v291-set-all" class="wwd-v291-pill-btn">全選</button>
+              <button type="button" id="wwd-v291-set-none" class="wwd-v291-pill-btn">全部取消</button>
+              <button type="button" id="wwd-v291-set-prio-only" class="wwd-v291-pill-btn" aria-pressed="false">僅看重點員工</button>
+            </div>
+          </div>
+          <p id="wwd-v291-set-summary" class="wwd-v291-set-summary"></p>
+          <p class="wwd-ci-status" id="wwd-v291-set-status" role="status"></p>
+          <div id="wwd-v291-set-list" class="wwd-v291-roster-list"></div>
+          <div class="wwd-v291-save-bar">
+            <button type="button" id="wwd-v291-set-save" class="wwd-v291-save-btn">儲存設定</button>
+          </div>
+        </div>
       </div>
     </section>
   </div>
@@ -4319,7 +4422,7 @@ var HOME_MENU_ITEMS = [
   'checkin',
   'dashboard'
 ,
-  'checkin_employee_identify', 'checkin_employee_identify_overview', 'camera_live_view'
+  'checkin_employee_identify', 'checkin_employee_identify_overview', 'camera_live_view', 'staff_behavior_analysis'
 ];
 
 /** v54：與 Code.gs FEATURE_ROLES_V54 必須完全一致（功能 × 角色明列名單）。畫面只顯示職稱，不顯示角色代碼。 */
@@ -4367,7 +4470,7 @@ function wwdSessionRole_(){
 
 function wwdFeatureAllowed_(feature){
   var fid = String(feature || '').trim();
-  if (fid === 'ai_analysis' || fid === 'checkin_employee_identify' || fid === 'checkin_employee_identify_overview' || fid === 'camera_live_view')
+  if (fid === 'ai_analysis' || fid === 'checkin_employee_identify' || fid === 'checkin_employee_identify_overview' || fid === 'camera_live_view' || fid === 'staff_behavior_analysis')
     return typeof window.wwdV284AiAllowed_ === 'function' && window.wwdV284AiAllowed_(fid);
   if (wwdPermAllowed_) return wwdPermAllowed_.indexOf(fid) >= 0;   // v110：權重表讀得到 → 只看伺服器依權重算出的清單（取代角色名單）
   var list = WWD_FEATURE_ROLES_V54[String(feature || '').trim()];
@@ -4428,7 +4531,7 @@ function allowedHomeItems_(){
 
 function canOpenHomeItem_(itemId){
   var id = String(itemId || '').trim();
-  if (id === 'ai_analysis' || id === 'checkin_employee_identify' || id === 'checkin_employee_identify_overview' || id === 'camera_live_view')
+  if (id === 'ai_analysis' || id === 'checkin_employee_identify' || id === 'checkin_employee_identify_overview' || id === 'camera_live_view' || id === 'staff_behavior_analysis')
     return typeof window.wwdV284AiAllowed_ === 'function' && window.wwdV284AiAllowed_(id);
   var allowed = allowedHomeItems_();
   for (var i = 0; i < allowed.length; i++) {
@@ -5435,8 +5538,8 @@ function wwdV254ClearHomeFocus_(){
 }
 
 function setView_(name){
-  if ((name === 'ai-identify' || name === 'ai-identify-overview' || name === 'ai-camera-live') &&
-      (typeof window.wwdV284AiAllowed_ !== 'function' || !window.wwdV284AiAllowed_(name === 'ai-identify' ? 'checkin_employee_identify' : (name === 'ai-identify-overview' ? 'checkin_employee_identify_overview' : 'camera_live_view')))) return;
+  if ((name === 'ai-identify' || name === 'ai-identify-overview' || name === 'ai-camera-live' || name === 'ai-behavior') &&
+      (typeof window.wwdV284AiAllowed_ !== 'function' || !window.wwdV284AiAllowed_(name === 'ai-identify' ? 'checkin_employee_identify' : (name === 'ai-identify-overview' ? 'checkin_employee_identify_overview' : (name === 'ai-camera-live' ? 'camera_live_view' : 'staff_behavior_analysis'))))) return;
   if (typeof wwdV237Sync_ === 'function') wwdV237Sync_();
   if (wwdV211ViewBlocked_(name)) { if (name !== 'home') { wwdV211Notice_(wwdV211ViewItem_(name)); try { showHome(); } catch (e211v) {} } return; }   // v211：離店時不能進入 requires_onsite 頁面
   if (name !== 'nightly-closing' && !wwdNcLeavePass_ && typeof wwdNcIsOnPage_ === 'function' && wwdNcIsOnPage_() && typeof wwdNcHasProgress_ === 'function' && wwdNcHasProgress_()) {
@@ -5452,7 +5555,7 @@ function setView_(name){
   }
   var wwdNcWasOn_ = (name !== 'nightly-closing') && typeof wwdNcIsOnPage_ === 'function' && wwdNcIsOnPage_();   // v69：這次換頁是不是「離開 Totals Report 頁」
   if (name !== 'check' && wwdXlbActive_) wwdLeaveXlbStore_();
-  document.body.classList.remove('wwd-view-schedule','wwd-view-home','wwd-view-check','wwd-view-evening','wwd-view-placeholder','wwd-view-nightly-closing','wwd-view-audit','wwd-view-restaurant-audit','wwd-view-dashboard','wwd-view-server-tips','wwd-view-checkin','wwd-view-records','wwd-view-meeting','wwd-view-revenue','wwd-view-snapshot','wwd-view-ai-identify','wwd-view-ai-identify-overview','wwd-view-ai-camera-live');   /* v214 */
+  document.body.classList.remove('wwd-view-schedule','wwd-view-home','wwd-view-check','wwd-view-evening','wwd-view-placeholder','wwd-view-nightly-closing','wwd-view-audit','wwd-view-restaurant-audit','wwd-view-dashboard','wwd-view-server-tips','wwd-view-checkin','wwd-view-records','wwd-view-meeting','wwd-view-revenue','wwd-view-snapshot','wwd-view-ai-identify','wwd-view-ai-identify-overview','wwd-view-ai-camera-live','wwd-view-ai-behavior');   /* v214 */
   document.body.classList.add('wwd-view-' + name);
   if (typeof meetingPrefetchSync_ === 'function') meetingPrefetchSync_(name);
   if (typeof placeLangToggle_ === 'function') placeLangToggle_(name);
@@ -5494,6 +5597,8 @@ function setView_(name){
   if (aiOverviewScreen) aiOverviewScreen.hidden = name !== 'ai-identify-overview';
   var aiCameraScreen = document.getElementById('wwd-ai-camera-live-screen');
   if (aiCameraScreen) aiCameraScreen.hidden = name !== 'ai-camera-live';
+  var aiBehaviorScreen = document.getElementById('wwd-ai-behavior-screen');
+  if (aiBehaviorScreen) aiBehaviorScreen.hidden = name !== 'ai-behavior';
   if (name === 'login' && typeof window.wwdV284ClearAi_ === 'function') window.wwdV284ClearAi_();
   if (name !== 'ai-identify' && typeof window.wwdV284StopAiPoll_ === 'function') window.wwdV284StopAiPoll_();
   if (window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.syncUiV277 === 'function') window.WWD_SNAP271_.syncUiV277();
@@ -25224,7 +25329,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
    The Aa button opens one shared sheet holding the existing language toggle (#wwd-lang-toggle) and the existing
    font-size group (#wwd-font-size). Store / date / time / inspector and filter rows stay in the blue area under the nav,
    restyled as one compact white card. Elements are moved, never copied: same IDs, same listeners. */
-var WWD47_SHEET_PAGES_ = ['ai-identify', 'ai-identify-overview', 'ai-camera-live', 'check', 'evening', 'placeholder', 'nightly-closing', 'restaurant-audit', 'audit', 'dashboard', 'records', 'server-tips', 'meeting', 'checkin'];
+var WWD47_SHEET_PAGES_ = ['ai-identify', 'ai-identify-overview', 'ai-camera-live', 'ai-behavior', 'check', 'evening', 'placeholder', 'nightly-closing', 'restaurant-audit', 'audit', 'dashboard', 'records', 'server-tips', 'meeting', 'checkin'];
 var wwd47SheetOpen_ = false;
 
 function wwd47Mk_(tag, cls){ var e = document.createElement(tag); if (cls) e.className = cls; return e; }
@@ -32913,7 +33018,90 @@ function wwdV207Request_(row){
 /* ---- v208：主畫面收合群組（iOS 分組卡片風格）---- */
 #wwd-home-screen .wwd-home-group{position:relative;margin:-1px 0 0;background:#fff}
 #wwd-home-screen .wwd-home-group[hidden]{display:none!important}
-#wwd-home-screen .wwd-home-btn[data-home-item="checkin_employee_identify"][hidden],#wwd-home-screen .wwd-home-btn[data-home-item="checkin_employee_identify_overview"][hidden],#wwd-home-screen .wwd-home-btn[data-home-item="camera_live_view"][hidden]{display:none!important}
+#wwd-home-screen .wwd-home-btn[data-home-item="checkin_employee_identify"][hidden],#wwd-home-screen .wwd-home-btn[data-home-item="checkin_employee_identify_overview"][hidden],#wwd-home-screen .wwd-home-btn[data-home-item="camera_live_view"][hidden],#wwd-home-screen .wwd-home-btn[data-home-item="staff_behavior_analysis"][hidden]{display:none!important}
+
+/* v291：AI Analysis 員工行為分析（002-27，單頁雙 Tab，手機版 390px 最佳化） */
+#wwd-home-screen .wwd-home-group-body .wwd-home-btn[data-home-item="staff_behavior_analysis"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3Cpolyline%20points%3D%2216%2011%2018%2013%2022%209%22%2F%3E%3C%2Fsvg%3E")}
+.wwd-v291-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e2e8f0;padding:4px;border-radius:12px;margin-bottom:12px}
+.wwd-v291-tab{min-height:42px;border:none;border-radius:9px;background:transparent;color:#334155;font-size:14px;font-weight:700;cursor:pointer;padding:6px 8px}
+.wwd-v291-tab.is-active{background:#ffffff;color:#1f4e79;box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.wwd-v291-store-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.wwd-v291-store-row .wwd-ci-select{flex:1 1 140px;min-width:0}
+.wwd-v291-sched-badge{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.25}
+.wwd-v291-sched-badge.is-on{background:#dcfce7;color:#166534}
+.wwd-v291-sched-badge.is-off{background:#fef3c7;color:#92400e}
+.wwd-v291-rule-note{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.45;color:#334155;margin-bottom:10px}
+.wwd-v291-controls{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.wwd-v291-date{flex:1 1 auto;min-width:0;min-height:42px}
+.wwd-v291-ref-btn{flex:0 0 auto;width:auto!important;min-height:42px;padding:8px 13px;white-space:nowrap}
+.wwd-v291-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.wwd-v291-filters .wwd-ci-select{min-width:0;width:100%}
+.wwd-v291-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.wwd-v291-kpi{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 6px;text-align:center}
+.wwd-v291-kpi-num{font-size:20px;font-weight:800;color:#0f172a;line-height:1.2}
+.wwd-v291-kpi-lbl{font-size:11.5px;color:#475569;margin-top:2px}
+.wwd-v291-report-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.wwd-v291-emp-card{border:1px solid #dbe4ef;border-radius:14px;padding:13px;background:#ffffff;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.wwd-v291-emp-card.is-priority{border-left:4px solid #d97706;background:#fffdf7}
+.wwd-v291-emp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}
+.wwd-v291-emp-name{margin:0;font-size:16.5px;font-weight:800;color:#0f172a;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wwd-v291-emp-meta{font-size:12px;color:#64748b;margin-top:2px}
+.wwd-v291-prio-pill{display:inline-flex;align-items:center;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:800}
+.wwd-v291-anom-pill{flex:0 0 auto;display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#fee2e2;color:#991b1b}
+.wwd-v291-anom-pill.is-ok{background:#dcfce7;color:#166534}
+.wwd-v291-summary{margin:0 0 10px;font-size:13.5px;line-height:1.5;color:#1e293b}
+.wwd-v291-break-strip{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 10px;margin-bottom:10px;font-size:12.5px;line-height:1.45;color:#334155}
+.wwd-v291-break-head{font-weight:700;color:#0f172a;margin-bottom:4px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.wwd-v291-break-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0}
+.wwd-v291-bpill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
+.wwd-v291-bpill.is-warn{background:#ffedd5;color:#9a3412}
+.wwd-v291-bpill.is-alert{background:#fee2e2;color:#991b1b}
+.wwd-v291-bpill.is-ok{background:#dcfce7;color:#166534}
+.wwd-v291-break-30d{font-size:11.5px;color:#475569}
+.wwd-v291-events{display:flex;flex-direction:column;gap:9px}
+.wwd-v291-ev{border:1px solid #e2e8f0;border-radius:11px;padding:10px;background:#fcfdff}
+.wwd-v291-ev-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:12px}
+.wwd-v291-ev-time{font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums}
+.wwd-v291-ev-cam{color:#475569}
+.wwd-v291-cat-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#e0f2fe;color:#075985}
+.wwd-v291-cat-pill.cat-phone_use{background:#fee2e2;color:#991b1b}
+.wwd-v291-cat-pill.cat-chatting{background:#fef3c7;color:#92400e}
+.wwd-v291-cat-pill.cat-left_post{background:#ffedd5;color:#9a3412}
+.wwd-v291-cat-pill.cat-restroom{background:#e0e7ff;color:#3730a3}
+.wwd-v291-cat-pill.cat-early_leave,.wwd-v291-cat-pill.cat-late_return{background:#fce7f3;color:#9d174d}
+.wwd-v291-cat-pill.cat-not_helping_team{background:#fecdd3;color:#9f1239}
+.wwd-v291-cat-pill.cat-safety{background:#fee2e2;color:#7f1d1d}
+.wwd-v291-ev-title{font-size:13px;font-weight:700;color:#0f172a;margin:0 0 3px}
+.wwd-v291-ev-desc{font-size:13px;line-height:1.45;color:#334155;margin:0 0 8px}
+.wwd-v291-ev-subnote{font-size:11.5px;color:#64748b;margin:-4px 0 8px}
+.wwd-v291-ev-media{display:flex;align-items:center;gap:10px}
+.wwd-v291-thumb{width:108px;height:68px;object-fit:cover;border-radius:8px;border:1px solid #cbd5e1;background:#e2e8f0;cursor:pointer;flex:0 0 auto}
+.wwd-v291-clip-btn{flex:1 1 auto;min-height:40px;border:none;border-radius:9px;background:#1f4e79;color:#ffffff;font-size:13.5px;font-weight:700;cursor:pointer;padding:8px 12px}
+.wwd-v291-clip-btn:active{opacity:.9}
+.wwd-v291-empty{text-align:center;padding:22px 14px;color:#475569;font-size:13.5px;line-height:1.55;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px}
+.wwd-v291-sched-card{background:#f8fafc;border:1px solid #dbe4ef;border-radius:12px;padding:11px 12px;margin-bottom:10px}
+.wwd-v291-switch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+.wwd-v291-switch-title{font-size:14px;font-weight:800;color:#0f172a}
+.wwd-v291-switch-sub{font-size:12px;color:#475569;margin-top:2px;line-height:1.4}
+.wwd-v291-checkbox{width:22px!important;min-width:22px!important;max-width:22px!important;height:22px!important;min-height:22px!important;padding:0!important;margin:0!important;accent-color:#1f4e79;flex:0 0 22px!important;cursor:pointer;display:inline-block!important}
+.wwd-v291-cap-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:12.5px;color:#334155}
+.wwd-v291-set-tools{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.wwd-v291-quick-btns{display:flex;gap:6px;flex-wrap:wrap}
+.wwd-v291-pill-btn{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;font-size:12.5px;font-weight:700;cursor:pointer}
+.wwd-v291-pill-btn.is-active{background:#fef3c7;border-color:#d97706;color:#92400e}
+.wwd-v291-set-summary{margin:4px 0 6px;font-size:12.5px;color:#475569;font-weight:600}
+.wwd-v291-roster-list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.wwd-v291-roster-row{display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid #e2e8f0;border-radius:11px;background:#ffffff}
+.wwd-v291-roster-row.is-priority{border-color:#fcd34d;background:#fffdf7}
+.wwd-v291-roster-info{flex:1 1 auto;min-width:0}
+.wwd-v291-roster-name{font-size:14.5px;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wwd-v291-roster-meta{font-size:12px;color:#64748b}
+.wwd-v291-star-btn{flex:0 0 auto;min-height:36px;padding:5px 10px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#475569;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.wwd-v291-star-btn.is-on{background:#fef3c7;border-color:#d97706;color:#92400e}
+.wwd-v291-save-bar{margin-top:12px}
+.wwd-v291-save-btn{width:100%;min-height:46px;border:none;border-radius:11px;background:#1f4e79;color:#ffffff;font-size:15px;font-weight:800;cursor:pointer}
+.wwd-v291-save-btn:disabled{background:#94a3b8;cursor:not-allowed}
+
 /* v289：AI Analysis 鏡頭即時畫面分店卡片（手機版 390px 最佳化） */
 #wwd-home-screen .wwd-home-group-body .wwd-home-btn[data-home-item="camera_live_view"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%2214%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M16%2010l6-3v10l-6-3z%22%2F%3E%3C%2Fsvg%3E")}
 .wwd-v289-toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
@@ -32971,7 +33159,7 @@ var WWD_V208_ITEM_TO_CODE_ = {
   restaurant_snapshot: '002-22',   // v259-draft
   xlb_dept_night: '002-18',
   restaurant_checks_group: '002-19', closing_tips_group: '002-20',
-  ai_analysis: '002-25', checkin_employee_identify: '002-23', checkin_employee_identify_overview: '002-24', camera_live_view: '002-26'
+  ai_analysis: '002-25', checkin_employee_identify: '002-23', checkin_employee_identify_overview: '002-24', camera_live_view: '002-26', staff_behavior_analysis: '002-27'
 };
 var WWD_V208_DEFAULT_GROUPS_ = [
   { code: '002-19', id: 'restaurant_checks_group', zh: '餐館測試項目', en: 'Restaurant Checks', es: 'Inspecciones del restaurante' },
@@ -32982,7 +33170,7 @@ var WWD_V208_DEFAULT_PARENT_BY_CODE_ = {
   '002-1': '002-19', '002-2': '002-19', '002-3': '002-19',
   '002-4': '002-19', '002-5': '002-19', '002-18': '002-19',
   '002-9': '002-20', '002-10': '002-20',
-  '002-23': '002-25', '002-24': '002-25', '002-26': '002-25'
+  '002-23': '002-25', '002-24': '002-25', '002-26': '002-25', '002-27': '002-25'
 };
 var wwdV208HomeGroupsRaw_ = null;
 var wwdV208OpenState_ = {};
@@ -33097,9 +33285,11 @@ function wwdV208ResolveHierarchy_(raw, permHidden) {
     hier.parentByCode['002-23'] = '002-25';
     hier.parentByCode['002-24'] = '002-25';
     hier.parentByCode['002-26'] = '002-25';
+    hier.parentByCode['002-27'] = '002-25';
     hier.parentByItem.checkin_employee_identify = '002-25';
     hier.parentByItem.checkin_employee_identify_overview = '002-25';
     hier.parentByItem.camera_live_view = '002-25';
+    hier.parentByItem.staff_behavior_analysis = '002-25';
   }
   return hier;
 }
@@ -47300,7 +47490,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     return !hidden.some(function (x) { return x === 'app' || x === '002' || x === 'ai_analysis' || x === '002-25' || x === key; });
   }
   window.wwdV284AiAllowed_ = function(key){
-    if (key !== 'ai_analysis' && key !== 'checkin_employee_identify' && key !== 'checkin_employee_identify_overview' && key !== 'camera_live_view') return false;
+    if (key !== 'ai_analysis' && key !== 'checkin_employee_identify' && key !== 'checkin_employee_identify_overview' && key !== 'camera_live_view' && key !== 'staff_behavior_analysis') return false;
     return hasPerm(key);
   };
   window.wwdV283IdentifyAllowed_ = function(){ return hasPerm('checkin_employee_identify'); };
@@ -47310,7 +47500,8 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
   var aiPages = [
     { key:'checkin_employee_identify', view:'ai-identify', home:'wwd-btn-ai-identify', grid:'wwd-v283-id-grid', load:function(){ window.wwdV283LoadIdentify_(); } },
     { key:'checkin_employee_identify_overview', view:'ai-identify-overview', home:'wwd-btn-ai-identify-overview', grid:'wwd-v283-ov-list', load:function(){ window.wwdV283LoadOverview_(); } },
-    { key:'camera_live_view', view:'ai-camera-live', home:'wwd-btn-ai-camera-live', grid:'wwd-v289-cam-list', load:function(){ window.wwdV289LoadCameraLive_(); } }
+    { key:'camera_live_view', view:'ai-camera-live', home:'wwd-btn-ai-camera-live', grid:'wwd-v289-cam-list', load:function(){ window.wwdV289LoadCameraLive_(); } },
+    { key:'staff_behavior_analysis', view:'ai-behavior', home:'wwd-btn-ai-behavior', grid:'wwd-v291-rev-list', load:function(){ window.wwdV291OpenBehavior_(); } }
   ];
   window.wwdV284OpenAi_ = function(key){
     for (var i=0;i<aiPages.length;i++){
@@ -47330,7 +47521,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
   window.wwdV284StopAiPoll_ = function(){ stopPoll(); };
   window.wwdV284ClearAi_ = function(){
     stopPoll();
-    ['wwd-v283-id-grid','wwd-v283-ov-list','wwd-v283-ov-kpis','wwd-v289-cam-list'].forEach(function(id){
+    ['wwd-v283-id-grid','wwd-v283-ov-list','wwd-v283-ov-kpis','wwd-v289-cam-list','wwd-v291-rev-list','wwd-v291-rev-kpis','wwd-v291-set-list'].forEach(function(id){
       var el=document.getElementById(id); if(el) el.innerHTML='';
     });
     var lb=document.getElementById('wwd-v283-lightbox');
@@ -47863,6 +48054,399 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     });
   };
 
+
+  // ===== v291：AI Analysis「員工行為分析」（002-27；僅老闆；單頁雙 Tab） =====
+  var V291_CAT_LABELS = {
+    phone_use: '看手機',
+    chatting: '聊天',
+    left_post: '不在崗位',
+    restroom: '上廁所',
+    early_leave: '吃飯提早出去',
+    late_return: '吃飯晚回來',
+    not_helping_team: '團隊在忙時不幫忙',
+    idle: '閒置／發呆',
+    safety: '安全／衛生異常',
+    other: '其他'
+  };
+  var behState = {
+    tab: 'review',
+    revStore: 'plano_1505',
+    revDate: '',
+    revEmp: '',
+    revCat: '',
+    revData: null,
+    revLoading: false,
+    setStore: 'plano_1505',
+    setSchedEnabled: true,
+    setCapGb: 30,
+    setEmployees: [],
+    setSearch: '',
+    setPrioOnly: false,
+    setLoading: false,
+    setSaving: false
+  };
+
+  function v291SafeThumbUrl(u) {
+    u = (typeof u === 'string') ? u : '';
+    if (!/^https:\/\//i.test(u) && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//i.test(u)) return '';
+    if (u.indexOf('/behavior/thumb/') < 0) return '';
+    if (/\b\d{1,3}(?:\.\d{1,3}){3}\b/.test(u) && !/^http:\/\/127\.0\.0\.1(:\d+)?\//i.test(u)) return '';
+    return u;
+  }
+
+  function v291UpdateBadge(elId, scfg, storeCode) {
+    var el = document.getElementById(elId);
+    if (!el) return;
+    var on = scfg ? !!scfg.schedule_enabled : (storeCode === 'plano_1505');
+    el.className = 'wwd-v291-sched-badge ' + (on ? 'is-on' : 'is-off');
+    el.textContent = (scfg && scfg.status_note) ? scfg.status_note : (on ? '排程已啟用 · 每日 02:00 CST' : '排程預留中 · 待員工照片標記完成後啟用');
+  }
+
+  function v291SwitchTab(tabName) {
+    behState.tab = (tabName === 'settings') ? 'settings' : 'review';
+    var tRev = document.getElementById('wwd-v291-tab-review');
+    var tSet = document.getElementById('wwd-v291-tab-settings');
+    var pRev = document.getElementById('wwd-v291-panel-review');
+    var pSet = document.getElementById('wwd-v291-panel-settings');
+    if (tRev) { tRev.classList.toggle('is-active', behState.tab === 'review'); tRev.setAttribute('aria-selected', behState.tab === 'review' ? 'true' : 'false'); }
+    if (tSet) { tSet.classList.toggle('is-active', behState.tab === 'settings'); tSet.setAttribute('aria-selected', behState.tab === 'settings' ? 'true' : 'false'); }
+    if (pRev) pRev.hidden = behState.tab !== 'review';
+    if (pSet) pSet.hidden = behState.tab !== 'settings';
+    if (behState.tab === 'settings') {
+      if (!behState.setEmployees.length) window.wwdV291LoadBehaviorSettings_();
+    } else if (!behState.revData) {
+      window.wwdV291LoadBehaviorReview_();
+    }
+  }
+
+  function renderBehaviorReview() {
+    var list = document.getElementById('wwd-v291-rev-list');
+    var kpis = document.getElementById('wwd-v291-rev-kpis');
+    if (!list) return;
+    list.innerHTML = '';
+    if (!hasPerm('staff_behavior_analysis')) return;
+    var data = behState.revData;
+    if (!data) return;
+
+    v291UpdateBadge('wwd-v291-rev-badge', data.store_config, behState.revStore);
+    var reports = Array.isArray(data.reports) ? data.reports : [];
+    var sum = data.summary || {};
+
+    if (kpis) {
+      kpis.innerHTML =
+        '<div class="wwd-v291-kpi"><div class="wwd-v291-kpi-num">' + esc(sum.employee_count || reports.length) + '</div><div class="wwd-v291-kpi-lbl">已分析員工</div></div>' +
+        '<div class="wwd-v291-kpi"><div class="wwd-v291-kpi-num">' + esc(sum.priority_count || 0) + '</div><div class="wwd-v291-kpi-lbl">重點員工</div></div>' +
+        '<div class="wwd-v291-kpi"><div class="wwd-v291-kpi-num">' + esc(sum.anomaly_count || 0) + '</div><div class="wwd-v291-kpi-lbl">異常／重點事件</div></div>';
+    }
+
+    // Populate employee filter options preserving current selection
+    var empSel = document.getElementById('wwd-v291-rev-emp');
+    if (empSel) {
+      var prev = behState.revEmp;
+      var opts = '<option value="">全部員工（' + reports.length + '）</option>';
+      reports.forEach(function (r) {
+        var lbl = (r.is_priority ? '★ ' : '') + (r.employee_name || r.employee_id) + ' (' + r.employee_id + ')';
+        opts += '<option value="' + esc(r.employee_id) + '">' + esc(lbl) + '</option>';
+      });
+      empSel.innerHTML = opts;
+      empSel.value = prev;
+      if (empSel.value !== prev) { behState.revEmp = ''; empSel.value = ''; }
+    }
+
+    var filtered = reports.filter(function (r) {
+      if (behState.revEmp && String(r.employee_id) !== String(behState.revEmp)) return false;
+      if (behState.revCat) {
+        var evs = Array.isArray(r.events) ? r.events : [];
+        return evs.some(function (ev) { return ev && ev.category === behState.revCat; });
+      }
+      return true;
+    });
+
+    if (!filtered.length) {
+      var empty = document.createElement('div');
+      empty.className = 'wwd-v291-empty';
+      var isLvOff = behState.revStore === 'lewisville_2505' && data.store_config && !data.store_config.schedule_enabled;
+      if (reports.length > 0 && (behState.revEmp || behState.revCat)) {
+        empty.textContent = '目前篩選條件無符合的行為事件紀錄，請切換員工或類別檢視。';
+      } else if (isLvOff) {
+        empty.textContent = 'Lewisville 2505 目前排程預留中，待 90 張員工大頭照標記完成後於「名單與重點設定」開啟即可開始分析。';
+      } else {
+        empty.textContent = '該日期尚無行為分析報告（每日 02:00 CST 自動執行）。';
+      }
+      list.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(function (rep) {
+      var card = document.createElement('article');
+      card.className = 'wwd-v291-emp-card' + (rep.is_priority ? ' is-priority' : '');
+      card.setAttribute('data-v291-emp-id', String(rep.employee_id || ''));
+
+      var anomNum = Number(rep.anomaly_count || 0);
+      var headHtml =
+        '<div class="wwd-v291-emp-head">' +
+          '<div>' +
+            '<h3 class="wwd-v291-emp-name">' +
+              esc(rep.employee_name || rep.employee_id) +
+              (rep.is_priority ? '<span class="wwd-v291-prio-pill">★ 重點員工</span>' : '') +
+            '</h3>' +
+            '<div class="wwd-v291-emp-meta">工號 ' + esc(rep.employee_id) + (rep.title ? ' · ' + esc(rep.title) : '') + '</div>' +
+          '</div>' +
+          '<span class="wwd-v291-anom-pill' + (anomNum === 0 ? ' is-ok' : '') + '">' +
+            (anomNum > 0 ? ('異常 ' + anomNum + ' 件') : '無異常') +
+          '</span>' +
+        '</div>' +
+        '<p class="wwd-v291-summary">' + esc(rep.summary_text || '無文字摘要') + '</p>';
+
+      // 15:00-16:00 CST meal/break strip
+      var bLeft = rep.break_left_at_ct || '';
+      var bRet = rep.break_returned_at_ct || '';
+      var bPills = '';
+      if (rep.break_early_leave) {
+        bPills += '<span class="wwd-v291-bpill is-warn">提早離開 ' + esc(rep.break_early_leave_min || 0) + ' 分</span>';
+      }
+      if (rep.break_late_return) {
+        bPills += '<span class="wwd-v291-bpill is-alert">晚歸 ' + esc(rep.break_late_return_min || 0) + ' 分</span>';
+      }
+      if (!rep.break_early_leave && !rep.break_late_return && (bLeft || bRet)) {
+        bPills += '<span class="wwd-v291-bpill is-ok">準時</span>';
+      }
+      var timeText = (bLeft || bRet)
+        ? ('離崗 ' + (bLeft || '—') + ' · 返回 ' + (bRet || '—'))
+        : '今日無 15:00–16:00 離崗紀錄';
+      var breakHtml =
+        '<div class="wwd-v291-break-strip">' +
+          '<div class="wwd-v291-break-head"><span>15:00–16:00 吃飯／休息紀錄（不掃行為）</span><span>' + esc(timeText) + '</span></div>' +
+          (bPills ? '<div class="wwd-v291-break-pills">' + bPills + '</div>' : '') +
+          '<div class="wwd-v291-break-30d">近 30 天：提早離開 ' + esc(rep.break_early_leave_30d || 0) + ' 次 · 晚歸 ' + esc(rep.break_late_return_30d || 0) + ' 次</div>' +
+        '</div>';
+
+      card.innerHTML = headHtml + breakHtml;
+
+      var evs = Array.isArray(rep.events) ? rep.events : [];
+      if (behState.revCat) evs = evs.filter(function (e) { return e && e.category === behState.revCat; });
+      if (evs.length) {
+        var evWrap = document.createElement('div');
+        evWrap.className = 'wwd-v291-events';
+        evs.forEach(function (ev) {
+          var row = document.createElement('div');
+          row.className = 'wwd-v291-ev';
+          var cat = ev.category || 'other';
+          var catLbl = ev.category_label || V291_CAT_LABELS[cat] || '其他';
+          var rowHtml =
+            '<div class="wwd-v291-ev-top">' +
+              '<span class="wwd-v291-ev-time">' + esc(ev.time_ct || '--:--') + ' CST</span>' +
+              (ev.camera ? '<span class="wwd-v291-ev-cam">' + esc(ev.camera) + '</span>' : '') +
+              '<span class="wwd-v291-cat-pill cat-' + esc(cat) + '">' + esc(catLbl) + '</span>' +
+            '</div>' +
+            (ev.title_zh ? '<div class="wwd-v291-ev-title">' + esc(ev.title_zh) + '</div>' : '') +
+            '<p class="wwd-v291-ev-desc">' + esc(ev.description || '') + '</p>' +
+            (cat === 'restroom' ? '<div class="wwd-v291-ev-subnote">※ 僅由崗位／走道離開與返回推算</div>' : '');
+          row.innerHTML = rowHtml;
+
+          var tUrl = v291SafeThumbUrl(ev.thumb_url);
+          var cUrl = (typeof ev.clip_url === 'string' && /^https?:\/\//i.test(ev.clip_url)) ? ev.clip_url : '';
+          if (tUrl || cUrl) {
+            var media = document.createElement('div');
+            media.className = 'wwd-v291-ev-media';
+            if (tUrl) {
+              var im = document.createElement('img');
+              im.className = 'wwd-v291-thumb';
+              im.src = tUrl;
+              im.alt = (rep.employee_name || rep.employee_id) + ' ' + (ev.time_ct || '');
+              im.loading = 'lazy';
+              im.decoding = 'async';
+              im.referrerPolicy = 'no-referrer';
+              im.setAttribute('referrerpolicy', 'no-referrer');
+              im.addEventListener('click', function () {
+                openLightbox(tUrl, (rep.employee_name || rep.employee_id) + ' · ' + (ev.time_ct || '') + ' CST · ' + catLbl);
+              });
+              media.appendChild(im);
+            }
+            if (cUrl) {
+              var cBtn = document.createElement('button');
+              cBtn.type = 'button';
+              cBtn.className = 'wwd-v291-clip-btn';
+              cBtn.textContent = '看原片（另開新分頁）';
+              cBtn.setAttribute('data-v291-clip-url', cUrl);
+              cBtn.addEventListener('click', function () {
+                if (!hasPerm('staff_behavior_analysis')) { showHome(); return; }
+                window.open(cUrl, '_blank', 'noopener,noreferrer');
+              });
+              media.appendChild(cBtn);
+            }
+            row.appendChild(media);
+          }
+          evWrap.appendChild(row);
+        });
+        card.appendChild(evWrap);
+      }
+      list.appendChild(card);
+    });
+  }
+
+  function renderBehaviorSettings() {
+    var list = document.getElementById('wwd-v291-set-list');
+    var sumEl = document.getElementById('wwd-v291-set-summary');
+    var tog = document.getElementById('wwd-v291-set-sched-toggle');
+    var capEl = document.getElementById('wwd-v291-set-cap-label');
+    if (!list) return;
+    list.innerHTML = '';
+    if (!hasPerm('staff_behavior_analysis')) return;
+    if (tog) tog.checked = !!behState.setSchedEnabled;
+    if (capEl) capEl.textContent = String(behState.setCapGb || 30) + ' gigabyte';
+    v291UpdateBadge('wwd-v291-set-badge', { schedule_enabled: behState.setSchedEnabled }, behState.setStore);
+
+    var emps = behState.setEmployees || [];
+    var incCount = emps.filter(function (e) { return e.include_in_analysis; }).length;
+    var prioCount = emps.filter(function (e) { return e.is_priority; }).length;
+    if (sumEl) sumEl.textContent = '共 ' + emps.length + ' 位在職員工 · 已納入分析 ' + incCount + ' 位 · 重點員工 ' + prioCount + ' 位';
+
+    var q = String(behState.setSearch || '').trim().toLowerCase();
+    var shown = emps.filter(function (e) {
+      if (behState.setPrioOnly && !e.is_priority) return false;
+      if (q) {
+        var hay = (String(e.full_name || '') + ' ' + String(e.nickname || '') + ' ' + String(e.employee_id || '') + ' ' + String(e.title || '')).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+
+    if (!shown.length) {
+      var em = document.createElement('div');
+      em.className = 'wwd-v291-empty';
+      em.textContent = emps.length ? '沒有符合搜尋或篩選條件的員工。' : '尚無在職員工名單。';
+      list.appendChild(em);
+      return;
+    }
+
+    shown.forEach(function (e) {
+      var row = document.createElement('div');
+      row.className = 'wwd-v291-roster-row' + (e.is_priority ? ' is-priority' : '');
+      row.setAttribute('data-v291-set-emp', String(e.employee_id));
+
+      var chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.className = 'wwd-v291-checkbox';
+      chk.checked = !!e.include_in_analysis;
+      chk.setAttribute('aria-label', '納入分析 ' + (e.full_name || e.employee_id));
+      chk.addEventListener('change', function () {
+        e.include_in_analysis = chk.checked;
+        renderBehaviorSettings();
+      });
+
+      var info = document.createElement('div');
+      info.className = 'wwd-v291-roster-info';
+      info.innerHTML =
+        '<div class="wwd-v291-roster-name">' + esc(e.full_name || e.employee_id) + (e.nickname ? '（' + esc(e.nickname) + '）' : '') + '</div>' +
+        '<div class="wwd-v291-roster-meta">工號 ' + esc(e.employee_id) + (e.title ? ' · ' + esc(e.title) : '') + '</div>';
+
+      var star = document.createElement('button');
+      star.type = 'button';
+      star.className = 'wwd-v291-star-btn' + (e.is_priority ? ' is-on' : '');
+      star.textContent = e.is_priority ? '★ 重點' : '☆ 設重點';
+      star.setAttribute('aria-pressed', e.is_priority ? 'true' : 'false');
+      star.addEventListener('click', function () {
+        e.is_priority = !e.is_priority;
+        if (e.is_priority) e.include_in_analysis = true;
+        renderBehaviorSettings();
+      });
+
+      row.appendChild(chk);
+      row.appendChild(info);
+      row.appendChild(star);
+      list.appendChild(row);
+    });
+  }
+
+  window.wwdV291LoadBehaviorReview_ = function (force) {
+    if (!hasPerm('staff_behavior_analysis')) { showHome(); return; }
+    if (behState.revLoading && !force) return;
+    behState.revLoading = true;
+    setStatus('wwd-v291-rev-status', '載入行為分析報告中…');
+    runServer_('getBehaviorReviewV291', [wwdToken, { store_code: behState.revStore, date: behState.revDate }], function (res) {
+      behState.revLoading = false;
+      if (!res || !res.ok) {
+        behState.revData = null;
+        setStatus('wwd-v291-rev-status', (res && res.error) || '無法載入行為分析報告');
+        return;
+      }
+      behState.revData = res;
+      if (res.business_date) {
+        behState.revDate = res.business_date;
+        var dt = document.getElementById('wwd-v291-rev-date');
+        if (dt && dt.value !== res.business_date) dt.value = res.business_date;
+      }
+      renderBehaviorReview();
+      var cnt = Array.isArray(res.reports) ? res.reports.length : 0;
+      setStatus('wwd-v291-rev-status', '已載入 ' + (res.business_date || '') + ' 報告（共 ' + cnt + ' 位員工）', true);
+    }, function (err) {
+      behState.revLoading = false;
+      setStatus('wwd-v291-rev-status', '載入失敗：' + ((err && err.message) || ''));
+    });
+  };
+
+  window.wwdV291LoadBehaviorSettings_ = function (force) {
+    if (!hasPerm('staff_behavior_analysis')) { showHome(); return; }
+    if (behState.setLoading && !force) return;
+    behState.setLoading = true;
+    setStatus('wwd-v291-set-status', '載入員工名單與設定中…');
+    runServer_('getBehaviorSettingsV291', [wwdToken, { store_code: behState.setStore }], function (res) {
+      behState.setLoading = false;
+      if (!res || !res.ok) {
+        setStatus('wwd-v291-set-status', (res && res.error) || '無法載入名單設定');
+        return;
+      }
+      behState.setSchedEnabled = !!(res.store_config && res.store_config.schedule_enabled);
+      behState.setCapGb = Number((res.store_config && res.store_config.media_cap_gb) || 30);
+      behState.setEmployees = Array.isArray(res.employees) ? res.employees.map(function (e) { return Object.assign({}, e); }) : [];
+      renderBehaviorSettings();
+      setStatus('wwd-v291-set-status', '已載入 ' + behState.setEmployees.length + ' 位在職員工', true);
+    }, function (err) {
+      behState.setLoading = false;
+      setStatus('wwd-v291-set-status', '載入失敗：' + ((err && err.message) || ''));
+    });
+  };
+
+  window.wwdV291SaveBehaviorSettings_ = function () {
+    if (!hasPerm('staff_behavior_analysis')) { showHome(); return; }
+    if (behState.setSaving) return;
+    var btn = document.getElementById('wwd-v291-set-save');
+    behState.setSaving = true;
+    if (btn) { btn.disabled = true; btn.textContent = '儲存中…'; }
+    setStatus('wwd-v291-set-status', '正在儲存設定到資料庫…');
+    var prefs = (behState.setEmployees || []).map(function (e) {
+      return {
+        employee_id: e.employee_id,
+        include_in_analysis: !!e.include_in_analysis,
+        is_priority: !!e.is_priority
+      };
+    });
+    runServer_('saveBehaviorSettingsV291', [wwdToken, {
+      store_code: behState.setStore,
+      schedule_enabled: !!behState.setSchedEnabled,
+      media_cap_gb: Number(behState.setCapGb || 30),
+      prefs: prefs
+    }], function (res) {
+      behState.setSaving = false;
+      if (btn) { btn.disabled = false; btn.textContent = '儲存設定'; }
+      if (!res || !res.ok) {
+        setStatus('wwd-v291-set-status', (res && res.error) || '儲存失敗');
+        return;
+      }
+      setStatus('wwd-v291-set-status', '設定已儲存（' + (res.saved_count || prefs.length) + ' 位員工，將於每日 02:00 CST 排程生效）', true);
+    }, function (err) {
+      behState.setSaving = false;
+      if (btn) { btn.disabled = false; btn.textContent = '儲存設定'; }
+      setStatus('wwd-v291-set-status', '儲存失敗：' + ((err && err.message) || ''));
+    });
+  };
+
+  window.wwdV291OpenBehavior_ = function () {
+    v291SwitchTab('review');
+    window.wwdV291LoadBehaviorReview_(true);
+  };
+
   function bindV283(){
     aiPages.forEach(function(pg){
       document.getElementById(pg.home).addEventListener('click',function(){ window.wwdV284OpenAi_(pg.key); });
@@ -47914,6 +48498,47 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     if (ovRef) ovRef.addEventListener('click', function(){ window.wwdV283LoadOverview_(true); });
     var camRef = document.getElementById('wwd-v289-cam-refresh');
     if (camRef) camRef.addEventListener('click', function(){ window.wwdV289LoadCameraLive_(true); });
+
+    // v291: 員工行為分析事件繫結
+    var tRev = document.getElementById('wwd-v291-tab-review');
+    var tSet = document.getElementById('wwd-v291-tab-settings');
+    if (tRev) tRev.addEventListener('click', function () { v291SwitchTab('review'); });
+    if (tSet) tSet.addEventListener('click', function () { v291SwitchTab('settings'); });
+    var revStore = document.getElementById('wwd-v291-rev-store');
+    if (revStore) revStore.addEventListener('change', function () {
+      behState.revStore = revStore.value; behState.revDate = ''; behState.revEmp = ''; behState.revCat = '';
+      var dt = document.getElementById('wwd-v291-rev-date'); if (dt) dt.value = '';
+      var catS = document.getElementById('wwd-v291-rev-cat'); if (catS) catS.value = '';
+      window.wwdV291LoadBehaviorReview_(true);
+    });
+    var revDate = document.getElementById('wwd-v291-rev-date');
+    if (revDate) revDate.addEventListener('change', function () { behState.revDate = revDate.value; window.wwdV291LoadBehaviorReview_(true); });
+    var revEmp = document.getElementById('wwd-v291-rev-emp');
+    if (revEmp) revEmp.addEventListener('change', function () { behState.revEmp = revEmp.value; renderBehaviorReview(); });
+    var revCat = document.getElementById('wwd-v291-rev-cat');
+    if (revCat) revCat.addEventListener('change', function () { behState.revCat = revCat.value; renderBehaviorReview(); });
+    var revRef = document.getElementById('wwd-v291-rev-refresh');
+    if (revRef) revRef.addEventListener('click', function () { window.wwdV291LoadBehaviorReview_(true); });
+    var setStore = document.getElementById('wwd-v291-set-store');
+    if (setStore) setStore.addEventListener('change', function () { behState.setStore = setStore.value; window.wwdV291LoadBehaviorSettings_(true); });
+    var setTog = document.getElementById('wwd-v291-set-sched-toggle');
+    if (setTog) setTog.addEventListener('change', function () { behState.setSchedEnabled = !!setTog.checked; renderBehaviorSettings(); });
+    var setSrch = document.getElementById('wwd-v291-set-search');
+    if (setSrch) setSrch.addEventListener('input', function () { behState.setSearch = setSrch.value; renderBehaviorSettings(); });
+    var setAll = document.getElementById('wwd-v291-set-all');
+    if (setAll) setAll.addEventListener('click', function () { behState.setEmployees.forEach(function (e) { e.include_in_analysis = true; }); renderBehaviorSettings(); });
+    var setNone = document.getElementById('wwd-v291-set-none');
+    if (setNone) setNone.addEventListener('click', function () { behState.setEmployees.forEach(function (e) { e.include_in_analysis = false; }); renderBehaviorSettings(); });
+    var setPrio = document.getElementById('wwd-v291-set-prio-only');
+    if (setPrio) setPrio.addEventListener('click', function () {
+      behState.setPrioOnly = !behState.setPrioOnly;
+      setPrio.classList.toggle('is-active', behState.setPrioOnly);
+      setPrio.setAttribute('aria-pressed', behState.setPrioOnly ? 'true' : 'false');
+      renderBehaviorSettings();
+    });
+    var setSave = document.getElementById('wwd-v291-set-save');
+    if (setSave) setSave.addEventListener('click', function () { window.wwdV291SaveBehaviorSettings_(); });
+
     var ovPills = document.querySelectorAll('#wwd-v283-ov-filters [data-v283-ovf]');
     for (var j = 0; j < ovPills.length; j++) {
       ovPills[j].addEventListener('click', function(){
