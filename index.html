@@ -2708,7 +2708,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v308 · 2027-01-01 00:42 CST</p>
+<p id="wwd-app-version">版本 v309 · 2027-01-01 01:59 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2758,7 +2758,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v308 · 2027-01-01 00:42 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v309 · 2027-01-01 01:59 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -49897,8 +49897,8 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     if (empSel) {
       var prev = behState.revEmp;
       var opts = '<option value="">全部員工（' + reports.length + '）</option>';
-      reports.forEach(function (r) {
-        var lbl = (r.is_priority ? '★ ' : '') + (r.employee_name || r.employee_id) + ' (' + r.employee_id + ')';
+      v309SortEmployees(reports).forEach(function (r) {
+        var lbl = v309ReportLabel(r) + (r.is_priority ? ' · ★ 重點員工' : '');
         opts += '<option value="' + esc(r.employee_id) + '">' + esc(lbl) + '</option>';
       });
       empSel.innerHTML = opts;
@@ -49940,7 +49940,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
         '<div class="wwd-v291-emp-head">' +
           '<div>' +
             '<h3 class="wwd-v291-emp-name">' +
-              esc(rep.employee_name || rep.employee_id) +
+              esc(v309ReportLabel(rep)) +
               (rep.is_priority ? '<span class="wwd-v291-prio-pill">★ 重點員工</span>' : '') +
             '</h3>' +
             '<div class="wwd-v291-emp-meta">工號 ' + esc(rep.employee_id) + (rep.title ? ' · ' + esc(rep.title) : '') + '</div>' +
@@ -50009,7 +50009,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
               evPhotoWrap.className = 'wwd-v308-ev-photo';
               var im = document.createElement('img');
               im.className = 'wwd-v291-thumb';
-              im.alt = (rep.employee_name || rep.employee_id) + ' ' + (ev.time_ct || '');
+              im.alt = v309ReportLabel(rep) + ' ' + (ev.time_ct || '');
               im.decoding = 'async';
               im.referrerPolicy = 'no-referrer';
               im.setAttribute('referrerpolicy', 'no-referrer');
@@ -50017,7 +50017,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
               im.setAttribute('data-full-src', fUrl);
               if (ev.thumb_rel_path) im.setAttribute('data-rel-path', String(ev.thumb_rel_path));
               im.setAttribute('data-store-code', String(behState.revStore || 'plano_1505'));
-              var evCaption = (rep.employee_name || rep.employee_id) + ' · ' + (ev.time_ct || '') + ' CST · ' + catLbl;
+              var evCaption = v309ReportLabel(rep) + ' · ' + (ev.time_ct || '') + ' CST · ' + catLbl;
               var evGalleryIndex = evGallery.length;
               evGallery.push({ url: fUrl, caption: evCaption, relPath: String(ev.thumb_rel_path || ''), storeCode: String(behState.revStore || 'plano_1505') });
               (function (lbUrl, lbCap, lbIdx) {
@@ -50076,7 +50076,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     var shown = emps.filter(function (e) {
       if (behState.setPrioOnly && !e.is_priority) return false;
       if (q) {
-        var hay = (String(e.full_name || '') + ' ' + String(e.nickname || '') + ' ' + String(e.employee_id || '') + ' ' + String(e.title || '')).toLowerCase();
+        var hay = (v309OfficialName(e) + ' ' + String(e.employee_id || '') + ' ' + String(e.title || '')).toLowerCase();
         if (hay.indexOf(q) < 0) return false;
       }
       return true;
@@ -50099,7 +50099,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
       chk.type = 'checkbox';
       chk.className = 'wwd-v291-checkbox';
       chk.checked = !!e.include_in_analysis;
-      chk.setAttribute('aria-label', '納入分析 ' + (e.full_name || e.employee_id));
+      chk.setAttribute('aria-label', '納入分析 ' + v309Label(e.employee_id, v309OfficialName(e)));
       chk.addEventListener('change', function () {
         e.include_in_analysis = chk.checked;
         renderBehaviorSettings();
@@ -50108,7 +50108,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
       var info = document.createElement('div');
       info.className = 'wwd-v291-roster-info';
       info.innerHTML =
-        '<div class="wwd-v291-roster-name">' + esc(e.full_name || e.employee_id) + (e.nickname ? '（' + esc(e.nickname) + '）' : '') + '</div>' +
+        '<div class="wwd-v291-roster-name">' + esc(v309Label(e.employee_id, v309OfficialName(e))) + '</div>' +
         '<div class="wwd-v291-roster-meta">工號 ' + esc(e.employee_id) + (e.title ? ' · ' + esc(e.title) : '') + '</div>';
 
       var star = document.createElement('button');
@@ -50274,28 +50274,158 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     if (wrap && wrap.scrollTop !== top) wrap.scrollTop = top;
   }
 
+  function v309CleanName(v) {
+    return v == null ? '' : String(v).replace(/\s+/g, ' ').trim();
+  }
+
+  function v309OfficialName(e) {
+    if (!e) return '';
+    var fn = v309CleanName(e.first_name);
+    var ln = v309CleanName(e.last_name);
+    if (fn || ln) return [fn, ln].filter(Boolean).join(' ');
+    return v309CleanName(e.full_name) || v309CleanName(e.employee_name);
+  }
+
+  function v309CompareEmployeeIds(a, b) {
+    var sa = a == null ? '' : String(a).trim();
+    var sb = b == null ? '' : String(b).trim();
+    var pa = sa.toLowerCase().match(/[0-9]+|[^0-9]+/g) || [];
+    var pb = sb.toLowerCase().match(/[0-9]+|[^0-9]+/g) || [];
+    for (var i = 0; i < Math.min(pa.length, pb.length); i++) {
+      var x = pa[i], y = pb[i];
+      if (/^[0-9]+$/.test(x) && /^[0-9]+$/.test(y)) {
+        var nx = x.replace(/^0+(?=[0-9])/, ''), ny = y.replace(/^0+(?=[0-9])/, '');
+        if (nx.length !== ny.length) return nx.length < ny.length ? -1 : 1;
+        if (nx !== ny) return nx < ny ? -1 : 1;
+      } else if (x !== y) return x < y ? -1 : 1;
+    }
+    if (pa.length !== pb.length) return pa.length < pb.length ? -1 : 1;
+    return sa === sb ? 0 : (sa < sb ? -1 : 1);
+  }
+
+  function v309SortEmployees(list) {
+    return list.slice().sort(function (a, b) {
+      return v309CompareEmployeeIds(a && a.employee_id, b && b.employee_id);
+    });
+  }
+
+  function v309Confidence(v) {
+    if (v == null || typeof v === 'boolean') return null;
+    if (typeof v === 'string') {
+      v = v.trim();
+      if (!v) return null;
+      if (v.charAt(v.length - 1) === '%') {
+        var pv = Number(v.slice(0, -1).trim());
+        if (v.slice(0, -1).trim() === '' || !isFinite(pv) || pv < 0 || pv > 100) return null;
+        return pv / 100;
+      }
+    }
+    var n = Number(v);
+    if (!isFinite(n) || n < 0 || n > 100) return null;
+    return n > 1 ? n / 100 : n;
+  }
+
+  function v309EmployeeList() {
+    var data = behState.revData || {};
+    var emps = Array.isArray(data.active_employees) ? data.active_employees.filter(Boolean) : [];
+    if (!emps.length && Array.isArray(data.reports)) {
+      emps = data.reports.filter(Boolean).map(function (r) {
+        return { employee_id: r.employee_id, first_name: r.first_name, last_name: r.last_name, full_name: v309OfficialName(r), title: r.title };
+      });
+    }
+    return v309SortEmployees(emps.filter(function (e) { return e.employee_id != null && String(e.employee_id).trim() !== ''; }));
+  }
+
+  function v309ResolveName(id, fallback) {
+    var key = id == null ? '' : String(id).trim();
+    var data = behState.revData || {};
+    if (key) {
+      var active = Array.isArray(data.active_employees) ? data.active_employees : [];
+      var reports = Array.isArray(data.reports) ? data.reports : [];
+      var lists = [active, reports];
+      for (var i = 0; i < lists.length; i++) {
+        for (var j = 0; j < lists[i].length; j++) {
+          var e = lists[i][j];
+          if (e && e.employee_id != null && String(e.employee_id).trim() === key) {
+            var name = v309OfficialName(e);
+            if (name) return name;
+          }
+        }
+      }
+    }
+    return v309CleanName(fallback);
+  }
+
+  function v309Label(id, name) {
+    var key = id == null ? '' : String(id).trim();
+    var nm = v309CleanName(name);
+    if (!key) return nm;
+    if (!nm || nm === key) return key;
+    return key + ' ' + nm;
+  }
+
+  function v309ReportLabel(rep) {
+    var id = rep.employee_id == null ? '' : String(rep.employee_id).trim();
+    var direct = '';
+    if (v309CleanName(rep.first_name) || v309CleanName(rep.last_name)) direct = v309OfficialName(rep);
+    var data = behState.revData || {};
+    var match = (Array.isArray(data.active_employees) ? data.active_employees : []).filter(function (e) {
+      return e && String(e.employee_id == null ? '' : e.employee_id).trim() === id && id !== '';
+    })[0];
+    var name = (match && v309OfficialName(match)) || direct || v309OfficialName(rep);
+    return v309Label(id, name);
+  }
+
+  function v309PinnedCandidate(cl) {
+    if (!cl || cl.top_candidate_id == null) return '';
+    var id = String(cl.top_candidate_id).trim();
+    var score = v309Confidence(cl.top_candidate_score);
+    if (!id || score === null || score < 0.50) return '';
+    var exists = v309EmployeeList().some(function (e) { return String(e.employee_id).trim() === id; });
+    return exists ? id : '';
+  }
+
   function v292StatusText(cl) {
-    if (cl.resolution_status === 'assigned') return '已指認：' + (cl.assigned_employee_name || cl.assigned_employee_id || '');
+    if (cl.resolution_status === 'assigned') {
+      return '已指認：' + v309Label(cl.assigned_employee_id, v309ResolveName(cl.assigned_employee_id, cl.assigned_employee_name));
+    }
     if (cl.resolution_status === 'ignored') return '已標記非員工';
     return '待確認';
   }
 
-  function v292EmployeeOptions(selected) {
-    var data = behState.revData || {};
-    var emps = Array.isArray(data.active_employees) ? data.active_employees.slice() : [];
-    if (!emps.length && Array.isArray(data.reports)) {
-      emps = data.reports.map(function (r) { return { employee_id: r.employee_id, full_name: r.employee_name, title: r.title }; });
-    }
-    var h = '<option value="">選擇對應員工…</option>';
+  function v292EmployeeOptions(selected, cl) {
+    var emps = v309EmployeeList();
+    var pinned = cl ? v309PinnedCandidate(cl) : '';
+    var selectedId = selected == null ? '' : String(selected);
     var found = false;
-    emps.forEach(function (e) {
-      var id = String(e.employee_id == null ? '' : e.employee_id);
-      if (!id) return;
-      if (id === String(selected || '')) found = true;
-      h += '<option value="' + esc(id) + '"' + (id === String(selected || '') ? ' selected' : '') + '>' +
-        esc(e.full_name || id) + '（' + esc(id) + '）' + (e.title ? ' · ' + esc(e.title) : '') + '</option>';
-    });
-    if (selected && !found) h += '<option value="' + esc(selected) + '" selected>' + esc(selected) + '</option>';
+    function optionHtml(e, isPinned) {
+      var id = String(e.employee_id).trim();
+      var name = v309OfficialName(e) || id;
+      var label = v309Label(id, name);
+      if (isPinned) {
+        label = '★ ' + label + '（AI ' + Math.round(v309Confidence(cl.top_candidate_score) * 100) + '%）';
+      }
+      if (e.title) label += ' · ' + String(e.title);
+      if (id === selectedId) found = true;
+      return '<option value="' + esc(id) + '" data-official-name="' + esc(name) + '"' +
+        (isPinned ? ' data-ai-pinned="1"' : '') +
+        (id === selectedId ? ' selected' : '') + '>' + esc(label) + '</option>';
+    }
+    var h = '';
+    var rest = emps;
+    if (pinned) {
+      var top = emps.filter(function (e) { return String(e.employee_id).trim() === pinned; })[0];
+      h += optionHtml(top, true);
+      rest = emps.filter(function (e) { return String(e.employee_id).trim() !== pinned; });
+    } else {
+      h += '<option value="">選擇對應員工…</option>';
+    }
+    rest.forEach(function (e) { h += optionHtml(e, false); });
+    if (selectedId && !found) {
+      var resolved = v309ResolveName(selectedId, '');
+      h += '<option value="' + esc(selectedId) + '" data-official-name="' + esc(resolved || selectedId) + '" selected>' +
+        esc(v309Label(selectedId, resolved)) + '</option>';
+    }
     return h;
   }
 
@@ -50325,7 +50455,8 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     };
     if (action === 'assign') {
       payload.employee_id = employeeId;
-      if (employeeName) payload.employee_name = employeeName;
+      var officialAssignedName = v309ResolveName(employeeId, employeeName);
+      if (officialAssignedName) payload.employee_name = officialAssignedName;
       if (photoState) {
         payload.kept_thumbs = photoState.kept.slice();
         payload.excluded_thumbs = photoState.excluded.slice();
@@ -50408,10 +50539,11 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
         '<div class="wwd-v292-meta">出現 ' + esc(cl.appearance_count || 0) + ' 次 · ' + esc(span) + (cams ? ' · 鏡頭：' + esc(cams) : '') + '</div>';
 
       if (cl.top_candidate_name || cl.top_candidate_id) {
-        var pct = (cl.top_candidate_score != null && isFinite(Number(cl.top_candidate_score))) ? '（' + Math.round(Number(cl.top_candidate_score) * 100) + '%）' : '';
+        var confidence = v309Confidence(cl.top_candidate_score);
+        var pct = confidence !== null ? ' (' + Math.round(confidence * 100) + '%)' : '';
         var g = document.createElement('div');
         g.className = 'wwd-v292-guess';
-        g.textContent = 'AI 推測：' + (cl.top_candidate_name || cl.top_candidate_id) + pct;
+        g.textContent = 'AI 推測：' + v309Label(cl.top_candidate_id, v309ResolveName(cl.top_candidate_id, cl.top_candidate_name)) + pct;
         card.appendChild(g);
       }
 
@@ -50546,12 +50678,13 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
       var actions = document.createElement('div');
       actions.className = 'wwd-v292-actions';
       if (st === 'pending') {
-        var pre = Object.prototype.hasOwnProperty.call(behState.uncChoice, cid) ? behState.uncChoice[cid] : String(cl.top_candidate_id || '');
+        var pre = Object.prototype.hasOwnProperty.call(behState.uncChoice, cid) ? behState.uncChoice[cid] : v309PinnedCandidate(cl);
         var sel = document.createElement('select');
         sel.className = 'wwd-ci-select wwd-v292-select';
         sel.setAttribute('aria-label', '選擇 ' + (cl.display_label || cid) + ' 對應的員工');
         sel.setAttribute('data-v292-select', cid);
-        sel.innerHTML = v292EmployeeOptions(pre);
+        sel.innerHTML = v292EmployeeOptions(pre, cl);
+        sel.value = pre == null ? '' : String(pre);
         sel.disabled = busy;
         sel.addEventListener('change', function () { behState.uncChoice[cid] = sel.value; });
         actions.appendChild(sel);
@@ -50570,7 +50703,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
             return;
           }
           var opt = sel.options[sel.selectedIndex];
-          var nm = opt ? String(opt.textContent || '').split('（')[0] : '';
+          var nm = v309ResolveName(sel.value, opt ? (opt.getAttribute('data-official-name') || '') : '');
           v292ResolveCluster(cid, 'assign', sel.value, nm);
         });
         var ig = document.createElement('button');
@@ -50855,6 +50988,9 @@ scroll-snap-type:none;scroll-behavior:auto}
 #wwd-ai-behavior-screen .wwd-v291-thumb{
 touch-action:pan-x pan-y}
 
+</style>
+<style id="wwd-v309-style">
+#wwd-ai-behavior-screen .wwd-v292-pill.is-assigned{flex:0 1 auto;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;border-radius:12px;text-align:right}
 </style>
 <style id="wwd-v308-style">
 #wwd-ai-behavior-screen .wwd-v308-load-more{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:10px;padding:12px 16px;border:1.5px solid #1d4ed8;border-radius:12px;background:#eff6ff;color:#1e3a8a;font-size:15px;font-weight:800;cursor:pointer;box-sizing:border-box}
