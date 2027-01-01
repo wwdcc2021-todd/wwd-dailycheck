@@ -2708,7 +2708,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v304 · 2026-12-31 22:12 CST</p>
+<p id="wwd-app-version">版本 v305 · 2026-12-31 22:43 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2758,7 +2758,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v304 · 2026-12-31 22:12 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v305 · 2026-12-31 22:43 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -3499,8 +3499,15 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
             <div class="wwd-v302-player-msg" id="wwd-v302-player-msg">輸入或口述想找的畫面，點選右側命中片段即可當場播放</div>
           </div>
           <div class="wwd-v302-loading" id="wwd-v302-loading" hidden>
-            <div class="wwd-v302-spinner"></div>
-            <div class="wwd-v302-loading-text" id="wwd-v302-loading-text">載入預覽影片中…</div>
+            <div class="wwd-v305-wait-top">
+              <div class="wwd-v302-spinner"></div>
+              <div class="wwd-v302-loading-text" id="wwd-v302-loading-text">載入預覽影片中…</div>
+              <span class="wwd-v305-eta-pill" id="wwd-v305-eta" hidden>約 4 秒</span>
+            </div>
+            <div class="wwd-v305-storyboard" id="wwd-v305-storyboard" hidden>
+              <div class="wwd-v305-sb-strip" id="wwd-v305-storyboard-strip" aria-label="關鍵影格預覽"></div>
+              <div class="wwd-v305-sb-caption">關鍵影格預覽（影片準備好後自動開始播放）</div>
+            </div>
           </div>
         </div>
 
@@ -3512,6 +3519,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
           <div class="wwd-v302-sel-reason" id="wwd-v302-sel-reason">搜尋完成後點選右側任一結果即可立即預覽與存檔</div>
           <div class="wwd-v302-action-row">
             <button type="button" class="wwd-v302-btn wwd-v302-btn-preview" id="wwd-v302-preview-btn" disabled>▶ 重新預覽</button>
+            <button type="button" class="wwd-v302-btn wwd-v305-btn-full" id="wwd-v305-full-btn" disabled>▶ 播完整片段</button>
             <button type="button" class="wwd-v302-btn wwd-v302-btn-save" id="wwd-v302-save-btn" disabled>💾 存檔 MP4</button>
           </div>
           <div class="wwd-v302-saved-bar" id="wwd-v302-saved-bar" hidden>
@@ -51974,6 +51982,63 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
 /* ===== end v304 style ===== */
 </style>
 
+<style id="wwd-v305-style">
+/* ===== v305：AI Search 預覽加速優化（18 秒輕量預覽、已預載秒開徽章、HLS 邊拉邊播、等待關鍵影格縮圖條＋倒數秒數） ===== */
+#wwd-ai-search-screen .wwd-v305-ready-badge{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:2px 8px;border-radius:999px;
+  background:#16a34a;color:#ffffff;font-size:12px;font-weight:900;
+  white-space:nowrap;letter-spacing:.2px;flex-shrink:0;
+}
+#wwd-ai-search-screen .wwd-v302-match-top{flex-wrap:wrap;gap:6px}
+#wwd-ai-search-screen .wwd-v302-action-row{display:flex;flex-wrap:wrap;gap:6px}
+#wwd-ai-search-screen .wwd-v302-action-row .wwd-v302-btn{flex:1 1 auto;min-width:104px}
+#wwd-ai-search-screen .wwd-v305-btn-full{
+  background:#1e3a5f;color:#e0f2fe;border:1.5px solid #38bdf8;font-weight:800;
+}
+#wwd-ai-search-screen .wwd-v305-btn-full:disabled{opacity:.45;cursor:not-allowed}
+
+/* 等待狀態：關鍵影格縮圖條（Storyboard）＋即時倒數預估秒數 */
+#wwd-ai-search-screen .wwd-v302-loading{
+  flex-direction:column;justify-content:center;align-items:center;
+  gap:8px;padding:10px 12px;background:rgba(2,6,23,.92);overflow:hidden;
+}
+#wwd-ai-search-screen .wwd-v305-wait-top{
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;max-width:100%;
+}
+#wwd-ai-search-screen .wwd-v305-eta-pill{
+  display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;
+  background:#0f172a;border:1px solid #38bdf8;color:#7dd3fc;
+  font-size:13px;font-weight:800;white-space:nowrap;
+}
+#wwd-ai-search-screen .wwd-v305-storyboard{
+  width:100%;max-width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;
+}
+#wwd-ai-search-screen .wwd-v305-storyboard[hidden]{display:none}
+#wwd-ai-search-screen .wwd-v305-sb-caption{
+  font-size:12px;color:#cbd5e1;font-weight:700;text-align:center;
+}
+#wwd-ai-search-screen .wwd-v305-sb-strip{
+  display:flex;align-items:center;gap:8px;width:100%;max-width:100%;
+  overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+  touch-action:pan-x pan-y;padding:2px 4px 4px;box-sizing:border-box;
+  justify-content:flex-start;
+}
+#wwd-ai-search-screen .wwd-v305-sb-thumb{
+  flex:0 0 auto;width:112px;height:63px;border-radius:8px;object-fit:cover;
+  border:2px solid rgba(148,163,184,.55);background:#0f172a;cursor:pointer;
+}
+#wwd-ai-search-screen .wwd-v305-sb-thumb.is-active{
+  border-color:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,.35);
+}
+@media (orientation: landscape){
+  #wwd-ai-search-screen .wwd-v305-sb-thumb{width:96px;height:54px}
+  #wwd-ai-search-screen .wwd-v302-action-row .wwd-v302-btn{min-height:38px;font-size:13px;padding:6px 8px;min-width:92px}
+}
+/* ===== end v305 style ===== */
+</style>
+
+
 <script id="wwd-v302-script">
 (function () {
   var ST = {
@@ -51995,6 +52060,8 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
     recognition: null,
     listening: false,
     forcedLandscape: false,
+    waitTimer: null,
+    playGen: 0,
     deepLinkConsumed: false,
     inited: false
   };
@@ -52074,11 +52141,96 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
     box.className = 'wwd-v302-status-msg' + (cls ? ' ' + cls : '');
   }
 
+  function stopWaitingStateV305_() {
+    if (ST.waitTimer) { clearInterval(ST.waitTimer); ST.waitTimer = null; }
+    var ld = el('wwd-v302-loading');
+    var sb = el('wwd-v305-storyboard');
+    var eta = el('wwd-v305-eta');
+    if (ld) ld.hidden = true;
+    if (sb) sb.hidden = true;
+    if (eta) eta.hidden = true;
+  }
+
   function setPlayerLoading_(on, text) {
+    if (!on) { stopWaitingStateV305_(); return; }
+    if (ST.waitTimer) { clearInterval(ST.waitTimer); ST.waitTimer = null; }
     var ld = el('wwd-v302-loading');
     var tx = el('wwd-v302-loading-text');
+    var sb = el('wwd-v305-storyboard');
+    var eta = el('wwd-v305-eta');
+    if (sb) sb.hidden = true;
+    if (eta) eta.hidden = true;
     if (tx && text) tx.textContent = text;
-    if (ld) ld.hidden = !on;
+    if (ld) ld.hidden = false;
+  }
+
+  function canNativeHls_(v) {
+    if (!v || typeof v.canPlayType !== 'function') return false;
+    try {
+      return !!(v.canPlayType('application/vnd.apple.mpegurl') || v.canPlayType('application/x-mpegURL'));
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function startWaitingStateV305_(match, mode) {
+    if (ST.waitTimer) { clearInterval(ST.waitTimer); ST.waitTimer = null; }
+    var ld = el('wwd-v302-loading');
+    var tx = el('wwd-v302-loading-text');
+    var etaEl = el('wwd-v305-eta');
+    var sb = el('wwd-v305-storyboard');
+    var strip = el('wwd-v305-storyboard-strip');
+    var ov = el('wwd-v302-player-overlay');
+    if (ov) ov.hidden = true;
+
+    var frames = [];
+    if (match && Array.isArray(match.keyframe_urls) && match.keyframe_urls.length) {
+      frames = match.keyframe_urls.filter(Boolean);
+    } else if (match && match.thumb_url) {
+      frames = [match.thumb_url];
+    }
+
+    if (strip) {
+      strip.innerHTML = '';
+      frames.forEach(function (u, idx) {
+        var im = document.createElement('img');
+        im.className = 'wwd-v305-sb-thumb' + (idx === 0 ? ' is-active' : '');
+        im.src = u;
+        im.alt = '關鍵影格 ' + (idx + 1);
+        im.addEventListener('click', function () {
+          var all = strip.querySelectorAll('.wwd-v305-sb-thumb');
+          for (var j = 0; j < all.length; j++) all[j].classList.toggle('is-active', j === idx);
+        });
+        strip.appendChild(im);
+      });
+    }
+    if (sb) sb.hidden = frames.length === 0;
+
+    var labelMap = {
+      prewarmed: '已預載，正在秒開預覽',
+      hls: '正在啟動即時串流',
+      mp4: '正在準備輕量預覽',
+      full: '正在讀取完整片段'
+    };
+    var initSecMap = { prewarmed: 2, hls: 4, mp4: 6, full: 8 };
+    var baseLabel = labelMap[mode] || '正在準備輕量預覽';
+    var rem = initSecMap[mode] || 5;
+
+    function paintEta_() {
+      if (rem > 0) {
+        if (tx) tx.textContent = baseLabel + '（約 ' + rem + ' 秒）…';
+        if (etaEl) { etaEl.hidden = false; etaEl.textContent = '倒數 ' + rem + ' 秒'; }
+      } else {
+        if (tx) tx.textContent = '即將開始播放…';
+        if (etaEl) { etaEl.hidden = false; etaEl.textContent = '即將播放'; }
+      }
+    }
+    paintEta_();
+    if (ld) ld.hidden = false;
+    ST.waitTimer = setInterval(function () {
+      if (rem > 0) rem -= 1;
+      paintEta_();
+    }, 1000);
   }
 
   function stopPolling_() {
@@ -52444,6 +52596,13 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
       sc.textContent = fmtScorePct_(m.score);
       top.appendChild(sc);
 
+      if (m.preview_ready === true) {
+        var rb = document.createElement('span');
+        rb.className = 'wwd-v305-ready-badge';
+        rb.textContent = '已預載・秒開';
+        top.appendChild(rb);
+      }
+
       var rs = document.createElement('div');
       rs.className = 'wwd-v302-match-reason';
       rs.textContent = m.reason || 'AI 判定符合描述';
@@ -52478,38 +52637,89 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
     if (rsEl) rsEl.textContent = m.reason || 'AI 判定符合描述';
 
     var pBtn = el('wwd-v302-preview-btn');
+    var fBtn = el('wwd-v305-full-btn');
     var sBtn = el('wwd-v302-save-btn');
     if (pBtn) pBtn.disabled = false;
+    if (fBtn) fBtn.disabled = false;
     if (sBtn) sBtn.disabled = false;
 
-    playSelectedMatch_();
+    playSelectedMatch_({ full: false });
   }
 
-  function playSelectedMatch_() {
-    var m = ST.matches[ST.selectedIdx];
-    if (!m || !ST.cameraId) return;
-    setPlayerLoading_(true, '向分店 Mac Studio 載入預覽影片中…');
-    setStatus_('', '');
+  function attachVideoUrlV305_(url) {
+    var v = el('wwd-v302-video');
+    var ov = el('wwd-v302-player-overlay');
+    if (ov) ov.hidden = true;
+    if (v && url) {
+      v.src = url;
+      v.load();
+      var pr = v.play();
+      if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+    }
+  }
+
+  function playMp4FallbackV305_(gen, reqStart, reqEnd) {
     rpcCall_('getVideoSearchPreviewUrlV301', {
       store_code: ST.store,
       camera_id: ST.cameraId,
-      start: m.start,
-      end: m.end
+      start: reqStart,
+      end: reqEnd
     }, function (res) {
-      var v = el('wwd-v302-video');
-      var ov = el('wwd-v302-player-overlay');
-      if (ov) ov.hidden = true;
-      setPlayerLoading_(false);
-      if (v && res.preview_url) {
-        v.src = res.preview_url;
-        v.load();
-        var pr = v.play();
-        if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+      if (gen !== ST.playGen) return;
+      if (res && res.preview_url) {
+        attachVideoUrlV305_(res.preview_url);
+      } else {
+        stopWaitingStateV305_();
+        setStatus_('預覽載入失敗：未取得影片網址', 'is-error');
       }
     }, function (err) {
-      setPlayerLoading_(false);
+      if (gen !== ST.playGen) return;
+      stopWaitingStateV305_();
       setStatus_('預覽載入失敗：' + err, 'is-error');
     });
+  }
+
+  function playSelectedMatch_(opts) {
+    var m = ST.matches[ST.selectedIdx];
+    if (!m || !ST.cameraId) return;
+    var isFull = !!(opts && opts.full);
+    var reqStart = isFull ? m.start : (m.preview_start || m.start);
+    var reqEnd = isFull ? m.end : (m.preview_end || m.end);
+    var isPrewarmed = !isFull && m.preview_ready === true;
+    var v = el('wwd-v302-video');
+    ST.playGen += 1;
+    var gen = ST.playGen;
+    setStatus_('', '');
+
+    if (isPrewarmed) {
+      startWaitingStateV305_(m, 'prewarmed');
+      playMp4FallbackV305_(gen, reqStart, reqEnd);
+      return;
+    }
+
+    if (canNativeHls_(v)) {
+      startWaitingStateV305_(m, isFull ? 'full' : 'hls');
+      rpcCall_('startAiSearchHlsV305', {
+        store_code: ST.store,
+        camera_id: ST.cameraId,
+        start: reqStart,
+        end: reqEnd
+      }, function (res) {
+        if (gen !== ST.playGen) return;
+        if (res && res.playlist_url) {
+          attachVideoUrlV305_(res.playlist_url);
+        } else {
+          playMp4FallbackV305_(gen, reqStart, reqEnd);
+        }
+      }, function () {
+        if (gen !== ST.playGen) return;
+        playMp4FallbackV305_(gen, reqStart, reqEnd);
+      });
+      return;
+    }
+
+    startWaitingStateV305_(m, isFull ? 'full' : 'mp4');
+    playMp4FallbackV305_(gen, reqStart, reqEnd);
   }
 
   function saveSelectedMatch_() {
@@ -52806,7 +53016,18 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
     if (cancelBtn) cancelBtn.addEventListener('click', cancelAiSearch_);
 
     var prevBtn = el('wwd-v302-preview-btn');
-    if (prevBtn) prevBtn.addEventListener('click', playSelectedMatch_);
+    if (prevBtn) prevBtn.addEventListener('click', function () { playSelectedMatch_({ full: false }); });
+
+    var fullBtn = el('wwd-v305-full-btn');
+    if (fullBtn) fullBtn.addEventListener('click', function () { playSelectedMatch_({ full: true }); });
+
+    var vidEl = el('wwd-v302-video');
+    if (vidEl) {
+      ['canplay', 'playing', 'loadeddata'].forEach(function (evName) {
+        vidEl.addEventListener(evName, function () { stopWaitingStateV305_(); });
+      });
+      vidEl.addEventListener('error', function () { stopWaitingStateV305_(); });
+    }
 
     var saveBtn = el('wwd-v302-save-btn');
     if (saveBtn) saveBtn.addEventListener('click', saveSelectedMatch_);
@@ -52832,6 +53053,7 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
   window.wwdV302LeaveAiSearch_ = function () {
     stopPolling_();
     stopVoice_();
+    stopWaitingStateV305_();
     var v = el('wwd-v302-video');
     if (v) { try { v.pause(); } catch (_) {} }
     var mod = el('wwd-v302-cal-modal');
