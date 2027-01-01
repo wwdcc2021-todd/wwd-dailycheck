@@ -2708,7 +2708,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v302 · 2026-12-31 21:05 CST</p>
+<p id="wwd-app-version">版本 v303 · 2026-12-31 21:29 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2758,7 +2758,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v302 · 2026-12-31 21:05 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v303 · 2026-12-31 21:29 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -45336,6 +45336,9 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
 #wwd-rs287-modal .wwd-v296-line dd{font-variant-numeric:tabular-nums;text-align:right;font-weight:600;color:#334155}
 #wwd-rs287-modal .wwd-v296-total{border-top:1px solid #dbe3ee;margin-top:3px;padding-top:3px;font-size:13px;font-weight:800;color:#1f4e79}
 #wwd-rs287-modal .wwd-v296-total dd{font-size:14px;font-weight:800;color:#1f4e79}
+#wwd-rs287-modal .wwd-v303-server-stats{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:5px;font-size:12.5px;line-height:1.4;font-weight:700;color:#1f4e79;font-variant-numeric:tabular-nums}
+#wwd-rs287-modal .wwd-v303-server-stats span{max-width:100%;overflow-wrap:anywhere}
+#wwd-rs287-modal .wwd-v303-server-base{font-size:11px;line-height:1.35;color:#475569;margin-top:2px;overflow-wrap:anywhere}
 #wwd-rs287-modal .wwd-v296-count{font-size:11px;color:#64748b;margin-top:4px;line-height:1.35}
 #wwd-rs287-modal .wwd-v296-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #e2e8f0;font-size:11.5px;color:#64748b;flex-wrap:wrap}
 #wwd-rs287-modal .wwd-v296-error{color:#92400e}
@@ -45426,6 +45429,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
 #wwd-v295-detail-modal .wwd-v295-void{display:inline-block;padding:1px 6px;border-radius:5px;background:#fee2e2;color:#b91c1c;font-weight:700;font-size:11px}
 #wwd-v295-detail-modal .wwd-v295-totals{border-top:1px dashed #cbd5e1;padding:8px 0 0;font-variant-numeric:tabular-nums}
 #wwd-v295-detail-modal .wwd-v295-total-line{display:flex;justify-content:space-between;gap:12px;padding:2px 0;font-size:12.5px;line-height:1.4;color:#475569}
+#wwd-v295-detail-modal .wwd-v303-before-tip{border-top:1px solid #e2e8f0;margin-top:5px;padding-top:7px;color:#0f172a;font-weight:700}
 #wwd-v295-detail-modal .wwd-v295-grand{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:7px;padding:10px 0 11px;border-top:1px solid #cbd5e1;color:#0f172a;font-size:16px;font-weight:800}
 #wwd-v295-detail-modal .wwd-v295-grand strong{font-size:22px;line-height:1.15;color:#1f4e79;font-weight:800;text-align:right}
 #wwd-v295-detail-modal .wwd-v295-loading,#wwd-v295-detail-modal .wwd-v295-empty,#wwd-v295-detail-modal .wwd-v295-error{padding:28px 12px;text-align:center;color:#64748b;font-size:13px;line-height:1.6}
@@ -46152,6 +46156,20 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     if ((ev.key === 'Escape' || ev.key === 'Esc') && v287Modal_ && !v287Modal_.hidden) { ev.preventDefault(); v287Close_(); }
   });
   // ===== v296：今日總覽 Server 小費排序 =====
+  function v303Count_(v){
+    var n = Number(v);
+    return isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  }
+  function v303Base_(v){
+    if (v == null || v === '' || typeof v === 'boolean') return null;
+    var n = Number(v);
+    return isFinite(n) ? n : null;
+  }
+  function v303Pct_(tips, base){
+    if (base == null || !isFinite(base) || base <= 0) return '';
+    var pct = tips / base * 100;
+    return isFinite(pct) ? pct.toFixed(1) + '%' : '';
+  }
   var v296Seq_ = 0;
   function v296Norm_(v){
     var s = String(v == null ? '' : v);
@@ -46199,8 +46217,9 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
       r.gratuity_total = g / 100;
       r.tips_total = t / 100;
       r.total_tips = (g + t) / 100;
-      r.order_count = Number(s.order_count || 0);
+      r.order_count = v303Count_(s.order_count);
       r.tipped_order_count = Number(s.tipped_order_count || 0);
+      r.before_tip_sales = v303Base_(s.before_tip_sales);
     }
     // Employee IDs first, so a nickname cannot take another employee's tips.
     rows.forEach(function(r){
@@ -46224,7 +46243,7 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     rows.forEach(function(r){
       if (!r._v296Attached) {
         r.gratuity_total = 0; r.tips_total = 0; r.total_tips = 0;
-        r.order_count = 0; r.tipped_order_count = 0;
+        r.order_count = 0; r.tipped_order_count = 0; r.before_tip_sales = 0;
       }
     });
     servers.forEach(function(s, i){
@@ -46248,7 +46267,15 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
       rows.forEach(function(r){ g += v296Cents_(r.gratuity_total); t += v296Cents_(r.tips_total); orders += Number(r.order_count || 0); });
       html += '<div class="wwd-v296-summary" role="status"><span>' + esc_(tr_('依 Total 由高到低', 'Highest Total first', 'Mayor Total primero')) +
         ' · ' + rows.length + esc_(tr_(' 人', ' people', ' personas')) + '</span><span>' +
-        esc_(tr_('合計 ', 'Combined ', 'Suma ') + v296Money_(g + t)) + '</span></div>';
+        esc_(tr_('合計 ', 'Combined ', 'Suma ') + v296Money_(g + t)) + '</span>' +
+        (function(){
+          var known = rows.every(function(r){ return v303Base_(r.before_tip_sales) != null; });
+          var base = rows.reduce(function(acc,r){ return acc + (v303Base_(r.before_tip_sales) || 0); },0);
+          var avg = known ? v303Pct_((g + t) / 100, base) : '';
+          return '<span class="wwd-v303-combined" data-v303-combined>' +
+            esc_(tr_('訂單數：' + orders + ' 筆', 'Orders: ' + orders, 'Pedidos: ' + orders) + ' · ' +
+                 tr_('平均小費：', 'Avg tip: ', 'Propina media: ') + (avg || '—')) + '</span>';
+        })() + '</div>';
     } else if (mode === 'loading') {
       html += '<div class="wwd-v296-summary" role="status">' + esc_(tr_('正在載入小費…', 'Loading tips…', 'Cargando propinas…')) + '</div>';
     } else {
@@ -46272,10 +46299,23 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
         else if (p.shift === 'day') times += '<span class="wwd-rs287-shift">' + esc_(tr_('早班', 'Day', 'Día')) + '</span>';
       }
       var count = '';
-      if (ready) count = '<div class="wwd-v296-count">' + esc_(tr_(
-        Number(p.order_count || 0) + ' 單 · ' + Number(p.tipped_order_count || 0) + ' 單有小費或服務費',
-        Number(p.order_count || 0) + ' orders · ' + Number(p.tipped_order_count || 0) + ' with Gratuity/Tips',
-        Number(p.order_count || 0) + ' pedidos · ' + Number(p.tipped_order_count || 0) + ' con propina')) + '</div>';
+      if (ready) {
+        var nOrders = v303Count_(p.order_count);
+        var nTipped = v303Count_(p.tipped_order_count);
+        var base = v303Base_(p.before_tip_sales);
+        var avg = v303Pct_((v296Cents_(p.gratuity_total) + v296Cents_(p.tips_total)) / 100, base);
+        count = '<div class="wwd-v303-server-stats"><span data-v303-orders>' +
+          esc_(tr_('訂單數：' + nOrders + ' 筆', 'Orders: ' + nOrders, 'Pedidos: ' + nOrders)) +
+          '</span><span data-v303-avg>' + esc_(tr_('平均小費：', 'Avg tip: ', 'Propina media: ') + (avg || '—')) + '</span></div>';
+        if (base != null && nOrders > 0) {
+          count += '<div class="wwd-v303-server-base">' +
+            esc_(tr_('含稅小計（小費前）：', 'With tax, before tips: ', 'Con impuestos, sin propina: ') + v296Money_(Math.round(base * 100))) + '</div>';
+        }
+        count += '<div class="wwd-v296-count">' + esc_(tr_(
+          nTipped + ' 單有小費或服務費',
+          nTipped + ' with Gratuity/Tips',
+          nTipped + ' con propina')) + '</div>';
+      }
       function line(label, field, cls){
         var value = ready ? v296Money_(v296Cents_(p[field])) : (mode === 'loading' ? '—' : tr_('待補', 'N/A', 'Pend.'));
         return '<div class="wwd-v296-line ' + cls + '"><dt>' + label + '</dt><dd data-v296-value="' + field + '">' + esc_(value) + '</dd></div>';
@@ -46807,14 +46847,28 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
       return '<div class="wwd-v295-total-line" data-v295-total="' + key + '"><span>' + esc_(label) + '</span><span>' + esc_(value) + '</span></div>';
     }
     var discount = sum(['item_discount','order_discount']);
-    var charge = sum(['item_charge','order_charge','extra_amount']);
+    // MenuSifu extra_amount is the guest's regular tip, already included in tips.
+    var charge = sum(['item_charge','order_charge']);
     var tips = v295Num_(o.tips);
+    var subtotal = v295Num_(o.subtotal), tax = v295Num_(o.tax), orderTotal = v295Num_(o.total);
+    var beforeTip = null;
+    if (subtotal != null && tax != null) {
+      beforeTip = Math.round((subtotal - discount + charge + tax) * 100) / 100;
+    } else if (orderTotal != null) {
+      beforeTip = Math.round((orderTotal - (tips != null ? tips : 0)) * 100) / 100;
+    }
+    var tipText = v295Money_(tips);
+    if (tips != null && beforeTip != null && beforeTip > 0) {
+      var tipPct = tips / beforeTip * 100;
+      if (isFinite(tipPct)) tipText += ' (' + tipPct.toFixed(1) + '%)';
+    }
     h += '<div class="wwd-v295-totals">' + line('小計', v295Money_(o.subtotal), 'subtotal');
     if (discount !== 0) h += line('折扣', discount > 0 ? '-' + v295Money_(discount) : v295Money_(discount), 'discount');
     if (charge !== 0) h += line('加收', v295Money_(charge), 'charge');
     h += line('稅金', v295Money_(o.tax), 'tax');
-    if (tips != null && tips !== 0) h += line('小費', v295Money_(tips), 'tips');
-    h += '<div class="wwd-v295-grand"><span>總計</span><strong>' + esc_(v295Money_(o.total)) + '</strong></div></div></div>';
+    h += '<div class="wwd-v295-total-line wwd-v303-before-tip" data-v295-total="before_tip"><span>含稅小計（小費前）</span><span>' + esc_(v295Money_(beforeTip)) + '</span></div>';
+    if (tips != null && tips !== 0) h += line('小費', tipText, 'tips');
+    h += '<div class="wwd-v295-grand"><span>總計（含小費）</span><strong>' + esc_(v295Money_(o.total)) + '</strong></div></div></div>';
     v295Modal_.querySelector('#wwd-v295-body').innerHTML = h;
   }
 

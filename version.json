@@ -1,8 +1,8 @@
 {
   "app": "daily-check-standalone",
-  "version": "v302",
-  "build": "2026-12-31 21:05 CST",
+  "version": "v303",
+  "build": "2026-12-31 21:29 CST",
   "api": "https://script.google.com/macros/s/AKfycbzwrwHEcIVgsc1j2_4ve1gTqAdcmCbQl2swSFKyp96Vage-cT0NMyfuxKvzdaO9LZe_/exec",
-  "build_time": "21:05",
-  "built_at": "2026-12-31 21:05 CST"
+  "build_time": "21:29",
+  "built_at": "2026-12-31 21:29 CST"
 }
