@@ -2680,6 +2680,26 @@ html:not([data-v237-owner="1"]) #wwd-ci-attlog .v121-att-table tr.is-late .v121-
 .wwd-v283-ov-thumb{width:88px;text-align:center;cursor:pointer}
 .wwd-v283-ov-thumb img{width:88px;height:88px;object-fit:cover;border-radius:8px;background:#0f172a;display:block}
 .wwd-v283-ov-thumb span{display:block;font-size:11px;color:#475569;margin-top:3px}
+/* v310：員工辨識總覽特徵庫標籤 */
+.wwd-v283-ov-thumb{position:relative;box-sizing:border-box;max-width:100%}
+.wwd-v283-ov-thumb > span.wwd-v310-cache-badge{position:absolute;top:3px;left:3px;z-index:2;display:block;box-sizing:border-box;max-width:calc(100% - 6px);margin:0;padding:2px 5px;border:1px solid rgba(255,255,255,.85);border-radius:5px;color:#fff;font-size:12px;font-weight:700;line-height:16px;letter-spacing:0;text-align:center;white-space:nowrap;pointer-events:none;box-shadow:0 1px 2px rgba(15,23,42,.35)}
+.wwd-v283-ov-thumb > span.wwd-v310-cache-badge.is-in-cache{background:#166534;color:#fff}
+.wwd-v283-ov-thumb > span.wwd-v310-cache-badge.is-backup{background:#475569;color:#fff}
+.wwd-v283-ov-head > .wwd-v283-badge{flex:0 0 auto;white-space:nowrap}
+#wwd-v283-lightbox.wwd-v310-overview .wwd-v293-lb-nav,#wwd-v283-lightbox.wwd-v310-overview .wwd-v293-lb-counter{display:none!important}
+#wwd-v283-lightbox .wwd-v310-lb-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(100%,360px);box-sizing:border-box;margin:0 0 2px;padding:4px;border-radius:14px;background:rgba(15,23,42,.92);pointer-events:auto}
+#wwd-v283-lightbox .wwd-v310-lb-controls[hidden]{display:none!important}
+#wwd-v283-lightbox .wwd-v310-lb-nav{flex:0 0 48px;width:48px;min-width:48px;height:46px;min-height:46px;margin:0;padding:0;border:1px solid rgba(255,255,255,.55);border-radius:10px;background:#1e293b;color:#fff;font-size:34px;line-height:1;cursor:pointer;touch-action:manipulation;pointer-events:auto}
+#wwd-v283-lightbox .wwd-v310-lb-nav:disabled{opacity:.3;cursor:default}
+#wwd-v283-lightbox .wwd-v310-lb-info{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;flex-wrap:wrap;color:#fff}
+#wwd-v283-lightbox .wwd-v310-lb-counter{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}
+#wwd-v283-lightbox .wwd-v310-lb-badge{display:inline-block;padding:4px 10px;border-radius:6px;color:#fff;font-size:14px;font-weight:700;line-height:20px;white-space:nowrap}
+#wwd-v283-lightbox .wwd-v310-lb-badge[hidden]{display:none!important}
+#wwd-v283-lightbox .wwd-v310-lb-badge.is-in-cache{background:#166534;color:#fff}
+#wwd-v283-lightbox .wwd-v310-lb-badge.is-backup{background:#475569;color:#fff}
+#wwd-v283-lightbox.wwd-v310-overview .wwd-v292-lb-bottom{flex-direction:column}
+#wwd-v283-lightbox.wwd-v310-overview.is-chrome-hidden .wwd-v292-lb-bottom{display:flex!important;opacity:1!important;visibility:visible!important}
+.wwd-v310-cache-summary{font-size:12px;line-height:1.5;color:#475569;margin-top:3px;overflow-wrap:anywhere}
 .wwd-v283-lightbox{position:fixed;inset:0;background:rgba(15,23,42,.86);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 .wwd-v283-lightbox[hidden]{display:none!important}
 .wwd-v283-lightbox img{max-width:94vw;max-height:78vh;border-radius:10px;background:#000}
@@ -2708,7 +2728,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v309 · 2027-01-01 01:59 CST</p>
+<p id="wwd-app-version">版本 v310 · 2027-01-01 02:39 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2758,7 +2778,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v309 · 2027-01-01 01:59 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v310 · 2027-01-01 02:39 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -48793,6 +48813,11 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
   <button type="button" class="wwd-v293-lb-nav is-prev" id="wwd-v293-lb-prev" aria-label="上一張" hidden>‹</button>
   <button type="button" class="wwd-v293-lb-nav is-next" id="wwd-v293-lb-next" aria-label="下一張" hidden>›</button>
   <div class="wwd-v292-lb-bottom">
+  <div class="wwd-v310-lb-controls" id="wwd-v310-lb-controls" role="group" aria-label="員工照片切換" hidden>
+    <button type="button" class="wwd-v310-lb-nav" id="wwd-v310-lb-prev" aria-label="上一張">‹</button>
+    <div class="wwd-v310-lb-info"><span class="wwd-v310-lb-counter" id="wwd-v310-lb-counter" aria-live="polite"></span><span class="wwd-v310-lb-badge" id="wwd-v310-lb-badge" hidden></span></div>
+    <button type="button" class="wwd-v310-lb-nav" id="wwd-v310-lb-next" aria-label="下一張">›</button>
+  </div>
   <p id="wwd-v283-lb-cap" class="wwd-v283-lightbox-cap"></p>
   <button type="button" id="wwd-v283-lb-close" class="wwd-v283-lightbox-close">關閉</button>
   </div>
@@ -49059,7 +49084,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
         tap = null;
         v292LbCancelTap();
         v292LbApply();
-        if (ev.type === 'touchend' && k.length === 0 && swipeDone && v292Lb.scale <= 1.01 && v293Gallery.length > 1) {
+        if (!v310IsOverviewGallery() && ev.type === 'touchend' && k.length === 0 && swipeDone && v292Lb.scale <= 1.01 && v293Gallery.length > 1) {
           if (Math.abs(swipeDone.dx) >= 45 && Math.abs(swipeDone.dx) > Math.abs(swipeDone.dy) * 1.3) {
             v293Go(v293Index + (swipeDone.dx < 0 ? 1 : -1));
           }
@@ -49106,6 +49131,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     if (plus) plus.addEventListener('click', function(ev){ ev.stopPropagation(); v292LbZoomTo(v292Lb.scale * 1.5); });
     if (reset) reset.addEventListener('click', function(ev){ ev.stopPropagation(); v292LbReset(); });
     v293BindGallery();
+    v310BindOverviewSwipe();
     var exclude = document.getElementById('wwd-v299-lb-exclude');
     if (exclude) {
       exclude.addEventListener('click', v299ExcludeLightboxPhoto);
@@ -49200,6 +49226,102 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     v293RenderGallery();
   }
 
+  // v310：員工辨識總覽放大檢視，依排序後的同一位員工照片切換
+  function v310IsOverviewGallery(){
+    return !!(v293Gallery.length && v293Gallery[0].overview);
+  }
+  function v310RenderOverviewLightbox(e){
+    var active = v310IsOverviewGallery();
+    e.lb.classList.toggle('wwd-v310-overview', active);
+    var bar = document.getElementById('wwd-v310-lb-controls');
+    if (!bar) return;
+    bar.hidden = !active;
+    if (!active) return;
+    var item = v293Gallery[v293Index] || {};
+    var counter = document.getElementById('wwd-v310-lb-counter');
+    var badge = document.getElementById('wwd-v310-lb-badge');
+    counter.textContent = (v293Index + 1) + ' / ' + v293Gallery.length;
+    if (item.cacheState === true || item.cacheState === false) {
+      badge.hidden = false;
+      badge.textContent = item.cacheState === true ? '特徵庫中' : '備存';
+      badge.className = 'wwd-v310-lb-badge ' + (item.cacheState === true ? 'is-in-cache' : 'is-backup');
+    } else {
+      badge.hidden = true;
+      badge.textContent = '';
+      badge.className = 'wwd-v310-lb-badge';
+    }
+    document.getElementById('wwd-v310-lb-prev').disabled = v293Index <= 0;
+    document.getElementById('wwd-v310-lb-next').disabled = v293Index >= v293Gallery.length - 1;
+  }
+  function v310BindOverviewSwipe(){
+    var e = v292LbEls();
+    if (!e.lb || e.lb.getAttribute('data-v310-bound') === '1') return;
+    var lb = e.lb;
+    lb.setAttribute('data-v310-bound', '1');
+    var start = null;
+    function step(delta){
+      if (!v310IsOverviewGallery() || lb.hidden) return;
+      var target = v293Index + delta;
+      if (target < 0 || target >= v293Gallery.length) return;
+      v293Go(target);
+    }
+    var prev = document.getElementById('wwd-v310-lb-prev');
+    var next = document.getElementById('wwd-v310-lb-next');
+    prev.addEventListener('click', function(ev){ ev.stopPropagation(); step(-1); });
+    next.addEventListener('click', function(ev){ ev.stopPropagation(); step(1); });
+    ['touchstart','touchmove','touchend','touchcancel'].forEach(function(type){
+      document.getElementById('wwd-v310-lb-controls').addEventListener(type, function(ev){
+        start = null;
+        ev.stopPropagation();
+      }, { passive:true });
+    });
+    lb.addEventListener('touchstart', function(ev){
+      if (!v310IsOverviewGallery() || lb.hidden) { start = null; return; }
+      if (!ev.touches || ev.touches.length !== 1 || v292Lb.scale > 1.01) { start = null; return; }
+      var target = ev.target;
+      if (target && target.closest && target.closest('button,.wwd-v292-lb-bar,.wwd-v292-lb-bottom')) { start = null; return; }
+      var t = ev.touches[0];
+      start = { id:t.identifier, x:t.clientX, y:t.clientY };
+    }, { passive:true });
+    lb.addEventListener('touchmove', function(ev){
+      if (start && ((ev.touches && ev.touches.length !== 1) || v292Lb.scale > 1.01)) start = null;
+    }, { passive:true });
+    lb.addEventListener('touchend', function(ev){
+      if (!start) return;
+      var s = start;
+      start = null;
+      if (!v310IsOverviewGallery() || lb.hidden || v292Lb.scale > 1.01) return;
+      if (ev.touches && ev.touches.length) return;
+      var end = null;
+      for (var i=0; i<ev.changedTouches.length; i++) {
+        if (ev.changedTouches[i].identifier === s.id) end = ev.changedTouches[i];
+      }
+      if (!end) return;
+      var dx = end.clientX - s.x, dy = end.clientY - s.y;
+      if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy) * 1.3) return;
+      step(dx < 0 ? 1 : -1);
+    }, { passive:true });
+    lb.addEventListener('touchcancel', function(){ start = null; }, { passive:true });
+    e.im.addEventListener('error', function(){
+      if (!v310IsOverviewGallery() || lb.hidden) return;
+      var gallery = v293Gallery;
+      var item = gallery[v293Index];
+      if (!item || item.fallbackRequested || /^data:/i.test(item.url || '')) return;
+      item.fallbackRequested = true;
+      var ck = item.store + ':' + item.tid;
+      if (imgCache[ck] && !/^data:/i.test(imgCache[ck])) delete imgCache[ck];
+      fetchImagesBatch(item.store, [item.tid], function(got, dataUrl){
+        if (got !== item.tid || !dataUrl) return;
+        item.url = dataUrl;
+        if (v293Gallery === gallery && v293Gallery[v293Index] === item && !lb.hidden) {
+          e.im.setAttribute('data-full-src', dataUrl);
+          if (window.wwdV299BindImage_) window.wwdV299BindImage_(e.im);
+          e.im.src = dataUrl;
+        }
+      });
+    });
+  }
+
   function v293RenderGallery(){
     var e = v292LbEls(); if (!e.lb) return;
     var multi = v293Gallery.length > 1;
@@ -49212,6 +49334,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     if (next) { next.hidden = !multi; next.disabled = !multi || v293Index >= v293Gallery.length - 1; }
     if (v299LbCluster && v293Gallery.length === 1 && counter) { counter.hidden = false; counter.textContent = '1 / 1'; }
     v299RenderLightboxExclude();
+    v310RenderOverviewLightbox(e);
   }
   function v293Go(index){
     var e = v292LbEls();
@@ -49276,7 +49399,8 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
       galleryItems.forEach(function(item, i){
         if (!item || typeof item.url !== 'string' || !item.url) return;
         if (i === wanted) v293Index = v293Gallery.length;
-        v293Gallery.push({ url: item.url, caption: item.caption || '', thumbKey: item.thumbKey || '', relPath: item.relPath || '', storeCode: item.storeCode || '' });
+        if (item.overview) v293Gallery.push(item);
+        else v293Gallery.push({ url: item.url, caption: item.caption || '', thumbKey: item.thumbKey || '', relPath: item.relPath || '', storeCode: item.storeCode || '' });
       });
       if (wanted < 0) {
         for (var gi = 0; gi < v293Gallery.length; gi++) {
@@ -49334,7 +49458,8 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
           im.removeAttribute('data-v286-direct');
           im.src = dataUrl;
           var box = im.parentNode;
-          if (box && typeof box._v286Cap === 'string') box.onclick = function(){ openLightbox(dataUrl, box._v286Cap); };
+          if (box && typeof box._v310OpenLightbox === 'function') box.onclick = box._v310OpenLightbox;
+          else if (box && typeof box._v286Cap === 'string') box.onclick = function(){ openLightbox(dataUrl, box._v286Cap); };
         });
       };
     }
@@ -49610,6 +49735,35 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     });
   };
 
+  // v310：穩定排序，特徵庫中的照片在前，備存照片在後
+  function v310CacheRank(c){
+    if (c && c.in_cache === true) return 0;
+    if (c && c.in_cache === false) return 1;
+    return 2;
+  }
+  function v310SortedCrops(crops){
+    return (crops || []).map(function(c, i){ return { c: c, i: i }; }).sort(function(a, b){
+      return (v310CacheRank(a.c) - v310CacheRank(b.c)) || (a.i - b.i);
+    }).map(function(x){ return x.c; });
+  }
+  function v310CacheBadge(c, d){
+    if (!c || (d && d.cache_status_available === false)) return '';
+    if (c.in_cache === true) return '<span class="wwd-v310-cache-badge is-in-cache">特徵庫中</span>';
+    if (c.in_cache === false) return '<span class="wwd-v310-cache-badge is-backup">備存</span>';
+    return '';
+  }
+  function v310CacheSummary(crops, d){
+    crops = crops || [];
+    if (!crops.length || (d && d.cache_status_available === false)) return '';
+    var yes = 0, no = 0;
+    crops.forEach(function(c){
+      if (c && c.in_cache === true) yes++;
+      else if (c && c.in_cache === false) no++;
+    });
+    if (!yes && !no) return '';
+    return '<div class="wwd-v310-cache-summary">特徵庫中 ' + yes + ' / 備存 ' + no + '</div>';
+  }
+
   function renderOverview(){
     var d = ovState.data;
     if (!d) return;
@@ -49637,6 +49791,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     });
     if (meta) {
       meta.textContent = '顯示 ' + emps.length + ' 位在職員工 · 目前輪次：第 ' + (d.round || '-') + ' 輪 · 最後更新：' + (d.built_at_ct || '尚無紀錄');
+      if (d.cache_status_available === false) meta.textContent += ' · 特徵庫狀態暫時無法讀取';
     }
     if (!listEl) return;
     listEl.innerHTML = '';
@@ -49654,6 +49809,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
           '<div>' +
             '<div class="wwd-v283-ov-name">' + esc(e.employee_id + ' ' + e.full_name) + '</div>' +
             '<div class="wwd-v283-ov-sub">' + esc((e.title || '未填職稱') + (e.latest_captured_at_ct ? ' · 最新截圖：' + e.latest_captured_at_ct : '')) + '</div>' +
+            v310CacheSummary(e.crops, d) +
           '</div>' +
           '<span class="wwd-v283-badge ' + badgeCls + '">' + esc(badgeTxt) + '</span>' +
         '</div>' +
@@ -49667,26 +49823,54 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
           if (opening && !thumbs.dataset.loaded) {
             thumbs.dataset.loaded = '1';
             var tids = [];
-            (e.crops || []).forEach(function(c){
+            var ovCrops = v310SortedCrops(e.crops || []);
+            ovCrops.forEach(function(c){
               tids.push(c.temp_id);
               var cell = document.createElement('div');
               cell.className = 'wwd-v283-ov-thumb';
               cell.setAttribute('data-v283-ovimg', c.temp_id);
-              cell.innerHTML = '<div style="width:88px;height:88px;border-radius:8px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#64748b">載入中</div><span>' + esc(c.temp_id) + '</span>';
+              cell.innerHTML = '<div style="width:88px;height:88px;border-radius:8px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#64748b">載入中</div><span>' + esc(c.temp_id) + '</span>' + v310CacheBadge(c, d);
               thumbs.appendChild(cell);
             });
             function ovPut(tid, src, direct){
               var cell = thumbs.querySelector('[data-v283-ovimg="' + tid + '"]');
               if (!cell || !src) return;
               var c = (e.crops || []).filter(function(x){ return x.temp_id === tid; })[0] || {};
-              cell.innerHTML = '<span>' + esc(tid) + '</span>';
+              cell.innerHTML = '<span>' + esc(tid) + '</span>' + v310CacheBadge((e.crops || []).filter(function(x){ return x.temp_id === tid; })[0], d);
               var cap = e.employee_id + ' ' + e.full_name + ' · ' + tid + ' · ' + (c.captured_at_ct || '');
               cell._v286Cap = cap;
               cell.insertBefore(v286MakeImg(ovState.store, tid, src, direct), cell.firstChild);
-              cell.onclick = function(){ var ci = cell.querySelector('img'); openLightbox(ci ? ci.src : src, cap); };
+              function openOverviewLightbox(){
+                var store = ovState.store;
+                var gallery = v310SortedCrops(e.crops || []).map(function(photo){
+                  var photoCell = thumbs.querySelector('[data-v283-ovimg="' + photo.temp_id + '"]');
+                  var photoImg = photoCell && photoCell.querySelector('img');
+                  var ck = store + ':' + photo.temp_id;
+                  var actual = photoImg && photoImg.getAttribute('data-fb') === '1' ? photoImg.getAttribute('src') : '';
+                  var url = actual || v286SafeUrl(photo.image_url) || imgCache[ck] || v286SafeUrl(actual) || (photoImg && photoImg.src) || 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
+                  return {
+                    url: url,
+                    caption: e.employee_id + ' ' + e.full_name + ' · ' + photo.temp_id + ' · ' + (photo.captured_at_ct || ''),
+                    overview: true,
+                    ownerThumbs: thumbs,
+                    tid: photo.temp_id,
+                    store: store,
+                    pendingImage: false,
+                    cacheState: (d.cache_status_available !== false && (photo.in_cache === true || photo.in_cache === false)) ? photo.in_cache : null
+                  };
+                });
+                gallery.forEach(function(item){
+                  item.pendingImage = item.url.indexOf('data:image/gif;base64,R0lGODlhAQABAAD') === 0;
+                });
+                var start = gallery.findIndex ? gallery.findIndex(function(item){ return item.tid === tid; }) : -1;
+                if (start < 0) gallery.forEach(function(item,i){ if (item.tid === tid) start = i; });
+                if (start >= 0) openLightbox(gallery[start].url, gallery[start].caption, gallery, start);
+              }
+              cell._v310OpenLightbox = openOverviewLightbox;
+              cell.onclick = openOverviewLightbox;
             }
             var ovNeed = [];
-            (e.crops || []).forEach(function(c){
+            ovCrops.forEach(function(c){
               var tid = c.temp_id;
               var ck = ovState.store + ':' + tid;
               var directUrl = v286SafeUrl(c.image_url);
@@ -49695,7 +49879,23 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
               if (cached) ovPut(tid, cached, !!v286SafeUrl(cached));
               else if (ovNeed.indexOf(tid) < 0) ovNeed.push(tid);
             });
-            if (ovNeed.length) fetchImagesBatch(ovState.store, ovNeed, function(tid, dataUrl){ ovPut(tid, dataUrl, false); });
+            if (ovNeed.length) fetchImagesBatch(ovState.store, ovNeed, function(tid, dataUrl){
+              ovPut(tid, dataUrl, false);
+              if (v310IsOverviewGallery()) {
+                v293Gallery.forEach(function(item, i){
+                  if (item.pendingImage && item.tid === tid && item.ownerThumbs === thumbs) {
+                    item.url = dataUrl;
+                    item.pendingImage = false;
+                    var lbEls = v292LbEls();
+                    if (i === v293Index && lbEls.lb && !lbEls.lb.hidden) {
+                      lbEls.im.setAttribute('data-full-src', dataUrl);
+                      if (window.wwdV299BindImage_) window.wwdV299BindImage_(lbEls.im);
+                      lbEls.im.src = dataUrl;
+                    }
+                  }
+                });
+              }
+            });
           }
         });
       }
