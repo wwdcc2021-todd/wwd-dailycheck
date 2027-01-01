@@ -2708,7 +2708,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v303 · 2026-12-31 21:29 CST</p>
+<p id="wwd-app-version">版本 v304 · 2026-12-31 22:12 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2758,7 +2758,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v303 · 2026-12-31 21:29 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v304 · 2026-12-31 22:12 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -3473,6 +3473,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <header class="wwd-v302-header">
       <div class="wwd-v302-hdr-left">
         <button type="button" class="wwd-v302-btn wwd-v302-btn-back" id="wwd-ai-search-back" aria-label="返回主畫面">← 返回</button>
+        <span class="wwd-v304-title" id="wwd-v304-ai-search-title">AI Search</span>
         <div class="wwd-v302-store-pills" role="group" aria-label="分店選擇">
           <button type="button" class="wwd-v302-pill is-active" data-v302-store="plano_1505">Plano 1505</button>
           <button type="button" class="wwd-v302-pill" data-v302-store="lewisville_2505">Lewisville 2505</button>
@@ -3484,7 +3485,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
           <span>📅</span>
           <span id="wwd-v302-date-label">2026-12-31</span>
         </button>
-        <button type="button" class="wwd-v302-btn wwd-v302-btn-rotate" id="wwd-v302-rotate-btn" title="切換橫向全螢幕">橫向全螢幕</button>
+        <button type="button" class="wwd-v302-btn wwd-v302-btn-rotate" id="wwd-v302-rotate-btn" title="切換橫向全螢幕" hidden aria-hidden="true" tabindex="-1">橫向全螢幕</button>
       </div>
     </header>
 
@@ -51907,6 +51908,72 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
 }
 </style>
 
+<style id="wwd-v304-style">
+/* ===== v304：AI Search（002-29）直向／橫向穩定版面＋即時語音輸入 =====
+   1) 移除 v302「橫向全螢幕」把整個畫面用 CSS 旋轉 90 度的做法（is-forced-landscape），畫面一律跟著手機實際方向，
+      不再出現側躺、點擊位置錯亂的情況。
+   2) 直向與橫向共用同一套視覺層級：頂列（返回｜AI Search｜分店｜鏡頭｜日期）→ 描述輸入＋語音＋開始搜尋 → 結果 → 預覽播放。
+      直向：單欄、描述輸入在最上面，整頁原生捲動；橫向：左欄預覽播放、右欄描述輸入＋結果。 */
+#wwd-ai-search-screen .wwd-v302-screen.is-forced-landscape .wwd-v302-shell,
+#wwd-ai-search-screen.is-forced-landscape .wwd-v302-shell{position:static;top:auto;left:auto;width:100%;height:100%;transform:none}
+#wwd-ai-search-screen .wwd-v302-btn-rotate{display:none!important}
+#wwd-ai-search-screen .wwd-v302-shell{width:100%;height:100%;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#wwd-ai-search-screen .wwd-v304-title{font-size:17px;font-weight:900;color:#f8fafc;white-space:nowrap;letter-spacing:.2px;padding:0 2px}
+#wwd-ai-search-screen .wwd-v302-header{flex-wrap:wrap;row-gap:6px}
+#wwd-ai-search-screen .wwd-v302-hdr-left{flex:1 1 auto}
+#wwd-ai-search-screen .wwd-v302-voice-note{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+#wwd-ai-search-screen .wwd-v302-voice-note.is-live{color:#fecaca;background:#450a0a;border-color:#ef4444;font-weight:800}
+#wwd-ai-search-screen .wwd-v302-voice-note.is-error{color:#fecaca;background:#450a0a;border-color:#ef4444}
+#wwd-ai-search-screen .wwd-v302-lang-pill{min-height:32px}
+#wwd-ai-search-screen .wwd-v302-main{overflow-x:hidden}
+
+/* 直向 390×844：單欄，描述輸入 → 開始搜尋 → 結果 → 預覽播放；整頁原生 iOS 捲動 */
+@media (orientation: portrait){
+  #wwd-ai-search-screen .wwd-v302-main{display:flex;flex-direction:column;gap:8px;padding:8px;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+  #wwd-ai-search-screen .wwd-v302-col-right{order:1;flex:0 0 auto;overflow:visible;min-width:0}
+  #wwd-ai-search-screen .wwd-v302-col-left{order:2;flex:0 0 auto;overflow:visible;min-width:0}
+  #wwd-ai-search-screen .wwd-v302-player-box{flex:0 0 auto;height:220px;min-height:180px}
+  #wwd-ai-search-screen .wwd-v302-results-wrap{flex:0 0 auto;min-height:120px;max-height:none;overflow:visible}
+  #wwd-ai-search-screen .wwd-v302-results-list{flex:0 0 auto;overflow:visible}
+  #wwd-ai-search-screen .wwd-v302-header{padding:8px 10px}
+  #wwd-ai-search-screen .wwd-v302-btn,#wwd-ai-search-screen .wwd-v302-cam-select{min-height:42px}
+  #wwd-ai-search-screen .wwd-v302-pill{min-height:38px;font-size:15px}
+  #wwd-ai-search-screen .wwd-v302-cam-select{max-width:100%;flex:1 1 150px;min-width:0}
+  #wwd-ai-search-screen .wwd-v302-query{min-height:76px;max-height:120px;font-size:17px}
+  #wwd-ai-search-screen .wwd-v302-btn-voice{min-height:44px;font-size:15px}
+  #wwd-ai-search-screen .wwd-v302-lang-pill{min-height:36px;font-size:13px}
+  #wwd-ai-search-screen .wwd-v302-chip,#wwd-ai-search-screen .wwd-v302-time-input{min-height:40px;font-size:15px}
+}
+
+/* 橫向 844×390：兩欄，左預覽、右描述輸入＋結果；控制項維持好按的大小 */
+@media (orientation: landscape){
+  #wwd-ai-search-screen .wwd-v302-main{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:8px;padding:6px 8px;overflow:hidden}
+  #wwd-ai-search-screen .wwd-v302-col-left,#wwd-ai-search-screen .wwd-v302-col-right{order:0;min-width:0;min-height:0;overflow:hidden}
+  #wwd-ai-search-screen .wwd-v302-header{flex-wrap:nowrap;min-height:48px;padding:4px 10px}
+  #wwd-ai-search-screen .wwd-v302-hdr-left,#wwd-ai-search-screen .wwd-v302-hdr-right{flex-wrap:nowrap}
+  #wwd-ai-search-screen .wwd-v302-btn-back,#wwd-ai-search-screen .wwd-v302-cam-select,#wwd-ai-search-screen .wwd-v302-btn-cal{min-height:40px;font-size:15px}
+  #wwd-ai-search-screen .wwd-v302-pill{min-height:36px;font-size:14px}
+  #wwd-ai-search-screen .wwd-v302-cam-select{max-width:210px}
+  #wwd-ai-search-screen .wwd-v302-query{min-height:50px;max-height:70px;font-size:16px}
+  #wwd-ai-search-screen .wwd-v302-btn-voice{min-height:40px;font-size:14px}
+  #wwd-ai-search-screen .wwd-v302-lang-pill{min-height:30px;font-size:12px}
+  #wwd-ai-search-screen .wwd-v302-btn-search{min-height:44px;font-size:16px}
+  #wwd-ai-search-screen .wwd-v302-results-list{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+  #wwd-ai-search-screen .wwd-v302-col-right{overflow-y:auto;-webkit-overflow-scrolling:touch}
+}
+/* v304 portrait header：兩列排好（返回｜AI Search｜日期 ／ 分店｜鏡頭），不佔太多高度 */
+@media (orientation: portrait){
+  #wwd-ai-search-screen .wwd-v302-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:6px;row-gap:6px}
+  #wwd-ai-search-screen .wwd-v302-hdr-left,#wwd-ai-search-screen .wwd-v302-hdr-right{display:contents}
+  #wwd-ai-search-screen #wwd-ai-search-back{grid-column:1;grid-row:1}
+  #wwd-ai-search-screen .wwd-v304-title{grid-column:2;grid-row:1}
+  #wwd-ai-search-screen #wwd-v302-cal-btn{grid-column:3;grid-row:1;justify-self:end}
+  #wwd-ai-search-screen .wwd-v302-store-pills{grid-column:1 / 3;grid-row:2;justify-self:start;max-width:100%}
+  #wwd-ai-search-screen #wwd-v302-cam-select{grid-column:1 / 4;grid-row:3;width:100%;max-width:none;flex:none}
+}
+/* ===== end v304 style ===== */
+</style>
+
 <script id="wwd-v302-script">
 (function () {
   var ST = {
@@ -52019,17 +52086,182 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
     if (ST.elapsedTimer) { clearInterval(ST.elapsedTimer); ST.elapsedTimer = null; }
   }
 
-  function stopVoice_() {
-    if (ST.recognition && ST.listening) {
-      try { ST.recognition.stop(); } catch (_) {}
-    }
-    ST.listening = false;
-    var btn = el('wwd-v302-voice-btn');
-    if (btn) {
-      btn.classList.remove('is-listening');
-      btn.textContent = '🎤 語音輸入';
-    }
+  /* ===== v304：AI Search 即時語音輸入（continuous + interimResults，邊講邊顯示；停止時保留尚未定稿的字） ===== */
+  var VOICE = { active: false, rec: null, base: '', finals: '', interim: '', gotText: false, gen: 0, t0: 0, restarts: 0, lastStart: 0, timer: null };
+  var VOICE_MAX_MS_V304_ = 60000;
+
+  function voiceJoin_(base, add) {
+    add = String(add || '').replace(/^\s+/, '');
+    base = String(base || '');
+    if (!add) return base;
+    if (!base) return add;
+    var joiner = (/[\u3400-\u9fff。，！？、,.!?]$/.test(base) || /^[\u3400-\u9fff]/.test(add) || /\s$/.test(base)) ? '' : ' ';
+    return base + joiner + add;
   }
+  function voiceWrite_(interim) {
+    var qEl = el('wwd-v302-query');
+    if (!qEl) return;
+    var v = voiceJoin_(voiceJoin_(VOICE.base, VOICE.finals), interim || '');
+    var max = parseInt(qEl.getAttribute('maxlength') || '500', 10) || 500;
+    qEl.value = v.slice(0, max);
+  }
+  function voiceCommit_() {
+    VOICE.base = voiceJoin_(VOICE.base, VOICE.finals);
+    if (VOICE.interim) VOICE.base = voiceJoin_(VOICE.base, VOICE.interim);   // 停止或系統自己結束時，還沒定稿的字也保留
+    VOICE.finals = '';
+    VOICE.interim = '';
+    voiceWrite_('');
+  }
+  function voiceCaptured_() {
+    return !!(VOICE.gotText || String(VOICE.finals || '').trim() || String(VOICE.interim || '').trim());
+  }
+  function voiceNote_(text, kind) {
+    var note = el('wwd-v302-voice-note');
+    if (!note) return;
+    note.classList.remove('is-live', 'is-error');
+    if (!text) { note.hidden = true; note.textContent = ''; return; }
+    note.textContent = text;
+    note.hidden = false;
+    if (kind === 'live') note.classList.add('is-live');
+    if (kind === 'error') note.classList.add('is-error');
+  }
+  function voiceBtnIdle_() {
+    var btn = el('wwd-v302-voice-btn');
+    if (!btn) return;
+    btn.classList.remove('is-listening');
+    btn.textContent = '🎤 語音輸入';
+    btn.setAttribute('aria-pressed', 'false');
+  }
+  function voiceBtnLive_() {
+    var btn = el('wwd-v302-voice-btn');
+    if (!btn) return;
+    btn.classList.add('is-listening');
+    btn.textContent = '🔴 停止';
+    btn.setAttribute('aria-pressed', 'true');
+  }
+  function voiceInFrame_() {
+    try { if (window.self !== window.top) return true; } catch (e) { return true; }
+    try {
+      var host = String((window.location && window.location.hostname) || '');
+      if (/(^|\.)script\.google\.com$|(^|\.)googleusercontent\.com$/.test(host)) return true;
+    } catch (e2) {}
+    return false;
+  }
+  function voiceMicBlockedMsg_() {
+    if (voiceInFrame_()) {
+      return 'Apps Script 網頁的內嵌框架會擋住麥克風，無法語音輸入。請改用獨立網址 dailycheck.wuweidinchinesecuisine.com 開啟，並確認 Safari 已允許麥克風。';
+    }
+    return '麥克風無法使用或權限未開啟。請在 Safari 設定允許此網站使用麥克風；若正在通話中，請結束通話後重試。';
+  }
+  var VOICE_LIVE_HINT_V304_ = '🔴 聆聽中…（邊講字會即時顯示，點此停止）';
+  var VOICE_NO_SPEECH_V304_ = '未偵測到語音（若正在通話中，iPhone 會暫時佔用麥克風；請確認麥克風可用後重試）';
+  var VOICE_ABORTED_V304_ = '語音辨識已中斷，未收到文字；若正在通話中或使用 Apps Script 網址，請改用獨立網址並於非通話時重試';
+
+  function stopVoice_() {
+    var was = VOICE.active || !!VOICE.rec;
+    VOICE.active = false;
+    VOICE.gen += 1;
+    if (VOICE.timer) { clearTimeout(VOICE.timer); VOICE.timer = null; }
+    var r = VOICE.rec;
+    VOICE.rec = null;
+    if (was) voiceCommit_();          // 保留已辨識文字（含尚未定稿的 interim）
+    if (r) {
+      try { r.onend = null; } catch (_) {}
+      try { r.stop(); } catch (_) {}
+    }
+    voiceBtnIdle_();
+    var note = el('wwd-v302-voice-note');
+    if (was && note && note.classList.contains('is-live')) voiceNote_('', '');
+  }
+
+  function startVoiceRecV304_() {
+    var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) return false;
+    var rec;
+    try { rec = new SpeechRec(); } catch (e) { return false; }
+    rec.lang = ST.voiceLang || 'zh-TW';
+    rec.continuous = true;
+    rec.interimResults = true;
+    try { rec.maxAlternatives = 1; } catch (_) {}
+    rec.onresult = function (ev) {
+      if (VOICE.rec !== rec) return;
+      var fin = '', interim = '';
+      var res = (ev && ev.results) || [];
+      for (var i = 0; i < res.length; i++) {
+        var rr = res[i];
+        var t = rr && rr[0] && rr[0].transcript ? String(rr[0].transcript) : '';
+        if (rr && rr.isFinal) fin += t; else interim += t;
+      }
+      VOICE.finals = fin;
+      VOICE.interim = interim;
+      if (String(fin + interim).trim()) VOICE.gotText = true;
+      voiceWrite_(interim);
+    };
+    rec.onerror = function (ev) {
+      if (VOICE.rec !== rec) return;
+      var code = ev && ev.error ? String(ev.error) : '';
+      if (code === 'not-allowed' || code === 'service-not-allowed' || code === 'audio-capture') {
+        VOICE.active = false;
+        if (VOICE.timer) { clearTimeout(VOICE.timer); VOICE.timer = null; }
+        VOICE.rec = null;
+        voiceCommit_();
+        voiceBtnIdle_();
+        voiceNote_(voiceMicBlockedMsg_(), 'error');
+        return;
+      }
+      if (code === 'no-speech') {
+        voiceNote_(VOICE_NO_SPEECH_V304_, 'error');
+        return;
+      }
+      if (code === 'aborted') {
+        if (!voiceCaptured_()) voiceNote_(VOICE_ABORTED_V304_, 'error');
+        return;
+      }
+      if (code) voiceNote_('語音辨識未成功（' + code + '），請重試或用鍵盤輸入', 'error');
+    };
+    rec.onend = function () {
+      if (VOICE.rec !== rec) return;
+      VOICE.rec = null;
+      voiceCommit_();
+      if (!VOICE.active) { voiceBtnIdle_(); return; }
+      // 使用者沒按停止、系統自己結束（iPhone 停頓後常見）：自動重新開始，已辨識文字已併入基準不會重複
+      if (Date.now() - VOICE.t0 >= VOICE_MAX_MS_V304_) {
+        VOICE.active = false;
+        if (VOICE.timer) { clearTimeout(VOICE.timer); VOICE.timer = null; }
+        voiceBtnIdle_();
+        voiceNote_('語音輸入已達 60 秒，已自動停止；辨識到的文字已保留。', '');
+        return;
+      }
+      if (Date.now() - VOICE.lastStart < 800) VOICE.restarts++; else VOICE.restarts = 0;
+      if (VOICE.restarts > 6) {
+        VOICE.active = false;
+        if (VOICE.timer) { clearTimeout(VOICE.timer); VOICE.timer = null; }
+        voiceBtnIdle_();
+        if (!VOICE.gotText) voiceNote_(VOICE_ABORTED_V304_, 'error');
+        return;
+      }
+      setTimeout(function () {
+        if (VOICE.active && !VOICE.rec) {
+          VOICE.lastStart = Date.now();
+          if (!startVoiceRecV304_()) {
+            VOICE.active = false;
+            voiceBtnIdle_();
+            voiceNote_(voiceMicBlockedMsg_(), 'error');
+          }
+        }
+      }, 180);
+    };
+    VOICE.rec = rec;
+    VOICE.lastStart = Date.now();
+    try { rec.start(); } catch (e2) {
+      VOICE.rec = null;
+      var msg = String((e2 && (e2.name || e2.message)) || e2 || '');
+      voiceNote_(/not-allowed|NotAllowed|SecurityError|service-not-allowed/i.test(msg) ? voiceMicBlockedMsg_() : ('無法啟動語音輸入（' + msg + '），請重試或用鍵盤輸入'), 'error');
+      return false;
+    }
+    return true;
+  }
+  /* ===== end v304 voice helpers ===== */
 
   function updateStorePills_() {
     var btns = document.querySelectorAll('#wwd-ai-search-screen [data-v302-store]');
@@ -52444,81 +52676,46 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
   }
 
   function toggleVoiceInput_() {
-    var note = el('wwd-v302-voice-note');
-    var btn = el('wwd-v302-voice-btn');
     var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (VOICE.active) {
+      stopVoice_();
+      return;
+    }
     if (!SpeechRec) {
-      if (note) {
-        note.textContent = '此瀏覽器不支援語音輸入，請直接用手機鍵盤語音或打字';
-        note.hidden = false;
-      }
+      voiceNote_(voiceInFrame_()
+        ? '此頁面無法使用語音輸入。Apps Script 網頁的內嵌框架會擋住麥克風，請改用獨立網址 dailycheck.wuweidinchinesecuisine.com 開啟。'
+        : '此瀏覽器不支援語音輸入，請直接用手機鍵盤語音或打字', 'error');
       return;
     }
-    if (note) note.hidden = true;
-    if (ST.listening) {
-      stopVoice_();
-      return;
+    var qEl = el('wwd-v302-query');
+    VOICE.base = qEl ? String(qEl.value || '').replace(/\s+$/, '') : '';   // 保留原本已輸入的文字
+    VOICE.finals = '';
+    VOICE.interim = '';
+    VOICE.gotText = false;
+    VOICE.active = true;
+    VOICE.restarts = 0;
+    VOICE.t0 = Date.now();
+    VOICE.gen += 1;
+    voiceBtnLive_();
+    voiceNote_(VOICE_LIVE_HINT_V304_, 'live');
+    if (!startVoiceRecV304_()) {
+      VOICE.active = false;
+      voiceBtnIdle_();
     }
-    try {
-      var rec = new SpeechRec();
-      rec.lang = ST.voiceLang;
-      rec.interimResults = false;
-      rec.continuous = false;
-      rec.maxAlternatives = 1;
-      ST.recognition = rec;
-      ST.listening = true;
-      if (btn) {
-        btn.classList.add('is-listening');
-        btn.textContent = '🔴 聆聽中…停止';
-      }
-      rec.onresult = function (ev) {
-        var text = '';
-        if (ev && ev.results) {
-          for (var i = 0; i < ev.results.length; i++) {
-            var r = ev.results[i];
-            if (r && r[0] && r[0].transcript) text += r[0].transcript;
-          }
-        }
-        text = String(text || '').trim();
-        if (text) {
-          var qEl = el('wwd-v302-query');
-          if (qEl) {
-            var prev = String(qEl.value || '').trim();
-            qEl.value = prev ? (prev + ' ' + text) : text;
-          }
-        }
-      };
-      rec.onerror = function (ev) {
+    if (VOICE.timer) clearTimeout(VOICE.timer);
+    VOICE.timer = setTimeout(function () {
+      if (VOICE.active) {
         stopVoice_();
-        if (note && ev && ev.error && ev.error !== 'aborted') {
-          note.textContent = '語音辨識未成功（' + ev.error + '），請重試或用鍵盤輸入';
-          note.hidden = false;
-        }
-      };
-      rec.onend = function () { stopVoice_(); };
-      rec.start();
-    } catch (_) {
-      stopVoice_();
-      if (note) {
-        note.textContent = '此瀏覽器不支援語音輸入，請直接用手機鍵盤語音或打字';
-        note.hidden = false;
+        voiceNote_('語音輸入已達 60 秒，已自動停止；辨識到的文字已保留。', '');
       }
-    }
+    }, VOICE_MAX_MS_V304_);
   }
 
   function toggleLandscape_() {
+    // v304：不再用 CSS 旋轉畫面；版面一律跟著手機實際方向（直向／橫向各自的穩定版面）
     var scr = el('wwd-ai-search-screen');
-    var btn = el('wwd-v302-rotate-btn');
-    ST.forcedLandscape = !ST.forcedLandscape;
-    if (scr) scr.classList.toggle('is-forced-landscape', ST.forcedLandscape);
-    if (btn) btn.textContent = ST.forcedLandscape ? '切回直向' : '橫向全螢幕';
-    try {
-      if (ST.forcedLandscape && screen.orientation && screen.orientation.lock) {
-        screen.orientation.lock('landscape').catch(function () {});
-      } else if (!ST.forcedLandscape && screen.orientation && screen.orientation.unlock) {
-        screen.orientation.unlock();
-      }
-    } catch (_) {}
+    ST.forcedLandscape = false;
+    if (scr) scr.classList.remove('is-forced-landscape');
   }
 
   function initOnce_() {
@@ -52592,6 +52789,14 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
     if (langBtn) langBtn.addEventListener('click', function () {
       ST.voiceLang = ST.voiceLang === 'zh-TW' ? 'en-US' : 'zh-TW';
       langBtn.textContent = ST.voiceLang === 'zh-TW' ? '中文' : 'EN';
+      if (VOICE.active && VOICE.rec) {   // v304：聆聽中切換語言 → 保留文字並以新語言重新開始
+        voiceCommit_();
+        var oldRec = VOICE.rec;
+        VOICE.rec = null;
+        try { oldRec.onend = null; } catch (_) {}
+        try { oldRec.stop(); } catch (_) {}
+        startVoiceRecV304_();
+      }
     });
 
     var searchBtn = el('wwd-v302-search-btn');
@@ -52613,6 +52818,7 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
   window.wwdV302OpenAiSearch_ = function (opts) {
     if (typeof window.wwdV284AiAllowed_ !== 'function' || !window.wwdV284AiAllowed_('ai_search')) return;
     initOnce_();
+    toggleLandscape_();   // v304：確保不殘留 v302 的旋轉狀態
     var o = opts || {};
     if (o.store === 'lewisville_2505' || o.store === 'plano_1505') ST.store = o.store;
     if (!ST.date) ST.date = todayCtYmd_();
