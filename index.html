@@ -2708,7 +2708,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v299 · 2026-12-31 18:28 CST</p>
+<p id="wwd-app-version">版本 v300 · 2026-12-31 19:31 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2758,7 +2758,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v299 · 2026-12-31 18:28 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v300 · 2026-12-31 19:31 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -48371,15 +48371,8 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
 #wwd-v283-lightbox.is-chrome-hidden .wwd-v293-lb-nav,#wwd-v283-lightbox.is-chrome-hidden .wwd-v293-lb-counter{display:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 #wwd-v283-lightbox.wwd-v293-has-gallery .wwd-v292-lb-bar{gap:4px;flex-wrap:wrap}
 #wwd-v283-lightbox.wwd-v293-has-gallery .wwd-v292-lb-bar button{min-width:40px;padding-left:8px;padding-right:8px}
-/* v294：恢復瀏覽器原生捲動，只保留禁止回彈 */
-#wwd-ai-behavior-screen,#wwd-ai-behavior-screen .wwd-check-wrap,.wwd-v292-thumbs,
-#wwd-v291-behavior-screen,#wwd-v291-behavior-screen .wwd-check-wrap,
-body.wwd-beh-no-bounce{
-overscroll-behavior:none!important;overscroll-behavior-y:none!important;overscroll-behavior-x:none!important}
-html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:none!important;overscroll-behavior-x:none!important}
 #wwd-ai-behavior-screen .wwd-v292-thumb-wrap{position:relative}
 #wwd-ai-behavior-screen .wwd-v292-cluster-thumbs{gap:6px}
-#wwd-ai-behavior-screen .wwd-v292-thumbs{overflow-x:auto;overflow-y:clip}
 #wwd-ai-behavior-screen .wwd-v292-cluster-thumbs .wwd-v292-thumb-cap{width:100%;max-width:100%;text-align:center}
 #wwd-ai-behavior-screen .wwd-v292-cluster-thumbs>.wwd-v292-thumb-wrap{flex:0 0 calc((100% - 12px)/3);max-width:96px;min-width:0}
 #wwd-ai-behavior-screen .wwd-v292-cluster-thumbs .wwd-v294-photo{width:100%}
@@ -50365,59 +50358,6 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
 })();
 </script>
 
-<script id="wwd-v294-scroll-script">
-// ===== v294：員工行為分析使用原生捲動；只在上下邊界阻止 iPhone 回彈 =====
-(function(){
-  var screens = [document.getElementById('wwd-ai-behavior-screen'), document.getElementById('wwd-v291-behavior-screen')]
-    .filter(function(el, i, arr){ return el && arr.indexOf(el) === i; });
-  function visible(screen){
-    return !!screen && !screen.hidden && getComputedStyle(screen).display !== 'none' && getComputedStyle(screen).visibility !== 'hidden';
-  }
-  function sync(){
-    var on = screens.some(visible);
-    document.body.classList.toggle('wwd-beh-no-bounce', on);
-    document.documentElement.classList.toggle('wwd-beh-no-bounce', on);
-  }
-  screens.forEach(function(screen){
-    new MutationObserver(sync).observe(screen, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
-    var wrap = screen.querySelector(':scope > .wwd-check-wrap') || screen.querySelector('.wwd-check-wrap');
-    if (!wrap) return;
-    var g = null;
-    function active(){
-      var lb = document.getElementById('wwd-v283-lightbox');
-      return !screen.hidden && !(lb && !lb.hidden);
-    }
-    wrap.addEventListener('touchstart', function(e){
-      if (!active() || e.touches.length !== 1) { g = null; return; }
-      var t = e.touches[0];
-      g = { id: t.identifier, x: t.clientX, y: t.clientY };
-    }, { passive: true });
-    wrap.addEventListener('touchmove', function(e){
-      if (!g || !active()) return;
-      if (e.touches.length !== 1) { g = null; return; }
-      var t = e.touches[0];
-      if (t.identifier !== g.id) { g = null; return; }
-      var dx = t.clientX - g.x, dy = t.clientY - g.y;
-      g.x = t.clientX; g.y = t.clientY;
-      if (!e.cancelable || Math.abs(dx) > Math.abs(dy)) return;
-      var top = wrap.scrollTop;
-      var maxScroll = Math.max(0, wrap.scrollHeight - wrap.clientHeight);
-      var atBoundary = (top <= 0 && dy > 0) || (top >= maxScroll && dy < 0);
-      if (!atBoundary) return;
-      var target = e.target;
-      var area = target && target.closest ? target.closest('textarea') : null;
-      if (area && area.scrollHeight > area.clientHeight) {
-        if ((dy > 0 && area.scrollTop > 0) || (dy < 0 && area.scrollTop < area.scrollHeight - area.clientHeight)) return;
-      }
-      e.preventDefault();
-    }, { passive: false });
-    function end(){ g = null; }
-    wrap.addEventListener('touchend', end, { passive: true });
-    wrap.addEventListener('touchcancel', end, { passive: true });
-  });
-  sync();
-})();
-</script>
 <style id="wwd-v299-style">
 /* ===== v299：已處理人員收合與圖片重試 ===== */
 #wwd-ai-behavior-screen .wwd-v299-all-done{display:inline-block;margin:8px 0 2px;padding:7px 12px;border-radius:999px;background:#dcfce7;color:#166534;font-size:13px;font-weight:700}
@@ -50437,6 +50377,22 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
 #wwd-v283-lightbox .wwd-v292-lb-bar button#wwd-v299-lb-exclude:disabled{opacity:.5;cursor:default}
 #wwd-v283-lightbox .wwd-v292-lb-bar.wwd-v299-can-exclude{flex-wrap:wrap}
 /* ===== end v299 css ===== */
+/* v300：員工行為分析改回原生捲動，照片列上的垂直滑動傳給外層內容區 */
+#wwd-ai-behavior-screen,#wwd-ai-behavior-screen > .wwd-check-wrap,#wwd-ai-behavior-screen .wwd-check-wrap,
+#wwd-v291-behavior-screen,#wwd-v291-behavior-screen .wwd-check-wrap{
+overscroll-behavior-x:none;overscroll-behavior-y:contain;touch-action:pan-x pan-y}
+#wwd-ai-behavior-screen > .wwd-check-wrap{
+overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;
+touch-action:pan-x pan-y;scroll-behavior:auto}
+#wwd-ai-behavior-screen .wwd-v292-thumbs,.wwd-v292-thumbs{
+overflow-x:auto;overflow-y:visible;
+overscroll-behavior-x:contain;overscroll-behavior-y:auto;
+touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;
+scroll-snap-type:none;scroll-behavior:auto}
+#wwd-ai-behavior-screen .wwd-v292-thumbs *,
+#wwd-ai-behavior-screen .wwd-v291-thumb{
+touch-action:pan-x pan-y}
+
 </style>
 <script>
 // ===== v299：員工行為分析縮圖與放大圖載入失敗自動重試 =====
