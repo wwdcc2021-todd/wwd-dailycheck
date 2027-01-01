@@ -2708,7 +2708,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v298 · 2026-12-31 18:01 CST</p>
+<p id="wwd-app-version">版本 v299 · 2026-12-31 18:28 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2758,7 +2758,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v298 · 2026-12-31 18:01 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v299 · 2026-12-31 18:28 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -48386,7 +48386,7 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
 #wwd-ai-behavior-screen .wwd-v292-cluster-thumbs .wwd-v294-photo>.wwd-v292-thumb{width:100%;height:auto;aspect-ratio:1/1}
 #wwd-ai-behavior-screen .wwd-v294-photo{position:relative;display:block;flex:0 0 auto;line-height:0}
 #wwd-ai-behavior-screen .wwd-v294-photo>.wwd-v292-thumb{display:block;box-sizing:border-box}
-#wwd-ai-behavior-screen .wwd-v294-photo>button.wwd-v294-remove{position:absolute!important;top:3px!important;right:3px!important;left:auto!important;bottom:auto!important;z-index:2;display:flex!important;align-items:center;justify-content:center;box-sizing:border-box!important;width:32px!important;min-width:32px!important;max-width:32px!important;height:32px!important;min-height:32px!important;margin:0!important;padding:0!important;border:1.5px solid #fff!important;border-radius:50%!important;background:rgba(15,23,42,.88)!important;color:#fff!important;font-size:21px!important;font-weight:700!important;line-height:1!important;text-align:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.4)!important;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#wwd-ai-behavior-screen .wwd-v294-photo>button.wwd-v294-remove{position:absolute!important;top:3px!important;right:3px!important;left:auto!important;bottom:auto!important;z-index:2;display:flex!important;align-items:center;justify-content:center;box-sizing:border-box!important;width:20px!important;min-width:20px!important;max-width:20px!important;height:20px!important;min-height:20px!important;margin:0!important;padding:0!important;border:1.5px solid #fff!important;border-width:1px!important;border-radius:50%!important;background:rgba(15,23,42,.88)!important;color:#fff!important;font-size:13px!important;font-weight:700!important;line-height:1!important;text-align:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.4)!important;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 #wwd-ai-behavior-screen .wwd-v294-photo>button.wwd-v294-remove:active{background:#b91c1c!important}
 #wwd-ai-behavior-screen .wwd-v294-removed{display:block;margin:0 0 8px;color:#64748b;font-size:12px;line-height:1.5}
 #wwd-ai-behavior-screen button.wwd-v294-undo{display:inline-block!important;width:auto!important;min-width:0!important;height:auto!important;min-height:28px!important;margin:0!important;padding:2px 4px!important;border:0!important;background:transparent!important;color:#1f4e79!important;font-size:12px!important;font-weight:600!important;text-decoration:underline;cursor:pointer;box-shadow:none!important}
@@ -48399,6 +48399,9 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
     <button type="button" id="wwd-v292-lb-reset" aria-label="原始大小">1:1</button>
     <button type="button" id="wwd-v292-lb-plus" aria-label="放大">＋</button>
     <button type="button" id="wwd-v292-lb-original" aria-label="在新分頁開啟原圖">原圖新分頁</button>
+    <div id="wwd-v299-lb-exclude-row" hidden>
+      <button type="button" id="wwd-v299-lb-exclude" aria-label="排除此照" title="排除目前這張照片">✕ 排除此照</button>
+    </div>
   </div>
   <div class="wwd-v292-lb-stage" id="wwd-v292-lb-stage">
   <img id="wwd-v283-lb-img" alt="員工截圖" draggable="false">
@@ -48597,9 +48600,9 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
     v292LbCancelTap();
     e.lb.hidden = true;
     e.lb.classList.remove('is-chrome-hidden');
-    if (e.im) { e.im.removeAttribute('src'); e.im.style.transform = ''; }
+    if (e.im) { if (window.wwdV299ResetImage_) window.wwdV299ResetImage_(e.im); e.im.removeAttribute('src'); e.im.style.transform = ''; }
     v292Lb.scale = 1; v292Lb.x = 0; v292Lb.y = 0; v292Lb.pts = {}; v292Lb.pinch = null; v292Lb.pan = null;
-    v293Gallery = []; v293Index = 0; v293Swipe = null; v293RenderGallery();
+    v299LbCluster = null; v293Gallery = []; v293Index = 0; v293Swipe = null; v293RenderGallery();
     v292UnlockBackground();
   };
   function v292BindLightboxZoom(){
@@ -48716,6 +48719,13 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
     if (plus) plus.addEventListener('click', function(ev){ ev.stopPropagation(); v292LbZoomTo(v292Lb.scale * 1.5); });
     if (reset) reset.addEventListener('click', function(ev){ ev.stopPropagation(); v292LbReset(); });
     v293BindGallery();
+    var exclude = document.getElementById('wwd-v299-lb-exclude');
+    if (exclude) {
+      exclude.addEventListener('click', v299ExcludeLightboxPhoto);
+      ['touchstart','touchend','touchcancel','dblclick'].forEach(function(name){
+        exclude.addEventListener(name, function(ev){ ev.stopPropagation(); }, { passive: true });
+      });
+    }
     var original = document.getElementById('wwd-v292-lb-original');
     if (original) original.addEventListener('click', function(ev){
       ev.stopPropagation();
@@ -48731,7 +48741,74 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
   // ===== v293：圖片檢視器的多張照片切換（第一張與最後一張停止） =====
   var v293Gallery = [];
   var v293Index = 0;
+  var v299LbCluster = null;
   var v293Swipe = null;
+  function v299CurrentLightboxCluster(){
+    if (!v299LbCluster) return null;
+    var data = behState.revData || {};
+    var list = Array.isArray(data.uncertain_clusters) ? data.uncertain_clusters : [];
+    for (var i = 0; i < list.length; i++) {
+      var cl = list[i];
+      if (cl && v294ClusterKey(cl) === v299LbCluster) {
+        return (!cl.resolution_status || cl.resolution_status === 'pending') ? cl : null;
+      }
+    }
+    return null;
+  }
+  function v299RenderLightboxExclude(){
+    var row = document.getElementById('wwd-v299-lb-exclude-row');
+    var btn = document.getElementById('wwd-v299-lb-exclude');
+    if (!row || !btn) return;
+    var cl = typeof behState !== 'undefined' && v299LbCluster ? v299CurrentLightboxCluster() : null;
+    var item = v293Gallery[v293Index];
+    var allowed = !!cl && !!item && !!item.thumbKey && hasPerm('staff_behavior_analysis');
+    row.hidden = !allowed;
+    var toolbar = row.parentElement;
+    if (toolbar) toolbar.classList.toggle('wwd-v299-can-exclude', allowed);
+    btn.disabled = !allowed || !!behState.uncBusy[String(cl.cluster_id || '')];
+  }
+  function v299ExcludeLightboxPhoto(ev){
+    if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+    var e = v292LbEls();
+    if (!e.lb || e.lb.hidden || !e.im || !v299LbCluster) return;
+    if (!hasPerm('staff_behavior_analysis')) { window.wwdV292CloseLightbox_(); showHome(); return; }
+    var cl = v299CurrentLightboxCluster();
+    var item = v293Gallery[v293Index];
+    if (!cl || !item || !item.thumbKey) { v299RenderLightboxExclude(); return; }
+    if (behState.uncBusy[String(cl.cluster_id || '')]) { v299RenderLightboxExclude(); return; }
+    var photoKey = v294ClusterKey(cl);
+    var current = v294PhotoState(cl);
+    var removed = current.removed.slice();
+    if (removed.indexOf(item.thumbKey) < 0) removed.push(item.thumbKey);
+    behState.uncRemoved[photoKey] = removed;
+
+    var oldIndex = v293Index;
+    var nextIndex = 0;
+    var remaining = [];
+    v293Gallery.forEach(function(photo, i){
+      if (photo.thumbKey && removed.indexOf(photo.thumbKey) >= 0) return;
+      if (i < oldIndex) nextIndex++;
+      remaining.push(photo);
+    });
+    v294RerenderKeepingScroll();
+    v292LbCancelTap();
+    v293Swipe = null;
+    if (!remaining.length) {
+      window.wwdV292CloseLightbox_();
+      return;
+    }
+    v293Gallery = remaining;
+    v293Index = Math.min(nextIndex, remaining.length - 1);
+    var nextItem = v293Gallery[v293Index];
+    e.im.referrerPolicy = 'no-referrer';
+    if (window.wwdV299BindImage_) window.wwdV299BindImage_(e.im);
+    e.im.src = nextItem.url;
+    var cp = document.getElementById('wwd-v283-lb-cap');
+    if (cp) { cp.textContent = nextItem.caption || ''; cp.removeAttribute('title'); }
+    v292LbReset();
+    v293RenderGallery();
+  }
+
   function v293RenderGallery(){
     var e = v292LbEls(); if (!e.lb) return;
     var multi = v293Gallery.length > 1;
@@ -48742,6 +48819,8 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
     if (counter) { counter.hidden = !multi; counter.textContent = multi ? ((v293Index + 1) + ' / ' + v293Gallery.length) : ''; }
     if (prev) { prev.hidden = !multi; prev.disabled = !multi || v293Index <= 0; }
     if (next) { next.hidden = !multi; next.disabled = !multi || v293Index >= v293Gallery.length - 1; }
+    if (v299LbCluster && v293Gallery.length === 1 && counter) { counter.hidden = false; counter.textContent = '1 / 1'; }
+    v299RenderLightboxExclude();
   }
   function v293Go(index){
     var e = v292LbEls();
@@ -48752,6 +48831,7 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
     v293Index = index;
     var item = v293Gallery[index];
     e.im.referrerPolicy = 'no-referrer';
+    if (window.wwdV299BindImage_) window.wwdV299BindImage_(e.im);
     e.im.src = item.url;
     var cp = document.getElementById('wwd-v283-lb-cap');
     if (cp) { cp.textContent = item.caption || ''; cp.removeAttribute('title'); }
@@ -48782,7 +48862,7 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
     }
   });
 
-  function openLightbox(src, cap, galleryItems, startIndex){
+  function openLightbox(src, cap, galleryItems, startIndex, clusterKey){
     var lb = document.getElementById('wwd-v283-lightbox');
     var im = document.getElementById('wwd-v283-lb-img');
     var cp = document.getElementById('wwd-v283-lb-cap');
@@ -48795,12 +48875,13 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
     v293Gallery = [];
     v293Index = 0;
     v293Swipe = null;
+    v299LbCluster = typeof clusterKey === 'string' && clusterKey ? clusterKey : null;
     if (Array.isArray(galleryItems) && galleryItems.length) {
       var wanted = (typeof startIndex === 'number' && isFinite(startIndex)) ? Math.max(0, Math.min(galleryItems.length - 1, Math.floor(startIndex))) : -1;
       galleryItems.forEach(function(item, i){
         if (!item || typeof item.url !== 'string' || !item.url) return;
         if (i === wanted) v293Index = v293Gallery.length;
-        v293Gallery.push({ url: item.url, caption: item.caption || '' });
+        v293Gallery.push({ url: item.url, caption: item.caption || '', thumbKey: item.thumbKey || '' });
       });
       if (wanted < 0) {
         for (var gi = 0; gi < v293Gallery.length; gi++) {
@@ -48814,6 +48895,7 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
       }
     }
     im.referrerPolicy = 'no-referrer';
+    if (window.wwdV299BindImage_) window.wwdV299BindImage_(im);
     im.src = src;
     im.style.transform = '';
     if (cp) { cp.textContent = cap || ''; cp.removeAttribute('title'); }
@@ -49646,6 +49728,7 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
         return;
       }
       behState.revData = res;
+      behState.uncResolvedExpanded = false;
       if (res.business_date) {
         behState.revDate = res.business_date;
         var dt = document.getElementById('wwd-v291-rev-date');
@@ -49719,6 +49802,7 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
 
   // ===== v292：「待確認人員」分群顯示與一鍵指認（002-27；僅老闆） =====
   behState.uncCollapsed = false;
+  behState.uncResolvedExpanded = false;
   behState.uncBusy = {};
   behState.uncChoice = {};
   behState.uncRemoved = Object.create(null);
@@ -49756,7 +49840,7 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
     var listEl = document.getElementById('wwd-v292-unc-list');
     var positions = Object.create(null);
     if (listEl) {
-      Array.prototype.forEach.call(listEl.querySelectorAll('[data-v292-cluster]'), function (card) {
+      Array.prototype.forEach.call(document.querySelectorAll('#wwd-v292-unc-body [data-v292-cluster]'), function (card) {
         var strip = card.querySelector('.wwd-v292-cluster-thumbs');
         if (strip) positions[card.getAttribute('data-v292-cluster')] = strip.scrollLeft;
       });
@@ -49765,7 +49849,7 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
     var top = wrap ? wrap.scrollTop : 0;
     renderV292Uncertain();
     if (listEl) {
-      Array.prototype.forEach.call(listEl.querySelectorAll('[data-v292-cluster]'), function (card) {
+      Array.prototype.forEach.call(document.querySelectorAll('#wwd-v292-unc-body [data-v292-cluster]'), function (card) {
         var strip = card.querySelector('.wwd-v292-cluster-thumbs');
         var cid = card.getAttribute('data-v292-cluster');
         if (strip && positions[cid]) strip.scrollLeft = positions[cid];
@@ -49866,12 +49950,22 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
     var box = document.getElementById('wwd-v292-uncertain');
     var listEl = document.getElementById('wwd-v292-unc-list');
     if (!box || !listEl) return;
+    var previousDrawer = document.getElementById('wwd-v299-resolved');
+    if (previousDrawer && previousDrawer.parentNode) previousDrawer.parentNode.removeChild(previousDrawer);
+    var previousDone = document.getElementById('wwd-v299-all-done');
+    if (previousDone && previousDone.parentNode) previousDone.parentNode.removeChild(previousDone);
     var data = behState.revData;
     var clusters = (data && Array.isArray(data.uncertain_clusters)) ? data.uncertain_clusters : [];
     listEl.innerHTML = '';
     if (!hasPerm('staff_behavior_analysis') || !clusters.length) { box.hidden = true; return; }
     box.hidden = false;
-    var pending = clusters.filter(function (c) { return c && c.resolution_status === 'pending'; }).length;
+    var pendingClusters = [], resolvedClusters = [];
+    clusters.forEach(function (c) {
+      if (!c) return;
+      if (c.resolution_status === 'assigned' || c.resolution_status === 'ignored') resolvedClusters.push(c);
+      else pendingClusters.push(c);
+    });
+    var pending = pendingClusters.length;
     var cnt = document.getElementById('wwd-v292-unc-count');
     if (cnt) cnt.textContent = String(pending);
     var body = document.getElementById('wwd-v292-unc-body');
@@ -49881,7 +49975,7 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
     var tl = document.getElementById('wwd-v292-unc-toggle-lbl');
     if (tl) tl.textContent = behState.uncCollapsed ? '展開 ▼' : '收合 ▲';
 
-    clusters.forEach(function (cl) {
+    function renderCluster(cl, target) {
       if (!cl) return;
       var cid = String(cl.cluster_id || '');
       var st = (cl.resolution_status === 'assigned' || cl.resolution_status === 'ignored') ? cl.resolution_status : 'pending';
@@ -49924,6 +50018,9 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
         photo.className = 'wwd-v294-photo';
         var im = document.createElement('img');
         im.className = 'wwd-v292-thumb';
+        im.referrerPolicy = 'no-referrer';
+        im.loading = 'lazy';
+        if (window.wwdV299BindImage_) window.wwdV299BindImage_(im);
         im.src = u;
         im.alt = (cl.display_label || cid) + ' 角度 ' + (idx + 1);
         im.loading = 'lazy';
@@ -49941,9 +50038,12 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
             if (!url) return;
             var caption = (cl.display_label || cid) + (item.time_ct ? ' · ' + item.time_ct + ' CST' : '') + (item.camera ? ' · ' + item.camera : '');
             if (item === th) startIndex = gallery.length;
-            gallery.push({ url: url, caption: caption });
+            gallery.push({ url: url, caption: caption, thumbKey: v294ThumbKey(item) });
           });
-          if (startIndex >= 0) openLightbox(u, clusterCaption, gallery, startIndex);
+          if (startIndex >= 0) {
+            var pendingPhoto = !cl.resolution_status || cl.resolution_status === 'pending';
+            openLightbox(u, clusterCaption, gallery, startIndex, pendingPhoto ? v294ClusterKey(cl) : null);
+          }
         });
         photo.appendChild(im);
         if (st === 'pending') {
@@ -50091,8 +50191,57 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
       msg.className = 'wwd-v292-card-msg';
       msg.setAttribute('data-v292-msg', cid);
       card.appendChild(msg);
-      listEl.appendChild(card);
-    });
+      target.appendChild(card);
+    }
+
+    pendingClusters.forEach(function (cl) { renderCluster(cl, listEl); });
+    var outerBody = body || listEl.parentNode;
+    if (!pendingClusters.length) {
+      var done = document.createElement('div');
+      done.id = 'wwd-v299-all-done';
+      done.className = 'wwd-v299-all-done';
+      done.setAttribute('role', 'status');
+      done.textContent = '本日待確認人員已全部處理完成';
+      listEl.appendChild(done);
+    }
+    if (resolvedClusters.length) {
+      var drawer = document.createElement('div');
+      drawer.id = 'wwd-v299-resolved';
+      drawer.className = 'wwd-v299-resolved';
+      var toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.id = 'wwd-v299-resolved-toggle';
+      toggle.className = 'wwd-v299-resolved-toggle';
+      toggle.setAttribute('aria-controls', 'wwd-v299-resolved-list');
+      var content = document.createElement('div');
+      content.id = 'wwd-v299-resolved-list';
+      content.className = 'wwd-v299-resolved-list';
+      drawer.appendChild(toggle);
+      drawer.appendChild(content);
+      outerBody.insertBefore(drawer, listEl.nextSibling);
+
+      function renderResolved() {
+        content.innerHTML = '';
+        var expanded = behState.uncResolvedExpanded === true;
+        toggle.textContent = '';
+        var title = document.createElement('span');
+        title.textContent = '已處理（' + resolvedClusters.length + '）';
+        var action = document.createElement('span');
+        action.textContent = expanded ? '收合 ▲' : '展開 ▼';
+        toggle.appendChild(title);
+        toggle.appendChild(document.createTextNode(' '));
+        toggle.appendChild(action);
+        toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        content.hidden = !expanded;
+        if (expanded) resolvedClusters.forEach(function (cl) { renderCluster(cl, content); });
+      }
+      toggle.addEventListener('click', function () {
+        if (!hasPerm('staff_behavior_analysis')) { showHome(); return; }
+        behState.uncResolvedExpanded = behState.uncResolvedExpanded !== true;
+        renderResolved();
+      });
+      renderResolved();
+    }
   }
 
   window.wwdV291OpenBehavior_ = function () {
@@ -50267,6 +50416,120 @@ html.wwd-beh-no-bounce{overscroll-behavior:none!important;overscroll-behavior-y:
     wrap.addEventListener('touchcancel', end, { passive: true });
   });
   sync();
+})();
+</script>
+<style id="wwd-v299-style">
+/* ===== v299：已處理人員收合與圖片重試 ===== */
+#wwd-ai-behavior-screen .wwd-v299-all-done{display:inline-block;margin:8px 0 2px;padding:7px 12px;border-radius:999px;background:#dcfce7;color:#166534;font-size:13px;font-weight:700}
+#wwd-ai-behavior-screen .wwd-v299-resolved{margin-top:10px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;overflow:hidden}
+#wwd-ai-behavior-screen button.wwd-v299-resolved-toggle{display:flex!important;width:100%;min-height:44px;margin:0;padding:10px 12px!important;align-items:center;justify-content:space-between;gap:8px;border:0!important;border-radius:12px;background:#f8fafc!important;color:#334155!important;font-size:13px!important;font-weight:700;text-align:left;cursor:pointer;box-shadow:none!important;box-sizing:border-box}
+#wwd-ai-behavior-screen .wwd-v299-resolved-list{display:flex;flex-direction:column;gap:10px;padding:10px}
+#wwd-ai-behavior-screen .wwd-v299-resolved-list[hidden]{display:none!important}
+.wwd-v299-img-retry{box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow-wrap:anywhere;cursor:pointer;font-weight:600}
+.wwd-v299-img-retry.is-thumb{position:absolute;inset:0;top:0;right:0;bottom:0;left:0;z-index:1;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:24px 5px 5px;border:1px dashed #cbd5e1;border-radius:8px;background:#f1f5f9;color:#64748b;font-size:11px;line-height:1.35;box-shadow:none}
+.wwd-v299-img-retry.is-lightbox{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5;width:auto;max-width:calc(100% - 32px);min-height:48px;margin:0;padding:12px 18px;border:1px solid rgba(255,255,255,.35);border-radius:12px;background:#1e293b;color:#f8fafc;font-size:14px;line-height:1.5}
+#wwd-ai-behavior-screen img.wwd-v299-img-failed{visibility:hidden!important;min-width:72px;min-height:72px}
+#wwd-v283-lightbox img.wwd-v299-img-failed{visibility:hidden!important}
+#wwd-v283-lightbox #wwd-v299-lb-exclude-row{flex:0 0 100%;width:100%;display:flex;justify-content:center;align-items:center;margin-top:4px;pointer-events:none}
+#wwd-v283-lightbox #wwd-v299-lb-exclude-row[hidden]{display:none!important}
+#wwd-v283-lightbox .wwd-v292-lb-bar button#wwd-v299-lb-exclude{box-sizing:border-box;min-width:116px;min-height:40px;padding:6px 16px;border:1px solid #fca5a5;border-radius:10px;background:#b91c1c;color:#fff;font-size:14px;font-weight:700;white-space:nowrap;pointer-events:auto;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#wwd-v283-lightbox .wwd-v292-lb-bar button#wwd-v299-lb-exclude:active{background:#991b1b}
+#wwd-v283-lightbox .wwd-v292-lb-bar button#wwd-v299-lb-exclude:disabled{opacity:.5;cursor:default}
+#wwd-v283-lightbox .wwd-v292-lb-bar.wwd-v299-can-exclude{flex-wrap:wrap}
+/* ===== end v299 css ===== */
+</style>
+<script>
+// ===== v299：員工行為分析縮圖與放大圖載入失敗自動重試 =====
+(function () {
+  var states = typeof WeakMap === 'function' ? new WeakMap() : null;
+  if (!states) return;
+
+  function clearState(im) {
+    var st = states.get(im);
+    if (!st) return;
+    if (st.timer) clearTimeout(st.timer);
+    if (st.fallback && st.fallback.parentNode) st.fallback.parentNode.removeChild(st.fallback);
+    im.classList.remove('wwd-v299-img-failed');
+    states.delete(im);
+  }
+  function alive(im, st) {
+    if (states.get(im) !== st) return false;
+    if (im.id === 'wwd-v283-lb-img') {
+      var lb = document.getElementById('wwd-v283-lightbox');
+      return !!lb && !lb.hidden;
+    }
+    return !!im.isConnected;
+  }
+  function reload(im, st) {
+    st.timer = null;
+    if (!alive(im, st)) return;
+    // Reuse the exact signed URL; never append query parameters.
+    im.removeAttribute('src');
+    im.setAttribute('src', st.url);
+  }
+  function manual(im, st) {
+    if (!alive(im, st)) return;
+    if (st.fallback && st.fallback.parentNode) st.fallback.parentNode.removeChild(st.fallback);
+    st.fallback = null;
+    st.attempts = 0;
+    st.failed = false;
+    reload(im, st);
+  }
+  function showFallback(im, st) {
+    var parent = im.parentNode;
+    if (!parent || st.fallback) return;
+    var isLb = im.id === 'wwd-v283-lb-img';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'wwd-v299-img-retry ' + (isLb ? 'is-lightbox' : 'is-thumb');
+    btn.textContent = '圖片載入失敗，點此重試';
+    st.fallback = btn;
+    im.classList.add('wwd-v299-img-failed');
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      manual(im, st);
+    });
+    if (isLb) {
+      ['touchstart','touchmove','touchend','touchcancel','mousedown','mouseup','dblclick','pointerdown','pointerup'].forEach(function (name) {
+        btn.addEventListener(name, function (e) { e.stopPropagation(); }, { passive: true });
+      });
+    }
+    parent.appendChild(btn);
+  }
+  function handleError(im) {
+    var url = im.getAttribute('src');
+    if (!url) return;
+    var st = states.get(im);
+    if (!st || st.url !== url) {
+      clearState(im);
+      st = { url: url, attempts: 0, timer: null, fallback: null, failed: false };
+      states.set(im, st);
+    }
+    if (!alive(im, st) || st.timer || st.failed) return;
+    if (st.attempts < 2) {
+      var delay = st.attempts === 0 ? 400 : 1200;
+      st.attempts += 1;
+      st.timer = setTimeout(function () { reload(im, st); }, delay);
+    } else {
+      st.failed = true;
+      showFallback(im, st);
+    }
+  }
+  function handleLoad(im) {
+    var url = im.getAttribute('src');
+    var st = states.get(im);
+    if (st && url && st.url === url && st.timer) return;
+    if (url) clearState(im);
+  }
+  window.wwdV299ResetImage_ = clearState;
+  window.wwdV299BindImage_ = function (im) {
+    if (!im) return;
+    clearState(im);
+    im.onerror = function () { handleError(im); };
+    im.onload = function () { handleLoad(im); };
+  };
+  window.wwdV299BindImage_(document.getElementById('wwd-v283-lb-img'));
 })();
 </script>
 </body>
