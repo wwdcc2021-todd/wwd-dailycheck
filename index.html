@@ -2708,7 +2708,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v297 · 2026-12-31 17:32 CST</p>
+<p id="wwd-app-version">版本 v298 · 2026-12-31 18:01 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2758,7 +2758,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v297 · 2026-12-31 17:32 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v298 · 2026-12-31 18:01 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -45162,6 +45162,20 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
  #wwd-rs288-closed-modal .wwd-v297-page-btn{min-width:70px;padding:0 6px;font-size:12px}
 }
 /* ===== end v297 css ===== */
+/* ===== v298：已結帳訂單分頁，第一頁／最後一頁 ===== */
+#wwd-rs288-closed-modal .wwd-v297-pager{flex-wrap:nowrap;gap:4px;padding-left:8px;padding-right:8px}
+#wwd-rs288-closed-modal .wwd-v297-page-btn{box-sizing:border-box;min-width:62px;height:40px;padding:0 4px;font-size:12.5px;letter-spacing:0;line-height:1.1;display:inline-flex;align-items:center;justify-content:center}
+#wwd-rs288-closed-modal .wwd-v297-edge-btn{width:36px;min-width:36px;padding:0;font-size:23px;font-weight:700;line-height:1}
+#wwd-rs288-closed-modal .wwd-v297-page-info{white-space:nowrap;overflow:hidden}
+#wwd-rs288-closed-modal .wwd-v297-page-info b{font-size:11.5px;letter-spacing:-.2px}
+#wwd-rs288-closed-modal .wwd-v297-page-info span{font-size:11px}
+@media(max-width:350px){
+ #wwd-rs288-closed-modal .wwd-v297-pager{gap:3px;padding-left:5px;padding-right:5px}
+ #wwd-rs288-closed-modal .wwd-v297-page-btn{min-width:52px;padding:0 2px;font-size:11.5px}
+ #wwd-rs288-closed-modal .wwd-v297-edge-btn{width:30px;min-width:30px;padding:0;font-size:21px}
+ #wwd-rs288-closed-modal .wwd-v297-page-info b,#wwd-rs288-closed-modal .wwd-v297-page-info span{font-size:10px}
+}
+/* ===== end v298 css ===== */
 /* ===== end v287 ===== */
 
 #wwd-snapshot-screen .wwd-rs281-sep{color:#64748b;font-weight:600}
@@ -46167,9 +46181,11 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
         '</form>' +
         '<div class="wwd-rs287-list" id="wwd-rs288-closed-result" aria-live="polite"></div>' +
         '<div class="wwd-v297-pager" id="wwd-v297-pager">' +
+          '<button type="button" class="wwd-v297-page-btn wwd-v297-edge-btn" id="wwd-v298-first" disabled aria-label="' + esc_(tr_('回到第一頁', 'First page', 'Primera página')) + '" title="' + esc_(tr_('回到第一頁', 'First page', 'Primera página')) + '">«</button>' +
           '<button type="button" class="wwd-v297-page-btn" id="wwd-v297-prev" disabled>‹ ' + esc_(tr_('上一頁', 'Prev', 'Anterior')) + '</button>' +
           '<div class="wwd-v297-page-info" aria-live="polite"><b id="wwd-v297-range">0 / 0</b><span id="wwd-v297-page"></span></div>' +
           '<button type="button" class="wwd-v297-page-btn" id="wwd-v297-next" disabled>' + esc_(tr_('下一頁', 'Next', 'Siguiente')) + ' ›</button>' +
+          '<button type="button" class="wwd-v297-page-btn wwd-v297-edge-btn" id="wwd-v298-last" disabled aria-label="' + esc_(tr_('到最後一頁', 'Last page', 'Última página')) + '" title="' + esc_(tr_('到最後一頁', 'Last page', 'Última página')) + '">»</button>' +
         '</div>' +
       '</div>';
     m.addEventListener('click', function(ev){
@@ -46195,6 +46211,10 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     if (prev297) prev297.addEventListener('click', function(ev){ ev.preventDefault(); v297Go_(-1); });
     var next297 = m.querySelector('#wwd-v297-next');
     if (next297) next297.addEventListener('click', function(ev){ ev.preventDefault(); v297Go_(1); });
+    var first298 = m.querySelector('#wwd-v298-first');
+    if (first298) first298.addEventListener('click', function(ev){ ev.preventDefault(); v298Jump_('first'); });
+    var last298 = m.querySelector('#wwd-v298-last');
+    if (last298) last298.addEventListener('click', function(ev){ ev.preventDefault(); v298Jump_('last'); });
     document.body.appendChild(m);
     v295Bind_(m);
     v288ClosedModal_ = m;
@@ -46672,6 +46692,9 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     if (pg) pg.textContent = tr_('第 ', 'Page ', 'Pág. ') + (pages ? v297_.page : 0) + ' / ' + pages + (pages ? tr_(' 頁', '', '') : tr_(' 頁', '', ''));
     if (prev) prev.disabled = !(v297_.loaded && v297_.page > 1) || v297_.loading;
     if (next) next.disabled = !(v297_.loaded && pages && v297_.page < pages) || v297_.loading;
+    var first = m.querySelector('#wwd-v298-first'), last = m.querySelector('#wwd-v298-last');
+    if (first) first.disabled = !(v297_.loaded && v297_.page > 1) || !!v297_.loading;
+    if (last) last.disabled = !(v297_.loaded && pages && v297_.page < pages) || !!v297_.loading;
   }
   function v297Header_(m){
     var d = state.storesById[v297_.sid] || {};
@@ -46790,6 +46813,12 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     if (v297_.loading || !v297_.loaded) return;
     var target = v297_.page + delta;
     if (target < 1 || (v297_.pages && target > v297_.pages)) return;
+    v297Load_(target);
+  }
+  function v298Jump_(where){
+    if (v297_.loading || !v297_.loaded || !v297_.pages) return;
+    var target = where === 'last' ? v297_.pages : 1;
+    if (target < 1 || target === v297_.page) return;
     v297Load_(target);
   }
   // ===== end v297 =====
