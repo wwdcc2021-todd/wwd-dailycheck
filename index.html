@@ -2708,7 +2708,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v300 · 2026-12-31 19:31 CST</p>
+<p id="wwd-app-version">版本 v301 · 2026-12-31 20:30 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2758,7 +2758,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v300 · 2026-12-31 19:31 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v301 · 2026-12-31 20:30 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -2787,6 +2787,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
       <button type="button" class="wwd-home-btn" id="wwd-btn-ai-identify-overview" data-home-item="checkin_employee_identify_overview" hidden data-i18n-en="Employee identification overview" data-i18n-es="Resumen de identificación de empleados">員工辨識總覽</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-ai-camera-live" data-home-item="camera_live_view" hidden data-i18n-en="Live camera view" data-i18n-es="Cámaras en vivo">鏡頭即時畫面</button>
     <button type="button" class="wwd-home-btn" id="wwd-btn-ai-behavior" data-home-item="staff_behavior_analysis" hidden data-i18n-en="Staff behavior analysis" data-i18n-es="Análisis de comportamiento">員工行為分析</button>
+    <button type="button" class="wwd-home-btn" id="wwd-btn-ai-video-search" data-home-item="video_search" hidden data-i18n-en="Video Search" data-i18n-es="Búsqueda de video">Video Search</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-morning" data-home-item="morning" data-i18n-en="Front-of-house morning routine check" data-i18n-es="Revisión matutina de rutina del área de servicio">前台早上例行檢查</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-pre-open" data-home-item="pre_open" data-i18n-en="Pre-Opening Check" data-i18n-es="Revisión antes de abrir">開店前檢查</button>
       <button type="button" class="wwd-home-btn" id="wwd-btn-evening" data-home-item="evening" data-i18n-en="Pre-Closing Check" data-i18n-es="Revisión antes de cerrar">關店前檢查</button>
@@ -3462,6 +3463,172 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
   </div>
 </div>
 
+
+
+<!-- ===== v301：AI Analysis「Video Search」（002-28；僅老闆 role_weight >= 999；橫向全螢幕高對比介面） ===== -->
+<div id="wwd-ai-video-search-screen" class="wwd-v301-screen" hidden>
+  <div class="wwd-v301-shell">
+    <header class="wwd-v301-header">
+      <div class="wwd-v301-hdr-left">
+        <button type="button" class="wwd-v301-btn wwd-v301-btn-back" id="wwd-ai-video-search-back" aria-label="返回主畫面">← 返回</button>
+        <div class="wwd-v301-store-pills" role="group" aria-label="分店選擇">
+          <button type="button" class="wwd-v301-pill is-active" data-v301-store="plano_1505">Plano 1505</button>
+          <button type="button" class="wwd-v301-pill" data-v301-store="lewisville_2505">Lewisville 2505</button>
+        </div>
+        <select id="wwd-v301-cam-select" class="wwd-v301-cam-select" aria-label="鏡頭選擇"></select>
+      </div>
+      <div class="wwd-v301-hdr-right">
+        <div class="wwd-v301-tabs" role="tablist" aria-label="功能分頁">
+          <button type="button" class="wwd-v301-tab is-active" id="wwd-v301-tab-btn-search" data-v301-tab="search" role="tab" aria-selected="true">搜尋錄影</button>
+          <button type="button" class="wwd-v301-tab" id="wwd-v301-tab-btn-clips" data-v301-tab="clips" role="tab" aria-selected="false">已存影片 <span class="wwd-v301-badge" id="wwd-v301-clips-count">0</span></button>
+        </div>
+        <button type="button" class="wwd-v301-btn wwd-v301-btn-rotate" id="wwd-v301-rotate-btn" title="切換橫向全螢幕">橫向全螢幕</button>
+      </div>
+    </header>
+
+    <main class="wwd-v301-main" id="wwd-v301-tab-search">
+      <section class="wwd-v301-col-left">
+        <div class="wwd-v301-player-box">
+          <video id="wwd-v301-video" class="wwd-v301-video" playsinline controls preload="metadata"></video>
+          <div class="wwd-v301-player-overlay" id="wwd-v301-player-overlay">
+            <div class="wwd-v301-player-icon">▶</div>
+            <div class="wwd-v301-player-msg" id="wwd-v301-player-msg">選好日期與時間後，按右側「▶ 預覽播放」</div>
+          </div>
+          <div class="wwd-v301-loading" id="wwd-v301-loading" hidden>
+            <div class="wwd-v301-spinner"></div>
+            <div class="wwd-v301-loading-text" id="wwd-v301-loading-text">載入預覽影片中…</div>
+          </div>
+        </div>
+
+        <div class="wwd-v301-timeline-card">
+          <div class="wwd-v301-tl-head">
+            <span class="wwd-v301-tl-title">24 小時錄影時間軸（CT）</span>
+            <span class="wwd-v301-tl-legend">
+              <span class="wwd-v301-dot is-rec"></span>有錄影
+              <span class="wwd-v301-dot is-sel"></span>已選區間
+            </span>
+          </div>
+          <div class="wwd-v301-tl-track" id="wwd-v301-tl-track" role="slider" aria-label="24 小時錄影時間軸">
+            <div class="wwd-v301-tl-segments" id="wwd-v301-tl-segments"></div>
+            <div class="wwd-v301-tl-selection" id="wwd-v301-tl-selection"></div>
+            <button type="button" class="wwd-v301-tl-handle is-start" id="wwd-v301-handle-start" aria-label="調整開始時間" title="拖曳調整開始時間"></button>
+            <button type="button" class="wwd-v301-tl-handle is-end" id="wwd-v301-handle-end" aria-label="調整結束時間" title="拖曳調整結束時間"></button>
+          </div>
+          <div class="wwd-v301-tl-ticks">
+            <span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>24:00</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="wwd-v301-col-right">
+        <div class="wwd-v301-card wwd-v301-date-card">
+          <div class="wwd-v301-date-info">
+            <span class="wwd-v301-step-tag">步驟 1 · 日期</span>
+            <strong class="wwd-v301-date-val" id="wwd-v301-date-label">尚未選擇</strong>
+          </div>
+          <button type="button" class="wwd-v301-btn wwd-v301-btn-cal" id="wwd-v301-open-cal">📅 選日期</button>
+        </div>
+
+        <div class="wwd-v301-card wwd-v301-time-card">
+          <div class="wwd-v301-time-readout">
+            <div class="wwd-v301-time-cell">
+              <span class="wwd-v301-lbl">開始</span>
+              <strong class="wwd-v301-time-num" id="wwd-v301-start-label">14:00:00</strong>
+            </div>
+            <div class="wwd-v301-time-sep">→</div>
+            <div class="wwd-v301-time-cell">
+              <span class="wwd-v301-lbl">結束</span>
+              <strong class="wwd-v301-time-num" id="wwd-v301-end-label">14:01:00</strong>
+            </div>
+            <div class="wwd-v301-dur-pill" id="wwd-v301-dur-label">1分00秒</div>
+          </div>
+
+          <div class="wwd-v301-btn-row" aria-label="微調開始時間">
+            <button type="button" class="wwd-v301-step-btn" data-v301-shift="-60">-1分</button>
+            <button type="button" class="wwd-v301-step-btn" data-v301-shift="-10">-10秒</button>
+            <button type="button" class="wwd-v301-step-btn" data-v301-shift="10">+10秒</button>
+            <button type="button" class="wwd-v301-step-btn" data-v301-shift="60">+1分</button>
+          </div>
+
+          <div class="wwd-v301-btn-row" aria-label="快速長度">
+            <button type="button" class="wwd-v301-len-btn" data-v301-len="30">30秒</button>
+            <button type="button" class="wwd-v301-len-btn is-active" data-v301-len="60">1分</button>
+            <button type="button" class="wwd-v301-len-btn" data-v301-len="120">2分</button>
+            <button type="button" class="wwd-v301-len-btn" data-v301-len="300">5分</button>
+          </div>
+
+          <div class="wwd-v301-range-hint" id="wwd-v301-range-hint" hidden>預覽最長 2 分鐘，存檔最長 10 分鐘</div>
+        </div>
+
+        <div class="wwd-v301-actions">
+          <button type="button" class="wwd-v301-big-btn is-preview" id="wwd-v301-btn-preview">▶ 預覽播放</button>
+          <button type="button" class="wwd-v301-big-btn is-save" id="wwd-v301-btn-save">💾 存檔 MP4</button>
+        </div>
+
+        <div class="wwd-v301-status" id="wwd-v301-status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <main class="wwd-v301-main wwd-v301-clips-view" id="wwd-v301-tab-clips" hidden>
+      <section class="wwd-v301-clips-player-col">
+        <div class="wwd-v301-player-box">
+          <video id="wwd-v301-clip-video" class="wwd-v301-video" playsinline controls preload="metadata"></video>
+          <div class="wwd-v301-player-overlay" id="wwd-v301-clip-overlay">
+            <div class="wwd-v301-player-icon">🎬</div>
+            <div class="wwd-v301-player-msg" id="wwd-v301-clip-msg">點右側任何一部影片的「▶ 播放」即可觀看</div>
+          </div>
+        </div>
+        <div class="wwd-v301-clip-now" id="wwd-v301-clip-now">尚未選擇影片</div>
+      </section>
+      <section class="wwd-v301-clips-list-col">
+        <div class="wwd-v301-clips-bar">
+          <strong class="wwd-v301-clips-heading">已存 MP4 影片清單</strong>
+          <button type="button" class="wwd-v301-btn wwd-v301-btn-refresh" id="wwd-v301-clips-refresh">重新整理</button>
+        </div>
+        <div class="wwd-v301-clips-list" id="wwd-v301-clips-list"></div>
+      </section>
+    </main>
+
+    <!-- Big High-Contrast Calendar Modal -->
+    <div class="wwd-v301-modal-backdrop" id="wwd-v301-cal-modal" hidden role="dialog" aria-modal="true" aria-label="選擇錄影日期">
+      <div class="wwd-v301-modal-card wwd-v301-cal-card">
+        <div class="wwd-v301-cal-head">
+          <button type="button" class="wwd-v301-btn wwd-v301-cal-nav" id="wwd-v301-cal-prev">‹ 上月</button>
+          <strong class="wwd-v301-cal-month" id="wwd-v301-cal-month">2026 年 12 月</strong>
+          <button type="button" class="wwd-v301-btn wwd-v301-cal-nav" id="wwd-v301-cal-next">下月 ›</button>
+          <button type="button" class="wwd-v301-btn wwd-v301-cal-close" id="wwd-v301-cal-close">✕ 關閉</button>
+        </div>
+        <div class="wwd-v301-cal-weekdays">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="wwd-v301-cal-grid" id="wwd-v301-cal-grid"></div>
+        <div class="wwd-v301-cal-foot">
+          <span><i class="wwd-v301-cal-swatch is-on"></i>有錄影資料（可點選）</span>
+          <span><i class="wwd-v301-cal-swatch is-off"></i>無錄影資料</span>
+          <span class="wwd-v301-cal-stat" id="wwd-v301-cal-stat"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Share Fallback Modal (Email draft / SMS / Copy link — never auto-sends) -->
+    <div class="wwd-v301-modal-backdrop" id="wwd-v301-share-modal" hidden role="dialog" aria-modal="true" aria-label="分享影片">
+      <div class="wwd-v301-modal-card wwd-v301-share-card">
+        <div class="wwd-v301-cal-head">
+          <strong class="wwd-v301-cal-month">分享影片（Email／簡訊）</strong>
+          <button type="button" class="wwd-v301-btn wwd-v301-cal-close" id="wwd-v301-share-close">✕ 關閉</button>
+        </div>
+        <p class="wwd-v301-share-desc" id="wwd-v301-share-desc"></p>
+        <div class="wwd-v301-share-btns">
+          <a class="wwd-v301-big-btn is-preview wwd-v301-share-link" id="wwd-v301-share-mailto" href="#">✉ 透過 Email 開啟草稿</a>
+          <a class="wwd-v301-big-btn is-save wwd-v301-share-link" id="wwd-v301-share-sms" href="#">💬 透過簡訊開啟</a>
+          <button type="button" class="wwd-v301-big-btn is-neutral" id="wwd-v301-share-copy">📋 複製影片連結</button>
+        </div>
+        <p class="wwd-v301-share-note">安全提醒：影片連結有效時間為 60 分鐘，由你確認後自行寄出。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ===== end v301 HTML ===== -->
 
 <div id="wwd-ai-behavior-screen" class="wwd-gate-screen wwd-sticky-page wwd-v284-ai-screen" hidden>
   <div class="wwd-sticky-head">
@@ -4452,7 +4619,7 @@ var HOME_MENU_ITEMS = [
   'checkin',
   'dashboard'
 ,
-  'checkin_employee_identify', 'checkin_employee_identify_overview', 'camera_live_view', 'staff_behavior_analysis'
+  'checkin_employee_identify', 'checkin_employee_identify_overview', 'camera_live_view', 'staff_behavior_analysis', 'video_search'
 ];
 
 /** v54：與 Code.gs FEATURE_ROLES_V54 必須完全一致（功能 × 角色明列名單）。畫面只顯示職稱，不顯示角色代碼。 */
@@ -4500,7 +4667,7 @@ function wwdSessionRole_(){
 
 function wwdFeatureAllowed_(feature){
   var fid = String(feature || '').trim();
-  if (fid === 'ai_analysis' || fid === 'checkin_employee_identify' || fid === 'checkin_employee_identify_overview' || fid === 'camera_live_view' || fid === 'staff_behavior_analysis')
+  if (fid === 'ai_analysis' || fid === 'checkin_employee_identify' || fid === 'checkin_employee_identify_overview' || fid === 'camera_live_view' || fid === 'staff_behavior_analysis' || fid === 'video_search')
     return typeof window.wwdV284AiAllowed_ === 'function' && window.wwdV284AiAllowed_(fid);
   if (wwdPermAllowed_) return wwdPermAllowed_.indexOf(fid) >= 0;   // v110：權重表讀得到 → 只看伺服器依權重算出的清單（取代角色名單）
   var list = WWD_FEATURE_ROLES_V54[String(feature || '').trim()];
@@ -4561,7 +4728,7 @@ function allowedHomeItems_(){
 
 function canOpenHomeItem_(itemId){
   var id = String(itemId || '').trim();
-  if (id === 'ai_analysis' || id === 'checkin_employee_identify' || id === 'checkin_employee_identify_overview' || id === 'camera_live_view' || id === 'staff_behavior_analysis')
+  if (id === 'ai_analysis' || id === 'checkin_employee_identify' || id === 'checkin_employee_identify_overview' || id === 'camera_live_view' || id === 'staff_behavior_analysis' || id === 'video_search')
     return typeof window.wwdV284AiAllowed_ === 'function' && window.wwdV284AiAllowed_(id);
   var allowed = allowedHomeItems_();
   for (var i = 0; i < allowed.length; i++) {
@@ -5568,8 +5735,8 @@ function wwdV254ClearHomeFocus_(){
 }
 
 function setView_(name){
-  if ((name === 'ai-identify' || name === 'ai-identify-overview' || name === 'ai-camera-live' || name === 'ai-behavior') &&
-      (typeof window.wwdV284AiAllowed_ !== 'function' || !window.wwdV284AiAllowed_(name === 'ai-identify' ? 'checkin_employee_identify' : (name === 'ai-identify-overview' ? 'checkin_employee_identify_overview' : (name === 'ai-camera-live' ? 'camera_live_view' : 'staff_behavior_analysis'))))) return;
+  if ((name === 'ai-identify' || name === 'ai-identify-overview' || name === 'ai-camera-live' || name === 'ai-behavior' || name === 'ai-video-search') &&
+      (typeof window.wwdV284AiAllowed_ !== 'function' || !window.wwdV284AiAllowed_(name === 'ai-identify' ? 'checkin_employee_identify' : (name === 'ai-identify-overview' ? 'checkin_employee_identify_overview' : (name === 'ai-camera-live' ? 'camera_live_view' : (name === 'ai-behavior' ? 'staff_behavior_analysis' : 'video_search')))))) return;
   if (typeof wwdV237Sync_ === 'function') wwdV237Sync_();
   if (wwdV211ViewBlocked_(name)) { if (name !== 'home') { wwdV211Notice_(wwdV211ViewItem_(name)); try { showHome(); } catch (e211v) {} } return; }   // v211：離店時不能進入 requires_onsite 頁面
   if (name !== 'nightly-closing' && !wwdNcLeavePass_ && typeof wwdNcIsOnPage_ === 'function' && wwdNcIsOnPage_() && typeof wwdNcHasProgress_ === 'function' && wwdNcHasProgress_()) {
@@ -5585,7 +5752,7 @@ function setView_(name){
   }
   var wwdNcWasOn_ = (name !== 'nightly-closing') && typeof wwdNcIsOnPage_ === 'function' && wwdNcIsOnPage_();   // v69：這次換頁是不是「離開 Totals Report 頁」
   if (name !== 'check' && wwdXlbActive_) wwdLeaveXlbStore_();
-  document.body.classList.remove('wwd-view-schedule','wwd-view-home','wwd-view-check','wwd-view-evening','wwd-view-placeholder','wwd-view-nightly-closing','wwd-view-audit','wwd-view-restaurant-audit','wwd-view-dashboard','wwd-view-server-tips','wwd-view-checkin','wwd-view-records','wwd-view-meeting','wwd-view-revenue','wwd-view-snapshot','wwd-view-ai-identify','wwd-view-ai-identify-overview','wwd-view-ai-camera-live','wwd-view-ai-behavior');   /* v214 */
+  document.body.classList.remove('wwd-view-schedule','wwd-view-home','wwd-view-check','wwd-view-evening','wwd-view-placeholder','wwd-view-nightly-closing','wwd-view-audit','wwd-view-restaurant-audit','wwd-view-dashboard','wwd-view-server-tips','wwd-view-checkin','wwd-view-records','wwd-view-meeting','wwd-view-revenue','wwd-view-snapshot','wwd-view-ai-identify','wwd-view-ai-identify-overview','wwd-view-ai-camera-live','wwd-view-ai-behavior','wwd-view-ai-video-search');   /* v214 */
   document.body.classList.add('wwd-view-' + name);
   if (typeof meetingPrefetchSync_ === 'function') meetingPrefetchSync_(name);
   if (typeof placeLangToggle_ === 'function') placeLangToggle_(name);
@@ -5629,6 +5796,9 @@ function setView_(name){
   if (aiCameraScreen) aiCameraScreen.hidden = name !== 'ai-camera-live';
   var aiBehaviorScreen = document.getElementById('wwd-ai-behavior-screen');
   if (aiBehaviorScreen) aiBehaviorScreen.hidden = name !== 'ai-behavior';
+  var aiVideoSearchScreen = document.getElementById('wwd-ai-video-search-screen');
+  if (aiVideoSearchScreen) aiVideoSearchScreen.hidden = name !== 'ai-video-search';
+  if (name !== 'ai-video-search' && typeof window.wwdV301LeaveVideoSearch_ === 'function') window.wwdV301LeaveVideoSearch_();
   if (name === 'login' && typeof window.wwdV284ClearAi_ === 'function') window.wwdV284ClearAi_();
   if (name !== 'ai-identify' && typeof window.wwdV284StopAiPoll_ === 'function') window.wwdV284StopAiPoll_();
   if (window.WWD_SNAP271_ && typeof window.WWD_SNAP271_.syncUiV277 === 'function') window.WWD_SNAP271_.syncUiV277();
@@ -8431,6 +8601,7 @@ function showHome(){
   paintHome();
   setView_('home');
   applyStaticI18n(document.getElementById('wwd-home-screen'));
+  if (typeof window.wwdV301ConsumeDeepLink_ === 'function') window.wwdV301ConsumeDeepLink_();
 }
 
 var WWD_FONT_SIZE_KEY = 'wwd-daily-check-font-size';
@@ -33048,7 +33219,7 @@ function wwdV207Request_(row){
 /* ---- v208：主畫面收合群組（iOS 分組卡片風格）---- */
 #wwd-home-screen .wwd-home-group{position:relative;margin:-1px 0 0;background:#fff}
 #wwd-home-screen .wwd-home-group[hidden]{display:none!important}
-#wwd-home-screen .wwd-home-btn[data-home-item="checkin_employee_identify"][hidden],#wwd-home-screen .wwd-home-btn[data-home-item="checkin_employee_identify_overview"][hidden],#wwd-home-screen .wwd-home-btn[data-home-item="camera_live_view"][hidden],#wwd-home-screen .wwd-home-btn[data-home-item="staff_behavior_analysis"][hidden]{display:none!important}
+#wwd-home-screen .wwd-home-btn[data-home-item="checkin_employee_identify"][hidden],#wwd-home-screen .wwd-home-btn[data-home-item="checkin_employee_identify_overview"][hidden],#wwd-home-screen .wwd-home-btn[data-home-item="camera_live_view"][hidden],#wwd-home-screen .wwd-home-btn[data-home-item="staff_behavior_analysis"][hidden],#wwd-home-screen .wwd-home-btn[data-home-item="video_search"][hidden]{display:none!important}
 
 /* v292：「待確認人員」分群卡片（手機版 390px 最佳化） */
 .wwd-v292-unc{border:1px solid #fcd34d;background:#fffbeb;border-radius:14px;padding:11px;margin:4px 0 12px}
@@ -33224,7 +33395,7 @@ var WWD_V208_ITEM_TO_CODE_ = {
   restaurant_snapshot: '002-22',   // v259-draft
   xlb_dept_night: '002-18',
   restaurant_checks_group: '002-19', closing_tips_group: '002-20',
-  ai_analysis: '002-25', checkin_employee_identify: '002-23', checkin_employee_identify_overview: '002-24', camera_live_view: '002-26', staff_behavior_analysis: '002-27'
+  ai_analysis: '002-25', checkin_employee_identify: '002-23', checkin_employee_identify_overview: '002-24', camera_live_view: '002-26', staff_behavior_analysis: '002-27', video_search: '002-28'
 };
 var WWD_V208_DEFAULT_GROUPS_ = [
   { code: '002-19', id: 'restaurant_checks_group', zh: '餐館測試項目', en: 'Restaurant Checks', es: 'Inspecciones del restaurante' },
@@ -33235,7 +33406,7 @@ var WWD_V208_DEFAULT_PARENT_BY_CODE_ = {
   '002-1': '002-19', '002-2': '002-19', '002-3': '002-19',
   '002-4': '002-19', '002-5': '002-19', '002-18': '002-19',
   '002-9': '002-20', '002-10': '002-20',
-  '002-23': '002-25', '002-24': '002-25', '002-26': '002-25', '002-27': '002-25'
+  '002-23': '002-25', '002-24': '002-25', '002-26': '002-25', '002-27': '002-25', '002-28': '002-25'
 };
 var wwdV208HomeGroupsRaw_ = null;
 var wwdV208OpenState_ = {};
@@ -33351,10 +33522,12 @@ function wwdV208ResolveHierarchy_(raw, permHidden) {
     hier.parentByCode['002-24'] = '002-25';
     hier.parentByCode['002-26'] = '002-25';
     hier.parentByCode['002-27'] = '002-25';
+    hier.parentByCode['002-28'] = '002-25';
     hier.parentByItem.checkin_employee_identify = '002-25';
     hier.parentByItem.checkin_employee_identify_overview = '002-25';
     hier.parentByItem.camera_live_view = '002-25';
     hier.parentByItem.staff_behavior_analysis = '002-25';
+    hier.parentByItem.video_search = '002-25';
   }
   return hier;
 }
@@ -48445,7 +48618,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     return !hidden.some(function (x) { return x === 'app' || x === '002' || x === 'ai_analysis' || x === '002-25' || x === key; });
   }
   window.wwdV284AiAllowed_ = function(key){
-    if (key !== 'ai_analysis' && key !== 'checkin_employee_identify' && key !== 'checkin_employee_identify_overview' && key !== 'camera_live_view' && key !== 'staff_behavior_analysis') return false;
+    if (key !== 'ai_analysis' && key !== 'checkin_employee_identify' && key !== 'checkin_employee_identify_overview' && key !== 'camera_live_view' && key !== 'staff_behavior_analysis' && key !== 'video_search') return false;
     return hasPerm(key);
   };
   window.wwdV283IdentifyAllowed_ = function(){ return hasPerm('checkin_employee_identify'); };
@@ -48456,7 +48629,8 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
     { key:'checkin_employee_identify', view:'ai-identify', home:'wwd-btn-ai-identify', grid:'wwd-v283-id-grid', load:function(){ window.wwdV283LoadIdentify_(); } },
     { key:'checkin_employee_identify_overview', view:'ai-identify-overview', home:'wwd-btn-ai-identify-overview', grid:'wwd-v283-ov-list', load:function(){ window.wwdV283LoadOverview_(); } },
     { key:'camera_live_view', view:'ai-camera-live', home:'wwd-btn-ai-camera-live', grid:'wwd-v289-cam-list', load:function(){ window.wwdV289LoadCameraLive_(); } },
-    { key:'staff_behavior_analysis', view:'ai-behavior', home:'wwd-btn-ai-behavior', grid:'wwd-v291-rev-list', load:function(){ window.wwdV291OpenBehavior_(); } }
+    { key:'staff_behavior_analysis', view:'ai-behavior', home:'wwd-btn-ai-behavior', grid:'wwd-v291-rev-list', load:function(){ window.wwdV291OpenBehavior_(); } },
+    { key:'video_search', view:'ai-video-search', home:'wwd-btn-ai-video-search', grid:'wwd-v301-clips-list', load:function(){ window.wwdV301OpenVideoSearch_(); } }
   ];
   window.wwdV284OpenAi_ = function(key){
     for (var i=0;i<aiPages.length;i++){
@@ -48467,7 +48641,7 @@ html #wwd-snapshot-screen.wwd-rs277-landscape .wwd-rs271-mrow.is-total .wwd-rs27
       setView_(pg.view);
       var scr=document.getElementById('wwd-'+pg.view+'-screen');
       if(scr && !scr.hidden){
-        scr.querySelector('.wwd-check-wrap').scrollTop=0;
+        var _cw=scr.querySelector('.wwd-check-wrap');if(_cw)_cw.scrollTop=0;
         pg.load();
       }
       return;
@@ -50488,5 +50662,900 @@ touch-action:pan-x pan-y}
   window.wwdV299BindImage_(document.getElementById('wwd-v283-lb-img'));
 })();
 </script>
+
+<style id="wwd-v301-video-search-style">
+/* v301：AI Analysis Video Search（002-28；橫向全螢幕高對比大字體介面） */
+#wwd-home-screen .wwd-home-group-body .wwd-home-btn[data-home-item="video_search"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230284c7' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='6' width='14' height='12' rx='2.5'/%3E%3Cpath d='m16 10 6-3v10l-6-3z'/%3E%3C/svg%3E")}
+html.wwd-v301-open,html.wwd-v301-open body{overflow:hidden!important;background:#0b1220!important}
+html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:none!important}
+#wwd-ai-video-search-screen{position:fixed;inset:0;z-index:960;background:#0b1220;color:#f8fafc;display:flex;flex-direction:column;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif;box-sizing:border-box}
+#wwd-ai-video-search-screen[hidden]{display:none!important}
+#wwd-ai-video-search-screen *{box-sizing:border-box}
+#wwd-ai-video-search-screen.wwd-v301-force-landscape{position:fixed;top:50%;left:50%;width:100vh;height:100vw;inset:auto;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center center}
+.wwd-v301-shell{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;overflow:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+
+/* Header */
+.wwd-v301-header{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:#0f172a;border-bottom:1.5px solid #1e293b;min-height:50px}
+.wwd-v301-hdr-left,.wwd-v301-hdr-right{display:flex;align-items:center;gap:6px;min-width:0}
+.wwd-v301-btn{appearance:none;border:none;border-radius:10px;padding:0 12px;min-height:40px;font-size:15px;font-weight:800;color:#fff;background:#334155;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.wwd-v301-btn:active{filter:brightness(1.12)}
+.wwd-v301-btn-back{background:#334155;border:1px solid #475569;font-size:15px;min-height:40px;padding:0 12px}
+.wwd-v301-store-pills{display:inline-flex;background:#1e293b;border-radius:10px;padding:3px;gap:3px;border:1px solid #334155}
+.wwd-v301-pill{appearance:none;border:none;border-radius:8px;padding:0 10px;min-height:34px;font-size:14px;font-weight:800;color:#cbd5e1;background:transparent;cursor:pointer;white-space:nowrap}
+.wwd-v301-pill.is-active{background:#2563eb;color:#fff}
+.wwd-v301-cam-select{min-height:40px;max-width:200px;border-radius:10px;border:1.5px solid #475569;background:#1e293b;color:#f8fafc;font-size:15px;font-weight:800;padding:0 10px;cursor:pointer}
+.wwd-v301-tabs{display:inline-flex;background:#1e293b;border-radius:10px;padding:3px;gap:3px;border:1px solid #334155}
+.wwd-v301-tab{appearance:none;border:none;border-radius:8px;padding:0 11px;min-height:34px;font-size:14px;font-weight:800;color:#cbd5e1;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.wwd-v301-tab.is-active{background:#0ea5e9;color:#082f49}
+.wwd-v301-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#0f172a;color:#38bdf8;font-size:12px;font-weight:900}
+.wwd-v301-tab.is-active .wwd-v301-badge{background:#082f49;color:#fff}
+.wwd-v301-btn-rotate{background:#0284c7;display:none}
+
+/* Main 2-column landscape layout */
+.wwd-v301-main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:56fr 44fr;gap:10px;padding:8px 10px;overflow:hidden}
+.wwd-v301-main[hidden]{display:none!important}
+.wwd-v301-col-left{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+.wwd-v301-col-right{display:flex;flex-direction:column;gap:6px;min-height:0;min-width:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:2px}
+
+/* Video Player */
+.wwd-v301-player-box{position:relative;flex:1 1 auto;min-height:140px;background:#000;border-radius:12px;border:2px solid #334155;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.wwd-v301-video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.wwd-v301-player-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;background:rgba(15,23,42,0.82);pointer-events:none}
+.wwd-v301-player-overlay[hidden]{display:none!important}
+.wwd-v301-player-icon{width:52px;height:52px;border-radius:999px;background:#1d4ed8;color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(29,78,216,0.45)}
+.wwd-v301-player-msg{font-size:16px;font-weight:800;color:#e2e8f0;line-height:1.4;max-width:340px}
+.wwd-v301-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(11,18,32,0.88);z-index:3}
+.wwd-v301-loading[hidden]{display:none!important}
+.wwd-v301-spinner{width:40px;height:40px;border-radius:999px;border:4px solid #334155;border-top-color:#38bdf8;animation:wwdV301Spin .8s linear infinite}
+.wwd-v301-loading-text{font-size:16px;font-weight:800;color:#f8fafc}
+@keyframes wwdV301Spin{to{transform:rotate(360deg)}}
+
+/* 24h Timeline */
+.wwd-v301-timeline-card{flex:0 0 auto;background:#111827;border:1.5px solid #334155;border-radius:12px;padding:7px 10px 6px}
+.wwd-v301-tl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:13px;font-weight:800;color:#e2e8f0}
+.wwd-v301-tl-legend{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#cbd5e1}
+.wwd-v301-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:3px;vertical-align:middle}
+.wwd-v301-dot.is-rec{background:#22c55e}
+.wwd-v301-dot.is-sel{background:#f59e0b}
+.wwd-v301-tl-track{position:relative;height:30px;border-radius:8px;background:#1e293b;border:1px solid #475569;touch-action:none;user-select:none;cursor:pointer}
+.wwd-v301-tl-segments{position:absolute;inset:2px 0;border-radius:6px;overflow:hidden;pointer-events:none}
+.wwd-v301-tl-seg{position:absolute;top:0;bottom:0;background:#16a34a;border-radius:3px}
+.wwd-v301-tl-selection{position:absolute;top:0;bottom:0;background:rgba(245,158,11,0.55);border:2px solid #fde047;border-radius:5px;pointer-events:none;min-width:4px}
+.wwd-v301-tl-handle{position:absolute;top:50%;transform:translate(-50%,-50%);width:24px;height:36px;border-radius:8px;border:2px solid #fff;background:#f59e0b;cursor:ew-resize;padding:0;box-shadow:0 2px 8px rgba(0,0,0,0.6);z-index:2}
+.wwd-v301-tl-handle.is-start{background:#2563eb}
+.wwd-v301-tl-handle.is-end{background:#d97706}
+.wwd-v301-tl-handle::after{content:"";display:block;width:4px;height:16px;margin:0 auto;border-left:1.5px solid #fff;border-right:1.5px solid #fff}
+.wwd-v301-tl-ticks{display:flex;justify-content:space-between;margin-top:4px;font-size:11px;font-weight:700;color:#94a3b8;font-variant-numeric:tabular-nums}
+
+/* Right Controls Cards */
+.wwd-v301-card{background:#1e293b;border:1.5px solid #334155;border-radius:12px;padding:6px 9px}
+.wwd-v301-date-card{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wwd-v301-date-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wwd-v301-step-tag{font-size:12px;font-weight:800;color:#94a3b8}
+.wwd-v301-date-val{font-size:19px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+.wwd-v301-btn-cal{background:#0284c7;min-height:44px;font-size:16px;padding:0 14px}
+
+.wwd-v301-time-card{display:flex;flex-direction:column;gap:7px}
+.wwd-v301-time-readout{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#0f172a;border:1px solid #334155;border-radius:10px;padding:7px 10px}
+.wwd-v301-time-cell{display:flex;flex-direction:column;gap:1px}
+.wwd-v301-lbl{font-size:11px;font-weight:800;color:#94a3b8}
+.wwd-v301-time-num{font-size:17px;font-weight:900;color:#f8fafc;font-variant-numeric:tabular-nums}
+.wwd-v301-time-sep{font-size:16px;font-weight:900;color:#64748b}
+.wwd-v301-dur-pill{padding:4px 10px;border-radius:999px;background:#f59e0b;color:#111827;font-size:14px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wwd-v301-btn-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.wwd-v301-step-btn,.wwd-v301-len-btn{appearance:none;border:1.5px solid #475569;border-radius:10px;min-height:36px;font-size:15px;font-weight:800;color:#f8fafc;background:#0f172a;cursor:pointer}
+.wwd-v301-step-btn:active,.wwd-v301-len-btn:active{background:#334155}
+.wwd-v301-len-btn.is-active{background:#f59e0b;color:#0f172a;border-color:#fde047}
+.wwd-v301-range-hint{font-size:13px;font-weight:800;color:#fde047;background:rgba(245,158,11,0.16);border:1px solid #d97706;border-radius:8px;padding:6px 8px;line-height:1.35}
+.wwd-v301-range-hint[hidden]{display:none!important}
+
+/* Huge Action Buttons */
+.wwd-v301-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wwd-v301-big-btn{appearance:none;border:none;border-radius:12px;min-height:48px;padding:6px 10px;font-size:16px;font-weight:900;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;text-align:center}
+.wwd-v301-big-btn.is-preview{background:#1d4ed8;box-shadow:0 3px 10px rgba(29,78,216,0.4)}
+.wwd-v301-big-btn.is-save{background:#15803d;box-shadow:0 3px 10px rgba(21,128,61,0.4)}
+.wwd-v301-big-btn.is-neutral{background:#334155;border:1.5px solid #475569}
+.wwd-v301-big-btn:disabled{opacity:0.45;cursor:not-allowed;box-shadow:none}
+.wwd-v301-status{font-size:13.5px;font-weight:800;color:#93c5fd;min-height:20px;line-height:1.4;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wwd-v301-status.is-err{color:#fca5a5}
+.wwd-v301-status.is-ok{color:#86efac}
+.wwd-v301-status-jump{appearance:none;border:1px solid #38bdf8;background:#0c4a6e;color:#e0f2fe;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:800;cursor:pointer}
+
+/* Saved Clips Tab */
+.wwd-v301-clips-view{grid-template-columns:44fr 56fr}
+.wwd-v301-clips-player-col{display:flex;flex-direction:column;gap:6px;min-height:0}
+.wwd-v301-clip-now{font-size:14px;font-weight:800;color:#cbd5e1;background:#1e293b;border:1px solid #334155;border-radius:10px;padding:7px 10px}
+.wwd-v301-clips-list-col{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden}
+.wwd-v301-clips-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wwd-v301-clips-heading{font-size:16px;font-weight:900;color:#f8fafc}
+.wwd-v301-btn-refresh{min-height:36px;font-size:14px;background:#334155}
+.wwd-v301-clips-list{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:8px;padding-right:2px}
+.wwd-v301-clip-card{background:#1e293b;border:1.5px solid #334155;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.wwd-v301-clip-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wwd-v301-clip-title{font-size:16px;font-weight:900;color:#fff}
+.wwd-v301-clip-size{font-size:13px;font-weight:800;color:#38bdf8;background:#0f172a;border:1px solid #334155;border-radius:999px;padding:3px 9px}
+.wwd-v301-clip-meta{font-size:14px;font-weight:700;color:#cbd5e1;font-variant-numeric:tabular-nums}
+.wwd-v301-clip-btns{display:grid;grid-template-columns:0.85fr 1fr 1.45fr;gap:6px}
+.wwd-v301-clip-btn{appearance:none;border:none;border-radius:10px;min-height:44px;padding:6px 6px;font-size:13.5px;font-weight:900;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;white-space:nowrap}
+.wwd-v301-clip-btn.is-play{background:#1d4ed8}
+.wwd-v301-clip-btn.is-dl{background:#0f766e}
+.wwd-v301-clip-btn.is-share{background:#b45309}
+.wwd-v301-empty{padding:28px 16px;text-align:center;color:#94a3b8;font-size:15px;font-weight:800;background:#111827;border:1.5px dashed #334155;border-radius:12px}
+
+/* Modals (Calendar & Share) */
+.wwd-v301-modal-backdrop{position:absolute;inset:0;z-index:20;background:rgba(2,6,23,0.78);display:flex;align-items:center;justify-content:center;padding:10px}
+.wwd-v301-modal-backdrop[hidden]{display:none!important}
+.wwd-v301-modal-card{width:100%;max-width:560px;max-height:94%;overflow-y:auto;background:#0f172a;border:2px solid #475569;border-radius:16px;padding:10px 12px;box-shadow:0 16px 40px rgba(0,0,0,0.65);display:flex;flex-direction:column;gap:8px}
+.wwd-v301-cal-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.wwd-v301-cal-month{font-size:19px;font-weight:900;color:#fff;text-align:center;flex:1 1 auto}
+.wwd-v301-cal-nav{min-height:42px;background:#1e293b;border:1.5px solid #475569;font-size:15px}
+.wwd-v301-cal-close{min-height:42px;background:#475569;font-size:15px}
+.wwd-v301-cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:13px;font-weight:800;color:#94a3b8}
+.wwd-v301-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.wwd-v301-cal-day{appearance:none;border:none;border-radius:10px;min-height:42px;font-size:16px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.wwd-v301-cal-day.is-blank{background:transparent;cursor:default}
+.wwd-v301-cal-day.is-rec{background:#16a34a;color:#fff}
+.wwd-v301-cal-day.is-rec:active{filter:brightness(1.12)}
+.wwd-v301-cal-day.is-off{background:#1e293b;color:#64748b;cursor:not-allowed}
+.wwd-v301-cal-day.is-selected{box-shadow:0 0 0 3px #facc15;background:#15803d}
+.wwd-v301-cal-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:800;color:#cbd5e1;padding-top:2px}
+.wwd-v301-cal-swatch{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:5px;vertical-align:middle}
+.wwd-v301-cal-swatch.is-on{background:#16a34a}
+.wwd-v301-cal-swatch.is-off{background:#1e293b;border:1px solid #475569}
+.wwd-v301-cal-stat{color:#38bdf8}
+.wwd-v301-share-card{max-width:440px}
+.wwd-v301-share-desc{margin:0;font-size:15px;font-weight:700;color:#e2e8f0;line-height:1.45}
+.wwd-v301-share-btns{display:flex;flex-direction:column;gap:8px}
+.wwd-v301-share-note{margin:0;font-size:13px;font-weight:700;color:#94a3b8}
+
+/* Portrait phone layout (clean 1-column stack + Rotate to Full-Screen Landscape button) */
+@media (max-width: 679px) and (orientation: portrait) {
+  #wwd-ai-video-search-screen:not(.wwd-v301-force-landscape) .wwd-v301-header{flex-wrap:wrap;gap:6px;padding:6px 8px}
+  #wwd-ai-video-search-screen:not(.wwd-v301-force-landscape) .wwd-v301-hdr-left,
+  #wwd-ai-video-search-screen:not(.wwd-v301-force-landscape) .wwd-v301-hdr-right{width:100%;justify-content:space-between;flex-wrap:wrap}
+  #wwd-ai-video-search-screen:not(.wwd-v301-force-landscape) .wwd-v301-cam-select{max-width:100%;flex:1 1 130px}
+  #wwd-ai-video-search-screen:not(.wwd-v301-force-landscape) .wwd-v301-btn-rotate{display:inline-flex}
+  #wwd-ai-video-search-screen:not(.wwd-v301-force-landscape) .wwd-v301-main{grid-template-columns:1fr;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  #wwd-ai-video-search-screen:not(.wwd-v301-force-landscape) .wwd-v301-player-box{flex:0 0 210px;min-height:210px}
+  #wwd-ai-video-search-screen:not(.wwd-v301-force-landscape) .wwd-v301-col-right{overflow-y:visible}
+  #wwd-ai-video-search-screen:not(.wwd-v301-force-landscape) .wwd-v301-clips-view{grid-template-columns:1fr}
+  #wwd-ai-video-search-screen:not(.wwd-v301-force-landscape) .wwd-v301-clips-list-col{overflow:visible}
+  #wwd-ai-video-search-screen:not(.wwd-v301-force-landscape) .wwd-v301-clips-list{overflow-y:visible}
+  #wwd-ai-video-search-screen.wwd-v301-force-landscape .wwd-v301-btn-rotate{display:inline-flex;background:#b45309}
+}
+</style>
+<script id="wwd-v301-video-search-script">
+(function () {
+  var DEEP_KEY = 'wwd_v301_deeplink';
+  var vs = {
+    store: 'plano_1505',
+    cameraId: '',
+    cameras: [],
+    month: '',
+    recordedDays: {},
+    date: '',
+    segments: [],
+    startSec: 14 * 3600,
+    endSec: 14 * 3600 + 60,
+    tab: 'search',
+    clips: [],
+    forceLandscape: false,
+    busy: false,
+    pendingDeepLink: null
+  };
+
+  function pad2(n) { return (n < 10 ? '0' : '') + String(Math.floor(n)); }
+  function todayCtParts() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var map = {};
+      parts.forEach(function (p) { map[p.type] = p.value; });
+      return { y: Number(map.year), m: Number(map.month), d: Number(map.day) };
+    } catch (e) {
+      var dt = new Date();
+      return { y: dt.getFullYear(), m: dt.getMonth() + 1, d: dt.getDate() };
+    }
+  }
+  function fmtSec(sec) {
+    sec = Math.max(0, Math.min(86399, Math.round(sec)));
+    var h = Math.floor(sec / 3600);
+    var m = Math.floor((sec % 3600) / 60);
+    var s = sec % 60;
+    return pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+  }
+  function parseHms(str) {
+    var m = String(str || '').match(/(\d{2}):(\d{2}):(\d{2})/);
+    if (!m) return 0;
+    return Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]);
+  }
+  function fmtDur(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    if (m <= 0) return s + '秒';
+    return m + '分' + pad2(s) + '秒';
+  }
+  function fmtMegabytes(bytes) {
+    var b = Number(bytes || 0);
+    if (!isFinite(b) || b <= 0) return '0.0 megabyte';
+    var mb = b / (1024 * 1024);
+    if (mb < 0.1) return mb.toFixed(2) + ' megabyte';
+    return mb.toFixed(1) + ' megabyte';
+  }
+  function storeLabel(sc) {
+    return sc === 'lewisville_2505' ? 'Lewisville 2505' : 'Plano 1505';
+  }
+  function normStore(raw) {
+    var s = String(raw || '').trim().toLowerCase();
+    if (s === 'lewisville' || s === 'lewisville_2505' || s === 'lewisville 2505') return 'lewisville_2505';
+    return 'plano_1505';
+  }
+  function hasVideoPerm() {
+    return typeof window.wwdV284AiAllowed_ === 'function' && window.wwdV284AiAllowed_('video_search');
+  }
+
+  // Capture deep-link ?view=video-search&store=...&camera_id=... immediately on page load
+  (function captureDeepLink() {
+    try {
+      var qs = new URLSearchParams(window.location.search || '');
+      if (qs.get('view') === 'video-search') {
+        var dl = {
+          store: normStore(qs.get('store') || qs.get('store_code') || 'plano_1505'),
+          camera_id: String(qs.get('camera_id') || '').trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40)
+        };
+        vs.pendingDeepLink = dl;
+        try { sessionStorage.setItem(DEEP_KEY, JSON.stringify(dl)); } catch (eS) {}
+      } else {
+        try {
+          var saved = sessionStorage.getItem(DEEP_KEY);
+          if (saved) vs.pendingDeepLink = JSON.parse(saved);
+        } catch (eS2) {}
+      }
+    } catch (e) {}
+  })();
+
+  function clearDeepLink() {
+    vs.pendingDeepLink = null;
+    try { sessionStorage.removeItem(DEEP_KEY); } catch (e) {}
+  }
+
+  window.wwdV301ConsumeDeepLink_ = function () {
+    var dl = vs.pendingDeepLink;
+    if (!dl) return false;
+    clearDeepLink();
+    if (!hasVideoPerm()) return false;
+    setView_('ai-video-search');
+    window.wwdV301OpenVideoSearch_(dl);
+    return true;
+  };
+
+  function setStatus(msg, kind, showJump) {
+    var el = document.getElementById('wwd-v301-status');
+    if (!el) return;
+    el.className = 'wwd-v301-status' + (kind === 'err' ? ' is-err' : (kind === 'ok' ? ' is-ok' : ''));
+    el.innerHTML = '';
+    var sp = document.createElement('span');
+    sp.textContent = msg || '';
+    el.appendChild(sp);
+    if (showJump) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wwd-v301-status-jump';
+      btn.textContent = '前往「已存影片」→';
+      btn.addEventListener('click', function () { switchTab('clips'); });
+      el.appendChild(btn);
+    }
+  }
+
+  function setLoading(on, text) {
+    var box = document.getElementById('wwd-v301-loading');
+    var tx = document.getElementById('wwd-v301-loading-text');
+    if (tx && text) tx.textContent = text;
+    if (box) box.hidden = !on;
+  }
+
+  function syncHeaderUI() {
+    var pills = document.querySelectorAll('#wwd-ai-video-search-screen [data-v301-store]');
+    for (var i = 0; i < pills.length; i++) {
+      pills[i].classList.toggle('is-active', pills[i].getAttribute('data-v301-store') === vs.store);
+    }
+    var sel = document.getElementById('wwd-v301-cam-select');
+    if (sel) {
+      sel.innerHTML = '';
+      vs.cameras.forEach(function (c) {
+        var opt = document.createElement('option');
+        opt.value = c.camera_id;
+        opt.textContent = c.camera_name && c.camera_name !== c.camera_id ? (c.camera_name + ' (' + c.camera_id + ')') : c.camera_id;
+        if (c.camera_id === vs.cameraId) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+    var dateEl = document.getElementById('wwd-v301-date-label');
+    if (dateEl) dateEl.textContent = vs.date || '尚未選擇';
+    var rotBtn = document.getElementById('wwd-v301-rotate-btn');
+    if (rotBtn) rotBtn.textContent = vs.forceLandscape ? '切回直向' : '橫向全螢幕';
+    var scr = document.getElementById('wwd-ai-video-search-screen');
+    if (scr) scr.classList.toggle('wwd-v301-force-landscape', !!vs.forceLandscape);
+  }
+
+  function syncRangeUI() {
+    if (vs.startSec < 0) vs.startSec = 0;
+    if (vs.startSec > 86390) vs.startSec = 86390;
+    if (vs.endSec <= vs.startSec) vs.endSec = Math.min(86399, vs.startSec + 10);
+    if (vs.endSec > 86399) vs.endSec = 86399;
+    var dur = vs.endSec - vs.startSec;
+
+    var sEl = document.getElementById('wwd-v301-start-label');
+    var eEl = document.getElementById('wwd-v301-end-label');
+    var dEl = document.getElementById('wwd-v301-dur-label');
+    if (sEl) sEl.textContent = fmtSec(vs.startSec);
+    if (eEl) eEl.textContent = fmtSec(vs.endSec);
+    if (dEl) dEl.textContent = fmtDur(dur);
+
+    var lenBtns = document.querySelectorAll('#wwd-ai-video-search-screen [data-v301-len]');
+    for (var i = 0; i < lenBtns.length; i++) {
+      lenBtns[i].classList.toggle('is-active', Number(lenBtns[i].getAttribute('data-v301-len')) === dur);
+    }
+
+    var hint = document.getElementById('wwd-v301-range-hint');
+    var prevBtn = document.getElementById('wwd-v301-btn-preview');
+    var saveBtn = document.getElementById('wwd-v301-btn-save');
+    var overPreview = dur > 120;
+    var overSave = dur > 600;
+    if (hint) {
+      hint.hidden = !(overPreview || overSave);
+      if (overSave) hint.textContent = '目前長度超過 10 分鐘上限，請縮短區間後再存檔（預覽最長 2 分鐘，存檔最長 10 分鐘）';
+      else if (overPreview) hint.textContent = '目前長度超過 2 分鐘：預覽最長 2 分鐘，存檔最長 10 分鐘';
+    }
+    if (prevBtn) prevBtn.disabled = !vs.date || !vs.cameraId || overPreview || vs.busy;
+    if (saveBtn) saveBtn.disabled = !vs.date || !vs.cameraId || overSave || vs.busy;
+
+    var selBar = document.getElementById('wwd-v301-tl-selection');
+    var hStart = document.getElementById('wwd-v301-handle-start');
+    var hEnd = document.getElementById('wwd-v301-handle-end');
+    var p1 = (vs.startSec / 86400) * 100;
+    var p2 = (vs.endSec / 86400) * 100;
+    if (selBar) {
+      selBar.style.left = p1.toFixed(3) + '%';
+      selBar.style.width = Math.max(0.5, p2 - p1).toFixed(3) + '%';
+    }
+    if (hStart) hStart.style.left = p1.toFixed(3) + '%';
+    if (hEnd) hEnd.style.left = p2.toFixed(3) + '%';
+  }
+
+  function renderTimelineSegments() {
+    var box = document.getElementById('wwd-v301-tl-segments');
+    if (!box) return;
+    box.innerHTML = '';
+    vs.segments.forEach(function (seg) {
+      var s = parseHms(seg.start);
+      var e = parseHms(seg.end);
+      if (e <= s) return;
+      var div = document.createElement('div');
+      div.className = 'wwd-v301-tl-seg';
+      div.style.left = ((s / 86400) * 100).toFixed(3) + '%';
+      div.style.width = Math.max(0.3, ((e - s) / 86400) * 100).toFixed(3) + '%';
+      box.appendChild(div);
+    });
+    syncRangeUI();
+  }
+
+  function renderCalendarGrid() {
+    var mEl = document.getElementById('wwd-v301-cal-month');
+    var grid = document.getElementById('wwd-v301-cal-grid');
+    var stat = document.getElementById('wwd-v301-cal-stat');
+    if (!grid || !vs.month) return;
+    var parts = vs.month.split('-');
+    var yr = Number(parts[0]), mo = Number(parts[1]);
+    if (mEl) mEl.textContent = yr + ' 年 ' + mo + ' 月';
+    grid.innerHTML = '';
+    var firstDow = new Date(yr, mo - 1, 1).getDay();
+    var daysInMonth = new Date(yr, mo, 0).getDate();
+    for (var b = 0; b < firstDow; b++) {
+      var blank = document.createElement('div');
+      blank.className = 'wwd-v301-cal-day is-blank';
+      grid.appendChild(blank);
+    }
+    var recCount = 0;
+    for (var d = 1; d <= daysInMonth; d++) {
+      var dStr = yr + '-' + pad2(mo) + '-' + pad2(d);
+      var hasRec = !!vs.recordedDays[dStr];
+      if (hasRec) recCount++;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wwd-v301-cal-day ' + (hasRec ? 'is-rec' : 'is-off') + (vs.date === dStr ? ' is-selected' : '');
+      btn.textContent = String(d);
+      btn.setAttribute('data-v301-day', dStr);
+      if (!hasRec) {
+        btn.disabled = true;
+      } else {
+        (function (chosen) {
+          btn.addEventListener('click', function () {
+            vs.date = chosen;
+            closeCalendar();
+            syncHeaderUI();
+            loadTimeline();
+          });
+        })(dStr);
+      }
+      grid.appendChild(btn);
+    }
+    if (stat) stat.textContent = '本月有錄影：' + recCount + ' 天';
+  }
+
+  function openCalendar() {
+    var m = document.getElementById('wwd-v301-cal-modal');
+    if (m) m.hidden = false;
+    renderCalendarGrid();
+  }
+  function closeCalendar() {
+    var m = document.getElementById('wwd-v301-cal-modal');
+    if (m) m.hidden = true;
+  }
+
+  function loadCameras(preferredCam) {
+    if (!hasVideoPerm()) { showHome(); return; }
+    setStatus('正在讀取分店鏡頭清單…');
+    runServer_('getVideoSearchCamerasV301', [wwdToken, { store_code: vs.store, camera_id: preferredCam || '' }], function (res) {
+      if (!res || !res.ok) {
+        setStatus((res && res.error) || '無法讀取鏡頭清單', 'err');
+        return;
+      }
+      vs.cameras = Array.isArray(res.cameras) ? res.cameras : [];
+      var target = preferredCam || vs.cameraId;
+      var found = vs.cameras.some(function (c) { return c.camera_id === target; });
+      if (!found && vs.cameras.length) target = vs.cameras[0].camera_id;
+      vs.cameraId = target || '';
+      syncHeaderUI();
+      if (vs.cameraId) loadMonthDays(true);
+    }, function (err) {
+      setStatus('讀取鏡頭失敗：' + ((err && err.message) || ''), 'err');
+    });
+  }
+
+  function loadMonthDays(autoPickLatest) {
+    if (!hasVideoPerm() || !vs.cameraId) return;
+    if (!vs.month) {
+      var p = todayCtParts();
+      vs.month = p.y + '-' + pad2(p.m);
+    }
+    setStatus('正在查詢 ' + vs.month + ' 有錄影的日期…');
+    runServer_('getVideoSearchDaysV301', [wwdToken, { store_code: vs.store, camera_id: vs.cameraId, month: vs.month }], function (res) {
+      if (!res || !res.ok) {
+        vs.recordedDays = {};
+        renderCalendarGrid();
+        setStatus((res && res.error) || '查詢月曆失敗', 'err');
+        return;
+      }
+      vs.recordedDays = {};
+      var days = Array.isArray(res.days) ? res.days : [];
+      days.forEach(function (d) { vs.recordedDays[d] = true; });
+      renderCalendarGrid();
+      if (autoPickLatest && days.length) {
+        vs.date = days[days.length - 1];
+        syncHeaderUI();
+        loadTimeline();
+      } else if (!days.length) {
+        setStatus(vs.month + ' 查無錄影資料，可點「📅 選日期」切換其他月份');
+      } else {
+        setStatus('已載入 ' + vs.month + ' 月曆（共 ' + days.length + ' 天有錄影）', 'ok');
+      }
+    }, function (err) {
+      setStatus('查詢月曆失敗：' + ((err && err.message) || ''), 'err');
+    });
+  }
+
+  function loadTimeline() {
+    if (!hasVideoPerm() || !vs.cameraId || !vs.date) return;
+    setStatus('正在讀取 ' + vs.date + ' 錄影時間軸…');
+    runServer_('getVideoSearchTimelineV301', [wwdToken, { store_code: vs.store, camera_id: vs.cameraId, date: vs.date }], function (res) {
+      if (!res || !res.ok) {
+        vs.segments = [];
+        renderTimelineSegments();
+        setStatus((res && res.error) || '讀取時間軸失敗', 'err');
+        return;
+      }
+      vs.segments = Array.isArray(res.segments) ? res.segments : [];
+      if (vs.segments.length) {
+        var lastSeg = vs.segments[vs.segments.length - 1];
+        var s = parseHms(lastSeg.start);
+        var e = parseHms(lastSeg.end);
+        var pickStart = Math.max(s, e - 60);
+        vs.startSec = pickStart;
+        vs.endSec = Math.min(86399, pickStart + 60);
+      }
+      renderTimelineSegments();
+      setStatus('已載入 ' + vs.date + ' 時間軸（共 ' + vs.segments.length + ' 段錄影），可直接按「▶ 預覽播放」', 'ok');
+    }, function (err) {
+      setStatus('讀取時間軸失敗：' + ((err && err.message) || ''), 'err');
+    });
+  }
+
+  function requestPreview() {
+    if (!hasVideoPerm() || !vs.cameraId || !vs.date || vs.busy) return;
+    var dur = vs.endSec - vs.startSec;
+    if (dur <= 0 || dur > 120) {
+      setStatus('預覽最長 2 分鐘，請調整長度後再試', 'err');
+      return;
+    }
+    var startStr = vs.date + ' ' + fmtSec(vs.startSec);
+    var endStr = vs.date + ' ' + fmtSec(vs.endSec);
+    vs.busy = true;
+    syncRangeUI();
+    setLoading(true, '正在向錄影機準備預覽影片…');
+    setStatus('正在產生預覽串流（' + fmtSec(vs.startSec) + ' → ' + fmtSec(vs.endSec) + '）…');
+    runServer_('getVideoSearchPreviewUrlV301', [wwdToken, { store_code: vs.store, camera_id: vs.cameraId, start: startStr, end: endStr }], function (res) {
+      vs.busy = false;
+      syncRangeUI();
+      if (!res || !res.ok || !res.preview_url) {
+        setLoading(false);
+        setStatus((res && res.error) || '無法取得預覽串流網址', 'err');
+        return;
+      }
+      var vid = document.getElementById('wwd-v301-video');
+      var ov = document.getElementById('wwd-v301-player-overlay');
+      if (ov) ov.hidden = true;
+      if (vid) {
+        vid.src = res.preview_url;
+        vid.load();
+        var doneLoading = function () { setLoading(false); };
+        vid.addEventListener('loadeddata', doneLoading, { once: true });
+        vid.addEventListener('error', doneLoading, { once: true });
+        setTimeout(doneLoading, 8000);
+        try {
+          var p = vid.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        } catch (eP) {}
+      } else {
+        setLoading(false);
+      }
+      setStatus('預覽影片已就緒：' + fmtSec(vs.startSec) + ' → ' + fmtSec(vs.endSec) + '（' + fmtDur(dur) + '）', 'ok');
+    }, function (err) {
+      vs.busy = false;
+      syncRangeUI();
+      setLoading(false);
+      setStatus('預覽失敗：' + ((err && err.message) || ''), 'err');
+    });
+  }
+
+  function saveClip() {
+    if (!hasVideoPerm() || !vs.cameraId || !vs.date || vs.busy) return;
+    var dur = vs.endSec - vs.startSec;
+    if (dur <= 0 || dur > 600) {
+      setStatus('存檔最長 10 分鐘，請縮短區間後再試', 'err');
+      return;
+    }
+    var startStr = vs.date + ' ' + fmtSec(vs.startSec);
+    var endStr = vs.date + ' ' + fmtSec(vs.endSec);
+    vs.busy = true;
+    syncRangeUI();
+    setLoading(true, '正在從錄影機匯出 H.264 MP4…');
+    setStatus('正在從錄影機匯出 H.264 MP4（' + fmtSec(vs.startSec) + ' → ' + fmtSec(vs.endSec) + '）…');
+    runServer_('saveVideoSearchClipV301', [wwdToken, { store_code: vs.store, camera_id: vs.cameraId, start: startStr, end: endStr }], function (res) {
+      vs.busy = false;
+      syncRangeUI();
+      setLoading(false);
+      if (!res || !res.ok || !res.clip) {
+        setStatus((res && res.error) || '存檔失敗', 'err');
+        return;
+      }
+      vs.clips.unshift(res.clip);
+      renderClipsList();
+      setStatus('已存檔 MP4（' + fmtMegabytes(res.clip.file_size) + '）', 'ok', true);
+    }, function (err) {
+      vs.busy = false;
+      syncRangeUI();
+      setLoading(false);
+      setStatus('存檔失敗：' + ((err && err.message) || ''), 'err');
+    });
+  }
+
+  function loadClips() {
+    if (!hasVideoPerm()) return;
+    runServer_('listVideoSearchClipsV301', [wwdToken, { limit: 50 }], function (res) {
+      if (!res || !res.ok) return;
+      vs.clips = Array.isArray(res.clips) ? res.clips : [];
+      renderClipsList();
+    }, function () {});
+  }
+
+  function openShareForClip(clip) {
+    var title = '五味鼎錄影片段 · ' + storeLabel(clip.store_code) + ' ' + (clip.camera_name || clip.camera_id);
+    var text = title + '\n時間（CT）：' + (clip.start_time || '') + ' ～ ' + (clip.end_time || '') + '\n檔案大小：' + fmtMegabytes(clip.file_size) + '\n影片連結（60 分鐘有效）：' + (clip.download_url || clip.clip_url || '');
+    if (navigator && typeof navigator.share === 'function') {
+      try {
+        navigator.share({ title: title, text: text, url: clip.download_url || clip.clip_url || '' }).catch(function () {});
+        return;
+      } catch (eSh) {}
+    }
+    var modal = document.getElementById('wwd-v301-share-modal');
+    var desc = document.getElementById('wwd-v301-share-desc');
+    var mailto = document.getElementById('wwd-v301-share-mailto');
+    var sms = document.getElementById('wwd-v301-share-sms');
+    var copyBtn = document.getElementById('wwd-v301-share-copy');
+    if (desc) desc.textContent = title + '（' + (clip.start_time || '') + ' ～ ' + (clip.end_time || '') + '，' + fmtMegabytes(clip.file_size) + '）';
+    if (mailto) mailto.href = 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(text);
+    if (sms) sms.href = 'sms:&body=' + encodeURIComponent(text);
+    if (copyBtn) {
+      copyBtn.onclick = function () {
+        var url = clip.download_url || clip.clip_url || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () { copyBtn.textContent = '✓ 已複製影片連結'; }).catch(function () {});
+        } else {
+          copyBtn.textContent = '✓ 已準備連結';
+        }
+      };
+      copyBtn.textContent = '📋 複製影片連結';
+    }
+    if (modal) modal.hidden = false;
+  }
+
+  function renderClipsList() {
+    var cnt = document.getElementById('wwd-v301-clips-count');
+    if (cnt) cnt.textContent = String(vs.clips.length);
+    var box = document.getElementById('wwd-v301-clips-list');
+    if (!box) return;
+    box.innerHTML = '';
+    if (!vs.clips.length) {
+      var emp = document.createElement('div');
+      emp.className = 'wwd-v301-empty';
+      emp.textContent = '目前尚無已存影片，請先到「搜尋錄影」存檔 MP4。';
+      box.appendChild(emp);
+      return;
+    }
+    vs.clips.forEach(function (cl) {
+      var card = document.createElement('div');
+      card.className = 'wwd-v301-clip-card';
+      var top = document.createElement('div');
+      top.className = 'wwd-v301-clip-top';
+      var ttl = document.createElement('div');
+      ttl.className = 'wwd-v301-clip-title';
+      ttl.textContent = storeLabel(cl.store_code) + ' · ' + (cl.camera_name || cl.camera_id);
+      var sz = document.createElement('span');
+      sz.className = 'wwd-v301-clip-size';
+      sz.textContent = fmtMegabytes(cl.file_size);
+      top.appendChild(ttl);
+      top.appendChild(sz);
+
+      var meta = document.createElement('div');
+      meta.className = 'wwd-v301-clip-meta';
+      meta.textContent = (cl.start_time || '') + ' → ' + (cl.end_time || '') + ' CT';
+
+      var btns = document.createElement('div');
+      btns.className = 'wwd-v301-clip-btns';
+
+      var bPlay = document.createElement('button');
+      bPlay.type = 'button';
+      bPlay.className = 'wwd-v301-clip-btn is-play';
+      bPlay.textContent = '▶ 播放';
+      bPlay.addEventListener('click', function () {
+        var cv = document.getElementById('wwd-v301-clip-video');
+        var cov = document.getElementById('wwd-v301-clip-overlay');
+        var cnow = document.getElementById('wwd-v301-clip-now');
+        if (cov) cov.hidden = true;
+        if (cnow) cnow.textContent = '播放中：' + storeLabel(cl.store_code) + ' · ' + (cl.camera_name || cl.camera_id) + '（' + (cl.start_time || '') + '）';
+        if (cv && cl.clip_url) {
+          cv.src = cl.clip_url;
+          cv.load();
+          try { var pr = cv.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+        }
+      });
+
+      var bDl = document.createElement('a');
+      bDl.className = 'wwd-v301-clip-btn is-dl';
+      bDl.textContent = '⬇ 下載 MP4';
+      bDl.href = cl.download_url || cl.clip_url || '#';
+      bDl.setAttribute('download', 'wwd_clip_' + (cl.id || '') + '.mp4');
+
+      var bShare = document.createElement('button');
+      bShare.type = 'button';
+      bShare.className = 'wwd-v301-clip-btn is-share';
+      bShare.textContent = '📤 分享（Email／簡訊）';
+      bShare.addEventListener('click', function () { openShareForClip(cl); });
+
+      btns.appendChild(bPlay);
+      btns.appendChild(bDl);
+      btns.appendChild(bShare);
+
+      card.appendChild(top);
+      card.appendChild(meta);
+      card.appendChild(btns);
+      box.appendChild(card);
+    });
+  }
+
+  function switchTab(tab) {
+    vs.tab = tab === 'clips' ? 'clips' : 'search';
+    var sPane = document.getElementById('wwd-v301-tab-search');
+    var cPane = document.getElementById('wwd-v301-tab-clips');
+    var bS = document.getElementById('wwd-v301-tab-btn-search');
+    var bC = document.getElementById('wwd-v301-tab-btn-clips');
+    if (sPane) sPane.hidden = vs.tab !== 'search';
+    if (cPane) cPane.hidden = vs.tab !== 'clips';
+    if (bS) { bS.classList.toggle('is-active', vs.tab === 'search'); bS.setAttribute('aria-selected', vs.tab === 'search' ? 'true' : 'false'); }
+    if (bC) { bC.classList.toggle('is-active', vs.tab === 'clips'); bC.setAttribute('aria-selected', vs.tab === 'clips' ? 'true' : 'false'); }
+    if (vs.tab === 'clips') loadClips();
+  }
+
+  // Timeline drag & tap interaction (supports both mouse/touch and rotated landscape mode!)
+  function bindTimelineInteraction() {
+    var track = document.getElementById('wwd-v301-tl-track');
+    var hStart = document.getElementById('wwd-v301-handle-start');
+    var hEnd = document.getElementById('wwd-v301-handle-end');
+    if (!track || track._v301Bound) return;
+    track._v301Bound = true;
+    var dragMode = null;
+
+    function clientPosToSec(e) {
+      var rect = track.getBoundingClientRect();
+      var pt = (e.touches && e.touches[0]) ? e.touches[0] : e;
+      var ratio;
+      if (vs.forceLandscape) {
+        ratio = (pt.clientY - rect.top) / Math.max(1, rect.height);
+      } else {
+        ratio = (pt.clientX - rect.left) / Math.max(1, rect.width);
+      }
+      ratio = Math.max(0, Math.min(1, ratio));
+      return Math.round((ratio * 86400) / 5) * 5;
+    }
+
+    function onMove(e) {
+      if (!dragMode) return;
+      if (e.cancelable) e.preventDefault();
+      var sec = clientPosToSec(e);
+      if (dragMode === 'start') {
+        var dur = Math.max(10, vs.endSec - vs.startSec);
+        vs.startSec = Math.max(0, Math.min(86389, sec));
+        vs.endSec = Math.min(86399, vs.startSec + dur);
+      } else if (dragMode === 'end') {
+        vs.endSec = Math.max(vs.startSec + 10, Math.min(86399, sec));
+      }
+      syncRangeUI();
+    }
+    function onUp() { dragMode = null; }
+
+    if (hStart) {
+      hStart.addEventListener('pointerdown', function (e) { e.stopPropagation(); dragMode = 'start'; });
+    }
+    if (hEnd) {
+      hEnd.addEventListener('pointerdown', function (e) { e.stopPropagation(); dragMode = 'end'; });
+    }
+    track.addEventListener('pointerdown', function (e) {
+      var sec = clientPosToSec(e);
+      var dur = Math.max(10, vs.endSec - vs.startSec);
+      vs.startSec = Math.max(0, Math.min(86389, sec));
+      vs.endSec = Math.min(86399, vs.startSec + dur);
+      syncRangeUI();
+    });
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onUp);
+  }
+
+  function bindControls() {
+    var root = document.getElementById('wwd-ai-video-search-screen');
+    if (!root || root._v301Bound) return;
+    root._v301Bound = true;
+
+    var back = document.getElementById('wwd-ai-video-search-back');
+    if (back) back.addEventListener('click', function () {
+      vs.forceLandscape = false;
+      document.documentElement.classList.remove('wwd-v301-open');
+      var v1 = document.getElementById('wwd-v301-video');
+      var v2 = document.getElementById('wwd-v301-clip-video');
+      if (v1) try { v1.pause(); } catch (e) {}
+      if (v2) try { v2.pause(); } catch (e) {}
+      showHome();
+    });
+
+    var pills = root.querySelectorAll('[data-v301-store]');
+    for (var i = 0; i < pills.length; i++) {
+      pills[i].addEventListener('click', function () {
+        var sc = this.getAttribute('data-v301-store');
+        if (sc === vs.store) return;
+        vs.store = sc;
+        vs.cameraId = '';
+        vs.date = '';
+        vs.segments = [];
+        syncHeaderUI();
+        loadCameras('');
+      });
+    }
+
+    var camSel = document.getElementById('wwd-v301-cam-select');
+    if (camSel) camSel.addEventListener('change', function () {
+      vs.cameraId = this.value;
+      vs.date = '';
+      vs.segments = [];
+      loadMonthDays(true);
+    });
+
+    var tabBtns = root.querySelectorAll('[data-v301-tab]');
+    for (var t = 0; t < tabBtns.length; t++) {
+      tabBtns[t].addEventListener('click', function () { switchTab(this.getAttribute('data-v301-tab')); });
+    }
+
+    var rotBtn = document.getElementById('wwd-v301-rotate-btn');
+    if (rotBtn) rotBtn.addEventListener('click', function () {
+      vs.forceLandscape = !vs.forceLandscape;
+      syncHeaderUI();
+    });
+
+    var openCal = document.getElementById('wwd-v301-open-cal');
+    if (openCal) openCal.addEventListener('click', openCalendar);
+    var closeCal = document.getElementById('wwd-v301-cal-close');
+    if (closeCal) closeCal.addEventListener('click', closeCalendar);
+    var calPrev = document.getElementById('wwd-v301-cal-prev');
+    if (calPrev) calPrev.addEventListener('click', function () {
+      var p = vs.month.split('-');
+      var d = new Date(Number(p[0]), Number(p[1]) - 2, 1);
+      vs.month = d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+      loadMonthDays(false);
+    });
+    var calNext = document.getElementById('wwd-v301-cal-next');
+    if (calNext) calNext.addEventListener('click', function () {
+      var p = vs.month.split('-');
+      var d = new Date(Number(p[0]), Number(p[1]), 1);
+      vs.month = d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+      loadMonthDays(false);
+    });
+
+    var shClose = document.getElementById('wwd-v301-share-close');
+    if (shClose) shClose.addEventListener('click', function () {
+      var m = document.getElementById('wwd-v301-share-modal');
+      if (m) m.hidden = true;
+    });
+
+    var shiftBtns = root.querySelectorAll('[data-v301-shift]');
+    for (var s = 0; s < shiftBtns.length; s++) {
+      shiftBtns[s].addEventListener('click', function () {
+        var delta = Number(this.getAttribute('data-v301-shift') || 0);
+        var dur = Math.max(10, vs.endSec - vs.startSec);
+        vs.startSec = Math.max(0, Math.min(86389, vs.startSec + delta));
+        vs.endSec = Math.min(86399, vs.startSec + dur);
+        syncRangeUI();
+      });
+    }
+
+    var lenBtns = root.querySelectorAll('[data-v301-len]');
+    for (var l = 0; l < lenBtns.length; l++) {
+      lenBtns[l].addEventListener('click', function () {
+        var sec = Number(this.getAttribute('data-v301-len') || 60);
+        vs.endSec = Math.min(86399, vs.startSec + sec);
+        syncRangeUI();
+      });
+    }
+
+    var bPrev = document.getElementById('wwd-v301-btn-preview');
+    if (bPrev) bPrev.addEventListener('click', requestPreview);
+    var bSave = document.getElementById('wwd-v301-btn-save');
+    if (bSave) bSave.addEventListener('click', saveClip);
+    var bRef = document.getElementById('wwd-v301-clips-refresh');
+    if (bRef) bRef.addEventListener('click', loadClips);
+
+    bindTimelineInteraction();
+  }
+
+  window.wwdV301OpenVideoSearch_ = function (opts) {
+    if (!hasVideoPerm()) { showHome(); return; }
+    bindControls();
+    document.documentElement.classList.add('wwd-v301-open');
+    var p = todayCtParts();
+    if (!vs.month) vs.month = p.y + '-' + pad2(p.m);
+    if (opts && opts.store) vs.store = normStore(opts.store);
+    var prefCam = (opts && opts.camera_id) ? String(opts.camera_id) : vs.cameraId;
+    switchTab('search');
+    syncHeaderUI();
+    syncRangeUI();
+    loadCameras(prefCam);
+    loadClips();
+  };
+
+  window.wwdV301LeaveVideoSearch_ = function () {
+    document.documentElement.classList.remove('wwd-v301-open');
+    vs.forceLandscape = false;
+  };
+})();
+</script>
+
 </body>
 </html>
