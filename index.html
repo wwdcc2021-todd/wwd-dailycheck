@@ -2708,7 +2708,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v306 · 2026-12-31 23:02 CST</p>
+<p id="wwd-app-version">版本 v307 · 2026-12-31 23:21 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2758,7 +2758,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v306 · 2026-12-31 23:02 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v307 · 2026-12-31 23:21 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -3493,7 +3493,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
       <!-- 左欄 (~52%)：大畫面播放器 + 選中片段資訊 + 重新預覽／存檔 MP4／下載與分享 -->
       <section class="wwd-v302-col-left">
         <div class="wwd-v302-player-box">
-          <video id="wwd-v302-video" class="wwd-v302-video" playsinline controls preload="metadata"></video>
+          <video id="wwd-v302-video" class="wwd-v302-video" playsinline webkit-playsinline controls preload="metadata"></video>
           <div class="wwd-v302-player-overlay" id="wwd-v302-player-overlay">
             <div class="wwd-v302-player-icon">🔍</div>
             <div class="wwd-v302-player-msg" id="wwd-v302-player-msg">輸入或口述想找的畫面，點選右側命中片段即可當場播放</div>
@@ -3637,14 +3637,17 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <main class="wwd-v301-main" id="wwd-v301-tab-search">
       <section class="wwd-v301-col-left">
         <div class="wwd-v301-player-box">
-          <video id="wwd-v301-video" class="wwd-v301-video" playsinline controls preload="metadata"></video>
+          <video id="wwd-v301-video" class="wwd-v301-video" playsinline webkit-playsinline controls preload="metadata"></video>
           <div class="wwd-v301-player-overlay" id="wwd-v301-player-overlay">
             <div class="wwd-v301-player-icon">▶</div>
             <div class="wwd-v301-player-msg" id="wwd-v301-player-msg">選好日期與時間後，按右側「▶ 預覽播放」</div>
           </div>
           <div class="wwd-v301-loading" id="wwd-v301-loading" hidden>
-            <div class="wwd-v301-spinner"></div>
-            <div class="wwd-v301-loading-text" id="wwd-v301-loading-text">載入預覽影片中…</div>
+            <div class="wwd-v307-wait-top">
+              <div class="wwd-v301-spinner"></div>
+              <div class="wwd-v301-loading-text" id="wwd-v301-loading-text">載入預覽影片中…</div>
+              <span class="wwd-v307-eta-pill" id="wwd-v307-eta" hidden>倒數 4 秒</span>
+            </div>
           </div>
         </div>
 
@@ -3727,7 +3730,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <main class="wwd-v301-main wwd-v301-clips-view" id="wwd-v301-tab-clips" hidden>
       <section class="wwd-v301-clips-player-col">
         <div class="wwd-v301-player-box">
-          <video id="wwd-v301-clip-video" class="wwd-v301-video" playsinline controls preload="metadata"></video>
+          <video id="wwd-v301-clip-video" class="wwd-v301-video" playsinline webkit-playsinline controls preload="metadata"></video>
           <div class="wwd-v301-player-overlay" id="wwd-v301-clip-overlay">
             <div class="wwd-v301-player-icon">🎬</div>
             <div class="wwd-v301-player-msg" id="wwd-v301-clip-msg">點右側任何一部影片的「▶ 播放」即可觀看</div>
@@ -51057,7 +51060,11 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
     clips: [],
     forceLandscape: false,
     busy: false,
-    pendingDeepLink: null
+    pendingDeepLink: null,
+    previewGen: 0,
+    previewPending: false,
+    previewWaitTimer: null,
+    previewSafetyTimer: null
   };
 
   function pad2(n) { return (n < 10 ? '0' : '') + String(Math.floor(n)); }
@@ -51288,6 +51295,7 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
         (function (chosen) {
           btn.addEventListener('click', function () {
             vs.date = chosen;
+            cancelPreviewV307_();
             closeCalendar();
             syncHeaderUI();
             loadTimeline();
@@ -51349,6 +51357,7 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
       renderCalendarGrid();
       if (autoPickLatest && days.length) {
         vs.date = days[days.length - 1];
+        cancelPreviewV307_();
         syncHeaderUI();
         loadTimeline();
       } else if (!days.length) {
@@ -51387,6 +51396,96 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
     });
   }
 
+  /* ===== v307：Video Search 預覽改用 2 秒分段 HLS 邊拉邊播（iPhone Safari 原生支援），不支援或失敗時自動退回 540p MP4；等待時顯示倒數 ===== */
+  function stopPreviewWaitV307_() {
+    if (vs.previewWaitTimer) { clearInterval(vs.previewWaitTimer); vs.previewWaitTimer = null; }
+    if (vs.previewSafetyTimer) { clearTimeout(vs.previewSafetyTimer); vs.previewSafetyTimer = null; }
+    var eta = document.getElementById('wwd-v307-eta');
+    if (eta) eta.hidden = true;
+    setLoading(false);
+  }
+
+  function startPreviewWaitV307_(mode) {
+    if (vs.previewWaitTimer) { clearInterval(vs.previewWaitTimer); vs.previewWaitTimer = null; }
+    if (vs.previewSafetyTimer) { clearTimeout(vs.previewSafetyTimer); vs.previewSafetyTimer = null; }
+    var tx = document.getElementById('wwd-v301-loading-text');
+    var eta = document.getElementById('wwd-v307-eta');
+    var ov = document.getElementById('wwd-v301-player-overlay');
+    if (ov) ov.hidden = true;
+    var baseLabel = mode === 'hls' ? '正在啟動即時串流' : '正在準備輕量預覽';
+    var rem = mode === 'hls' ? 4 : 6;
+    function paint_() {
+      if (rem > 0) {
+        if (tx) tx.textContent = baseLabel + '（約 ' + rem + ' 秒）…';
+        if (eta) { eta.hidden = false; eta.textContent = '倒數 ' + rem + ' 秒'; }
+      } else {
+        if (tx) tx.textContent = '即將開始播放…';
+        if (eta) { eta.hidden = false; eta.textContent = '即將播放'; }
+      }
+    }
+    paint_();
+    setLoading(true);
+    vs.previewWaitTimer = setInterval(function () {
+      if (rem > 0) rem -= 1;
+      paint_();
+    }, 1000);
+    vs.previewSafetyTimer = setTimeout(function () { stopPreviewWaitV307_(); }, 45000);
+  }
+
+  function cancelPreviewV307_() {
+    vs.previewGen = (vs.previewGen || 0) + 1;
+    vs.previewPending = false;
+    stopPreviewWaitV307_();
+  }
+
+  function canNativeHlsV307_(v) {
+    if (!v || typeof v.canPlayType !== 'function') return false;
+    try {
+      return !!(v.canPlayType('application/vnd.apple.mpegurl') || v.canPlayType('application/x-mpegURL'));
+    } catch (eH) {
+      return false;
+    }
+  }
+
+  function attachPreviewUrlV307_(gen, url) {
+    if (gen !== vs.previewGen) return;
+    var vid = document.getElementById('wwd-v301-video');
+    var ov = document.getElementById('wwd-v301-player-overlay');
+    if (ov) ov.hidden = true;
+    if (!vid || !url) {
+      vs.previewPending = false;
+      stopPreviewWaitV307_();
+      setStatus('無法取得預覽串流網址', 'err');
+      return;
+    }
+    vid.src = url;
+    try { vid.load(); } catch (eL) {}
+    try {
+      var p = vid.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    } catch (eP) {}
+  }
+
+  function previewMp4FallbackV307_(gen, startStr, endStr, dur) {
+    if (gen !== vs.previewGen) return;
+    runServer_('getVideoSearchPreviewUrlV301', [wwdToken, { store_code: vs.store, camera_id: vs.cameraId, start: startStr, end: endStr }], function (res) {
+      if (gen !== vs.previewGen) return;
+      if (!res || !res.ok || !res.preview_url) {
+        vs.previewPending = false;
+        stopPreviewWaitV307_();
+        setStatus((res && res.error) || '無法取得預覽串流網址', 'err');
+        return;
+      }
+      attachPreviewUrlV307_(gen, res.preview_url);
+      setStatus('預覽影片已就緒：' + fmtSec(vs.startSec) + ' → ' + fmtSec(vs.endSec) + '（' + fmtDur(dur) + '）', 'ok');
+    }, function (err) {
+      if (gen !== vs.previewGen) return;
+      vs.previewPending = false;
+      stopPreviewWaitV307_();
+      setStatus('預覽失敗：' + ((err && err.message) || ''), 'err');
+    });
+  }
+
   function requestPreview() {
     if (!hasVideoPerm() || !vs.cameraId || !vs.date || vs.busy) return;
     var dur = vs.endSec - vs.startSec;
@@ -51396,42 +51495,32 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
     }
     var startStr = vs.date + ' ' + fmtSec(vs.startSec);
     var endStr = vs.date + ' ' + fmtSec(vs.endSec);
-    vs.busy = true;
-    syncRangeUI();
-    setLoading(true, '正在向錄影機準備預覽影片…');
+    vs.previewGen = (vs.previewGen || 0) + 1;
+    var gen = vs.previewGen;
+    vs.previewPending = true;
+    var vid0 = document.getElementById('wwd-v301-video');
+    if (vid0) { try { vid0.pause(); } catch (eS) {} }
     setStatus('正在產生預覽串流（' + fmtSec(vs.startSec) + ' → ' + fmtSec(vs.endSec) + '）…');
-    runServer_('getVideoSearchPreviewUrlV301', [wwdToken, { store_code: vs.store, camera_id: vs.cameraId, start: startStr, end: endStr }], function (res) {
-      vs.busy = false;
-      syncRangeUI();
-      if (!res || !res.ok || !res.preview_url) {
-        setLoading(false);
-        setStatus((res && res.error) || '無法取得預覽串流網址', 'err');
-        return;
-      }
-      var vid = document.getElementById('wwd-v301-video');
-      var ov = document.getElementById('wwd-v301-player-overlay');
-      if (ov) ov.hidden = true;
-      if (vid) {
-        vid.src = res.preview_url;
-        vid.load();
-        var doneLoading = function () { setLoading(false); };
-        vid.addEventListener('loadeddata', doneLoading, { once: true });
-        vid.addEventListener('error', doneLoading, { once: true });
-        setTimeout(doneLoading, 8000);
-        try {
-          var p = vid.play();
-          if (p && typeof p.catch === 'function') p.catch(function () {});
-        } catch (eP) {}
-      } else {
-        setLoading(false);
-      }
-      setStatus('預覽影片已就緒：' + fmtSec(vs.startSec) + ' → ' + fmtSec(vs.endSec) + '（' + fmtDur(dur) + '）', 'ok');
-    }, function (err) {
-      vs.busy = false;
-      syncRangeUI();
-      setLoading(false);
-      setStatus('預覽失敗：' + ((err && err.message) || ''), 'err');
-    });
+    if (canNativeHlsV307_(vid0)) {
+      startPreviewWaitV307_('hls');
+      runServer_('startAiSearchHlsV305', [wwdToken, { store_code: vs.store, camera_id: vs.cameraId, start: startStr, end: endStr }], function (res) {
+        if (gen !== vs.previewGen) return;
+        if (res && res.ok !== false && res.playlist_url) {
+          attachPreviewUrlV307_(gen, res.playlist_url);
+          setStatus('即時串流預覽：' + fmtSec(vs.startSec) + ' → ' + fmtSec(vs.endSec) + '（' + fmtDur(dur) + '）', 'ok');
+        } else {
+          startPreviewWaitV307_('mp4');
+          previewMp4FallbackV307_(gen, startStr, endStr, dur);
+        }
+      }, function () {
+        if (gen !== vs.previewGen) return;
+        startPreviewWaitV307_('mp4');
+        previewMp4FallbackV307_(gen, startStr, endStr, dur);
+      });
+      return;
+    }
+    startPreviewWaitV307_('mp4');
+    previewMp4FallbackV307_(gen, startStr, endStr, dur);
   }
 
   function saveClip() {
@@ -51444,6 +51533,7 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
     var startStr = vs.date + ' ' + fmtSec(vs.startSec);
     var endStr = vs.date + ' ' + fmtSec(vs.endSec);
     var saveResolution = window.wwdV306SaveResolution.selected('video')
+    cancelPreviewV307_();
     vs.busy = true;
     syncRangeUI();
     setLoading(true, '正在從錄影機匯出 H.264 MP4…');
@@ -51657,6 +51747,7 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
 
     var back = document.getElementById('wwd-ai-video-search-back');
     if (back) back.addEventListener('click', function () {
+      cancelPreviewV307_();
       vs.forceLandscape = false;
       document.documentElement.classList.remove('wwd-v301-open');
       var v1 = document.getElementById('wwd-v301-video');
@@ -51671,6 +51762,7 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
       pills[i].addEventListener('click', function () {
         var sc = this.getAttribute('data-v301-store');
         if (sc === vs.store) return;
+        cancelPreviewV307_();
         vs.store = sc;
         vs.cameraId = '';
         vs.date = '';
@@ -51682,6 +51774,7 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
 
     var camSel = document.getElementById('wwd-v301-cam-select');
     if (camSel) camSel.addEventListener('change', function () {
+      cancelPreviewV307_();
       vs.cameraId = this.value;
       vs.date = '';
       vs.segments = [];
@@ -51746,6 +51839,23 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
 
     var bPrev = document.getElementById('wwd-v301-btn-preview');
     if (bPrev) bPrev.addEventListener('click', requestPreview);
+    var pvVid = document.getElementById('wwd-v301-video');
+    if (pvVid && !pvVid._v307Bound) {
+      pvVid._v307Bound = true;
+      ['canplay', 'playing', 'loadeddata'].forEach(function (evName) {
+        pvVid.addEventListener(evName, function () {
+          if (!vs.previewPending) return;
+          vs.previewPending = false;
+          stopPreviewWaitV307_();
+        });
+      });
+      pvVid.addEventListener('error', function () {
+        if (!vs.previewPending) return;
+        vs.previewPending = false;
+        stopPreviewWaitV307_();
+        setStatus('預覽影片載入失敗，請再按一次「▶ 預覽播放」', 'err');
+      });
+    }
     var bSave = document.getElementById('wwd-v301-btn-save');
     if (bSave) bSave.addEventListener('click', saveClip);
     var bRef = document.getElementById('wwd-v301-clips-refresh');
@@ -51770,6 +51880,7 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
   };
 
   window.wwdV301LeaveVideoSearch_ = function () {
+    cancelPreviewV307_();
     document.documentElement.classList.remove('wwd-v301-open');
     vs.forceLandscape = false;
   };
@@ -53260,5 +53371,30 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
 })();
 </script>
 
+
+<style id="wwd-v307-style">
+/* v307：iPhone Safari 直向小視窗播放每 2–3 秒閃一下 — 影片鎖定獨立 GPU 合成圖層，直向時播放框不再用圓角＋overflow:hidden 裁切硬體影片層 */
+#wwd-v302-video.wwd-v302-video,
+#wwd-v301-video.wwd-v301-video,
+#wwd-v301-clip-video.wwd-v301-video{
+  transform:translateZ(0);-webkit-transform:translateZ(0);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  will-change:transform;
+}
+@media (orientation: portrait){
+  #wwd-ai-search-screen .wwd-v302-player-box,
+  #wwd-ai-video-search-screen .wwd-v301-player-box{
+    border-radius:0;overflow:visible;
+  }
+}
+/* v307：Video Search 等待倒數 */
+#wwd-ai-video-search-screen .wwd-v307-wait-top{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;max-width:100%}
+#wwd-ai-video-search-screen .wwd-v307-eta-pill{
+  display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;
+  background:#0f172a;border:1px solid #38bdf8;color:#7dd3fc;
+  font-size:14px;font-weight:800;white-space:nowrap;
+}
+#wwd-ai-video-search-screen .wwd-v307-eta-pill[hidden]{display:none!important}
+</style>
 </body>
 </html>
