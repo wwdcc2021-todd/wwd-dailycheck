@@ -2902,7 +2902,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v311 · 2027-01-01 03:54 CST</p>
+<p id="wwd-app-version">版本 v312 · 2027-01-01 17:53 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2952,7 +2952,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v311 · 2027-01-01 03:54 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v312 · 2027-01-01 17:53 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -26209,6 +26209,10 @@ function wwd48Update_(){
     return;
   }
   var root = document.documentElement;
+  var ci312 = document.getElementById('wwd-checkin-screen'), att312 = document.getElementById('wwd-ci-attlog');
+  var stable312 = !!(ci312 && !ci312.hidden && att312 && !att312.hidden);
+  var setProp312 = function(el, key, val){ if (!stable312 || el.style.getPropertyValue(key) !== val) el.style.setProperty(key, val); };
+  var setClass312 = function(el, key, on){ if (!stable312 || el.classList.contains(key) !== on) el.classList.toggle(key, on); };
   var w = window.innerWidth;
   if (w !== wwd48Width_) { wwd48Width_ = w; wwd48FullH_ = 0; } // 轉向：重量完整高度
   var lvh = wwd48Probe_('lvh');
@@ -26219,11 +26223,11 @@ function wwd48Update_(){
   if (!kbd) wwd48FullH_ = Math.max(wwd48FullH_, lvh, ih);
   var h = kbd ? (vvH + vvTop) : wwd48FullH_;
   if (h > 0) {
-    root.style.setProperty('--wwd48-vh', Math.round(h) + 'px');
-    root.classList.add('wwd48-vh-on');
+    setProp312(root, '--wwd48-vh', Math.round(h) + 'px');
+    if (!stable312 || !root.classList.contains('wwd48-vh-on')) root.classList.add('wwd48-vh-on');
   }
   // v188：不再對 body 套 transform:translateY（轉向後會把標題列推出螢幕、讓底部分頁列上移錯位且觸控失效）；改用原生 scrollTo(0,0) 歸零
-  root.classList.remove('wwd48-vv-shift');
+  if (!stable312 || root.classList.contains('wwd48-vv-shift')) root.classList.remove('wwd48-vv-shift');
   root.style.removeProperty('--wwd48-vv-top');
   if (!kbd && vvTop > 0.5) { try { window.scrollTo(0, 0); } catch (eV188) {} }
   // 分頁列高度 → 畫面底部留白
@@ -26236,8 +26240,8 @@ function wwd48Update_(){
     var bars = Array.prototype.filter.call(scr.children, function(c){ return c.matches && c.matches(WWD48_TABBARS_) && wwd48Visible_(c); });
     var bh = 0;
     bars.forEach(function(b){ bh = Math.max(bh, b.getBoundingClientRect().height); });
-    scr.classList.toggle('wwd48-tabbed', bh > 0);
-    scr.style.setProperty('--wwd48-tabbar-h', Math.round(bh) + 'px');
+    setClass312(scr, 'wwd48-tabbed', bh > 0);
+    setProp312(scr, '--wwd48-tabbar-h', Math.round(bh) + 'px');
   }
   // 高度卡住（比完整高度小、沒有鍵盤）：切換一次顯示觸發 WebKit 重新量測
   if (!kbd && !(scr && scr.id === 'wwd-revenue-screen') && wwd48FullH_ - ih > 8 && Date.now() - wwd48Healed_ > 1500) {
@@ -26884,6 +26888,25 @@ function wwdV128Groups_(rows, un){
     return { key: k, label: wwdV126SecLabel_(k.charAt(0) === '?' ? k.slice(1) : k), rows: g.rows, un: g.un, arrived: arrived, notArrived: notArrived, total: arrived + notArrived };
   });
 }
+// v312：AI 補的上班／下班時間各自以橘色顯示；非 AI 保持原樣。
+function wwdV312IsAi_(r, side){
+  if (!r) return false;
+  var n = function(v){ return String(v == null ? '' : v).trim().toLowerCase(); };
+  var sources = [r[side + 'Source'], r[side + '_source']];
+  var origins = [r[side + 'Origin'], r[side + '_origin']];
+  // 單筆原始打卡才使用通用 source／origin，避免同一段班的另一邊也被染色。
+  var type = n(r.punch_type || r.punchType);
+  if ((side === 'in' && (type === 'check-in' || type === '上班')) || (side === 'out' && (type === 'check-out' || type === '下班'))) {
+    sources.push(r.source); origins.push(r.origin);
+  }
+  return sources.some(function(v){ return n(v) === 'ai'; }) || origins.some(function(v){ return n(v) === 'camera_ai'; });
+}
+function wwdV312Time_(r, side, value){
+  var e = (typeof escapeHtml === 'function') ? escapeHtml(value) : String(value == null ? '' : value).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
+  if (!value || !wwdV312IsAi_(r, side)) return e;
+  return '<span class="att-time-ai" title="AI 補打卡">' + e + '</span>';
+}
+
 function wwdV121Render_(res){
   if (res !== undefined && res !== wwdV121LastRes_) wwdV121LastRes_ = res;
   var tb = document.getElementById('wwd-v121-tbody'), table = document.getElementById('wwd-v121-table'), sum = document.getElementById('wwd-v121-summary');
@@ -26918,10 +26941,10 @@ function wwdV121Render_(res){
     return String(a.inTime || a.outTime).localeCompare(String(b.inTime || b.outTime)) || String(a.employeeId).localeCompare(String(b.employeeId));
   });
   function rowHtml_(r){
-    var inTxt = r.inTime ? escapeHtml(r.inTime) + (r.inManual ? '<small>（補）</small>' : '') : '<span class="v121-miss">缺上班</span>';
+    var inTxt = r.inTime ? wwdV312Time_(r, 'in', r.inTime) + (r.inManual ? '<small>（補）</small>' : '') : '<span class="v121-miss">缺上班</span>';
     if (r.late) inTxt += ' <span class="v121-late-tag">遲到</span>';
     var outTxt;
-    if (r.outTime) outTxt = (r.outNextDay ? '<small>' + escapeHtml(String(r.outDate).slice(5).replace('-', '/')) + '</small> ' : '') + escapeHtml(r.outTime) + (r.outManual ? '<small>（補）</small>' : '');
+    if (r.outTime) outTxt = (r.outNextDay ? '<small>' + escapeHtml(String(r.outDate).slice(5).replace('-', '/')) + '</small> ' : '') + wwdV312Time_(r, 'out', r.outTime) + (r.outManual ? '<small>（補）</small>' : '');
     else outTxt = r.missingIn ? '—' : '尚未下班';
     if (r.earlyLeave) outTxt += ' <span class="v147-early-tag">' + escapeHtml(wwdV132T_('早退', 'Left early', 'Salió temprano')) + '</span>';   // v147
     var hrs = (r.hours == null) ? '—' : wwdCiFmtHours_(r.hours) + ' 小時';
@@ -27037,15 +27060,17 @@ function wwdV187BodyFor_(btn){
   return id ? document.getElementById(id) : null;
 }
 function wwdV149Toggle_(btn, open){
-  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  var expanded = open ? 'true' : 'false';
+  if (btn.getAttribute('aria-expanded') !== expanded) btn.setAttribute('aria-expanded', expanded);
   var body = wwdV187BodyFor_(btn);
   if (body) {
-    body.hidden = !open;
-    if (open) body.removeAttribute('hidden'); else body.setAttribute('hidden', '');
-    body.style.display = open ? '' : 'none';
-    if (open) void body.offsetHeight;
+    var changed = body.hidden !== !open || body.style.display !== (open ? '' : 'none');
+    if (body.hidden !== !open) body.hidden = !open;
+    if (body.style.display !== (open ? '' : 'none')) body.style.display = open ? '' : 'none';
+    if (open && changed) void body.offsetHeight;
   }
-  var ch = btn.querySelector('.v149-chev'); if (ch) ch.textContent = open ? '▾' : '▸';
+  var ch = btn.querySelector('.v149-chev'), mark = open ? '▾' : '▸';
+  if (ch && ch.textContent !== mark) ch.textContent = mark;
 }
 function wwdV149Box_(){
   var box = document.getElementById('wwd-v149-depts');
@@ -28405,6 +28430,26 @@ function wwdV153TimeRange_(rows){
   if (!first && !last) return '';
   return (first || '—') + '～' + (last ? (last.charAt(0) === '9' ? wwdV132T_('隔日 ', 'next day ', 'día siguiente ') + last.slice(1) : last) : '—');
 }
+function wwdV153TimeRangeHtml_(rows){
+  var range = wwdV153TimeRange_(rows);
+  var first = '', last = '', firstRow = null, lastRow = null;
+  (rows || []).forEach(function(r){
+    if (r.inTime && (!first || String(r.inTime) < first)) { first = String(r.inTime); firstRow = r; }
+    var o = r.outTime ? (r.outNextDay ? '9' : '') + String(r.outTime) : '';
+    if (o && (!last || o > last)) { last = o; lastRow = r; }
+  });
+  var aiIn = !!first && wwdV312IsAi_(firstRow, 'in');
+  var aiOut = !!last && wwdV312IsAi_(lastRow, 'out');
+  if (!range || (!aiIn && !aiOut)) return escapeHtml(range);
+  var inHtml = first ? wwdV312Time_(firstRow, 'in', first) : '—';
+  var outHtml = '—';
+  if (last) {
+    var next = last.charAt(0) === '9';
+    var value = next ? last.slice(1) : last;
+    outHtml = (next ? escapeHtml(wwdV132T_('隔日 ', 'next day ', 'día siguiente ')) : '') + wwdV312Time_(lastRow, 'out', value);
+  }
+  return inHtml + '～' + outHtml;
+}
 function wwdV153ByTime_(a, b){   // 最早上班打卡由早到晚；缺上班排最後；同時間依工號
   var am = a.missingIn || !a.inTime, bm = b.missingIn || !b.inTime;
   if (am !== bm) return am ? 1 : -1;
@@ -28417,7 +28462,7 @@ function wwdV153DeptInfo_(b, sid){
     '<p class="v153-dept-info-title">' + escapeHtml(wwdV132T_('部門資訊', 'Section info', 'Información de la sección')) + '：' + escapeHtml(b.label) + '</p>' +
     wwdV149Chips_(s) +
     '<span class="v149-stats"><span class="v149-chip v153-noout' + (wwdV153MissingOut_(b.rows) ? ' v153-noout-on' : ' v149-zero') + '">' + escapeHtml(wwdV132T_('尚未下班', 'Not clocked out', 'Sin marcar salida')) + ' <b>' + wwdV153MissingOut_(b.rows) + '</b></span>' +
-    (range ? '<span class="v149-chip v153-range">' + escapeHtml(wwdV132T_('上班～下班', 'In–out', 'Entrada–salida')) + ' <b>' + escapeHtml(range) + '</b></span>' : '') +
+    (range ? '<span class="v149-chip v153-range">' + escapeHtml(wwdV132T_('上班～下班', 'In–out', 'Entrada–salida')) + ' <b>' + wwdV153TimeRangeHtml_(b.rows) + '</b></span>' : '') +
     '</span></div>';
 }
 function wwdV185SyncAttAccordion_(){
@@ -28467,9 +28512,14 @@ function wwdV185BindOrient_(){
     if (wwdV185OrientTimer_) clearTimeout(wwdV185OrientTimer_);
     wwdV185OrientTimer_ = setTimeout(function(){ wwdV185OrientTimer_ = 0; wwdV185SyncAttAccordion_(); }, 120);
   }
+  var lastWidth = window.innerWidth;
   window.addEventListener('resize', sched);
-  window.addEventListener('orientationchange', function(){ sched(); setTimeout(wwdV187AfterRotate_, 320); setTimeout(wwdV187AfterRotate_, 700); });
-  if (window.visualViewport) window.visualViewport.addEventListener('resize', sched);   // v187
+  window.addEventListener('orientationchange', function(){ lastWidth = window.innerWidth; sched(); setTimeout(wwdV187AfterRotate_, 320); setTimeout(wwdV187AfterRotate_, 700); });
+  // v312：iOS 上下捲動時瀏覽器工具列只改變高度；不要因此反覆重設出勤摺疊區塊。
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', function(){
+    var w = window.innerWidth;
+    if (w !== lastWidth) { lastWidth = w; sched(); }
+  });   // v187
 }
 function wwdV153Box_(){
   wwdV185BindOrient_();
@@ -28851,6 +28901,8 @@ function wwdV154RowAttrs_(r, res){
     var sid = r.storeId || (typeof wwdV153StoreOf_ === 'function' ? wwdV153StoreOf_(r, res) : '') || (res && !wwdV153IsMulti_(res.storeId) ? res.storeId : '') || '';
     var a = { emp: r.employeeId || '', name: r.name || '', store: sid, date: (res && res.date) || '', in: r.inTime || '', out: r.outTime || '',
       inrow: r.inRow == null ? '' : r.inRow, outrow: r.outRow == null ? '' : r.outRow, seg: r.segNo || 1, segc: r.segCount || 1, next: r.outNextDay ? 1 : 0, outdate: r.outDate || '' };
+    if (r.inTime && wwdV312IsAi_(r, 'in')) a['ai-in'] = 1;
+    if (r.outTime && wwdV312IsAi_(r, 'out')) a['ai-out'] = 1;
     var h = '';
     for (var k in a) h += ' data-v154-' + k + '="' + wwdV154Esc_(a[k]) + '"';
     return h;
@@ -28911,6 +28963,11 @@ function wwdV154Open_(tr){
   ov.querySelector('#wwd-v154-in-lab').textContent = wwdV126T_('上班時間', 'Clock-in time', 'Hora de entrada');
   ov.querySelector('#wwd-v154-out-lab').textContent = wwdV126T_('下班時間', 'Clock-out time', 'Hora de salida') + (g('next') === '1' ? wwdV126T_('（隔天 ' + g('outdate').slice(5).replace('-', '/') + '）', ' (next day)', ' (día siguiente)') : '');
   ov.querySelector('#wwd-v154-in').value = g('in'); ov.querySelector('#wwd-v154-out').value = g('out');
+  ['in', 'out'].forEach(function(side){
+    var input = ov.querySelector('#wwd-v154-' + side), ai = g('ai-' + side) === '1' && !!g(side);
+    input.classList.toggle('att-time-ai', ai);
+    if (ai) input.setAttribute('title', 'AI 補打卡'); else input.removeAttribute('title');
+  });
   ov.querySelector('#wwd-v154-err').textContent = '';
   ov.querySelector('#wwd-v154-cancel').textContent = wwdV126T_('取消', 'Cancel', 'Cancelar');
   ov.querySelector('#wwd-v154-save').textContent = wwdV126T_('儲存', 'Save', 'Guardar');
@@ -28980,7 +29037,7 @@ function wwdV154Save_(){
   }, true);
   document.addEventListener('pointermove', function(e){ if (startEl && (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10)) cancel_(); }, true);
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(n){ document.addEventListener(n, function(){ cancel_(); }, true); });
-  window.addEventListener('scroll', function(){ cancel_(); }, true);
+  window.addEventListener('scroll', function(){ cancel_(); }, { capture: true, passive: true });
   document.addEventListener('contextmenu', function(e){ if (rowOf_(e.target)) { e.preventDefault(); } }, true);
   document.addEventListener('selectstart', function(e){ if (rowOf_(e.target)) e.preventDefault(); }, true);
   document.addEventListener('click', function(e){ if (fired && rowOf_(e.target)) { fired = false; e.preventDefault(); e.stopPropagation(); } }, true);
@@ -40865,6 +40922,16 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
     var p = ATT.data && ATT.data.punches && ATT.data.punches[String(empId)];
     return (p && p[date]) || null;
   }
+  function punchHtmlV312_(p){
+    if (!p) return '';
+    if (!wwdV312IsAi_(p, 'in') && !wwdV312IsAi_(p, 'out')) return esc_(punchText_(p));
+    var pi = function(v){ return wwdV312IsAi_(p, 'in') ? '<span class="att-time-ai" title="AI 補打卡">' + esc_(v) + '</span>' : esc_(v); };
+    var po = function(v){ return wwdV312IsAi_(p, 'out') ? '<span class="att-time-ai" title="AI 補打卡">' + esc_(v) + '</span>' : esc_(v); };
+    if (p.in && p.out) return pi(p.in) + '–' + po(p.out) + (p.outNextDay ? '⁺¹' : '');
+    if (p.in) return pi(p.in) + ' IN';
+    if (p.out) return '下班 ' + po(p.out);
+    return '';
+  }
   function punchText_(p){
     if (!p) return '';
     if (p.in && p.out) return p.in + '–' + p.out + (p.outNextDay ? '⁺¹' : '');
@@ -40885,13 +40952,13 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
       if (sch) return { kind: 'future', html: '<div class="st">排:' + lab + '</div><div class="sb">—</div>', scheduled: true, tip: tip + '已排' + lab + '（尚未到）' };
       return { kind: 'future', html: '<div class="st">—</div>', scheduled: false, tip: tip + '未排班（尚未到）' };
     }
-    if (sch && clocked) return { kind: 'ok', html: '<span class="wwd-sch-att" aria-label="有打卡">✓</span><div class="tm">' + esc_(punchText_(p)) + '</div><div class="sb">排:' + lab + '</div>', scheduled: true, attended: true, tip: tip + '排' + lab + '，實際打卡 ' + punchText_(p) };
+    if (sch && clocked) return { kind: 'ok', html: '<span class="wwd-sch-att" aria-label="有打卡">✓</span><div class="tm">' + punchHtmlV312_(p) + '</div><div class="sb">排:' + lab + '</div>', scheduled: true, attended: true, tip: tip + '排' + lab + '，實際打卡 ' + punchText_(p) };
     if (sch && !clocked) {
       if (date === today) return { kind: 'pending', html: '<div class="st">排:' + lab + '</div><div class="sb">尚未打卡</div>', scheduled: true, tip: tip + '今天排' + lab + '，尚未打卡' };
       return { kind: 'miss', html: '<div class="st">未打卡</div><div class="sb">排:' + lab + '</div>', scheduled: true, tip: tip + '排' + lab + '，但沒有上班打卡' };
     }
-    if (!sch && clocked) return { kind: 'temp', html: '<div class="st">臨時出勤 ✓</div><div class="tm">' + esc_(punchText_(p)) + '</div>', attended: true, tip: tip + '未排班，但有打卡 ' + punchText_(p) };
-    if (!sch && p && !p.clocked && p.out) return { kind: 'temp', html: '<div class="st">臨時出勤 ✓</div><div class="tm">' + esc_(punchText_(p)) + '</div>', attended: true, tip: tip + '未排班，只有下班打卡 ' + p.out };
+    if (!sch && clocked) return { kind: 'temp', html: '<div class="st">臨時出勤 ✓</div><div class="tm">' + punchHtmlV312_(p) + '</div>', attended: true, tip: tip + '未排班，但有打卡 ' + punchText_(p) };
+    if (!sch && p && !p.clocked && p.out) return { kind: 'temp', html: '<div class="st">臨時出勤 ✓</div><div class="tm">' + punchHtmlV312_(p) + '</div>', attended: true, tip: tip + '未排班，只有下班打卡 ' + p.out };
     return { kind: 'off', html: '<div class="st">休</div>', tip: tip + '休' };
   }
   function tableHtml_(){
@@ -40942,7 +41009,7 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
   function fixHead_(box){
     var t = box && box.querySelector('table'); if (!t) return;
     var r1 = t.querySelector('thead tr.wwd-sch-hr-date');
-    if (r1) t.style.setProperty('--att233-top2', (r1.getBoundingClientRect().height || 34) + 'px');
+    if (r1) { var top = (r1.getBoundingClientRect().height || 34) + 'px'; if (t.style.getPropertyValue('--att233-top2') !== top) t.style.setProperty('--att233-top2', top); }
   }
   function render_(){
     var box = document.getElementById('wwd-att233-wrap'); if (!box) return;
@@ -40960,7 +41027,7 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
   function cancelLp_(){
     if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
     if (lpPressTimer) { clearTimeout(lpPressTimer); lpPressTimer = null; }
-    var w = document.getElementById('wwd-att233-wrap'); if (w) w.classList.remove('wwd-sch-lp-pressing');
+    var w = document.getElementById('wwd-att233-wrap'); if (w && w.classList.contains('wwd-sch-lp-pressing')) w.classList.remove('wwd-sch-lp-pressing');
   }
   function startLp_(x, y){
     cancelLp_(); lpX = x; lpY = y;
@@ -40988,8 +41055,8 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
     w.addEventListener('pointercancel', cancelLp_);
     w.addEventListener('touchstart', function(ev){ if (!ev.touches || ev.touches.length !== 1) { cancelLp_(); return; } if (!lpTimer && !lpPressTimer) startLp_(ev.touches[0].clientX, ev.touches[0].clientY); }, { passive: true });
     w.addEventListener('touchmove', function(ev){ if (ev.touches && ev.touches.length) moveLp_(ev.touches[0].clientX, ev.touches[0].clientY); }, { passive: true });
-    w.addEventListener('touchend', cancelLp_);
-    w.addEventListener('touchcancel', cancelLp_);
+    w.addEventListener('touchend', cancelLp_, { passive: true });
+    w.addEventListener('touchcancel', cancelLp_, { passive: true });
     w.addEventListener('scroll', cancelLp_, { passive: true });
     w.addEventListener('contextmenu', function(ev){ ev.preventDefault(); });
     w.addEventListener('click', function(ev){ if (Date.now() < suppressUntil) { ev.preventDefault(); ev.stopPropagation(); } }, true);
@@ -41416,7 +41483,7 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
     var sd = document.getElementById('wwd-v233b-sch-dock');
     var panel = document.getElementById('wwd-att233');
     var gridShown = !!(ci && !ci.hidden && sec && !sec.hidden && panel && !panel.hidden);
-    if (ci) ci.classList.toggle('wwd-v233b-att-grid', gridShown);
+    if (ci && ci.classList.contains('wwd-v233b-att-grid') !== gridShown) ci.classList.toggle('wwd-v233b-att-grid', gridShown);
     if (ad) {
       var s2 = ad.querySelector('[data-v232-switch="att"]');
       var vt = document.getElementById('wwd-att233-viewtoggle');
@@ -41424,10 +41491,10 @@ html.wwd-att233-modal-open,html.wwd-att233-modal-open body{overflow:hidden!impor
       if (vt && attTab && vt.hidden && vt.getAttribute('data-v233b-keep') !== '1') { /* overview-only hides toggle: respect */ }
       var showVt = attTab && vt && !vt.hidden && vt.parentNode === ad;   // v235
       var showS2 = !!(s2 && !s2.hidden);
-      ad.hidden = !(showVt || showS2);
+      if (ad.hidden !== !(showVt || showS2)) ad.hidden = !(showVt || showS2);
     }
     if (sd) {
-      sd.hidden = true;   // v267：切換鈕已移到頂部標題列，不再顯示底部 dock
+      if (!sd.hidden) sd.hidden = true;   // v267：切換鈕已移到頂部標題列，不再顯示底部 dock
     }
   }
   function sch_visible_(){ var s = document.getElementById('wwd-schedule-screen'); return !!(s && !s.hidden); }
@@ -44348,7 +44415,7 @@ document.addEventListener('change', function(e){
     start_(el, t.clientX, t.clientY, 'touch', t.identifier);
     ev.stopPropagation();
   }, { capture: true, passive: true });
-  document.addEventListener('touchmove', function(ev){
+  function v312DragTouchMove_(ev){
     if (!drag) return;
     var el = popupFrom_(ev.target) || (ev.target && ev.target.closest && modal_() && modal_().contains(ev.target) ? drag.el : null);
     if (!el) return;
@@ -44357,13 +44424,13 @@ document.addEventListener('change', function(e){
     if (drag.source !== 'touch') return;
     var t = point_(ev);
     move_(t.clientX, t.clientY);
-  }, { capture: true, passive: false });
+  }
   function touchEnd_(ev){
     if (!drag || drag.source !== 'touch') return;
     end_();
   }
-  document.addEventListener('touchend', touchEnd_, true);
-  document.addEventListener('touchcancel', touchEnd_, true);
+  document.addEventListener('touchend', touchEnd_, { capture: true, passive: true });
+  document.addEventListener('touchcancel', touchEnd_, { capture: true, passive: true });
 
   document.addEventListener('click', function(ev){
     if (suppressClickUntil && Date.now() < suppressClickUntil) {
@@ -44386,6 +44453,8 @@ document.addEventListener('change', function(e){
     var m = modal_();
     if (m && !m.__wwd257Observed) {
       m.__wwd257Observed = true;
+      // v312：只在圖表彈窗本身阻擋觸控捲動，不阻擋出勤頁的原生捲動。
+      m.addEventListener('touchmove', v312DragTouchMove_, { capture: true, passive: false });
       mo.observe(m, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
       mo.observe(m, { attributes: true, attributeFilter: ['hidden'] });
     }
@@ -54969,5 +55038,40 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
   }
 })();
 </script>
+<style id="wwd-v312-attendance-style">
+/* v312：AI 補打卡時間 */
+.att-time-ai,
+#wwd-ci-attlog .att-time-ai,
+#wwd-att233-landscape-modal .att-time-ai,
+#wwd-v154-edit-ov .att-time-ai {
+  color:#EA580C !important;
+  -webkit-text-fill-color:#EA580C;
+  font-weight:700;
+}
+/* v312：出勤記錄查詢只使用外層一個直向捲動區 */
+#wwd-ci-attlog .v153-tbl-wrap,
+#wwd-ci-attlog .v119-emp-wrap {
+  overflow-x:auto;
+  overflow-y:hidden;
+  max-height:none;
+  touch-action:pan-x pan-y;
+  -webkit-overflow-scrolling:auto;
+  overscroll-behavior-y:auto;
+}
+#wwd-ci-attlog #wwd-att233-wrap.wwd-att233-wrap {
+  max-height:none;
+  height:auto;
+  overflow-x:auto;
+  overflow-y:hidden;
+  touch-action:pan-x pan-y;
+  -webkit-overflow-scrolling:auto;
+  overscroll-behavior-y:auto;
+  transition:none;
+}
+#wwd-checkin-screen:has(.wwd-check-wrap #wwd-ci-attlog:not([hidden])),
+#wwd-checkin-screen > .wwd-check-wrap:has(#wwd-ci-attlog:not([hidden])) {
+  touch-action:pan-x pan-y;
+}
+</style>
 </body>
 </html>
