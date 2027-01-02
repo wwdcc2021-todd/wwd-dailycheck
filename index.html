@@ -2902,7 +2902,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v315 · 2027-01-01 21:17 CST</p>
+<p id="wwd-app-version">版本 v316 · 2027-01-01 21:34 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2952,7 +2952,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v315 · 2027-01-01 21:17 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v316 · 2027-01-01 21:34 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -4286,6 +4286,11 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
       <div class="wwd-nc-bo-bar" id="wwd-nc-batch-out-bar" data-i18n-skip>
         <button type="button" class="wwd-nc-bo-btn" id="wwd-nc-batch-out-btn" disabled>請確認已 Batch Out</button>
         <div class="wwd-nc-bo-banner" id="wwd-nc-batch-out-banner" role="status" aria-live="polite" hidden></div>
+        <div class="wwd-nc-bo-v316-actions" id="wwd-nc-batch-out-v316-actions" hidden data-i18n-skip>
+          <p class="wwd-nc-bo-v316-hint" id="wwd-nc-batch-out-v316-hint"></p>
+          <button type="button" class="wwd-nc-bo-v316-retry" id="wwd-nc-batch-out-retry-btn">重試確認</button>
+          <button type="button" class="wwd-nc-bo-v316-drive" id="wwd-nc-batch-out-drive-btn">改用 Drive PDF 備援</button>
+        </div>
         <div class="wwd-nc-bo-actions">
           <button type="button" class="wwd-nc-bo-reset-btn" id="wwd-nc-batch-out-reset-btn" hidden>重設 Batch Out 狀態（Owner）</button>
           <details class="wwd-nc-fb-details" id="wwd-nc-drive-fallback-wrap">
@@ -42668,6 +42673,14 @@ p.wwd-ci-note:not([id]),
 .wwd-nc-bo-banner.is-failed{background:#ffebee;border:1.5px solid #c62828;color:#b71c1c}
 .wwd-nc-bo-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .wwd-nc-bo-reset-btn{border:1px solid #9bb6ce;background:#fff;color:#1f4e79;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.wwd-nc-bo-v316-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.wwd-nc-bo-v316-actions[hidden]{display:none!important}
+.wwd-nc-bo-v316-actions button{flex:1 1 100%;min-height:46px;border-radius:10px;padding:10px 14px;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+.wwd-nc-bo-v316-retry{border:0;background:#1f4e79;color:#fff}
+.wwd-nc-bo-v316-retry:disabled{background:#b8c2cc;cursor:not-allowed}
+.wwd-nc-bo-v316-drive{border:1.5px solid #1f4e79;background:#fff;color:#1f4e79}
+.wwd-nc-bo-v316-drive:disabled{opacity:.5;cursor:not-allowed}
+.wwd-nc-bo-v316-hint{flex:1 1 100%;margin:0;font-size:13px;color:#546e7a;line-height:1.4}
 .wwd-nc-fb-details{font-size:12px;color:#546e7a}
 .wwd-nc-fb-summary{cursor:pointer;user-select:none;padding:4px 0}
 .wwd-nc-fb-body{margin-top:6px}
@@ -42713,7 +42726,10 @@ p.wwd-ci-note:not([id]),
     startedAtMs: 0,
     pollTimer: 0,
     tickTimer: 0,
-    lastFetchedKey: ''
+    lastFetchedKey: '',
+    pollErrorsV316: 0,       // v316：連續輪詢失敗次數
+    pollInFlightV316: false, // v316：狀態查詢進行中
+    driveUsedV316: false     // v316：已改用 Drive PDF 備援
   };
   window.wwdNcBatchDbReady_ = false;
   window.wwdNcAutoOriginals_ = {};
@@ -43017,11 +43033,106 @@ p.wwd-ci-note:not([id]),
       banner.textContent = '';
       if (resetBtn) resetBtn.hidden = true;
     }
+    paintBatchOutV316Actions_(storeId, locked);
   }
+
+  // ===== v316：等待超過 70 秒或確認失敗時，直接顯示「重試確認」與「改用 Drive PDF 備援」 =====
+  var BATCH_OUT_SLOW_SEC_V316 = 70;
+  var BATCH_OUT_FG_DEBOUNCE_MS_V316 = 1500;
+  var batchOutFgLastV316_ = 0;
+
+  function batchOutElapsedSecV316_(){
+    var st = window.wwdNcBatchOut_;
+    return st.startedAtMs ? Math.max(0, Math.floor((Date.now() - st.startedAtMs) / 1000)) : 0;
+  }
+
+  function paintBatchOutV316Actions_(storeId, locked){
+    var box = document.getElementById('wwd-nc-batch-out-v316-actions');
+    if (!box) return;
+    var st = window.wwdNcBatchOut_;
+    var show = false;
+    var hint = '';
+    if (storeId && !locked && !st.driveUsedV316) {
+      if (st.status === 'failed') {
+        show = true;
+        hint = wwdT('可以按「重試確認」再讀一次，或直接改用 Drive PDF 備援。', 'Tap Retry to read again, or use the Drive PDF fallback.', 'Toque Reintentar o use el PDF de Drive.');
+      } else if (st.status === 'running' && batchOutElapsedSecV316_() > BATCH_OUT_SLOW_SEC_V316) {
+        show = true;
+        hint = wwdT('等待時間比平常久。系統仍在背景繼續讀取；您也可以重試確認，或直接改用 Drive PDF 備援。', 'This is taking longer than usual. You can retry or use the Drive PDF fallback.', 'Está tardando más de lo normal.');
+      }
+    }
+    box.hidden = !show;
+    var hintEl = document.getElementById('wwd-nc-batch-out-v316-hint');
+    if (hintEl) hintEl.textContent = show ? hint : '';
+    var driveBtn = document.getElementById('wwd-nc-batch-out-drive-btn');
+    if (driveBtn) driveBtn.disabled = !storeId || !!locked;
+    var retryBtn = document.getElementById('wwd-nc-batch-out-retry-btn');
+    if (retryBtn) retryBtn.disabled = !storeId || !!locked;
+  }
+
+  function scheduleBatchOutPollV316_(delayMs){
+    var st = window.wwdNcBatchOut_;
+    if (st.pollTimer) return;
+    st.pollTimer = setTimeout(function(){
+      window.wwdNcBatchOut_.pollTimer = 0;
+      window.fetchBatchOutStatusV246_(window.wwdNcBatchOut_.storeId, true);
+    }, delayMs || BATCH_OUT_POLL_MS_V246);
+  }
+
+  // 輪詢失敗（網路／伺服器暫時錯誤）：若仍在確認中，不要判定失敗，稍後繼續輪詢
+  function handleBatchOutPollErrorV316_(message){
+    var st = window.wwdNcBatchOut_;
+    if (st.status === 'running') {
+      st.pollErrorsV316 = (st.pollErrorsV316 || 0) + 1;
+      scheduleBatchOutPollV316_(Math.min(15000, BATCH_OUT_POLL_MS_V246 * Math.max(1, st.pollErrorsV316)));
+      paintBatchOutBannerAndBtnV246_();
+      return true;
+    }
+    return false;
+  }
+
+  // 回到前景／重新打開關帳頁：若尚未確認，立刻查一次狀態；資料庫已確認就自動帶入
+  function batchOutForegroundCheckV316_(reason){
+    try {
+      if (document.visibilityState && document.visibilityState !== 'visible') return;
+      if (typeof wwdNcIsOnPage_ === 'function' && !wwdNcIsOnPage_()) return;
+      var st = window.wwdNcBatchOut_;
+      if (!st || st.status === 'confirmed') return;
+      var sid = currentStoreV246_() || st.storeId;
+      if (!isValidStoreV246_(sid)) return;
+      var now = Date.now();
+      if (now - batchOutFgLastV316_ < BATCH_OUT_FG_DEBOUNCE_MS_V316) return;
+      batchOutFgLastV316_ = now;
+      if (st.pollInFlightV316) return;
+      window.fetchBatchOutStatusV246_(sid, true);
+    } catch (e) {}
+  }
+  window.batchOutForegroundCheckV316_ = batchOutForegroundCheckV316_;
+
+  window.retryBatchOutConfirmV316_ = function(){
+    var st = window.wwdNcBatchOut_;
+    if (st.status === 'confirmed') return;
+    if (st.status === 'running' && batchOutElapsedSecV316_() <= BATCH_OUT_SLOW_SEC_V316) return;
+    stopBatchOutTimersV246_();
+    st.status = 'pending';
+    st.errorMessage = '';
+    st.pollErrorsV316 = 0;
+    window.triggerBatchOutConfirmV246_();
+  };
+
+  window.useDriveFallbackV316_ = function(){
+    var st = window.wwdNcBatchOut_;
+    var wrap = document.getElementById('wwd-nc-drive-fallback-wrap');
+    if (wrap) wrap.open = true;   // 展開備援區，讓讀取進度與結果看得到
+    st.driveUsedV316 = true;
+    paintBatchOutBannerAndBtnV246_();
+    if (typeof analyzeNightlyTodayReport_ === 'function') analyzeNightlyTodayReport_({ fallback: 'drive' });
+  };
 
   function applyBatchOutServerRespV246_(res){
     var st = window.wwdNcBatchOut_;
     if (!res || res.ok === false) {
+      if (handleBatchOutPollErrorV316_((res && (res.error || res.message)) || '')) return;   // v316
       stopBatchOutTimersV246_();
       st.status = 'failed';
       st.errorMessage = (res && (res.error || res.message)) ? String(res.error || res.message) : '無法連線至伺服器';
@@ -43029,6 +43140,8 @@ p.wwd-ci-note:not([id]),
       return;
     }
     var newStatus = String(res.status || 'pending');
+    st.pollErrorsV316 = 0;
+    if (newStatus === 'confirmed') st.driveUsedV316 = false;
     st.status = newStatus;
     st.storeId = res.storeId || currentStoreV246_();
     st.date = res.date || currentDateV246_();
@@ -43114,17 +43227,26 @@ p.wwd-ci-note:not([id]),
       return;
     }
     st.lastFetchedKey = key;
+    st.pollInFlightV316 = true;
     if (typeof hasAppsScript !== 'function' || !hasAppsScript()) {
+      st.pollInFlightV316 = false;
       if (st.status === 'no_store') st.status = 'pending';
       paintBatchOutBannerAndBtnV246_();
       return;
     }
     var callbacksV247 = batchGuardV247_(function(res){
+      window.wwdNcBatchOut_.pollInFlightV316 = false;
       applyBatchOutServerRespV246_(res);
     }, function(err){
+      window.wwdNcBatchOut_.pollInFlightV316 = false;
       applyBatchOutServerRespV246_({ ok: false, error: (typeof serverErrorText_ === 'function') ? serverErrorText_(null, err) : String(err || '') });
     });
-    runServer_('getBatchOutStatus', [wwdToken, batchOutGeoPayloadV246_()], callbacksV247[0], callbacksV247[1]);
+    try {
+      runServer_('getBatchOutStatus', [wwdToken, batchOutGeoPayloadV246_()], callbacksV247[0], callbacksV247[1]);
+    } catch (eCallV316) {
+      st.pollInFlightV316 = false;
+      callbacksV247[1](eCallV316);
+    }
   };
 
   window.triggerBatchOutConfirmV246_ = function(){
@@ -43145,6 +43267,8 @@ p.wwd-ci-note:not([id]),
     st.status = 'running';
     st.startedAtMs = Date.now();
     st.errorMessage = '';
+    st.driveUsedV316 = false;
+    st.pollErrorsV316 = 0;
     paintBatchOutBannerAndBtnV246_();
     if (typeof hasAppsScript !== 'function' || !hasAppsScript()) return;
     var callbacksV247 = batchGuardV247_(function(res){
@@ -43287,6 +43411,26 @@ p.wwd-ci-note:not([id]),
     if (boBtn) boBtn.addEventListener('click', function(){ window.triggerBatchOutConfirmV246_(); });
     var rstBtn = document.getElementById('wwd-nc-batch-out-reset-btn');
     if (rstBtn) rstBtn.addEventListener('click', function(){ window.triggerBatchOutResetOwnerV246_(); });
+    var retryBtnV316 = document.getElementById('wwd-nc-batch-out-retry-btn');
+    if (retryBtnV316) retryBtnV316.addEventListener('click', function(){ window.retryBatchOutConfirmV316_(); });
+    var driveBtnV316 = document.getElementById('wwd-nc-batch-out-drive-btn');
+    if (driveBtnV316) driveBtnV316.addEventListener('click', function(){ window.useDriveFallbackV316_(); });
+    // v316：回到前景／bfcache 還原／視窗取得焦點 → 查一次 Batch Out 狀態
+    document.addEventListener('visibilitychange', function(){
+      if (document.visibilityState === 'visible') batchOutForegroundCheckV316_('visible');
+    });
+    window.addEventListener('pageshow', function(){ batchOutForegroundCheckV316_('pageshow'); });
+    window.addEventListener('focus', function(){ batchOutForegroundCheckV316_('focus'); });
+    // v316：重新打開關帳頁（畫面從隱藏變為顯示）→ 查一次
+    var ncScreenV316 = document.getElementById('wwd-nightly-closing-screen');
+    if (ncScreenV316 && typeof MutationObserver === 'function') {
+      var wasOnV316 = !ncScreenV316.hidden;
+      new MutationObserver(function(){
+        var on = !ncScreenV316.hidden;
+        if (on && !wasOnV316) batchOutForegroundCheckV316_('reopen');
+        wasOnV316 = on;
+      }).observe(ncScreenV316, { attributes: true, attributeFilter: ['hidden'] });
+    }
     var fbBtn = document.getElementById('wwd-nc-drive-fallback-btn');
     if (fbBtn) fbBtn.addEventListener('click', function(){
       if (typeof analyzeNightlyTodayReport_ === 'function') analyzeNightlyTodayReport_({ fallback: 'drive' });
