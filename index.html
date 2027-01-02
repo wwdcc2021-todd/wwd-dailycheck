@@ -2902,7 +2902,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v316 · 2027-01-01 21:34 CST</p>
+<p id="wwd-app-version">版本 v317 · 2027-01-01 23:46 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2952,7 +2952,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v316 · 2027-01-01 21:34 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v317 · 2027-01-01 23:46 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -4286,11 +4286,6 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
       <div class="wwd-nc-bo-bar" id="wwd-nc-batch-out-bar" data-i18n-skip>
         <button type="button" class="wwd-nc-bo-btn" id="wwd-nc-batch-out-btn" disabled>請確認已 Batch Out</button>
         <div class="wwd-nc-bo-banner" id="wwd-nc-batch-out-banner" role="status" aria-live="polite" hidden></div>
-        <div class="wwd-nc-bo-v316-actions" id="wwd-nc-batch-out-v316-actions" hidden data-i18n-skip>
-          <p class="wwd-nc-bo-v316-hint" id="wwd-nc-batch-out-v316-hint"></p>
-          <button type="button" class="wwd-nc-bo-v316-retry" id="wwd-nc-batch-out-retry-btn">重試確認</button>
-          <button type="button" class="wwd-nc-bo-v316-drive" id="wwd-nc-batch-out-drive-btn">改用 Drive PDF 備援</button>
-        </div>
         <div class="wwd-nc-bo-actions">
           <button type="button" class="wwd-nc-bo-reset-btn" id="wwd-nc-batch-out-reset-btn" hidden>重設 Batch Out 狀態（Owner）</button>
           <details class="wwd-nc-fb-details" id="wwd-nc-drive-fallback-wrap">
@@ -42671,16 +42666,9 @@ p.wwd-ci-note:not([id]),
 .wwd-nc-bo-banner.is-running{background:#fff8e1;border:1.5px solid #f59e0b;color:#92400e}
 .wwd-nc-bo-banner.is-confirmed{background:#e8f5e9;border:1.5px solid #2e7d32;color:#1b5e20}
 .wwd-nc-bo-banner.is-failed{background:#ffebee;border:1.5px solid #c62828;color:#b71c1c}
+#wwd-nc-batch-out-bar #wwd-nc-batch-out-banner.is-failed:not([hidden]){display:block;box-sizing:border-box;width:100%;min-width:0;padding:12px 14px;border:2px solid #c62828;border-left:6px solid #b71c1c;background:#ffebee;color:#8e0000;font-size:15px;font-weight:600;line-height:1.6;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;height:auto;max-height:none;overflow:visible;text-overflow:clip;-webkit-line-clamp:unset;line-clamp:unset}
 .wwd-nc-bo-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .wwd-nc-bo-reset-btn{border:1px solid #9bb6ce;background:#fff;color:#1f4e79;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer}
-.wwd-nc-bo-v316-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
-.wwd-nc-bo-v316-actions[hidden]{display:none!important}
-.wwd-nc-bo-v316-actions button{flex:1 1 100%;min-height:46px;border-radius:10px;padding:10px 14px;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
-.wwd-nc-bo-v316-retry{border:0;background:#1f4e79;color:#fff}
-.wwd-nc-bo-v316-retry:disabled{background:#b8c2cc;cursor:not-allowed}
-.wwd-nc-bo-v316-drive{border:1.5px solid #1f4e79;background:#fff;color:#1f4e79}
-.wwd-nc-bo-v316-drive:disabled{opacity:.5;cursor:not-allowed}
-.wwd-nc-bo-v316-hint{flex:1 1 100%;margin:0;font-size:13px;color:#546e7a;line-height:1.4}
 .wwd-nc-fb-details{font-size:12px;color:#546e7a}
 .wwd-nc-fb-summary{cursor:pointer;user-select:none;padding:4px 0}
 .wwd-nc-fb-body{margin-top:6px}
@@ -42708,6 +42696,24 @@ p.wwd-ci-note:not([id]),
 #wwd-nightly-closing-screen #wwd-nc-wait,#wwd-nightly-closing-screen #wwd-nc-analyze-note{display:none!important}
 #wwd-nightly-closing-screen #wwd-nc-drive-fallback-wrap[open] #wwd-nc-wait:not([hidden]){display:flex!important}
 #wwd-nightly-closing-screen #wwd-nc-drive-fallback-wrap[open] #wwd-nc-analyze-note{display:block!important}
+.wwd-nc-bw-card{box-sizing:border-box;width:100%;min-width:0;margin-top:8px;padding:12px 14px;border:2px solid #c62828;border-left:6px solid #b71c1c;border-radius:10px;background:#fff5f5;color:#5d1010;font-size:14px;line-height:1.55}
+.wwd-nc-bw-card[hidden]{display:none!important}
+.wwd-nc-bw-card.is-waiting{border-color:#d97706;border-left-color:#b45309;background:#fffbeb;color:#78350f}
+.wwd-nc-bw-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-weight:700}
+.wwd-nc-bw-title{font-size:15px}
+.wwd-nc-bw-pill{display:inline-block;padding:1px 8px;border-radius:999px;background:#c62828;color:#fff;font-size:12px;font-weight:700;letter-spacing:.2px}
+.wwd-nc-bw-card.is-waiting .wwd-nc-bw-pill{background:#b45309}
+.wwd-nc-bw-badge{display:inline-block;padding:1px 8px;border-radius:999px;background:#fff;border:1.5px solid #b71c1c;color:#b71c1c;font-size:12px;font-weight:700}
+.wwd-nc-bw-time{font-size:12px;font-weight:600;color:#6b3a3a}
+.wwd-nc-bw-msg{margin-top:8px;padding:8px 10px;border-radius:8px;background:#fff;border:1px solid #f1c4c4;color:#8e0000;font-size:15px;font-weight:600;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+.wwd-nc-bw-msg[hidden],.wwd-nc-bw-counts[hidden],.wwd-nc-bw-orders[hidden],.wwd-nc-bw-pill[hidden],.wwd-nc-bw-badge[hidden],.wwd-nc-bw-time[hidden]{display:none!important}
+.wwd-nc-bw-counts{margin-top:6px;font-size:13px;font-weight:700}
+.wwd-nc-bw-orders{margin-top:8px}
+.wwd-nc-bw-orders-title{font-size:13px;font-weight:700;margin-bottom:4px}
+.wwd-nc-bw-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.wwd-nc-bw-item{background:#fff;border:1px solid #f1c4c4;border-radius:8px;padding:6px 10px}
+.wwd-nc-bw-main{font-weight:700;word-break:break-word}
+.wwd-nc-bw-note{margin-top:2px;font-size:12.5px;color:#6b3a3a;white-space:pre-wrap;word-break:break-word}
 </style>
 <script id="wwd-v246-script">
 (function(){
@@ -42723,13 +42729,11 @@ p.wwd-ci-note:not([id]),
     confirmedBy: '',
     confirmedAtCt: '',
     errorMessage: '',
+    batchWatch: null,
     startedAtMs: 0,
     pollTimer: 0,
     tickTimer: 0,
-    lastFetchedKey: '',
-    pollErrorsV316: 0,       // v316：連續輪詢失敗次數
-    pollInFlightV316: false, // v316：狀態查詢進行中
-    driveUsedV316: false     // v316：已改用 Drive PDF 備援
+    lastFetchedKey: ''
   };
   window.wwdNcBatchDbReady_ = false;
   window.wwdNcAutoOriginals_ = {};
@@ -42972,6 +42976,143 @@ p.wwd-ci-note:not([id]),
     return typeof wwdT === 'function' ? wwdT(zh, en, es) : zh;
   }
 
+  // ===== v317b：Batch Out 監控狀態卡（pos_batch_watch_status） =====
+  var BW_PROBLEM_V317B = ['mismatch', 'error', 'timeout', 'waiting'];
+  var BW_LABELS_V317B = {
+    mismatch: ['筆數／金額不符', 'Count / amount mismatch', 'Diferencia de cantidad / monto'],
+    error: ['讀取錯誤', 'Read error', 'Error de lectura'],
+    timeout: ['等待逾時', 'Timed out', 'Tiempo agotado'],
+    waiting: ['尚未偵測到批次', 'No batch detected yet', 'Aún no se detecta el lote']
+  };
+
+  function bwTextV317b_(v){
+    return (v === null || v === undefined) ? '' : String(v);
+  }
+
+  function bwNormalizeV317b_(w){
+    if (!w || typeof w !== 'object' || Array.isArray(w)) return null;
+    var orders = w.affected_orders;
+    if (typeof orders === 'string') { try { orders = JSON.parse(orders); } catch (e) { orders = []; } }
+    if (!Array.isArray(orders) && Array.isArray(w.affected_orders_json)) orders = w.affected_orders_json;
+    var detail = w.detail;
+    if (typeof detail === 'string') { try { detail = JSON.parse(detail); } catch (e) { detail = {}; } }
+    if ((!detail || typeof detail !== 'object') && w.detail_json && typeof w.detail_json === 'object') detail = w.detail_json;
+    return {
+      status: bwTextV317b_(w.status).toLowerCase(),
+      batch_time: bwTextV317b_(w.batch_time),
+      error_code: bwTextV317b_(w.error_code),
+      error_message: bwTextV317b_(w.error_message),
+      affected_orders: Array.isArray(orders) ? orders.filter(function(o){ return o && typeof o === 'object'; }) : [],
+      detail: (detail && typeof detail === 'object' && !Array.isArray(detail)) ? detail : {},
+      checked_at_ct: bwTextV317b_(w.checked_at_ct),
+      updated_at: bwTextV317b_(w.updated_at)
+    };
+  }
+
+  function bwAmountV317b_(v){
+    if (typeof v === 'number' && isFinite(v)) return '$' + v.toFixed(2);
+    if (typeof v === 'string' && v.trim() !== '' && isFinite(Number(v))) return '$' + Number(v).toFixed(2);
+    return '';
+  }
+
+  function bwOrderTypeV317b_(v){
+    var s = bwTextV317b_(v);
+    if (s === 'DINE_IN') return wwdT('內用', 'Dine in', 'En mesa');
+    if (s === 'TOGO') return wwdT('外帶', 'To go', 'Para llevar');
+    return s;
+  }
+
+  function bwElV317b_(tag, cls, text){
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  function paintBatchWatchCardV317b_(){
+    var st = window.wwdNcBatchOut_;
+    var bar = document.getElementById('wwd-nc-batch-out-bar');
+    if (!bar) return;
+    var card = document.getElementById('wwd-nc-batch-watch-card');
+    if (!card) {
+      card = bwElV317b_('div', 'wwd-nc-bw-card');
+      card.id = 'wwd-nc-batch-watch-card';
+      card.setAttribute('role', 'alert');
+      card.hidden = true;
+      var banner = document.getElementById('wwd-nc-batch-out-banner');
+      if (banner && banner.parentNode === bar) bar.insertBefore(card, banner.nextSibling);
+      else bar.appendChild(card);
+    }
+    while (card.firstChild) card.removeChild(card.firstChild);
+    card.classList.remove('is-waiting');
+    var storeId = currentStoreV246_();
+    var status = st.status;
+    var w = st.batchWatch || null;
+    var confirmed = status === 'confirmed';
+    var problem = !!(w && BW_PROBLEM_V317B.indexOf(w.status) >= 0);
+    var show = !!storeId && !confirmed && (status === 'failed' || problem);
+    if (!show) { card.hidden = true; return; }
+
+    var wStatus = w ? w.status : '';
+    var labelSet = BW_LABELS_V317B[wStatus];
+    var title = labelSet ? wwdT(labelSet[0], labelSet[1], labelSet[2]) : wwdT('Batch Out 確認失敗', 'Batch Out confirmation failed', 'Falló la confirmación de Batch Out');
+    if (wStatus === 'waiting') card.classList.add('is-waiting');
+
+    var head = bwElV317b_('div', 'wwd-nc-bw-head');
+    head.appendChild(bwElV317b_('span', 'wwd-nc-bw-title', title));
+    if (w && w.error_code) head.appendChild(bwElV317b_('span', 'wwd-nc-bw-pill', w.error_code));
+    if (w && w.detail && w.detail.timed_out === true) head.appendChild(bwElV317b_('span', 'wwd-nc-bw-badge', wwdT('已到截止時間', 'Cutoff reached', 'Hora límite alcanzada')));
+    if (w && w.checked_at_ct) head.appendChild(bwElV317b_('span', 'wwd-nc-bw-time', wwdT('檢查時間：', 'Checked: ', 'Revisado: ') + w.checked_at_ct + ' CST'));
+    card.appendChild(head);
+
+    var msg = bwTextV317b_(st.errorMessage);
+    var wmsg = w ? w.error_message : '';
+    if (wmsg && msg.indexOf(wmsg) < 0) msg = msg ? (msg + '\n' + wmsg) : wmsg;
+    if (!msg && status === 'failed') msg = wwdT('Batch Report 讀取失敗，請確認 POS 已完成 Batch Out 後重試', 'Failed to read Batch Report. Please verify Batch Out is complete on POS and retry.', 'No se pudo leer el Batch Report.');
+    var msgEl = bwElV317b_('div', 'wwd-nc-bw-msg', msg);
+    if (!msg) msgEl.hidden = true;
+    card.appendChild(msgEl);
+
+    if (w) {
+      var d = w.detail || {};
+      var tx = (d.tx_count !== undefined && d.tx_count !== null) ? d.tx_count : d.transaction_count;
+      var cc = d.summary_cc_count;
+      if ((tx === undefined || tx === null || cc === undefined || cc === null) && Array.isArray(d.batches) && d.batches.length && d.batches[0] && typeof d.batches[0] === 'object') {
+        if (tx === undefined || tx === null) tx = d.batches[0].transaction_count;
+        if (cc === undefined || cc === null) cc = d.batches[0].summary_cc_count;
+      }
+      var parts = [];
+      if (tx !== undefined && tx !== null && tx !== '') parts.push(wwdT('Transactions：', 'Transactions: ', 'Transacciones: ') + tx + wwdT(' 筆', '', ''));
+      if (cc !== undefined && cc !== null && cc !== '') parts.push(wwdT('Payment Summary：', 'Payment Summary: ', 'Payment Summary: ') + cc + wwdT(' 筆', '', ''));
+      if (parts.length) card.appendChild(bwElV317b_('div', 'wwd-nc-bw-counts', parts.join(' ／ ')));
+
+      var orders = w.affected_orders || [];
+      if (orders.length) {
+        var box = bwElV317b_('div', 'wwd-nc-bw-orders');
+        box.appendChild(bwElV317b_('div', 'wwd-nc-bw-orders-title', wwdT('受影響訂單（' + orders.length + ' 筆）', 'Affected orders (' + orders.length + ')', 'Pedidos afectados (' + orders.length + ')')));
+        var ul = bwElV317b_('ul', 'wwd-nc-bw-list');
+        orders.forEach(function(o){
+          var li = bwElV317b_('li', 'wwd-nc-bw-item');
+          var segs = [];
+          if (bwTextV317b_(o.order_number)) segs.push('#' + bwTextV317b_(o.order_number));
+          if (bwTextV317b_(o.status)) segs.push(bwTextV317b_(o.status));
+          var amt = bwAmountV317b_(o.amount);
+          if (amt) segs.push(amt);
+          var place = [bwTextV317b_(o.table_name), bwOrderTypeV317b_(o.order_type)].filter(function(x){ return !!x; }).join(' / ');
+          if (place) segs.push(place);
+          if (bwTextV317b_(o.server_name)) segs.push(bwTextV317b_(o.server_name));
+          li.appendChild(bwElV317b_('div', 'wwd-nc-bw-main', segs.join(' · ')));
+          if (bwTextV317b_(o.note)) li.appendChild(bwElV317b_('div', 'wwd-nc-bw-note', bwTextV317b_(o.note)));
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+        card.appendChild(box);
+      }
+    }
+    card.hidden = false;
+  }
+  // ===== end v317b =====
+
   function paintBatchOutBannerAndBtnV246_(){
     var st = window.wwdNcBatchOut_;
     var btn = document.getElementById('wwd-nc-batch-out-btn');
@@ -43033,121 +43174,50 @@ p.wwd-ci-note:not([id]),
       banner.textContent = '';
       if (resetBtn) resetBtn.hidden = true;
     }
-    paintBatchOutV316Actions_(storeId, locked);
+    try { paintBatchWatchCardV317b_(); } catch (eBw) {}
   }
 
-  // ===== v316：等待超過 70 秒或確認失敗時，直接顯示「重試確認」與「改用 Drive PDF 備援」 =====
-  var BATCH_OUT_SLOW_SEC_V316 = 70;
-  var BATCH_OUT_FG_DEBOUNCE_MS_V316 = 1500;
-  var batchOutFgLastV316_ = 0;
-
-  function batchOutElapsedSecV316_(){
-    var st = window.wwdNcBatchOut_;
-    return st.startedAtMs ? Math.max(0, Math.floor((Date.now() - st.startedAtMs) / 1000)) : 0;
-  }
-
-  function paintBatchOutV316Actions_(storeId, locked){
-    var box = document.getElementById('wwd-nc-batch-out-v316-actions');
-    if (!box) return;
-    var st = window.wwdNcBatchOut_;
-    var show = false;
-    var hint = '';
-    if (storeId && !locked && !st.driveUsedV316) {
-      if (st.status === 'failed') {
-        show = true;
-        hint = wwdT('可以按「重試確認」再讀一次，或直接改用 Drive PDF 備援。', 'Tap Retry to read again, or use the Drive PDF fallback.', 'Toque Reintentar o use el PDF de Drive.');
-      } else if (st.status === 'running' && batchOutElapsedSecV316_() > BATCH_OUT_SLOW_SEC_V316) {
-        show = true;
-        hint = wwdT('等待時間比平常久。系統仍在背景繼續讀取；您也可以重試確認，或直接改用 Drive PDF 備援。', 'This is taking longer than usual. You can retry or use the Drive PDF fallback.', 'Está tardando más de lo normal.');
+  function batchOutTextV317_(o) {
+    if (!o || typeof o !== 'object') return typeof o === 'string' ? o : '';
+    var keys = ['error_message', 'errorMessage', 'error', 'message'];
+    var text = '';
+    for (var i = 0; i < keys.length; i++) {
+      var v = o[keys[i]];
+      if (v != null && v !== '' && v !== false) {
+        if (typeof v === 'object') {
+          text = batchOutTextV317_(v);
+          if (!text && v !== o) {
+            try { text = JSON.stringify(v); } catch (e) { text = String(v); }
+          }
+        } else text = String(v);
+        if (text) break;
       }
     }
-    box.hidden = !show;
-    var hintEl = document.getElementById('wwd-nc-batch-out-v316-hint');
-    if (hintEl) hintEl.textContent = show ? hint : '';
-    var driveBtn = document.getElementById('wwd-nc-batch-out-drive-btn');
-    if (driveBtn) driveBtn.disabled = !storeId || !!locked;
-    var retryBtn = document.getElementById('wwd-nc-batch-out-retry-btn');
-    if (retryBtn) retryBtn.disabled = !storeId || !!locked;
-  }
-
-  function scheduleBatchOutPollV316_(delayMs){
-    var st = window.wwdNcBatchOut_;
-    if (st.pollTimer) return;
-    st.pollTimer = setTimeout(function(){
-      window.wwdNcBatchOut_.pollTimer = 0;
-      window.fetchBatchOutStatusV246_(window.wwdNcBatchOut_.storeId, true);
-    }, delayMs || BATCH_OUT_POLL_MS_V246);
-  }
-
-  // 輪詢失敗（網路／伺服器暫時錯誤）：若仍在確認中，不要判定失敗，稍後繼續輪詢
-  function handleBatchOutPollErrorV316_(message){
-    var st = window.wwdNcBatchOut_;
-    if (st.status === 'running') {
-      st.pollErrorsV316 = (st.pollErrorsV316 || 0) + 1;
-      scheduleBatchOutPollV316_(Math.min(15000, BATCH_OUT_POLL_MS_V246 * Math.max(1, st.pollErrorsV316)));
-      paintBatchOutBannerAndBtnV246_();
-      return true;
+    if (typeof o.detail === 'string' && o.detail && o.detail !== text) {
+      if (!text) return o.detail;
+      if (o.error === 'DB_WRITE_FAILED' && !o.error_message && !o.errorMessage) return text + '\n' + o.detail;
     }
-    return false;
+    return text;
   }
-
-  // 回到前景／重新打開關帳頁：若尚未確認，立刻查一次狀態；資料庫已確認就自動帶入
-  function batchOutForegroundCheckV316_(reason){
-    try {
-      if (document.visibilityState && document.visibilityState !== 'visible') return;
-      if (typeof wwdNcIsOnPage_ === 'function' && !wwdNcIsOnPage_()) return;
-      var st = window.wwdNcBatchOut_;
-      if (!st || st.status === 'confirmed') return;
-      var sid = currentStoreV246_() || st.storeId;
-      if (!isValidStoreV246_(sid)) return;
-      var now = Date.now();
-      if (now - batchOutFgLastV316_ < BATCH_OUT_FG_DEBOUNCE_MS_V316) return;
-      batchOutFgLastV316_ = now;
-      if (st.pollInFlightV316) return;
-      window.fetchBatchOutStatusV246_(sid, true);
-    } catch (e) {}
-  }
-  window.batchOutForegroundCheckV316_ = batchOutForegroundCheckV316_;
-
-  window.retryBatchOutConfirmV316_ = function(){
-    var st = window.wwdNcBatchOut_;
-    if (st.status === 'confirmed') return;
-    if (st.status === 'running' && batchOutElapsedSecV316_() <= BATCH_OUT_SLOW_SEC_V316) return;
-    stopBatchOutTimersV246_();
-    st.status = 'pending';
-    st.errorMessage = '';
-    st.pollErrorsV316 = 0;
-    window.triggerBatchOutConfirmV246_();
-  };
-
-  window.useDriveFallbackV316_ = function(){
-    var st = window.wwdNcBatchOut_;
-    var wrap = document.getElementById('wwd-nc-drive-fallback-wrap');
-    if (wrap) wrap.open = true;   // 展開備援區，讓讀取進度與結果看得到
-    st.driveUsedV316 = true;
-    paintBatchOutBannerAndBtnV246_();
-    if (typeof analyzeNightlyTodayReport_ === 'function') analyzeNightlyTodayReport_({ fallback: 'drive' });
-  };
 
   function applyBatchOutServerRespV246_(res){
     var st = window.wwdNcBatchOut_;
     if (!res || res.ok === false) {
-      if (handleBatchOutPollErrorV316_((res && (res.error || res.message)) || '')) return;   // v316
       stopBatchOutTimersV246_();
       st.status = 'failed';
-      st.errorMessage = (res && (res.error || res.message)) ? String(res.error || res.message) : '無法連線至伺服器';
+      st.errorMessage = batchOutTextV317_(res) || '無法連線至伺服器';
+      st.batchWatch = bwNormalizeV317b_(res && (res.batch_watch_status || res.batchWatchStatus) || null);
       paintBatchOutBannerAndBtnV246_();
       return;
     }
-    var newStatus = String(res.status || 'pending');
-    st.pollErrorsV316 = 0;
-    if (newStatus === 'confirmed') st.driveUsedV316 = false;
+    var newStatus = String((res.status === 'failed' || res.verification_status === 'failed') ? 'failed' : (res.status || res.verification_status || 'pending'));
     st.status = newStatus;
     st.storeId = res.storeId || currentStoreV246_();
     st.date = res.date || currentDateV246_();
     st.confirmedBy = res.confirmedBy || '';
     st.confirmedAtCt = res.confirmedAtCt || '';
-    st.errorMessage = res.errorMessage || '';
+    st.errorMessage = newStatus === 'failed' ? batchOutTextV317_(res) : (res.errorMessage || '');
+    st.batchWatch = bwNormalizeV317b_(res.batch_watch_status || res.batchWatchStatus || null);
     if (res.startedAtMs) st.startedAtMs = Number(res.startedAtMs);
 
     if (newStatus === 'running') {
@@ -43227,26 +43297,19 @@ p.wwd-ci-note:not([id]),
       return;
     }
     st.lastFetchedKey = key;
-    st.pollInFlightV316 = true;
     if (typeof hasAppsScript !== 'function' || !hasAppsScript()) {
-      st.pollInFlightV316 = false;
       if (st.status === 'no_store') st.status = 'pending';
       paintBatchOutBannerAndBtnV246_();
       return;
     }
     var callbacksV247 = batchGuardV247_(function(res){
-      window.wwdNcBatchOut_.pollInFlightV316 = false;
       applyBatchOutServerRespV246_(res);
     }, function(err){
-      window.wwdNcBatchOut_.pollInFlightV316 = false;
-      applyBatchOutServerRespV246_({ ok: false, error: (typeof serverErrorText_ === 'function') ? serverErrorText_(null, err) : String(err || '') });
+      var errTextV317 = batchOutTextV317_(err);
+      if (!errTextV317 && err && typeof err === 'object' && err.details) errTextV317 = String(err.details);
+      applyBatchOutServerRespV246_({ ok: false, error: errTextV317 || '無法連線至伺服器' });
     });
-    try {
-      runServer_('getBatchOutStatus', [wwdToken, batchOutGeoPayloadV246_()], callbacksV247[0], callbacksV247[1]);
-    } catch (eCallV316) {
-      st.pollInFlightV316 = false;
-      callbacksV247[1](eCallV316);
-    }
+    runServer_('getBatchOutStatus', [wwdToken, batchOutGeoPayloadV246_()], callbacksV247[0], callbacksV247[1]);
   };
 
   window.triggerBatchOutConfirmV246_ = function(){
@@ -43267,14 +43330,14 @@ p.wwd-ci-note:not([id]),
     st.status = 'running';
     st.startedAtMs = Date.now();
     st.errorMessage = '';
-    st.driveUsedV316 = false;
-    st.pollErrorsV316 = 0;
     paintBatchOutBannerAndBtnV246_();
     if (typeof hasAppsScript !== 'function' || !hasAppsScript()) return;
     var callbacksV247 = batchGuardV247_(function(res){
       applyBatchOutServerRespV246_(res);
     }, function(err){
-      applyBatchOutServerRespV246_({ ok: false, error: (typeof serverErrorText_ === 'function') ? serverErrorText_(null, err) : String(err || '') });
+      var errTextV317 = batchOutTextV317_(err);
+      if (!errTextV317 && err && typeof err === 'object' && err.details) errTextV317 = String(err.details);
+      applyBatchOutServerRespV246_({ ok: false, error: errTextV317 || '無法連線至伺服器' });
     });
     runServer_('confirmBatchOut', [wwdToken, batchOutGeoPayloadV246_()], callbacksV247[0], callbacksV247[1]);
   };
@@ -43411,26 +43474,6 @@ p.wwd-ci-note:not([id]),
     if (boBtn) boBtn.addEventListener('click', function(){ window.triggerBatchOutConfirmV246_(); });
     var rstBtn = document.getElementById('wwd-nc-batch-out-reset-btn');
     if (rstBtn) rstBtn.addEventListener('click', function(){ window.triggerBatchOutResetOwnerV246_(); });
-    var retryBtnV316 = document.getElementById('wwd-nc-batch-out-retry-btn');
-    if (retryBtnV316) retryBtnV316.addEventListener('click', function(){ window.retryBatchOutConfirmV316_(); });
-    var driveBtnV316 = document.getElementById('wwd-nc-batch-out-drive-btn');
-    if (driveBtnV316) driveBtnV316.addEventListener('click', function(){ window.useDriveFallbackV316_(); });
-    // v316：回到前景／bfcache 還原／視窗取得焦點 → 查一次 Batch Out 狀態
-    document.addEventListener('visibilitychange', function(){
-      if (document.visibilityState === 'visible') batchOutForegroundCheckV316_('visible');
-    });
-    window.addEventListener('pageshow', function(){ batchOutForegroundCheckV316_('pageshow'); });
-    window.addEventListener('focus', function(){ batchOutForegroundCheckV316_('focus'); });
-    // v316：重新打開關帳頁（畫面從隱藏變為顯示）→ 查一次
-    var ncScreenV316 = document.getElementById('wwd-nightly-closing-screen');
-    if (ncScreenV316 && typeof MutationObserver === 'function') {
-      var wasOnV316 = !ncScreenV316.hidden;
-      new MutationObserver(function(){
-        var on = !ncScreenV316.hidden;
-        if (on && !wasOnV316) batchOutForegroundCheckV316_('reopen');
-        wasOnV316 = on;
-      }).observe(ncScreenV316, { attributes: true, attributeFilter: ['hidden'] });
-    }
     var fbBtn = document.getElementById('wwd-nc-drive-fallback-btn');
     if (fbBtn) fbBtn.addEventListener('click', function(){
       if (typeof analyzeNightlyTodayReport_ === 'function') analyzeNightlyTodayReport_({ fallback: 'drive' });
