@@ -2902,7 +2902,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
 </style>
 </head>
 <body class="wwd-view-login">
-<p id="wwd-app-version">版本 v313 · 2027-01-01 19:37 CST</p>
+<p id="wwd-app-version">版本 v314 · 2027-01-01 20:43 CST</p>
 <div id="wwd-test-exit-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
 <div id="wwd-test-tag" hidden aria-hidden="true"></div>
 <div id="wwd-test-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wwd-test-title">
@@ -2952,7 +2952,7 @@ body.wwd-v292-lb-lock{position:fixed!important;left:0;right:0;width:100%}
     <p id="wwd-login-error" role="alert"></p>
     <p class="wwd-gate-sub wwd-login-stores">Plano 1505 N Central Expy · Lewisville 2505 S Stemmons Fwy</p>
     <div class="wwd-login-version-row">
-      <p class="wwd-app-version" id="wwd-login-version">版本 v313 · 2027-01-01 19:37 CST</p>
+      <p class="wwd-app-version" id="wwd-login-version">版本 v314 · 2027-01-01 20:43 CST</p>
       <button type="button" class="wwd-gps-status" id="wwd-gps-status" aria-live="polite" data-i18n-en="Locating…" data-i18n-es="Ubicando…">定位中…</button>
     </div>
     <div id="wwd-test-exit-login-row" hidden><button type="button" class="wwd-test-exit-btn" id="wwd-test-exit-login" data-i18n-en="Exit test mode" data-i18n-es="Salir del modo de prueba">離開測試模式</button></div>
@@ -47640,11 +47640,20 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     var dur = tp313Dur_(ev);
     return '<div class="wwd-tp313-ev' + (primary ? ' is-primary' : '') + (open ? ' is-open' : '') + '">' +
       '<span class="wwd-tp313-ev-state">' + esc_(open ? tr_('暫停中', 'Paused', 'Pausado') : tr_('已恢復', 'Resumed', 'Reanudado')) + '</span>' +
-      '<span>' + esc_(tr_('暫停原因', 'Reason', 'Motivo')) + '：' + reason + '</span>' +
+      '<span>' + esc_(primary ? tr_('最後一次暫停原因', 'Latest pause reason', 'Motivo de la última pausa') : tr_('暫停原因', 'Reason', 'Motivo')) + '：' + reason + '</span>' +
       '<span>' + esc_(tr_('開始', 'Start', 'Inicio')) + ' ' + (start ? esc_(start + ' CST') : pend) + '</span>' +
       '<span>' + esc_(resumeLbl) + ' ' + (resume ? esc_(resume + ' CST') : pend) + '</span>' +
-      '<span>' + esc_(tr_('持續', 'Duration', 'Duración')) + ' ' + (dur ? esc_(dur) : pend) + (open && dur ? esc_(tr_('（持續中）', ' (ongoing)', ' (en curso)')) : '') + '</span>' +
+      '<span>' + esc_(primary ? tr_('暫停時長', 'Pause duration', 'Duración de pausa') : tr_('持續', 'Duration', 'Duración')) + ' ' + (dur ? esc_(dur) : pend) + (open && dur ? esc_(tr_('（持續中）', ' (ongoing)', ' (en curso)')) : '') + '</span>' +
       '</div>';
+  }
+
+  function tp314Orders_(p, date){
+    var c = p.today_order_count, v = p.today_order_subtotal;
+    if (!date || String(p.today_date_ct || '') !== String(date) || c == null || v == null || c === '' || v === '' || !isFinite(Number(c)) || !isFinite(Number(v))) {
+      return tr_('待補', 'N/A', 'Pend.');
+    }
+    var money = '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return String(c) + tr_('單', ' orders ', ' órdenes ') + tr_(' ', '', '') + money;
   }
 
   function tp313PlatformDetailHtml_(p, date){
@@ -47652,42 +47661,31 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     var name = tp313Name_(p.platform);
     var stt = tp313Status_(p.status);
     var html = '<div class="wwd-tp313-plat" data-tp313-platform="' + esc_(p.platform) + '">' +
-      '<div class="wwd-tp313-plat-hdr"><b>' + esc_(name) + '</b><span class="wwd-tp313-pill ' + stt.cls + '">' + esc_(stt.text) + '</span></div>';
-    if (p.status == null && p.captured_at_ct == null) {
-      html += '<div class="wwd-tp313-line">' + pend + '</div></div>';
-      return html;
-    }
-    var sameDay = !!date && String(p.today_date_ct || '') === String(date);
-    var cnt = sameDay && p.today_order_count != null ? String(p.today_order_count) + tr_(' 單', ' orders', ' órdenes') : '';
-    var sub = '';
-    if (sameDay && p.today_order_subtotal != null && isFinite(Number(p.today_order_subtotal))) {
-      sub = '$' + Number(p.today_order_subtotal).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      '<div class="wwd-tp313-plat-hdr"><b>' + esc_(name) + '</b>';
+    if (p.status == null) {
+      return html + '<span class="wwd-tp313-pill is-missing">' + pend + '</span></div></div>';
     }
     var cap = tp313Hm_(p.today_orders_captured_at_ct || p.captured_at_ct);
-    html += '<div class="wwd-tp313-line">' + esc_(tr_('今日訂單', 'Today orders', 'Órdenes de hoy')) + '：<b>' + (cnt ? esc_(cnt) : pend) + '</b>' +
-      '　' + esc_(tr_('訂單總額 Subtotal', 'Subtotal', 'Subtotal')) + '：<b>' + (sub ? esc_(sub) : pend) + '</b>' +
-      (cap ? '<span class="wwd-tp313-cap">' + esc_(tr_('更新 ', 'Updated ', 'Actualizado ') + cap + ' CST') + '</span>' : '') + '</div>';
+    html += '<span class="wwd-tp313-pill ' + stt.cls + '">' + esc_(stt.text) + '</span>' +
+      '<span class="wwd-tp313-cap">' + esc_(tr_('更新 ', 'Updated ', 'Actualizado ')) + (cap ? esc_(cap + ' CST') : pend) + '</span></div>';
     var evs = Array.isArray(p.pause_events) ? p.pause_events.slice() : [];
+    var n = evs.length;
+    html += '<div class="wwd-tp313-pause-title wwd-tp314-total ' + (n > 0 ? 'has-pauses' : 'no-pauses') + '">' +
+      esc_(tr_('今日暫停：' + n + ' 次', 'Pauses today: ' + n, 'Pausas hoy: ' + n)) + '</div>';
     var paused = String(p.status || '').toLowerCase() === 'paused';
-    if (paused || evs.length) {
+    if (n) {
       evs.sort(function(a, b){
-        var ao = (a && (a.is_open || !a.resolved_at_ct)) ? 1 : 0, bo = (b && (b.is_open || !b.resolved_at_ct)) ? 1 : 0;
-        if (ao !== bo) return bo - ao;
         return String((b && b.started_at_ct) || '').localeCompare(String((a && a.started_at_ct) || ''));
       });
-      html += '<div class="wwd-tp313-pause-title">' + esc_(tr_('暫停紀錄', 'Pause history', 'Historial de pausas')) + '</div>';
-      if (!evs.length) {
-        html += tp313EventHtml_({ pause_reason: p.pause_reason, scheduled_resume_ct: p.scheduled_resume_ct, is_open: true }, true);
-      } else {
-        html += tp313EventHtml_(evs[0], true);
-        if (evs.length > 1) {
-          html += '<details class="wwd-tp313-more"><summary>' + esc_(tr_('其他暫停紀錄 ', 'Earlier pauses ', 'Pausas anteriores ') + (evs.length - 1) + tr_(' 筆', '', '')) + '</summary>' +
-            evs.slice(1).map(function(e){ return tp313EventHtml_(e, false); }).join('') + '</details>';
-        }
+      html += tp313EventHtml_(evs[0], true);
+      if (n > 1) {
+        html += '<details class="wwd-tp313-more"><summary>' + esc_(tr_('其他暫停紀錄 ', 'Earlier pauses ', 'Pausas anteriores ') + (n - 1) + tr_(' 筆', '', '')) + '</summary>' +
+          evs.slice(1).map(function(e){ return tp313EventHtml_(e, false); }).join('') + '</details>';
       }
+    } else if (paused) {
+      html += tp313EventHtml_({ pause_reason: p.pause_reason, scheduled_resume_ct: p.scheduled_resume_ct, is_open: true }, true);
     }
-    html += '</div>';
-    return html;
+    return html + '</div>';
   }
 
   function tp313RowHtml_(d){
@@ -47696,18 +47694,24 @@ html[lang="es"] #wwd-snapshot-screen .wwd-rs271-mtag{font-size:10.5px;letter-spa
     if (!plats.length) return '';
     var sid = String(d.store_id || '');
     var open = !!tp313Open[sid];
+    var date = state.date || tp.date || d.date;
     var chips = plats.map(function(p){
       var stt = tp313Status_(p.status);
+      var orders = '';
+      if (p.status != null) {
+        var txt = tp314Orders_(p, date);
+        orders = '<span class="wwd-tp314-orders' + (txt === tr_('待補', 'N/A', 'Pend.') ? ' is-missing' : '') + '">· ' + esc_(txt) + '</span>';
+      }
       return '<span class="wwd-tp313-chip" data-tp313-chip="' + esc_(p.platform) + '"><span class="wwd-tp313-name">' + esc_(tp313Name_(p.platform)) + '</span>' +
-        '<span class="wwd-tp313-pill ' + stt.cls + '">' + esc_(stt.text) + '</span></span>';
+        '<span class="wwd-tp313-pill ' + stt.cls + '">' + esc_(stt.text) + '</span>' + orders + '</span>';
     }).join('');
-    var detail = plats.map(function(p){ return tp313PlatformDetailHtml_(p, state.date || tp.date); }).join('');
+    var details = plats.map(function(p){ return tp313PlatformDetailHtml_(p, date); }).join('');
     return '<div class="wwd-tp313' + (open ? ' is-open' : '') + '" data-tp313-store="' + esc_(sid) + '">' +
       '<button type="button" class="wwd-tp313-sum" data-tp313-toggle="' + esc_(sid) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
         '<span class="wwd-tp313-chips">' + chips + '</span>' +
         '<span class="wwd-tp313-caret" aria-hidden="true">' + (open ? '▴' : '▾') + '</span>' +
       '</button>' +
-      '<div class="wwd-tp313-detail" data-tp313-detail' + (open ? '' : ' hidden') + '>' + detail + '</div>' +
+      '<div class="wwd-tp313-detail" data-tp313-detail' + (open ? '' : ' hidden') + '>' + details + '</div>' +
     '</div>';
   }
 
@@ -55247,6 +55251,25 @@ html.wwd-v301-open #wwd-app-version,html.wwd-v301-open #wwd-test-tag{display:non
 #wwd-snapshot-screen.wwd-rs277-landscape .wwd-tp313-chip{font-size:11px}
 #wwd-snapshot-screen.wwd-rs277-landscape .wwd-tp313-chips{gap:6px}
 #wwd-snapshot-screen.wwd-rs277-landscape .wwd-tp313-detail{font-size:11px;padding:2px 6px 4px}
+</style>
+<style id="wwd-v314-pause-count-style">
+/* v314：收合時顯示狀態、今日訂單數與 Subtotal；展開時顯示暫停明細 */
+#wwd-snapshot-screen .wwd-tp313{box-sizing:border-box;min-width:0;max-width:100%}
+#wwd-snapshot-screen .wwd-tp313-sum{box-sizing:border-box}
+#wwd-snapshot-screen .wwd-tp313-chips{display:flex;flex-direction:column;align-items:stretch;gap:3px;flex:1 1 auto;min-width:0;overflow:visible}
+#wwd-snapshot-screen .wwd-tp313-chip{display:flex;flex-wrap:wrap;align-items:center;gap:1px 5px;min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;font-size:12px;line-height:1.35}
+#wwd-snapshot-screen .wwd-tp313-chip .wwd-tp313-name{flex:0 0 60px;overflow-wrap:anywhere}
+#wwd-snapshot-screen .wwd-tp313-chip .wwd-tp313-pill{flex:0 0 auto;padding:0 6px}
+#wwd-snapshot-screen .wwd-tp314-orders{min-width:0;color:#334155;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#wwd-snapshot-screen .wwd-tp314-orders.is-missing{color:#64748b;font-weight:400}
+#wwd-snapshot-screen .wwd-tp313-detail{overflow-wrap:anywhere}
+#wwd-snapshot-screen .wwd-tp313-plat-hdr{flex-wrap:wrap}
+#wwd-snapshot-screen .wwd-tp313-cap{color:#64748b;margin-left:auto}
+#wwd-snapshot-screen .wwd-tp314-total.has-pauses{color:#b91c1c}
+#wwd-snapshot-screen .wwd-tp314-total.no-pauses{font-weight:500;color:#64748b}
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-tp313-chips{gap:1px}
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-tp313-chip{font-size:11px;line-height:1.25}
+#wwd-snapshot-screen.wwd-rs277-landscape .wwd-tp313-sum{padding:3px 6px}
 </style>
 </body>
 </html>
